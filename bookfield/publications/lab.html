@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorai · Book field lab</title>
+<style>
+:root{--ink:#163734;--muted:#4b6664;--accent:#086b60;--paper:#f5f6ef;--rule:#d3ded7;--light:#e6f2e9;--bad:#9b421e;--peach:#ffecdb;--cream:#fffffc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header,footer{max-width:1180px;padding:0 36px;margin:auto}header{padding-top:27px}.mast,.row,.chapter{display:flex;align-items:center;justify-content:space-between;gap:14px}.byline,.tiny,.kicker,small{font:12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.045em;color:var(--muted)}.kicker{text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--accent)}.name{display:flex;align-items:center;gap:12px;font-weight:720;font-size:19px}.name span{background:var(--ink);color:var(--paper);letter-spacing:-.13em;padding:3px 11px 3px 8px;border-radius:4px}h1,h2,h3,p{margin:0}h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.13}h1{font-size:clamp(34px,4.6vw,57px);letter-spacing:-.04em;margin:28px 0 10px}h2{font-size:28px;letter-spacing:-.02em}h3{font-size:16px;font-weight:650}p{color:var(--muted)}.intro{max-width:830px;font-size:17px}nav{display:flex;gap:30px;border-bottom:1px solid #bec9c3;margin:25px 0 20px}button,select{font:inherit;color:var(--ink);border:1px solid #bccdc4;background:var(--cream);border-radius:7px;cursor:pointer;min-height:40px;padding:7px 11px;max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd8744;outline-offset:3px}button:hover{background:#e2eee7}button:disabled{opacity:.55;cursor:default}nav button{font-weight:550;padding:9px 0 13px;border:0;border-bottom:3px solid transparent;letter-spacing:-.015em;border-radius:0;background:transparent}nav button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}nav button span{font:12px ui-monospace,Menlo,monospace;margin-right:8px;color:var(--muted)}
+[hidden]{display:none!important}.card,.settings,.metrics,.hint,.reader{border:1px solid var(--rule);background:var(--cream);border-radius:12px}.card{padding:21px 23px}.settings{padding:17px 20px;display:grid;grid-template-columns:1.1fr 1.7fr 1fr;gap:16px}.settings .full{grid-column:1/-1}.fields{grid-template-columns:2fr 1fr}.settings label{display:flex;min-width:0;gap:6px;flex-direction:column;font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;font-size:15px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;height:29px;margin:3px 0}
+.metrics{background:var(--ink);color:#fff;border:0;display:grid;grid-template-columns:repeat(3,1fr);padding:21px 24px;margin:17px 0;gap:16px}.metrics>div{border-right:1px solid #46655e;padding-left:9px}.metrics>div:last-child{border:0}.metrics small{color:#c3dfcf;text-transform:uppercase;display:block;margin-bottom:3px}.big{font-size:32px;display:block;letter-spacing:-.015em}.pair{display:grid;grid-template-columns:1.32fr 1fr;gap:17px;align-items:start}.pair>*,.card{min-width:0;overflow-wrap:anywhere}.reader{padding:13px 15px;background:#f3f8f2;margin-top:12px}.reader p{margin:4px 0;color:var(--ink);font-size:16px}.reader small{display:block}.note{font-size:13px;color:var(--muted);margin-top:11px}.hint{padding:14px 18px;font-size:14px;border:0;background:var(--light);color:var(--ink);margin:14px 0}.hint.warning{background:var(--peach);color:#7f3419}.passage{border-top:1px solid var(--rule);margin-top:17px;padding-top:16px}.passage p{font:17px/1.58 Georgia,serif;color:#25443e;white-space:normal;margin-top:8px}.passage p.damaged{color:#844120}.badge{display:inline-block;background:var(--light);color:var(--accent);font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}.chapter{gap:7px;flex-wrap:wrap}.switch{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}.switch input{accent-color:var(--accent);width:17px;height:17px}summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}details{margin-top:12px}details p{font-size:14px;margin-top:8px}.space{margin-top:18px}.region{display:grid;grid-template-columns:repeat(48,1fr);gap:3px;margin:15px 0}.region span{background:#e0e8e1;aspect-ratio:1/1;border-radius:2px}.region .selected{background:var(--accent)}.region .marked{box-shadow:inset 0 0 0 1px var(--bad);background:#ffdfcd}.region .both{background:var(--bad);box-shadow:none}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:4px}.event{font-size:14px;display:flex;gap:9px;color:var(--muted);padding:6px 0;border-bottom:1px solid #edf2eb}.event b{font:14px/1.6 ui-monospace,monospace;flex-shrink:0}.event.on{color:var(--ink);font-weight:570}.on b{color:var(--accent)}.between{margin-top:13px;gap:7px}.between button{font-size:14px}.type{font-size:14px;color:var(--muted);margin:5px 0 14px}svg{display:block;width:100%;height:auto}.equation{background:#edf4ee;padding:10px 13px;font:14px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:12px 0;border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid var(--rule);text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:var(--muted)}.linekey{width:18px;height:3px;display:inline-block;margin-right:4px;vertical-align:middle}footer{margin-top:28px;padding-bottom:38px}footer p{font-size:13px;border-top:1px solid var(--rule);padding-top:13px}a{color:var(--accent)}.two{grid-template-columns:1fr 1fr}#questionTitle{font-size:22px;line-height:1.25}#qaAside .reader p{font-size:15px}.scaleMarks{font-size:13px;display:flex;justify-content:space-between;margin-top:-3px}
+@media (min-width:551px) and (max-width:760px){nav button span{display:none}}@media (max-width:820px){header,main,footer{padding-left:17px;padding-right:17px}.pair{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}.settings label:nth-child(3){grid-column:1/-1}.big{font-size:26px}nav{gap:22px}nav button{font-size:15px}.region{grid-template-columns:repeat(44,1fr)}.byline{font-size:10px}}
+@media(max-width:550px){.name{font-size:17px}.byline{max-width:140px;text-align:right}.intro{font-size:15px}.settings,.card{padding:14px}.settings{grid-template-columns:1fr;gap:12px}.metrics{padding:14px 11px;gap:7px}.metrics>div{padding-left:2px}.metrics small{font-size:10px;letter-spacing:0}.big{font-size:20px}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}nav button{flex:1;font-size:14px}nav button span{display:none}.region{grid-template-columns:repeat(32,1fr);gap:2px}.row.wrap{flex-wrap:wrap}h2{font-size:24px}.tiny{letter-spacing:0}.passage p{font-size:16px}.card .row{gap:9px}table{font-size:13px}}
+</style></head>
+<body>
+<header>
+<div class="mast"><div class="name"><span aria-hidden="true">↗↗→</span>Vectorai</div><div class="byline">BOOK FIELD LAB &nbsp; / &nbsp; 13 DEC 2026</div></div>
+<h1>What survives the equation?</h1>
+<p class="intro">Follow a question back to its evidence. Then change the field resolution and see which parts of the story become readable.</p>
+<nav role="tablist" aria-label="Experiment"><button role="tab" data-panel="ask" aria-selected="true"><span>01</span>Find evidence</button><button role="tab" data-panel="scale" aria-selected="false"><span>02</span>Change detail</button><button role="tab" data-panel="field" aria-selected="false"><span>03</span>Check the field</button><button role="tab" data-panel="heads" aria-selected="false"><span>04</span>Test attention</button></nav>
+</header><main>
+<section id="ask" role="tabpanel">
+<div class="settings">
+<label>Novel<select id="book"><option value="alice">Alice in Wonderland</option><option value="oz">The Wizard of Oz</option></select></label>
+<label>Ranking method<select id="method"><option value="learned">Diffusion · nonlinear equation</option><option value="exact">Direct solution · nonlinear equation</option><option value="flow">Diffusion · attention equation</option><option value="cosine">Compressed vector search</option><option value="weighted">Weighted score</option></select></label>
+<label>State grid<select id="nodes"></select></label>
+<label class="full">Question<select id="question"></select></label>
+</div>
+<div class="metrics" id="qaStats" aria-live="polite"></div>
+<div class="pair">
+<div class="card">
+<div class="row wrap"><h2>Three passages</h2><label class="switch"><input type="checkbox" id="damaged">Use inferred words</label></div>
+<p class="note" id="wordNote"></p>
+<div id="ranked"></div>
+</div>
+<div id="qaAside">
+<div class="card"><p class="kicker">Question &amp; reference</p><h2 class="space" id="questionTitle"></h2><div class="reader" id="answer"></div><div id="map"></div>
+<details id="sourceOpen"><summary>Read the marked evidence</summary><div id="gold"></div></details>
+</div>
+<div class="card space"><h2>What changed?</h2><div id="why"></div><div id="response"></div></div>
+</div>
+</div>
+</section>
+<section id="scale" role="tabpanel" hidden>
+<div class="settings two">
+<label>Novel<select id="scaleBook"><option value="alice">Alice in Wonderland</option><option value="oz">The Wizard of Oz</option></select></label>
+<label>Who assigns importance at encoding?<select id="allocation"><option value="language">Qwen selects events</option><option value="centrality">Similarity to the book’s center</option><option value="midpoint">Evenly spread starting points</option></select></label>
+<label class="full"><span id="levelLabel">Time intervals</span><input id="level" type="range" min="0" max="6" step="1" value="0"><span class="scaleMarks"><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span><span>64</span></span></label>
+</div>
+<div id="overviewNumbers" class="metrics" aria-live="polite"></div>
+<div class="pair">
+<div>
+<div class="card"><h2>Visible passages</h2><div id="summaryMap"></div><p class="note">Each square is a passage in reading order. An event counts when at least one selected passage falls in its marked range.</p>
+<details><summary>Why does the time grid reveal text?</summary>
+<p>The encoder places selected passages in low-frequency bands. The time envelope of each higher band is a sinusoid. On this grid the sampled average is exactly one or zero. The visible bands have enough time to evolve, and a word code can be read from the signs of the solution.</p>
+<div class="equation">h₀(t) = 1<br>hℓ(t) = 1 − cos(2π · 2^(ℓ−1) · t)</div>
+<p>Doubling the grid adds one band. A direct index selects the same passages. Changing the sampling convention breaks the effect. For instance, three evenly spaced left endpoints reveal all levels.</p>
+</details>
+</div>
+<div class="card space" id="synopsis"></div>
+<div class="card space"><div class="row wrap"><h2>Chronological extracts</h2><small id="range"></small></div><div id="selected"></div>
+<div class="row between"><button id="prev">← Earlier</button><button id="next">Later →</button></div>
+</div>
+</div>
+<div class="card"><h2>Plot events</h2><p class="type">Marked before ranking. An entry confirms access to a passage. It does not certify narrative coherence.</p><div id="events"></div><div class="hint">The excerpts come from reversible word codes. The model chose the first four priorities per region only in the Qwen setting. Later detail fills gaps in story order.</div></div>
+</div>
+</section>
+<section id="field" role="tabpanel" hidden>
+<div class="settings fields">
+<label>Recorded equation<select id="curve"></select></label>
+<label>Requested grid<select id="fieldN"><option value="5">5 samples</option><option value="17" selected>17 samples</option></select></label>
+</div>
+<div class="metrics" id="fieldStats"></div>
+<div class="pair">
+<div class="card"><h2>Velocity at each state</h2><p class="type">The equilibrium is where the curve crosses zero. A wrong sign can send the solution in the wrong direction.</p>
+<div id="plot"></div>
+<div class="legend"><span><i style="background:#152d30"></i>Formula</span><span><i style="background:#0b8b73"></i>Trained diffusion</span><span><i style="background:#bc5524"></i>Qwen3 4B</span></div>
+<div id="fieldHelp" class="hint"></div><details><summary>Inspect all sampled velocities</summary><div id="values"></div></details></div>
+<div class="card"><p class="kicker">A single local equation</p>
+<div class="equation">dz/dt = −z + Σ wⱼ tanh(bⱼ + 0.45z)<br>w = [0.7, 0.1, 0.1, 0.1]<br><span id="params"></span></div>
+<p class="type">The four biases describe a passage, its neighbors and one similar passage. Each method receives the same rounded inputs.</p>
+<div id="curveTable"></div>
+<h3 class="space">From arrows to a trajectory</h3>
+<label for="arrowType" class="note">Draw the field from</label>
+<select id="arrowType"><option value="learned">Trained diffusion</option><option value="language">Qwen3 4B</option><option value="exact">Formula samples</option></select>
+<div id="portrait" class="space"></div><p id="trajectoryText" class="note"></p>
+<details><summary>Read the exact model prompt</summary><p id="prompt"></p></details>
+<div class="hint warning">These are direct numerical prompts to one four-bit language model. The diffusion model learned this particular family of equations. Other architectures and tool-assisted evaluations can behave differently.</div>
+</div></div>
+</section><section id="heads" role="tabpanel" hidden>
+<div class="settings">
+<label>Novel<select id="headBook"><option value="alice">Alice in Wonderland</option><option value="oz">The Wizard of Oz</option></select></label>
+<label>Query population<select id="distribution"><option value="novel">All narrative tokens</option><option value="questions">Tokens from the 36 questions</option><option value="double_norm">Same questions, vectors doubled</option></select></label>
+<label>State grid<select id="headN"></select></label>
+</div>
+<div class="metrics" id="headStats" aria-live="polite"></div>
+<div class="pair">
+<div class="card"><h2>Relative response error</h2><p class="type" id="headCaption"></p><div id="headChart"></div>
+<div class="legend space"><span><i style="background:#98afa5"></i>Group means</span><span><i style="background:#086b60"></i>Fitted direct</span><span><i style="background:#b55320"></i>Fitted field</span></div>
+<details><summary>Inspect all twelve heads</summary><div id="headTable"></div></details></div>
+<div><div class="card"><h2>What was stored?</h2><div id="headMemory"></div>
+<p class="type">Every head has 512 mean keys, counts and fitted output vectors. The writer uses queries from two other novels to estimate the values. The shared solver, query encoder and any word decoder have separate costs.</p>
+<div id="transfer"></div></div>
+<div class="card space"><h2>Does it also find evidence?</h2><div class="hint warning">The complete and the fitted global responses each located marked evidence for just 4 of 72 questions after averaging over tokens. The final contextual states found 42 with this pooling rule.</div><p class="note">These numbers exclude special tokens during pooling. The retrieval study in the first tab includes them. An accurate vector response can still be a poor search key.</p></div></div>
+</div>
+</section>
+</main>
+<footer><p>Vectorai research pilot · This offline companion contains precomputed model outputs, normalized excerpts and evaluation references. It makes no network requests. Recorded results come from two Standard Ebooks novels, MiniLM, Qwen3 4B and two trained field generators. See the accompanying report for sources, costs and caveats.</p></footer>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US'), fmt=x=>Number(x).toFixed(4);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
+const html=(id,s)=>{$(id).innerHTML=s};
+function stats(id,rows){html(id,rows.map(([t,v])=>'<div><small>'+esc(t)+'</small><span class="big">'+esc(v)+'</span></div>').join(''))}
+function opts(id,list){html(id,list.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join(''))}
+function selectTab(name){
+ document.querySelectorAll('nav button').forEach(btn=>{const on=btn.dataset.panel===name;btn.setAttribute('aria-selected',on);$(btn.dataset.panel).hidden=!on});
+ if(name==='scale')overview();if(name==='field')inspect();if(name==='heads')headPanel();
+}
+function headPanel(){
+ const h=data[$('headBook').value].audit, dist=$('distribution').value;
+ const n=dist==='questions'?Number($('headN').value):33;
+ $('headN').disabled=dist!=='questions';$('headN').value=n;
+ const summary=h.summary.find(r=>r.group===dist);
+ const rows=h.byHead.filter(r=>r.query===dist).map(r=>[+r.mean_rel,+r.fitted_rel,dist==='questions'?+h.byGrid.find(u=>u.head===r.head&&+u.nodes===n).relative:+r.field_rel]);
+ const energy=h.byHead.filter(r=>r.query===dist).map(r=>+r.energy);
+ const relative=Math.sqrt(rows.reduce((a,r,i)=>a+energy[i]*r[2]**2,0)/energy.reduce((a,b)=>a+b,0));
+ const pct=x=>(100*x).toFixed(2)+'%';
+ stats('headStats',[['Group averages',pct(summary.centroid)],['Fitted direct',pct(summary.fitted)],['Fitted field',pct(relative)]]);
+ $('headCaption').textContent=num(+summary.N)+' query rows · Smaller percentages mean closer agreement with the complete virtual head.';
+ const right=Math.ceil(Math.max(...rows.flat())*10)*10;
+ let g='<svg role="img" aria-label="Relative vector error for each of the twelve attention heads" viewBox="0 0 540 370">';
+ for(let j=0;j<=4;j++){let x=74+105*j;g+='<path d="M'+x+' 27V362" stroke="#dee7e2"/><text x="'+x+'" y="17" font-size="13" text-anchor="middle" fill="#46645e">'+(right*j/4)+'%</text>'}
+ rows.forEach((v,i)=>{const y=30+28*i;g+='<text x="60" y="'+(y+13)+'" text-anchor="end" font-size="13" fill="#163734">Head '+(i+1)+'</text>';
+ v.forEach((t,j)=>{g+='<rect x="74" y="'+(y+j*7)+'" width="'+(42000*t/right)+'" height="5.6" fill="'+['#98afa5','#086b60','#b55320'][j]+'"><title>'+pct(t)+'</title></rect>'})});
+ html('headChart',g+'</svg>');
+ html('headTable','<table><tr><th>Head</th><th>Means</th><th>Direct fit</th><th>Field</th></tr>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(v=>'<td>'+pct(v)+'</td>').join('')+'</tr>').join('')+'</table>');
+ html('headMemory','<div class="reader"><small>ORIGINAL K AND V &nbsp; → &nbsp; FITTED EQUATION</small><p>'+(summary.original_bytes/1e6).toFixed(2)+' MB → '+(summary.bytes/1e6).toFixed(2)+' MB &nbsp; · &nbsp; '+(+summary.ratio).toFixed(1)+'× smaller</p></div>');
+ html('transfer','<div class="hint">'+(dist==='double_norm'?'Doubling query magnitude makes attention more selective. The field and direct approximation both lose accuracy, even though no words changed.':dist==='questions'?'Try changing the state grid. Missing the interior of a curve loses information the equation already contains. After a few dozen samples, the remaining error changes little.':'The test reuses local final-layer projections and lets every token attend to every other token. Change the query population to test the fit outside the book.')+'</div>');
+}
+opts('headN',[2,3,5,9,17,33,65,129,513].map(n=>[n,n+' samples']));$('headN').value='33';
+$('distribution').onchange=$('headBook').onchange=$('headN').onchange=headPanel;
+const tabs=[...document.querySelectorAll('nav button')];tabs.forEach((b,i)=>{b.onclick=()=>selectTab(b.dataset.panel);b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click()}})});
+function passage(book,j,chaos=false,mark=false){
+ const a=book.passages[j];return '<article class="passage"><div class="chapter"><small>CHAPTER '+a.ch+' · PASSAGE '+j+' · '+a.n+' TOKENS</small>'+(mark?'<span class="badge">Marked evidence</span>':'')+'</div><p'+(chaos?' class="damaged"':'')+'>'+esc(chaos?a.latent:a.exact)+'</p></article>'
+}
+function map(book,selected,marked){
+ const sel=new Set(selected),ev=new Set(marked);
+ return '<div class="region" aria-hidden="true">'+book.passages.map((_,i)=>'<span title="Passage '+i+'" class="'+(sel.has(i)?(ev.has(i)?'both':'selected'):ev.has(i)?'marked':'')+'"></span>').join('')+'</div><div class="legend"><span><i style="background:#086b60"></i>Selected</span><span><i style="background:#ffdfcd;box-shadow:inset 0 0 0 1px #9b421e"></i>Marked</span><span><i style="background:#9b421e"></i>Both</span></div>'
+}
+function setupQuestion(){
+ const b=data[$('book').value];opts('question',b.qa.map((q,i)=>[i,(i+1)+' · '+q.question]));$('question').value=$('book').value==='alice'?'17':'4';$('sourceOpen').open=false;ask();
+}
+function setupGrid(){
+ const m=$('method').value;const old=+$('nodes').value||33;
+ const choices=m==='flow'?data.sizes.filter(r=>r<=513):m==='learned'?data.sizes:[];
+ opts('nodes',choices.length?choices.map(n=>[n,num(n)+' samples']):[[0,'No grid']]);
+ $('nodes').disabled=!choices.length;$('nodes').value=choices.length?(choices.includes(old)?old:33):0;ask()
+}
+function ask(){
+ const b=data[$('book').value],i=+$('question').value,m=$('method').value,r=+$('nodes').value;
+ const q=b.qa[i],run=b.runs[m+r],idx=run.three[i],ok=idx.some(x=>q.support.includes(x)),bad=$('damaged').checked;
+ const count=data.alice.runs[m+r].hits+data.oz.runs[m+r].hits;
+ stats('qaStats',[['This question',ok?'Hit in top 3':'Missed'],['In this book',run.hits+' / 36'],['Both books',count+' / 72']]);
+ $('wordNote').textContent=bad?'Inferred from 3-bit contextual states at 33 value nodes. The evidence ranking is fixed when you switch words.':'Normalized tokens recovered from stored lexical signs. Compare them with the contextual decoder using the checkbox.';
+ html('ranked',idx.map(j=>passage(b,j,bad,q.support.includes(j))).join(''));
+ $('questionTitle').textContent=q.question;
+ html('answer','<small>REFERENCE ANSWER</small><p>'+esc(q.reference)+'</p>');
+ html('map',map(b,idx,q.support));html('gold',q.support.map(j=>passage(b,j)).join(''));
+ const msg={learned:'A trained diffusion model draws one velocity curve for each passage. The terminal states rank the passages.',flow:'The second model generates a quadratic gradient. The solution gives nearly the same weights as softmax on compressed keys. The two endpoints alone miss the interior.',exact:'The stated nonlinear equation is solved directly for 24 steps. Comparing it with diffusion separates numerical mistakes from ranking mistakes.',weighted:'The same four local biases are averaged directly. This control found the most marked passages overall.',cosine:'The question and the compressed passage address are compared directly using cosine similarity.'}[m];
+ html('why','<p class="space">'+msg+'</p>'+(r?'<p class="note">'+esc(run.unit.charAt(0).toUpperCase()+run.unit.slice(1))+' for this question &nbsp; <b>'+Number(run.errors[i]).toExponential(2)+'</b></p>':'')+'<div class="hint'+(ok?'':' warning')+'">'+(ok?'The top three include an annotated passage. A reader still needs to interpret it correctly.':'The top three miss the marked support. Other valid evidence may exist in the novel.')+'</div>');
+ const answerKey=m==='learned'&&r===33?(bad?'diffusion_latent':'diffusion_lexical'):m==='weighted'&&!bad?'weighted_lexical':null;
+ html('response',answerKey?'<div class="reader"><small>QWEN ANSWER FROM THESE PASSAGES</small><p>'+esc(q.readers[answerKey])+'</p></div><p class="note">Recorded separately. A correct phrase may reflect prior knowledge.</p>':'<p class="note">No language answer was recorded for this setting. Try the nonlinear diffusion method at 33 samples.</p>');
+}
+$('question').onchange=()=>{$('sourceOpen').open=false;ask()};$('book').onchange=setupQuestion;$('method').onchange=setupGrid;$('nodes').onchange=$('damaged').onchange=ask;
+let at=0,visible=[];
+function narrative(b,n){
+ const region=$('synopsis'),chosen=$('allocation').value;
+ if(chosen!=='language'||n>4){region.hidden=true;return}
+ region.hidden=false;
+ const clauses=b.narration[n], labels={supported:'Supported',extra:'Extra claim',conflict:'Conflict'};
+ const good=clauses.filter(c=>c.verdict==='supported').length;
+ function refs(ids){return ids.map(j=>passage(b,j)).join('')}
+ let body='<p class="kicker">Four-sentence reader test</p><h2 class="space">Does the evidence support the prose?</h2><p class="type">Qwen saw exactly these '+visible.length+' reconstructed passages with reversible identities. Each line below is unedited. The review checks every claim against the line’s own citations.</p>';
+ if(n===1){
+ body+='<details><summary>Read a shorter, edited version using the same evidence</summary><p>An illustration I wrote after reading the decoded passages. It covers fragments of the story and is outside the evaluation.</p>'+b.edited.map(([i,text])=>'<p>'+esc(text)+' <b>['+i+']</b></p>').join('')+'</details>';
+ }
+ body+='<div class="hint">'+good+' of 4 sentences are fully supported by their own cited passages in this AI review.</div>';
+ for(const d of clauses){
+ body+='<article class="reader" style="background:'+(d.verdict==='supported'?'#f0f7ef':'#fff7ee')+'"><small>'+labels[d.verdict].toUpperCase()+'</small><p>'+esc(d.sentence)+'</p><details><summary>Check the citation</summary><p>'+esc(d.explanation)+'</p>'+refs(d.ids)+'</details></article>';
+ }
+ region.innerHTML=body;
+}
+function overview(){
+ const b=data[$('scaleBook').value],lev=+$('level').value,bands=b.bands[$('allocation').value],n=2**lev;
+ visible=bands.flatMap((d,i)=>d<=lev?[i]:[]);at=0;narrative(b,n);
+ const set=new Set(visible);const tokens=visible.reduce((a,j)=>a+b.passages[j].n,0);
+ const marks=[],states=b.events.map(e=>{let ok=false;for(let j=+e.first;j<=+e.last;j++){marks.push(j);if(set.has(j))ok=true}return ok});
+ $('levelLabel').textContent=n+(n===1?' time interval':' time intervals')+' · '+(lev+1)+' visible '+(lev===0?'band':'bands');
+ stats('overviewNumbers',[['Passages',visible.length+' / '+bands.length],['Plot events',states.filter(x=>x).length+' / 18'],['Tokens shown',num(tokens)]]);
+ html('summaryMap',map(b,visible,marks));html('events',b.events.map((e,i)=>'<div class="event'+(states[i]?' on':'')+'"><b>'+(states[i]?'✓':'·')+'</b><span>'+esc(e.event)+'</span></div>').join(''));showChunk()
+}
+function showChunk(){
+ const b=data[$('scaleBook').value],last=Math.min(visible.length,at+4);
+ $('range').textContent=(at+1)+'–'+last+' of '+visible.length;html('selected',visible.slice(at,last).map(j=>passage(b,j)).join(''));
+ $('prev').disabled=at===0;$('next').disabled=last===visible.length;
+}
+$('level').oninput=overview;$('allocation').onchange=$('scaleBook').onchange=overview;
+$('prev').onclick=()=>{at=Math.max(at-4,0);showChunk()};$('next').onclick=()=>{if(at+4<visible.length)at+=4;showChunk()};
+const names={alice:'Alice',oz:'Oz'};
+opts('curve',data.fields.filter(f=>f.nodes===5).map((f,i)=>[i,names[f.book]+' · Question '+f.question+' · Passage '+f.passage]));
+function direction(){
+ const n=+$('fieldN').value,f=data.fields[(+$('curve').value)*2+(n===5?0:1)],method=$('arrowType').value;
+ const grid=f.values[method].grid,color=method==='language'?'#af491c':'#086b60';
+ const F=z=>{const x=(z+1)*(n-1)/2,k=Math.min(n-2,Math.max(0,Math.floor(x))),q=x-k;return grid[k]*(1-q)+grid[k+1]*q};
+ const X=t=>38+24*t,Y=z=>120-94*z;
+ let g='<svg role="img" aria-label="Direction field and computed trajectory from state zero for sixteen unit steps." viewBox="0 0 443 257">';
+ for(const z of [-1,0,1])g+='<path d="M38 '+Y(z)+'H422" stroke="#cfdcd3"/><text x="27" y="'+(Y(z)+5)+'" text-anchor="end" fill="#163734" font-size="13">'+z+'</text>';
+ for(let i=0;i<16;i++)for(let j=0;j<=10;j++){
+  const z=j/5-1,theta=Math.atan2(-94*F(z),24)*180/Math.PI;
+  g+='<path transform="translate('+X(i+.5)+','+Y(z)+') rotate('+theta+')" d="M-6 0H6 M2 -2.6L6 0 2 2.6" fill="none" stroke="#77948e" stroke-width="1.25"/>';
+ }
+ let z=0;const points=[[X(0),Y(0)]];
+ for(let i=1;i<=16;i++){z=Math.max(-1,Math.min(1,z+F(z)));points.push([X(i),Y(z)])}
+ g+='<polyline stroke="'+color+'" stroke-width="3.3" stroke-linejoin="round" fill="none" points="'+points.map(p=>p.join(',')).join(' ')+'"/>';
+ for(const [x,y] of points)g+='<circle cx="'+x+'" cy="'+y+'" r="2.7" fill="'+color+'"/>';
+ g+='<text x="38" y="12" font-size="13" fill="#163734">State</text><text x="38" y="239" font-size="13" fill="#163734">0</text><text x="422" y="239" text-anchor="end" font-size="13" fill="#163734">16 Euler steps</text></svg>';
+ html('portrait',g);
+ $('trajectoryText').textContent='Starting at zero gives a terminal state of '+fmt(z)+'. Arrows use interpolated velocities. The line joins the discrete Euler updates.';
+}
+$('arrowType').onchange=direction;
+function inspect(){
+ direction();
+ const n=+$('fieldN').value,f=data.fields[(+$('curve').value)*2+(n===5?0:1)],v=f.values;
+ stats('fieldStats',[['Correct root',fmt(f.root)],['Diffusion root',fmt(v.learned.root)],['Qwen root',fmt(v.language.root)]]);
+ $('params').textContent='b = ['+f.bias.join(', ')+']';$('prompt').textContent=f.prompt;
+ const X=x=>50+(x+1)*229,Y=y=>164-y*68,ink='#163734';
+ let g='<svg role="img" aria-label="Velocity against state. The formula and the learned field nearly coincide." viewBox="0 0 532 340">';
+ for(const u of [-2,-1,0,1,2]){g+='<path d="M50 '+Y(u)+'H508" stroke="'+(u===0?'#889c92':'#d6e0d9')+'"/><text x="38" y="'+(Y(u)+5)+'" text-anchor="end" fill="'+ink+'" font-size="14">'+u+'</text>'}
+ for(const u of [-1,-.5,0,.5,1]){g+='<path d="M'+X(u)+' 28V300" stroke="'+(u===0?'#889c92':'#d6e0d9')+'"/><text x="'+X(u)+'" y="322" text-anchor="middle" fill="'+ink+'" font-size="14">'+u+'</text>'}
+ const F=x=>f.bias.reduce((a,b,i)=>a+(i?.1:.7)*Math.tanh(b+.45*x),-x);
+ g+='<text x="50" y="17" font-size="13" fill="'+ink+'">Velocity</text><text x="507" y="338" text-anchor="end" font-size="13" fill="'+ink+'">State z</text><polyline fill="none" stroke="#152d30" stroke-width="3.5" points="'+Array.from({length:161},(_,i)=>X(i/80-1)+','+Y(F(i/80-1))).join(' ')+'"/>';
+ for(const [key,color] of [['language','#bc5524'],['learned','#0b8b73']]){
+  const pts=v[key].grid.map((val,i)=>[X(2*i/(n-1)-1),Y(val)]);
+  g+='<polyline fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(key==='learned'?'5 4':'0')+'" points="'+pts.map(a=>a.join(',')).join(' ')+'"/>';
+  for(const [x,y] of pts)g+='<circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+color+'" stroke="white" stroke-width=".8"/>';
+ }
+ html('plot',g+'</svg>');
+ html('values','<table><tr><th>State</th><th>Formula</th><th>Diffusion</th><th>Qwen</th></tr>'+Array.from({length:n},(_,i)=>'<tr><td>'+fmt(2*i/(n-1)-1)+'</td>'+['exact','learned','language'].map(k=>'<td>'+fmt(v[k].grid[i])+'</td>').join('')+'</tr>').join('')+'</table>');
+ html('curveTable','<table><tr><th>Method</th><th>Mean error</th><th>Root error</th></tr>'+['exact','learned','language'].map((k,i)=>'<tr><td>'+['Formula grid','Diffusion','Qwen'][i]+'</td><td>'+v[k].mae.toFixed(5)+'</td><td>'+Math.abs(v[k].root-f.root).toFixed(5)+'</td></tr>').join('')+'</table><p class="note">Mean error uses velocity at the requested samples. Root error compares a 16-step interpolated solution with direct evaluation.</p>');
+ $('fieldHelp').textContent='Qwen returned '+(v.language.grid[0]<0?'the original coordinates.':'the negative of the coordinates.')+' Starting at zero, that field leaves the state at zero. The trained model captures the offset and direction.';
+}
+$('fieldN').onchange=$('curve').onchange=inspect;
+opts('nodes',[[33,'33 samples']]);setupQuestion();setupGrid();
+</script></body></html>
