@@ -1,0 +1,14 @@
+# Preserve the experiment snapshots byte for byte across operating systems.
+*.csv -text whitespace=cr-at-eol
+*.tsv -text whitespace=cr-at-eol
+# A trailing tab records an empty final field when no response was accepted.
+bookfield/data/review.tsv whitespace=cr-at-eol,-blank-at-eol
+*.json -text
+*.i16 binary
+*.vai binary
+*.vaf binary
+*.npy binary
+*.npz binary
+*.bin binary
+*.pdf binary
+*.png binary

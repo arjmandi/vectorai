@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorai · The direction field experiment</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#172e32;--teal:#086960;--ochre:#b3471e;--muted:#52686a;--hair:#d8dfdb;--white:#fffefa;--paper:#f5f5ee}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1220px;margin:auto;padding:0 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:23px;padding-bottom:19px;border-bottom:1px solid var(--hair);gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:650;font-size:23px;letter-spacing:-.7px}
+.logo svg{width:37px;height:37px}
+nav,.switch{display:flex;gap:4px;flex-wrap:wrap}
+button,select{cursor:pointer;color:inherit;font:inherit;background:transparent;border:0;border-radius:6px;padding:8px 14px}
+button{font-weight:550;font-size:14px}
+button:hover{background:#e2ebe6}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d57c49;outline-offset:3px}
+h1,h2,p{margin:0}h1{font:normal clamp(31px,4.2vw,52px)/1.07 Georgia,serif;letter-spacing:-1.6px;max-width:1000px}
+h2{font-size:19px;letter-spacing:-.45px}
+.intro{margin:38px 0 25px}.intro p{max-width:830px;color:var(--muted);font-size:16px;margin-top:12px}
+.kicker{font:600 11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:1.55px;color:var(--teal);margin-bottom:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;border-radius:14px;border:1px solid var(--hair);background:var(--white);overflow:hidden}
+figure{min-width:0;margin:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+figcaption,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+figcaption{font-size:14px}
+.legend{font-size:12px;line-height:1.5;gap:16px;color:var(--muted);justify-content:flex-start}
+.legend i{display:inline-block;width:17px;border-top:3px solid var(--teal);margin:0 6px 3px 0}
+.legend i.alt{border-top:2px dashed var(--ochre)}
+.legend i.arrow{border-top:2px solid #71898b}
+canvas{display:block;width:100%;height:clamp(315px,31vw,440px);touch-action:pan-y}
+aside{border-left:1px solid var(--hair);background:#f9faf5;padding:25px;display:flex;flex-direction:column;gap:19px}
+label,.label{font-weight:600;font-size:13px}
+output,.num{font-family:ui-monospace,Menlo,monospace;color:var(--teal);font-size:14px}
+select{background:var(--white);border:1px solid #b1c2bb;width:100%;font-size:14px;padding:8px 10px;margin-top:5px}
+input[type=range]{accent-color:var(--teal);width:100%;margin:12px 0 0;cursor:pointer}
+.small,figure>p,.explain{font-size:13px;color:var(--muted)}
+.eq{font:italic 21px Georgia,serif}
+.switch{border:1px solid var(--hair);border-radius:8px;padding:3px;margin-top:6px;flex-wrap:nowrap}
+.switch button{flex:1;padding:7px 5px;font-size:13px}
+.metrics{border-top:1px solid var(--hair);display:grid;gap:10px;padding-top:16px;margin-top:auto}
+.metrics .row{font-size:13px;color:var(--muted)}
+.metrics b{font:600 15px ui-monospace,Menlo,monospace;color:var(--ink)}
+.below{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px 34px}
+.below p{font-size:14px;color:var(--muted)}
+.below strong{color:var(--ink)}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--hair);padding-top:20px;padding-bottom:30px;margin-top:34px;display:flex;justify-content:space-between;gap:18px}
+a{color:var(--teal);text-underline-offset:3px}.tiny{font-size:12px;color:var(--muted)}
+.reset{padding:4px 8px;text-decoration:underline;text-underline-offset:3px;font-size:12px;color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:850px){header,main,footer{padding-left:19px;padding-right:19px}.layout{grid-template-columns:1fr}.intro{margin:26px 0 19px}figure,aside{padding:18px}aside{border:0;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr;gap:16px}aside>.row,aside>.metrics{grid-column:1/-1}.below{grid-template-columns:1fr;gap:12px}nav button{font-size:13px;padding:8px 10px}canvas{height:clamp(260px,52vw,385px)}}
+@media(max-width:590px){header{flex-wrap:wrap;gap:13px;padding-top:16px;padding-bottom:12px}nav{width:100%;justify-content:space-between}nav button{font-size:12px;flex:auto;padding:9px 5px}h1{letter-spacing:-.8px}.intro p{font-size:14px}figure,aside{padding:14px}aside{display:flex}canvas{height:260px}.legend{gap:9px}.legend i{width:11px;margin-right:4px}footer{flex-direction:column}figcaption{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#086960" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 10l5-6M16 9l8-4M30 7h7M3 23l7-6M16 20h8M30 17l7 6M3 33h7M16 30l8 5M31 29l5 8"/><circle cx="20" cy="20" r="3" fill="#b3471e" stroke="none"/></svg>Vectorai</div>
+<nav aria-label="Experiments"><button data-view="field" aria-pressed="true">Direction field</button><button data-view="archive" aria-pressed="false">Precision &amp; bytes</button><button data-view="threshold" aria-pressed="false">Break-even</button></nav>
+</header>
+<main>
+<section id="field">
+<div class="intro"><div class="kicker">01 &nbsp; / &nbsp; The supplied plot</div><h1>One field, many possible curves</h1>
+<p>Move the initial point to select a solution. Change the arrow density to redraw the field. Try a smaller step or switch methods to improve the numerical solution.</p></div>
+<div class="layout"><figure><figcaption><span class="eq">y′ = y − x</span><span class="legend"><span><i></i>Exact curve</span><span><i class="alt"></i>Numerical solution</span></span></figcaption>
+<canvas id="fieldPlot" role="img" aria-label="Direction field and exact and approximate integral curves"></canvas>
+<p id="functionText"></p></figure>
+<aside><div class="row"><h2>Initial value problem</h2><button class="reset" id="reset">Reset</button></div>
+<div><div class="row"><label for="initial">Initial height y(1)</label><output id="initialOut"></output></div><input id="initial" type="range" min="0" max="2" step=".05" value="1"></div>
+<div><div class="row"><label for="density">Arrows across</label><output id="densityOut"></output></div><input id="density" type="range" min="7" max="43" step="2" value="21"></div>
+<div><label for="method">Numerical method</label><select id="method"><option value="euler">Euler</option><option value="rk">Runge-Kutta, order 4</option></select></div>
+<div><div class="row"><label for="steps">Steps per unit</label><output id="stepsOut"></output></div><input id="steps" type="range" min="0" max="7" value="2"></div>
+<div class="metrics" aria-live="polite"><div class="row">Exact y(3)<b id="exactY"></b></div><div class="row">Absolute error at x = 3<b id="yError"></b></div></div>
+</aside></div>
+<div class="below"><p><strong>Evidence from the PNG.</strong> The simple rule y′ = y − x agrees with 76 reserved arrows to a median of 0.11°. Its curve through (1, 1) tracks the green stroke to a median of 0.62 pixels.</p>
+<p><strong>What the extra arrows buy.</strong> They sample a rule we already know. A more detailed rendering cannot establish that this rule is the unique source of the plot.</p></div>
+</section>
+<section id="archive" hidden>
+<div class="intro"><div class="kicker">02 &nbsp; / &nbsp; Measured file sizes</div><h1>How much of the file do you need?</h1>
+<p>Each file holds a year of hourly water heights. Read the equation alone or add correction layers. Compare the bytes read with the complete file stored on disk.</p></div>
+<div class="layout"><figure><figcaption><strong id="traceTitle"></strong><span class="legend"><span><i></i>Source</span><span><i class="alt"></i>Recovered</span></span></figcaption>
+<canvas id="tracePlot" role="img" aria-label="One week of water heights and the pointwise reconstruction errors in millimetres"></canvas>
+<p id="traceNote"></p></figure>
+<aside><div><label for="record">Station and year</label><select id="record"></select></div>
+<div><div class="label">NOAA product</div><div class="switch" id="product"><button value="hourly_height" aria-pressed="true">Measured</button><button value="predictions" aria-pressed="false">Predicted</button></div></div>
+<div><label for="quality">Read through</label><select id="quality"><option value="0">Equation only</option><option value="1" selected>10 mm maximum error</option><option value="2">1 mm maximum error</option><option value="3">Exact samples</option></select></div>
+<div class="metrics" aria-live="polite"><div class="row">Bytes read<b id="readBytes"></b></div><div class="row">Whole archive<b id="fileBytes"></b></div><div class="row">Largest error in year<b id="maxErr"></b></div><div class="row">Best generic encoding<b id="otherBytes"></b></div><div class="row">Bytes saved<b id="savedBytes"></b></div></div>
+</aside></div>
+<div class="below"><p><strong>Same precision, different sources.</strong> At 10 mm the harmonic predictor saved 91.8% on NOAA predictions and 9.4% on observed data across the pilot. The comparator is the shortest tested generic encoding per record.</p><p><strong>Accounting.</strong> Every read includes 165 bytes of header, coefficients and checksum. Both decoders are installed. The harmonic dictionary costs another 296 bytes if shipped separately. The chart uses predecoded data from the Python implementation.</p></div>
+</section>
+<section id="threshold" hidden>
+<div class="intro"><div class="kicker">03 &nbsp; / &nbsp; The useful payload</div><h1>When does the equation pay for itself?</h1><p>Choose a data source and an engineering target. Savings compare the 10 mm read with the best generic alternative at the same tolerance.</p></div>
+<div class="layout"><figure><figcaption><strong id="thresholdTitle"></strong><span class="legend"><span><i></i>Bytes saved</span><span><i class="alt"></i>Target</span></span></figcaption>
+<canvas id="thresholdPlot" role="img" aria-label="Byte savings at tested record lengths or noise scales"></canvas>
+<p id="thresholdNote"></p></figure>
+<aside><div><label for="scenario">Experiment</label><select id="scenario"><option value="8518750-predictions">The Battery · predicted</option><option value="8518750-hourly_height">The Battery · measured</option><option value="8410140-predictions">Eastport · predicted</option><option value="8410140-hourly_height">Eastport · measured</option><option value="1612340-predictions">Honolulu · predicted</option><option value="1612340-hourly_height">Honolulu · measured</option><option value="noise">Add noise · The Battery</option></select></div>
+<div><div class="row"><label for="target">Minimum savings</label><output id="targetOut"></output></div><input id="target" type="range" min="0" max="2048" step="64" value="1024"></div>
+<div><label for="charge">Dictionary charge</label><select id="charge"><option value="0">Already installed</option><option value="296">Ship with each record</option></select></div>
+<div class="metrics" aria-live="polite"><div class="row"><span id="crossLabel"></span><b id="cross"></b></div><div class="row">Peak savings<b id="peak"></b></div></div><p class="explain">This control isolates the byte target. The pilot also required at least 25% savings on each qualifying record.</p>
+</aside></div><div class="below"><p><strong>First tested crossing.</strong> The experiment checks specific lengths, starting with 24 hours. Nearby lengths can behave differently as the generic coder switches predictors.</p><p><strong>Noise experiment.</strong> The median of ten trials for each noise level uses the same full year of NOAA predictions with added, rounded Gaussian noise. This stress test does not model actual weather.</p></div>
+</section>
+</main>
+<footer><span>Vectorai research pilot &nbsp; / &nbsp; 13 December 2026</span><span><a href="https://api.tidesandcurrents.noaa.gov/api/prod/">NOAA CO-OPS</a> · 2023–2024 · UTC · MLLW · For research only</span></footer>
+<script>
+const [records,series]=/*DATA*/;
+const $=id=>document.getElementById(id), txt=(id,x)=>$(id).textContent=x,
+  fmt=n=>(n===0?0:n).toLocaleString("en-US"), bytes=n=>fmt(n)+" B";
+const ink='#172e32',muted='#54666c',grid='#dfe6e2',teal='#086960',rust='#b3471e';
+let view='field', product='hourly_height';
+function draw(id) {
+  const cv=$(id), w=cv.clientWidth,h=cv.clientHeight, dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=h*dpr;
+  const c=cv.getContext('2d'); c.scale(dpr,dpr); c.lineCap='round'; c.lineJoin='round';
+  function stroke(points,color=grid,lw=1,dash=[]){
+    c.beginPath();c.setLineDash(dash);c.lineWidth=lw;c.strokeStyle=color;
+    points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke();
+  }
+  function dot(x,y,color=teal,r=3.5){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+  function label(msg,x,y,align='center',color=muted){
+    c.fillStyle=color;c.font="11px -apple-system, system-ui, sans-serif";c.textAlign=align;
+    c.textBaseline='middle';c.fillText(msg,x,y)
+  }
+  return {w,h,c,stroke,dot,label}
+}
+function field(){
+  const {w,h,c,stroke,dot,label}=draw('fieldPlot'),A=+$('initial').value, N=+$('density').value,
+        M=2**+$('steps').value, rk=$('method').value==='rk', b=A-2;
+  const exact=x=>x+1+b*Math.exp(x-1), X=x=>24+(x+4)*(w-39)/8,Y=y=>12+(3-y)*(h-36)/6;
+  for(let i=-4;i<=4;i++){stroke([[X(i),Y(3)],[X(i),Y(-3)]],i?grid:'#92a6a4');label(i,X(i),h-9)}
+  for(let i=-3;i<=3;i++){stroke([[X(-4),Y(i)],[X(4),Y(i)]],i?grid:'#92a6a4');label(i,14,Y(i),'right')}
+  c.save();c.beginPath();c.rect(X(-4),Y(3),w-39,h-36);c.clip();
+  const ny=Math.max(5,Math.round((h-36)/(w-39)*N)), r=Math.min((w-39)/N,(h-36)/ny)*.34;
+  for(let i=0;i<N;i++)for(let j=0;j<ny;j++){
+    const x=-4+8*(i+.5)/N,y=-3+6*(j+.5)/ny, t=Math.atan2(-(y-x)*(h-36)/6,(w-39)/8);
+    const u=X(x),v=Y(y),a=Math.cos(t)*r,d=Math.sin(t)*r;
+    stroke([[u-a,v-d],[u+a,v+d]],'#80989a',1.25);
+    stroke([[u+a*.5-d*.25,v+d*.5+a*.25],[u+a,v+d],[u+a*.5+d*.25,v+d*.5-a*.25]],'#80989a',1.2)
+  }
+  stroke(Array.from({length:801},(_,i)=>[X(-4+i/100),Y(exact(-4+i/100))]),teal,3.2);
+  let forward;
+  for(const sign of [-1,1]){
+    let t=1,y=A,dt=sign/M, pts=[[X(1),Y(A)]];
+    for(let i=0;i<(sign==1?3:5)*M;i++){
+      const k=y-t,l=y+dt*k/2-t-dt/2,m=y+dt*l/2-t-dt/2,n=y+dt*m-t-dt;
+      y+=dt*(rk?(k+2*l+2*m+n)/6:k); t+=dt;
+      pts.push([X(t),Y(y)]); if(t===3)forward=y
+    }
+    stroke(pts,rust,2,[6,5]);
+  }
+  dot(X(1),Y(A),ink,6);dot(X(1),Y(A),'#ffffff',2.4);c.restore();
+  txt('initialOut',A.toFixed(2));txt('densityOut',N);txt('stepsOut',M);
+  txt('exactY',exact(3).toFixed(5));const err=Math.abs(forward-exact(3));
+  txt('yError',err===0?'0':err<.0001?err.toExponential(2):err.toFixed(5));
+  txt('functionText','y(x) = x + 1'+(b?' − '+Math.abs(b).toFixed(2)+' exp(x − 1)':'')+
+    '    ·    The dot marks (1, '+A.toFixed(2)+'). The error is evaluated even if the curve leaves the plot.')
+}
+function stations(){
+  const keep=$('record').value||'2023-8518750';
+  $('record').replaceChildren();
+  const items=Object.entries(records).filter(([k,r])=>r.p===product)
+    .sort((a,b)=>a[1].station.localeCompare(b[1].station)||a[1].year-b[1].year);
+  for(const [k,r] of items) $('record').add(new Option(r.station+' · '+r.year,k.slice(0,12)));
+  if(Array.from($('record').options).some(o=>o.value===keep))$('record').value=keep;
+  else if(Array.from($('record').options).some(o=>o.value===keep.replace('2024','2023')))$('record').value=keep.replace('2024','2023');
+}
+function archive(){
+  const r=records[$('record').value+'-'+product],d=r.reads[+$('quality').value];
+  const {w,h,stroke,label}=draw('tracePlot'),x=i=>50+i/168*(w-65);
+  const a=Math.floor(Math.min(...r.x,...d.y)/100)*100,b=Math.ceil(Math.max(...r.x,...d.y)/100)*100;
+  const y=v=>22+(b-v)/(b-a)*(h*.52-22);
+  for(let i=0;i<3;i++){const value=a+i*(b-a)/2;stroke([[50,y(value)],[w-15,y(value)]]);label(fmt(value),42,y(value),'right')}
+  label('Height (mm)',50,7,'left',ink);
+  const errors=r.x.map((v,i)=>d.y[i]-v),s=Math.max(1,...errors.map(Math.abs)),ey=v=>h*.79-v/s*h*.092;
+  label('Recovered − source (mm)',50,h*.613,'left',ink);
+  for(let v of [-s,0,s]){stroke([[50,ey(v)],[w-15,ey(v)]],v?grid:'#8a9d9c');label(fmt(v),42,ey(v),'right')}
+  for(let i=0;i<=7;i++){const pos=x(24*i);stroke([[pos,22],[pos,y(a)]],'#e8ebe6');label(i===0?'Day 0':i,pos,h-10)}
+  stroke(r.x.map((v,i)=>[x(i),y(v)]),teal,3);
+  stroke(d.y.map((v,i)=>[x(i),y(v)]),rust,1.8,[5,4]);
+  stroke(errors.map((v,i)=>[x(i),ey(v)]),rust,1.35);
+  const date=new Date(Date.UTC(r.year,0,1,r.start)).toISOString();
+  txt('traceTitle',r.station+' · '+r.year);
+  txt('traceNote','Seven days from '+date.slice(0,10)+' at '+date.slice(11,16)+' UTC, around the largest model error. Byte counts cover all '+fmt(r.hours)+' hours. The error plot rescales at each level.');
+  txt('readBytes',bytes(d.used));txt('fileBytes',bytes(r.archive));txt('maxErr',fmt(d.worst)+' mm');
+  txt('otherBytes',d.baseline?bytes(d.baseline):'—');txt('savedBytes',d.baseline?bytes(d.baseline-d.used):'—')
+}
+function threshold(){
+  const id=$('scenario').value, noise=id==='noise',target=+$('target').value,charge=+$('charge').value;
+  const points=series[id].map(([n,s])=>[n,s-charge]);
+  const {w,h,stroke,dot,label}=draw('thresholdPlot');
+  const top=Math.max(250,Math.ceil(Math.max(target,...points.map(d=>d[1]))/250)*250),
+        bottom=Math.min(0,Math.floor(Math.min(...points.map(d=>d[1]))/250)*250),
+        xmax=noise?200:8760, X=v=>49+v/xmax*(w-72),Y=v=>19+(top-v)/(top-bottom)*(h-57);
+  const stride=top-bottom<=1250?250:500;
+  for(let i=Math.ceil(bottom/stride)*stride;i<=top;i+=stride){
+    stroke([[49,Y(i)],[w-23,Y(i)]],i?grid:'#8a9d9c');label(fmt(i),42,Y(i),'right')
+  }
+  const ticks=noise?[0,50,100,150,200]:(w<440?[0,2880,5760,8760]:[0,1440,2880,4320,5760,7200,8760]);
+  for(let n of ticks)label(fmt(n),X(n),h-21);
+  stroke([[49,Y(target)],[w-23,Y(target)]],rust,1.7,[5,5]);
+  stroke(points.map(([n,s])=>[X(n),Y(s)]),teal,2.4);
+  points.forEach(([n,s])=>dot(X(n),Y(s),teal,w<400?2.3:3));
+  const ok=points.filter(([n,s])=>s>=target),cross=noise?ok.at(-1):ok[0];
+  if(cross){dot(X(cross[0]),Y(cross[1]),rust,5);dot(X(cross[0]),Y(cross[1]),'white',2)}
+  txt('targetOut',bytes(target));txt('peak',bytes(Math.max(...points.map(p=>p[1]))));
+  txt('crossLabel',noise?'Highest passing noise':'First passing length');
+  txt('cross',cross?fmt(cross[0])+(noise?' mm':' h'):'None');
+  txt('thresholdTitle',noise?'Added noise · σ in mm':'Record length · hours');
+  txt('thresholdNote',noise?'Year 2023, 8,760 samples. Each dot shows the median savings for one noise scale.':'Nested records beginning 1 January 2023. Only the dots were tested. Negative savings mean a larger file prefix.')
+}
+function refresh(){({field,archive,threshold})[view]()}
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+  view=button.dataset.view;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==view);refresh()
+});
+document.querySelectorAll('#product button').forEach(button=>button.onclick=()=>{
+  product=button.value;
+  document.querySelectorAll('#product button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  stations();archive()
+});
+$('reset').onclick=()=>{for(const [id,value] of Object.entries({initial:1,density:21,method:'euler',steps:2}))$(id).value=value;field()};
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',refresh));
+window.addEventListener('resize',refresh);stations();refresh();
+</script></body></html>

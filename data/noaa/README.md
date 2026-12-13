@@ -1,0 +1,7 @@
+# NOAA snapshots
+
+Retrieved 13 December 2026 using the [CO-OPS data API](https://api.tidesandcurrents.noaa.gov/api/prod/) and [The Battery harmonic constituent metadata](https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8518750/harcon.json?units=metric). NOAA describes [the harmonic method for predictions](https://tidesandcurrents.noaa.gov/about_harmonic_constituents.html). The transformed values in this directory are research inputs. They are not official NOAA products.
+
+Each file is named YEAR-STATION-PRODUCT.i16 and contains a full calendar year on an hourly UTC grid. The product is hourly_height for observations or predictions for the hourly tide prediction. Each signed little-endian 16-bit sample represents the API value in metres times 1,000 relative to Mean Lower Low Water. Decimal parsing is exact. Missing timestamps and blank values are stored as −32,768. The original flags and CSV formatting are omitted. [The catalogue](manifest.json) contains URLs, source CSV hashes, binary hashes, counts and station names. API responses can change on later retrieval.
+
+[The fetch script](../../scripts/fetch.py) skips existing snapshots. Run `python -m scripts.fetch` from the root to restore missing files. For an independent fresh retrieval, use a separate copy of the project without the snapshots. Compare hashes before substituting new data. The 2024 San Francisco observations failed the 90% coverage rule. Their snapshot remains included for audit.

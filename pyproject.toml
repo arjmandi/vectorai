@@ -1,0 +1,27 @@
+[project]
+name = "vectorai-pilot"
+version = "0.1.0"
+description = "Direction-field inference and finite precision progressive compression"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3", "zstandard>=0.23,<1", "constriction==0.5.0", "scipy>=1.13,<2", "pillow>=11,<14"]
+
+[project.optional-dependencies]
+study = ["zfpy>=1", "matplotlib>=3.9", "pytest>=8", "ruff>=0.10"]
+report = ["reportlab>=4", "pypdf>=5", "matplotlib>=3.9"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["vectorai"]
+
+[tool.setuptools.package-data]
+vectorai = ["rotors.bin"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
