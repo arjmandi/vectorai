@@ -3208,6 +3208,295 @@ python -m experiments.widths_grade
 
 The writer evaluates all reported settings at each distinct matching width. It shares computations if a pair of shapes use identical parameters. Check that the ordinary 16-bit packets reproduce DH byte for byte before comparing the new rules. The reader repeats the full contextual calculation and the earlier deployed scores and checks them against the saved panel. Use the same IDF and questions throughout. Working packets and all source streams remain private. All eight uncertainty comparisons use the same paired draws within title.
 
+
+## DJ. Test the compact reader on all sixteen larger books
+
+[Plan](SHELVES.md) · [Width rule](WIDTHS.md)
+
+Use the single-thread CPU setup and complete DI first, including the original bookfield environment, the complete public novel inputs, and the direct and trained retrieval controls. Work in a fresh study tree. The first interpreter is the original bookfield environment. The main one is the zoom environment. Use the same input editions and all WordPiece windows. Run from this study.
+
+```sh
+python -m pytest -q tests/test_shelves*.py
+shasum -a256 -c SHELVES.sha256 SHELVES-{ENCODE,PLAN,FIT,READ,RUN,GRADE}.sha256
+../bookfield/.venv/bin/python -B experiments/shelves_encode.py "$PWD/../bookfield" "$PWD/tmp/shelves" "$PWD/results" catalogue
+../bookfield/.venv/bin/python -B experiments/shelves_encode.py "$PWD/../bookfield" "$PWD/tmp/shelves" "$PWD/results" pilot
+shasum -a256 results/shelves_{codes,pilot}.csv > SHELVES-CODES.sha256
+python -m experiments.shelves_plan
+shasum -a256 results/shelves_{geometry,dev,dev_time,pick}.csv > SHELVES-PICK.sha256
+python -m experiments.shelves_run
+python -m experiments.shelves_run --verify-only
+shasum -a256 results/shelves_{source,records,write,times,checks,ranks}.csv > SHELVES-READY.sha256
+shasum -a256 -c SHELVES-{CODES,PICK,READY}.sha256
+python -m experiments.shelves_grade
+python -m experiments.shelves_sensitivity
+```
+
+The second command is a post-hoc check. Compare the 16 label groups with 15 independent works, then drop the disputed edition and restrict to questions with complete addresses. Keep the primary results and the sensitivity checks separate.
+
+The pilot replays a complete book and all its questions before using the larger titles. In the first run the stages for book 25 ran separately, then the driver verified them again and processed the other fifteen. The driver leaves a preexisting source projection alone. By default it releases a projection it created after verifying every record and ranking for that book. Use `--keep-projections` on a new run to retain the extra 4.4 GB of original V arrays. Access no answer labels until all 16 lists and the readiness manifest are complete. In the intervals a question draw preserves title sizes. A title draw gives each title the same weight. Treat a packet byte as a storage unit, a decoded array as a separate working cost and the question encoder and original text as separate requirements.
+
+## DK. Verify the live search against every full score
+
+[Initial calculation](WATER.md) · [Live contract](WATER-LIVE.md) · [Numerical proof](THEORY.md#423-a-bound-for-the-actual-finite-search)
+
+Use the same interpreter and CPU settings. Complete DI for the first two runs and DJ through the sealed rankings for the last. A C++17 compiler and pybind11 are required. Leave the compiler in ordinary binary64 mode. The extension build disables floating contraction.
+
+```sh
+python -m pytest -q tests/test_water.py tests/test_water_live.py
+shasum -a256 -c WATER.sha256 WATER-{CODE,LIVE,LIVE-CODE}.sha256
+python -m experiments.water
+shasum -a256 results/water_{visits,scores,choice,times}.csv > WATER-RESULTS.sha256
+python -m experiments.water_live pilot
+shasum -a256 results/water_pilot_{visits,audit,storage}.csv > WATER-PILOT.sha256
+shasum -a256 -c SHELVES-READY.sha256 WATER-PILOT.sha256
+python -m experiments.water_live long
+```
+
+The diagnostic tries 18 settings each for contextual and table queries. The native audit uses the chosen normalization, with zero, one and four revealed types. The threshold is discovered during the search. Recheck every upper bound and both the addresses and scores of the direct native answers. Compare against the earlier reader too. On the four pilot titles, recompute its unmodified scores. On the larger titles, check the frozen top eight. The value −1 for the large-book score difference means no comparison of the **original** real-valued scores was made. Every score of the new finite reader is still evaluated. Do not report the duration of a combined verification run as search latency.
+
+
+## DL. Compare exact readers from the search kernel and from fresh question strings
+
+[Variants](STREAM.md) · [Raw service contract](STREAM-CLOCK.md) · [Pilot results](evidence/WATER.md)
+
+Finish DK, including the on-disk records for all twenty volumes, before running the live comparison. Use the single-thread CPU settings in this study and the frozen model and tokenizer in `../bookfield/tmp/minilm`. Keep the environment offline. Use the Mac requirements matching the original projection models.
+
+```sh
+python -m pytest -q tests/test_stream*.py tests/test_water*.py
+shasum -a256 -c STREAM.sha256 STREAM-{CODE,CLOCK,IMPLEMENTATION}.sha256
+python -m experiments.stream
+shasum -a256 results/stream_{pilot,times,pick}.csv > STREAM-PILOT.sha256
+python -m experiments.stream_clock pilot
+python -m experiments.stream_report pilot
+python -m experiments.stream_clock long
+shasum -a256 results/stream_long_{hardware.csv,index.csv,live.csv,responses.npz} > STREAM-HELD.sha256
+shasum -a256 -c STREAM-HELD.sha256
+python -m experiments.stream_report long
+```
+
+The first program chooses the fastest full and adaptive variants on the four familiar titles. Check the names before making comparisons. The live program requires the original frozen pair. For replay on a computer that selects a different pair, keep the original `stream_pick.csv` and save the local selection separately. The six-question pilot is a software check. Its reporter evaluates the earlier batched reader to compare order but times none of that work. The second pass reverses both the question order and the order of methods for every question. Keep the machine free of long training jobs for the final measurement. Each individual fresh query includes the question encoder or the table as specified, the new type lookup and the native search. The trained control in the quality table uses the earlier saved ranks. It has no time in this comparison.
+
+
+## DM. Fit compact approximations to the pretrained passage scores
+
+[Geometry](VERTICES.md) · [Frozen choices and evaluation](VERTICES-MENU.md) · [Writer](experiments/vertices_write.py) · [Fresh read](experiments/vertices_read.py)
+
+Complete the volume study with all 44 editions, its earlier score files, lengths and split assignments. The release in `tmp/colbert` must match `sources.json` exactly. The question and passage matrices, packets, ranks and checks in `tmp/vertices` stay local. Allocate at least 3 GB beyond the model, the 2.16 GB of temporary binary16 vectors and the packet variants. Use a fresh copy. Time columns and order near numerical ties can change. Keep the published manifests separately and bind the local inputs at the same steps before proceeding. The examples below use zsh or bash and work from the study directory.
+
+```sh
+export REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/test_vertex*.py
+shasum -a256 -c VERTICES{,-CODE,-CODES,-SUPPORT,-ATLAS,-CENTROIDS,-PACKAGE,-PROGRAM,-GRADE}.sha256
+awk '{print $2}' VERTICES-MENU.sha256 > tmp/vertices-menu-inputs.txt
+for split in train val test; do
+    role=$(printf '%s' "$split" | tr '[:lower:]' '[:upper:]')
+    PYTHONPATH="$REFSITE" python -m experiments.vertices_codes "$split"
+    PYTHONPATH="$REFSITE" python -m experiments.vertices_encode "$split" docs
+    shasum -a256 "results/vertices_${split}_codes.csv" > "VERTICES-${role}_CODES.sha256"
+    shasum -a256 "results/vertices_${split}_docs.csv" > "VERTICES-${role}_DOCS.sha256"
+done
+PYTHONPATH="$REFSITE" python -m experiments.vertices_encode train ask
+shasum -a256 results/vertices_train_ask.csv > VERTICES-TRAIN_ASK.sha256
+python -m experiments.vertices_atlas
+python -m experiments.vertices_centroids
+shasum -a256 results/vertices_atlas{,_sources}.csv > VERTICES-ATLAS-FIT.sha256
+shasum -a256 results/vertices_centroids.csv > VERTICES-CENTROIDS-FIT.sha256
+xargs shasum -a256 < tmp/vertices-menu-inputs.txt > VERTICES-MENU.sha256
+shasum -a256 -c VERTICES-MENU.sha256
+python -m experiments.vertices_write val
+python -m experiments.vertices_write val --verify-only
+shasum -a256 results/vertices_val_{records,costs,seals}.csv > VERTICES-VAL-READY.sha256
+PYTHONPATH="$REFSITE" python -m experiments.vertices_encode val ask
+shasum -a256 results/vertices_val_ask.csv > VERTICES-VAL_ASK.sha256
+python -m experiments.vertices_read val
+shasum -a256 VERTICES-MENU.sha256 VERTICES-VAL-READY.sha256 results/vertices_val_{ask,checks,ranks,scores}.csv results/vertices_choices.csv > VERTICES-CHOICES.sha256
+shasum -a256 -c VERTICES-CHOICES.sha256
+python -m experiments.vertices_write test
+python -m experiments.vertices_write test --verify-only
+shasum -a256 results/vertices_test_{records,costs,seals}.csv > VERTICES-TEST-READY.sha256
+PYTHONPATH="$REFSITE" python -m experiments.vertices_encode test ask
+shasum -a256 results/vertices_test_ask.csv > VERTICES-TEST_ASK.sha256
+python -m experiments.vertices_read test
+shasum -a256 VERTICES-CHOICES.sha256 VERTICES-TEST-READY.sha256 results/vertices_test_{ask,checks,ranks,scores}.csv > VERTICES-TEST-READ.sha256
+shasum -a256 -c VERTICES-TEST-READ.sha256
+python -m experiments.vertices_grade
+```
+
+The document-only steps can proceed independently. The calibration directions used to construct each record always come from training. Precompute **all** records in a split before giving that split's questions to the new model. The first read writes addresses, score discrepancies and rank metrics without consulting the task labels. Grading needs the original benchmark evidence and includes both editions of the duplicated story in a single group. Count the shared dictionary once for a collection and each complete record once. Do not mix the cost of generating all alternatives with the write time for a deployed record.
+
+## DN. Calibrate simultaneous recovery of three passage lists
+
+[Stopping rule and targets](LAST.md) · [Reader](experiments/last_read.py) · [Grouped tests](experiments/last_grade.py)
+
+Use the fixed three-byte word record, the twelve-byte record and the original full scores in DM. The validation run needs only the choices, validation records and validation questions. The test read requires the fully verified DM ranking manifest. Publish the choice of calibration levels before the test read.
+
+```sh
+python -m pytest -q tests/test_last*.py
+shasum -a256 -c LAST{,-PROGRAM,-GRADE}.sha256
+python -m experiments.last_read val
+shasum -a256 results/last_prices.csv > LAST-PRICES.sha256
+shasum -a256 -c LAST-PRICES.sha256 VERTICES-TEST-READ.sha256
+python -m experiments.last_read test
+shasum -a256 results/last_ranks.csv > LAST-READ.sha256
+shasum -a256 -c LAST-READ.sha256
+python -m experiments.last_grade
+```
+
+The experiment has access to every fine score to identify the last winner and check the decisions of a simulated reader. Only the prefixes paid for by a policy supply its stopping statistic. The quantities of work are address counts and position counts. A timer on this program would charge the computation of unopened scores and bookkeeping for several alternative rules.
+
+## DO. Time uncached calls from questions to returned text
+
+[Live construction](LAST-LIVE.md) · [Service contract](LAST-CLOCK.md) · [Caller](experiments/last_clock.py) · [Independent replay](experiments/last_verify.py)
+
+Use the released word and context records, the original question encoder and the two earlier stages DM and DN. Retain the single-thread environment variables and `REFSITE` from DM. Use a quiet computer for the final timings. The development block test chooses a numerical layout before timing full requests. A different choice needs its own study and must not silently change the teacher used for the next comparisons. Measure inference at the same model revision as the earlier question bank.
+
+```sh
+python -m pytest -q tests/test_last*.py
+shasum -a256 -c LAST{,-KERNEL,-LIVE,-CLOCK,-CALLS,-TRIAL,-VERIFY,-PRICES}.sha256 TWINS-BANK.sha256
+python -m experiments.last_kernel
+shasum -a256 results/last_{kernel,pick}.csv > LAST-PICK.sha256
+PYTHONPATH="$REFSITE" python -m experiments.last_clock val
+shasum -a256 results/last_val_{setup,calls,hardware}.csv > LAST-PRACTICE.sha256
+PYTHONPATH="$REFSITE" python -m experiments.last_verify val
+shasum -a256 results/last_val_{verification,service}.csv > LAST-CHECK.sha256
+PYTHONPATH="$REFSITE" python -m experiments.last_clock test
+shasum -a256 results/last_test_{setup,calls,hardware}.csv > LAST-HELD.sha256
+PYTHONPATH="$REFSITE" python -m experiments.last_verify test
+shasum -a256 results/last_test_{verification,service,costs,volumes,intervals}.csv > LAST-SERVICE.sha256
+```
+
+Every full read independently obtains its input from a raw string. The verification step gets the stored addresses and recomputes the scores for **all** paragraphs. That computation and the statistical analysis are outside the timed interval.
+
+## DP. Replace the encoders one at a time and together
+
+[Training material](TWINS.md) · [Comparison](TWINS-FIT.md) · [Small models](src/twins_model.py) · [Independent inference](src/twins_read.py)
+
+Start from DM and the SQuAD 1.1 training file in `tmp/train.json`. Use the same environment variables. Reserve an additional gigabyte for the bank and local trials. The initial comparison checks that prompt construction and masking reproduce the full model. The six separate fits reject a destination that already contains weights. Each role can run independently. Keep the weights and all raw inputs private. The question and document files are role-specific, and the same lexical tables serve all six fits.
+
+```sh
+python -m pytest -q tests/test_twins*.py
+shasum -a256 -c TWINS{,-BANK,-MEANS,-FIT,-PROGRAM,-EXAM}.sha256
+PYTHONPATH="$REFSITE" python -m experiments.twins_bank --pilot
+shasum -a256 results/twins_pilot.csv > TWINS-PILOT.sha256
+PYTHONPATH="$REFSITE" python -m experiments.twins_bank
+shasum -a256 results/twins_bank.csv > TWINS-TEACHER.sha256
+python -m experiments.twins_means
+shasum -a256 results/twins_tables.csv > TWINS-TABLES.sha256
+python -m experiments.twins_fit query
+shasum -a256 results/twins_query_{vector,values,faces}_{fit,epochs}.csv > TWINS-QUERY.sha256
+python -m experiments.twins_fit document
+shasum -a256 results/twins_document_{vector,values,faces}_{fit,epochs}.csv > TWINS-DOCUMENT.sha256
+python -m experiments.twins_read val
+shasum -a256 results/twins_val_{checks,ranks,scores}.csv > TWINS-VAL.sha256
+python -m experiments.twins_read test
+shasum -a256 results/twins_test_{checks,ranks,scores}.csv > TWINS-TEST.sha256
+python -m experiments.twins_grade
+shasum -a256 results/twins_{quality,editions,pairs,changes}.csv > TWINS-RESULTS.sha256
+```
+
+On a new training run preserve hashes of the regenerated targets, even if a small floating-point difference is the only change. The training figures, whole-book score times and document encoding times are different measurements. This experiment uses integer WordPiece sequences for the student writer. An independent serving measurement must include the construction of those sequences from the actual strings.
+
+## DQ. Calibrate partial readings against the next winning passage
+
+[Separation argument](NEIGHBORS.md) · [Menu](NEIGHBORS-MENU.md) · [Trace](native/neighbor.cpp) · [Matched comparisons](src/neighbor_grade.py)
+
+Use DM, DN and the kernel selection of DO. The authority is a complete finite lookup with eight signs per table, recomputed for each question. The offline trace may see every value. It is not a timing implementation. Prices fit on development requests and the cost comparison of those prices must finish before the final test.
+
+```sh
+python -m pytest -q tests/test_neighbor*.py
+shasum -a256 -c NEIGHBORS{,-MENU,-READ,-GRADE}.sha256
+python -m experiments.neighbor_read prices
+shasum -a256 results/neighbor_{prices,prices_records}.csv > NEIGHBORS-PRICES.sha256
+python -m experiments.neighbor_read val
+shasum -a256 results/neighbor_{costs,choices,val_records}.csv > NEIGHBORS-CHOICES.sha256
+python -m experiments.neighbor_read test
+shasum -a256 results/neighbor_test_records.csv > NEIGHBORS-TEST.sha256
+python -m experiments.neighbor_grade
+shasum -a256 results/neighbor_{outcomes,frontier,paired}.csv > NEIGHBORS-RESULTS.sha256
+```
+
+Only the last command accesses the answer labels. The trace compares the lower-bound calculation at full resolution bit by bit with the authoritative full reading for each passage in the original shortlist. The reference itself includes every paragraph, even those unavailable to the partial reader. Keep the temporary rankings, incidence widths and all per-question costs in `tmp/neighbors`.
+
+## DR. Check live openings of individual corrections
+
+[Policy and memory](evidence/NEIGHBORS.md) · [Service contract](NEIGHBORS-LIVE.md) · [Online code](native/neighbor_live.cpp)
+
+Use DQ's completed traces for offline verification. The live path receives the repaired code of each word in storage. It never receives the trace, lookup results for individual words, winners or annotations. This test uses the same encoder environment and single-thread flags as DM. Separate the last two test steps from background CPU work.
+
+```sh
+python -m pytest -q tests/test_neighbor*.py
+shasum -a256 -c NEIGHBORS{,-MENU,-READ,-GRADE,-LIVE,-PILOT,-CLOCK}.sha256
+python -m experiments.neighbor_pilot val
+shasum -a256 results/neighbor_{val_checked,pilot,pick}.csv > NEIGHBORS-PICK.sha256
+python -m experiments.neighbor_pilot test
+shasum -a256 results/neighbor_test_checked.csv > NEIGHBORS-CHECK.sha256
+PYTHONPATH="$REFSITE" python -m experiments.neighbor_clock val
+shasum -a256 results/neighbor_val_{calls,hardware}.csv > NEIGHBORS-PRACTICE.sha256
+PYTHONPATH="$REFSITE" python -m experiments.neighbor_verify val
+shasum -a256 results/neighbor_val_verification.csv > NEIGHBORS-VERIFIED.sha256
+PYTHONPATH="$REFSITE" python -m experiments.neighbor_clock test
+shasum -a256 results/neighbor_test_{calls,hardware}.csv > NEIGHBORS-TIMED.sha256
+PYTHONPATH="$REFSITE" python -m experiments.neighbor_verify test
+shasum -a256 results/neighbor_{test_verification,service,intervals}.csv > NEIGHBORS-SERVICE.sha256
+```
+
+The first pair of checks uses the original numerical questions to compare each partial order, bill and returned value at all three sizes. The service calls at eight start from a raw string. The recheck uses the actual query directions obtained in those calls, so small changes caused by singleton encoding appear separately from errors in the new reader.
+
+## DS. Separate packing losses from stopping losses
+
+[Hypothesis](GAUGE.md) · [Implementation check](GAUGE-CHECK.md) · [Exact two-passage example](THEORY.md#437-an-exact-matching-word-can-lose-with-no-clipping)
+
+Use DM, the two sets of earlier source vectors and the original question vectors. The published binary in this test requires Apple ARM and CPython 3.12. We used 3.12.9. The environment is separate from the interpreter that grades the saved addresses. The wheel is distributed by the [Col-Bandit authors](https://pypi.org/project/colbandit/0.1.0/). The installer checks the downloaded wheel hash, then the numerical program checks the installed interface and library hashes.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+uv venv --python 3.12.9 tmp/band-env
+PY=tmp/band-env/bin/python
+uv pip install --python "$PY" --only-binary=:all: \
+  'https://files.pythonhosted.org/packages/10/d5/1078ed9e5843c8288bea3c0bbdbdd0550ec446844bd1c790cd116e5d7ac0/colbandit-0.1.0-cp312-cp312-macosx_14_0_arm64.whl#sha256=65585c46122a8a0b0b6f9edd050d049fc6101fe7d94e704cab0133c820af3ba8' \
+  numpy==2.5.5 orjson==3.13.0 scipy==1.18.1 pybind11==3.1.0 pytest==9.2.0
+"$PY" -m pytest -q tests/test_gauge*.py
+shasum -a256 -c GAUGE{,-CHECK,-READ,-GRADE}.sha256
+"$PY" -m experiments.gauge_example
+shasum -a256 tests/test_gauge_example.py experiments/gauge_example.py results/gauge_example.csv >GAUGE-EXAMPLE.sha256
+"$PY" -m experiments.gauge_read val
+shasum -a256 results/gauge_val_{geometry,charges,work,numerical,ranks,hardware}.csv >GAUGE-VAL.sha256
+"$PY" -m experiments.gauge_read test
+shasum -a256 results/gauge_test_{geometry,charges,work,numerical,ranks,hardware}.csv >GAUGE-TEST.sha256
+python -m experiments.gauge_grade val
+shasum -a256 results/gauge_val_{outcomes,paired}.csv >GAUGE-VAL-SCORES.sha256
+python -m experiments.gauge_grade test
+shasum -a256 results/gauge_test_{outcomes,paired}.csv >GAUGE-TEST-SCORES.sha256
+```
+
+An interrupted capture reuses a complete edition only if all pinned sources, versions and inputs match. Keep the aggregate CSV files and their manifests. Per-question ranks, witnesses and downloads stay outside the release. On other hardware the algebra is unchanged. The numbers specific to the packing kernel require a new protocol and measurement.
+
+## DT. Repeat the numerical comparison on arguments
+
+[Protocol](ARGUMENT.md) · [SHA and Git object identifiers](experiments/argument_sources.json) · [Excluding self-matches](src/argument_grade.py)
+
+Use DS's pinned environment and the same reference interpreter as DM for encoding only. The installer uses public [ColBERTv2 weights](https://huggingface.co/lightonai/colbertv2.0/tree/0b9b1e380096a3b72b6b4877f68d59effb62e0f2), [BEIR ArguAna](https://huggingface.co/datasets/BeIR/arguana/tree/9bcf8fc0320c4e3860e25b8b85fa205fcdd7078f) and the [judgments](https://huggingface.co/datasets/BeIR/arguana-qrels/tree/ae5468c6f1c198109a8af5f0d4dc58bd18b6fea7). See the releases for attribution and use conditions. Only the aggregate comparisons are included here. Allow about 1.3 GB of new local files plus additional free scratch space, and several GB of temporary working memory for the index.
+
+```sh
+PY=tmp/band-env/bin/python
+python -m experiments.argument_fetch
+python -m pytest -q tests/test_wordpiece.py tests/test_argument*.py
+"$PY" -m pytest -q tests/test_argument_score.py
+shasum -a256 -c ARGUMENT{,-ENCODER,-READ,-GRADE}.sha256
+PYTHONPATH="$REFSITE" python -m experiments.argument_encode --pilot
+shasum -a256 results/argument_inputs.csv >ARGUMENT-INPUTS.sha256
+PYTHONPATH="$REFSITE" python -m experiments.argument_encode
+shasum -a256 results/argument_encoding.csv >ARGUMENT-ENCODED.sha256
+"$PY" -m experiments.argument_read
+shasum -a256 results/argument_{hardware,geometry,charges,work}.csv >ARGUMENT-ORDERS.sha256
+python -m experiments.argument_grade
+shasum -a256 results/argument_{outcomes,pairs}.csv >ARGUMENT-RESULTS.sha256
+```
+
+The new encode step starts with a fresh destination below `tmp/argument`. An interrupted read can be resumed with unchanged inputs. Every 64 requests it saves a numerical trace privately. The dataset checks use source identifiers and duplicate bodies to define exclusions and grouped uncertainty before scoring. The last program alone combines those judgments with the captured addresses.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

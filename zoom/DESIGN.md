@@ -33,6 +33,8 @@ The most useful display equation so far assigns credit to addresses and to group
 
 For the function that locates evidence, the useful projection so far has been [the value vector on both sides](evidence/BEARINGS.md). We compared a question word with each occurrence in a paragraph, integrated that score over attention strength, then combined the question words. We replaced the book's original contextual vectors with one table shared by all books, a stream of token codes and a short correction for each paragraph. We can [read this function on new questions](evidence/WIDTHS.md) after discarding the original book vectors. It returned 80.70% of the reference's first eight addresses on four novels. It does not contain every detail of the book.
 
+On [16 larger editions](evidence/SHELVES.md) this took 41.54 MB in place of 4.40 GB of source vectors and retained 80.23% of the first eight addresses. We can [bound the integrated score](evidence/WATER.md) cheaply and check only the likely winners in full. This preserved all eight compact addresses in every search. The trained alternative found complete evidence on 95 more questions. As we increase attention strength in the [stronger model](evidence/VERTICES.md), the equation approaches the maximum for each question token. Storing how those maxima change helped a small record approximate the larger one. At twelve bytes per position it kept 81.39% of the first eight addresses. At three bytes it kept only 71.70%.
+
 ## 3. Where does a second AI create a field?
 
 We tried three implementations. A language model emitted numerical velocities. A separately trained diffusion model predicted coefficients of a curve from an equation. A smaller regression network predicted the curve directly. A numerical solver can sample those functions wherever needed. This is the machine-readable equivalent of drawing the arrows. An illustration with only their directions can lose the speed along each path.
@@ -43,7 +45,7 @@ On [24 equations at 17 nodes](../bookfield/results/field_comparison.csv), the me
 
 - **Refine the numerical mesh.** Keep the book, equation and question fixed. On [20,328 calculations per strength](evidence/TANGENTS.md), raising the ordinary mesh from 8 to 256 steps cut numerical error from 0.0894% to below 0.000001%. Error against the original responses remained near 6.64%.
 - **Give the writer more information.** Train on more directions, match derivatives, retain more coefficients, or add explicit addresses. These changes can improve the equation itself. Derivative labels reduced [between-book response error](results/tangent_pairs.csv) from 11.82% to 10.94% on the first two novels.
-- **Ask to see more.** Increase the reading allowance, or inspect a particular claim. On [19 novels](evidence/WINDOWS.md) linked excerpts recovered all marked sources on 14.80% of questions at 128 words and 54.27% at 4,096. A longer answer can still introduce a mistake. Check the answer as well as the citations.
+- **Ask to see more.** Increase the reading allowance, or inspect a particular claim. On [19 novels](evidence/SCROLL.md) linked excerpts recovered all marked sources on 14.80% of questions at 128 words and 54.27% at 4,096. A longer answer can still introduce a mistake. Check the answer as well as the citations.
 
 ## 5. How far did we push scale, and where might a gain appear?
 

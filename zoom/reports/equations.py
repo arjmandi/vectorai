@@ -524,3 +524,107 @@ def widths(b):
     )
     b.stop(y)
     b.foot("evidence/WIDTHS.md   /   widths_scores.csv   /   widths_pairs.csv   /   Theory 419-421")
+
+
+def shelves(b):
+    y = b.section(
+        "shelves",
+        "P   /   A book without the original network      10",
+        "What survived a hundredfold reduction?",
+        "For 16 larger editions we replaced 4.40 GB of source vectors with 16.92 MB of records and a shared 24.62 MB table. A new question could search all the paragraphs in its assigned novel using only this memory and the question encoder.",
+        1,
+    )
+    y = b.heading(y, "Two ways to ask whether the reader remembers")
+    tab = [["Reader", "Same at 8", "Any at 3", "All at 8", "Words"]]
+    for k, label in (
+        ("reference", "Original value vectors"),
+        ("raw_tilt", "Word table alone"),
+        ("field", "Corrected record"),
+        ("static_field", "Simpler question too"),
+        ("late", "Late interaction"),
+        ("trained", "Trained reranker"),
+    ):
+        v = row("shelves_scores", book="pooled", subset="all", reader=k)
+        tab.append(
+            [
+                label,
+                f"{float(v['overlap']):.2%}",
+                *(f"{round(float(v[j]) * int(v['n'])):,}" for j in ("any3", "complete8")),
+                f"{float(v['words8']):,.0f}",
+            ]
+        )
+    y = b.table(y, [U - 262, 76, 64, 59, 63], tab, emph=(3,), height=24)
+    y = b.note(
+        y + 15,
+        "Same at 8 measures overlap with the original eight addresses. The next columns count questions with one or more sources in three and every source in eight, out of 1,547. Words gives the mean length of eight passages.",
+    )
+    y = b.two(
+        y + 21,
+        (
+            "Reproducing the score",
+            "The centered error was 13.68%. Retention just cleared 80%, with an adjusted interval from 79.35% to 81.12%. The entire set stayed the same on 182 questions. Including the same question model and tokenizer reduces the storage factor from 105.94 to 33.80.",
+        ),
+        (
+            "Preserving the answer",
+            "Fourteen evidence sets appeared and thirteen disappeared. One of 404 questions needing four pieces had all four. Retaining a good approximation to this score still leaves a gap of 95 complete sets to the stronger trained reader.",
+        ),
+    )
+    y = b.callout(
+        y + 14,
+        "Two editions turn a narrow pass into an open question",
+        "We found that an edition labeled Billy Budd also contained Moby-Dick. Across 16 labels the adjusted lower limit for the change in completion was -0.97 points. Grouping by the 15 distinct works moved it to -1.06. A loss greater than our one-point tolerance is still plausible.",
+        warm=True,
+    )
+    b.stop(y)
+    b.foot(
+        "evidence/SHELVES.md   /   shelves_scores.csv   /   shelves_sensitivity.csv   /   volume_editions.csv"
+    )
+
+
+def water(b):
+    y = b.section(
+        "water",
+        "P   /   A book without the original network      11",
+        "Which paragraphs can we safely skip?",
+        "Suppose a question asks who found a letter. A name might match a paragraph so well that its average looks impressive. The reader also needs a match for the letter and the action. How good could those other matches possibly be?",
+        1,
+    )
+    y = b.heading(
+        y,
+        "Give the unread passage every advantage",
+        "A cheap pass computes a total match for each paragraph. The full score rewards balance between question terms. The best possible allocation initially gives each term the same amount. Looking up just a few likely matches can reveal that one term already accounts for too much of that total.",
+    )
+    y = b.par(
+        y + 4,
+        "Leave the known large amounts intact and share the remainder as evenly as possible. This gives an upper limit. Once eight checked passages beat it, skip that paragraph. A close contest keeps the reader working.",
+    )
+    y = b.heading(y + 17, "The same eight choices on all 1,547 new questions")
+    tab = [["Known word types per term", "Opened", "Share", "Work", "With table"]]
+    tab.append(["Full scan", "8,325,122", "100%", "100%", "100%"])
+    for k, label in ((0, "Total only"), (1, "One type"), (4, "Four types")):
+        v = row("water_long_audit", book="all", input="context", mode=k)
+        tab.append(
+            [
+                label,
+                f"{int(v['opened']):,}",
+                *(f"{float(v[j]):.2%}" for j in ("candidates", "fraction", "combined")),
+            ]
+        )
+    y = b.table(y, [U - 280, 81, 60, 61, 78], tab, emph=(4,), height=24)
+    y = b.note(
+        y + 15,
+        "Work counts pair visits, list visits and reopened interactions. The last column also counts each shared 384-coordinate vector product once. The columns measure operations with different costs.",
+    )
+    y = b.callout(
+        y + 13,
+        "Why the smallest search took longer in the pilot",
+        "On four familiar titles the version looking up four types took 1.623 seconds. A simpler adaptive pass took 1.179 and a tuned full scan 1.891. The 1.60-fold advantage fell to 1.07 once we included the common table preparation. These are totals for 1,624 calls, before question encoding.",
+    )
+    y = b.par(
+        y + 22,
+        "An independent check bounded rounding for both question modes. It proved set membership on 3,094 of 3,094 requests and the exact real-valued order on 3,090. Four close contests remained. All four finite orders matched a full calculation.",
+    )
+    b.stop(y)
+    b.foot(
+        "evidence/WATER.md   /   water_long_audit.csv   /   stream_times.csv   /   Theory 422-423"
+    )

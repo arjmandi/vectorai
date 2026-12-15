@@ -7053,3 +7053,220 @@ d_*=\bar y-\bar X\tilde c-\tilde\lambda\bar l.
 $$
 
 Indeed the remaining errors sum to zero. Replacing $d_*$ by any $d$ increases the mean squared error by exactly $(d-d_*)^2$. The nearest representable finite intercept is therefore optimal for these frozen values under the training measure. This applies to every precision and to either lexical statistic. The actual implementation fails on nonfinite conversion. A shift in the distribution of input directions can reverse the benefit. The result gives no guarantee that the number of sources needed for an answer changed.
+
+## 422. Bound an entire passage from a weighted total and partial matches
+
+Use the positive-kernel score in the [live read protocol](WATER-LIVE.md). For one passage suppress $g$. Let $x_i=\sum_v C_v K_{iv}/n$, $T=\sum w_i x_i$, and $S_i\le x_i$ the partial contributions of selected types. $T$ needs one scalar per source type since $T=\sum_v(C_v/n)\sum_i w_i K_{iv}$. The normalized kernels may absorb any positive scale per question term, provided the same scale is restored in the log offset for that passage. The exact score is unchanged, but which allocations are still possible given only $T$ and the floors can change.
+
+Section [WATER](WATER.md) shows that the largest weighted log sum attainable from those data is at $z_i=\max(S_i,c)$, with $\sum w_i z_i=T$. Here is a more flexible sufficient condition. Take **any** set $F$ of forced floors, $m=1-\sum_{F} w_i>0$, and choose $c>0$ with
+
+$$
+m c+\sum_{i\in F} w_i S_i \ge T,\quad S_i\ge c \text{ for } i\in F.
+$$
+
+Put $z_i=S_i$ on $F$ and $z_i=c$ elsewhere. The tangent line to the logarithm gives
+
+$$
+\sum_i w_i(\log x_i-\log z_i)
+\le \sum_i w_i (x_i-z_i)/z_i
+\le \left(T-\sum_i w_i z_i\right)/c \le 0.
+$$
+
+The middle step uses the nonnegative deviations on forced terms only. This proves an upper bound even if some omitted floor would also bind at the optimum. Taking $F$ empty always works for $c\ge T$. A negative outer coefficient would reverse the needed inequality and is rejected.
+
+## 423. A bound for the actual finite search
+
+The [native implementation](native/water.cpp) takes the finite supplied values in [the contract](WATER-LIVE.md). All conclusions below are conditional on binary64 round-to-nearest arithmetic, direct operations in program order and the stated checks. The build disables contraction. There is no assumption of a particular last bit in a library exponent, log, matrix product or query encoder used **before** this interface.
+
+Let $u=2^{-53}$ and $\gamma_j=ju/(1-ju)$. For $ju<1$, any product of up to $j$ relative factors $1+\delta$, $|\delta|\le u$, differs from one by at most $\gamma_j$. The lower estimate follows by multiplying out or Bernoulli's inequality. For the upper estimate use the geometric majorant of $(1+u)^j$. A sum of positive quantities with at most $j$ such factors on each path therefore has relative error at most $\gamma_j$. The positive sums here are normal, well inside the exponent limits. Small final coefficients could give subnormal products or sums. An additional absolute $2^{-1022}$ per such operation suffices and is absorbed by the strict margins below.
+
+1. For a direct mean, a partial mean or the aggregate $T$, each path from an input uses fewer than 66,000 operations, including the sum over at most 256 question terms, integer multiplication, the sum over at most 65,535 types and division. Hence $\gamma_{66000}<10^{-11}$. The count of occurrences is a positive exact integer. The weights on $2^{-40}$ units sum exactly to one and all remaining totals of these units are exactly representable.
+2. Set $\tau=2^{-28}$. Round the aggregate times $1+\tau$ and each computed partial mean times $1-\tau$. Denote these floating values $M_0$ and $S_i$. Then $T(1+\tau/2) < M_0 < T(1+2\tau)$ and every $0\le S_i\le x_i$. Only positive floors can be forced. Each such floor exceeds $2^{-65}$.
+3. Repeatedly subtract a rounded $w_i S_i$ from $M$ while forcing a floor. After any prefix the deviation from $M_0-\sum_F w_i S_i$ is at most $\gamma_{258}(M_0+\sum_F w_i S_i)<10^{-13}T$. This is an **absolute** sum of term errors, so close subtraction presents no difficulty. The prefix has $\sum_F w_i S_i\le T$. Inductively the residual stays above $T\tau/4$ and within $2T$, which also justifies normal intermediate subtraction. At least one weight is left, $m\ge2^{-40}$. Thus $c=\mathrm{fl}(\mathrm{fl}(M/m)(1+2^{-40}))$ satisfies the first requirement of section 422. If the smallest forced floor is below $c$, discard all constraints and use $M_0$ instead. The empty case uses the ordinary weighted mean bound. The chosen values are between $2^{-100}$ and $2^{100}$.
+4. For a log argument in this range, extract an exact power of two and reduce $x=2^e v$ with $0.75\le v<1.5$. For $z=(v-1)/(v+1)$, $|z|\le 1/5$. Use
+$$
+e\log2+2z\left(1+z^2/3+\dots+z^{14}/15\right).
+$$
+The discarded tail is at most $2(1/5)^{17}/(17(1-1/25))<1.61\cdot10^{-13}$. The binary64 constant for $\log2$ is within $10^{-15}$ by the same series through power 31 at $z=1/3$ and its geometric tail, checked with fractions in the [tests](tests/test_water_live.py). The subtraction $v-1$ is exact by binary scaling and alignment. The computed $z$ has at most two relative factors in its denominator and division together. In each monomial of the expanded Horner calculation, even counting reused factors every time, there are fewer than 80 elementary rounding factors. Coefficient rounding is included. The sum of absolute reduced terms is below $0.41$. The product by $e$ and the final addition contribute less than $2\cdot10^{-14}$ in absolute error, since $|e|\le100$. The complete error is below $10^{-12}$.
+5. The error in the logarithm of a direct positive mean from its relative perturbation is below $2\cdot10^{-11}$ by integrating $1/x$. The weighted reduction has at most 260 relative factors per path and absolute log sum at most 70. This contributes below $3\cdot10^{-12}$. Multiplication by $B\le1$ and addition of $|A|\le64$ add below $10^{-12}$. The absolute error of the direct value is **less than $\tau/2$**. For the bound, use the actual floating $S_i,c$ as the exact feasible quantities in section 422. There is no further mean error. The same absolute allowance covers the log reduction and final affine map.
+
+Adding $2^{-26}=4\tau$ to the computed bound, with its single final rounding error below $10^{-12}$, therefore puts it above both the real score and the direct floating score. Descending search stops only when the best unopened bound is below the floating eighth result minus $2\tau$. No unseen item can replace any current winner. Ties are evaluated and broken by address. The direct full scan and the live search use exactly the same scoring code on visited passages, so their ordered lists and floating scores agree. To claim the **real** top set as well, the program requires the eighth value to exceed the largest rejected direct value and highest remaining bound by $2\tau$ using a rounded comparison. For order, require this separation at each adjacent pair too. Rounding the comparison cannot consume the spare $\tau$. The extra test may decline to certify an actual equality. Agreement with the original deployed reader, relevance and the quality of an answer are separate empirical questions.
+
+## 424. A gradient for an entire passage, including all its words
+
+Let $D$ denote the finite set of document vectors for one paragraph and $h_D(x)=\max_{d\in D}x^\top d$. The [stronger reader](VERTICES.md) sums $m=32$ such responses. In this calculation divide by $m$. That common factor preserves ranks. The value comes from the same attention differential equation as section 1 of [the design](DESIGN.md) with logits $x^\top d$ and equal initial mass. The integral of the expected logit from zero to $t$, divided by $t$, is the log of the mean exponential divided by $t$. It lies between $h_D(x)-\log(|D|)/t$ and $h_D(x)$ for positive $t$. This follows by keeping a single largest exponential for the lower bound and replacing every term by the largest for the upper bound. In the limit the gradient with respect to the direction $x$ is the exposed vertex where the maximizer is unique. The identity follows locally from the strict inequalities defining that cell. At a tie all maximizers are valid subgradients, since each corresponding linear function agrees at $x$ and lies everywhere below $h_D$.
+
+Translate every vector by $-a$. The change in support is exactly $-x^\top a$. In particular, if $a$ is the average of the first and final vectors, the translated convex hull contains zero. Zero may be added as a vertex without changing any score. For any paired list of approximations $c_j$ to the translated vectors,
+
+$$
+\left|h_D(x)-x^\top a-\max(0,\max_j x^\top c_j)\right|
+\le \max_j |x^\top(d_j-a-c_j)|.
+$$
+
+Apply the maximum inequality in both directions after adjoining zero to both lists. A dropped token is covered by choosing its $c_j=0$. Repetitions may share a single $c_j$. This is a deterministic guarantee on a score, with no promise that a tight rank boundary survives. The sharper trajectory identity in [the plan](VERTICES.md) explains why simply following a vertex selected at one endpoint need not be accurate.
+
+## 425. When a gradient gives the best affine correction
+
+Fix a document and a compact vertex set $C$ containing zero. For any fixed multiplier $\lambda$, let $f(x)=h_D(x)-\lambda h_C(x)$. Write $X=m^{-1}\sum_i x_i$, $Y=m^{-1}\sum_i f(x_i)$ and $\mu=E[X]$. Seek the best correction $b+r^\top(X-\mu)$ in expected squared error. The normal equations are $b=E[Y]$ and $\operatorname{Cov}(X)r=\operatorname{Cov}(X,Y)$, by centering and differentiating the quadratic. These equations make no assumption about the directions besides finite second moments.
+
+Suppose the $m$ directions are jointly Gaussian, have identical nonsingular marginals and $\operatorname{Cov}(X)$ is invertible. They may be dependent. Then
+
+$$
+r=E[\nabla f(x_1)]=E[d^*(x_1)-\lambda c^*(x_1)].
+$$
+
+To see this, for any pair $x_i,x_j$ condition $x_i$ on $x_j$. Its centered conditional mean is $\operatorname{Cov}(x_i,x_j)\Sigma^{-1}(x_j-E[x_j])$ for marginal covariance $\Sigma$. This follows by subtracting that projection, which yields an uncorrelated Gaussian residual independent of $x_j$. Integration by parts with the marginal Gaussian density gives $E[(x_j-E[x_j])f(x_j)]=\Sigma E[\nabla f(x_j)]$. The function is Lipschitz and piecewise linear. Integration along each coordinate line cancels boundary values at the finitely many internal breaks. The Gaussian tails dominate the at-most-linear growth. Duplicate vertices can be merged, and the remaining ties have zero marginal probability. Summing over $i,j$ and dividing by $m^2$ proves the formula. Thus we can estimate the slope from two histograms of maximizing vertices.
+
+**The actual directions are normalized, dependent and position-specific.** The Gaussian argument motivates a prior and proves no optimality on these data. For example, with $m=1$, $x=-1$ with probability $3/4$ and $x=1$ otherwise, take $f(x)=\max(0,x)$. The exact linear slope is $1/2$ and the mean derivative is $1/4$. An empirical check can compare the gradient alone, ordinary ridge, the translated anchor and a fit that shrinks toward the gradient. For centered matrix $U$ of question means and response errors $y$, prior $p$ and positive penalty $\rho$, the latter has unique solution
+
+$$
+r=(U^\top U+\rho I)^{-1}(U^\top y+\rho p).
+$$
+
+It minimizes $\|y-Ur\|^2+\rho\|r-p\|^2$ by completing the square. A final subtraction of a common vector from all the slopes changes every document's score by the same amount at a given question. The same holds for subtracting a common intercept. This freedom can reduce rounding error without changing an exact ranking.
+
+## 426. A sparse read of a large field
+
+For passage $g$ and type $v$ allow $c_{gv}=c_v+\beta_{gv}e$. The stored incidence lists give which passages contain this type. Every passage has the origin and may have an extra marker vertex. For each query direction first find $s_v=x^\top c_v$ and $a=x^\top e$. An upper bound for **all** incidences of this type is $s_v+a\max_g\beta_{gv}$ when $a\ge 0$ and $s_v+a\min_g\beta_{gv}$ otherwise. The extrema may include zero as an extra element. With no displacement, use $s_v$ directly. If this bound is nonpositive, no listed passage needs an update. This holds for both signs of $a$. Initialize the maximum at zero and give zero the tie, followed by any positive marker and then by types in list order.
+
+Dropping every list with upper bound at most $\varepsilon\ge 0$ reduces each passage mean by between zero and $\varepsilon$. Each of its $m$ maxima already exceeds or equals zero, and each missed value is at most $\varepsilon$. With a nonnegative multiplier $\lambda_g$ and an unchanged affine correction the final decrease is at most $\lambda_g\varepsilon$. For instance, if every rejected paragraph's reduced score plus this allowance is strictly below the eighth retained lower score, the set is certified for the exact expression. Order needs the corresponding adjacent separations. Refining a subset of directions simply replaces $\varepsilon$ by the mean of their individual allowances including zeros. This statement concerns exact arithmetic.
+
+For the zero-threshold [native reduction](native/vertices.cpp) there is a separate finite-input observation. With bounded finite products and a fixed rounding rule, multiplication by a fixed scalar is monotone in the appropriate direction, and addition is monotone. Compare the upper bound and the individual displaced entries with the same operation order and no contraction. The zero-threshold skip then preserves the floating maximum on those supplied dot products as well. This does not certify the upstream matrix multiplication or the original pretrained model. Positive thresholds require a separate check for summation and affine rounding.
+
+## 427. The final possible mistake determines a stopping price
+
+The [multiple-cut experiment](LAST.md) fixes two complete numerical scores on a finite set. No assumption of calibration or linearity is involved here. Write $b_1\ge\cdots\ge b_G$ for the cheap scores in order and $f_j$ for the fine score of that address. Break ties in each ranking by address. Write $S_k$ for the first $k$ addresses under the fine scores and $r_k$ for the last cheap rank of those addresses. The first $m$ cheap addresses give the exact ordered fine top $k$ if and only if $m\ge r_k$. Necessity follows from missing an address. Sufficiency follows because a total order restricted to a set containing its initial segment keeps that segment intact.
+
+Consider any fixed scale $s>0$ and shift $\Delta$ known after an initial set of at most $k$ inspections. Write $T_m(k)$ for the $k$th largest fine score among the first $m$. Stop at the first $m\ge k$ with
+$$
+L_m(k)=((T_m(k)-b_{m+1})-\Delta)/s > t,
+$$
+and always stop at $G$. Appending items never decreases $T_m(k)$. Hence $L_m(k)$ is nondecreasing. All potential errors occur before $r_k$. If $r_k>k$, a premature stop occurs exactly when $L_{r_k-1}(k)>t$. At $r_k-1$ exactly $k-1$ global winners have appeared, so $T_{r_k-1}(k)$ also equals the largest score among the nonwinners in that prefix, including ties. Use $-\infty$ when $r_k=k$. For multiple cuts, take the largest of the critical prices. These are exact scalar descriptions of a failure event even though the number of potential tests is variable.
+
+The conclusion includes finite input arrays and finite prices if comparisons compute the same ordered subtractions and division on both sides, with ordinary monotone rounding, positive scale and no overflow or invalid numbers. Replacing the condition by an algebraically rearranged floating-point comparison is unnecessary. The same proof applies to a margin frozen at $T_k(k)$ or $b_k$. A fixed factor rule instead compares $m/k$ to its price and checks at least $k$. Its exact required factor for prices at least one is $r_k/k$.
+
+At any common $m$, increasing $k$ can only decrease the current $k$th largest observed value. Under the same shift, scale and price the stopping depth therefore cannot decrease with $k$. The same property holds for the two frozen thresholds and the fixed factor. Earlier observations can always be reused. Earlier **addresses** need not remain in the answer after a premature stop. Keeping them can displace an address the enlarged search would have found. Conversely, if every cut succeeds, appending the highest new addresses preserves the correct order at every cut by induction.
+
+## 428. Parallel work without changing a serial stop
+
+Suppose a serial reader has seen $m\ge k$ fine scores with decreasing order statistics $a_1,\ldots,a_k$. After $j<k$ additional reads the $k$th score is at most $a_{k-j}$, since at most $j$ new entries can be larger. A possible future in which every new score exceeds $a_1$ attains this bound for all $j$ at once. For $0\le j<\min(k,G-m)$, compare
+$$
+((a_{k-j}-b_{m+j+1})-\Delta)/s > t.
+$$
+This monotone predicate first holds at some $j_*$, or set $j_*=\min(k,G-m)$ if it never holds. No serial run can stop before $m+j_*$, whatever the missing values. If $j_*<k$ the future just described can stop there, including the forced final stop. With unconstrained scores the case $j_*=k$ can also be attained by taking the next $k$ values sufficiently large for a finite price. With bounded scores the grouping is still safe even if a larger group might be possible. It follows by induction that opening the $j_*$ items together leaves both the stopping depth and the ordered response unchanged. Binary search suffices to find this group. A shortcut of freezing the current threshold and purchasing all entries that might still beat it goes the other way. It gives an upper limit on the required reads and may spend too much.
+
+## 429. What the calibration and the work limit establish
+
+If $n$ joint critical prices and a new one are exchangeable, the new value's rank with independent random tie-breaking is uniform on $1,\ldots,n+1$. Taking calibration order statistic $\lceil(n+1)(1-\alpha)\rceil$ or infinity when necessary bounds the probability of exceeding it by $\alpha$. Equality is a successful tie because the live rule uses a strict stopping test. The result is **simultaneous over the specified cuts**. It is marginal over requests and concerns reproducing a numerical ranking. The book comparison does not assume that questions clustered by title are exchangeable with questions from a different title.
+
+For a fixed cut let the last ranks be $r_i$ on requests of sizes $G_i$. A universal depth $d\ge k$ costs $\sum_i\min(d,G_i)$ inspections and succeeds on $\sum_i 1\{r_i\le d\}$ requests. Only $k$ and observed last ranks are needed since other depths spend more without another success. A mixture independent of the request gives a convex combination of these cost and success pairs. The lower convex envelope at the adaptive method's observed number of successes is thus the least mean cost among all such mixtures in hindsight. The [calculation](src/last.py) removes dominated points with exact integer cross products and interpolates with rational weights. At most two depths are required. If the oracle is allowed to see the last rank on each request, the minimum cost to succeed on at least $a$ of $n$ is $nk$ plus the sum of the $a$ smallest $r_i-k$, by exchanging a more expensive success for a cheaper one. This remains a lower bound for any adaptive prefix reader without that information. Neither result assigns the same time to all reads. Different token counts and batch costs can reverse a ranking by number of inspections.
+
+
+## 430. Follow a simultaneous change of the two readers
+
+For one query position and a finite nonempty passage, set $q(t)=u+ta$ and $d_j(t)=v_j+t b_j$. Then $f(t)=\max_j q(t)^\top d_j(t)$ is the upper envelope of finitely many quadratics. Each pair of distinct polynomials intersects at most twice. Between their intersections the active polynomial is fixed, possibly with identical copies. The solution for the terminal score is
+
+$$
+f(1)=f(0)+\int_0^1\left(a^\top v_{j(t)}+u^\top b_{j(t)}+2t a^\top b_{j(t)}\right)\,dt .
+$$
+
+Indeed $f$ is continuous, piecewise differentiable with bounded derivative on this interval, and the sum of endpoint changes over the pieces telescopes. At a tie, only currently active polynomials can win in a sufficiently short right neighborhood, by continuity and finiteness. Their greatest derivative is the right derivative of $f$. A tie in the first derivatives can require a second-order comparison to determine the active polynomial. No identity in this argument says that the gradients of the two separate learning problems suffice for the simultaneous substitution. The cross term can remain.
+
+## 431. Separate the cost of switching a winning word from an error in value
+
+For a fixed opposite side, interpolate teacher scores $s$ to student scores $x$ along a line. Let $h(z)=\max_j z_j$ and fix a teacher maximizer $a$. The vector $e_a$ is a subgradient of $h$ at $s$, so
+
+$$
+B_a(x,s)=h(x)-h(s)-e_a^\top(x-s)=h(x)-x_a\ge0.
+$$
+
+It is zero if and only if $a$ is still a maximizer. In particular any positive penalty implies a different active face. If $a$ was unique and $x$ admits a tie at $a$, zero penalty does not guarantee identical tie breaking. Differentiating $h(s+t(x-s))$ on its linear pieces gives
+
+$$
+ B_a(x,s)=\int_0^1 \left((x-s)_{j(t)}-(x-s)_a\right)\,dt .
+$$
+
+Monotonicity of the slopes of a convex function makes the integrand nonnegative almost everywhere. In a region with a unique student winner $j$, the gradient of $B_a$ in score coordinates is $e_j-e_a$. With a fixed set of document vertices it is $d_j-d_a$ in the query vector. With the query fixed, the gradient over the document is zero except for $+q$ at $j$ and $-q$ at $a$ when they differ. Ordinary subgradients handle ties. These identities justify the loss in [the teaching study](TWINS-FIT.md).
+
+The decomposition $h(x)-h(s)=(x_a-s_a)+B_a(x,s)$ also presents two failure modes. If $s=(2,0)$ and $x=(1,2)$ the value error is zero and the penalty is one. If $x=(1,0)$ the value error is minus one and the penalty is zero. Matching values and gradients at sampled positions cannot recover the words or guarantee the response to an unobserved direction.
+
+## 432. Resolve the sign field on the question side
+
+Suppose an incidence $i$ has a population center $c_{v_i}$, scalar displacement $d_i$ along a unit vector $u$, amplitude $a_i$, and signs $\sigma_{ij}\in\{-1/2,1/2\}$ along learned axes $v_j$ with scales $s_j$. For any query matrix $Q$ with 32 rows its entire vector of responses is
+
+$$
+ Q c_{v_i}+d_i Q u+a_i\sum_{B} T_B(\sigma_{iB}),\qquad
+ T_B(r)=\sum_{j\in B}r_j s_j Q v_j .
+$$
+
+This follows by distributivity for any partition into blocks. For $b$ signs per block compute each table of size $32\cdot 2^b$ by adding and subtracting one projected coordinate at each doubling, starting with the zero vector. With $m$ signs, projection work apart, table preparation costs order $32(m/b)2^b$ and each incidence costs order $32m/b$. No stored context coefficient is discarded. Larger blocks reduce additions and increase table construction and memory. Different floating-point evaluation orders can still change the result. The [live reader](LAST-LIVE.md) checks both numerical drift and actual passage choices.
+
+## 433. Exact work levels for the partial support calculation
+
+Fix a passage, a direction and the finite numbers in [the rule](NEIGHBORS-MENU.md). Write $c_1\ge\ldots\ge c_n$ for the center scores in the stored tie order. The corrected scores $z_j$ may have **any** order. Let $H_0$ be the larger of zero and the marker, and $H_j=\max(H_{j-1},z_j)$. Use the following three integer keys for the next correction.
+
+$$
+ A_j = \lceil 2^{16}(H_{j-1}-c_j)_+\rceil,\quad
+ B_j = \lceil 2^{16}(\max(H_0,c_1)-c_j)_+\rceil,\quad
+ R_j=j .
+$$
+
+An empty passage has no keys. The first sequence cannot decrease because $H$ cannot decrease and $c$ cannot increase. The other two are also nondecreasing. All three methods therefore take a prefix, possibly empty. Each has a valid incremental implementation. The live key uses only the corrected scores **already read**. It never needs the current unopened correction for its stopping decision. For any one of the methods, at price $t$ the current contribution is $H_{q(t)}$ with $q(t)$ the last index of a key at most $t$, or zero if none. The contribution is nondecreasing, is no larger than $H_n$ and equals it once all keys are affordable. Promotion, subtraction and ceiling here denote the same finite operations used by both implementations. Under rounding to nearest without overflow, increasing a term cannot decrease a fixed-order sum. Divide by 32 and add the identical affine term for all levels of that passage. The resulting score $L_g(t)$ is bounded above by its full score $F_g$ even if the affine term is negative. Nothing in this argument requires an upper bound on a missing correction in terms of its center.
+
+The number of interaction pairs purchased is the sum of the 32 prefix lengths. A single set of signs is touched if *any* direction purchases the corresponding incidence. Sorting its minimum key over directions, once per incidence, therefore permits an exact count of distinct sign records for each threshold. This does not claim that a processor can fetch a single byte without fetching the rest of a cache line.
+
+## 434. Getting the right order with wrong scores
+
+Use lexicographic comparison of $(\mathrm{score},-\mathrm{address})$ with larger preferred, written $\succ$. Let $w_1,\ldots,w_G$ be the full ranking. For all $i\le k$ require membership in the initial cheap list of $m$ passages. In the first round suppose the lower bound for $w_i$ at $t_0$ beats the full score of $w_{b+1}$. Any later passage's lower bound is at most its own full score. Only $b-1$ other passages in the entire book can then come before $w_i$ on the first list. Thus all $k$ survive the restriction to the leading $b$. With one round no such test is needed.
+
+Now suppose the lower bound of $w_i$ at $t$ beats the full score of $w_{i+1}$ for every $i\le k$. Then it beats the lower bound of **every** later rival, including every later winner. Since all $k$ addresses survived, this proves their exact order and membership. For instance, true scores of 7, 5 and 1 can be recovered in order from lower scores of 6, 2 and 0, even though no score is exact. The inequalities suffice, but they are not necessary. It is possible to keep the true order when every score is equally underestimated.
+
+For a fixed winner and rival the test is monotone. Find the first affordable price by binary search. Let $T$ be the maximum final price required and $U$ the corresponding maximum first price required at this cut. For $t_0=\lfloor rt/8\rfloor$ with $r>0$, the minimum sufficient final price is
+
+$$
+ \max(T,\lceil 8U/r\rceil).
+$$
+
+Take infinity for a missing winner and the maximum across the three cuts. This is the calibrated quantity. It need not equal the lowest price at which the actual policy succeeds. For two increasing lower scores, one can rise first and temporarily reverse an initially correct ranking. Using the sufficient event avoids any assumption that observed success is monotone. The event also depends on the full ranking. It is a calibration and evaluation statistic, **not an online certificate**.
+
+## 435. Measuring reuse and pricing a fixed alternative
+
+Within one policy all cuts use the same two prices. The initial candidate sets are nested. The second shortlists can differ. At the end of a succession of cuts a passage in the largest initial set has paid either the first price or, if it was promoted at least once, the final price. For that passage and direction all paid prefixes are nested, so their union is the longest. This gives exact cumulative counts for both interaction pairs and distinct sign records. It does not force any ranking to retain earlier passages. Preserving previous text is a separate change to the result.
+
+For a whole-passage prefix of length $m$, let $n_{ij}$ be the number of incidence records in the passage with cheap rank $j$ on request $i$. Use zero beyond the last passage. Work over all requests is $32\sum_{j\le m}\sum_i n_{ij}$. The count of exact successes increases only at an observed last-winner rank. All work is nonnegative, so it suffices to keep the minimal legal depth and these change points. Any query-independent lottery over those points and a finite collection of partial plans has expected success and cost in their convex hull. Conversely, every point in that hull is attained in expectation by such a lottery. Discard points dominated by cheaper choices with at least as many successes. Interpolate on the lower boundary using integer totals and rational proportions to find the least cost at or above the observed target. The [calculation](src/neighbor_grade.py) is exact for that finite comparison family. It cannot certify optimality over arbitrary learned allocation rules.
+
+## 436. A change of coordinates that preserves every source address
+
+Let the vector of a word be $x$ and a question direction be $q$, both on the unit sphere. For fixed $h$ in a new orthogonal space embed **every** direction and word by $F(x)=(x,h)/\sqrt{1+\|h\|^2}$. Then
+
+$$
+ 1-F(q)^\top F(x)=\frac{1-q^\top x}{1+\|h\|^2}.
+$$
+
+The same positive factor can be taken outside each minimum over a passage and outside any weighted sum of these minima. Every tie, winning word and passage order is unchanged, with a fixed tie-breaking rule. The derivative of the angular distance in each original tangent direction has the same positive factor. The same holds for a sum of passage minima away from switching faces, and for each one-sided directional derivative at a switch. For an exponential attention law on the sphere one would also need to multiply inverse temperature by $1+\|h\|^2$ to keep probabilities unchanged. Normalization of each input **before** lifting matters. A vector-valued answer read from changed values would still require an inverse transformation.
+
+Suppose a quantizer uses the sixth largest absolute coordinate to determine its step and $h$ contains six copies of $a>0$ and zeros elsewhere. As long as at most five original coordinates exceed $a$ in magnitude, the sixth absolute coordinate on the enlarged sphere equals $a/\sqrt{1+6a^2}$. Hence the effective step on the original coordinates is $s=a/S$ for an integer limit $S$, the same for every vector satisfying this condition. The last coordinates then add the constant $6S^2$ to every integer dot product. If an algorithm accepts an explicit common scale, no new coordinates need be stored or multiplied. With $a=3/8$ even a unit vector can have six or seven coordinates above the threshold. Count those exceptions. Also count any vectors with **one** excess, since a fixed step alone cannot prevent clipping.
+
+## 437. An exact matching word can lose with no clipping
+
+Consider a 96-dimensional unit vector $q$ with six entries $8/\sqrt{474}$ and ninety entries $1/\sqrt{474}$. The first passage contains $q$ itself and $y=\mathbf 1/\sqrt{96}$. The second contains $0.8q+0.6z$ where $z$ vanishes on the first six coordinates and alternates $-1/\sqrt{90}$ and $1/\sqrt{90}$ on the others. Then $z^\top q=0$ and the three cosines with $q$ are
+
+$$
+ 1,\qquad \frac{138}{\sqrt{474\cdot96}}\simeq0.64693,\qquad0.8.
+$$
+
+A separate sixth-coordinate scale per word maps the first six coordinates of the query to $S$ and the others to $r=\mathrm{round}(S/8)$. The exact matching word maps to the same integers. All coordinates of $y$ map to $S$. No coordinate of these three vectors is clipped. In the first passage the exact matching word earns integer dot product $6S^2+90r^2$, and the other word earns $6S^2+90rS$. The latter is strictly larger for $0<r<S$, even for arbitrarily large $S$. Refining just this winner gives $0.64693$ to the first passage and $0.8$ to the second. Increasing the integer width cannot correct the missing scale factors.
+
+Concatenate 32 identical queries and use 14 extra distractors at $-q$ to exercise the [released implementation](GAUGE.md). The [observed answer](results/gauge_example.csv) reversed the two passages. The same-width change from five to six added coordinates at fixed $\|h\|^2$ reversed them back. The measured cosines after undoing the affine map are within $10^{-6}$ of the calculation. The witness identifies a failure mechanism independently of any adaptive elimination. It does not characterize the frequency of the mechanism on books.
+
+## 438. When rounding cannot change a choice
+
+Write $\widehat v$ for the dequantized approximation to unit vector $v$. With common step $s$ and no clipping, $\|v-\widehat v\|_2\le\sqrt d\,s/2$. For clipping at $a$ the additional term $\|(|v|-a)_+\|_2$ suffices by the triangle inequality. If actual or upper errors for question and word are $e_q,e_x$, expanding the product and using Cauchy–Schwarz gives
+
+$$
+ |q^\top x-\widehat q^\top \widehat x|\le e_q+e_x+e_qe_x.
+$$
+
+If all such bounds are at most $E$, a true lead greater than $2E$ guarantees the same winner. The refined value of the winning word lies between the true maximum and that maximum minus $2E$, since the rounded winner beat the rounded true winner. For the unweighted average over directions one may average these one-sided errors. Gaps are sufficient conditions. A failure to clear a bound does not imply a changed answer. Additional error terms would be needed to certify an actual implementation's normalization and accumulation.
+
+For each reference address in a top list record whether it occurs in the packed full list and in the adaptive list. The four counts are common entries $c$, remaining misses $m$, dropped entries $d$ and rescued entries $r$. The change in overlap due to adaptive selection is exactly $(r-d)/K$ and $c+m+d+r=K$. Even elimination can improve agreement with an external authority when the packed full method has errors. Overlap with the packed authority alone cannot reveal this effect.

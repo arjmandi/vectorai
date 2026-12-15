@@ -14,8 +14,10 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 |---|---|
 | How to encode a book and a new question | [The five design questions](DESIGN.md), [preserving attention responses](evidence/TANGENTS.md) and [what a second model draws](evidence/BRUSH.md) |
 | Can we query a compact record after discarding the book's original vectors? | [What the derivative learns](evidence/RAYS.md), [locating a paragraph](evidence/BEARINGS.md), [the first compact reader](evidence/COMPASS.md), [rare words](evidence/CARRIERS.md) and [matching the available precision](evidence/WIDTHS.md) |
-| How to zoom on a claim | [Linked excerpts in novels](evidence/WINDOWS.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
-| What can be reused after a question changes | [A change of meaning](evidence/INTENT.md), [when an answer is missing](evidence/ABSENCE.md) and [what happens when one sentence is removed](evidence/OCCLUSION.md) |
+| Does it work on larger books? | [Measuring 16 editions of 15 works](evidence/SHELVES.md), [proving when it is safe to skip a passage](evidence/WATER.md) and [starting from a stronger reader](evidence/VERTICES.md) |
+| How much detail must a new question open? | [The last necessary passage](evidence/LAST.md), [opening individual word matches](evidence/NEIGHBORS.md), [measuring whole requests](LAST-CLOCK.md) and [teaching two smaller encoders](evidence/TWINS.md) |
+| How to zoom on a claim | [Linked excerpts in novels](evidence/SCROLL.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
+| What can be reused after a question changes | [A change of meaning](evidence/INTENT.md), [when an answer is missing](evidence/ABSENCE.md), [what six layers can learn](evidence/HALF.md) and [what happens when one sentence is removed](evidence/OCCLUSION.md) |
 | Whether cheaper computation holds up against alternatives | [End-to-end search](evidence/SURVEY.md), [a direct integration comparison](evidence/HARMONIC.md) and [the effect on citations](evidence/CONTEXT.md) |
 | How to put a manuscript in the reader | [Local guide](CATALOG.md), [source-only writer results](evidence/PORTABLE.md) and [installation](REPRODUCE.md) |
 

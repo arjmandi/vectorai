@@ -1,0 +1,28 @@
+# Can we open one word in a passage and skip the ones beside it?
+
+**15 December 2026.** The [last-winner bound](evidence/LAST.md) rules out a twofold reduction at 32 for one specific success rate and a fixed order of whole passages. Even an oracle was limited to 1.97×. Here we change the unit of work. Keep the same question and the same two book records. We will skip **individual pairs of question words and document words**, and refine a second shortlist that need not be a prefix of the first.
+
+The twenty editions and the full fine rankings are familiar. The new rules have been explored on the eight development titles. Freeze them before opening any new test traces. This is a follow-up experiment. Success on these books does not give a new-population guarantee.
+
+## Fine information that we can leave unread
+
+The twelve-byte record has a center for each word type. Each occurrence in a paragraph can have an adjustment stored as signs, amplitude and displacement. We get a cheap dot product $c_j$ for each type in a given question direction. Reading that occurrence's detail gives its true fine value $z_j$ in that direction. There is also a known lower value $h$ from the origin and the marker. In this experiment we can pay for one position of the query at a time. Its unit of work is looking up the signed correction of **one incidence and one direction**. Several positions can ask for the same stored signs. This makes it essential to count both interactions and distinct incidences touched.
+
+Sort incidences by decreasing $c_j$ with stable local ties. As we go, keep the best actual value $H$, starting with $h$. Stop as soon as $H-c_j>t$. The critical price of an edge is the positive part of the best value before it minus its own cheap score. These prices cannot decrease. Treat an infinite price as a full read. Averaging the partial maxima and adding the same affine correction gives a lower bound $L_g(t)$ on the true score $F_g$ of passage $g$. If the price increases, the lower bound cannot decrease. An underestimated next candidate may be skipped. Calibration handles that risk. No assertion that a lexical score is a true upper bound is needed.
+
+## A sufficient event for all three lists
+
+Write $w_i$ for the true fine winner at rank $i$, and use the smallest address to break ties throughout. The intended cuts are three, eight and 32. For each cut $k$, start with $m$ passages according to the three-byte word record. The sizes are 22, 58 and 234, the 1% factor fitted in [the previous study](results/last_prices.csv). Compute $L(t_0)$ on those candidates. Refine the best $b$ according to those lower bounds to $L(t)$. Return the first $k$ of that second list. A true winner must have entered the first $m$. Under that condition the following two tests suffice for exact recovery.
+
+1. For all $i\le k$, the coarse lower bound $L_{w_i}(t_0)$ must outrank **the true score of the passage at rank $b+1$**. At most $b-1$ other candidates could then outrank that lower bound in the first round.
+2. For every $i\le k$, $L_{w_i}(t)$ must outrank **the true score of the next passage $w_{i+1}$**. Every later competitor's lower bound is at most that competitor's true value. This proves the ordered list, even if the fine scores of the listed passages are still inexact.
+
+With $t_0$ nondecreasing in $t$, each of these tests is monotone. The actual success of the partial reader need not be monotone. A candidate can benefit before a better one does. Fit the sufficient event, then measure the actual result separately. Use one critical price per question, the maximum across the three cuts. The unknown true scores enter only when calibrating or grading the rule. For new requests the reader uses only the detail it has purchased.
+
+## Comparisons
+
+Calibrate on 749 development requests. Compare the dynamic rule with a fixed number of slots per question position and with a fixed band around the highest cheap score, including the marker. These controls can also use two rounds and the same second-stage quota. Include a one-round version of each. Compare with opening full passages from the initial cheap order, both at the fitted factor and against an optimistic fixed mixture at the observed success of each cut. A bounds-only gain against an exhaustive scan does not count as a breakthrough.
+
+Report exact agreement separately at each cut and jointly, compared with scoring **all** paragraphs with the finite full fine reader. Compare complete support and at least one source against the actual labels. Account for changes to previous views as detail grows. For visited passages, give projections examined, context lookups, distinct incidences with signs fetched, complete memory and real clock time. Any reduction in expensive interactions will be called exactly that. A faster service must pay for projections, both shortlists, table construction, partial corrections, ordering, the neural encoder and returning the selected passages.
+
+Use a 95% joint success target. Seek twofold savings against both whole-passage controls and the strongest fixed allocation of the same type of **partial** work. A separate freeze will specify the exact menu, selection, comparison intervals and verification. Prior designs include [SiftMax](https://arxiv.org/abs/2612.00706), [PLAID](https://arxiv.org/abs/2205.09707), [sparse candidate learning](https://arxiv.org/abs/2404.13950) and [conformal control for two-stage retrieval](https://ijcai.org/proceedings/2025/1012). The experimental question is whether a lower bound needs to be accurate only enough to separate neighboring **passages**.

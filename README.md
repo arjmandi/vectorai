@@ -18,9 +18,13 @@ The [third study](zoom/README.md) tests these goals separately. The [evaluation 
 
 ## What works today
 
-The strongest design is a reader that **keeps the original words, links the evidence and lets each excerpt expand**. On [19 novels](zoom/evidence/WINDOWS.md), at 4,096 words the reader showed every required paragraph for 54.27% of questions averaged across books. Even a single continuous excerpt selected with the answer key could reach only 33.25%. Finding all four sources of a complex question remains difficult.
+The strongest design is a reader that **keeps the original words, links the evidence and lets each excerpt expand**. On [19 novels](zoom/evidence/SCROLL.md), at 4,096 words the reader showed every required paragraph for 54.27% of questions averaged across books. Even a single continuous excerpt selected with the answer key could reach only 33.25%. Finding all four sources of a complex question remains difficult.
 
 On [10,000 distinct requests](zoom/evidence/SURVEY.md), paying for more work only when needed cut one run from 283.82 to 93.21 seconds including setup. The closest simpler alternative took 94.51 seconds. The stronger goal of halving cost against the cheapest competitive alternative remains open.
+
+Across [16 editions of 15 novels](zoom/evidence/SHELVES.md), a 41.54 MB retrieval memory replaced 4.40 GB of document vectors for one scoring rule. The compact and original readers found all required evidence in eight passages 452 and 451 times respectively on 1,547 questions. A stronger trained reader found it 547 times. The [adaptive search](zoom/evidence/WATER.md) reproduced every compact top eight while fully scoring fewer than one in a hundred contextual candidates. Exact quotation still needs the source.
+
+For [a stronger retrieval model](zoom/evidence/VERTICES.md), the twelve-byte reader used 70.87 MB and recovered 81.39% of the original top eight. It found complete evidence on 615 of 1,953 questions, versus 626 originally. After finding a [limit on stopping early](zoom/evidence/LAST.md), we let the reader [open individual word matches](zoom/evidence/NEIGHBORS.md). It then matched the fine memory's three ordered lists together 97.08% of the time. A less expensive numerical search can still reproduce a bad answer.
 
 The [attention experiment](zoom/evidence/TANGENTS.md) gives a separate reason to study differential equations. Teaching a compact model how a response changes improved how well it preserved the differences between two books. Refining the numerical mesh alone soon stopped helping. [Compile a book locally](zoom/CATALOG.md) to try an approach that also preserves exact source addresses.
 

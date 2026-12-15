@@ -21,6 +21,8 @@ TORCH_AT_IMPORT = frozenset(
         "rates_view",
         "recall",
         "second",
+        "twins_fit",
+        "twins_read",
     )
 )
 

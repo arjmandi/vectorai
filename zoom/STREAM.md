@@ -1,0 +1,28 @@
+# Can we make exact passage selection pay for the rest of the question?
+
+[Original search](WATER.md) · [Finite search](WATER-LIVE.md) · [Limits of the compressed record](evidence/WIDTHS.md)
+
+**15 December.** We have timings from exploratory calls to the scanner, the three upper bounds and matrix multiplication on the four familiar titles and two larger ones (25 and 30). On one core, the most selective method often took longer than the loosest bound. Creating the type table for each question sometimes took longer than the entire search. The pilot titles retain their earlier role for deciding variants. This is a systems test on known books.
+
+## One contract per comparison
+
+Start with the exact finite score and the binary64 arithmetic of [the live reader](WATER-LIVE.md). For each query compute all type matches, the IDF weights, the scale and the offset. Return eight addresses and eight scores in order. The finite inputs and tie rule are identical for the following competitors.
+
+- Scan every passage. In addition to paragraph order, try transposing the loop to reuse a single query row and try packing a small block of independent directions into a contiguous vector. The order of additions within each individual result must stay fixed.
+- Compute one weighted mean per passage and bound its log response, as in the original zero-posting rule. Include the one- and four-posting versions. Always report the four-type comparison fixed before the large audit.
+- Use two or four partial means over **disjoint groups of question terms**. Each type carries a short vector of sums. A single traversal of counts recovers the group totals. Take a log bound in each group and combine them. Compare position stripes with concentrating large question weights in separate groups. Use the same conservative guard as before. If fewer terms than groups are present, leave unused groups empty.
+- Try a small first batch of the best upper bounds followed by a linear pass against the actual threshold. This avoids heap construction at the cost of opening some unnecessary passages. Every skipped candidate must still have a valid reason. The first batch need not include all winners.
+
+We will test alternative preparations and lower precision separately. They do not inherit agreement with this score. No answer label can help choose an implementation. Retain the fastest full scan and adaptive method by total time over the pilot titles and disclose all tested variants, the choice and the degree of activity. Use the direct full evaluation, the four-type method and the chosen shortcuts on every larger title. Require bitwise agreement in all eight finite scores and exact address order. Include all instances even if several scores are tied.
+
+## Why the groups work
+
+Let $p$ be any partition of question rows, $m_c=\sum_{i\in c}w_i$ and $t_c=\sum_{i\in c} w_i x_i$. The sum $T=\sum_c t_c$ is positive. Concavity bounds the true log sum by $\sum_{c:m_c>0} m_c\log(t_c/m_c)$. As a partition is refined this upper bound decreases to the exact response. In fact its difference from the one-group bound $\log T$ is the **negative** of the divergence $\sum_c m_c\log(m_c/(t_c/T))$. This directly measures the tightening from observing how far the match mass is concentrated in one part of the question. It supplies adaptive computation at an unchanged semantic target. A question with more terms does not require the reader to approximate all their products with passage words individually.
+
+The numerical guard follows [the proof](THEORY.md#423-a-bound-for-the-actual-finite-search). For each nonempty group the unnormalized total has relative error below $10^{-11}$. The exact group mass is a positive multiple of $2^{-40}$. Inflating each total by $1+2^{-28}$ before dividing is conservative. The exact mean is in the range of its kernel entries. With inflation the rounded ratios lie strictly inside the certified logarithm range. A weighted sum of up to four terms is covered by the same error budget. Pad by $2^{-26}$ as before. An initial batch or a later sequential pass can discard any passage strictly below the current eighth score less $2\cdot 2^{-28}$. The eighth score cannot decline with new observations. Ranking the retained scores and comparing the largest possible outside score gives the same order and the same type of real-score certificate.
+
+## Timing scope
+
+Use the single-thread CPU setup and real individual queries. Charge the matrix validation to each implementation. Include the blocked transposition inside the direct control's timer. Construct one index per title, paying for the exposed arrays and counts and disclosing the temporary working space. Use the same questions in both contextual and table-only modes. A query never needs to know which passages the full search returned. Randomize method order within questions and run the entire pilot twice, changing question order. Use the sum of the two measured times for each competitor to choose one fixed direct and one fixed adaptive implementation across both query representations. Break ties in lexical order of method identifier. After that choice, lock the set and reporting details for a separate larger service comparison.
+
+A reader asking for the same passage score can benefit from these changes even when this score loses to another retrieval rule. A twofold reduction in the time to select eight passages is one target. A twofold reduction measured from raw questions against a competitive-quality system, with model and indexing costs included, is the harder goal. Any claim of that second gain requires the second experiment.

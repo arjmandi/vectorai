@@ -44,6 +44,33 @@ We [gave every WordPiece eight different contexts](evidence/CARRIERS.md) in othe
 
 The [size-aware fit](evidence/WIDTHS.md) chose four bits per coordinate, keeping 160 to 232 coordinates per paragraph in place of 40 to 56. It also corrected the mean error after rounding. At **15.75× less storage than the four V arrays**, including the shared table, the reader reached **13.75% error and 80.70% address retention**. Both met their point targets. The two readers each completed 140 questions. Six gained complete evidence and six lost it. The adjusted interval of −2.22 to +2.22 points does not yet rule out a loss greater than a point.
 
+
+## Does this transfer to much longer novels?
+
+Across [16 editions of 15 works](evidence/SHELVES.md), the compact records plus shared dictionary used **41.54 MB** in place of **4.40 GB** of document vectors. Source text and the common question encoder are separate. At three bytes per retained position for each book, the reader had 13.68% centered error and kept 80.23% of the first eight addresses. The adjusted lower limit for retention was 79.35%.
+
+The original found complete evidence on 451 of 1,547 requests, the compact reader on 452 and a trained reranker on **547**. Fourteen requests gained all the evidence and thirteen lost it. With the two editions of the same story grouped, the adjusted interval for the difference between the compact and original readers was −1.06 to +0.81 points. That misses the one-point tolerance. On the 404 questions needing four sources the compact rule found all four just once. The [next test](evidence/VERTICES.md) used the stronger late-interaction model as the reference.
+
+## Can we safely skip most of the full passage calculations?
+
+[On the four earlier books](evidence/WATER.md), a weighted mean and four strong matches per question term reduced the number of fully scored candidate passages from 886,946 to **12,165**. The answers matched an exhaustive scan on all 406 contextual questions. We still had to inspect a small record for every paragraph. After optimizing the full scan too, the most selective method was 1.17× faster in a pilot covering two question representations. A looser test was 1.60× faster. Counting vocabulary lookup and correction reduced that advantage to **1.07×**. The pilot used saved query vectors or codes. The [raw-question test](STREAM-CLOCK.md) includes tokenization and the encoder.
+
+On [the larger volumes](evidence/WATER.md#does-the-numerical-result-transfer-to-16-larger-editions) the same method fully opened **57,563 of 8,325,122** contextual passage candidates. All 3,094 searches across both input modes matched the exhaustive top eight in order. A bound for the underlying real expression on the finite inputs certified all 3,094 sets and 3,090 orders. This is a guarantee about the compact function. It still missed necessary evidence.
+
+## Can we preserve the stronger model and spend less at high resolution?
+
+[With a stronger token model](evidence/VERTICES.md), increasing the book record from three to twelve bytes per position raised top-eight retention from **71.70% to 81.39%**. The latter record occupied 70.87 MB, against 1,038.97 MB for half-precision document vectors. It met both numerical goals even after adjusting for uncertainty across works. Complete evidence at eight fell from 626 to 615 of 1,953. The adjusted lower limit for this difference on new works was −1.51 points. At three bytes, using derivatives instead of just equally many observed scores gained 1.37 points of overlap averaged by work. Each method found exactly 579 complete sets. The reference itself solved just one of 509 four-source questions at eight.
+
+[Opening the finer memory on demand](evidence/LAST.md) recovered the exact lists of three, eight and 32 together on **1,855 of 1,953** questions. For eight, the reader opened an average of 42.76 passages in full. An optimized fixed mixture could match its success at 35.45. At 32 even knowledge of the last winner could save at most a factor of 1.97 under this particular ordering and success level. We need to change the order, skip over candidates or inspect parts of a passage.
+
+## What happens if we can inspect just one word match?
+
+[Buying corrections separately](evidence/NEIGHBORS.md) recovered the exact lists at three, eight and 32 together on **1,896 of 1,953** questions. All 17,577 checks of the live rules against the offline trace agreed. At eight the new method made 21,463 detailed comparisons, 7.62 times fewer than a matched mixture of whole-passage searches. The fitted rule based only on cheap scores made 27,015 and got more joint lists right. Both preserved the same complete-evidence count at eight, including **zero of 509** four-source requests. A fast approximate search can be adequate for an inadequate ranking.
+
+## Can we replace the model doing the reading?
+
+[Replacing both book and question encoders](evidence/TWINS.md) reduced their stored weights, tables and tokenizer to 13.99 MB from 134.32 MB. The fully replaced reader returned complete support in eight on 596 requests. It gained 41 and lost 71 compared with its teacher. The original book vectors were absent from the reader but its own passage vectors were just as large. On the [unseen-relationship task](evidence/HALF.md), teaching a six-layer quote reader to predict whole sets gained 2.88 F1 points versus fitting directly on labels. The six-layer reader still scored 58.26 versus 66.06 for its twelve-layer teacher.
+
 ## Three goals and what the numbers mean
 
 | Goal | Best supported result | Remaining obstacle |
