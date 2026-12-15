@@ -1,0 +1,17 @@
+# An optimal reveal at every point of a reading session
+
+One reason the original field could lose is that an abstract, a short account and a complete account reward different words. A single importance ranking can keep its own choices consistent and still make the wrong promise at the first view. The [first-position study](FIRST.md) estimates two different kinds of evidence. We need a way to reconcile them continuously.
+
+## Scientific target
+
+Allow the predicted value of a word and of a neighboring pair to change with the reader's level $t$ in $[0,1]$. Each coefficient is affine between supplied knots, with no monotonicity assumption. Price every displayed word and every separate excerpt. Each word must have a unique release time $r_i$ and remain visible thereafter. Impose neighboring implications, for example to retain a qualification with a sentence fragment. Maximize the integral of predicted net utility over the whole reading session. A fixed price at each moment is part of the task. This formulation does not maximize real human satisfaction and does not enforce a separate hard word cap at every $t$. Report the cost and actual quality of mapping it back to word caps.
+
+Establish the continuous optimum for this model using piecewise quadratic dynamic programming. Compare a grid at identical knots, its convergence under refinement, a direct independent optimizer allowed to retract words, a single price law using the same evidence at all levels, and a sequential policy. Compute the integrated cost of irrevocability separately from the numerical error. Include monotone cases where neither the more general solver nor a fine mesh is necessary. Validate the calculation by exhaustive enumeration of small discrete and continuous instances.
+
+[Total variation on a tree](https://arxiv.org/abs/1502.07770) studies continuous-valued dynamic programming, including nonconvex data terms. [Parametric maximum flow](https://cs.uwaterloo.ca/~yboykov/Papers/iccv07_par_maxflow.pdf) is a relevant comparison when a parameter orders cuts. The contribution sought here is a workable formulation and comparison on ordered source addresses with changing rewards, fixed implications and a direct error bound. No claim of priority for general dynamic programming, threshold sets or parametric optimization is intended.
+
+## Architecture and tests
+
+Use frozen word estimates from the earlier study and the new development-selected readers when ready. Treat the two short-task word budgets as panel observations. The main time experiment uses the graph predictor already present on disk, without choosing it based on future work. Use initialization and completion knots at which none or all words are preferred. Between them include a headline stage and a short-account stage. Preserve nested views for arbitrary intermediate levels. Count the number of visible runs, word budgets and retention, alongside ordinary and paired held-out overlap. Distinguish exact words from generated titles.
+
+For numerical evaluation use whole accounts, including those without an evaluation target. Report representative grid sizes, error against the continuous solution, the effect of obligations, the gap to independent re-selection, and run time of the *optimizer alone* from the same frozen inputs. Report speed against a coarse grid too. Examine small, very large and adversarial examples. An exact continuous optimum can still give lower target overlap. A cheaper deployment must count the full encoder and all additional work separately.

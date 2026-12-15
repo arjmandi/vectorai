@@ -1,0 +1,237 @@
+{
+  "plan": {
+    "adaptive_exact": "full_0_16_0_stop",
+    "adaptive_one": "adaptive_0.08_16_0_stop",
+    "adaptive_primary": "adaptive_0.04_16_0_stop",
+    "all_exact": "optimal_0.04_16_0.5_stop",
+    "all_one": "one_0.175_16_0.5_stop",
+    "all_primary": "flat_0.04_16_0_stop",
+    "batch_exact": "full_0_16_0_stop",
+    "batch_one": "batch_0.06_16_0_stop",
+    "batch_primary": "batch_0.02_16_0_stop",
+    "confidence_exact": "gap_4_16_0_stop",
+    "confidence_one": "gap_2_16_0_stop",
+    "confidence_primary": "gap_2.5_16_0_stop",
+    "direct_exact": "gap_4_16_0_stop",
+    "direct_one": "independent_0.08_16_0_stop",
+    "direct_primary": "independent_0.02_16_0_stop",
+    "exact_teacher_exact": "optimal_0.04_16_0_stop",
+    "exact_teacher_one": "optimal_0.225_16_0_stop",
+    "exact_teacher_primary": "optimal_0.15_16_0_stop",
+    "flat_exact": "full_0_16_0_stop",
+    "flat_one": "flat_0.08_16_0_stop",
+    "flat_primary": "flat_0.04_16_0_stop",
+    "full": "full_0_16_0_stop",
+    "independent_exact": "full_0_16_0_stop",
+    "independent_one": "independent_0.08_16_0_stop",
+    "independent_primary": "independent_0.02_16_0_stop",
+    "independent_teacher_exact": "prob_0.08_16_0_raw",
+    "independent_teacher_one": "prob_0.225_16_0_stop",
+    "independent_teacher_primary": "prob_0.15_16_0_stop",
+    "like_teacher_exact": "optimal_0.04_16_0.5_stop",
+    "like_teacher_one": "optimal_0.225_16_0_stop",
+    "like_teacher_primary": "optimal_0.125_16_0.5_stop",
+    "next_exact": "full_0_16_0_stop",
+    "next_one": "next_0.08_16_0_stop",
+    "next_primary": "next_0.005_16_0_stop",
+    "one_teacher_exact": "one_0.01_16_0.5_stop",
+    "one_teacher_one": "one_0.175_16_0.5_stop",
+    "one_teacher_primary": "one_0.125_16_0_stop",
+    "prior": "prior_0_16_0_stop",
+    "reward_exact": "full_0_16_0_stop",
+    "reward_one": "flat_0.08_16_0_stop",
+    "reward_primary": "flat_0.04_16_0_stop",
+    "stop": "stop_0_16_0_stop"
+  },
+  "policies": {
+    "adaptive_0.04_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "adaptive",
+      "partial": 0.0,
+      "price": 0.04
+    },
+    "adaptive_0.08_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "adaptive",
+      "partial": 0.0,
+      "price": 0.08
+    },
+    "batch_0.02_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "batch",
+      "partial": 0.0,
+      "price": 0.02
+    },
+    "batch_0.06_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "batch",
+      "partial": 0.0,
+      "price": 0.06
+    },
+    "flat_0.04_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "flat",
+      "partial": 0.0,
+      "price": 0.04
+    },
+    "flat_0.08_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "flat",
+      "partial": 0.0,
+      "price": 0.08
+    },
+    "full_0_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "full",
+      "partial": 0.0,
+      "price": 0.0
+    },
+    "gap_2.5_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "gap",
+      "partial": 0.0,
+      "price": 2.5
+    },
+    "gap_2_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "gap",
+      "partial": 0.0,
+      "price": 2.0
+    },
+    "gap_4_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "gap",
+      "partial": 0.0,
+      "price": 4.0
+    },
+    "independent_0.02_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "independent",
+      "partial": 0.0,
+      "price": 0.02
+    },
+    "independent_0.08_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "independent",
+      "partial": 0.0,
+      "price": 0.08
+    },
+    "next_0.005_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "next",
+      "partial": 0.0,
+      "price": 0.005
+    },
+    "next_0.08_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "next",
+      "partial": 0.0,
+      "price": 0.08
+    },
+    "one_0.01_16_0.5_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "one",
+      "partial": 0.5,
+      "price": 0.01
+    },
+    "one_0.125_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "one",
+      "partial": 0.0,
+      "price": 0.125
+    },
+    "one_0.175_16_0.5_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "one",
+      "partial": 0.5,
+      "price": 0.175
+    },
+    "optimal_0.04_16_0.5_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "optimal",
+      "partial": 0.5,
+      "price": 0.04
+    },
+    "optimal_0.04_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "optimal",
+      "partial": 0.0,
+      "price": 0.04
+    },
+    "optimal_0.125_16_0.5_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "optimal",
+      "partial": 0.5,
+      "price": 0.125
+    },
+    "optimal_0.15_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "optimal",
+      "partial": 0.0,
+      "price": 0.15
+    },
+    "optimal_0.225_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "optimal",
+      "partial": 0.0,
+      "price": 0.225
+    },
+    "prior_0_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "prior",
+      "partial": 0.0,
+      "price": 0.0
+    },
+    "prob_0.08_16_0_raw": {
+      "bins": 16,
+      "end": "raw",
+      "method": "prob",
+      "partial": 0.0,
+      "price": 0.08
+    },
+    "prob_0.15_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "prob",
+      "partial": 0.0,
+      "price": 0.15
+    },
+    "prob_0.225_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "prob",
+      "partial": 0.0,
+      "price": 0.225
+    },
+    "stop_0_16_0_stop": {
+      "bins": 16,
+      "end": "stop",
+      "method": "stop",
+      "partial": 0.0,
+      "price": 0.0
+    }
+  }
+}

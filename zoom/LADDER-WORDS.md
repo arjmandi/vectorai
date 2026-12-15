@@ -1,0 +1,13 @@
+# Localizing evidence inside sentences
+
+Before training, use at most 48 whole sentence intervals per paper as candidates for finer reading. Start from the earlier **local** salience heads on all available sentences, with the frozen source title. Add both source ends and any identified early list. Rotate through the three predicted purposes and keep the original source order. No later estimator can add a sentence outside the recorded proposal. Keep that information bottleneck visible.
+
+## Signals
+
+- The cheap record contains sentence rank, layout, word position, shape, repetition, title overlap, and predicted relevance at all levels. Train only on the two 2024 ranking panels. The sentence-level predictors were fitted before those panels. Include lexical-only and context-aware baselines. Estimate expected alignment count, chance of a matched word, aligned adjacent pairs and simple reference mention separately at all resolutions. Compare conventional longest-subsequence supervision to the probabilistic partial matching in the earlier account study.
+- Test one independent title-and-sentence pass of the frozen BGE checkpoint on each shortlisted sentence. Include a contextual state, attention to each word and the corresponding displacement of the head output if the word is suppressed. Preserve a state-only and a mass-only comparison. Use the actual CLS query and a separate title probe (a mean of projected title queries). At each measured layer the deletion calculation holds the incoming hidden states fixed. This is a local mechanistic intervention. A rerun without the source word would change much more.
+- Consider a trainable equation for propagating evidence along repeated names and local context. Compare the same input without propagation. These richer calculations occur only while writing. Keep the final source spans and level switches small.
+
+## Decisions
+
+Choose all path controls on the 2024 selection groups. Every gap must be preserved as an explicit excerpt boundary. A reader must not accidentally join text from distant sentences as one quote. Keep all earlier quotation addresses as mandatory constraints for the strict path. Include a hard limit on the number of excerpts and a minimum continuous excerpt length. Compare matched free, strict and directly ranked alternatives in addition to the earlier systems. The three-scale criterion and document split in [the plan](LADDER.md) still govern. Separately test title and list shortcuts, diagnostic effects of changing which target receives more emphasis and whether the same gain exists on generated contributions.

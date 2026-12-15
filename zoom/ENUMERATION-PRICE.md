@@ -1,0 +1,32 @@
+# Selection and prices for distinct answers
+
+[Input and competitors](ENUMERATION.md) · [Training](ENUMERATION-FIT.md) · [External reader](DIAGONAL.md) · [First-hit formula](THEORY.md#401-counting-a-matching-interval-only-on-its-first-appearance) · [Decision rule](THEORY.md#402-when-a-list-is-better-than-silence)
+
+**Before any scoring on the training reserve.** Two training jobs are in their first epoch. We have inspected the optimization loss, the [overlap audit](results/enumeration_overlap.csv), [unlabeled lengths](results/enumeration_lengths.csv) and a small training-only arithmetic pilot of the published model. No validation grades have been computed.
+
+## Choosing an operating point
+
+Use 1,574 questions reserved by passage in expanded training for all decisions. The analysis unit is the set of normalized strings with original word addresses. Deduplicate after normalization. A normalized empty string counts as one string. A truly empty list contributes one predicted item to the denominator and one hit exactly when the reference is empty.
+
+For each of three training rules and four epochs, form the two endpoint scores per word as in the training definition. For tags apply the legal path transformation to the logits in binary64 for the decisions, including the independent tag baseline. Also report the conventional unconstrained token argmax, with an orphan continuation starting a new answer. Keep no forced-answer rule in any input-dependent branch. The tag readers and the endpoint reader can all buy the same decision mechanisms.
+
+1. For probabilistic comparisons, subtract an opening fee of $0,-1,+1$ from the log weight of each interval and divide by temperature $1,0.75,1.5$. At each of the nine settings give the empty path a multiplier $1,0.5,2,0.25,4$. Try unit charges $0.15,0.20,\ldots,0.75$. Use the actual probability a normalized answer appears at least once (**any**). Compete with the highest occurrence-group mass (**core**), best single interval (**span**), independent union of group masses (**independent**) and expected count (**count**). Apply the same division by the changed partition and clip at one for every rule. Reweighting the combined independent estimate is a heuristic. Report an unadjusted decision as well, at the central operating price with temperature one, fee zero, null multiplier one and the same writer. Use a minimum supported display charge 0.025 and minimum null multiplier 0.25.
+2. As a different direct control, maximize the score of a whole legal path with a fee for every interval. Try fees −6 to 6 at steps of 0.5 and add a single log bonus −6 to 6 at steps of 0.5 to the empty path. A positive or zero empty bonus does not justify forcing an answer. Include the best single interval if no interval has positive net value but the empty path has been penalized still more. Prefer the earlier end, then the earlier start on ties in that fallback. Evaluate both the tuned and the original zero-price path. This grid has 625 settings per checkpoint versus 585 per probabilistic rule.
+3. For each mechanism separately, maximize pooled exact-match micro F1 on the training reserve. Ties prefer a higher count of completely correct sets, then the earlier epoch, the unadjusted temperature and fee, the null multiplier nearest one on the log scale and price nearest 0.35. For the path rule prefer smaller absolute fees and bonuses. Use fixed enumeration order for remaining ties. The primary method remains the endpoint model with actual string membership. Also identify the strongest single alternative among all other trained configurations on the reserve, and the best alternative for each writer. A temperature, fee or multiplier search is a fitted calibration procedure.
+
+## Comparisons
+
+For each selected membership method freeze three levels at the chosen price plus 0.125, the chosen price, and that price minus 0.125. Use integer multiples of 1/1000 to state those prices. When changing the price preserve every released name with its exact address and allow multiple quotations to share a word. Read the source in source order. The interval path control pays its chosen fee plus one, the chosen fee, and the chosen fee minus one. Its spans need not nest. Compare completeness, omissions, excess names, blank positive answers, overlap and changes of evidence in addition to the public evaluator's exact and partial metrics. Record a diagnostic that reveals the true number of distinct answers and selects that many leading names where available. Do not select operating points from this result.
+
+Score the 1,959 expanded validation questions as specified. The [input audit](results/enumeration_overlap.csv) found **238** examples with a passage seen in fitting and another **30** seen in the reserve. One question-passage pair recurs in fitting. Repeat the main results for the 1,691 questions whose exact passage occurred in neither. Check label agreement of the 653 multi-only inputs with the larger collection at scoring time. Keep that subgroup separate. Its inclusion is based on the released task, without allowing the policy to use the number of answers. Any result compared to a public test leaderboard has different evidence.
+
+Use 10,000 paired resamples of the 1,941 distinct source texts, retaining every question under its passage and recomputing the ratio of counts. Fix seed 58137. The following **ten** primary two-sided differences in exact-match micro F1 use Bonferroni-adjusted intervals. Report individual 95% intervals as well. Compare the selected endpoint membership reader with
+
+- the independently selected endpoint whole-path reader,
+- the same endpoint coefficients with the probability of the largest single span,
+- the same coefficients with the best occurrence rectangle, the capped count and independent union (three contrasts),
+- the highest-reserve independent-tag reader and the highest-reserve constrained-tag reader (two contrasts),
+- the best reserve alternative overall, without the primary method,
+- the main external reader on the expanded release and again on the multi-only group (two contrasts).
+
+The last two comparisons measure differences with a more expensive separately developed system. They do not isolate its training data. The most direct test of the underlying idea is changing only the membership calculation. Report the other thresholds, full-set comparisons and source-specific differences as diagnostics. File-level SHA-256 commitments are local provenance. They are separate from an independent test server.

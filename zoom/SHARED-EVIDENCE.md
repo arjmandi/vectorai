@@ -1,0 +1,29 @@
+# Can seventeen questions share one expandable set of quotations?
+
+**Decision before the first score of this new task.** This is an additional study on [the fixed menu](CLAUSES.md). Training and development annotation counts are known. Previous single-topic lexical and public development scores are known. The shared model is in its seventh training epoch. No test annotation or grade has been opened. Keep the original questions, selectors, splits, single-statement targets and calibration unchanged. This design does not select a different network.
+
+## The opportunity
+
+In training, 8,341 marked span and statement pairs occupy 6,139 unique source spans. Their word totals are 316,766 separately versus 224,875 with sharing. On the 61 development documents the corresponding totals are 48,094 and 33,158. A span needed by three answers should be read once. A missing qualifier can leave all three answers unsupported. We want an overview at 112 words, a 256-word expansion and a 512-word detailed reading of a single document. These are **one common set of whole quotations per level**, shown in source order. Every later level keeps all earlier text. Count each span just once, including all its words. This workload assumes the reader wants the whole fixed set of judgments, with each linked to the document. Do not equate viewing a span and being able to judge the full source from the displayed spans alone.
+
+## Primary score
+
+Use the single-pass 12-layer shared model chosen by the original five-metric criterion. Keep its three-way predictions and calibrated probabilities fixed. For each of the 17 statements, credit one if the reference mentions it, the three-way sign is correct, and every marked span appears in the shared view. At each budget divide the sum by the number of mentioned pairs in the sample. Average equally over the three budgets. Give per-document counts as well. Show coverage, completion with and without correct sign, the fraction of marked words, degree of reuse, and unused words. Report the same on multi-span, shared-span, contradiction and qualification subsets. A separate per-document average weights documents with at least one mention equally. Unmentioned statements have no required spans. Evaluate them using the classification report, never paying completion credit for them in this task.
+
+## Scientific target
+
+For topic $j$ let $H_j$ be the random set of required locations under the fitted chain. Write $L_j(S)=\log\Pr(H_j\subseteq S)$. Let $r_j$ be the calibrated estimate that the predicted sign is right and mentioned, zero for a predicted omission. Use the fixed presence probability times the calibrated positive or negative polarity. With no cross-topic independence assumption maximize
+
+$$
+\sum_j r_j\frac{\exp L_j(S)-\exp L_j(\varnothing)}{1-\exp L_j(\varnothing)} .
+$$
+
+This model treats the requirement set conditional on a correct sign as the nonempty chain. A new task can violate this assumption. Count each chosen source once at the supplied word cost. Start at the largest budget, then choose subsets for smaller budgets. This is the primary nesting rule, motivated by single-statement development experiments. Separate the loss from that commitment from the loss in estimating the probabilities.
+
+The proposed solver uses the fact that tangent lines to the exponential underestimate the reward whereas secants over attainable log ranges overestimate it. Optimize a weighted **sum of chain log probabilities on the same display** as a single path problem. Use the tangent to improve a feasible path and the secant to upper-bound every feasible path in a region. Split ambiguous decisions if the bound is too loose. Verify exhaustive solutions on small problems and quantify any residual on real problems. The gradient here is with respect to the log survival probabilities of the different topics. Compare that iteration against a single fixed gradient, direct additive rules and unit prices. Also solve for prices rather than word caps to check a continuous path when practical. Any engineering variants and computation budgets must be fixed on development before test. Training labels can inform the design but the original development data alone select among policies. No label-aware policy is a deployable method.
+
+## Controls and thresholds
+
+* Use the same forecasts for the principal controls. Test direct additive expected membership, signed and unsigned, count normalized, independent conditional completion, joint log success, and single-topic releases merged into one list. Include both directions of hard nesting and independent levels. Include the equal split across 17 topics with deduplication, and a competitor that uses saved space. Pool the same source budget for every fair global control. Record upper bounds from the true reference, and separately the cost of the same view with repeated spans.
+* Choose the strongest nested direct control by the primary development metric, with method name as the tiebreaker. Also retain a simple length-adjusted greedy method and report all direct methods. Compare the selected shared law to the same algorithm with dependence removed, the strongest selected direct control and an independent-level version. The latter is descriptive. Independent displays can drop words. Include the independent public BERT and lexical reader as comparisons on their own observations.
+* The research threshold is a positive improvement over the best selected nested direct method with a 95% paired lower end above zero and no point loss at any budget. Use 5,000 paired document resamples with seed 6347. Adjust comparisons to selected direct and the same method without dependence together. Report every failure even if another condition passes. Preserve original scores, numerical work, time at fixed input, system startup and full reader cost as separate measurements. A faster display routine alone does not meet the inference objective.

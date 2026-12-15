@@ -1,0 +1,3 @@
+# Correct a type error in the resampler
+
+The initial grade script with SHA-256 `14420a5a38e4710af788b66a826e87daa973bf17f03c6ecd5c2587c954df7c86` wrote the test scores, then failed while attempting to multiply a column of method names by floating resampling weights. The only change drops the `method` column after selecting that method. Before rerunning, the original output hashes for the per-document choices, distributions, marginal checks and score table were saved. The original code can be recovered by deleting `.drop(columns="method")` from the assignment to `x` in the nested `draws` function and reverting the line wrapping, if any. The method choices, training, scoring, contrast list and seed are unchanged.

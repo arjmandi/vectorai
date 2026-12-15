@@ -1,0 +1,52 @@
+{
+  "flow": {
+    "method": "flow",
+    "gamma": 0.75,
+    "mix": 1,
+    "strength": 1.0
+  },
+  "independent": {
+    "method": "flow",
+    "gamma": 0.75,
+    "mix": 1,
+    "strength": 1.0,
+    "independent": true
+  },
+  "linear": {
+    "method": "linear",
+    "gamma": 0.75,
+    "mix": 1
+  },
+  "salience": {
+    "method": "supervised",
+    "gamma": 0.75
+  },
+  "term_flow": {
+    "method": "vocab",
+    "gamma": 0.75,
+    "mix": 1,
+    "strength": 1.0
+  },
+  "fill": {
+    "method": "flow",
+    "gamma": 0.75,
+    "mix": 1,
+    "strength": 1.0,
+    "brief": false
+  },
+  "lead": {
+    "method": "lead"
+  },
+  "title": {
+    "method": "title"
+  },
+  "lexrank": {
+    "method": "lexrank"
+  },
+  "mmr": {
+    "method": "mmr"
+  },
+  "fit_mmr": {
+    "method": "fit_mmr"
+  }
+}

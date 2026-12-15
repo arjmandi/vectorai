@@ -1,0 +1,46 @@
+{
+  "start": {
+    "none": {
+      "channel": "none",
+      "update": "none",
+      "screen": "odds"
+    },
+    "all": {
+      "channel": "observed",
+      "update": "bayes",
+      "screen": "0.75"
+    },
+    "mixed": {
+      "channel": "observed",
+      "update": "bayes",
+      "screen": "0.75"
+    },
+    "quarter": {
+      "channel": "feedback",
+      "update": "bayes",
+      "screen": "0.75"
+    }
+  },
+  "full": {
+    "none": {
+      "channel": "none",
+      "update": "none",
+      "screen": "1"
+    },
+    "all": {
+      "channel": "feedback",
+      "update": "bayes",
+      "screen": "0.75"
+    },
+    "mixed": {
+      "channel": "feedback",
+      "update": "feedback",
+      "screen": "1.25"
+    },
+    "quarter": {
+      "channel": "feedback",
+      "update": "feedback",
+      "screen": "1.25"
+    }
+  }
+}

@@ -1,0 +1,3213 @@
+# Run Vectorai's third study
+
+Use the `zoom` directory as your working directory. There are four ways to inspect the work, starting with the fastest.
+
+1. Read the [findings](README.md) and open the linked CSVs. Scores in the CSVs are usually fractions. Tables in prose usually multiply by 100. A negative lower confidence limit is consistent with a loss.
+2. Open one of the stored examples using only the Python standard library. The reader needs neither training data nor access to the original attention matrices.
+3. Run the independent CPU tests. They exercise tiny exhaustive examples, invalid inputs, numerical checks, source recovery, portable files and comparisons with the native solvers.
+4. Recreate individual experiments. Only this last step requires the original datasets or pretrained models. The full sequence includes extensive training, external downloads and repeated timing on Apple Silicon. Each section below can be used separately with its stated prerequisites.
+
+## Open a record with no downloads
+
+```sh
+python3 -S -m src.semantic open output/tea.vzf --words 21 32 39 106 119 199 448
+python3 -S -m src.record open output/route.vzt --level highlights
+python3 -S -m src.record open output/route.vzt --level detail
+python3 -S -m src.record open output/route.vzt --level sentences
+python3 -S -m src.record open output/route.vzt --level source
+python3 -S -m src.record open output/route.vzt --words 22
+python3 -S -m src.atlas toc output/alice-planned.vza
+python3 -S -m src.atlas open output/alice-planned.vza --book-words 256 --chapter 7 --words 64 --protect 64
+python3 -S -m src.catalog search output/alice-planned.vza output/alice.vxl 'wine tea' --words 1 21 39 119
+```
+
+The first command expands a fixed literary search. Its display can end inside a price tie. The result states whether that happened and gives a reward upper bound. The second format stores groups of words to reveal together. The final format projects the same book order into a chosen chapter. The book-level view in the last command can spend up to 256 words while reserving enough room for a later 64-word chapter view. The chapter inherits its already displayed sentences. Output JSON reports which positions are inherited and any overrun when protection is absent. Character and token intervals are zero-based, end-exclusive. A SHA-256 digest checks accidental changes against the stored edition. It does not authenticate whoever wrote the file.
+
+## CPU checks and the full environment
+
+CPython 3.13.2 was used. Run in a fresh checkout when testing regeneration. Experiments write to `tmp/`, `results/` and `output/`. Some reuse existing forecasts and intermediates. Rebuilding can change timings, binary serialization, floating point ties and the original selection digests. Preserve a copy of the results when doing so. Keep the included examples and four public-domain books under `../bookfield/data/` in their relative locations. A C++17 compiler and Python headers are needed to rebuild native kernels.
+
+```sh
+mkdir -p tmp results output
+uv venv --python 3.13 .venv
+source .venv/bin/activate
+uv pip install -r requirements.txt
+python -m pytest -q -rs
+python -m src.semantic verify output/tea.vzf
+python -m src.atlas write tmp/alice.vza --alice --writer source --promise
+python -m src.atlas open tmp/alice.vza --book-words 256 --chapter 7 --words 64 --protect 64
+python -S -m reports.audit
+```
+
+The [audit](reports/audit.py) checks study manifests and inline local Markdown links. The public checkout includes the readers and examples described in [ASSETS.md](ASSETS.md), aggregate results and supporting numerical tables. The local research workspace also contains fitted models and detailed evaluation files. The [local inventory](LOCAL_ARTIFACTS.tsv) names omitted products covered by study manifests with their reason, size and digest. A missing product can pass the public audit only for that same path and hash. An existing file is always checked. Externally downloaded models under `tmp/` have a separate, explicit list. After restoring everything use `python -S -m reports.audit --downloads` or `shasum -a 256 -c *.sha256`. These checks verify bytes against the recorded digests. A fresh training run can differ. The digests are local records, without a remote timestamp or an independent signature.
+
+The small CPU install skips the tests that require PyTorch or MLX. On macOS arm64, use the larger pinned environment and an isolated reference environment for model conversions. The latter is a different Transformers version. In the following sections `python` means the active primary environment and `$REF` the isolated reference interpreter. Keep those shell variables when running groups separately. On systems without `uv`, use `python3.13 -m venv` and the environment's `python -m pip install`. The original host was an Apple M1 Pro with 16 GB of shared memory. The working cache grew to roughly 80 GiB before final comparisons, excluding the previous study and virtual environments outside it. A full rebuild that retains every intermediate needs additional storage.
+
+```sh
+uv pip install -r requirements-macos.txt
+uv venv --python 3.13 tmp/verify-env
+uv pip install --python tmp/verify-env/bin/python -r requirements-reference.txt
+export REF="$PWD/tmp/verify-env/bin/python"
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4
+ruff check src experiments tests
+python -m pytest -q -rs
+```
+
+The downloader uses explicit URLs and checks previously recorded file digests in [sources.json](sources.json). The offline variable stops implicit model library downloads. Explicit fetch commands still contact their named public sources. Separate manifests and URLs accompany BookSum, Beam Retrieval, DensePhrases, the two summarizers, the small readers and LongNovel. The material in `tmp/` is not part of the deliverable. Check dataset and model licenses before reuse, particularly the noncommercial research conditions of [Multi-LexSum](https://huggingface.co/datasets/allenai/multi_lexsum). The examples use earlier [public-domain texts](../bookfield/legal/NOTICE.md) and an [original library notice](examples/route.txt). Do not treat generated outputs as gold labels.
+
+### Bring a new book or a short source
+
+**Write a new book on the CPU without downloading weights.** Supply an ordinary UTF-8 file and optionally a JSON array of chapters, for example `[[0,120,"Opening"],[120,310,"Evening"]]` for a book of at least 310 whitespace words. Ranges may have gaps. They must be ordered and disjoint. The archive stores full text, chapter boundaries and the reading order. To reserve room only for named chapters, pass `--supplied-only` on both write and open.
+
+```sh
+python -m src.atlas write tmp/book.vza --input my-book.txt --chapters chapters.json --writer source --promise
+python -m src.catalog write tmp/book.vza tmp/book.vxl --format offline
+python -S -m src.atlas toc tmp/book.vza
+python -S -m src.atlas open tmp/book.vza --chapter 1 --book-words 256 --words 64 --protect 64
+python -S -m src.catalog search tmp/book.vza tmp/book.vxl 'a distinctive phrase' --words 16 48 160
+```
+
+The [source writer](src/source_book.py) uses the current document's sentence and term graph. It gives [a deterministic baseline](THEORY.md#399-a-book-writer-that-needs-only-the-source). It does not use any of the trained BookSum or chapter-selection weights. It preserves arbitrary UTF-8, but the lexical features and word search target English. A phrase search scores its terms. It is not a literal substring search. Replace both file names by the supplied Alice example to try a question about tea.
+
+```sh
+python -m src.atlas write tmp/alice-source.vza --alice --writer source --promise
+python -m src.catalog write tmp/alice-source.vza tmp/alice-source.vxl --format offline
+python -S -m src.catalog search tmp/alice-source.vza tmp/alice-source.vxl 'wine tea' --words 1 21 39 119
+```
+
+For the trained book writer, recreate the two `story_flow_*` models and `story.json` in section A, then use `--writer order` (the original default). Its trained chapter scorer has a separate fit. With a trained archive, `src.catalog write --source-only` explicitly requests the simple lexical score.
+
+**Write a short document with the fitted SciZoom sentence model.** Its small decision trees accompany the public reader.
+
+```sh
+python -m src.progressive write examples/route.txt tmp/reading.vz --title 'Library access project' --writer outline
+```
+
+**Optional research-only phrase writer.** The short account writer uses BGE and fitted sentence and word prediction heads. These heads are local products of section B. After fitting them, copy the files below into the writer directory. The supplied `route.vzt` example can be read independently. Inspect the excerpts in context before relying on them.
+
+```sh
+mkdir -p output/writer
+cp tmp/accounts/head-{tiny,short}.cbm tmp/accounts/scale-{tiny,short}.npy output/writer/
+cp tmp/accounts/phrases/word-{direct,graph}.safetensors output/writer/
+python -m experiments.fetch bge
+python -m src.record write examples/route.txt tmp/route.vzt --title 'The evening collection trial' --extended
+python -S -m src.record open tmp/route.vzt --level detail
+```
+
+## Rebuild by experiment
+
+The numbered sections are independent wherever possible. Use the individual [protocols](PROTOCOL.md) for what was fixed and what was exploratory. They are local provenance records. The test scripts read gold references only to measure outcomes, train on the specified earlier splits, calculate an explicitly labelled ceiling or optimize a labelled hindsight control. Several options were developed after inspecting earlier failures. They are not independent replications.
+
+### A · Books, projection and recognition
+
+The writer uses [BookSum](https://aclanthology.org/2022.findings-emnlp.488/) through the [pinned cleaned release](https://huggingface.co/datasets/ubaada/booksum-complete-cleaned/tree/ac3b2a4b161716d5611fcc98a50051f451d91ef7). Fetch, align and audit disjoint book ranges before fitting. The only pretrained model here is for independent evaluation. `val` selects parameters. `test_short` shortens the *query*, not the underlying chapter.
+
+```sh
+python -m experiments.fetch sentencecheck
+python -m experiments.story_data fetch prepare
+python -m experiments.story_features val train test
+python -m experiments.story_fit train val --threads 2
+python -m experiments.story_select base mix
+python -m experiments.story_eval val
+python -m experiments.story_extension val
+python -m experiments.story_fit test --threads 2
+python -m experiments.story_eval test
+python -m experiments.story_extension test
+"$REF" -m experiments.chapter_match test --threads 1
+python -m experiments.chapter_stats test
+python -m experiments.atlas_live test
+python -m experiments.atlas_live test --distinct
+python -m experiments.promise val test
+python -m experiments.promise --supplied-only val test
+python -m experiments.address_data train
+python -m experiments.address_select
+python -m experiments.address_eval val
+python -m experiments.address_eval test test_short
+python -m experiments.surprise_select
+python -m experiments.recognition val test test_short
+python -m experiments.normalization select test test_short
+python -m experiments.threshold_eval val test test_short
+python -m experiments.catalog_live test
+python -m experiments.catalog_pocket test
+```
+
+Compare [the order](results/story_test_extra.csv), [quality intervals](results/story_test_extra_diff.csv), [protected budgets](results/promise_supplied_test.csv), [search keys](results/address_test_diff.csv) and [full write and load records](results/atlas_distinct_test_books.csv). An `axis` distinguishes book and chapter. `slot=-1` averages caps. In the chapter address tables `cap=0` means all entries and `cap=-1` averages the six finite caps.
+
+### B · Expert accounts, word fields and exact ceilings
+
+Training and selection use long accounts and expert targets from disjoint releases of Multi-LexSum. Article BGE features and independent MiniLM comparisons are produced by the isolated reference interpreter. The trained sentence and phrase selectors are intentionally evaluated separately. For speed, skip the two `accounts_oracle` commands if the exact reference-dependent ceilings are not needed.
+
+```sh
+python -m experiments.fetch lexsum-train.json lexsum-dev.json lexsum-test.json bge sentencecheck
+python -m experiments.accounts_data train dev test
+python -m experiments.accounts_fit train dev --threads 2
+python -m experiments.accounts_selection
+python -m experiments.accounts_rank train fit dev select
+python -m experiments.accounts_eval dev
+python -m experiments.accounts_fit test --threads 2
+python -m experiments.accounts_rank test
+python -m experiments.accounts_eval test
+python -m experiments.accounts_review prepare
+"$REF" -m experiments.accounts_cosine --threads 2
+python -m experiments.accounts_oracle dev --iterations 2000
+python -m experiments.accounts_oracle test --iterations 2000
+python -m experiments.accounts_oracle test --anchors rank joint hierarchy single lock
+python -m experiments.phrase_inputs train dev test
+"$REF" -m experiments.phrase_encode train dev test --threads 2
+python -m experiments.phrase_data train dev test
+"$REF" -m experiments.phrase_learn train dev --models graph direct local --threads 2
+for mode in shuffle step
+do
+  python -m experiments.phrase_data --mode "$mode" dev test
+  "$REF" -m experiments.phrase_learn dev --mode "$mode" --models graph --threads 2
+done
+python -m experiments.phrase_policy graph direct local
+python -m experiments.phrase_eval dev
+"$REF" -m experiments.phrase_learn test --threads 2
+for mode in shuffle step
+do
+  "$REF" -m experiments.phrase_learn test --mode "$mode" --models graph --threads 2
+done
+python -m experiments.phrase_eval test
+python -m experiments.phrase_eval test --bench --repeats 5
+python -m experiments.accounts_review extend
+"$REF" -m experiments.accounts_cosine --name accounts_extend --threads 1
+python -m experiments.scope_eval dev test
+python -m experiments.witness_eval dev test
+"$REF" -m experiments.accounts_cosine --name witness --threads 1
+python -m experiments.core_eval dev test
+"$REF" -m experiments.accounts_cosine --name core --threads 1
+mkdir -p output/writer
+cp tmp/accounts/head-{tiny,short}.cbm tmp/accounts/scale-{tiny,short}.npy output/writer/
+cp tmp/accounts/phrases/word-{direct,graph}.safetensors output/writer/
+python -m experiments.record_eval test
+python -m experiments.record_eval test --online 48 --threads 1
+```
+
+For the matched [released generators](GENERATORS.md), use the development and test sets with the same long accounts. Both checkpoints are substantial, and beam generation over all 928 test references takes hours on the reference CPU. The model outputs remain in the private working cache. ROUGE-L in the main comparisons uses unstemmed tokens. Additional columns provide the stemmed variant. An unseen numeral is a diagnostic, not a judgment of falsehood.
+
+```sh
+python -m experiments.lexsum_weights
+for split in dev test
+do
+  "$REF" -m experiments.lexsum_generate tiny "$split" --threads 2
+  "$REF" -m experiments.lexsum_generate short "$split" --threads 2
+done
+python -m experiments.lexsum_eval --level tiny
+python -m experiments.lexsum_eval
+"$REF" -m experiments.accounts_cosine --name released --threads 2
+python -m experiments.draft_fit tiny_tiny tiny_short short_short
+python -m experiments.draft_eval tiny
+for part in dev test
+do
+  "$REF" -m experiments.draft_requests "$part" --threads 2
+  python -m experiments.draft_eval "$part"
+done
+"$REF" -m experiments.accounts_cosine --name draft_test --threads 2
+python -m experiments.commitment expert draft
+python -m experiments.coherent expert draft
+python -m experiments.headline fit dev
+python -m experiments.headline test
+"$REF" -m experiments.headline_cosine
+python -m experiments.position dev test
+```
+
+### C · Open-collection QA
+
+Use [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/), MRQA and the AdversarialQA comparison set, with the original article grouping. [Data assembly](src/data.py) defines the groups. The [replay](experiments/common.py) uses a common set of logits to compare different decisions on exactly the same neural inputs. [The service](experiments/live.py) repeats inference from the question. `prior.cbm` is supplied. [The ranking script](experiments/rank.py) fits it on the first `fit` invocation only when absent.
+
+```sh
+python -m experiments.fetch train.json dev.json v2.parquet adv.parquet bge reader roberta ettin ettin400 msmarco colbert
+"$REF" -m experiments.reference bge reader roberta ettin ettin400 msmarco colbert
+python -m experiments.parity
+python -m experiments.embed bge fit tune check test adv v2 spare extra stress
+python -m experiments.rank fit tune check test adv v2 spare extra stress
+sh experiments/base_readers.sh
+python -m experiments.candidates adv reader
+python -m experiments.candidates v2 reader
+python -m experiments.late_squad
+python -m experiments.tune
+python -m experiments.tune tune roberta
+python -m experiments.qa_eval check
+python -m experiments.qa_eval test
+python -m experiments.bounded select
+python -m experiments.bounded test
+python -m experiments.bounded adv
+python -m experiments.confidence_eval
+python -m experiments.cascade choose test
+python -m experiments.qa_detail
+python -m experiments.stopping select test adv
+python -m experiments.refusal select v2 adv format
+python -m experiments.roles
+python -m experiments.clock_test
+python -m experiments.fetch TextbookQA.jsonl.gz NewsQA.jsonl.gz NaturalQuestionsShort.jsonl.gz
+python -m experiments.mrqa TextbookQA NewsQA NaturalQuestionsShort
+```
+
+Run each timing suite on its own. [Method order](SERVICE.md) is interleaved by request block. Contention, hardware, thermal state, package versions and half precision can affect time and even close decisions. Paired resampling across blocks measures variation *within* a run. It does not recreate a second machine. Look at [the recorded host](results/live_host.json), [cost curve](results/live_curve.csv), [quality differences](results/live_quality.csv), [full frontier](results/live_frontier.csv) and [time ratios](results/live_time.csv) together.
+
+```sh
+sh experiments/service.sh
+python -m experiments.live_check pilot online live
+```
+
+Two additional baselines are trained (or projected) outside the service clock. The split-reader check stopped at the earlier quality test. The compression sweep for DensePhrases reserves the questions outside the first 2,048 for confirmation. `--verify` compares the two query encoders and passage output to an existing cache and is useful only after initial encoding.
+
+```sh
+python -m experiments.split_eval probe
+python -m experiments.split_train fit spare extra stress
+python -m experiments.split_eval tune check --bits 4 8 16
+# Optional service harness. The split-reader quality gate failed, so it was skipped.
+# python -m experiments.split_live
+python -m experiments.phrases_setup
+python -m experiments.dense_encode tune test
+python -m experiments.phrase_score tune test compress
+python -m experiments.precision
+python -m experiments.confirm
+```
+
+### D · Locate, compete, verify
+
+Run C through the cached readers first. The fitted location head uses positive and hard-negative question-passage pairs. Reorder and competition are separate policies. The clip experiment combines pieces of a passage. The crop experiment chooses a contiguous window. The actual work includes the query pass and candidate forecasts even when the policy avoids a full read.
+
+```sh
+python -m experiments.aperture_data fit tune spare extra stress check test adv
+python -m experiments.aperture_labels fit tune spare extra stress check test adv
+"$REF" -m experiments.aperture_embed --threads 2 fit tune spare extra stress check test adv
+python -m experiments.aperture_head fit tune check --threads 2
+python -m experiments.aperture_head test adv --threads 2
+python -m experiments.aperture_eval tune check test adv
+python -m experiments.location check test adv
+python -m experiments.pointer_eval tune check test adv
+python -m experiments.reorder select tune check test
+python -c 'from experiments.reorder import assess; assess("adv", "main")'
+python -m experiments.challenge select tune check test adv
+python -m experiments.challenge_frontier check test adv
+python -m experiments.challenge_export TextbookQA NewsQA NaturalQuestionsShort
+"$REF" -m experiments.challenge_transfer TextbookQA NewsQA NaturalQuestionsShort
+python -m experiments.challenge_shift TextbookQA NewsQA NaturalQuestionsShort
+"$REF" -m experiments.clip_qa tune --plan experiments/clip_candidates.json
+python -m experiments.clip_eval tune
+python -m experiments.clip_plan
+"$REF" -m experiments.clip_qa check --plan output/clip_main_jobs.json
+python -m experiments.clip_eval check
+"$REF" -m experiments.crop_calls tune short careful w64 tight w96 w48 w128 w80
+python -m experiments.crop_eval select tune
+for split in check test adv
+do
+  "$REF" -m experiments.crop_calls "$split" careful short w128 w64 w96
+  python -m experiments.crop_eval "$split"
+done
+```
+
+The question-sized diffusion experiment shares the same head, except for a residual block. `once` restricts it to the first transport and `local` keeps the original unpropagated inputs. The distillation branch supplies distributions from the large reader only on fitting articles. Each report script also writes a new SHA-256 manifest for the training run.
+
+```sh
+python -m experiments.question_checks
+python -m experiments.distill_source
+for mode in flow once local
+do
+  "$REF" -m experiments.question_field "$mode" fit tune check --threads 2
+  bash experiments/question_report.sh "$mode"
+  "$REF" -m experiments.distill "$mode" fit tune check --threads 2
+  bash experiments/distill_report.sh "$mode"
+done
+python -m experiments.head_comparison check test adv
+python -m experiments.slim_setup fetch prepare
+python -m experiments.slim_parity cpu
+python -m experiments.slim_parity gpu
+python -m experiments.slim_infer tune check test adv
+python -m experiments.slim_eval tune check
+python -m experiments.selective_read
+python -m experiments.selective_eval select check test adv --models pointer --name decision
+python -m experiments.selective_eval select check
+python -m experiments.slim_eval test adv
+python -m experiments.selective_eval test adv
+```
+
+For the larger fresh comparison use the supplied [34-method configuration](output/lens.json), including direct competitors. Keep `--profile` confined to profiling runs. The command with `--summary` can regenerate comparisons from the recorded arrays.
+
+```sh
+python -m experiments.lens_parity --device cpu
+python -m experiments.lens_parity --device gpu
+python -m experiments.lens_plan
+python -m experiments.lens_live --n 512 --settings output/lens_pilot.json --profile
+python -m experiments.lens_live --n 10000 --block 128 --name lens --settings output/lens.json --split test
+python -m experiments.lens_decisions
+```
+
+The follow-ups require the score arrays and fitted heads above. Run the fixed-score decisions first. The live commands include their own actual forward passes. Each command runs separately and may take substantially longer than the corresponding replay. The queue's budget is measured in unpadded reader input tokens. It does not cover the query encoder, the cost forecaster, formatting or hardware padding. Those operations are timed.
+
+```sh
+python -m experiments.ledger test adv
+python -m experiments.suggestions select test adv
+python -m experiments.supplement select test adv
+python -m experiments.protect_views select test adv
+python -m experiments.protect_minimum test adv
+python -m experiments.secondary select test adv
+python -m experiments.fast_parity --device cpu --n 16
+python -m experiments.fast_parity --device gpu --n 128
+python -m experiments.action_data tune check test adv
+python -m experiments.action_fit fit
+python -m experiments.action_eval select check
+python -m experiments.action_eval test adv hindsight
+python -m experiments.hard_batch select check
+python -m experiments.hard_batch test adv
+python -m experiments.second_head fit select
+python -m experiments.second_head test adv
+python -m experiments.queue_parity
+python -m experiments.supplement_live
+python -m experiments.preview_live --smoke
+python -m experiments.preview_live --profile
+python -m experiments.queue_live --profile
+```
+
+### E · Two-hop retrieval and the price of checking a pair
+
+Use the [HotpotQA distractor](https://hotpotqa.github.io/) panel. The task is title-set identification in supplied pools. The original paper's separate end-to-end answering scores have a different contract. `tune` is a subset of the original public training split, which the released Beam checkpoint can have seen. The tiny learned model uses within-training disjoint residual data. `hold` is an additional training-split check. `test` is the entire official public development split. The labels used in the five-fold calibration sensitivity test make it a secondary check, separate from the primary training-only policy.
+
+```sh
+python -m experiments.fetch hotpot.parquet hotpot_train0.parquet hotpot_train1.parquet ettin
+python -m experiments.hot_data fit tune test
+python -m experiments.hot_pair unary cover links tune test
+python -m experiments.pair_data tune test residual hold
+python -m experiments.pair_net tune test --tag frozen
+python -m experiments.pair_eval frozen select tune test
+python -m experiments.pair_net train tune test hold --tag fit
+python -m experiments.pair_eval fit select tune test hold
+python -m experiments.contrast fit select tune test hold
+python -m experiments.support_data fit tune test hold
+for prior in lexical fit
+do
+  python -m experiments.support_eval "$prior" calibrate tune test hold
+done
+python -m experiments.kernel_eval choose test-lexical hold-lexical test-fit
+python -m experiments.kernel_native test-lexical hold-lexical test-fit scale
+python -m experiments.tail_eval
+python -m experiments.long_eval
+python -m experiments.long_eval --aligned
+python -m experiments.alignment
+```
+
+For the [authors' weights](https://github.com/canghongjian/beam_retriever/issues/1), use the explicit digest-verified [converter](experiments/beam_setup.py). Run the single-example Torch checks and precision audit before long comparisons. The additional cross scores represent proposals not already present in beam search. A score replay can access all of them for evaluation. The [live reader](experiments/guard_live.py) must request only what its current evidence justifies.
+
+```sh
+python -m experiments.beam_setup
+python -m experiments.beam_check --cpu
+python -m experiments.beam_check
+python -m experiments.beam_inputs tune test
+python -m experiments.beam_score tune --n 32 --batch 12
+python -m experiments.beam_precision tune
+python -m experiments.beam_score tune test --batch 12 --block 128
+python -m experiments.beam_precision test --full
+python -m experiments.beam_cross tune
+python -m experiments.beam_policy select tune
+python -m experiments.beam_live_check full
+python -m experiments.beam_cross test
+python -m experiments.beam_policy test
+python -m experiments.beam_live
+python -m experiments.duet_scores tune
+python -m experiments.duet_eval tune
+python -m experiments.duet_scores test
+python -m experiments.duet_eval test
+python -m experiments.guard_eval tune test
+python -m experiments.routing tune test
+python -m experiments.guard_live
+python -m experiments.musique prepare infer eval
+python -m experiments.ticket_eval fit tune
+python -m experiments.ticket_eval test musique
+python -m experiments.ticket_live --check --n 192
+python -m experiments.ticket_live
+```
+
+Consult [the source release](CROSS_DOMAIN.md) for what transfers to MuSiQue. [Beam precision](results/beam_parity.csv) and [the correction to the two-title replay](CLARIFICATIONS.md) are especially relevant for comparing decisions that differ by only a few questions.
+
+### F · Scientific articles and paragraph evidence
+
+[Article summaries](READING.md) and [QASPER evidence](BUNDLES.md) use different definitions of success. Keep the two separate. The first experiment uses the early SciZoom groups. Additional groups test chronological generalization and venue transfer. The frozen independent encoder in `article_cosine` supplies no training signal.
+
+```sh
+python -m experiments.fetch sci0.parquet sci1.parquet sci2.parquet sci3.parquet sci4.parquet sci5.parquet sci6.parquet sci7.parquet bge sentencecheck
+python -m experiments.scidata
+python -m experiments.sci_fit
+python -m experiments.zoom_eval tune
+python -m experiments.zoom_eval audit
+python -m experiments.inc_fit
+python -m experiments.inc_eval tune
+python -m experiments.inc_eval audit
+python -m experiments.inc_eval test
+python -m experiments.zoom_audit test inc
+python -m experiments.native
+python -m experiments.refinement
+python -m experiments.cosine test inc
+python -m experiments.joint_data
+python -m experiments.joint_fit
+python -m experiments.joint_eval tune
+python -m experiments.joint_eval audit
+python -m experiments.joint_eval reserve
+python -m experiments.cosine reserve joint
+python -m experiments.path_data
+python -m experiments.path_eval select audit path
+python -m experiments.potential_data
+python -m experiments.potential_fit
+python -m experiments.potential_eval select check icml neurips combined
+python -m experiments.reading_data
+python -m experiments.outline_fit
+python -m experiments.outline_eval select check future transfer combined
+"$REF" -m experiments.article_cosine outline --threads 2
+python -m experiments.article_data
+"$REF" -m experiments.article_encode --threads 2
+python -m experiments.article_fit --threads 2
+python -m experiments.article_rank --threads 2
+python -m experiments.article_eval select
+python -m experiments.article_eval run summary
+python -m experiments.history
+"$REF" -m experiments.article_cosine article --threads 2
+python -m experiments.article_folds dev
+python -m experiments.article_folds test
+```
+
+For the retrospective novel control, reproduce the two passage JSON files in the prior study. The following subshell reuses the main Python environment. Only the tokenizer and the chapter splitter are necessary to generate the comparison passages. This avoids re-running the earlier training experiments.
+
+```sh
+(
+  cd ../bookfield
+  python -m experiments.setup_encoder
+  python - <<'PY'
+import json
+from transformers import AutoTokenizer
+from src.encoder import ROOT, TEST, read, batch_text
+cache = ROOT / "tmp"
+t = AutoTokenizer.from_pretrained(cache / "minilm", local_files_only=True)
+for book in TEST:
+    rows = batch_text(read(book), t)
+    (cache / (book + "-passages.json")).write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
+PY
+)
+python -m experiments.fetch qasper-train-dev.tgz qasper-test-and-evaluator.tgz bge colbert ettin ettin400
+python -m experiments.evidence_data
+python -m experiments.evidence_cache dev test novels
+python -m experiments.evidence_study choose test novels
+python -m experiments.big_cross dev test novels
+python -m experiments.big_policy choose test novels
+python -m experiments.envelope_eval tune test
+python -m experiments.allocation
+python -m experiments.subset
+python -m experiments.bundle_study choose test
+```
+
+When both C and F are present, run the common routing, exact-citation and source-edit controls with the same passages and question records.
+
+```sh
+python -m experiments.routing_controls
+python -m experiments.expand test adv
+python -m experiments.edition_eval
+python -m experiments.focus_eval
+```
+
+### G · Missing quotations and large fields
+
+The [quotation protocol](RELIC.md) describes the advisory ground-truth correction and differences from the original scoring. The shelf service uses extra requests on books that also contributed training data. The test literature panel contains different books. Never pool them. For the source URLs and supplied response logs see [the Long-context RELiC authors](https://github.com/katherinethai/long_context_relic/tree/dee7fce11cdec283dddf3bab7113ac0604f922a5). The filenames for the original RELiC splits are distinct from the train and development files in C.
+
+```sh
+python -m experiments.fetch relic_train.json relic_val.json relic_test.json long_context_relic_acl.csv relic_book_sentences_acl.json bge ettin
+python -m experiments.relic_data
+python -m experiments.relic_responses
+python -m experiments.relic_fit train val fit score_val
+python -m experiments.relic_eval select val
+python -m experiments.relic_fit test score_test
+python -m experiments.relic_eval test
+python -m experiments.interval_fit fit val test
+python -m experiments.wave_native real scale
+python -m experiments.indexed books test
+python -m experiments.volumes
+python -m experiments.spaced
+python -m experiments.shelf
+python -m experiments.coverage_data training trial
+python -m experiments.claim_fit fit cal trial hold
+python -m experiments.claim_eval fit trial hold
+python -m experiments.prices
+python -m experiments.run_eval trial hold
+python -m experiments.shelf_live trial hold
+python -m experiments.letter_prices cal trial hold
+python -m experiments.word_live trial hold
+python -m experiments.extend gather score
+python -m src.semantic build tmp/tea.vzf
+python -m src.semantic verify tmp/tea.vzf
+python -m src.novel --depth 16
+```
+
+The following follow-up trains a literary reranker. The first sentence encodings are frozen. The later trainable systems learn to rank positions and passages with criticism before and after the missing quotation.
+
+```sh
+"$REF" -m experiments.literary_bert val test
+python -m experiments.literary_eval val test
+"$REF" -m experiments.literary_cache adapt val test
+"$REF" -m experiments.learned_text fit adapt val test --threads 2
+python -m experiments.literary_tail
+python -m experiments.annotation_fit
+python -m experiments.annotation_eval val test
+python -m experiments.intervals select val test
+python -m experiments.consistent select test
+python -m experiments.critical_data adapt val test
+python -m experiments.critical_net train val --tag gap
+python -m experiments.critical_eval gap select val
+python -m experiments.critical_net test --tag gap
+python -m experiments.critical_eval gap test
+```
+
+### H · LongNovel consistency and an optional generative comparator
+
+The [LongNovel check](CONSISTENCY.md) tests whether an independently supplied draft is supported. It does not evaluate the act of writing a summary. English and Chinese articles are paired with both their own draft and a controlled wrong-source alternative. The setup commands pin the data and NLI reader. Logits are produced in a separate pass so the cost of each examined clause can be compared on the same inputs.
+
+```sh
+python -m experiments.longnovel_data valid train test
+python -m experiments.evidence_profile valid train test valid-permute test-permute
+python -m experiments.consistency_fit train select --threads 2
+python -m experiments.consistency_eval valid test
+python -m experiments.nli_setup fetch reference
+python -m experiments.nli_parity cpu
+python -m experiments.nli_inputs valid train test valid_wrong test_wrong
+python -m experiments.nli_parity gpu
+python -m experiments.nli_infer valid train test valid_wrong test_wrong
+python -m experiments.nli_score pool
+python -m experiments.nli_risk select
+python -m experiments.nli_score fit select
+python -m experiments.nli_risk fit valid
+python -m experiments.nli_score valid test
+python -m experiments.nli_risk test test_wrong
+```
+
+The optional Qwen3 4B comparison also needs sections B, C and F, and the previous study's [model manifest](../bookfield/data/llm.json). The third interpreter is used only to run the generative model. Reuse an existing verified checkpoint when available. Model output for this study stays in `tmp/`. The [small-article generative test](GENERATION.md) is not a full-collection competitor.
+
+```sh
+uv venv --python 3.11 tmp/generation
+uv pip install --python tmp/generation/bin/python -r requirements-generation.txt
+export GEN="$PWD/tmp/generation/bin/python"
+(cd ../bookfield && python -m experiments.fetch_llm)
+python -m experiments.generation_data
+tmp/generation/bin/python -m experiments.generate qa summary
+python -m experiments.generation_scores qa summary
+tmp/generation/bin/python -m experiments.generate accounts
+python -m experiments.accounts_review compare
+```
+
+### I · Finding the evidence for a question about a novel
+
+This study uses only the question at inference with a known book, never the number of supporting passages. The same 44 title groups appear in the [pool study](NOVELHOP.md) and the [whole-book study](VOLUME_TEST.md). Finish the chapter term model in A first, or keep the supplied `output/chapter_terms.cbm`. Reuse the pinned encoders from C. Start this panel with an empty `tmp/hop` if changing the edition or the digest of any model. Some commands skip the encoder if its output exists.
+
+```sh
+python -m experiments.fetch bge colbert ettin ettin400
+python -m experiments.hop_data fetch build
+"$REF" -m experiments.hop_encode --threads 2 bge colbert
+python -m experiments.hop_features
+python -m experiments.hop_fit
+python -m experiments.hop_eval hop-val hop-test
+python -m experiments.bridge_topics hop mixed lex dense
+python -m experiments.topic_rank hop mixed lex dense val test
+python -m experiments.topic_diagnostic hop val test
+python -m experiments.package_pairs train apply
+python -m experiments.package_order select val test
+python -m experiments.hop_depth 32 64 10000 val test
+python -m experiments.package_budget val test
+python -m experiments.package_matched val test
+python -m experiments.package_finish val test
+```
+
+The [source manifest](experiments/volume_sources.json) already specifies the chosen editions. `volume_editions` reproduces the choice by text alignment only. It also checks a separate title hypothesis. Inspect [the initial matches](results/volume_initial.csv), [the alternatives](results/volume_editions.csv), [cross-title overlaps](results/volume_overlap.csv) and [the final inventory](results/volume_inventory.csv) before evaluating claims. The benchmark excludes the mismatched title from primary estimates. Some follow-ups measure arithmetic outcomes on every question, with no reference to the correctness of its edition.
+
+```sh
+python -m experiments.volume_editions fetch select
+python -m experiments.volume_data fetch build
+"$REF" -m experiments.volume_encode --threads 2 bge colbert
+python -m experiments.volume_features build train
+python -m experiments.hop_eval volume-val volume-test
+python -m experiments.bridge_topics volume mixed lex dense
+python -m experiments.topic_rank volume mixed lex dense val test
+python -m experiments.topic_diagnostic volume val test
+python -m experiments.word_limits hop val test
+python -m experiments.word_limits volume val test
+python -m experiments.facet_design
+python -m experiments.facet_fit fit val
+python -m experiments.facet_eval val
+python -m experiments.facet_fit test
+python -m experiments.facet_eval test
+python -m experiments.facet_resolution val test
+python -m experiments.facet_precision val test
+```
+
+The more expensive [review](NOVEL_REVIEW.md) uses both Ettin models on a common shortlist of 32. The two `hop_cross` invocations are substantial MLX workloads. The remaining commands analyze the cached matrix with each policy seeing only its own requested scores. Run the small-only validation variant before the full run if reproducing the pilot.
+
+```sh
+python -m experiments.hop_cross ettin ettin400
+python -m experiments.hop_combined hop fit1 val1
+python -m experiments.hop_policy hop val1
+python -m experiments.book_ledger hop val1
+python -m experiments.hop_cross --volume ettin ettin400
+for task in hop volume
+do
+  python -m experiments.hop_combined "$task" cache fit val
+  python -m experiments.hop_policy "$task" val
+  python -m experiments.hop_combined "$task" test
+  python -m experiments.hop_policy "$task" test
+  python -m experiments.book_ledger "$task" val test
+  python -m experiments.word_limits "$task" val2 test2
+done
+```
+
+### J · Build the offline reader
+
+Click [Vectorai-Zoom.html](output/Vectorai-Zoom.html) or open the file in a local browser. It contains four complete normalized books with fitted, quantized orders. The page uses local JavaScript, makes no download requests and needs no server. Its chart uses measurements from [D](#d--locate-compete-verify) and [I](#i--finding-the-evidence-for-a-question-about-a-novel). Rebuilding the books requires the CPU environment. The export and verification steps can use the Python standard library and an installed Node executable. The last optional check requires Playwright for Python with a local Chrome installation.
+
+```sh
+python -m reports.books
+python -S -m reports.books --check
+python -S -m reports.lab
+python -S -m reports.lab_check
+python -m reports.browser_check
+```
+
+### K · Price continuum, whole-book timing and shared observations
+
+The [price](PRICES.md) and [calibration](GUIDES.md) experiments require the complete editions, alignment, BM25 and dense signals, late-interaction vectors, earlier topic rankings and word-budget experiments from section I. These are CPU experiments, including one small C++17 extension compiled on demand. The guided evaluation uses the earlier whole-volume tables as comparisons.
+
+```sh
+python -m experiments.whole_fit fit val
+python -m experiments.whole_language val
+python -m experiments.guide_fit fit val
+python -m experiments.guide_language val
+for method in whole guide
+do
+  python -m "experiments.${method}_fit" test
+  python -m "experiments.${method}_language" test
+done
+python -m experiments.price_access val test
+python -m experiments.price_rounds_eval val test
+python -m experiments.shelf_union val test
+python -m experiments.book_controls val test
+```
+
+Each test call reads its own validation selection. The data used to compare against full observation are never made available to the policy as an uncharged feature. The [rounds](PRICE_ROUNDS.md) and [demand](SHELF.md) experiments replay previously calculated responses. Use the following commands for actual deferred observations, adaptation and history. The context study needs the shared fixed training set, model family and labels used earlier. On a constrained computer, run each series sequentially.
+
+```sh
+python -m experiments.acquire_fit fit val
+python -m experiments.acquire_eval val
+python -m experiments.acquire_fit test
+python -m experiments.acquire_eval test
+python -m experiments.history_fit fit
+python -m experiments.history_eval val
+python -m experiments.history_eval test
+```
+
+The service programs use the newer Transformers environment together with the CPU reader packages. Use a separate interpreter to avoid changing the Apple runtime. Set `HF_HUB_OFFLINE` only after fetching the pinned models. The deployed precision and the old float32 cache are distinct contracts. When loading the legacy ColBERT checkpoint, the initial BERT loader reports `linear.weight` as unexpected. The multi-vector wrapper loads it as a separate projection. An assertion verifies the exact saved 96 by 384 matrix before using it. The two programs consume question strings and original paragraphs on CPU, without using cached neural responses to answer requests. Labels and cached rankings are opened only for retrospective checks. The pilots served nine questions and a complete validation title respectively. A test call initializes its models once and works through the 20 test editions. The direct full cost and dynamic writer experiments have different batching contracts.
+
+```sh
+uv venv --python 3.13 tmp/guide-env
+uv pip install --python tmp/guide-env/bin/python -r requirements-reference.txt -r requirements.txt
+export SHELF="$PWD/tmp/guide-env/bin/python"
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$SHELF" -m experiments.price_live pilot
+"$SHELF" -m experiments.price_live test
+python -m experiments.price_timing
+"$SHELF" -m experiments.build_live pilot
+"$SHELF" -m experiments.build_live test
+```
+
+Temporary serialization uses only the process's own newly created local data. No pickled service archive is supplied. Timings include opening the freshly written file in a warm file-system cache. This does not benchmark crash durability or cold storage.
+
+### L · Buying reviews for related sources
+
+The [source-count model](REREAD.md) needs the 400M scores, fitted local and unrestricted reviewers, topic models, shortlists and whole-volume evidence alignment from section I. The [staged benchmark](BOOK_SERVICE.md) uses the CPU environment from K followed by the primary Apple environment. The two processes communicate through local records with addresses and new descriptors. They open no saved 400M scores to answer questions. Use a single GPU service at a time.
+
+```sh
+for task in hop volume
+do
+  python -m experiments.reread_fit "$task"
+  python -m experiments.reread_eval "$task" val
+  python -m experiments.reread_eval "$task" test
+  "$SHELF" -m experiments.reread_front "$task" pilot
+  "$SHELF" -m experiments.reread_front "$task" test
+  python -m experiments.reread_live "$task" smoke
+  python -m experiments.reread_live "$task" pilot
+  python -m experiments.reread_live "$task" test
+done
+```
+
+The optional one-title rehearsal `python -m experiments.reread_eval hop pilot` checks the offline protocol on title 16. The smoke call serves one validation question per arm on CPU. The pilot and test use the GPU. Pilot data enter neither fitting nor policy selection. To recompute the staged costs and differences from the included tables alone, use `python -m experiments.reread_times hop test` and the corresponding `volume` command.
+
+### M · Ordered evidence and simultaneous price guarantees
+
+Use the novel features, topics and ordered source positions from I. The [path study](evidence/PATHS.md) does not use any of the 400M model scores. Complete the evaluation of the learned weights before starting the separate optimization timings. The CPU profile uses a single thread for the projection and native hull.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.path_design train val test
+python -m experiments.path_fit trees
+python -m experiments.path_fit direct path disorder pool --threads 1
+python -m experiments.path_review val
+python -m experiments.path_review test
+python -m experiments.path_envelope val test
+python -m experiments.path_timing test
+python -m experiments.path_tail val test
+python -m experiments.path_project val test
+```
+
+Keep the recorded validation choice before evaluating the held-out titles. The timing pass starts from predicted quantities. It excludes text ingestion, index building and the neural estimates.
+
+### N · Reuse the search encoder for the answer
+
+Use the fitted search ordering, ninth-layer hidden states, teacher span distributions, candidate outcomes, single and double action models and the timed hard-budget service from C and D. The [alignment and training plan](STITCH.md) uses four training groups. The [decision plan](STITCH-DECISIONS.md) fits on tune, selects policies on check and only then evaluates test and adversarial splits.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=3 OMP_NUM_THREADS=3
+python -m experiments.stitch_align
+python -m experiments.stitch_train
+python -m experiments.stitch_predictions tune check
+python -m experiments.consult_fit
+python -m experiments.consult_eval check
+python -m experiments.stitch_predictions test adv
+python -m experiments.consult_eval test adv
+python -m experiments.consult_live --plan
+python -m experiments.stitch_parity --device cpu --n 48
+python -m experiments.stitch_parity --device gpu --n 48
+python -m experiments.consult_live --profile
+```
+
+The final command runs all distinct methods on the same fresh requests. The plan includes the fastest eligible competitors from the earlier timed queue. Rerunning the planning command with different timing data may change these older comparison arms. The parity comparison re-encodes separate inputs and evaluates the paired short reader using both frameworks. Never substitute a simulated prediction table for the network in the timed trial. The local adapter and reader weights stay in `tmp/aperture/stitch`. Their training recipe and observed hashes are recorded separately.
+
+### O · A complete reading session with changing preferences
+
+Use the word estimates, directed cue masks, released summaries and reference masks in the Multi-LexSum experiments. The [continuous solver](evidence/REVEAL.md) does not need any downloaded model to run its unit tests. The account comparisons and the timings do need those earlier artifacts. Retain the development choices before running each test. The native modules include the earlier implementations. If editing C++ sources, delete the locally built `tmp/_reveal*.so` first so that includes are rebuilt too.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/test_reveal*.py
+python -m experiments.reveal_test select dev
+python -m experiments.reveal_test test
+python -m experiments.reveal_timing stress
+python -m experiments.reveal_timing test
+python -m experiments.reveal_bound_test stress
+python -m experiments.reveal_bound_test book
+python -m experiments.reveal_guard_test book
+python -m experiments.reveal_guard_test stress
+python -m experiments.reveal_grid_test tune
+python -m experiments.reveal_grid_test test
+```
+
+The opposing stress input can allocate over 1 GB of transient storage during vector growth. Report active predecessor counts separately. The grid comparator recomputes from checkpoints on large products. The stability pass records its active saved polynomial records separately from the arrays returned for all words. The analytical and empirical resolution choices belong to different runs. Use only within-run paired ratios.
+
+### P · Learn from one decoder position
+
+Start after B and O, with the original released account checkpoints and the three aligned inventories of long texts. The extraction runs use the reference Transformers build. The fresh service additionally needs the ML and native dependencies in the primary environment. For these combined processes place the reference site directory first, scoped to the process. Use dedicated work directories for an independent replication. The recorded selectors and their hashes belong to the original experiment. Keep separate records for newly trained weights.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=2 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+export REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+for model in short tiny
+do
+  "$REF" -m experiments.first_pass "$model" train dev test
+done
+python -m experiments.first_targets
+arms=(position lexical soft_graph encoder attention effect measured bart soft_bart pegasus both joined soft_pegasus soft_both soft_joined)
+python -m experiments.first_learn "${arms[@]}"
+python -m experiments.first_select grid position direct local graph lexical soft_graph encoder attention effect measured bart soft_bart pegasus both joined soft_pegasus soft_both soft_joined
+python -m experiments.first_select choose
+python -m experiments.first_select dev
+python -m experiments.first_learn "${arms[@]}" --jobs test
+python -m experiments.first_select test
+python -m experiments.reveal_test test --model soft_joined
+"$REF" -m experiments.first_cosine first_test
+python -m experiments.first_route train
+python -m experiments.first_route test
+for model in short tiny
+do
+  PYTHONPATH="$REFSITE" python -m experiments.first_writer "$model" --smoke
+  PYTHONPATH="$REFSITE" python -m experiments.first_writer "$model"
+done
+python -m experiments.first_bills
+```
+
+Use Bash or Zsh for the arrays in P and S. The first selection fixes model and display choices on development. The second fixes title purchase controls using training data. The live bill uses the two preregistered single-generator families. Inspect the saved token-ID and source-address parity separately from the comparison with the highest-scoring multi-encoder method. Test and development generation traces are not redistributed.
+
+### Q · Shorter sources, simultaneous completion and balanced distributions
+
+Start after the full novel comparisons in I, L and M with candidate addresses, the serialized scores and the out-of-fold training folds retained. Compute new source vectors once, separately from any response supervision. Repeat each selection from the validation pass before evaluating test. The additional numerical controls after the original solve are described in [the repair protocol](BALANCE-REPAIR.md).
+
+```sh
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$REF" -m experiments.fragment_write
+python -m experiments.fragment_design train val test
+python -m experiments.fragment_fit train
+python -m experiments.completion_fit
+for part in val test
+do
+  for stage in fragment_fit fragment_eval completion_eval completion_words completion_clock balance_eval balance_clock
+  do
+    python -m "experiments.$stage" "$part"
+  done
+done
+python -m experiments.balance_repair
+python -m experiments.fragment_report
+```
+
+Keep the measured cost of the new bank separate when comparing a richer posterior to one using only the earlier whole-paragraph evidence. Exact completion under a cardinality cap and agreement with an additive selection under a word cap have different objectives.
+
+### R · Purchasing reviews when the final answer has a word cap
+
+Use the same novel inventory as Q. The sensor predicts a conditional distribution of an unobserved verdict. The fully informed teacher and every out-of-fold feature have to be available for this study. No held-out labels enter a visibility policy. The CPU timing of discrete values is a separate ablation.
+
+```sh
+python -m experiments.bid_fit
+python -m experiments.bid_decisions
+for part in val test
+do
+  python -m experiments.bid_eval "$part"
+  python -m experiments.bid_hull "$part"
+done
+python -m experiments.conditional_fit
+for part in val test
+do
+  python -m experiments.conditional_eval "$part"
+  python -m experiments.conditional_report "$part"
+done
+for part in pilot stress test
+do
+  python -m experiments.tolerance_clock "$part"
+done
+python -m experiments.tolerance_ties
+python -m experiments.words_parity
+for part in pilot test
+do
+  PYTHONPATH="$REFSITE" VECLIB_MAXIMUM_THREADS=2 python -m experiments.words_front "$part"
+  python -m experiments.words_live "$part"
+  python -m experiments.words_times "$part"
+done
+```
+
+The parity program is a development check with known replies. For live calls every purchased verdict comes from a new model evaluation. Run the services sequentially on one GPU. Budget the time for reading the entire collection and for clearing any unrelated accelerator workload first. The ten services all receive the same freshly constructed CPU front end. Compare different families on their own charged inputs.
+
+### S · Three purposes for a scientific paper
+
+Start after F, including all 26 earlier SciZoom inventories, all eight parquet shards, the earlier sentence models, reading features and BGE. Rebuilding the five evaluation groups reads the target columns to establish eligibility and then writes isolated target files. Do not copy references into source features. The two word-training subsets and the earlier selector groups are distinct from the 1,263 additional calibration articles. [The availability amendment](EDITS-AVAILABILITY.md) records the replacement of the empty ICML group.
+
+```sh
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+panels=(ladder_iclr ladder_neurips ladder_extra ladder_icml ladder_emnlp)
+arms=(soft hard shap near rich context attention effect rich_hard rich_shap rich_near pool flow scramble)
+python -m experiments.ladder_data
+python -m experiments.ladder_inputs fit
+python -m experiments.ladder_credit train
+python -m experiments.ladder_credit verify
+PYTHONPATH="$REFSITE" python -m experiments.ladder_field fit
+python -m experiments.ladder_learn "${arms[@]}"
+python -m experiments.ladder_grid "${arms[@]}"
+python -m experiments.ladder_select
+python -m experiments.edit_data data
+PYTHONPATH="$REFSITE" python -m experiments.article_encode --threads 2 ladder_edit1 ladder_edit2 ladder_edit3
+python -m experiments.edit_data prepare
+PYTHONPATH="$REFSITE" python -m experiments.edit_heads
+python -m experiments.edit_data predict "${arms[@]}"
+python -m experiments.edit_build dev
+python -m experiments.edit_build fit
+python -m experiments.edit_fit absolute relative center ranking difference change
+python -m experiments.edit_scores dev
+python -m experiments.edit_select
+```
+
+The original working directory includes article predictors under `output/ladder-writers`. The public source distribution records their checksums. If those local safe-tensor files are available, copy them to `tmp/ladder/` after building the inventories for exact replay. Otherwise retrain them in an independent copy with the commands above. Before any new test evaluation freeze the choices from the reproduction. The supplied checks on `EDIT_SELECTION.sha256`, `LADDER_SELECTION.sha256` and `LADDER_WEIGHTS.sha256` apply to the **original** choices. To repeat with new checkpoints keep the original tree untouched. In the independent copy preserve its new development settings and measurements using the specimen commands below, then check those manifests. Do not regenerate them from test performance. Benchmarking scripts store transient graphs, text, predictions and generated output only under `tmp/`.
+
+```sh
+mkdir -p output/ladder-writers
+cp tmp/ladder/writer-*.safetensors output/ladder-writers/
+shasum -a 256 output/ladder-writers/* > LADDER_WEIGHTS.sha256
+shasum -a 256 output/ladder-words.json results/ladder_validation.csv > LADDER_SELECTION.sha256
+shasum -a 256 output/edit-{selection,limits}.json results/{edit_validation,edit_limits_validation}.csv > EDIT_SELECTION.sha256
+shasum -a 256 -c LADDER*.sha256 EDIT*.sha256
+PYTHONPATH="$REFSITE" python -m experiments.article_encode --threads 2 "${panels[@]}"
+python -m experiments.ladder_inputs audit
+PYTHONPATH="$REFSITE" python -m experiments.ladder_field audit
+python -m experiments.ladder_learn "${arms[@]}" --jobs audit
+python -m experiments.edit_build audit
+python -m experiments.edit_scores audit
+python -m experiments.ladder_audit "${panels[@]}"
+python -m experiments.ladder_report audit
+PYTHONPATH="$REFSITE" python -m experiments.ladder_cosine "${panels[@]}"
+python -m experiments.ladder_report cosine
+python -m experiments.edit_cost
+python -m experiments.ladder_clock
+```
+
+The source-only encoding and the candidate construction can overlap fitting in time. Keep reference scoring after the saved decisions. The optional generator uses H's isolated interpreter. Its input has no reference texts. To avoid a cached completion when changing prompts, start from a clean generation output path.
+
+```sh
+python -m experiments.ladder_generate
+tmp/generation/bin/python -m experiments.generate ladder
+python -m experiments.ladder_generator_report
+```
+
+### T · Which reviews are indispensable for a nested display?
+
+Run R and the conditional teacher and channel fitting from the earlier work first. Keep the 400M model outputs as an offline meter behind the oracle. The verifier uses SciPy's MILP implementation as an independent control. First freeze the development selection, then run all three replay partitions. The pilot repeats the first development title.
+
+```sh
+for part in val test; do python -m experiments.admission_bank "$part"; done
+python -m experiments.admission_select
+shasum -a 256 -c ADMISSION*.sha256
+for part in pilot val test; do python -m experiments.admission_eval "$part"; done
+for part in val test; do python -m experiments.admission_report "$part"; done
+```
+
+### U · Train for the last arrival
+
+Use the out-of-fold fragment panel from R, the compiled native implementation and the CPU training stack. The reference integration uses mpmath. The clock report also reads the preserved `results/race_precision_initial.csv` from the superseded code. Run the current numerical checks against the corrected implementation. A training group is an intact list only for the correction experiment. The reviewer has its own sample rule.
+
+```sh
+python -m experiments.race_clock shelf
+python -m experiments.race_clock stress
+python -m experiments.race_precision
+python -m experiments.race_reference
+python -m experiments.race_clock_report
+for part in fit val; do python -m experiments.race_calibrate "$part"; done
+for part in select val; do python -m experiments.race_select "$part"; done
+python -m experiments.race_calibrate test
+python -m experiments.race_select test
+```
+
+The following reader adaptation uses the same Transformers 5 environment as S. Set `REFSITE` as in S. The hash list `RACE_CHECKPOINT.sha256` records local trained weights under `tmp` and timing logs from this run. Exclude it from source-only checks. A newly trained run can have different bytes. The adaptation fits two independent models and freezes a merge on validation titles before evaluating just the selected members on test books.
+
+```sh
+export REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+for task in survival direct; do
+  PYTHONPATH="$REFSITE" OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python -m experiments.race_train "$task"
+done
+PYTHONPATH="$REFSITE" python -m experiments.race_scores val
+python -m experiments.race_merge fit
+python -m experiments.race_merge select
+python -c 'from experiments.race_merge import FAMILIES,PLAN;import json;a=json.loads(PLAN.read_bytes());print(*[a[f]["name"] for f in FAMILIES])' >tmp/race-names.txt
+xargs env PYTHONPATH="$REFSITE" python -m experiments.race_scores test --models <tmp/race-names.txt
+python -m experiments.race_merge test
+for part in val test; do python -m experiments.race_result "$part"; done
+```
+
+### V · Pool paragraph space
+
+Use all 512 names from the earlier predictions, including the combined reader from R and the new corrections from U. The first audit diagnoses the ranking, and the second changes the contract to a shared word count. In the stronger competitor audit omit `--reuse` to force rebuilding the static controls. Use the same frozen selections for every sensitivity.
+
+```sh
+python -m experiments.allot_sources
+for part in fit val test; do python -m experiments.allot_fit "$part"; done
+python -m experiments.allot_select
+for part in pilot val test; do python -m experiments.allot_eval "$part"; done
+for part in val test; do python -m experiments.allot_repair "$part"; done
+for part in fit val select read-val test; do python -m experiments.allot_informed "$part"; done
+for part in val test; do python -m experiments.allot_hull "$part"; done
+```
+
+### W · Predict position-sensitive overlap
+
+Complete S first, including its whole-sentence features and reference-free word forecasts. The additional calibration articles in S provide training text. The 384 development papers are common across both studies. For data collection use the downloads from the earlier article studies or restore network access just for that step. Keep all earlier panel files available to the exclusion checks.
+
+```sh
+python -m experiments.alignment_data data
+for part in pilot fit; do python -m experiments.alignment_inputs "$part"; done
+for task in prepare pilot learn direct val; do python -m experiments.alignment_fit "$task"; done
+for task in prepare train; do python -m experiments.alignment_states "$task"; done
+for part in pilot val; do python -m experiments.alignment_graph "$part"; done
+python -m experiments.alignment_select
+PYTHONPATH="$REFSITE" python -m experiments.alignment_data encode
+python -m experiments.alignment_data prepare
+PYTHONPATH="$REFSITE" python -m experiments.alignment_data field
+python -m experiments.alignment_data predict
+for task in inputs fit graph; do python -m "experiments.alignment_$task" test; done
+```
+
+After W has produced the candidate graphs, the decision scripts use no reference labels. Both timing programs save a rule on validation. The scoring program and its integer oracle diagnostics open the held labels after the readers have been selected. The cosine comparison produces `ladder_cosine_align*.csv` using the frozen tokenizer and independent encoder.
+
+```sh
+for task in clock defer; do
+  for phase in pilot val test; do python -m "experiments.alignment_$task" "$phase"; done
+done
+python -m experiments.alignment_audit pilot
+python -m experiments.alignment_report pilot
+python -m experiments.alignment_audit test
+python -m experiments.alignment_report test
+PYTHONPATH="$REFSITE" python -m experiments.alignment_report encode
+python -m experiments.alignment_report cosine
+```
+
+### X · Pay for small reviews in one or two waves
+
+Use the calibrated models and per-title scores from U, the earlier count head and the held-out front-end files from R. The allocation fit needs only the validation predictions and occurs after the reviewer selection. The opportunity-cost comparison in `hull` needs the fixed-width test results from U. The CPU parity check needs all seven validation checkpoints. For the last two stages use the MLX stack on the same Mac, with one active graphics job. Use the original model input pipeline for checks before timing the fresh service. The front-end time comes from the same stored request groups used by the earlier word-limited service. The fresh service opens both levels of reading contract in each call.
+
+```sh
+python -m experiments.race_purchase fit
+for task in test hull; do python -m experiments.race_budget "$task"; done
+python -m experiments.race_tokens
+python -m experiments.race_live fixture
+python -m experiments.race_device --device cpu --n 128 --all
+python -m experiments.race_live smoke
+python -m experiments.race_device --device gpu --n 128 --all
+for part in pilot test; do
+  python -m experiments.race_live "$part"
+  python -m experiments.race_times "$part"
+done
+```
+
+The fixture requires the survival model at epoch one, the cheap correction and the validation front end. Its partial inputs are for debugging only. The live grades and timing comparison are regenerated separately. The output role table can map two controls to one distinct implementation. The worker runs each unique method once per group. The reporter joins issued widths to paid calls, checks both budget totals and title splits, and refits empirical fixed mixtures after each of 10,000 paired whole-title draws. The right-hand mixing weight is the probability of choosing the second displayed method.
+
+### Y · Restarting, appending and rolling back
+
+The ordering programs use the Qwen tokenizer and the exact book address files produced by X. The early `prior` rehearsal needs only the earlier 512-address inputs. The answer test requires the original NovelHopQA parquet files solely for eligible references and grading. Use `GEN` for the isolated Python 3.11 executable with `requirements-generation.txt`. The source and test reference texts stay in `tmp`. Task `check1` uses the prior as a structural input in every arm, and cannot be passed to the generator for grading.
+
+```sh
+python -m experiments.turn_inputs draw
+python -m experiments.turn_inputs check
+"$GEN" -m experiments.turn_generate --audit check1
+for part in smoke prior pilot test; do python -m experiments.turn_cache "$part"; done
+for part in pilot test; do python -m experiments.turn_inputs "$part"; done
+"$GEN" -m experiments.turn_generate --audit pilot1 test1 test2 test3
+"$GEN" -m experiments.turn_generate pilot1 test1 test2 test3
+python -m experiments.turn_score pilot1
+python -m experiments.turn_score test1 test2 test3
+```
+
+Grading `test1` alone is sufficient for the primary test. Each wave is independently resumable. Changing any input changes the digest, which prevents offset-based reuse of outputs. The clock baseline includes the cold 256-word answer and the separately timed first answer in the progressive run, which is an identical single-view action. Only wave one pays for all four independent cold prompts and all four alternative source-order prompts.
+
+### Z · Price a response, protect a group and decide again
+
+These programs use the existing location head, answer spans, confidence logits, action-cost panels and width-specific replies for the four SQuAD partitions. The first command separates labels and counterfactual replies from all features available at decision time. Training fits small supervised response models in the ordinary environment. The aggregate fixed-mixture audit deliberately sees outcomes and optimizes a strong comparator. This is separate from the prospective policy. The numerical mesh is a diagnostic after selection, with one large in-memory grid for 1,448,090 offers.
+
+```sh
+python -m experiments.value_data tune check
+python -m experiments.value_fit --smoke
+python -m experiments.value_fit
+python -m experiments.value_read select
+python -m experiments.value_direct
+python -m experiments.value_select
+python -m experiments.value_data test adv
+for phase in check test adv; do python -m experiments.value_eval score "$phase"; done
+for phase in check test adv; do python -m experiments.value_eval audit "$phase"; done
+python -m experiments.value_grid
+python -m experiments.value_group
+python -m experiments.value_protect check test adv
+python -m experiments.return_fit
+python -m experiments.return_choice
+for phase in check test adv; do python -m experiments.return_eval "$phase"; done
+for phase in check test adv; do python -m experiments.return_eval --audit "$phase"; done
+python -m experiments.return_control check test adv
+```
+
+The `value_grid` script checks equality with the old fixed-point plans at 96 before measuring alternative precision. `return_control` holds the opener, price and final read rule fixed, then changes what the buyer knows about the first response. The recomputed fixed-menu hull has access to a population mix. The live buyer has separate constraints on groups of up to 128 requests in hash order. The last group of 74 counts in full.
+
+### AA · Static tables, spectral controls and the value of membership checks
+
+Use the whole-edition files, previous lexical and shared-term models, 512-position training traces and the trained 32M reader from U. The first command needs public network access, with exact inputs listed in [the static manifest](experiments/dictionary_files.json). The static MRL model is the earlier download. Only the independent pooling check needs the two additional packages in the isolated target. See [the fixed protocol](DICTIONARY-FIT.md), [review plan](DICTIONARY-OFFERS.md) and [boundary experiment](BOUNDARIES.md).
+
+```sh
+python -m experiments.dictionary_fetch
+uv pip install --target tmp/dict-ref --no-deps model2vec==0.12.1 model2vec-rs==0.6.1
+PYTHONPATH="$PWD/tmp/dict-ref" python -m experiments.dictionary_parity
+python -m experiments.dictionary_data train val test
+python -m experiments.dictionary_fit fit
+python -m experiments.dictionary_fit val
+python -m experiments.dictionary_choice
+python -m experiments.dictionary_fit test
+python -m experiments.dictionary_eval
+python -m experiments.dictionary_fit folds --names rich
+python -m experiments.dictionary_fit train --names rich
+PYTHONPATH="$REFSITE" python -m experiments.dictionary_scores smoke val train
+python -m experiments.edition_fit val
+python -m experiments.edition_select
+python -m experiments.edition_budget
+python -m experiments.edition_fit train
+python -m experiments.boundary_select
+python -m experiments.edition_result smoke
+python -m experiments.boundary_result smoke
+PYTHONPATH="$REFSITE" python -m experiments.dictionary_scores test
+python -m experiments.edition_result test
+python -m experiments.edition_result hull
+python -m experiments.boundary_result test
+python -m experiments.boundary_result hull
+```
+
+The `rich` model is the frozen development choice. The `folds` command generates additional predictions for the training articles. It leaves the original full fit intact. Reviewer calibration on validation generates four held-out folds and one refit for new tests. The training calibration is an overfit sensitivity check. The original small reader may have seen its labels. Conditional laws use all-outcome numerical checks in [the tests](tests/test_offer_sets.py). To compare nonprefix selections at identical token budgets, include [the new planner tests](tests/test_boundary_buy.py).
+
+### AB · Fresh CPU bills for static and contextual writers
+
+The timed reader uses the reference network stack for all methods, retaining the numerical extensions and book inputs in the ordinary environment. No reference scores are permitted for a live decision. The separate maximum-score audit compares the emitted addresses and words with the locked earlier selections after serving the entire panel. In this deployment a group has at most 32 questions. It is not a replay of the original 16-request trial.
+
+```sh
+PYTHONPATH="$REFSITE" python -m experiments.edition_kernel
+PYTHONPATH="$REFSITE" python -m experiments.edition_live plan
+PYTHONPATH="$REFSITE" python -m experiments.edition_live smoke
+for part in pilot test; do
+  PYTHONPATH="$REFSITE" python -m experiments.edition_live "$part"
+  PYTHONPATH="$REFSITE" python -m experiments.edition_times "$part"
+done
+```
+
+The last-layer choice in `timed.json` is fixed on 384 validation pairs. Timer noise can change the choice when recreating the plan. To reproduce the exact existing choice on different hardware retain the saved kernel table with the plan. Timing includes calls to the 32M reader only on paid addresses. See [the service protocol](EDITION-SERVICE.md).
+
+### AC · What can disappear *inside* the reader?
+
+Use the verifier, paid replay tables, trained heads and original request order in §Z. The layer study also uses the original full-reader orders of §Z for the first 128-token allocator. Only the `check` selection set determines the new schedules. Use the normal Mac environment for these runs. The CPU diagnostics use PyTorch and the local fully converted weights. The outer packing module also imports MLX.
+
+```sh
+python -m pytest -q tests/test_paid_spans.py tests/test_focus_path.py tests/test_inside_head.py tests/test_edition_service.py
+python -m experiments.paid_parity
+for run in audit pilot check choose transfer adv; do
+  python -m experiments.focus_check "$run"
+done
+python -m experiments.inside_data pilot tune check
+python -m experiments.inside_fit pilot tune
+python -m experiments.inside_score
+python -m experiments.inside_paths pilot
+python -m experiments.inside_paths check
+```
+
+The [unchanged-purchase check](results/paid_parity_check.csv) compares 21 budgeted policies. The first ten with `per_item=3072` have stored choices to compare address, width and cost for each request. The rest compare aggregate F1, source and cost. The [attention audit](results/focus_audit.csv) compares three things separately. They are the uncropped reference with the public model interface, selected hidden rows with the full block, and five points of a logit suppression flow with a fresh softmax. `focus_check check` reruns the frozen model on each development schedule and can take over an hour.
+
+The `inside_data` cache requires about 3.6 GB for intermediate half-precision training and validation states, plus space for the predicted scores. `inside_paths check` resumes from `tmp/inside/check/paths`. Use an empty directory for independent replication or after changing weights. Training uses no validation states or labels. The uncut teacher is computed on identical questions and passages. A changed batch can still move a near tie. The predictions are for location selection on the training and selection panels only. During actual service the new head observes the real state on each call.
+
+Continue with the cut and exit selection on the completed forecast tables.
+
+```sh
+python -m pytest -q tests/test_inside_route.py
+python -m experiments.inside_schedule
+```
+
+### AD · A million observation times
+
+Use the full editions from the novel study and pinned static tables in §AA. [Clock protocols](CLOCK.md) · [evaluation plan](CLOCK-TEST.md). The per-query generator and the grader are separate commands. Fix the numerical library thread count before Python starts. The 64-dimensional stress matrix is generated locally by a seeded random process. Do not mix it into results for real paragraphs.
+
+```sh
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_spectral_path.py
+python -m experiments.clock_data smoke library large
+python -m experiments.clock_tune
+python -m experiments.clock_compare smoke library large
+python -m experiments.clock_edition pilot
+python -m experiments.clock_edition stream static
+python -m experiments.clock_evidence
+python -m experiments.clock_euler
+```
+
+The timing choice uses the first direction of each matrix. Retain `output/clock.json` to reproduce the frozen method and batch settings on other devices. Rerunning the tuning command chooses them again. Full timing, the compressed direct comparison and both arc methods all include run extraction. Matrix preparation is a separate measurement, combined with query time in the `with_index` column. The larger two resolutions compare the two arc tests, retain a direct comparison on every coarser 4,097-point vertex, and check individual fine events with the direct method. The cell count is the size of the **implicit** grid. Do not equate it with allocated memory or the number of evaluations.
+
+The `resume` subcommand of `clock_edition` uses completed files in `tmp/clock/stream`. Starting with `stream` recomputes them. Every request in the 20-stream edition is kept in the timing output. The primary evidence rows in `clock_relevance.csv` omit unaligned references and the previously excluded edition. The full-answer count for an oracle path and the count for the union of every visited address are different quantities. Euler uses eight choices per title or the entire title if shorter. Zero in its `steps` column is the exact spectral solution.
+
+### AE · Paying to locate and verify quotations
+
+Run after the saved readers, prefixes, calibration records, paid span trace and cropped hidden states in §§Z and AC are available. See [the first purchase](APERTURE-DEPTH.md), [the conditional continuation](SECOND-SCAN.md), [shortening the reader](SHORTCUTS.md) and [the service protocol](FOCUS-LIVE.md). Use one device process at a time for accelerator timing. The last two sweeps issue real queries.
+
+```sh
+python -m experiments.scan_fit
+python -m experiments.scan_select
+python -m experiments.scan_eval check test adv
+python -m experiments.rescan_choice
+python -m experiments.rescan_eval check test adv
+python -m experiments.focus_live plan
+python -m experiments.focus_device --device cpu
+python -m experiments.focus_live smoke
+python -m experiments.focus_times smoke
+python -m experiments.focus_device --device gpu
+for phase in pilot test
+do
+    python -m experiments.focus_live "$phase"
+    python -m experiments.focus_times "$phase"
+done
+```
+
+The offline purchase data use a different numerical reference from the device. Match the first block against the device controls. The `smoke` biller also replays previous service records to check the joins. The observed charge includes previously purchased scan locations exactly once. `rescan_*_diff` contains a no-update route with identical prices and observation counts on the initial scan. Comparing with the single-scan model changes the rule as well as access to the first prediction.
+
+```sh
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.shortcut_plan
+for kind in plain boundary dynamics both
+do
+    python -m experiments.shortcut_train 6 "$kind" --epochs 4
+done
+python -m experiments.shortcut_choose transfer
+for size in 8 4
+do
+    for kind in $(python -c 'from experiments.shortcut_choose import roles; print(" ".join(roles()))')
+    do
+        python -m experiments.shortcut_train "$size" "$kind" --epochs 4
+    done
+done
+python -m experiments.shortcut_choose select
+```
+
+Use the [frozen initialization](output/shortcut-paths.json) to omit `shortcut_plan` when its inputs already exist. These experiments fit only the shared span verifier. Fresh student weights and continuous logits remain under `tmp/shortcut`. The historical summaries list the checksums of the fitted weights. An independent training run can differ at floating-point ties.
+
+### AF · Opening only the books that can change the evidence
+
+This study needs the original volumes, the BGE matrices from the whole-volume experiment and the static vocabulary assets from §AA. The candidate reader first builds indexes with no labels. The only supervised title classifications occur in training and validation. The 20 streams of final questions are mixed by a hash of the question before any routing decisions. See [options](LIBRARY.md), [choices](LIBRARY-CHOICE.md) and [timing](LIBRARY-SERVICE.md).
+
+```sh
+python -m experiments.library_route choose val
+python -m experiments.library_fit train fit val
+python -m experiments.library_scores val
+python -m experiments.library_flat val
+python -m experiments.library_choice
+python -m experiments.library_eval val
+python -m experiments.library_eval val --bounds
+python -m experiments.library_fit test
+python -m experiments.library_route test
+python -m experiments.library_scores test --methods dense static terms
+python -m experiments.library_flat test
+python -m experiments.library_eval test
+python -m experiments.library_eval test --bounds --wide
+```
+
+Use the same pinned CPU reference environment as the whole-book reader for generating fresh BGE request embeddings. The additional validation reader is already frozen before any test probes. The masked control uses the two strongest families only.
+
+```sh
+export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 HF_HUB_DISABLE_PROGRESS_BARS=1
+python -m experiments.library_scores test --masked --methods dense static
+python -m experiments.library_flat test --masked
+python -m experiments.library_eval test --masked
+python -m experiments.library_eval test --masked --bounds --wide
+for phase in smoke pilot test
+do
+    python -m experiments.library_live "$phase"
+    python -m experiments.library_times "$phase"
+done
+```
+
+The replay reads arrays of every local score. It can count logical purchases and check regret against a full enumeration, but cannot provide a full service time. The live reader uses the persisted source matrices, embeds each batch of fresh questions separately for every model, computes only requested local scores and serializes the original words. `library_live_test_parity.csv` compares with the independently produced exhaustive forecasts, if present. Rerun `library_times test` after completing both runs for that comparison. For setup accounting, `bge_write` comes from the original per-volume CPU encoding receipts. `indexed` counts representation bytes and common source words with the listed dictionary components. Shared weights, scratch arrays, mapping overhead, and extra copies for simultaneous benchmark controls are separate.
+
+## AG · Direct library controls and conditional passages
+
+[Unbounded and saturating scores](LIBRARY-DIRECT.md) use the inventories and live environment in AF. Run the models below with the same CPU settings as the live comparison. The scalar replay requires both the stored ordinary and name-masked forecasts.
+
+```sh
+python -m experiments.library_scalar choose
+python -m experiments.library_scalar val
+python -m experiments.library_scalar test
+python -m experiments.library_scalar test --masked
+for phase in smoke pilot test report
+do
+    python -m experiments.library_direct_live "$phase"
+done
+```
+
+Restore the standard environment. For [conditional modeling](PIVOT.md) use the complete-book out-of-fold individual scores, BGE arrays, fragment caches, ordered path responses and the frozen count predictor. Books are identified here. Cost estimates start *after* obtaining those observations. Training only uses the 16 designated books. Keep the four classifiers and compare their hashes before producing any new test scores.
+
+```sh
+unset PYTHONPATH
+python -m experiments.pivot_fit train pilot val
+python -m experiments.pivot_choice
+python -m experiments.pivot_fit test
+python -m experiments.pivot_eval val test
+```
+
+The forecast stores all 512 ordered addresses and a 128 by 128 table of conditional logits per classifier in temporary storage. It needs approximately 710 MB for both splits. The phase `pivot_choice` only reads development titles. The two forecast and development jobs may run concurrently. `pivot_test.csv` and `pivot_test_diff.csv` include both question weights and equal title weights. The `supplied` rows condition on a known marked paragraph, averaging over available anchors within each question. They must be excluded from a deployable ranking.
+
+## AH · First event and sparse conditional predictions
+
+Use the main 512 ordered predictions of AG and all earlier assets of the whole-book fragment reader. [The model](ORIGIN.md) and [selection](ORIGIN-LAW.md) keep a specified active prefix. The all-rows check is a separate transfer experiment.
+
+```sh
+python -m experiments.origin_fit train pilot val
+python -m experiments.origin_choice
+python -m experiments.origin_fit test
+python -m experiments.origin_eval val test
+python -m pytest -q tests/test_origin_law.py tests/test_origin_box.py
+python -m experiments.origin_tune parity tune
+for part in smoke pilot test
+do
+    python -m experiments.origin_live "$part"
+    python -m experiments.origin_times "$part"
+done
+```
+
+The choice reads labels from the development books only. Generation of test forecasts without labels may overlap it. Report the full schedule from `output/origins/pricing.json`. The numerical runtime and C++ source features use the same local build as AG. Setup includes the common rank and supporting assets loaded from disk. The timer starts with these already available. It includes all subsequent predictions, uncertainty checks, charges and source-order extraction. No saved conditional score table enters that path. The earlier forecasts for the 16 and 32 positions are read outside the timer for independent verification. The 512-position law is evaluated from scratch in both sparse and full paths. Budget labels, digests and parity are retained in the output CSVs. Only temporary files contain the membership masks. The two large time claims to check are the paired comparisons of `sparse` against `triangle`, and `all_sparse` against `all_starts`. A separate direct competitor can still be preferable on cost or evidence recovery.
+
+## AI. Reusing the question encoder
+
+Complete the library and direct score runs first. These steps require both the ordinary and name-masked question files. The filters are learned from training vectors and selected by development error. The costly-call policy is chosen by splitting the eight development titles. The final calls do not use supplied book IDs.
+
+```sh
+python -m pytest -q tests/test_query_field.py tests/test_quick_book.py tests/test_call_query.py
+python -m experiments.adapter_fit fit val
+python -m experiments.adapter_fit test test_masked
+for part in val test test_masked; do python -m experiments.adapter_score "$part"; done
+python -m experiments.adapter_route fit
+python -m experiments.adapter_route test
+python -m experiments.adapter_route test_masked
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 HF_HUB_DISABLE_PROGRESS_BARS=1
+    for part in smoke pilot test; do
+        python -m experiments.adapter_live "$part"
+        python -m experiments.adapter_times "$part"
+    done
+)
+```
+
+The later versions of Transformers and the model setup are the same as in the direct library run. Keep training and score replays in the main environment. The faster matrix product can resolve very close comparisons differently. Check `adapter_live_test_check.csv` for every change. The ratio tables use *base time divided by method time*. A gain in a representation metric does not guarantee a better rank or a cheaper call.
+
+## AJ. Local term maps and finite-time checks
+
+Use the original library passage banks and all score and live caches from AI. The writing stage only needs the documents. Training and validation are separate stages. The three stored stages per book are useful for evaluation. At deployment each variant buys only its own maps. The 128-row calculation is a diagnostic on a smaller incidence matrix.
+
+```sh
+python -m pytest -q tests/test_source_terms.py tests/test_term_curve.py
+for part in train val test; do python -m experiments.lexicon_bank "$part"; done
+python -m experiments.lexicon_fit train val test samples fit
+python -m experiments.lexicon_scores val
+python -m experiments.lexicon_scores test test_masked
+python -m experiments.lexicon_field
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 HF_HUB_DISABLE_PROGRESS_BARS=1
+    for part in smoke pilot test; do
+        python -m experiments.lexicon_live "$part"
+        python -m experiments.lexicon_times "$part"
+    done
+)
+```
+
+The live audits read numerical references only **after** serving the queries. The timings charge the document bank, solve, packing, local storage, filtering and startup separately. The selected map is pinned in `output/lexicon/policy.json`. Use the same BLAS library if reproducing its exact ordering. The original implementation checks all shared baselines against AI on the same host.
+
+## AK. Local co-occurrences without sampling cuts
+
+Keep the term and contextual score references from AI and AJ. The compiled positions and Shimmer expansion are measured separately. Only the positional methods need the former. The six input families include four without BGE and two with it. Train all six scoring variants on matched observations in each family.
+
+```sh
+python -m pytest -q tests/test_coincidence.py tests/test_coincident_reader.py
+python -m experiments.coincidence_data train val test
+python -m experiments.coincidence_fit samples fit
+python -m experiments.coincidence_scores val
+python -m experiments.coincidence_scores test test_masked
+python -m experiments.coincidence_grid
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 HF_HUB_DISABLE_PROGRESS_BARS=1
+    for part in smoke pilot test; do
+        python -m experiments.coincidence_live "$part"
+        python -m experiments.coincidence_times "$part"
+    done
+)
+```
+
+The native extension takes positions in the original word sequence, with gaps for excluded tokens. The test reference sums over every possible segment boundary and includes repeated words. The score replay uses unaltered dot products. The live comparison prices the original and accelerated arithmetic on uncached requests. `coincidence_grid.csv` varies the survival rate or numerical grid with the selected interval predictor held fixed.
+
+## AL. Exact projected quartet scores
+
+Use the conditional models prepared in AH. The diagnostic compares 0 through 32 rounds of edge matching to the original exact projection, for each set size and each of the two ways of combining sizes. In `pivot_dynamics.csv` sizes 0 and 1 designate the joint and fixed-count mixtures. The timers for a given group and size repeat on each reported iteration. Count them only once. The ranking timer uses the joint mixture.
+
+```sh
+python -m pytest -q tests/test_pivot_law.py tests/test_quartet.py
+python -m experiments.pivot_dynamics
+python -m experiments.quartet_bench val
+python -m experiments.quartet_bench test
+```
+
+The schedule is chosen by timing in development. It can change under machine load. The quartet phase checks the selected sets at both depths against a complete dense accumulation. All of these methods start with the same predicted conditional arrays. The full forecast costs in `pivot_cost_test.csv` and the earlier book pipeline remain outside this timer. Use `quartet_test_ratio.csv` for measured pair, kernel and joint comparisons within each width.
+
+## AM. Reopening a window after a short reader
+
+Finish AE, including the selected weights, before this stage. For a CPU-only mathematical test run `tests/test_repair_cost.py`. The selection, reference comparison and live timers use the Apple environment and the same frozen inputs as the preceding reader studies. Do not run any other GPU benchmark at the same time.
+
+```sh
+python -m pytest -q tests/test_repair_cost.py
+python -m experiments.shortcut_repair
+python -m experiments.shortcut_device cpu
+python -m experiments.shortcut_live plan smoke
+python -m experiments.shortcut_device gpu
+python -m experiments.shortcut_live pilot test
+```
+
+`shortcut_hindsight.csv` minimizes reruns matching the final address when the student must run first. `shortcut_pick.csv` selects deployable rules using the training-side check set. Each `shortcut_live_*_reruns.csv` adds actual second passes to the original window cap. The common event table also contains their times. Estimates of dense linear and attention work are normalized to the 384-wide teacher. Inspect the live comparison for the actual price of the different architectures.
+
+## AN. English NanoBEIR transfer
+
+Use the original BGE, dictionary models, source-book training files, positional fits and official Ettin reference environment from X, AA and AK. The transfer download verifies each file against the [pinned release](experiments/transfer_sources.json). No code from the downloaded repositories executes. Keep the two environments distinct.
+
+```sh
+python -m experiments.transfer_fetch
+python -m pytest -q tests/test_nano_order.py
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    python -m experiments.nano_data
+)
+python -m experiments.nano_rank smoke
+python -m experiments.nano_rank
+python -m experiments.nano_report
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    python -m experiments.nano_review
+)
+python -m experiments.nano_report review
+```
+
+The final report includes all original rankers. The first run of `nano_report` can be omitted. For a true cold rerun use a fresh working cache, since per-task BGE encodings and full reviewer responses include times from their original run. Public BM25 rankings are available without construction costs and must be excluded from speed claims. `nano_cost.csv` sums per-task time components. A 32-pair reviewer uses its own independently run forward pass. Prefix quality at smaller depths reuses the scores without pretending those calls were timed. `mem` records principal numeric tables, excluding dictionaries, text, Python state, models and transient work. The word table in Bekko is shared. See [the directions](NANOBEIR-RULES.md) for all fusion choices.
+
+## AO. Joint retrieval by local semantic clues
+
+Use the earlier text, vector and expansion assets from AK and the Bekko files from AN. This section does not depend on any NanoBEIR score. `clue_data` saves new document and query projections separately. A temporary copy of a query projection used while training is never passed into a timed search.
+
+```sh
+python -m pytest -q tests/test_clue_reader.py
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.clue_data train val test
+python -m experiments.clue_fit samples fit
+python -m experiments.clue_scores val test test_masked
+python -m experiments.clue_grid
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    for part in smoke pilot test
+    do
+        python -m experiments.clue_live "$part"
+        python -m experiments.clue_times "$part"
+    done
+)
+```
+
+The live arithmetic audit expects the earlier timed coincidence runs for exactly the same stages. The suffix `same` repeats the offline order of floating-point operations including the wide normalization of the whole-query local vector. The faster path computes such vectors from the width in use. The setup charge includes the measured loading of each local table and shared word table. The timing intervals use identical sampled request blocks. Compare full pipeline costs separately from the isolated step counts in `clue_grid.csv`.
+
+## AP. Stable segment gaps and shared prefix limits
+
+Use the stored samples from AO and the prefix forecasts from AC. The second sequence needs the validation purchases of AM. Run separately when measuring time.
+
+```sh
+python -m pytest -q tests/test_clue_stable.py tests/test_repair_curve.py
+python -m experiments.clue_stable fit
+python -m experiments.clue_stable stress
+python -m experiments.clue_stable run
+OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python -m experiments.early_route
+```
+
+The stability replay rechecks training row identities, weights, feature alignment and all original exact top-32 lists. The stress table reports per-call medians on small inputs and single calls at the largest sizes. Compare each method with its own exact-survival reference using `changed` and `sets32`. The fields prefixed `old_` use the original model and its original arithmetic. The timing for positive evaluation is extra work beyond the original feature calculation. The shared prefix oracle orders options after seeing all answers. It cannot be used as a deployed stopping rule.
+
+## AQ. Future discounted credit and certifiable peer batches
+
+Use AN and its reference model environment. Reuse the same 32-entry proposals and both released rerankers. The 400M model uses the same tokenizer and 384-token limit. The fold cache includes all fixed decisions to evaluate proposals after they are frozen.
+
+```sh
+python -m pytest -q tests/test_discount_curve.py tests/test_review_discount*.py tests/test_peer_spend.py
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 HF_HUB_DISABLE_PROGRESS_BARS=1
+    python -m experiments.nano_large
+)
+python -m experiments.nano_purchase static
+python -m experiments.nano_invoice static
+python -m experiments.peer_choose
+python -m experiments.nano_purchase large
+python -m experiments.nano_invoice large
+```
+
+The weighted marked-address approximation uses a ridge coefficient 8, 16 bins and pseudocounts equivalent to 16 pooled observations. `static` denotes the 32M reranker over static fusion. `large` denotes the independent 400M model over identical candidates. Scores from alternative future purchases are only for labels on the earlier tasks, measurements and the expressly marked hindsight oracle. A peer comparison paid in advance only requires the opening observations and subsequent certified calls. The development ledger evaluates stored marginal paths and the audit also runs both causal implementations. The output configuration `peer.json` is selected on the 13 smaller transfer tasks. Its local development score is not a new held-out result.
+
+## AR. Duplicate questions in public forums
+
+Use the verified model files from AN and the versions in [the source manifest](experiments/forum_sources.json). Keep the 36 raw community files local. References, scores and trained decisions remain separate until grading.
+
+```sh
+python -m experiments.forum_fetch
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.forum_index static
+python -m experiments.forum_index bge
+(
+    export PYTHONPATH="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+    export HF_HUB_DISABLE_PROGRESS_BARS=1
+    python -m experiments.forum_review full title
+)
+```
+
+The two review stages refer to which proposal set to use. Each separately reads the title and full post. Token counts are for the actual paired input and verified against independent calls. Delete only the relevant derived arrays in a scratch copy to repeat timings. Queries are never shuffled across communities.
+
+Wait for the corresponding corpus arrays. The first test uses 12 communities with a transferred policy. The second uses separate selection within the three development communities and reports the nine held out. The final first-stage diagnostics include the separate BGE pass.
+
+```sh
+python -m pytest -q tests/test_discount_moves.py tests/test_forum_zoom.py tests/test_forum_invoice.py
+python -m experiments.forum_first dev
+python -m experiments.forum_bids full
+python -m experiments.forum_bids title
+for view in a full title
+do
+    python -m experiments.forum_eval "$view"
+    python -m experiments.forum_invoice "$view"
+done
+python -m experiments.forum_first all
+```
+
+## AS. Let any post compete for the next inspection
+
+Use AR with the full static proposals. Keep the 50-question grouping and the last shorter queue. The selected rule and the controls are in [the access configuration](output/forum/access/methods.json). The follow-ups after the initial title comparison are exploratory.
+
+```sh
+export OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m pytest -q tests/test_review_gradient.py tests/test_access_rank.py
+python -m experiments.access_select
+python -m experiments.access_eval
+python -m experiments.access_invoice
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m experiments.gradient_mesh pilot
+python -m experiments.gradient_mesh test
+```
+
+## AT. Learn the numerical field and test exact alternatives
+
+Keep the one-thread settings in AS. Both numerical fitting stages use the same trained observation law. The test label scripts use question priors only, without test judgments. Apply the saved predictors to the actual ranked candidates in the reporting scripts. Numerical-only probes of synthetic laws use the same exported parameters. The direct crossing algorithm uses a C++17 extension compiled on first use.
+
+```sh
+python -m pytest -q tests/test_brush.py tests/test_flip_price.py
+python -m experiments.brush_labels fit
+python -m experiments.brush_fit pilot
+python -m experiments.brush_fit fit
+python -m experiments.brush_labels test
+python -m experiments.brush_report
+python -m experiments.brush_pair pilot
+python -m experiments.brush_pair fit
+python -m experiments.brush_pair labels
+python -m experiments.brush_matched_score
+python -m experiments.flip_report pilot
+python -m experiments.flip_report scale
+python -m experiments.flip_report test
+```
+
+[Original objective](BRUSH.md) · [Parameter matching](BRUSH-MATCH.md) · [Integrated crossing counts](FLIPS.md). The last two tests began after inspecting the first. In the matched fit an integral-only validation checkpoint is selected for both arms. The original two derivative fits are also checked at their original joint criterion. The matched fitting script checks numerical consistency on the recorded software stack and will flag changed optimization trajectories on other stacks.
+
+## AU. Actual forum reader service
+
+Use AR through AT, the public Ettin model in the Mac environment and the same model conversion as the earlier device studies. Use a fresh scratch tree for timing. The test job records complete groups under `tmp/forum` and can resume those groups if interrupted. Previously completed groups are retained with their original clocks. Keep potential reference outputs separate from the reader and verify receipts after every group.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_forum_serve.py
+python -m experiments.forum_tape pilot
+python -m experiments.forum_tape test
+python -m experiments.forum_counter fit
+python -m experiments.forum_counter pilot
+python -m experiments.forum_counter all
+python -m experiments.forum_live cpu
+python -m experiments.forum_times cpu
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+for phase in pilot test
+do
+    python -m experiments.forum_live "$phase"
+    python -m experiments.forum_times "$phase"
+done
+```
+
+The CPU and device preflights use partial queues. Treat their full-index preparation and search columns as bookkeeping checks only. The complete comparison includes all questions. The stage called `area` uses the original exact 16-node solver. The independent alternative in AT was developed after the service design was fixed.
+
+## AV. Table lookup and adaptive numerical precision for a review queue
+
+Complete AS and AT first. The approximation and the exact solvers receive the same priors, laws and offers. The time comparison charges sorting the whole batch and choosing the affordable items. It does not charge the first pass that generates the priors or the later teacher calls. The reference score cache is used to check outputs. Both timing and the selected parameters depend on the machine. Preserve the release copy of `output/brush/rank.json` for a replay of the exact selection.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_tier_field.py tests/test_purchase_cert.py \
+    tests/test_rank_bracket.py tests/test_rank_receipt.py
+python -m experiments.tier_cases compile
+python -m experiments.tier_cases test
+python -m experiments.tier_report pilot
+python -m experiments.tier_report test
+python -m experiments.rank_select
+python -m experiments.rank_pay pilot
+python -m experiments.rank_mesh pilot
+python -m experiments.rank_pay test
+python -m experiments.rank_mesh dev
+python -m experiments.rank_mesh test
+```
+
+The two pilots use Android. The selection step compares 45 settings using three timings per community, sums by repeat and takes the median of those sums. For the nine evaluation communities use five timings of each alternative, randomized within each block. Sum the community medians, then resample whole communities jointly for ratios. The mesh command measures the independent interval for each level. It rescales weighted bins separately at each resolution and requests singleton cells at zero. The actual solver uses nested partitions, so small differences at the same nominal level are expected. Exact receipts, errors and changes in original candidate order have independent columns.
+
+
+## AW. Seventeen statements, one reading pass
+
+Use [ContractNLI](CLAUSES.md), the locally downloaded `tmp/bge` model from the book commands and the full torch environment. Preserve the archive without extraction. The external reader comparison uses a fixed repository revision, an explicit hash check and a weights-only loader. The public development score archive permits an independent check of both probabilities and labels. These neural downloads, intermediate scores and newly trained weights are outside the results package.
+
+```sh
+mkdir -p tmp/clauses/bert
+curl -fLSs --retry 3 'https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip' -o tmp/clauses/source.zip
+python -c 'from src.clause_data import validated; print(validated())'
+base='https://huggingface.co/nikotang/span-nli-bert-base/resolve/3f85716375c4406bd3e98d095b2e806ec8951741'
+for asset in config.json conf.yml added_tokens.json vocab.txt result.json pytorch_model.bin
+do
+    curl -fsSL --retry 3 "$base/$asset" -o "tmp/clauses/bert/$asset"
+done
+shasum -a 256 -c CLAUSES_NIKO.sha256
+python -m pytest -q tests/test_clauses.py tests/test_clause_*.py tests/test_claim_*.py tests/test_obligation.py tests/test_show_evidence.py tests/test_coupled_views.py tests/test_anchor_views.py
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.clause_public smoke
+python -m experiments.clause_public dev
+python -m experiments.clause_fit smoke
+python -m experiments.clause_fit fit
+python -m experiments.clause_inference dev
+python -m experiments.clause_lex dev
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.clause_exit dev
+for model in lexical external shared early rank reverse average mix_selected mix_half
+do
+    python -m experiments.clause_calibrate dev "$model"
+    python -m experiments.clause_views dev "$model"
+    python -m experiments.clause_joint dev "$model"
+done
+for model in lexical external shared
+do
+    python -m experiments.clause_anchor dev "$model"
+done
+python -m experiments.clause_mesh dev external
+python -m experiments.clause_mesh dev shared
+python -m experiments.clause_grade lock
+python -m experiments.clause_grade dev
+python -m experiments.clause_grade check
+```
+
+The fit runs ten epochs. The locked assessment uses the resulting weights, development choices and recorded hashes. For a fresh run, keep the resulting selection files and generated hashes together. Rerunning training while comparing to an unrelated earlier digest does not check the new run.
+
+```sh
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.clause_public test
+python -m experiments.clause_inference test
+python -m experiments.clause_lex test
+python -m experiments.clause_exit test
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for model in shared early mix_selected mix_half rank reverse average lexical external
+do
+    python -m experiments.clause_calibrate test "$model"
+    python -m experiments.clause_views test "$model"
+    python -m experiments.clause_joint test "$model"
+done
+for model in shared lexical external
+do
+    python -m experiments.clause_anchor test "$model"
+done
+python -m experiments.clause_mesh test shared
+python -m experiments.clause_grade test
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.clause_service pilot
+python -m experiments.clause_times pilot
+python -m experiments.clause_service throughput
+python -m experiments.clause_service test
+python -m experiments.clause_times test
+```
+
+See [choice rules](CLAUSES-CHOICE.md), [depth](CLAUSES-DEPTH.md), [caps](COUPLED-VIEWS.md), [price schedules](ANCHORS-VIEWS.md), [numerical grid](CLAUSES-MESH.md) and [service](CLAUSES-SERVICE.md). The throughput comparison and the paired interleaved timing on selected documents answer different questions.
+
+## AX. Pay for overlapping source language once
+
+Use AW and the same archived folds. The following order keeps the shared reader's test grades separate from the development-only choice files. Only the public reader's development panel is used for debugging or improving the new joint search. The pilot uses the first three public development records.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sheet*.py tests/test_nest*.py tests/test_claim_sheet.py tests/test_claim_mixture.py tests/test_claim_log.py tests/test_claim_integer.py
+python -m experiments.sheet_menu pilot external
+python -m experiments.sheet_report pilot external
+for phase in dev test
+do
+    for model in external lexical shared
+    do
+        python -m experiments.sheet_menu "$phase" "$model"
+        python -m experiments.sheet_report "$phase" "$model"
+    done
+    python -m experiments.sheet_report "$phase" compare
+    python -m experiments.sheet_extremes "$phase"
+    if [ "$phase" = dev ]
+    then
+        python -m experiments.nest_benchmark external
+    fi
+    for model in external lexical shared
+    do
+        python -m experiments.nest_solve "$phase" "$model"
+        python -m experiments.nest_grade "$phase" "$model"
+    done
+done
+```
+
+The original experiment writes 99 choices per reader. The additional search uses the feasible broad-first and small-first solutions and globally valid independent bounds. Its table reports the additional optimization time and two versions of preceding costs as specified in [the frozen design](SHEET-NEST-CHOICE.md). `nest_probe_external` is a development study before adding the joint affine table.
+
+## AY. A million positions without a neural download
+
+Use the CPU environment with C++17 and a compiler supporting unsigned 128-bit integers. Run sequentially. The largest linear sweep uses more than one gigabyte of process memory on the recorded setup. These experiments never construct every subset or a square grid at that length.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.claim_scale
+python -m experiments.anchor_scale all
+python -m experiments.sheet_scale
+python -m experiments.sheet_extremes stress
+python -m experiments.sheet_integer
+```
+
+The first two measure options for a single chain. The last three use one or seventeen topics. `sheet_integer.csv` includes digests of the input arrays and the verified order. It also gives exact rational endpoints for the weight that suppresses the last nonempty proper view. The experiment checks the analytic prediction against numerically computed slopes without using those slopes to prove optimality.
+
+## AZ. Selecting a second reader before looking at its answer
+
+Follow [AW](#aw-seventeen-statements-one-reading-pass). Use its calibrated development and test arrays. The [plan](SECOND-OPINION.md) and [selection rule](SECOND-OPINION-FIT.md) separate the full-information bound from the estimated value of buying a real specialist. The numerical kernel and the small synthetic tests can run without a neural checkpoint.
+
+```sh
+python -m pytest -q tests/test_opinion*.py
+python -m experiments.opinion_mesh law
+python -m experiments.opinion_select
+python -m experiments.opinion_grade dev
+python -m experiments.opinion_mesh dev
+python -m experiments.opinion_live pilot
+# After completing the test reader runs in AW, leave the choices untouched.
+python -m experiments.opinion_grade test
+python -m experiments.opinion_mesh test
+python -m experiments.opinion_live test
+```
+
+On development, `opinion_select.csv` uses out-of-fold estimates for the learned spending comparison. `opinion_scores_dev.csv` checks the serving code with the final model, which was fitted to all development gains. That second number for a trained controller is in-sample. The primary and the selected disagreement controller use no gain regression. The test service implements the actual selected direct controller, `class_change`. If refitting selects a different control, extend its live implementation before reporting a direct service comparison. The service runs the complete specialist branch once and shares that exact subtotal between the full and specialist-only timers. Its first and two partial branches execute afresh. Pilot timings use a single document and final calibrations for validation of code paths, not quality estimation.
+
+The compact payment masks and window identities are saved in `tmp/clauses/opinion-paid-*.npz`. Their row-level decisions at 1/8 also appear in `results/opinion_pairs_*.csv`. Random and uniform controls are expectations of additive scores, so no macro F1 is attributed to their fractional inclusion probabilities. For individual risks inspect `opinion_diagnosis_*`. For group-level bootstrap intervals on paired differences use `opinion_diff_*`. The numerical mesh run computes complete second-reader laws for diagnosis after allocating the budget. The live service only calls paid windows on the two partial paths.
+
+## BA. How much does a nonempty requirement set help?
+
+Use the one-pass features and fits from [AW](#aw-seventeen-statements-one-reading-pass) and [AZ](#az-selecting-a-second-reader-before-looking-at-its-answer). The [idea](NONEMPTY.md) and [selection](NONEMPTY-FIT.md) were frozen separately. For a fresh run, train all four profiles and preserve their choices before running any test grade. The input labels `one`, `early`, `two` and `paid` refer to the normal orientation, the six-layer exit, both packing orientations and the additional specialist.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_nonempty.py
+for key in one early two paid
+do
+    python -m experiments.nonempty_select "$key"
+done
+for key in one early two paid
+do
+    python -m experiments.nonempty_grade "$key"
+done
+```
+
+The serialized fits live in `output/nonempty/`. The selector logs optimizer limits. Count a run reaching the limit even when the objective has almost converged. The test readout time excludes production of features by neural and lexical readers. [An extra diagnostic](CLARIFICATIONS.md) in the unmodified baseline was corrected. Use the current scripts and results. These steps alone require no public Laya scores.
+
+## BB. Comparing packed evidence readers
+
+Follow BA. The [comparison](CLEAN.md) checks an independent public implementation, reproduces its results, and measures three different precision averages. The free public score files are pinned in [the score manifest](experiments/clean_sources.json). All downloaded arrays stay under `tmp/clauses/laya`. For an existing cache omit `download`.
+
+```sh
+python -m pytest -q tests/test_clean*.py
+python -m experiments.clean_fetch download
+python -m experiments.clean_choose dev
+python -m experiments.clean_grade first
+python -m experiments.clean_grade external
+```
+
+The first command using public predictions checks coverage, valid identifiers and the overlap split. The test scripts use the full official split, the 109 dissimilar documents and the 14 similar ones. Read the parity, random and paired results alongside the averages. The public predictions are fixed. The threshold selection for new methods uses development predictions only.
+
+### Time the actual readers
+
+The [timing comparison](CLEAN-LIVE.md) needs the additional [network files](experiments/laya_sources.json) and public implementation. The release includes the model's configuration and base revision. It uses the foundation environment from `requirements-macos.txt`, with this small overlay for its pinned source. Keep the environment separate from the independent specialist in AW. These are online setup steps.
+
+```sh
+uv pip install --no-deps --target="$PWD/tmp/laya-env" \
+    'laya==0.3.21' 'pysbd==0.3.4' 'peft==0.21.0' \
+    'accelerate==1.15.0' 'psutil==7.2.2' \
+    'laya-evidence @ https://github.com/subhamoy-basu/laya-evidence/archive/c03ccbd2b0537a11ead74e6746c1dc2578eec7cc.zip'
+python -m experiments.laya_fetch download
+```
+
+Run the services without network access. The recorded machine used two CPU threads and had concurrent work. The group schedule randomizes reader order. The service comparison includes reading, planning, returning the original text and serialization. Setup and the uncharged stages are given in the protocol.
+
+```sh
+(
+    export PYTHONPATH="$PWD/tmp/laya-env"
+    export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+    export HF_HUB_CACHE="$PWD/tmp/clauses/laya-net/hub"
+    export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=2
+    python -m experiments.clean_live pilot
+    python -m experiments.clean_live test
+)
+python -m experiments.clean_times
+```
+
+Use `test resume` only for an interrupted run with the same configuration. The costs and scores are reconstructed from every group's live outputs, including the final three documents. Inspect `clean_live_parity.csv` before transferring conclusions from the archived scores. Never multiply a published GPU throughput by a local CPU time to estimate speed.
+
+## BC. Does the order of the statements affect the evidence?
+
+After BB, keep the same powered-on engine configuration and use the fresh [permutation experiment](PERMUTATION.md). Run the following in the same environment as BB. The experiment is CPU-only. Every scheduled group has a verified partition of the input claims.
+
+```sh
+python -m pytest -q tests/test_pack_permutation.py
+(
+    export PYTHONPATH="$PWD/tmp/laya-env"
+    export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+    export HF_HUB_CACHE="$PWD/tmp/clauses/laya-net/hub"
+    export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=2
+    python -m experiments.pack_permutation pilot
+    python -m experiments.pack_permutation test
+)
+python -m experiments.permutation_grade
+```
+
+The upstream `nsweep_groups` routine uses the original document order to consume random permutations. Only after assigning those permutations do we serve four documents in each group in digest order. These data allow a same-device comparison with the original order at both widths and a matched-order comparison with each saved release. `permutation_changes.csv` checks actual replies using document boundaries. The `combined` diagnostic averages the two evidence probabilities, taking the sign from the higher score with the smaller sign ID winning an exact tie. Both runs count. This is a sensitivity test without a speed claim.
+
+## BD. Estimating interval responses on additional scientific papers
+
+The [scope](SUBVIEW.md), [training](SUBVIEW-FIT.md), [internal checks](SUBVIEW-CHECK.md) and [outcome](evidence/SUBVIEW.md) depend on the eight earlier SciZoom shards, earlier training, test and selection article registers, word and sentence predictions, and the protected edit graph. Complete the ladder, alignment, first and edit studies first. Confirm the previous article inventory before building the remainder. There should be 919 new items and 1,263 calibration papers. The remaining papers have the prefix `ladder_rest`. Use the reference version of Transformers for the two neural preprocessing stages and the ordinary pinned environment for the other stages.
+
+The following commands are for an **independent replication in a scratch copy**. Some experiment-specific checksums include timers or a whole serialized model. Keep the distributed manifests and outputs intact elsewhere. Where rebuilding necessarily produces a new hash, write the replication's hashes in that copy, after training or selecting and before using the corresponding labels. A comparison of original output hashes should use the released files, before regeneration. Record differences in counts and choice independently. Do not repair a modeling difference by replacing a saved input silently.
+
+```sh
+export REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/test_subview*.py
+python -m experiments.subview_data data
+PYTHONPATH="$REFSITE" OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python -m experiments.subview_data encode
+python -m experiments.subview_data input
+PYTHONPATH="$REFSITE" OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python -m experiments.subview_data field
+python -m experiments.subview_data predict
+python -m experiments.subview_data graph
+python -m experiments.subview_build
+python -m experiments.subview_fit
+python -m experiments.subview_read dev
+python -m experiments.subview_policy dev
+shasum -a 256 output/subview-*.npz output/subview-policy.json results/subview_selection.csv >SUBVIEW_FROZEN.sha256
+for part in older remaining
+do
+    python -m experiments.subview_read "$part"
+    python -m experiments.subview_policy "$part"
+    shasum -a 256 "results/subview_decisions_$part.npz" >"SUBVIEW_$part.sha256"
+done
+for part in older remaining
+do
+    python -m experiments.subview_grade "$part"
+    python -m experiments.subview_report "$part"
+    PYTHONPATH="$REFSITE" OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 python -m experiments.subview_cosine "$part"
+    PYTHONPATH="$REFSITE" python -m experiments.subview_report "$part" cosine
+done
+```
+
+The corresponding predictions must be made before that part's outcome is used. It is also possible to train the following direct and subset controls before grading this section. The 1,044 previously tested articles and 176 additional older articles are the `older` group. The shared comparison includes both. Certain diagnostic checks use private arrays in `tmp/` created by the prediction commands. Running only a grading command against the distributed table is insufficient.
+
+## BE. Reordering, protected views and separated quotations
+
+Follow BD. [Contiguous expansion](evidence/ROUTE.md) fixes the earlier direct nested view. The extra fit predicts an interval without imposing the field consistency condition. The [whole-quotation follow-up](evidence/QUOTES.md) tests fixed-size boundaries, an exact finite order search, and two matched types of set supervision. Preserve the discovered order and the actual word costs. The geometry can change without altering a single final extract.
+
+```sh
+python -m pytest -q tests/test_route*.py tests/test_quotation*.py
+python -m experiments.route_fit
+shasum -a 256 output/route-direct-*.npz results/route_fit.csv >SUBVIEW_ROUTE_TRAINED.sha256
+python -m experiments.route_controls
+shasum -a 256 results/route_selection.csv output/route-controls.json >SUBVIEW_ROUTE_CHOICE.sha256
+python -m experiments.quotation_build
+python -m experiments.quotation_fit
+shasum -a 256 output/sets-*.npz results/quotation_fit.csv >SUBVIEW_SETS_FROZEN.sha256
+
+for part in older remaining
+do
+    python -m experiments.route_read "$part"
+    shasum -a 256 "results/route_decisions_$part.npz" >"SUBVIEW_ROUTE_$part.sha256"
+    python -m experiments.closure_read "$part"
+    shasum -a 256 "results/closure_screens_$part.npz" >"SUBVIEW_CLOSURE_$part.sha256"
+    python -m experiments.quotation_read "$part"
+    shasum -a 256 "results/quotation_plans_$part.npz" >"SUBVIEW_QUOTES_$part.sha256"
+    python -m experiments.sets_read "$part"
+    shasum -a 256 "results/sets_plans_$part.npz" >"SUBVIEW_SETS_$part.sha256"
+done
+for part in older remaining
+do
+    python -m experiments.route_grade "$part"
+    python -m experiments.route_report "$part"
+    python -m experiments.closure_grade "$part"
+    python -m experiments.closure_report "$part"
+    python -m experiments.quotation_grade "$part"
+    python -m experiments.quotation_report "$part"
+    python -m experiments.sets_grade "$part"
+    python -m experiments.sets_report "$part"
+done
+```
+
+The paired differences in `route_diff_remaining.csv`, `quotation_diff_remaining.csv` and `sets_diff_remaining.csv` have distinct primary families. Filter by `primary=1`. The reference-assisted scores describe limits within their feasible set. They are never predictions.
+
+## BF. Every width, sparse windows and the price of a jump
+
+The [known-question index](evidence/WINDOWS.md) needs the public-domain demonstrations and the complete edition sources prepared in the book study. The [evidence screens](evidence/SCROLL.md) and [jump price study](evidence/GALLERY.md) additionally need the frozen inputs of M, including `explanations/signals-*.npz`, and the complete source score and evaluation files. The engineering checks include all 20 test labels. All masks and plans are created before that comparison uses source targets. The earlier alignment and search evaluations already used these books.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/test_window*.py tests/test_scroll.py tests/test_gallery*.py
+for stage in scale books
+do
+    python -m experiments.window_lookup "$stage"
+    python -m experiments.window_report lookup "$stage"
+    python -m experiments.window_schedule "$stage"
+    shasum -a 256 "results/window_schedules_$stage.npz" >"SUBVIEW_WINDOWS_$stage.sha256"
+    python -m experiments.window_report progress "$stage"
+done
+python -m experiments.window_address
+shasum -a 256 results/window_addresses.npz >SUBVIEW_WINDOWS_PLANS.sha256
+python -m experiments.window_grade
+python -m experiments.window_results
+python -m experiments.gallery_time check
+python -m experiments.gallery_time scale
+python -m experiments.gallery_time books
+python -m experiments.gallery_choices
+shasum -a 256 results/gallery_choices.npz >GALLERY_SCREENS.sha256
+python -m experiments.gallery_grade
+python -m experiments.gallery_report
+```
+
+In `window_evidence.csv` and `gallery_evidence.csv` a limit of zero means the average over the four positive budgets. In `gallery_calls.csv` grid zero means checking each of the 512 candidate release prices. The separate million-position task checks all transitions algebraically and streams only the prescribed grid of full masks. The planning timers use already available integer source IDs or predicted priorities. The time to index a book and infer the priorities remains outside these numbers.
+
+## BG. A second clue inside a shared theme
+
+The [common-term study](MOTIFS.md) builds on the complete editions, out-of-fold `full` fragment scores on the 16 training titles, full-model scores on the other titles, and `pivot_val_books.csv` and `pivot_test_books.csv` for the earlier conditional comparison. The papers, contracts and question encodings of other panels play no role here. The selected reader received one request and a complete edition with 512 proposals. Rebuild in this order.
+
+```sh
+python -m pytest -q tests/test_motif*.py
+python -m experiments.motif_data train val
+python -m experiments.motif_fit train val
+python -m experiments.motif_pilot
+python -m experiments.motif_walk train val
+python -m experiments.motif_rank train val
+python -m experiments.motif_select
+python -m experiments.motif_data test
+python -m experiments.motif_fit test
+python -m experiments.motif_walk test
+python -m experiments.motif_rank test
+for part in val test; do
+    python -m experiments.motif_read "$part"
+    shasum -a 256 "results/motif_decisions_$part.npz" >"MOTIFS_DECISIONS_$part.sha256"
+    python -m experiments.motif_grade "$part"
+done
+python -m experiments.motif_time
+```
+
+The regular prediction path checks a twenty-step calculation against the chosen single transition. The timing check repeats both with the order randomized within question and verifies the retained scores. It does not time the prerequisite neural retrieval. The original 35 and 37 streams share an edition and are a single timing cluster. The primary evidence analysis uses 19 titles excluding the mismatched label. Digests for newly fitted model files may change because CatBoost stores training metadata. Check the numerical predictions and decisions, retaining the original manifests separately before replacing them in a reproduction folder.
+
+## BH. What if a quotation benefits just one statement?
+
+[Post-hoc separation](evidence/SOLE.md) uses the results from AX. Generate all six sets of saved development and test masks before grading new policies. The prior 109-document filter comes from BB. The first command works on the archived aggregate files alone. The following steps need the original inputs, calibration and source spans. The two policy readers use no labels. The grades use the release data and verify the earlier displays.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.sheet_transfer
+python -m experiments.sole_read dev shared
+python -m experiments.sole_grade dev shared
+for model in shared external lexical
+do
+    python -m experiments.sole_read test "$model"
+    python -m experiments.sole_grade test "$model"
+done
+python -m experiments.sole_check repair
+python -m experiments.sole_check paired
+python -m experiments.sole_check_grade
+python -m pytest -q tests/test_sole*.py
+```
+
+The repair runs each previously unresolved document-method with a higher search limit. It resolves the initially failed plans separately from the fresh two-pass time comparison. The timings are stage totals on the same host as the other CPU runs, with concurrent model jobs. The solved views are compared before any scores are compared.
+
+## BI. Exact prices in an independent field
+
+This [precision study](evidence/DYADIC.md) reuses the generators from AY. It needs no learned weights or text. The loss of relative order at a floating price is evaluated separately from the agreement of the supported set sequence at every recorded cost. Both studies use generated inputs. The second uses a separately seeded stream for the random prices.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_dyadic*.py
+python -m experiments.dyadic_run pilot
+python -m experiments.dyadic_run test
+python -m experiments.dyadic_price pilot
+python -m experiments.dyadic_price test
+```
+
+The first pair reports counts at the union of all recorded word changes. The second pair stresses adjacent machine prices. Compilation, conversion, proof checks and vectorized query time are different columns. Read `peak_so_far` and `rss_peak` as cumulative process maxima, not the size of the saved index. The scripts intentionally use the exact binary fractions of the input floats.
+
+## BJ. Conditional competition and reopening a discarded candidate
+
+Obtain the SQuAD and adversarial archives, prior, reader, locator, the response plans through AE and the registered passage prices in Z. These stages use the full Apple environment. The comparison called `contest` implements [the first decision problem](CHAMPION.md), while `reopening` implements [the location task](REOPENING.md). The earlier AM run instead starts with a shorter neural network.
+
+```sh
+python -m pytest -q tests/test_contest.py tests/test_rank_{bracket,grid,motion,receipt}.py
+python -m experiments.contest_fit
+python -m experiments.contest_select smoke select
+python -m experiments.contest_eval check test adv
+python -m experiments.contest_live plan smoke
+python -m experiments.contest_live pilot test
+python -m experiments.reopening_fit
+python -m experiments.reopening_select
+python -m experiments.reopening_eval check test adv
+python -m experiments.reopening_compare smoke check test adv
+python -m experiments.reopening_grid check test adv
+python -m experiments.reopening_live plan smoke
+python -m experiments.reopening_live pilot test
+```
+
+The timing drivers execute long fresh sweeps and the reporting code. Give each exclusive use of the GPU. The pilot uses training-side questions. The 10,000 distinct questions in the live comparison use both new packing and new arithmetic. Costs and agreement on the full 10,570 examples in replay are different measurements.
+
+## BK. Paying for the audit
+
+Use the SQuAD and adversarial inputs through BJ and the earlier three [MRQA splits](experiments/mrqa.py) including [the locator transfer](experiments/challenge_transfer.py). Obtain the unmodified BGE, reader, prior and main locator. Six more development files are checked against the published digests. The two build commands use two CPU threads and cache all eight replies. They can take hours. The first gives a table named after DROP for four collections and the second a table named after TriviaQA-web for two. Use the same batch, libraries, tie rules, sample seeds and row order for comparisons with the saved tables.
+
+```sh
+python -m pytest -q tests/test_finite_audit.py tests/test_audit_*.py
+python -m experiments.witness_fetch
+python -m experiments.witness_data metadata
+python -m experiments.witness_data prepare
+python -m experiments.witness_build DROP DuoRC.ParaphraseRC RACE RelationExtraction
+python -m experiments.witness_build TriviaQA-web SearchQA
+python -m experiments.witness_report overlap
+python -m experiments.witness_report check test adv
+python -m experiments.witness_report DROP DuoRC.ParaphraseRC RACE RelationExtraction
+python -m experiments.witness_report TriviaQA-web SearchQA
+```
+
+These commands retain the fitted survey predictor and locked choices. The report checks all `WITNESS*.sha256` files, including fitted bytes, times and selected tables. For a fresh fit run `python -m experiments.witness_fit train` and then `python -m experiments.witness_select select` in a second copy, after preparing the earlier inputs. Compare numerical predictions and the selected names separately. Retraining writes new timing metadata and can make checkpoints byte-different. A new locked run requires its own digests of the new fit and choices. Keep the originals in the release intact. The survey is distinct from `witness_eval`, a much earlier experiment on protecting words in extracts.
+
+## BL. Learning the value of continuing
+
+Use BK's input arrays, predictors and saved draws. The three held-out development folds use the matching leave-one-source-out predictor. Keep the frozen models for this replay.
+
+```sh
+python -m pytest -q tests/test_stop_curve.py tests/test_stop_path.py
+python -m experiments.continue_check
+python -m experiments.continue_grid
+python -m experiments.continue_report check test adv
+python -m experiments.continue_report DROP DuoRC.ParaphraseRC RACE RelationExtraction
+python -m experiments.continue_report TriviaQA-web SearchQA
+```
+
+For retraining use a separate copy. Move existing `results/continuation_{neural,forest}_*.csv` logs aside in that copy because the fit refuses to append to previous timing records. Run these four commands before the checks.
+
+```sh
+python -m experiments.continue_fit neural
+python -m experiments.continue_fit forest
+python -m experiments.continue_select fit
+python -m experiments.continue_select select
+```
+
+The simulated comparisons hold survey membership fixed across policies. Each task's `continuation_paired` limits are quantiles over those assignments. The analytic expectations in `continuation_scores` integrate over all of them. Neither is a measurement of fresh neural service time.
+
+## BM. One audit for all reading depths
+
+The rank enumeration and the incremental purchase tests are CPU-only and require no downloaded data. The empirical comparison reuses BK's immutable replies, development-selected ranker and question order. It reads no new model outputs until a callback supplies them to the live policy.
+
+```sh
+python -m pytest -q tests/test_slider_band.py tests/test_slider_service.py
+python -m experiments.slider check
+python -m experiments.slider test
+```
+
+In `slider_curve_test.csv` each row applies from `start` through `end` inclusively. Weight a row by `end - start + 1` to recover the averages over caps in `slider_cost_test.csv`. The `previous` row is an extra 1% comparator with a different audit size. `slider_service_test.csv` contains a single seeded path through every distinct setting, a return sweep, then a complete census. `new` counts actual callback purchases. `used` counts the entire displayed prefix, including previously acquired items. The controller time omits neural inference.
+
+## BN. Short-first verification
+
+Use the paired width replies, raw sources, retrieval and locator artifacts through BJ, plus the original SQuAD training file. The replay uses the ordinary Python environment. For a live run use the Apple environment and give the device a single job at a time. The three extra panels are held out of the controller fitting and selection. The public reader may have seen the source data in training.
+
+```sh
+python -m pytest -q tests/test_recovery.py tests/test_recovery_times.py
+python -m experiments.recovery_panels
+python -m experiments.recovery_fit train
+python -m experiments.recovery_prices smoke
+python -m experiments.recovery_prices screen
+python -m experiments.recovery_prices report
+python -m experiments.recovery_select
+python -m experiments.recovery_eval check test adv
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.recovery_live plan smoke
+for part in pilot test part1 part2 part3
+do
+  python -m experiments.recovery_live "$part"
+  python -m experiments.recovery_times "$part"
+done
+python -m experiments.recovery_times combined
+```
+
+The replay saves one unsigned-byte tuple per question and distinct policy. The four entries are the selected rank (zero based), output width code, first width code and the eight second-wave purchases in big-endian bit order. `recovery_access_*.csv` reports independent access tests on key configurations. The timed service records exact character locations and per-block charges. `combined` pools only the three additional panels. Any result on the original test remains an exploratory comparison. Rebuild the earlier rank archives to run the check against the older order.
+
+## BO. Buy just the specialist windows that matter
+
+Use the first-stage and specialist files from AW through BB including the official segmentation, dev folds and public predictions. The [marker experiment](MARKERS.md) prices positive span decisions under a fixed inventory of 17 statements. The support sets of adjacent specialist windows determine whether an observation is available. The [grade](experiments/marker_grade.py) uses the intersection of eligible markers and protected test documents, retaining the original four-document purchase groups for resampling.
+
+```sh
+python -m pytest -q tests/test_marker_buy.py tests/test_marker_plan.py tests/test_marker_service.py
+python -m experiments.marker_inputs dev test
+python -m experiments.marker_fit
+python -m experiments.marker_select
+python -m experiments.marker_replay
+python -m experiments.marker_grade
+(
+    export PYTHONPATH="$PWD/tmp/laya-env"
+    export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+    export HF_HUB_CACHE="$PWD/tmp/clauses/laya-net/hub"
+    export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=2
+    python -m experiments.marker_live pilot
+    python -m experiments.marker_times pilot
+    python -m experiments.marker_live test
+)
+python -m experiments.marker_times
+```
+
+An initial training attempt exceeded the iteration limit before any selection. The final implementation changes coordinates by the initial penalized Hessian and allows more iterations at a tighter tolerance on the same objective. The original implementation is [archived](history/marker_channel.py.txt). Review the optimization logs in `marker_fit.csv` and root bounds in `marker_certificate_test.csv`. The latter certify the model's approximate ratio calculation. They leave the probabilities and the held-out evidence scores to be tested separately. The [clock](MARKERS-LIVE.md) buys the selected windows anew.
+
+## BP. Let the second observation have its own width
+
+Reuse all four [recovery archives](RECOVERY.md) from BN and their fitted opening models. The 3,072 training and 3,072 screening questions remain separate. The screen creates more than fifty thousand rows. The [choice file](output/radius.json) must precede grading.
+
+```sh
+python -m pytest -q tests/test_radius.py
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.radius_fit train
+python -m experiments.radius_prices smoke
+python -m experiments.radius_prices screen
+python -m experiments.radius_select
+python -m experiments.radius_eval check test adv
+```
+
+The [replay](experiments/radius_eval.py) saves each distinct policy once. Each row of `radius_choices_*.npz` stores rank, returned width, opening width, initial-answer flag, then eight subsequent width codes in retrieval order, all unsigned bytes. Code zero for a subsequent candidate means no purchase. At the opening it denotes the cheap locator. Hard and late strata use reference labels only during grading. See [measurements](evidence/RADIUS.md).
+
+## BQ. Keep those purchases and change the final ranking
+
+Use BP first. [The fit](RIVALS-FIT.md) uses CatBoost and a separate native C++ integration sweep. The first run of the sweep builds a small extension in the temporary directory using pybind11. The reference score arrays stay outside the decision function.
+
+```sh
+python -m pytest -q tests/test_rivals.py
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.rivals_fit direct law
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.rivals_eval check
+python -m experiments.rivals_eval test adv
+```
+
+The development pass locks [the rules](output/rivals.json) before either evaluation. In `rivals_indices_*.npz`, column names are in `methods`. Index 0 selects the first observation. Other indices select the corresponding paid follow-up in retrieval order starting at 1. The [report](evidence/RIVALS.md) distinguishes contrasts fixed before evaluation from all the diagnostics. In each contrast table `low2` and `high2` are the wider two-sided 97.5% bounds. Only the two designated agreement contrasts on ordinary questions use that adjustment as a family.
+
+## BR. Value of a specialist response for the current word limit
+
+Use BO's nested forecasts, frozen signal model and official specialist probabilities. The development selector chooses the mixture and the log display. The order stage prices and commits 53 window lists before grading. No public specialist or human answers are required to compute the window list at evaluation time.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_hinge.py tests/test_hinge_plan.py
+python -m experiments.hinge_select
+python -m experiments.hinge_order
+python -m experiments.hinge_grade
+```
+
+The [results](evidence/HINGE.md) compare independent display choice, nested choice and the availability of one or more signals in the same statement. The two signal calculation uses the best individual gains among markers released by the main buyer. Replay checks use the frozen window and marker masks from `hinge_orders.npz`. The single-signal mask deliberately uses fewer than the number of observable replies.
+
+## BS. Share a reading budget within one document
+
+Keep BR and the earlier BO public-service receipts for the numerical comparisons. Compiling the native price calculator requires a C++17 compiler and pybind11. The tests compare the reduced problem with the unpruned integer optimization and with enumeration.
+
+```sh
+python -m pytest -q tests/test_elastic.py
+python -m experiments.elastic_select
+python -m experiments.elastic_grade
+(
+    export PYTHONPATH="$PWD/tmp/laya-env"
+    export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+    export HF_HUB_CACHE="$PWD/tmp/clauses/laya-net/hub"
+    export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=2
+    python -m experiments.elastic_live pilot
+    python -m experiments.elastic_live test
+)
+python -m experiments.elastic_times pilot
+python -m experiments.elastic_times test
+```
+
+The [adaptive display](evidence/ELASTIC.md) charges every quotation in every answer. A ceiling computed from the key is outside the planner. Compare [what was fixed](ELASTIC-FIT.md), [the calibration](results/elastic_choice.csv), [the focused comparisons](results/elastic_effects.csv) and [the measured service design](ELASTIC-LIVE.md). For an interrupted fresh run, appending `resume` to the live test checks the group order and reuses only completed group files. Disclose a restart because common setup may need remeasurement. The last step compares ordered public sweeps with their previous ordered traces from CLEAN and separately with the released score arrays. The import and setup times are disjoint from request timing.
+
+
+## BT. Keep an initial quotation when individual word limits change
+
+Use the outputs of BS, including the development choice of the reader. These commands do not depend on fresh execution of the timed model.
+
+```sh
+python -m pytest -q tests/test_retain.py
+python -m experiments.retain_select
+python -m experiments.retain_grade
+```
+
+The [protected display study](evidence/RETAIN.md) checks the source counts against the main elastic rows before writing the new comparisons. The [chosen rule](output/retain.json) cannot be silently replaced by the selection command. First-hit probabilities refer to whole source units in this inventory.
+
+## BU. Two transfers of the fixed display policy
+
+Use the full torch and transformers environment, the base BGE and MS MARCO downloads, and the same C++ build tools as BS. The [study](evidence/TRANSFER-ZOOM.md) uses three public data archives. The fetch checks their SHA-256 digests and never executes any code in them. A repackaged archive may require separate verification of its members. The [prediction inputs](TRANSFER-ZOOM-FIT.md) include external saved CUAD candidates, so the entire RoBERTa checkpoint is unnecessary. The CUAD grade is a replay.
+
+```sh
+python -m experiments.checklist_fetch
+python -m experiments.fetch bge msmarco
+python -m pytest -q tests/test_checklists.py
+export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+export TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=2 OMP_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+python -m experiments.checklist_encode train val test --threads 2
+python -m experiments.checklist_fit
+(
+    export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+    python -m experiments.checklist_run multirc val
+    python -m experiments.checklist_run cuad test
+    python -m experiments.checklist_run multirc test
+)
+```
+
+The classifier loaders use the newly trained models in `tmp/checklists`. Each prediction file has flattened probabilities ordered by document, then source position, then question. These private caches and their raw inputs are outside the results package. Compare [the source and planner hashes](TRANSFER-ZOOM.sha256), [calibration](TRANSFER-ZOOM-CALIBRATION.sha256) and [outcomes](TRANSFER-ZOOM-RESULTS.sha256). The first run let scoring begin after training features were ready while the remaining encodings finished independently. The timers include concurrent work. The names of the two width schedules match the primary dataset for those limits. Count only the primary contrasts marked in each effects table across the two studies.
+
+
+## BV. Model interactions without changing individual inclusion probabilities
+
+Complete BU on MultiRC, including validation and the test replay. These commands do not call the sentence encoders again. The new first-stage estimates for the training documents are cross-fitted by source fingerprint.
+
+```sh
+export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_partners.py
+python -m experiments.partner_crossfit
+python -m experiments.partner_fit
+python -m experiments.partner_select
+python -m experiments.partner_grade
+```
+
+The [six comparisons](evidence/PARTNERS.md) use the settings in `output/partners.json` and their own document resamples. The original held-out source grades and word totals are rechecked before comparing new outputs. The [repair](PARTNERS-REPAIR.md) corrected a resampling type error. The four substantive outputs from the first attempt remained byte-identical. Check them with `shasum -a 256 -c PARTNERS-FIRST.sha256`. The [clock](results/partners_clock.csv) gives an analytic equivalence for explicit Euler integration and is distinct from running an iterative model at every grid point.
+
+## BW. Serve the frozen survey rules on the device
+
+Use the service setup and MLX reader from the earlier timed SQuAD studies, with fitted models from the witness and continuation runs. The [live survey](evidence/SURVEY.md) benchmarks an entire queue. A pilot of 256 training questions checks the service first. The protected arms charge every sampled question and every padded call.
+
+```sh
+python -m experiments.survey_live smoke
+python -m experiments.survey_live pilot
+python -m experiments.survey_times pilot
+python -m experiments.survey_live test
+python -m experiments.survey_times test
+```
+
+The replay masks in `results/survey_live_test.npz` identify purchases and displayed addresses. The accompanying timing, setup and paired tables contain totals, differences, fingerprints and numerical checks. The fixed-shape comparison to an exhaustive pass is part of `survey_live`. The flexible-shape arm is an engineering control. The clock, model initialization and generated compressed containers are machine dependent. A disagreement count larger than the requested limit is possible under the stated sampling design and must remain visible.
+
+## BX. Recover every supporting sentence across two editions
+
+Use the CPU dependencies and a C++17 compiler. The [first plan](TWOWIKI.md), [paired editions](TWOWIKI-VERSIONS.md), [training decisions](TWOWIKI-CONTROL.md) and [operating points](TWOWIKI-FIT.md) are separate records. The archives and generated models live in `tmp/twowiki`. Use the authors' Dropbox URLs with the SHA-256 checks in the loaders. Keep both versions separate. If running from saved tables alone, `two_stats` only needs each cases CSV and metrics NPZ file, and `two_rate` additionally uses the live timing tables.
+
+```sh
+mkdir -p tmp/twowiki results output
+export TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=4 OMP_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4
+python -m pytest -q tests/test_two*.py
+python -m experiments.two_titles gather fit
+python -m experiments.two_probe titles
+python -m experiments.two_sentences gather fit
+python -m experiments.two_probe all
+python -m experiments.two_versions
+python -m experiments.two_sentences dec gather fit
+python -m experiments.two_words apr dec
+python -m experiments.two_refine apr dec
+python -m experiments.two_edges gather fit
+python -m experiments.two_grid lines apr
+for v in apr dec
+do
+    python -m experiments.two_grid titles "$v"
+    python -m experiments.two_grid lines "$v" probe 0.75 2
+done
+python -m experiments.two_linear apr dec
+python -m experiments.two_combine apr dec
+python -m experiments.two_worth apr dec
+for v in apr dec
+do
+    python -m experiments.two_short probe "$v"
+    python -m experiments.two_bids probe "$v" quick
+done
+python -m experiments.two_verify apr dec
+for v in apr dec
+do
+    python -m experiments.two_bids control "$v" quick
+    python -m experiments.two_grid titles "$v" control
+    python -m experiments.two_short control "$v"
+done
+python -m experiments.two_select
+```
+
+The last command fixes `output/twowiki.json`. The four training partitions are assigned by question digest. The public development cases enter only in the following phase. The article, sentence and conditional classifiers are trained locally. No specialized neural hardware is needed. Development input sorts candidates by text digests. The downstream transport diagnostic is the only one here allowed to use the other edition to map actual positions. The Beam comparison reads a pinned public **prediction** file, without executing code from the external repository.
+
+```sh
+python -m experiments.two_eval smoke
+python -m experiments.two_live pilot
+python -m experiments.two_eval apr dec
+python -m experiments.two_stats apr dec
+python -m experiments.two_live apr dec
+python -m experiments.two_beam
+python -m experiments.two_cross
+python -m experiments.two_coordinates
+python -m experiments.two_rate
+python -m experiments.two_check apr dec
+```
+
+Use a fresh `tmp/twowiki/billing` directory to time a new run. The service deliberately resumes saved, validated blocks. `two_check` independently reloads each configuration and recomputes the 10,000 answer digests for every arm in its assigned order. The per-request quoted source keys and private text files are omitted from the release. All grades, times, signatures, [work tables](results/twowiki_apr_work.csv), [paired effects](results/twowiki_apr_effects.csv) and [address checks](results/twowiki_coordinates_check.csv) are available without those raw files. The [reader](evidence/TWOWIKI.md) and [position experiment](evidence/COORDINATES.md) answer different questions.
+
+## BY. A single article field for 34 properties
+
+First reproduce BX, including its article, link and sentence learners, and the `msmarco` weights from the initial panel. This section uses the same two releases and question partitions. Use the [writing plan](PREDICATES.md), [training settings](FLOWS-FIT.md), [view contract](FLOWS-CONTROL.md) and [operating plan](FLOWS-SERVE.md). A fresh run needs substantial time and additional disk under `tmp/twowiki/facts`. Keep the outputs separated by release. Only an explicit training phase may consult training labels for learning. The fit, stacking, probe, control and public development parts have different roles.
+
+```sh
+mkdir -p tmp/twowiki/facts
+python -m experiments.fact_data fit stack probe control
+python -m experiments.fact_tokens fit stack probe control
+python -m experiments.fact_forms probe stack
+python -m experiments.fact_invariants dec_train apr_train dec_dev apr_dev
+python -m experiments.fact_history
+python -m experiments.fact_aliases
+python -m experiments.fact_edges fit
+python -m experiments.fact_roster dec_probe apr_probe dec_stack apr_stack dec_control apr_control dec_dev apr_dev
+python -m experiments.fact_encode prepare dec_probe apr_probe dec_stack apr_stack dec_control apr_control dec_dev apr_dev
+python -m experiments.fact_fit span 6 3 3 1856 512
+python -m experiments.fact_fit line 6 3 3 1856 512
+for mode in flow local
+do
+    python -m experiments.flow_fit "$mode" 64 4 4 2 1856
+    python -m experiments.flow_fit "$mode" 128 6 4 2 1856
+done
+```
+
+The article reader and teacher use the frozen input table from the same pretrained encoder. The training scripts store other weights for each epoch. The first pairs use four layers and the second six. The fitted teacher uses the first six layers of the pretrained transformer. Token coordinates at input and the original source together determine the returned phrase. The writer emits every role during inference. The replay file retains the fields needed by the competing downstream readers on the corresponding partition. It does not represent their full serving cost.
+
+```sh
+python -m experiments.fact_stack gather dec apr
+python -m experiments.fact_stack static dec apr
+for writer in flow64-4 local64-4 flow128-4 local128-4 span-3 line-3
+do
+    python -m experiments.fact_encode "$writer" dec_stack apr_stack dec_probe apr_probe dec_control apr_control dec_dev apr_dev
+    python -m experiments.fact_stack "prepare_$writer" dec apr
+    python -m experiments.fact_stack "$writer" dec apr
+    python -m experiments.fact_try "$writer" dec_probe apr_probe
+done
+for writer in flow64-3 local64-3 flow128-3 local128-3
+do
+    python -m experiments.fact_encode "$writer" dec_probe apr_probe dec_control apr_control dec_dev apr_dev
+    python -m experiments.fact_try "$writer" dec_probe apr_probe
+done
+for writer in span-1 span-2 flow64-1
+do
+    python -m experiments.fact_encode "$writer" dec_probe apr_probe
+    python -m experiments.fact_try "$writer" dec_probe apr_probe
+done
+for writer in flow64-4 local64-4 flow128-4 local128-4
+do
+    python -m experiments.fact_downstream dec_probe "$writer" static "$writer"
+    python -m experiments.fact_downstream apr_probe "$writer" static "$writer"
+done
+python -m experiments.fact_subject dec_probe apr_probe
+python -m experiments.fact_more prepare dec_stack apr_stack dec_probe apr_probe dec_control apr_control dec_dev apr_dev
+for writer in flow64-4 local64-4
+do
+    python -m experiments.fact_more "$writer" dec_stack apr_stack dec_probe apr_probe dec_control apr_control dec_dev apr_dev
+    python -m experiments.fact_lists fit "$writer" apr dec
+    python -m experiments.fact_lists probe "$writer" apr dec
+done
+python -m experiments.fact_targets fit dec apr
+python -m experiments.fact_gate dec apr
+```
+
+The first three lines for each final writer can run separately as soon as its checkpoint is available. The [multiple-object](PREDICATES-SETS.md) and [upgrade](FLOWS-READ.md) tests depend on different teachers. They may share raw predictions. Since the December and April public questions were exposed during BX, follow-ups are exploratory even with new settings frozen on training partitions. Keep predictions and readout separate. Wait for each writer and grid to finish before invoking its reporter.
+
+```sh
+python -m experiments.fact_curve grid apr_control dec_control apr_dev dec_dev
+for job in small joint
+do
+    python -m experiments.fact_suite "$job" apr_control dec_control
+done
+for job in direct sets localsets integral third final combine discount
+do
+    python -m experiments.fact_suite "$job" apr_control dec_control apr_dev dec_dev
+done
+for split in apr_control dec_control
+do
+    python -m experiments.fact_report "$split" small direct joint curve_flow64_4 sets localsets integral third final combine discount
+done
+python -m experiments.fact_stats early apr_control dec_control
+python -m experiments.fact_stats adaptive apr_control dec_control
+```
+
+Use only the control reports for any selection allowed by [the plan](FLOWS-CONTROL.md). Official verification is separate. Download the [pinned evaluator](https://raw.githubusercontent.com/Alab-NII/2wikimultihop/209e761834d1ce055856fc11072c0a5aab47601d/2wikimultihop_evaluate_v1.1.py), review it, and normalize any final blank lines. The verification wrapper checks the resulting SHA-256 before calling the external scorer. The official files are unmodified. Only for a training diagnostic, if two inconsistent or repeated identifier records disagree in their alignment with the relationship list, omit the auxiliary identifier information on that question from the grading copy. All training and control questions remain. There were 32 in training and zero in development in each release. The evidence strings, questions and locations are unchanged.
+
+```sh
+mkdir -p tmp/twowiki/judge
+uv pip install --target tmp/twowiki/judge ujson==5.11.0
+curl -fsSL 'https://raw.githubusercontent.com/Alab-NII/2wikimultihop/209e761834d1ce055856fc11072c0a5aab47601d/2wikimultihop_evaluate_v1.1.py' -o tmp/twowiki/judge/evaluate.py
+python - <<'PY'
+from pathlib import Path
+from experiments.fact_judge import verify
+p = Path("tmp/twowiki/judge/evaluate.py")
+p.write_bytes(p.read_bytes().rstrip() + b"\n")
+verify()
+PY
+for v in apr dec
+do
+    python -m experiments.fact_judge "$v"_probe flow64_1_sample peak reference
+    python -m experiments.fact_judge "$v"_control sets first single sets sets_independent sets_expand
+done
+```
+
+[Apply the locked choices](PREDICATES-FIT.md) to both development releases. Use the independent prior replay when checking the short text route. The service calls need the prebuilt native kernels. The full timing pass has 10,000 questions per group and two passes. Run timing jobs alone.
+
+```sh
+for v in apr dec
+do
+    panel="${v}_dev"
+    python -m experiments.fact_report "$panel" sets localsets direct integral third curve_flow64_4 discount final combine
+    python -m experiments.fact_judge "$panel" sets first single sets sets_independent sets_expand
+    python -m experiments.fact_judge "$panel" localsets sets
+    python -m experiments.fact_judge "$panel" discount none joint_5 all
+    python -m experiments.fact_judge "$panel" direct average shortcut_alias
+    python -m experiments.fact_judge "$panel" integral fast fast_prior
+    python -m experiments.fact_judge "$panel" final flow64-4 flow64-4_prior flow128-4 span-3 span-3_prior
+    python -m experiments.fact_judge "$panel" combine flow64-4_independent flow64-4_expand flow64-4_anchor span-3_independent
+done
+python -m experiments.fact_stats complete apr_dev dec_dev
+python -m experiments.fact_reference peak apr_control apr_dev
+python -m experiments.fact_reference size apr_control apr_dev
+for split in control dev
+do
+    for job in peak many size switch
+    do
+        python -m experiments.fact_clock apr "$split" "$job"
+    done
+    python -m experiments.fact_times apr_"$split" peak many size switch
+done
+```
+
+## BZ. Keep answered locations after the writer is gone
+
+[What survives and what fails](evidence/ARCHIVE.md) · [First protocol](FLOWS-ARCHIVE.md) · [Follow-up design](FLOWS-REUSE.md). The first two commands only need the release files and Python. Building the fictional book requires the trained flow and its supporting tables from BY. Building the large article files also requires the releases from BX. Raw text archives of benchmark articles remain local.
+
+```sh
+python3 -S -m src.fact_card output/credits.vfi 'Arrow Lake' director --view source
+python3 -S -m src.fact_compact output/credits.vfi titles
+python -m experiments.fact_card build
+python -m experiments.fact_book apr_control apr_dev
+python -m experiments.fact_side apr_control apr_dev
+```
+
+The digest in the article file keys the title and all unmodified sentences. The compiler tests every property against the in-memory address table, then probes random articles and roles. The second experiment reuses this verified material to compare separate side files. All serving examples here are proposals from a fixed writer. The optional tiny wording recognizer is designed only for the included fictional examples. Neither component establishes whether a claim is true.
+
+## CA. Which questions have no answer in this sentence?
+
+[Contracts and reference source](ABSENCE.md) · [Global normalization](ABSENCE-FIELD.md) · [Adaptive decision](ABSENCE-PRICE.md) · [Batch cap](ABSENCE-CAP.md) · [Service timing](ABSENCE-SERVE.md). Use the main full environment with PyTorch and Transformers 4.57.3. The four pretrained files are also used in the original retrieval comparison. The transfer control needs the 64-channel flow trained at BY. The overlap audit reads its training source rows. The open test does not condition on this model or these source labels. All ten training folds start from the same pretrained public weights and are fitted independently.
+
+```sh
+mkdir -p tmp/absence/grade_env
+curl -fLsS https://nlp.cs.washington.edu/zeroshot/relation_splits.tar.bz2 -o tmp/absence/relation_splits.tar.bz2
+curl -fLsS https://nlp.cs.washington.edu/zeroshot/evaluate.py -o tmp/absence/evaluate.py
+uv pip install --target tmp/absence/grade_env docopt==0.6.2
+python -m experiments.fetch bge reader roberta msmarco
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m experiments.absence_data open closed
+python -m experiments.absence_tokens closed closed
+python -m experiments.absence_tokens joint {0..9}
+python -m experiments.absence_tokens base {0..9}
+python -m experiments.absence_identity audit
+python -m experiments.absence_overlap upper
+python -m experiments.absence_basis encode
+python -m experiments.absence_fit
+python -m experiments.absence_basis {0..9}
+python -m experiments.absence_depth {0..9}
+python -m experiments.absence_offer frozen {0..9}
+python -m experiments.absence_offer basis {0..9}
+python -m experiments.absence_offer depth {0..9}
+python -m experiments.absence_offer closed
+python -m experiments.absence_roberta {0..9} closed
+python -m experiments.absence_identity caps
+```
+
+Run these commands in Bash or Zsh for numeric brace expansion. The scripts verify both downloads before use. The authors' script is imported from the verified local path. Each training folder provides its own predictions. The separate `basis encode` operation calculates a frozen embedding of each template. It uses no question labels. The service test pays to compute templates on demand. The small preliminary run of `absence_offer closed flow_many` can be omitted because the complete closed run supersedes it.
+
+```sh
+for i in {0..9}; do
+    python -m experiments.absence_grade choose "$i"
+    python -m experiments.absence_gate fit "$i"
+    python -m experiments.absence_gate replay "$i"
+    python -m experiments.absence_cap "$i"
+done
+python -m experiments.absence_grade choose closed
+python -m experiments.absence_service open pilot
+python -m experiments.absence_times open pilot
+python -m experiments.absence_service closed pilot
+python -m experiments.absence_times closed pilot
+python -m experiments.absence_books pilot
+```
+
+The choice step looks only at development rows. The distributional gate uses the [empty-bin fix](ABSENCE-GATE-FIX.md). The pilot uses 256 training check requests for integrity. Its numbers are **not** estimates of out-of-sample quality. In the pilot only, the RoBERTa comparator has no stored check predictions. A value of −1 in its comparison columns means unavailable. The open test uses separate test predictions for every original model.
+
+After all fold-specific decisions and schedules have been written, grade the official rows. The comparison downloads a specific public notebook as data and extracts the displayed scores. It checks the Git blob ID and executes none of its cells. Use `python -m experiments.absence_compare` without `fetch` on subsequent runs with the same file.
+
+```sh
+python -m experiments.absence_grade grade {0..9}
+python -m experiments.absence_grade combine
+PYTHONPATH="$PWD/tmp/absence/grade_env" python -m experiments.absence_judge {0..9}
+python -m experiments.absence_stats open
+python -m experiments.absence_budget
+python -m experiments.absence_cap_stats
+python -m experiments.absence_grade grade closed
+PYTHONPATH="$PWD/tmp/absence/grade_env" python -m experiments.absence_judge closed
+python -m experiments.absence_stats closed
+python -m experiments.absence_overlap grade
+python -m experiments.absence_compare fetch
+```
+
+The [reader comparison](evidence/ABSENCE.md) and [budgets](evidence/EXITS.md) use the full test folds and the thresholds from [the saved choices](ABSENCE-CHOICES.sha256). The [result hashes](ABSENCE-RESULTS.sha256) include the pilot rows. Fresh runs include hardware-dependent measurements. Use the original files for hash verification and a separate output directory or checkout for reruns.
+
+Reserve the processor for the actual [open and recurring-property workloads](ABSENCE-SERVE.md). Save the predictions of both passes. The book check uses the separate recurring-property reader.
+
+```sh
+for job in open closed
+do
+    python -m experiments.absence_service "$job" test
+    python -m experiments.absence_times "$job" test
+done
+python -m experiments.absence_books test
+```
+
+## CB. Short answers with real or replacement passages
+
+The [six generation waves](evidence/TURN.md) use the same local four-bit model and generation interpreter as the first `turn_generate` commands above. Keep that environment separate from the main interpreter that grades the saved responses. Run the existing `turn_score` commands and prepare the saved passage releases first. Earning a nonzero agreement score requires answering. The sentence similarity and inference models compare answer to reference after the response is final.
+
+```sh
+python -m experiments.fetch sentencecheck
+python -m experiments.nli_setup fetch
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
+python -m experiments.turn_meaning pilot
+python -m experiments.turn_meaning test
+python -m experiments.turn_vote
+python -m experiments.brief_data
+"$GEN" -m experiments.brief_generate audit
+python -m experiments.brief_report check
+for phase in bookpilot book4 book5 book6; do
+    "$GEN" -m experiments.brief_generate "$phase"
+    python -m experiments.brief_grade "$phase"
+    python -m experiments.brief_report "$phase"
+done
+```
+
+The final wave also reports the pooled results for draws four through six. The work files include local model setup and grading costs. These do not enter the request price. The generation worker checks every prompt length and reused prefix. Only inputs in the replacement and marked-source arms use annotations to construct their respective controls. The prompt, raw responses and underlying books are kept in the scratch area. Numeric tables and digests can be inspected without downloading the model.
+
+## CC. Pay for a single answer before seeing it
+
+This [follow-up](FINISH-ISSUE.md) uses the **exact addresses** from the full book service and all sources from CB, the measured fragment front end, earlier generated-answer panels, the local reviewed-reader models, the [GPU service](RACE-SERVICE.md), and the [pinned LEAN files](experiments/finish_lean.json). The reference check imports a reviewed scorer only after validating its exact upstream hashes. It is an optional equivalence test. The actual filter is our independent implementation. Run from a fresh study checkout. Earlier timing tables are overwritten by the corresponding reruns.
+
+```sh
+export REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+export GEN="$PWD/tmp/generation/bin/python"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+python -m experiments.finish_read fit
+PYTHONPATH="$REFSITE" python -m experiments.finish_read val test diagnostic
+python -m experiments.finish_roster
+python -m experiments.finish_fetch
+python -m experiments.finish_parity
+python -m experiments.finish_lean_run pilot
+python -m experiments.finish_lean_run test
+python -m experiments.finish_fit
+python -m experiments.finish_select smoke
+python -m experiments.finish_select val
+python -m experiments.finish_live smoke
+python -m experiments.finish_live gpu
+for stage in val pilot test; do
+    python -m experiments.finish_certify "$stage"
+    python -m experiments.finish_proof "$stage"
+done
+python -m src.finish_proof tmp/finish/finish-val-proofs.jsonl.zst
+python -m src.finish_proof tmp/finish/finish-pilot-proofs.jsonl.zst
+python -m src.finish_proof output/finish-test-proofs.jsonl.zst
+for stage in pilot test; do
+    python -m experiments.finish_issue "$stage"
+    "$GEN" -m experiments.finish_generate audit "$stage" all
+done
+python -m experiments.finish_displays pilot
+python -m experiments.finish_score practice
+python -m experiments.finish_report practice
+"$GEN" -m experiments.finish_generate run pilot all
+python -m experiments.finish_score pilot all
+python -m experiments.finish_report pilot all
+"$GEN" -m experiments.finish_generate run test base
+python -m experiments.finish_displays test
+python -m experiments.finish_score test base
+python -m experiments.finish_report test base
+"$GEN" -m experiments.finish_generate run test extra
+python -m experiments.finish_score test all
+python -m experiments.finish_report test all
+```
+
+The generation program accepts a list of group numbers after `base` or `extra`, each in 1 through 16. Group selection is only a way to interrupt and resume expensive computation. The first call of each process reloads and warms the model. The checked files preserve calls, ordering, response lengths and times separately. Repeating the same invocation verifies completed prompts against the manifest and resumes from the first unfinished question. Never use a stale response under a changed prompt. If the reader or a tokenizer changes, rerun in a separate clean tree. The [cost ledger](FINISH-RATES.md) describes the accounting. The *practice* commands inject a local dummy response only on the eight development questions and write no answer results.
+
+The last standalone `src.finish_proof` command is also useful **without any private data, pretrained models or GPU**. With the numerical test proof supplied, it checks every advertised optimum or remaining uncertainty using integer arithmetic. The independent enumeration and tie tests are part of `python -m pytest -q tests/test_finish*.py`. The [exact-arithmetic argument](THEORY.md#343-a-proof-about-finite-coefficients) explains the scope.
+
+## CD. Correct the total of an AI-generated field
+
+Use the saved priors, frozen model files, `tmp/brush` reference arrays, community input records and response cache of the [earlier neural experiment](BRUSH.md). The three new numerical families are generated locally. The pilot takes only Android rows. Its data are excluded from the final tables. An independent crossing calculation checks every reference integral in the timing run.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/test_conserve*.py
+for stage in data eval path time; do
+    python -m "experiments.conserve_$stage" pilot
+done
+python -m experiments.conserve_data generate
+python -m experiments.conserve_eval test
+python -m experiments.conserve_path test
+python -m experiments.conserve_time test
+```
+
+The [results](evidence/CONSERVE.md) separate the full corpus, three synthetic sources and a more expensive 384-equation continuous audit. The 13-probe evaluation uses held-back points. The timings begin after reading the prior matrices. The checks include both additional displays from a saved polynomial and full re-creation from the prior. Machine-load changes can affect subsequent timings.
+
+## CE. Reduce the cost of the exact field and verify every payment
+
+CD prerequisites apply. The integer checker additionally needs a C++17 compiler with an unsigned 128-bit integer type, such as Clang or GCC on this architecture. The ARM 64-bit implementation uses the NEON kernel when supported and otherwise uses portable double loops. The [standalone integer proof](evidence/HARMONIC.md#4-an-independent-proof-of-the-actual-choices) needs only its saved numerical file, the local code, NumPy, pybind11 and the compiler. To reproduce the performance and proof experiment from all inputs use the following order.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q tests/test_harmonic*.py
+python -m experiments.harmonic_select
+python -m experiments.harmonic_eval pilot
+python -m experiments.harmonic_time pilot
+python -m experiments.harmonic_eval test
+python -m experiments.harmonic_time test
+python -m experiments.harmonic_proof pilot
+python -m experiments.harmonic_proof test
+python -m src.harmonic_integer output/harmonic-numbers.npz
+```
+
+Omit the selection command if reproducing the deployed choice on a different device. The [selection](output/brush/harmonic.json) was by timing and agreement on the three development forums. A new run can choose different settings. The 13 probes have direct reference labels on the nine target forums. The pilot obtains them by recalculating the first 64 Android cases. Test costs distinguish prices, complete receipt decisions and readings of saved polynomial curves. The proof generator confirms that the saved solution agrees with the actual requests and counts before writing the numerical file. A fresh clock must include the integer audit if using it as part of service.
+
+## CF. Run the interactive field without the training environment
+
+Open [Vectorai Field](output/Vectorai-Field.html) locally. This is a standalone calculator for the actual neural approximation and the exact reference model, including adjustments to a post's relative weight. It contains five anonymous input vectors and the 6,992 fitted parameters. No corpus, login or internet connection is used. It neither reruns a language model nor infers the true relevance of any post.
+
+To rebuild, use NumPy and the saved CD/CE files. To verify, additionally use the native build dependencies, SciPy and Node. To exercise the page itself, install Playwright in the interpreter used for the last command and use an installed Chrome. The study used the parent project's interpreter for that step.
+
+```sh
+python -m reports.field
+python -m reports.field_check
+python -m reports.field_browser --no-shots
+```
+
+The [independent comparison](output/field_checks.json) covers five cases at five different odds, two groups of 16 synthetic cases and two unit vectors. Each of the two JavaScript implementations returned 66,788 checked values, including eleven observations, integrals, midpoint and left rules through 4,096 steps. The largest absolute deviation was below 1.4 × 10⁻¹⁵ against an independent count-tree solver, and 3.2 × 10⁻⁸ against the original neural evaluation. The [browser checks](output/field_browser.json) exercise all five examples, both calculation methods, 65,536 intervals, pointer and slider inputs, and seven widths in two color schemes. They run with the network disabled. The two-page [research checkpoint](output/pdf/Vectorai-Checkpoint.pdf) is generated separately with `python -m reports.snapshot` using ReportLab and Matplotlib.
+
+## CG. Can an oracle halve the time by switching among the measured services?
+
+Run the BN traffic study including the three additional panels and their grade checks. No new reader call is needed. The optimizer uses SciPy only to propose the active basis. The verification command on the last line works by itself on the [published grouped numbers](output/reader-frontier.json.gz) without any installed package or source text.
+
+```sh
+python -m pytest -q tests/test_menu_bound.py
+python -m experiments.menu_experiment quick
+python -m experiments.menu_experiment all
+python3 -S -m src.menu_bound output/reader-frontier.json.gz
+```
+
+The quick version uses only the first timed workload and saves no result. See the [limits and sensitivity calculation](evidence/FRONTIER.md). The cost scaling grid is in basis points of the recorded reader interval. Rows in `menu_need.csv` with 10,001 or −1 denote that no infeasible or feasible point was found inside the 0 to 10,000 grid, respectively. All reported bounds apply to those particular measured batch times. The widths, answers and group composition are fixed.
+
+## CH. Can a cheaper writer preserve the citations?
+
+Use the fitted book readers, timed contextual controls, saved candidate lists and static word models from the race and coincidence experiments. On the machine used for these tests, run the GPU steps consecutively. See [the static plan](SWIFT.md) and [its results](evidence/SWIFT.md), then [the contextual plan](CONTEXT-DEVICE.md) and [the new comparisons](evidence/CONTEXT.md).
+
+```sh
+python -m experiments.swift_score smoke val
+python -m experiments.swift_fit select
+python -m experiments.swift_score test
+python -m experiments.swift_eval test
+for task in smoke pilot test; do
+    python -m experiments.swift_live "$task"
+done
+python -m experiments.swift_ceiling test
+python -m experiments.context_device cpu
+python -m experiments.context_device gpu
+for task in smoke pilot test; do
+    python -m experiments.context_live "$task"
+done
+python -m pytest -q tests/test_address_changes.py
+python -m experiments.drift_cpu
+python -m experiments.drift_compare smoke
+python -m experiments.drift_compare gpu
+```
+
+Run the [source substitutions](CONTEXT-DRIFT.md) only after preparing the reference outputs. They work in the original book coordinates and reuse archived computations. Smoke mode tests wiring, sharing the same precision in two branches. The final GPU command runs both precisions on the specified five books. It repeats actual neural purchases on the core methods only. The recorded clock belongs to the separate service experiment.
+
+## CI. Price the replies to each request separately
+
+Start with the exact request arrays produced by [the 33-reader experiment](RECOVERY-LIVE.md). Each row in the audit contains three initial ranks, two group indicators and a numerical outcome table. Actual question strings, quotations, source offsets and title names are unnecessary for the arithmetic check.
+
+```sh
+python -m pytest -q tests/test_invoice.py
+python -m experiments.invoice_run smoke
+python -m experiments.invoice_run all
+python3 -S -m src.invoice output/individual-readers.json.gz
+```
+
+The last step works with no installed packages. To check the records against the underlying texts, run the earlier grading stage as well. See [the restrictions on mixing prices](INVOICE.md) and [the scope of the result](evidence/INVOICE.md).
+
+## CJ. Measure how an extra read can displace an answer
+
+Use the paired [recovery inputs](RECOVERY.md), actual partial and full quotations, and the earlier fitted opener. Keep model selection on the training-side `check` panel. The [four-node calculation](evidence/DISPLACEMENT.md) builds labels from intervention results. Every later purchase can see only the earlier purchase and the initial cheap observations.
+
+```sh
+python -m pytest -q tests/test_displacement.py tests/test_displacement_bids.py
+python -m experiments.displacement_fit train
+for step in pilot screen final
+do
+    python -m experiments.displacement_screen "$step"
+done
+python -m experiments.displacement_eval check
+python -m experiments.displacement_eval test adv
+```
+
+## CK. Ask whether to revisit a previously proposed quote
+
+The [recall experiment](evidence/RECALL.md) starts from the saved training and test proposals of CA. It does not fine-tune another reader. Fit and replay each of the ten folds in isolation. The released grade script includes the [unsigned-index correction](RECALL-INDEX.md).
+
+```sh
+python -m pytest -q tests/test_recall.py
+python -m experiments.recall_offer run {0..9}
+python -m experiments.recall_grade
+```
+
+## CL. Change the question or its context
+
+Use BY's completed April writers, editions, clean predictions, judge folder and isolated `ujson` install. Obtain the [authors' companion evaluator](https://github.com/Alab-NII/multi-hop-analysis/blob/5831c482efc72e6c543946a2ff8956eddc3a29ed/official_evaluation.py). Check its pinned digest before use. The [release reader](src/alter.py) fetches a complete adversarial archive and range requests for the 20 relevant compressed members of the much larger context archive. It checks sizes, directory identity, member names and CRCs. Keep the aggregate input manifest for the separate [stress-test evaluation](ALTER-SCORE.md). The article collection is large. `all` may take tens of minutes.
+
+```sh
+curl -fsSL 'https://raw.githubusercontent.com/Alab-NII/multi-hop-analysis/5831c482efc72e6c543946a2ff8956eddc3a29ed/official_evaluation.py' -o tmp/twowiki/judge/official_evaluation.py
+python -m pytest -q tests/test_alter.py
+python -m experiments.alter_data fetch
+python -m experiments.alter_run all
+python -m experiments.alter_grade all
+python -m experiments.alter_stats
+```
+
+## CM. Execute a new request on the same book of evidence
+
+CL must have produced the two sets of paired answers. Reproduce the [provisional grammar](history/follow_query.py.txt) in a separate Python process before using the [corrected one](FOLLOW-GRAMMAR.md). These steps preserve two distinct historical prediction checks. The diagnostic command prints abbreviated question patterns from a deterministic tenth only. It never fits a model. [The next reader](INTENT-READ.md) is already implemented, so the diagnostic command may be omitted. Never pass the former answer as an input to a fresh read.
+
+```sh
+python -m pytest -q tests/test_follow.py tests/test_intent.py tests/test_intent_grade.py
+python -m experiments.follow_initial check
+python -m experiments.follow_initial
+python -m experiments.follow_run flow local
+python -m experiments.follow_grade
+python -m experiments.intent_probe
+python -m experiments.intent_run flow local
+python -m experiments.intent_grade
+```
+
+## CN. Charge both visits
+
+Run [the two-turn implementation](SECOND.md) on an otherwise idle machine. Its pilot uses only the diagnostic partition. No new text question in the final 10,000 is a case- or whitespace-normalized repeat of any original question. Preserve all earlier article indexes allowed by the contract. The speed pass does not consult the answers or the benchmark article order. Grade only after both passes.
+
+```sh
+python -m pytest -q tests/test_second.py
+for split in pilot test
+do
+    python -m experiments.second_clock "$split"
+    python -m experiments.second_times "$split"
+done
+```
+
+The timing tables are named `second_test_clock.csv`, `second_test_blocks.csv` and `second_test_effects.csv`. The historical table named `second_test.csv` belongs to an earlier single-question experiment.
+
+## CO. Locate earlier quotations in new article versions
+
+Use the paired articles and current and original replies from CL. This diagnostic needs the previous source records. Keep it separate from a fresh read of the edited articles. Recreate the [new citation table](evidence/ALTER.md) without changing the original release or the official scores.
+
+```sh
+python -m pytest -q tests/test_redline.py
+python -m experiments.redline_audit all
+```
+
+## CP. Teach a six-layer answer model
+
+Use the ten open-relation panels of CA and their separate fitted twelve-layer teachers. The [six-layer protocol](HALF.md) defines four identical initial networks. The teacher only runs on the fitting rows during transfer. Teaching logits and all models stay in the local cache. We used one thread per training job, processing the three sequences of folds 0,3,6,9 and 1,4,7 and 2,5,8 in separate processes. The following sequential version has the same inputs and seeds. Use the separate `docopt` environment of CA. Measure the live runs away from other heavy jobs.
+
+```sh
+python -m pytest -q tests/test_half*.py
+for fold in {0..9}
+do
+    python -m experiments.half_fit 1 all "$fold"
+    python -m experiments.half_grade choose "$fold"
+done
+PYTHONPATH="$PWD/tmp/absence/grade_env" python -m experiments.half_grade grade
+python -m experiments.half_effects
+for part in pilot test
+do
+    python -m experiments.half_clock "$part"
+    python -m experiments.half_times "$part"
+done
+```
+
+## CQ. Mix genuine changes of intent with rewordings
+
+[ECHO](ECHO.md) aligns the altered questions from CL with a second independent source of wording. Retain the original April IDs for linking **during preparation only**. Use the existing BGE-small files. Fetch the [Quora question-pair model](https://huggingface.co/cross-encoder/quora-distilroberta-base/tree/f62e7a4b20b97195c2868e53ec59126df5eac743) and [query variations](https://huggingface.co/datasets/YunahJang/query-robustness/tree/48bbc43c76a4581ab2f62331e455a1f37d9e1482) directly. Do not distribute raw inputs, paid histories, model checkpoints or personal identifiers in the reports.
+
+```sh
+mkdir -p tmp/alter/quora
+curl -fsSL "https://huggingface.co/datasets/YunahJang/query-robustness/resolve/48bbc43c76a4581ab2f62331e455a1f37d9e1482/2wikimultihopqa/test.jsonl" -o tmp/alter/jang.jsonl
+quora=tmp/alter/quora;mkdir -p "$quora"
+for file in config.json tokenizer.json tokenizer_config.json special_tokens_map.json vocab.json merges.txt model.safetensors; do
+curl -fsSL --retry 3 "https://huggingface.co/cross-encoder/quora-distilroberta-base/resolve/f62e7a4b20b97195c2868e53ec59126df5eac743/$file" -o "$quora/$file"
+done
+echo "73fd14ad7d08f3ef30eb25841c8f4ba89e91230f48159279233b37015ccb33fb  $quora/model.safetensors" | shasum -a 256 -c -
+python -m pytest -q tests/test_echo*.py
+python -m experiments.echo_run scores flow local
+python -m experiments.echo_grade
+```
+
+
+## CR. Find the beginning of a new edition
+
+Run BY and CL first. The [opening-sentence model](LEAD-FIT.md) uses only existing writer-fit articles for its training and synthetic development comparisons. [Policy and tests](LEAD.md) keep every new view connected to the literal input. The public grade uses the unchanged evaluator acquired in CL. Produce the clean responses before any other grade. Output archives in `tmp/alter` contain text and stay local.
+
+```sh
+python -m pytest -q tests/test_lead.py
+python -m experiments.lead_fit
+python -m experiments.lead_run all
+python -m experiments.lead_grade all
+python -m experiments.lead_grade combine
+```
+
+## CS. Compile every price of an extra quotation
+
+Use the [previously fitted readers](ABSENCE.md) and token records from CA. This requires neither retraining nor the new models of CP. Preserve the separation between reader scores, choice of price on each fold's development split, and final evaluation with the authors' verification script. [Protocol](RATES.md) · [Elimination proof](THEORY.md#379-one-field-for-every-quotation-price) · [Time comparison](RATES-CLOCK.md)
+
+```sh
+python -m pytest -q tests/test_rates*.py
+python -m experiments.rates_input 1 closed {0..9}
+python -m experiments.rates_grade choose
+PYTHONPATH="$PWD/tmp/absence/grade_env" python -m experiments.rates_grade test
+python -m experiments.rates_grade effects
+for stage in pilot test
+do
+    python -m experiments.rates_clock "$stage"
+    python -m experiments.rates_times "$stage"
+    python -m experiments.rates_scale "$stage"
+done
+```
+
+The native clock returns ordered endpoint indices for every price. The large synthetic study calls fresh Python processes and requires space for both the answer and its construction. Use the single-process numerical tests on a low-memory host. Keep time trials separate from model fitting. The small exact reference in `src/rates.py` also runs without an extension.
+
+## CT. Vary the number of questions about one source
+
+The [reuse test](DENSITY.md) starts with the fixed property workload in CA. The original weights, thresholds, input order and response structure are unchanged. Further unique questions have no new reference labels. Require equality of every response digest before comparing times.
+
+```sh
+python -m pytest -q tests/test_density.py
+for stage in pilot test
+do
+    python -m experiments.density_clock "$stage"
+    python -m experiments.density_report "$stage"
+done
+```
+
+## CU. Run the fixed writer on new text without a server
+
+The [interactive reader](evidence/QUOTATIONS.md) can be rebuilt directly from its embedded projected weights, without training or access to the private cache. The Python exporter uses the trained weights from CA for a clean build. Node runs the independent JavaScript check. Chrome and the separate Playwright environment are required only for the last command.
+
+```sh
+python -S -m reports.quotation --rebuild
+# Or export the weights again from the frozen fits
+python -m reports.quotation --export
+python -S -m reports.quotation
+python -m reports.quotation_check
+python -S -m reports.quotation --check
+../.venv/bin/python -m reports.quotation_browser --no-shots
+```
+
+## CV. Infer and review every property of an entity
+
+Read [EDGES](EDGES.md), [its model plan](EDGES-PLAN.md), [the sentence transfer](EDGES-SENTENCE.md) and [the results](evidence/EDGES.md). The downloader retrieves labeled articles, a PyTorch checkpoint, tokenizer files and the public grader from their pinned revisions. It checks every hash. The sentence comparison uses both fitted fixed-property set readers and their original decisions in CA. The published evaluator is executed only in the final check. The original measurements used the published leading-space convention on development. The optional prefix probe explains the choice.
+
+```sh
+python -m experiments.edge_fetch
+python -m experiments.edge_fetch --check
+python -m pytest -q tests/test_edge*.py
+python -m experiments.edge_probe 36 all.star none.star all.space rest.star first.star
+python -m experiments.edge_probe 500 all.star
+python -m experiments.edge_fit
+python -m experiments.edge_sentence write dev
+python -m experiments.edge_sentence score dev
+# Seal the new local fits before touching the test scores.
+# Keep historical manifests safe by running these in a fresh copy.
+shasum -a 256 results/edge_{original,expanded}_{features.csv,training.csv,plan.json,dev.csv,dev.npz} tmp/atlas-doc/{model_*.cbm,prior_*.npz} > EDGES-READY.sha256
+shasum -a 256 results/edge_sentence_{dev.csv,dev_inputs.csv,prices.json} tmp/atlas-doc/sentence_dev.npz > EDGES-FIXED.sha256
+python -m experiments.edge_write
+python -m experiments.edge_sentence write test
+python -m experiments.edge_sentence score test
+python -m experiments.edge_grade
+python -m experiments.edge_official
+```
+
+The calibrated models include metadata that can vary across runs. Re-sealing a new fit is different from verifying the recorded files. The [first verification script](history/edge_official.py.txt) incorrectly read the frequent-group positions for long-tail precision and recall. Only the two positions changed. The [corrected check](experiments/edge_official.py) uses the upstream script as distributed.
+
+## CW. Identify missing answers in a list
+
+Use the original inputs and decisions in CA and CS. [The choice of quotation set](PLURAL.md) sees the sentence, question and already generated endpoint scores. Fit only on the reserved training requests within the same split. The existing public evaluator environment is used at grading time.
+
+```sh
+python -m pytest -q tests/test_plural*.py
+python -m experiments.plural_input
+python -m experiments.plural_fit {0..9}
+PYTHONPATH="$PWD/tmp/absence/grade_env" python -m experiments.plural_grade grade
+python -m experiments.plural_grade effects
+```
+
+## CX. Remove access to one sentence
+
+Start with the exact pins and article scores from CV. The [intervention](OCCLUSION.md) keeps the absolute position of every retained word fixed. Fit only on development. The [plan](OCCLUSION-PLAN.md) was fixed after examining part of the development panel. The six-article smoke run checks the equivalent full-length mask. Part files have their own digests. The `resume` argument reuses valid previously prepared chunks, so start with an empty scratch directory if any model code changed.
+
+```sh
+python -m pytest -q tests/test_occlusion*.py
+python -m experiments.occlusion_write pilot
+python -m experiments.occlusion_field pilot
+python -m experiments.occlusion_panel pilot
+python -m experiments.occlusion_sparse pilot
+python -m experiments.occlusion_write dev resume
+python -m experiments.occlusion_field dev
+python -m experiments.occlusion_fit
+# In a separate fresh reproduction, commit to the new fitted files before any test interventions.
+shasum -a 256 tmp/atlas-doc/delete-*.cbm results/occlusion_models.json results/occlusion_dev_{direct.csv,estimates.csv,fit.csv,scores.npz} > OCCLUSION-READY.sha256
+python -m experiments.occlusion_grade dev
+python -m experiments.occlusion_live pilot
+python -m experiments.occlusion_field test
+python -m experiments.occlusion_write test resume
+python -m experiments.occlusion_grade test
+shasum -a 256 results/occlusion_test_{direct.csv,estimates.csv,scores.npz,calibration.csv,limits.csv,eligible.csv,human.csv,effects.csv,paired.npz,choices.npz} > OCCLUSION-TEST-RESULTS.sha256
+python -m experiments.occlusion_live test
+```
+
+The dense references include all unexpected appearances. The live sparse classifier estimates only proposals selected on the **original** scores. Its post-run checker compares final integer claim identifiers on all responses with the independently stored dense intervention results. Output table time columns for jobs running together are descriptive. A quiet live run includes all five alternatives from new input, then separately verifies the results.
+
+## CY. Train on answer lists
+
+[The question](ENUMERATION.md) and [the training specification](ENUMERATION-FIT.md) use the supplied-document setting of MultiSpanQA. Use the uncased MiniLM files from the original reader installation. The public data release is CC BY-SA 4.0. The optional SpanQualifier checkpoint and its base tokenizer add about 2.3 GB of downloads. The following commands fetch data and validate file hashes. None executes the external inference code.
+
+```sh
+python -m experiments.enumeration_fetch --reader
+python -m experiments.enumeration_fetch --reader --check
+python -m pytest -q tests/test_enumeration_model.py
+for arm in ends bio chain
+do
+  python -m experiments.enumeration_fit "$arm" 40
+  python -m experiments.enumeration_fit "$arm"
+done
+```
+
+The 40-example run discards its weights. A complete run records four immutable snapshots for each reader, their predictions on the reserved **training** subset and the optimizer state for resumption. Use a new directory when comparing initializations. The fixture and every fitting pass use the original release order before the documented permutations.
+
+## CZ. Compare the released span model and the compact computation
+
+Read [the two model configurations](DIAGONAL.md), [the parity and timing plan](DIAGONAL-TEST.md) and [the derivation](THEORY.md#396-which-span-scores-can-survive-a-learned-field). Complete the download in CY. Inspect the pinned source file `tmp/enumerate/spanqualifier/inference_spanqualifier_hf.py` before executing model code. The comparison uses those definitions with the local configuration. The release's example program is never run. Use the main environment with Transformers, SentencePiece, PyTorch, safetensors and a compiler. Keep one CPU thread across the numerical libraries. The CPU dense reference can use several GB for a single long input.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+python -m experiments.enumeration_reference convert measure
+python -m pytest -q tests/test_diagonal*.py
+python -m experiments.diagonal_bound
+python -m experiments.diagonal_pilot pilot
+python -m experiments.diagonal_modes pilot
+python -m experiments.diagonal_validate pilot
+python -m experiments.diagonal_times pilot
+```
+
+The conversion checks every tensor with the restricted loader before writing the inference file. Its serialized hash is pinned by `experiments/diagonal_reader.py`. Verify any change of the file against the original tensors before considering a different serialization in a new environment. The original file also contains the optimizer, which plays no role in the reader.
+
+On a quiet machine run the larger training comparison before validation. Its 12 lengths are selected from the fitting set. Keep the candidate table and its derived selection together. The clock driver starts a fresh process for each schedule. The parity comparison can resume from complete 16-input blocks of numeric replies in `tmp/enumerate/validation/`. The engine code and frozen choices are bound to each block. Reserve a new directory after changing the implementation.
+
+```sh
+python -m experiments.diagonal_pilot profile
+python -m experiments.diagonal_modes profile
+python -m experiments.diagonal_times valid
+python -m experiments.diagonal_validate valid
+```
+
+For the optional summary-only replay of those timing logs, use `python -m experiments.diagonal_times valid summarize`. The final validation file contains source coordinates without labels. Use it in DA with the same input order.
+
+## DA. Compute the probability of a distinct answer
+
+The [selection plan](ENUMERATION-PRICE.md) specifies all choices before evaluating any of the three training runs on the reserve. The [first-hit recurrence](THEORY.md#401-counting-a-matching-interval-only-on-its-first-appearance) computes the probability a normalized name occurs at least once. These tests also compare release prices and the best legal path with enumeration on tiny examples. Verify and inspect the pinned official scorer `tmp/enumerate/eval_script.py` before the comparison. The pilot uses only the training reserve with deliberately perturbed answers.
+
+```sh
+python -m experiments.enumeration_inputs
+python -m pytest -q tests/test_membership.py tests/test_enumeration*.py
+python -m experiments.enumeration_grade pilot
+for arm in ends bio chain
+do
+  for epoch in 1 2 3 4
+  do
+    python -m experiments.enumeration_select "$arm" "$epoch"
+  done
+done
+python -m experiments.enumeration_select final
+```
+
+The twelve grids require the snapshots and reserve predictions from CY. Evaluation of a grid can begin once the corresponding training epoch has finished its atomic prediction write. Use `results/enumeration_settings.json` to identify the frozen choices and every file digest. Do not select new settings after the next step. The final grade uses the full validation inputs from both releases, their separate question identifiers and the public-model outputs from CZ. Labels are accessed in the final grade. Validation inputs for prediction are read with labels suppressed.
+
+```sh
+for arm in ends bio chain replies
+do
+  python -m experiments.enumeration_replies "$arm"
+done
+python -m experiments.enumeration_grade grade
+```
+
+The first three passes compute neural states for the selected epochs. The fourth maps them to source positions for every comparison, verifies every returned span and stores the addresses. The grader independently computes all six official aggregate measures, checks against the published evaluator on each release, and resamples exact source groups. The oracle count, binary answerability and number of expansion steps used for that diagnostic are computed only after the actual replies have been recorded.
+
+## DB. Write a new book without trained weights
+
+Use the CPU installation from the start of this guide. The source path uses no learned weights and the four public books are already included. See [the user guide](CATALOG.md) for the formats. From the repository's `zoom` directory run
+
+```sh
+mkdir -p tmp results
+python -m pytest -q tests/test_source_book.py tests/test_portable*.py
+python -m experiments.portable public
+python -m src.atlas write tmp/alice-source.vza --alice --writer source --promise
+python -m src.catalog write tmp/alice-source.vza tmp/alice-source.vxl --format offline
+python3 -S -m src.catalog search tmp/alice-source.vza tmp/alice-source.vxl "wine tea" --words 1 21 39 119
+python3 -S -m src.atlas open tmp/alice-source.vza --book-words 256 --chapter 7 --words 64 --protect 64
+```
+
+The larger comparison in [the evidence note](evidence/PORTABLE.md) additionally needs the BookSum inputs and trained alternatives from A. With those available run `python -m experiments.portable test`. It prints only counts, volume codes and summary measures. Read [the correction](PORTABLE-VIEWS.md) before interpreting the containment checks. For an isolated comparison of the diffusion with the same downstream reader, use the `source` and `initial` rows.
+
+## DC. Fit and read a field of attention responses
+
+This follow-up uses the [two previous books](../bookfield/REPRODUCE.md), their questions and two independent calibration texts. The original arrays of token projections are local. In a separate checkout with both studies installed, use the bookfield virtual environment to install the verified encoder and run `python -m src.encoder` **from bookfield**. Its checked-in exact offsets, fitted 512-entry dictionaries and calibration times supply the earlier reference. A full rebuild of those old results is optional. Leave the two environments distinct.
+
+Start from `zoom` with the CPU environment active. In this experiment we use one numerical thread throughout, including the independent teacher. Allow several gigabytes of memory in addition to the data. A fresh run needs an empty `tmp/tangent` or a work directory containing exactly the state produced by your run. The pilot on two heads is retained in the larger fit. The training scripts write only under `zoom`. A separate second argument to the two input scripts below can specify the path of the bookfield interpreter when it is outside `../bookfield/.venv/bin/python`.
+
+```sh
+mkdir -p tmp results
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+python -m pytest -q tests/test_tangent*.py
+python -m experiments.tangent_inputs
+shasum -a256 -c TANGENTS-CODE.sha256
+python -m experiments.tangent_fit pilot
+python -m experiments.tangent_fit all
+python -m experiments.tangent_pins pilot
+python -m experiments.tangent_pins all
+```
+
+Read the [fitting rules](TANGENTS-FIT.md), [extra controls](TANGENTS-PINS.md) and [time and resolution protocol](TANGENTS-READ.md). Each new fitted archive contains one book, head and capacity. The supplemental controls use a different file for each book and head. Keep the two separate. The checksum files serve two purposes. They bind the reader choices before grading and document this study's observations. A fresh run in **your own research copy** must preserve its own bindings for new results, especially the clocks. Do not mix the original model and timing hashes with regenerated observations. Compare the new checksum inventory to the original before interpreting a changed score. For example, immediately after fitting in that copy, using Bash or Zsh, record the new identifiers.
+
+```sh
+shasum -a256 tmp/tangent/{alice,oz}-??-{128,512}.{npz,json} tmp/tangent/{alice,oz}-probes.npz results/tangent_{heads,rows,winners,timing}.csv > TANGENTS-READY.sha256
+shasum -a256 tmp/tangent/pins/{alice,oz}-??.{npz,json} results/tangent_pins{,_precision,_candidates}.csv > TANGENTS-PINS-READY.sha256
+python -m experiments.tangent_grade questions
+python -m experiments.tangent_grade novel
+python -m experiments.tangent_grid
+python -m experiments.tangent_clock pilot
+python -m experiments.tangent_clock test
+```
+
+The question grader saves a numeric panel with each question intact. The novel grader streams the whole virtual operation, caches pooled outputs per head locally and rechecks their input bindings. It needs no reference labels until measuring addresses. The integral experiment checks only the chosen 128-entry field on both books. Time the final clock on a quiet machine. The pilot is a functional check on 256 positions. Its construction and setup costs cannot be interpreted as a full service. The full clock requires 10,000 distinct supplied projection rows per book. It does not generate language.
+
+## DD. Repeat the attention comparison on complete editions
+
+Follow the earlier NovelHopQA and whole-edition setup, including `python -m experiments.hop_data fetch build` and `python -m experiments.volume_data fetch build`. Read [the roster and endpoints](RAYS.md) and [the matched work and storage rules](RAYS-FIT.md). Keep the same installations, calibration projections, numerical thread count and original study as in DC. The new projections use the same frozen MiniLM. They never write to its study. The input driver checks the four shortest word counts against the 20-book inventory.
+
+```sh
+python -m pytest -q tests/test_rays*.py
+python -m experiments.rays_inputs
+shasum -a256 results/rays_{inputs,encoding}.csv > RAYS-INPUTS.sha256
+python -m experiments.rays_fit pilot
+python -m experiments.rays_fit all
+shasum -a256 tmp/rays/fit-??-??.{npz,json} results/rays_{heads,grid,winners,timing}.csv > RAYS-READY.sha256
+python -m experiments.rays_grade
+```
+
+Again, write the new manifests only in a separate reproduction copy. Run both fitting commands against the same preparation. Each finished head is reused if its digest and study identifiers match. The grade requires all 48 finished head files. It evaluates seven strengths using a shared base exponential, checks the power calculation against independent direct evaluation and resamples questions within each title. The original source documents, per-token queries, numerical reference outputs and intermediate reader dictionaries remain local. The aggregate table for origin prediction reports positions in the roster order 24, 27, 32, 41.
+
+## DE. Use the same keys to read a source address
+
+Read [the address comparison](BEARINGS.md) and complete DC and DD. For the existing neural and hybrid controls you also need the whole-volume `scores-*.npz` and `pred-local-*.npz` files from the earlier `experiments.volume_features` run. Use the same four test books as in DD. Their question projections, source K and V blocks, hidden-state means and offsets are checked again against the earlier run before using new channels. The two programs that load the earlier encoder are standalone scripts and take the absolute root of `bookfield` as the first argument. The remaining programs run in the current `zoom` environment.
+
+```sh
+python -m pytest -q tests/test_bearings*.py
+../bookfield/.venv/bin/python -B experiments/bearings_encode.py "$PWD/../bookfield" "$PWD/tmp/bearings" alice oz
+python -m experiments.bearings_lists dev
+python -m experiments.bearings_select
+shasum -a256 results/bearings_{sources_dev,work_dev,dev,pick}.csv > BEARINGS-PICK.sha256
+../bookfield/.venv/bin/python -B experiments/bearings_encode.py "$PWD/../bookfield" "$PWD/tmp/bearings" 24 27 32 41
+python -m experiments.bearings_lists test
+shasum -a256 results/bearings_{work,sources}_test.csv tmp/bearings/{alice,oz,24,27,32,41}-orders.npz > BEARINGS-RANKS.sha256
+shasum -a256 -c BEARINGS-RANKS.sha256
+python -m experiments.bearings_grade
+```
+
+Keep the per-question orders local. The aggregate inventory separates native, centered, tied and control passes. Each timing for a geometry includes computing many strengths, readouts, weightings and rankings. The existing controls reuse saved scores. Their row is an integrity and bookkeeping operation, unsuitable as a timing comparison. The value given by a one-hot address can be computed without creating that matrix. [The derivation](THEORY.md#411-a-gradient-for-an-exact-source-address) explains when an equal passage prior changes the question.
+
+## DF. Rebuild the research report
+
+The [decision brief and research supplement](output/pdf/Vectorai-Research.pdf) and [two-page summary](output/pdf/Vectorai-Checkpoint.pdf) are already built. The first 21 pages of the full report give the decisions and worked examples. Page 22 links to the studies and the topic and page indexes. Each subsequent experiment page lists the supporting files. For the report build use the CPU installation and the plotting and PDF requirements listed in `requirements-macos.txt`. The source figures use the included numerical records, including the trained field and its harmonic inputs. No new training or generation is required.
+
+```sh
+python -m reports.snapshot
+python -m reports.brief
+python -m reports.pdf_check
+mkdir -p tmp/pdfs
+pdftoppm -r 95 -png output/pdf/Vectorai-Research.pdf tmp/pdfs/research
+pdftoppm -r 95 -png output/pdf/Vectorai-Checkpoint.pdf tmp/pdfs/checkpoint
+```
+
+The geometry checks stop publication on overflow, overlapping text, unavailable glyphs or missing destinations. The independent check inspects the actual PDF links, page sizes, text, bookmarks and embedded fonts. It checks the form of external targets. It does not retrieve the external articles. Poppler is only needed for rendering.
+
+## DG. Compile a passage function within 399,360 bytes
+
+[Question](COMPASS.md) · [Frozen choices](COMPASS-FIT.md) · [Construction](THEORY.md#413-a-correction-that-can-be-read-once-per-question)
+
+Finish the preparations in DC to DE first. This comparison uses exactly the V rows of the earlier studies, including the two other books for the shared dictionary and independent probe lists. With the CPU environment active and a single numerical thread, in a fresh reproduction checkout run
+
+```sh
+python -m pytest -q tests/test_compass*.py
+shasum -a256 -c COMPASS-CODE.sha256 COMPASS-GRADE.sha256
+python -m experiments.compass_fit shared
+python -m experiments.compass_fit dev
+shasum -a256 results/compass_{sources,global,book_dev,menu_dev,choices_dev}.csv tmp/compass/shared.npz tmp/compass/{alice,oz}-fit.json tmp/compass/{alice,oz}-*.vzc > COMPASS-PILOT.sha256
+python -m experiments.compass_fit test
+shasum -a256 results/compass_{book_test,menu_test,choices_test}.csv tmp/compass/{24,27,32,41}-fit.json tmp/compass/{24,27,32,41}-*.vzc > COMPASS-READY.sha256
+shasum -a256 -c COMPASS-PILOT.sha256 COMPASS-READY.sha256 BEARINGS-RANKS.sha256
+python -m experiments.compass_grade
+```
+
+The writer reads projection rows, codes and paragraph ranges. It uses no test answer or query to select a record. Each `.vzc` in the private working directory is one independently priced alternative. It may contain a volume's normalized token IDs. Do not redistribute that directory with the aggregate results. The shared table `shared.npz` is an extra 24.62 MB on this run. The grade requires the same choices, reads the serialized packets and checks their document frequencies against those derived directly from the source. It computes the original float64 scores independently and records every top-set change from DE's float32 calculation. Query inputs are already projected. The component clocks for all the competing packet types are diagnostic. Do not use them for a claim about a complete service.
+
+## DH. Give the encoder every word in the vocabulary
+
+[Carrier construction](CARRIERS.md) · [Frozen choices](CARRIERS-FIT.md) · [Mathematics](THEORY.md#417-what-is-lost-by-replacing-words-with-their-typical-responses)
+
+Finish DC to DG first. Keep both environments available and use a single numerical thread. The special projection program uses the same interpreter as the original book study. The other steps use the CPU environment of this study. Start a new reproduction in an empty carrier directory. As in earlier sections, checksums containing timing records or local working files refer to that particular run. Regenerate those in the reproduction checkout.
+
+```sh
+python -m pytest -q tests/test_carriers*.py
+shasum -a256 -c CARRIERS-CODE.sha256 CARRIERS-WRITER.sha256 CARRIERS-GRADE.sha256
+python -m experiments.carriers_coverage
+../bookfield/.venv/bin/python -B experiments/carriers_encode.py "$PWD/../bookfield" "$PWD/tmp/carriers" "$PWD/results"
+shasum -a256 results/carriers_encoding.csv tmp/carriers/{isolated,carried}.npy > CARRIERS-ENCODE.sha256
+python -m experiments.carriers_fit dev
+shasum -a256 results/carriers_{tables,dev,dev_time,pick}.csv tmp/carriers/*.npz > CARRIERS-DEV.sha256
+python -m experiments.carriers_fit test
+shasum -a256 results/carriers_{ready,write}.csv tmp/carriers/*.vzc > CARRIERS-READY.sha256
+shasum -a256 -c CARRIERS-ENCODE.sha256 CARRIERS-DEV.sha256 CARRIERS-READY.sha256 COMPASS-READY.sha256
+python -m experiments.carriers_grade
+```
+
+The tables need estimates from *Wild* and *Glass*. Every new carrier supplies the response at a chosen position among ordinary active slots, including for special-token codes. Compare the selected policy names on the two short books. Check for 508 distinct candidates per book, 22 named views if the chosen method has a probe list, and one deployment for each distinct winner in each of the four longer books. Reading the same packet twice does not count as an independent experiment. The grader checks all repeated scores against DG, with separate rows for four-source questions. Keep the packets and embeddings local. The aggregate outcomes contain no book text.
+
+## DI. Select precision at the width a long book can afford
+
+[Plan](WIDTHS.md) · [Derivation](THEORY.md#420-a-residual-regression-at-the-retained-width)
+
+Use the single-thread CPU setup and complete DH first. The four long titles determine four tables of feasible widths from source metadata. The development queries come only from the two earlier short books. Set the working directory to this study. Recreate in a fresh checkout as before.
+
+```sh
+python -m pytest -q tests/test_widths*.py
+shasum -a256 -c WIDTHS.sha256 WIDTHS-WRITE.sha256 WIDTHS-GRADE.sha256
+python -m experiments.widths_fit dev
+shasum -a256 results/widths_{geometry,dev,dev_time,pick}.csv > WIDTHS-DEV.sha256
+python -m experiments.widths_fit test
+shasum -a256 results/widths_{ready,write}.csv tmp/widths/*.vzc > WIDTHS-READY.sha256
+shasum -a256 -c WIDTHS-DEV.sha256 WIDTHS-READY.sha256
+python -m experiments.widths_grade
+```
+
+The writer evaluates all reported settings at each distinct matching width. It shares computations if a pair of shapes use identical parameters. Check that the ordinary 16-bit packets reproduce DH byte for byte before comparing the new rules. The reader repeats the full contextual calculation and the earlier deployed scores and checks them against the saved panel. Use the same IDF and questions throughout. Working packets and all source streams remain private. All eight uncertainty comparisons use the same paired draws within title.
+
+## What counts as a replication?
+
+An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

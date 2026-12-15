@@ -1,0 +1,11 @@
+# Can we choose a definition of evidence that supports useful zoom?
+
+This is a mathematical follow-up to the [observed collapse](SHEET-EXTREMES.md) on known inputs. No claim about held-out social or linguistic preferences. On the largest 17-topic synthetic dense example, let the utility of a display be a convex combination of two values. Use weight $\alpha$ for the mean chance of having **every** required position for a topic, conditional on some requirement. Use weight $1-\alpha$ for the mean share of expected required counts displayed, dividing by the total expected count within each topic. All costs are one and all topics have equal weight. Both values are zero for the empty view and one for the full view.
+
+An ordinary precision estimate on the observed array suggests that an all-required weight of about 33% makes intermediate views disappear under a linear price. At 10% the estimate predicts a jump from about 17% displayed to everything. Checking one release sequence or a grid of prices cannot establish this for all possible displays.
+
+1. Bound the exact quantities for these specific binary64 inputs with integer arithmetic. Bound the maximum complete credit at hard size limits, the minimum size to reach target credit, and the critical weight for a nontrivial view to beat both endpoints at some price. State separately what is known for a random draw and for these particular arrays.
+2. Seek certificates of the **entire sequence** of views as the price moves from infinity to zero, including any final jump. Cover both endpoints, the estimated transition, and at least weights 0.01, 0.05, 0.10, 0.20, 0.25 and 0.30. Report failures to certify as inconclusive. Verify against rational brute force on small problems and against the original floating calculation. A supported display differs from a best display at a hard word budget.
+3. Identify how this answer changes with the cost of a missing fact. Test whether a small surviving credited term can preserve useful intermediate views without implying complete evidence. No tuning on document outcomes.
+
+The proposed certificates refer to the optimized score under a stated model. Even an exact derivation says nothing about whether that model predicts human comprehension.

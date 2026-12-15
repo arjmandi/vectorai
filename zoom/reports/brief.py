@@ -1,0 +1,70 @@
+"""Build the decision brief and its indexed experiment supplement from the frozen results."""
+
+from importlib import import_module
+
+from .layout import OUT, Book
+
+SECTIONS = (
+    ("overview", "cover index example mapping law resolution"),
+    ("findings", "summaries edits novels price"),
+    ("costs", "service bookcost allowance shift pairs"),
+    ("books2", "belief reread deployment"),
+    ("decision", "actions comparison notes"),
+    ("reading", "guide paths cert widths space gallery turn motifs"),
+    ("extracts", "ladder changes subview quotes subsets"),
+    ("panels", "separate mesh anchor million dyadic shared nest distribution sole sole_direct"),
+    ("statements", "clauses permutation opinion markers marker_cost"),
+    ("display", "hinge elastic retain transfer partners"),
+    ("addresses", "pooled addresses orders edition"),
+    ("facts", "channels implicit storage missing"),
+    ("purchase", "value adaptive_grid champion focus reopen"),
+    ("testing", "rivals witness slider continuation survey_time"),
+    ("library", "dictionary clock large library clue origin"),
+    ("ranking", "survey forum brush grid conserve harmonic precision verification"),
+    ("payment", "recovery new_requests frontier invoice radius displacement"),
+    (
+        "semantics",
+        "attention release corrections fragments balance bids admissions race race_field allotment alignment",
+    ),
+    ("relations", "locate multivalue prior revision lead intent"),
+    ("unseen", "silence unfamiliar exits choices cost_unseen cost_known"),
+    ("reuse", "prepayment upgrade followup mixed"),
+    ("lists", "lab events prices plural"),
+    ("articles", "transfer consistency editions occlusion citations"),
+    ("equations", "portable response pins mesh_limit rays bearings compass carriers widths"),
+    ("endmatter", "concise topics catalog"),
+)
+
+
+def assemble(b):
+    for topic, pages in SECTIONS:
+        module = import_module("reports." + topic)
+        for name in pages.split():
+            getattr(module, name)(b)
+    fixed = dict(
+        index=2,
+        opening=3,
+        summaries=7,
+        service=11,
+        allowance=13,
+        belief=16,
+        actions=19,
+        comparison=20,
+        notes=21,
+        guide=22,
+    )
+    if any(b.idx[k] != n for k, n in fixed.items()):
+        raise ValueError("Check print references on the contents page")
+
+
+def main():
+    stage = OUT.with_suffix(".part")
+    b = Book(stage)
+    assemble(b)
+    b.finish()
+    stage.replace(OUT)
+    print("Published locally", OUT.name, OUT.stat().st_size)
+
+
+if __name__ == "__main__":
+    main()

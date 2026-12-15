@@ -1,0 +1,15 @@
+# How many distinct questions must revisit the same sources?
+
+[Original service](evidence/ABSENCE-COST.md) · [Inventory](src/absence_archive.py) · [Reader](src/absence_broadcast.py)
+
+The source appeared only 1.019 times per 25-property article task on the first 10,000 requests. Total service costs were similar, although answering ten thousand questions from a loaded table took 8.21 milliseconds. We now hold the same writer and decisions fixed and vary the fraction of all possible questions actually requested. This is a systems test on **known named properties**. Only the original 10,000 have been graded against published answers. Additional requests provide neither training examples nor evidence of language quality.
+
+## Workload
+
+Keep the published input contract of the earlier [time trial](ABSENCE-SERVE.md). Begin with exactly those 10,000 different requests. Complete this workload in 24 rounds. In round $k$ from two through 25, every source that has so far answered fewer than $k$ questions receives one additional distinct property. Use a seeded independent random order for unrequested properties at each source, and shuffle article order within each new round. Finish at 245,300 distinct calls. All implement the same skeleton, request by title, sentence and property, reply with the actual string and the exact coordinates, including refusal. Require byte agreement of every serialized response. Questions are submitted in groups up to 512 within rounds, with the original prefixes preserved. Neither full future scope nor identity of later requests is needed at service time.
+
+## Direct competition
+
+Start each run with the model on disk and no input records. Pay for loading the weights, encoding the source and generating every reply. Test the original on-demand writer, a writer retaining all allowed raw score columns and evaluating the requested one, a compact mask and address list, an expanded table of addresses, and a table that materializes the strings too. The latter three can use the same fast native compilation of all fixed decisions. Also include an efficient direct on-demand implementation using that native operation rather than a full probabilistic analysis when only an answer is needed. A retained column can be used to change the decision threshold. A fixed decision cannot. Compare each within the contract of reproducing the current model.
+
+Time on two CPU threads in three passes including reversal with no deliberate competing heavy jobs. Disclose absolute costs at every round, crossings for total speed above 1× and 2× and the ratios to the cheapest eligible direct lookup. Summarize the data kept per service excluding the input and trained weights, identifying any size estimate as a payload or runtime allocation. Use repeated orders for a sanity check on the crossing point. Distinguish the gain from **remembering** a computation from any additional gain specific to the formulation of a field. In particular a direct lookup has permission to remember every answer too.

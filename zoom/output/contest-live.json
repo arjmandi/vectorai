@@ -1,0 +1,700 @@
+{
+  "methods": {
+    "fixed1": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed1"
+      }
+    },
+    "fixed2": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed2"
+      }
+    },
+    "fixed4": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed4"
+      }
+    },
+    "fixed8": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed8"
+      }
+    },
+    "only": {
+      "kind": "single",
+      "old": {
+        "only": true
+      }
+    },
+    "fixed1r": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "fixed1"
+      }
+    },
+    "direct_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 3.0,
+        "defer": "dual-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "mixed_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "two-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "joint_0.015": {
+      "kind": "single",
+      "old": {
+        "competition": {
+          "gain": 1.5,
+          "reliability": 1.0,
+          "reward": 0.5,
+          "scale": 3.0,
+          "center": 11.0,
+          "null": 0.0,
+          "cap": 10.0,
+          "slope": 2.0
+        }
+      }
+    },
+    "single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      }
+    },
+    "scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      }
+    },
+    "scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      }
+    },
+    "scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "inspect_all_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "flat",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_all_exact_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "optimal",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.5,
+        "end": "stop"
+      }
+    },
+    "inspect_all_one_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "one",
+        "price": 0.175,
+        "bins": 16,
+        "partial": 0.5,
+        "end": "stop"
+      }
+    },
+    "inspect_exact_teacher_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "optimal",
+        "price": 0.15,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_like_teacher_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "optimal",
+        "price": 0.125,
+        "bins": 16,
+        "partial": 0.5,
+        "end": "stop"
+      }
+    },
+    "inspect_one_teacher_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "one",
+        "price": 0.125,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_direct_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "independent",
+        "price": 0.02,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_confidence_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "gap",
+        "price": 2.5,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_independent_teacher_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "prob",
+        "price": 0.15,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "adaptive",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_next_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "next",
+        "price": 0.005,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_batch_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "batch",
+        "price": 0.02,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_mirror_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "one",
+        "price": 0.15,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_compare_next_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "next",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_compare_batch_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "batch",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_compare_independent_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "independent",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_prior_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inspect": {
+        "method": "prior",
+        "price": 0.0,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_all_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "flat",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_all_exact_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "optimal",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.5,
+        "end": "stop"
+      }
+    },
+    "inspect_all_one_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "one",
+        "price": 0.175,
+        "bins": 16,
+        "partial": 0.5,
+        "end": "stop"
+      }
+    },
+    "inspect_exact_teacher_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "optimal",
+        "price": 0.15,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_like_teacher_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "optimal",
+        "price": 0.125,
+        "bins": 16,
+        "partial": 0.5,
+        "end": "stop"
+      }
+    },
+    "inspect_one_teacher_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "one",
+        "price": 0.125,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_direct_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "independent",
+        "price": 0.02,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_confidence_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "gap",
+        "price": 2.5,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_independent_teacher_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "prob",
+        "price": 0.15,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "adaptive",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_next_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "next",
+        "price": 0.005,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_batch_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "batch",
+        "price": 0.02,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_mirror_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "one",
+        "price": 0.15,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_compare_next_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "next",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_compare_batch_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "batch",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_compare_independent_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "independent",
+        "price": 0.04,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    },
+    "inspect_prior_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inspect": {
+        "method": "prior",
+        "price": 0.0,
+        "bins": 16,
+        "partial": 0.0,
+        "end": "stop"
+      }
+    }
+  },
+  "aliases": {
+    "inspect_flat_primary_128": "inspect_all_primary_128",
+    "inspect_flat_primary_96": "inspect_all_primary_96"
+  }
+}

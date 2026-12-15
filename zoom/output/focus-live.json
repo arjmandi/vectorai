@@ -1,0 +1,1920 @@
+{
+  "methods": {
+    "fixed1": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed1"
+      }
+    },
+    "fixed2": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed2"
+      }
+    },
+    "fixed4": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed4"
+      }
+    },
+    "fixed8": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed8"
+      }
+    },
+    "only": {
+      "kind": "single",
+      "old": {
+        "only": true
+      }
+    },
+    "fixed1r": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "fixed1"
+      }
+    },
+    "direct_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 3.0,
+        "defer": "dual-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "mixed_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "two-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "joint_0.015": {
+      "kind": "single",
+      "old": {
+        "competition": {
+          "gain": 1.5,
+          "reliability": 1.0,
+          "reward": 0.5,
+          "scale": 3.0,
+          "center": 11.0,
+          "null": 0.0,
+          "cap": 10.0,
+          "slope": 2.0
+        }
+      }
+    },
+    "single_80": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 80
+      }
+    },
+    "single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      }
+    },
+    "single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      }
+    },
+    "single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      }
+    },
+    "single_160": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 160
+      }
+    },
+    "single_192": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 192
+      }
+    },
+    "single_224": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 1.0,
+        "cap": 224
+      }
+    },
+    "value_tree_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "value",
+        "cap": 96,
+        "force": false,
+        "judge": 0.25,
+        "k": 8,
+        "method": "tree",
+        "starter": "fit",
+        "weight": 0.125
+      }
+    },
+    "value_forced_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "value",
+        "cap": 96,
+        "force": true,
+        "judge": 0.125,
+        "k": 8,
+        "method": "forced",
+        "starter": "fit",
+        "weight": 0.125
+      }
+    },
+    "value_law_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "value",
+        "cap": 96,
+        "force": false,
+        "judge": 0.5,
+        "k": 8,
+        "method": "law",
+        "starter": "fit",
+        "weight": 0.5
+      }
+    },
+    "four_tree_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "value",
+        "cap": 128,
+        "force": false,
+        "judge": 0.25,
+        "k": 4,
+        "method": "tree",
+        "starter": "fit",
+        "weight": 0.0
+      }
+    },
+    "tilt_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "risk",
+        "cap": 96,
+        "eta": 15,
+        "method": "tilt",
+        "weight": 0.125
+      }
+    },
+    "margin_192": {
+      "kind": "single",
+      "op": {
+        "strategy": "risk",
+        "cap": 192,
+        "eta": 0,
+        "method": "margin",
+        "weight": 0.25
+      }
+    },
+    "margin_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "risk",
+        "cap": 96,
+        "eta": 0,
+        "method": "margin",
+        "weight": 0.25
+      }
+    },
+    "return_160": {
+      "kind": "single",
+      "op": {
+        "strategy": "return",
+        "arm": "any",
+        "cap": 160,
+        "coefficient": 0.5,
+        "method": "calibrated",
+        "start": 144,
+        "stress": 1,
+        "weight": 1.0
+      }
+    },
+    "return_192": {
+      "kind": "single",
+      "op": {
+        "strategy": "return",
+        "arm": "any",
+        "cap": 192,
+        "coefficient": 0.5,
+        "method": "calibrated",
+        "start": 112,
+        "stress": 3,
+        "weight": 1.0
+      }
+    },
+    "same_after": {
+      "kind": "single",
+      "op": {
+        "arm": "any",
+        "cap": 192,
+        "coefficient": 0.5,
+        "method": "after",
+        "start": 112,
+        "stress": 3,
+        "weight": 1.0,
+        "strategy": "return"
+      }
+    },
+    "same_blind": {
+      "kind": "single",
+      "op": {
+        "arm": "any",
+        "cap": 192,
+        "coefficient": 0.5,
+        "method": "blind",
+        "start": 112,
+        "stress": 3,
+        "weight": 1.0,
+        "strategy": "return"
+      }
+    },
+    "same_before": {
+      "kind": "single",
+      "op": {
+        "arm": "any",
+        "cap": 192,
+        "coefficient": 0.5,
+        "method": "before",
+        "start": 112,
+        "stress": 3,
+        "weight": 1.0,
+        "strategy": "return"
+      }
+    },
+    "same_informed": {
+      "kind": "single",
+      "op": {
+        "arm": "any",
+        "cap": 192,
+        "coefficient": 0.5,
+        "method": "informed",
+        "start": 112,
+        "stress": 3,
+        "weight": 1.0,
+        "strategy": "return"
+      }
+    },
+    "return_224": {
+      "kind": "single",
+      "op": {
+        "strategy": "return",
+        "arm": "any",
+        "cap": 224,
+        "coefficient": 0.0,
+        "method": "informed",
+        "start": 3,
+        "stress": 7,
+        "weight": 0.0
+      }
+    },
+    "single_96_round": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96,
+        "mode": "round"
+      }
+    },
+    "old_96": {
+      "kind": "single",
+      "old_pack": true,
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      }
+    },
+    "old_128": {
+      "kind": "single",
+      "old_pack": true,
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      }
+    },
+    "cut_direct_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          0
+        ],
+        "benefit": 1.0,
+        "bridge": false,
+        "flank": 5,
+        "method": "narrow",
+        "minimum": [],
+        "price": 0.0,
+        "temperature": 1.7,
+        "widths": [
+          [
+            64
+          ]
+        ]
+      }
+    },
+    "cut_drop_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": false,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_half_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          6
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.003,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_narrow_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          0
+        ],
+        "benefit": 1.0,
+        "bridge": false,
+        "flank": 5,
+        "method": "narrow",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_one_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.003,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_peak_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "peak",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            48
+          ]
+        ]
+      }
+    },
+    "cut_primary_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "inside_one_all_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 1.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 48
+      }
+    },
+    "inside_primary_all_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "inside_primary_cut_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 0.0,
+        "way": "never",
+        "width": 96
+      }
+    },
+    "inside_primary_exit_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "inside_primary_flow_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 1.0,
+        "kind": "flow",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "same",
+        "width": 0
+      }
+    },
+    "inside_primary_joint_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 1.0,
+        "kind": "joint",
+        "layer": 8,
+        "threshold": 11.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "inside_strict_all_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "same",
+        "width": 0
+      }
+    },
+    "cut_direct_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          0
+        ],
+        "benefit": 1.0,
+        "bridge": false,
+        "flank": 5,
+        "method": "narrow",
+        "minimum": [],
+        "price": 0.0,
+        "temperature": 1.7,
+        "widths": [
+          [
+            64
+          ]
+        ]
+      }
+    },
+    "cut_drop_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": false,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_half_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          6
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.003,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_narrow_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          0
+        ],
+        "benefit": 1.0,
+        "bridge": false,
+        "flank": 5,
+        "method": "narrow",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_one_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.003,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "cut_peak_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "peak",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            48
+          ]
+        ]
+      }
+    },
+    "cut_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "inside_one_all_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 1.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 48
+      }
+    },
+    "inside_primary_all_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "inside_primary_cut_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 0.0,
+        "way": "never",
+        "width": 96
+      }
+    },
+    "inside_primary_exit_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "inside_primary_flow_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 1.0,
+        "kind": "flow",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "same",
+        "width": 0
+      }
+    },
+    "inside_primary_joint_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 1.0,
+        "kind": "joint",
+        "layer": 8,
+        "threshold": 11.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "inside_strict_all_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "same",
+        "width": 0
+      }
+    },
+    "scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "scan_overall_strict_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.002,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "scan_overall_one_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.04,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_fixed_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "fixed",
+        "amount": 7.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_gap_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "buffer",
+        "amount": 5.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_blind_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "prior",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_prior_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "prior",
+        "amount": 3.0,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_strict_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 2,
+        "steps": 0
+      }
+    },
+    "scan_inside_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "scan_cut_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "scan_exit_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "rescan_inside_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "rescan_cut_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "rescan_exit_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_overall_strict_112": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 3.0,
+        "source": "broad",
+        "steps": 0
+      }
+    },
+    "scan_overall_one_112": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.04,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_fixed_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "fixed",
+        "amount": 7.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_gap_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "buffer",
+        "amount": 5.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_blind_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "prior",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_prior_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "prior",
+        "amount": 3.0,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_strict_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 2,
+        "steps": 0
+      }
+    },
+    "scan_inside_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "rescan_inside_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "scan_overall_strict_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 3.0,
+        "source": "broad",
+        "steps": 0
+      }
+    },
+    "scan_overall_one_128": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.0,
+        "source": "broad",
+        "steps": 0
+      }
+    },
+    "scan_fixed_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "fixed",
+        "amount": 6.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_gap_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "buffer",
+        "amount": 5.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_blind_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "prior",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_prior_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "prior",
+        "amount": 3.0,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_strict_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 2,
+        "steps": 0
+      }
+    },
+    "scan_inside_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "scan_cut_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "scan_exit_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "rescan_inside_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "rescan_cut_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "rescan_exit_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 0.0,
+        "kind": "token",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 0
+      }
+    },
+    "scan_overall_primary_80": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.5,
+        "cap": 80
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "scan_calibrated_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 3.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_step_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 3.0,
+        "source": "cal",
+        "steps": 4
+      }
+    },
+    "scan_paper_0": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "buffer",
+        "amount": 0.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_limit_2": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "fixed",
+        "amount": 2.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_limit_3": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "fixed",
+        "amount": 3.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_limit_4": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "fixed",
+        "amount": 4.0,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "scan_euler_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 3.0,
+        "source": "cal",
+        "steps": 1
+      }
+    },
+    "scan_matched_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 3.0,
+        "source": "cal",
+        "steps": 0
+      }
+    }
+  },
+  "aliases": {
+    "inside_primary_both_96": "inside_primary_all_96",
+    "inside_primary_input_96": "inside_primary_all_96",
+    "inside_primary_token_96": "inside_primary_exit_96",
+    "inside_primary_both_128": "inside_primary_all_128",
+    "inside_primary_input_128": "inside_primary_all_128",
+    "inside_primary_token_128": "inside_primary_exit_128",
+    "scan_reserve_primary_96": "scan_overall_primary_96",
+    "scan_paper_5": "scan_gap_primary_96"
+  }
+}

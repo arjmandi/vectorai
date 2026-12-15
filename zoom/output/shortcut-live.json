@@ -1,0 +1,1919 @@
+{
+  "methods": {
+    "fixed1": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed1"
+      }
+    },
+    "fixed2": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed2"
+      }
+    },
+    "fixed4": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed4"
+      }
+    },
+    "fixed8": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed8"
+      }
+    },
+    "only": {
+      "kind": "single",
+      "old": {
+        "only": true
+      }
+    },
+    "fixed1r": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "fixed1"
+      }
+    },
+    "direct_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 3.0,
+        "defer": "dual-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "mixed_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "two-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "joint_0.015": {
+      "kind": "single",
+      "old": {
+        "competition": {
+          "gain": 1.5,
+          "reliability": 1.0,
+          "reward": 0.5,
+          "scale": 3.0,
+          "center": 11.0,
+          "null": 0.0,
+          "cap": 10.0,
+          "slope": 2.0
+        }
+      }
+    },
+    "single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      }
+    },
+    "scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      }
+    },
+    "scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      }
+    },
+    "scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "inside_primary_all_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "cut_primary_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "cuts": {
+        "at": [
+          3
+        ],
+        "benefit": 1.0,
+        "bridge": true,
+        "flank": 5,
+        "method": "joint",
+        "minimum": [],
+        "price": 0.0005,
+        "temperature": 1.7,
+        "widths": [
+          [
+            16,
+            24,
+            32,
+            48,
+            64,
+            96,
+            128,
+            384
+          ]
+        ]
+      }
+    },
+    "scan_inside_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "rescan_inside_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "inside": {
+        "epoch": 16,
+        "gap": 2.0,
+        "kind": "input",
+        "layer": 8,
+        "threshold": 12.0,
+        "way": "strong",
+        "width": 96
+      }
+    },
+    "shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_6_dynamics": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_6_plain": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_6_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_6_both": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_6_both",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_6_boundary": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_6_boundary",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_4_dynamics": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "shortcut_4_plain": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_4_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "electra": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "electra",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "mr6": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "mr6",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "tiny4": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "tiny4",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "single_96_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "single_96_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "single_112_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "single_112_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "repair_primary_single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "scan_overall_primary_96_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "scan_overall_primary_96_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "scan_overall_primary_112_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "scan_overall_primary_112_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "scan_overall_primary_128_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "scan_overall_primary_128_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "rescan_adaptive_primary_96_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "rescan_adaptive_primary_96_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "rescan_adaptive_primary_112_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "rescan_adaptive_primary_112_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    },
+    "rescan_adaptive_primary_128_shortcut_8_dynamics": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "rescan_adaptive_primary_128_shortcut_8_plain": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_plain",
+        "gate": {
+          "kind": "never",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_primary_rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_strict_rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_4_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 16.0,
+          "gap": 4.0
+        }
+      }
+    },
+    "repair_one_rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_6_dynamics",
+        "gate": {
+          "kind": "magnitude",
+          "threshold": 10.0,
+          "gap": 1.0
+        }
+      }
+    },
+    "repair_budget80_rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 0.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget90_rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "strength",
+          "threshold": 4.0,
+          "gap": 0.0
+        }
+      }
+    },
+    "repair_budget100_rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      },
+      "compact": {
+        "model": "shortcut_8_dynamics",
+        "gate": {
+          "kind": "gap",
+          "threshold": 0.0,
+          "gap": 0.5
+        }
+      }
+    }
+  },
+  "aliases": {
+    "single_128_shortcut_8_dynamics": "shortcut_8_dynamics",
+    "single_128_shortcut_8_plain": "shortcut_8_plain"
+  }
+}

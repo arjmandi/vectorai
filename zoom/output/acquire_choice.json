@@ -1,0 +1,50 @@
+{
+  "primary": "late_batch_uniform_256_fallback",
+  "floor": {
+    "p8": 0.38033937027177295,
+    "p32": 0.5190814727659206,
+    "w1024": 0.3711006550866951
+  },
+  "choices": {
+    "any": {
+      "near": null,
+      "half": "late_queue_upside_256_fallback"
+    },
+    "batch": {
+      "near": null,
+      "half": "late_batch_uniform_256_fallback"
+    },
+    "local": {
+      "near": null,
+      "half": "late_local_uniform_256_fallback"
+    },
+    "one": {
+      "near": null,
+      "half": "late_one_uniform_256_fallback"
+    },
+    "queue": {
+      "near": null,
+      "half": "late_queue_upside_256_fallback"
+    },
+    "uniform": {
+      "near": null,
+      "half": "late_batch_uniform_256_fallback"
+    },
+    "upside": {
+      "near": null,
+      "half": "late_batch_upside_256_fallback"
+    },
+    "dense": {
+      "near": null,
+      "half": "dense_queue_uniform_64_fallback"
+    },
+    "late": {
+      "near": null,
+      "half": "late_queue_upside_256_fallback"
+    },
+    "both": {
+      "near": null,
+      "half": "both_queue_uniform_32_fallback"
+    }
+  }
+}

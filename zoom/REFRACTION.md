@@ -1,0 +1,15 @@
+# Learning how information changes with the reader's level of detail
+
+The [earlier article comparison](results/outline_all.csv) leaves two obstacles. The strict reader trails unconstrained rewriting by 0.40 ROUGE-L points. Most of the gain from structural recovery occurred on contribution lists that were automatically extracted from source text. The main scientific question is whether a better predicted relationship between sentences can help on paraphrased references, while retaining actual text.
+
+## Scientific target
+
+Encode complete article sentences and a title once with the frozen BGE checkpoint. Construct a graph by local sequence and semantic similarity. Estimate utility separately for each resolution, using the local signals, the semantic geometry and how important sentences connect to their surroundings. Test an equilibrium of a dissipative equation on the graph as a mechanism for transporting the title and section signals. Compare no propagation, a single local step, fixed refinement, a direct solve and a scrambled relation. Propagation and the writer's selection power are separate questions. The increasing reader resolution reveals an explicitly planned nested set of sentences. Merely integrating for longer has no such guarantee.
+
+For each allowed display predict the three reference-specific utilities at write time, measured by the existing ROUGE-L definition. Evaluate the original strongest nested and independent models alongside the new nested, independent and history versions. Preserve the earlier 48, 112 and 224 word budgets. Also measure reference similarity using frozen embeddings, disclose that the encoder has been used in planning, and keep the ranking metric independent of the model. Never use a reference, provenance label or venue as a feature. Test the holdout separately on extracted and paraphrased contributions.
+
+## Panels
+
+Use the previous 3,584 training papers for learning local salience. If needed, train the separate whole-view ranking stage on new eligible 2024 papers from ICLR (up to 768) and NeurIPS (up to 1,024). For choices use the next 192 each from these venues. Score previously unused 2025 NeurIPS manuscripts (up to 768 from shard four), 2023 EMNLP papers (up to 300 from shard two) and 2025 ICML papers (up to 256 from shard seven). Use the same hash order as before, title and body deduplication, reference screening and minimum eligibility. Stop at the actual eligible count if a shard runs out. The 2023 venue is a transfer check, and earlier systems were trained on some 2025 papers. This is not a clean chronological model. Leave all new test references out until model choices have been stored. Any later iterations on the test become exploratory.
+
+Previous comparisons are available. This is an attempt to improve them on different articles. Keep paired paper bootstrap intervals and report negative comparisons and the cost of the new writer. The stronger direct control can also use learned forecasts if they help. Retained source spans and an automatic score on article summaries do not establish human comprehension of a book.

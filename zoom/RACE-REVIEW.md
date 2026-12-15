@@ -1,0 +1,17 @@
+# Selection and new-request audit of the 32M reader
+
+The original twenty test titles have already informed the open research questions. The two small-model fits are in progress and we have not seen their validation or test results. Preserve every earlier comparison. See [RACE.md](RACE.md) for nomination, loss functions and book partitions, and [the inexpensive calibration](RACE-CALIBRATION.md) for a separate experiment on the same features.
+
+## Forecast
+
+Try the released model and three epochs each of direct supervision and exponential patience. The original 16 training novels supplied the supervised adaptations. Estimate how to combine a neural review with the prior on the eight development novels. Exclude an entire validation title and its related editions from its own calibration. Fit once on all eight for testing. Use no test labels to score, combine or adapt. On the annotated calibration data, award positive relevance only to uniquely located distinct source paragraphs. Preserve the full service cohort for evaluation.
+
+Use the actual scored prefix and no unpurchased scores. Compare (i) a ridge logistic adjustment using the original logit as an offset, the score, cost and competing scores, (ii) a small boosted-tree adjustment with the same offset and signals and (iii) a blend of the two. The prefix lengths are 4, 8, 16, 24, 32, 48, 64 and 96. Use the same positions and tokenization for every model. Keep the prior outside the prefix. Include the prior alone at width zero. As a sensitivity, replace the raw prior with the established integral calibration. Try two correction strengths (0.5 and 1) and the standard log waiting price weights (0.5, 1 and 1.5). Include the initial 32 in their original order as a separate comparator using only those 32 model outputs. Compare the benefits of adding more candidates and of changing the weights separately.
+
+## Select before grading
+
+Select jointly across the single 1,024-word display and the four-level progressive display. Give each contract and each title equal weight. On each use full evidence plus half of fractional evidence recovery. Lock one epoch and one calibration, strength, price and prior per model family by the mean at 16, 32, 64 and 96, applied identically at every depth. Preserve the leading validation model across families and each family winner. Break ties in favor of fewer modifications. Report zero, each fixed prefix, original 32 and a full curve. Report all four-source failures. Keep both caps and measures, even if they disagree. Preserve timing and review token counts. A deployment rerun uses its own shortlist and is a separate instrument.
+
+## Adaptation
+
+Compare both single and progressive reading at a fixed batch work allowance. Measure the opportunity cost of a new request using stronger static mixtures fitted to test quality and actual work. Fit any adaptive decisions with development data only. Keep the full 400M model, both small and large, independent cheap prior, previous quarter-price controls and any earlier reviewer without change. Validate a simple rule and a learned rule separately. Record how often the reading service stops before review, visits multiple waves and whether it can honor the budget using the actual token inputs to each invocation. The strongest comparison has low opportunity cost, the same service promise and equal quality. A different price of a machine operation, changes in background load, a fixed small number of unbatched queries or a reduction in tokens alone are insufficient to establish this outcome.

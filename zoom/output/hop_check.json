@@ -1,0 +1,29 @@
+{
+  "small": {
+    "reader": "mix_2",
+    "cheap": "local",
+    "selected": "plan_dynamic_0.5_0.0",
+    "direct": "direct_dynamic_0.5_0.0",
+    "gap": "gap_6_0.5_16",
+    "fixed": "fixed_priority_0.5_10",
+    "zero_meets": false
+  },
+  "large": {
+    "reader": "trained_all",
+    "cheap": "local",
+    "selected": "plan_challenge_inf_0.01",
+    "direct": "direct_swing_inf_0.05",
+    "gap": "trained_all",
+    "fixed": "fixed_swing_4_24",
+    "zero_meets": false
+  },
+  "both": {
+    "reader": "trained_all",
+    "cheap": "anchor",
+    "selected": "plan_dynamic_2_0.05",
+    "direct": "direct_dynamic_2_0.05",
+    "gap": "gap_6_inf_16",
+    "fixed": "fixed_swing_2_12",
+    "zero_meets": false
+  }
+}

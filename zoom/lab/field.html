@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Vectorai · The value of one more read</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <strong>VECTORAI</strong><span>FIELD LAB</span>
+    <a href="#decision">Choices</a><a href="#experiment">Study</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div><h1>Is another read worth it?</h1>
+    <p>A question has 32 possible matches. Before opening any, estimate how much each could improve the ranking. A small neural network draws all 32 curves in one pass.</p></div>
+    <form id="chooser">
+      <label for="scenario">Recorded example</label>
+      <select id="scenario"></select>
+      <div class="case-foot"><span id="origin"></span><button type="button" class="link" id="restore">Reset example</button></div>
+    </form>
+  </div>
+  <section id="work" aria-label="Interactive differential equation">
+    <div class="control">
+      <div class="panel-top"><span class="number">01</span> Pick a post</div>
+      <div class="group">
+        <label for="site">Candidate</label>
+        <select id="site"></select>
+      </div>
+      <div class="group">
+        <label for="odds">Starting odds <output id="factor"></output></label>
+        <input type="range" min="-4" max="4" step="0.125" value="0" id="odds" aria-describedby="odds-explain">
+        <div class="ends"><span>1/16×</span><span>Original</span><span>16×</span></div>
+        <div id="prior" class="detail"></div>
+        <div id="odds-explain" class="hint">Only this post’s odds against the other 31 change. The chance of an outside match stays fixed.</div>
+      </div>
+      <div class="panel-top"><span class="number">02</span> Solve the equation</div>
+      <fieldset class="switch" id="engine"><legend>Source of slopes</legend>
+        <label><input type="radio" name="engine" value="ai" checked><span>Neural field</span></label>
+        <label><input type="radio" name="engine" value="law"><span>Direct formula</span></label>
+      </fieldset>
+      <div class="group">
+        <label for="steps">Resolution <output id="howmany"></output></label>
+        <input type="range" min="0" max="16" value="2" step="1" id="steps">
+        <div class="ends"><span>1 interval</span><span>65,536 intervals</span></div>
+      </div>
+      <fieldset class="switch" id="method"><legend>Where to read the slope</legend>
+        <label><input type="radio" name="method" value="left" checked><span>Left edge</span></label>
+        <label><input type="radio" name="method" value="mid"><span>Midpoint</span></label>
+      </fieldset>
+    </div>
+    <div class="plot">
+      <div class="plot-head">
+        <h2 id="chart-name">Value of checking one post</h2>
+        <div class="pair" role="group" aria-label="Chart">
+          <button type="button" data-view="trajectory" aria-pressed="true">Solution</button>
+          <button type="button" data-view="slope" aria-pressed="false">Slopes</button>
+        </div>
+      </div>
+      <p class="hint" id="desc"></p>
+      <div class="legend" id="legend"></div>
+      <div id="chart" role="img" aria-label="Numerical field and solution"></div>
+      <div class="probe">
+        <label for="depth">Inspect the curve at <output id="chance"></output></label>
+        <input id="depth" type="range" min="0" max="1000" value="650" step="1">
+        <div id="atpoint"></div>
+      </div>
+      <div id="compare-wrap" hidden><label for="compare">Compare with</label><select id="compare"></select></div>
+      <div class="summary" aria-live="polite">
+        <div><span>Calculated value</span><b id="computed"></b></div>
+        <div><span>Exact value</span><b id="exact"></b></div>
+        <div><span>Absolute error</span><b id="deviation"></b></div>
+      </div>
+      <p id="interpretation"></p>
+    </div>
+  </section>
+  <noscript>This offline calculator needs JavaScript. No network connection is required.</noscript>
+  <section id="decision" class="lower">
+    <div class="aside">
+      <div class="eyebrow">03 &nbsp; / &nbsp; CHECK THE DECISION</div>
+      <h2>Which eight would you open?</h2>
+      <p>Divide each post’s integrated value by the square root of its token cost. Pick the top eight. Select a post to inspect its field above.</p>
+    </div>
+    <div class="selection">
+      <div id="choice-rows"></div>
+      <p class="hint"><span class="symbol">≠</span> A post outside the exact top eight. The number on each button identifies the post.</p>
+      <p id="difference" aria-live="polite"></p>
+      <details>
+        <summary>What happened in the original experiment?</summary>
+        <p id="receipt"></p>
+        <p>This demonstration always picks eight for one question. The experiment shared a token budget across questions, skipped reviews that would not fit, and could choose more or fewer. Changing the controls above does not rerun that experiment.</p>
+      </details>
+    </div>
+  </section>
+  <section id="experiment" class="lower">
+    <div class="aside">
+      <div class="eyebrow">04 &nbsp; / &nbsp; MEASURED RESULTS</div>
+      <h2>What changed across 10,901 questions?</h2>
+      <p>We held the network fixed and sampled each curve at the left edges of equal intervals. Finer grids improved integration. The underlying approximation still had a measurable error.</p>
+      <p class="hint">Nine Stack Exchange communities. Both errors are averages in millionths of a unit. The table shows recorded results, independent of edits to the example.</p>
+    </div>
+    <div class="results">
+      <table>
+        <caption>Resolution of the neural field</caption>
+        <thead><tr><th>Intervals</th><th>Grid<br>error</th><th>Total<br>error</th><th>Changed<br>winners</th><th>Ranking<br>score</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <p class="hint">Grid error compares with the integral of the network’s own curve. Total error compares with the reference equation. Winner changes use the reference reader. The ranking score is nDCG@10 out of 100, higher is better.</p>
+      <p>With the neural integral solved analytically, 83 questions still had a different first post. In a separate timed comparison, two well-chosen samples of the direct formula took 0.151 seconds versus 0.213 for the network. Mean absolute error fell from 70.51 to 2.27 millionths.</p>
+    </div>
+  </section>
+  <footer>
+    <details>
+      <summary>How the equation, network and arrows work</summary>
+      <div class="notes">
+        <div>
+          <h3>The question sets the probabilities</h3>
+          <p>Start with 32 candidate probabilities from four retrieval systems and a probability that the match lies elsewhere. The mathematical model assumes one relevant post or none in the list. Real relevance judgments can include multiple matches. We chose five cases to illustrate different behaviors. The menu’s ordering errors refer to the top eight below.</p>
+          <h3>The height of the solution</h3>
+          <p>Let V be the expected discounted relevance of an optimal ranking after independently inspecting post i with probability xᵢ. The rate gᵢ(t) is the partial derivative ∂V/∂xᵢ when all inspection probabilities equal t. Integrate zᵢ′(t) = gᵢ(t) from zᵢ(0) = 0. At t = 1 the area is the average gain from adding that post over random inspection orders.</p>
+          <p>In the solution view each arrow has slope gᵢ(t) on the labeled axes. All arrows above the same t agree because the rate here does not depend on z. The chart repeats each interval’s slope across its width, then thins dense arrows and markers for readability. All requested intervals contribute to the calculation.</p>
+        </div>
+        <div>
+          <h3>Two ways to draw</h3>
+          <p>A trained 6,992-parameter network produces 32 Bernstein coefficients per post. Their mean is its integral. The direct calculation combines a 16-outcome model of how a reader responds with a Fourier calculation of the number of competitors ahead. Each reference rate has degree at most 31. Thirty-two cosine nodes recover it in real arithmetic.</p>
+          <p>The word “exact” means the mathematical solution to this specified model. The browser uses floating point. Neither calculation knows the actual answer or can reconstruct the words of a post without an address and a text record.</p>
+          <h3>How to read the numbers</h3>
+          <p>Graph values and the three results under the plot use thousandths of expected discounted relevance. A value of 18.4 means a gain of 0.0184. The slopes measure gain per unit of inspection probability. Selecting a different post restores the original odds.</p>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Inputs and verification</summary>
+      <p>Vectorai study 03 · CQADupStack · Anonymous numerical inputs in output/harmonic-numbers.npz · Parameters in output/brush/field.npz · Full-sample results in results/brush.csv · Derivations in THEORY.md sections 220–228 and 353–358. Tests compare this calculator with a separate count-based solver and the original network.</p>
+      <p>All computations run locally. Edits are temporary. This file contains five sets of starting probabilities, token charges and purchase records. It contains no question or post text.</p>
+    </details>
+    <div class="foot-line"><span>Vectorai &nbsp; / &nbsp; December 2026</span><a href="#work">Back to the field ↑</a></div>
+  </footer>
+</main>
+<script>/*CORE*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

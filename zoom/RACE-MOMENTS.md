@@ -1,0 +1,5 @@
+# Can we remove even the one-dimensional grid?
+
+At one million independent test scores the first smoke test of the log-time evaluator reduced a 76-node grid to 33 and shared the entire reduced interval. Input and output overhead now matters. We have seen this sizing run and the small oracle checks. The large formal measurement is still to come.
+
+The random sum of blocker rates often concentrates. Try approximating the probability that all required clocks precede the first blocker by working directly with the mean, variance and higher central moments of that sum. This is a stronger competitor than constructing the full numerical field. Compare the mean alone, fixed degrees and an adaptive version with a certified truncation error and an automatic return to [the previous calculation](RACE-GRID.md) in hard cases. Evaluate a normalized probability and the log sensitivity for each site. A decision to skip a grid should depend only on available model scores, prices and a requested tolerance. Include settings where the tail does not concentrate. Report accuracy and speed against the fastest alternative that actually meets the desired precision in each case.

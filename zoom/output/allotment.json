@@ -1,0 +1,77 @@
+{
+  "direct": {
+    "plan": "density",
+    "share": 0.5,
+    "source": "blend"
+  },
+  "integrated": {
+    "plan": "pooled",
+    "share": 1.0,
+    "source": "hazard"
+  },
+  "model_blend": {
+    "plan": "early",
+    "share": 0.5,
+    "source": "blend"
+  },
+  "model_cdf": {
+    "plan": "early",
+    "share": 1.0,
+    "source": "cdf"
+  },
+  "model_gain": {
+    "plan": "later",
+    "share": 0.5,
+    "source": "gain"
+  },
+  "model_hazard": {
+    "plan": "pooled",
+    "share": 1.0,
+    "source": "hazard"
+  },
+  "model_mass": {
+    "plan": "pooled",
+    "share": 0.0,
+    "source": "mass"
+  },
+  "model_posterior": {
+    "plan": "pooled",
+    "share": 0.0,
+    "source": "posterior"
+  },
+  "model_raw": {
+    "plan": "early",
+    "share": 0.0,
+    "source": "raw"
+  },
+  "plan_density": {
+    "plan": "density",
+    "share": 0.5,
+    "source": "blend"
+  },
+  "plan_early": {
+    "plan": "early",
+    "share": 1.0,
+    "source": "hazard"
+  },
+  "plan_later": {
+    "plan": "later",
+    "share": 1.0,
+    "source": "hazard"
+  },
+  "plan_next": {
+    "plan": "next",
+    "share": 0.0,
+    "source": "hazard"
+  },
+  "plan_pooled": {
+    "plan": "pooled",
+    "share": 1.0,
+    "source": "hazard"
+  },
+  "selected": {
+    "plan": "pooled",
+    "share": 1.0,
+    "source": "hazard"
+  }
+}

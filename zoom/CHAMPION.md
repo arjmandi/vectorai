@@ -1,0 +1,25 @@
+# Can an unanswered check change which source wins?
+
+## What is public already?
+
+The [hindsight bound](EARLY-ROUTE.md), earlier 128-token selection and final service tables have been inspected. This is a new local follow-up. Neither the old test panel nor its adversarial set is an independent replication. Training a calibration on the previously used development questions is excluded. No new test scores for these alternatives have been computed.
+
+Validation has 352 questions with zero commissioned passages, 2,053 with one, 580 with two and 87 with four at allowance 128. Even the best strategy inside a competition can save little without permitting an immediate return of a known span. Use the same cheap head, the same choices of mutually distinct source paragraphs and the same input intervals for all comparisons. Every strategy can cancel planned inspections or buy a subset. None can charge more than the original. The empty plan remains the original cheap answer.
+
+## A teacher and a winner
+
+Assume a distribution of the full verifier's score and whether its answer coincides with the existing span, conditional on what is already visible. Candidate scores compete after adding the same source weights as the previous QA reader. For this model, all unopened candidates are conditionally independent. At any time either report the strongest opened candidate, report the span of one unopened candidate, or pay for a full read of one more candidate. The model pays 1 for matching the full final address, 0 otherwise, minus a price per additional 128 verifier tokens. Withdrawing all other votes when stopping is permitted. A paid score is exact when comparing two paid items. Compare each schedule both to the full decision and the actual question references.
+
+Derive the exact Bellman decision and a one-step restriction, with a state consisting of the set still available and the best known score. Require agreement with exhaustive finite decision trees, including score ties. Derive a concrete example when optimal stopping differs from a sequence of best single inspections, or establish that a difference is impossible. Compare also a per-passage predicted match threshold, the basic confidence margin, adoption of all provisional spans, and buying all originally requested reads. Keep work, calls and rounds separate.
+
+Train on the 3,072 `tune` questions only. Use all eight candidate positions and four existing widths, selected priors and visible pointer features. Learn a joint histogram over full-reader strength and exact agreement by gradient boosting. Include an overlap alternative that pays for matching part of the address, conditioned on winning the same source. Test equivalent coarsenings. Original coordinates are source characters. Do not query the known full reference before a decision to inspect. Use a separate measured execution to validate any speed claim.
+
+## A distinct, user-facing utility
+
+A copy of the full reader's choice may be wrong. Use the already fixed model of answer returns from [the earlier study](VALUE-CHOICE.md) as a second way to decide. Its objective is estimated source-supported F1 plus a quarter source point. For an inspection, update the score of the observed source and the shared probability normalizer before charging later work. Compare full and one-step lookahead to a policy which commits the entire subset at once, to independent gains, and to ignoring the posterior change in future prices. Account for the option to go back to an earlier span in the same passage. Use a deep search only where the number of uninspected candidates is at most four. If necessary use a prespecified ordering or shorter horizon for larger groups. Record those fallbacks. Treat this as a separate task from winning the teacher's contest.
+
+## Decision and controls
+
+- On the `check` questions with allowance 128, select independently for each family and for all methods. Use minimum unpadded verifier tokens at most 0.0035 F1 and 0.0025 source loss against the original. Also show strict and one-point selections. Break ties by larger F1 plus a quarter source score, fewer rounds, then a stable name. Keep the best within-family single- and multi-step choices and the cheap control. Allow a full-reader fallback whenever nothing qualifies.
+- Lock fitted calibrations and choices first. Replay on the same legacy ordinary and adversarial panels at allowances 128 and 96. Check work by original blocks and preserve every answerability class. Report 5,000 paired article resamples with estimates of hard and late cases alongside overall scores. Use the most competitive earlier fixed-depth, single-pass and adaptive controls. Distinguish the old unmodified answer from a cheaper direct reader calibrated for the same work.
+- The engineering goal is a factor of two on the full repeated service against the cheapest competitive alternative, including the controller. A factor of two on verifier work, genuine quality gains at fixed price or a better hard-case result alone each cover only part of that goal. Separate timings collected under different system loads.

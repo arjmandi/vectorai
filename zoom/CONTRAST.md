@@ -1,0 +1,9 @@
+# How much evidence does a challenger need to overturn a leader?
+
+The trained 32M reranker and a simple 2.5-point gap rule got 95.71% pair accuracy on HotpotQA validation with 0.688 neural pairs per question. The earlier finite-interval rule lagged at equal work. A cross-encoder can give two good pairs very high scores and two poor pairs very low scores. Clipping both absolute values can destroy the difference that matters.
+
+Test a bounded contrast with the first candidate as a common reference. Its correction is zero. Limit each other candidate's positive correction to a chosen amount. Uncompetitive alternatives may be eliminated before running the second reader. After paying for the anchor, consider the remaining prior upper bounds. Compare to evaluating the same contrast everywhere, to a simple threshold on the prior score gap of each alternative, and to reranking either two or four pairs when the first two are close.
+
+Use the 2,048 training decision questions to fix the scales, caps, temperature and confidence rules. Choose a high-accuracy point and points with fewer calls including one allowing four fewer successes than exhaustive unrestricted reranking there. Test on validation (already seen) and the remaining nonoverlapping 31,051 training cases (unseen for this trained reranker). The 4,096-case prefix has already been used to check the sentence approach with a lexical prior. It remains free of all new reranker training and threshold selection. Count the price of constructing the lexical priors in any full service time. A time on pretokenized alternatives covers only the neural decision component.
+
+The comparison for the paper is HotpotQA validation in the supplied candidate pools. The remaining training cases have a different difficulty mixture, so a high absolute score there cannot be compared to the published validation number. No best-of-many claim without a separate evaluation.

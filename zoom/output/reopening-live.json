@@ -1,0 +1,479 @@
+{
+  "methods": {
+    "fixed1": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed1"
+      }
+    },
+    "fixed2": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed2"
+      }
+    },
+    "fixed4": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed4"
+      }
+    },
+    "fixed8": {
+      "kind": "direct",
+      "old": {
+        "defer": "fixed8"
+      }
+    },
+    "only": {
+      "kind": "single",
+      "old": {
+        "only": true
+      }
+    },
+    "fixed1r": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "fixed1"
+      }
+    },
+    "direct_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 3.0,
+        "defer": "dual-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "mixed_0.015": {
+      "kind": "single",
+      "old": {
+        "gain": 2.0,
+        "defer": "two-1.35",
+        "exit_at": -0.5
+      }
+    },
+    "joint_0.015": {
+      "kind": "single",
+      "old": {
+        "competition": {
+          "gain": 1.5,
+          "reliability": 1.0,
+          "reward": 0.5,
+          "scale": 3.0,
+          "center": 11.0,
+          "null": 0.0,
+          "cap": 10.0,
+          "slope": 2.0
+        }
+      }
+    },
+    "single_96": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 96
+      }
+    },
+    "scan_overall_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "scan": {
+        "kind": "price",
+        "amount": 0.005,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_96": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.125,
+        "cap": 96
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "single_112": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0,
+        "cap": 112
+      }
+    },
+    "scan_overall_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "scan": {
+        "kind": "tokens",
+        "amount": 2.5,
+        "source": "cal",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_112": {
+      "kind": "single",
+      "op": {
+        "style": "fit",
+        "weight": 0.125,
+        "cap": 112
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "single_128": {
+      "kind": "single",
+      "op": {
+        "strategy": "single",
+        "weight": 0.125,
+        "cap": 128
+      }
+    },
+    "scan_overall_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.5,
+        "cap": 128
+      },
+      "scan": {
+        "kind": "locations",
+        "amount": 2.5,
+        "source": "prior",
+        "steps": 0
+      }
+    },
+    "rescan_adaptive_primary_128": {
+      "kind": "single",
+      "op": {
+        "style": "reuse",
+        "weight": 0.0,
+        "cap": 128
+      },
+      "resume": {
+        "start": 1,
+        "model": "rich",
+        "amount": 2.5,
+        "unit": "tokens",
+        "late": 4,
+        "steps": 0
+      }
+    },
+    "open_full": {
+      "kind": "single",
+      "op": {
+        "cap": 3072
+      },
+      "reopen": {
+        "rule": "exhaustive",
+        "weight": 0,
+        "cap": 8,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_faithful_3": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "response_winner",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_faithful_4": {
+      "kind": "single",
+      "op": {
+        "cap": 1536.0
+      },
+      "reopen": {
+        "rule": "response_winner",
+        "weight": 0,
+        "cap": 4.0,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_faithful_2": {
+      "kind": "single",
+      "op": {
+        "cap": 768.0
+      },
+      "reopen": {
+        "rule": "law_path",
+        "weight": 0,
+        "cap": 2.0,
+        "z": 1.5,
+        "u": 0.0,
+        "axis": [
+          1,
+          0
+        ],
+        "fixed": false
+      }
+    },
+    "open_faithful_2.5": {
+      "kind": "single",
+      "op": {
+        "cap": 960.0
+      },
+      "reopen": {
+        "rule": "response_path",
+        "weight": 0,
+        "cap": 2.5,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_faithful_3.5": {
+      "kind": "single",
+      "op": {
+        "cap": 1344.0
+      },
+      "reopen": {
+        "rule": "response_winner",
+        "weight": 0,
+        "cap": 3.5,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_reference_balanced_3": {
+      "kind": "single",
+      "op": {
+        "cap": 1152.0
+      },
+      "reopen": {
+        "rule": "rare",
+        "weight": 7,
+        "cap": 3.0,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_reference_entry": {
+      "kind": "single",
+      "op": {
+        "cap": 768.0
+      },
+      "reopen": {
+        "rule": "law_winner",
+        "weight": 7,
+        "cap": 2.0,
+        "z": 1.5,
+        "u": 0.0,
+        "axis": [
+          0,
+          0
+        ],
+        "fixed": false
+      }
+    },
+    "open_practical_balanced_3": {
+      "kind": "single",
+      "op": {
+        "cap": 1152.0
+      },
+      "reopen": {
+        "rule": "response_gold",
+        "weight": 0,
+        "cap": 3.0,
+        "z": 2.25,
+        "u": 0.5,
+        "fixed": false
+      }
+    },
+    "open_practical_matching_full": {
+      "kind": "single",
+      "op": {
+        "cap": 3072
+      },
+      "reopen": {
+        "rule": "exhaustive",
+        "weight": 0,
+        "cap": 8,
+        "z": 2.25,
+        "u": 0.5,
+        "fixed": false
+      }
+    },
+    "open_income": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "income",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_response_path": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "response_path",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_blind_winner": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "blind_winner",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_leader": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "leader",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_law_winner": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "law_winner",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "axis": [
+          0,
+          0
+        ],
+        "fixed": false
+      }
+    },
+    "open_rare": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "rare",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": false
+      }
+    },
+    "open_fixed_blind_winner_3": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "blind_winner",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": true
+      }
+    },
+    "open_fixed_response_winner_3": {
+      "kind": "single",
+      "op": {
+        "cap": 1152
+      },
+      "reopen": {
+        "rule": "response_winner",
+        "weight": 0,
+        "cap": 3,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": true
+      }
+    },
+    "open_fixed_response_mass3_4": {
+      "kind": "single",
+      "op": {
+        "cap": 1536
+      },
+      "reopen": {
+        "rule": "response_mass3",
+        "weight": 0,
+        "cap": 4,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": true
+      }
+    },
+    "open_fixed_response_winner_4": {
+      "kind": "single",
+      "op": {
+        "cap": 1536
+      },
+      "reopen": {
+        "rule": "response_winner",
+        "weight": 0,
+        "cap": 4,
+        "z": 1.5,
+        "u": 0.0,
+        "fixed": true
+      }
+    }
+  },
+  "aliases": {}
+}

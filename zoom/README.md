@@ -1,0 +1,181 @@
+# Can one book support many levels of reading?
+
+**Vectorai · Third study · 15 December 2026**
+
+[Five design questions](DESIGN.md) · [Research checkpoint](DECISION.md) · [Detailed results](STATUS.md) · [Open the four-book reader](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf)
+
+A reader asks why Alice cannot drink the wine. One excerpt says that there is only tea. A longer excerpt adds the offer and Alice's objection. A closer view opens the exchange in its original chapter. The central engineering question is how much of that work can be done **once per book**, how much depends on the **question**, and how much can be reused when the reader changes **level**.
+
+[Research priorities and related work](RESEARCH.md) · [Evaluation criteria](PROTOCOL.md) · [Mathematics and proofs](THEORY.md) · [Run the experiments](REPRODUCE.md) · [Corrections](CLARIFICATIONS.md)
+
+## Where to start
+
+| What you want to understand | What to read first |
+|---|---|
+| How to encode a book and a new question | [The five design questions](DESIGN.md), [preserving attention responses](evidence/TANGENTS.md) and [what a second model draws](evidence/BRUSH.md) |
+| Can we query a compact record after discarding the book's original vectors? | [What the derivative learns](evidence/RAYS.md), [locating a paragraph](evidence/BEARINGS.md), [the first compact reader](evidence/COMPASS.md), [rare words](evidence/CARRIERS.md) and [matching the available precision](evidence/WIDTHS.md) |
+| How to zoom on a claim | [Linked excerpts in novels](evidence/WINDOWS.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
+| What can be reused after a question changes | [A change of meaning](evidence/INTENT.md), [when an answer is missing](evidence/ABSENCE.md) and [what happens when one sentence is removed](evidence/OCCLUSION.md) |
+| Whether cheaper computation holds up against alternatives | [End-to-end search](evidence/SURVEY.md), [a direct integration comparison](evidence/HARMONIC.md) and [the effect on citations](evidence/CONTEXT.md) |
+| How to put a manuscript in the reader | [Local guide](CATALOG.md), [source-only writer results](evidence/PORTABLE.md) and [installation](REPRODUCE.md) |
+
+The studies below trace the original experiments. [The current assessment](DECISION.md) includes the larger follow-ups and the strongest controls tested since.
+
+## Decisions
+
+| Ultimate goal | Best evidence here | What still blocks the claim |
+|---|---|---|
+| **Semantic zoom** | The same ordered record can expose progressively more evidence without dropping earlier spans. [All 25,847 states](results/record_test.csv) in a 908-document audit matched their source. A learned 64-term chapter index achieved [87.11% vs 73.29%](results/address_test.csv) for TF-IDF at the same cap. | The chapter test uses human synopses as queries. A useful search key need not be a good summary. More detail sometimes lowers relevance. Strong independent summaries still win on some budgets. |
+| **Drastically cheaper repeated inference** | [10,000 fresh questions](results/live.csv) took 157.82 s with a conditional reader and 388.15 s with eight full checks, including the write. A separate [multi-hop service](results/guard_live.csv) was 7.73× faster than a released two-hop retriever on 384 fresh requests. | The original speed target is 2× against the **cheapest competitive** reader. The first experiment's gain shrinks to 1.07× with tuned exits at the one-point quality tolerance. The multi-hop comparison shrinks to 1.37× against a small learned gate. |
+| **Adaptive computation** | On [7,405 two-hop questions](results/duet_train_test.csv), an adaptive pair scorer matched its own exhaustive decision and reached 97.66% exact evidence retrieval. It beat the [best mixture of tested static budgets](results/duet_test_static_difference.csv) by 0.71 percentage points at its estimated cost. | It recovered only 45 of 88 difficult pairs versus 51 for the original reader. Protecting those cases costs more. A token-price comparison, a timer, and safety for a future question are different tests. |
+
+**Recommendation.** Keep a reversible source, a learned index of where to look, and a separate order for what to show. Use a fast proposal followed by expensive checks only when a plausible alternative can still win. Retain the differential equation when it gives an exact reveal order, an error bound or a cheaper computation. The experiments have not established an advantage for painting an ever denser field with an image generator.
+
+These are scoped results on disclosed workloads. An improvement over an internal version or one released baseline does not establish a new state of the art. Read the [comparison map](RESEARCH.md) before comparing scores across tasks. Paired 95% intervals below apply to the stated samples, without a family-wide adjustment for the many follow-ups. A difference compatible with zero is inconclusive.
+
+## Try three levels of the same exchange
+
+From this directory a recent Python 3 interpreter can read the included demonstrations without model packages, internet access or the original embeddings.
+
+```sh
+python3 -S -m src.semantic open output/tea.vzf --words 21 39 119
+python3 -S -m src.record open output/route.vzt --level highlights
+python3 -S -m src.record open output/route.vzt --level sentences
+python3 -S -m src.atlas toc output/alice-planned.vza
+python3 -S -m src.atlas open output/alice-planned.vza --book-words 256 --chapter 7 --words 64 --protect 64
+```
+
+The [tea-table field](output/tea.json) is bound to one quotation search over two novels. The [evening library trial](examples/route.txt) is a short test of exceptions. The complete *Alice* archive lets a reader change chapters and retain earlier sentences. *Alice* is a demonstration title seen by the book writer. These inexpensive calls change the view of a stored object. A new arbitrary question still requires retrieval and potentially a neural reader.
+
+## 1 · What is actually encoded?
+
+A book is a sequence of tokens, their source coordinates and the relationships needed to answer a declared class of questions. For literal recall, the book must distinguish any two editions with different recoverable words. An attention array alone can stay fixed while values or word identities change. A finite record and a larger rendering of it cannot distinguish these editions. [The earlier study](../bookfield/THEORY.md) gives the underlying information limits.
+
+The writer here assigns source addresses to words, sentences, chapters and supporting spans. Depending on the task it learns either a proposal for a question, a prediction of which evidence belongs in a view, or both. The most direct test of the original attention idea extracts actual BGE query, key and value projections, pooled hidden states and local context. A reversible weighted graph propagates these features. A second model predicts credits for words and neighboring pairs. The reader can discard the original attention activations once it has compiled a view order. We test every important step against using the same information directly.
+
+### A field whose threshold has a semantic meaning
+
+Let a set of addresses $A$ earn predicted reward $F(A)$, with positive word costs $c_i$. A completed quotation, argument or linked phrase $H$ may earn nonnegative credit $w_H$ only when **every** required part is present. Use signed rewards $b_i$ for single addresses. At detail price $p$, choose the highest reward after subtracting $p$ for each word.
+
+$$
+F(A)=\sum_{H\subseteq A} w_H+\sum_{i\in A} b_i,\qquad
+\Phi(z)=\sum_H w_H\min_{i\in H}z_i+b^\top z .
+$$
+
+Write $D=\operatorname{diag}(c)$. The equilibrium $u$ of the following nonsmooth gradient flow is unique.
+
+$$
+D\dot z\in\partial^+\Phi(z)-Dz,\quad z(0)=0,\qquad
+u=\arg\min_z\big\{\tfrac12 z^\top Dz-\Phi(z)\big\}.
+$$
+
+With consistent tie handling, the addresses with $u_i>p$ maximize $F(A)-p\sum_{i\in A}c_i$ **at every price**. Each address needs one release value. The solution follows $z(t)=(1-e^{-t})u$. One can solve for these release values directly. A numerical rendering estimates the same solution. The price, the computation budget and the numerical tolerance are three separate controls.
+
+[Sections 38–41](THEORY.md) give the proof, specialized interval algorithm, residual certificate and a counterexample for hard word caps. This application uses classical [submodular optimization](https://arxiv.org/abs/1111.6453). A fixed cap can fall inside an indivisible block. An available prefix and its price upper bound then bracket the best possible reward. The guarantee concerns the chosen reward. Incorrect rewards can still expose misleading text.
+
+[Sections 53–60](THEORY.md) add mandatory qualifiers, phrase retention, concave coverage at existing breakpoints, projection from book to chapter and protection of a later reading budget. A fixed price order works only under its stated structure. For example, four chapters each limited to 144 words cannot retain a 640-word book view drawn entirely from them. The book writer has to reserve room before releasing the wide view.
+
+### Which source belongs to a question?
+
+A different field handles competitive evidence. Start with a cheap log score $b_i$. Reading an address reveals a correction $\ell_i$ bounded above by zero. Under the simplex gradient flow $\dot p_i=p_i(\ell_i-\sum_jp_j\ell_j)$, probabilities are proportional to $\exp(b_i+t\ell_i)$. A verified candidate wins once its final score exceeds every unverified upper bound, subject to the same tie rule as exhaustive reading. An additional pair of cheap and expensive readers creates nested bounds. [Sections 28 and 42–52](THEORY.md) specify these cases.
+
+The certificate identifies the result of that scorer within that candidate list. A missing chapter, a wrong learned prior and an unsupported answer remain possible. A separate refusal mechanism can reject uncertain answers. It incurs false refusals as well as preventing some false answers.
+
+## 2 · Semantic zoom across books and shorter documents
+
+### A whole book, a chapter and a precise address
+
+On 17 held-out BookSum volumes, the [portable archive](src/atlas.py) retained **1,757,945 words**, including a 350,187-word volume. All [2,904 checked views](results/atlas_distinct_test_books.csv) matched the writer, with exact source recovery. On this run the records occupied 5.21 MB, compared with 9.91 MB for UTF-8 and 3.78 MB for zlib alone. The extra space buys addresses and ordering. The fitted writer has another 1.18 MB of shared parameters.
+
+- **Rereading.** Writing and packing took 12.58 s. Loading and indexing took about 0.49 s. Once loaded, 10,000 distinct requests for book and chapter views took [0.37–0.40 s](results/atlas_distinct_test_serve.csv). Those requests change a word budget or a chapter. They do not measure free-response inference.
+- **Changing focus.** Project the book order into every chapter. The original book view can already contain more than a new chapter budget permits. Planning for three named transitions removed [all five overruns across 1,401 chapter switches](results/promise_supplied_test.csv), with a mean loss of 0.47 displayed book words. Other transitions can still overrun. A stronger promise for every possible region cost 56.78 book words on average. [Proof and trade-off](PROMISE.md).
+- **Does a closer view help?** In 467 aligned chapters across 15 of those books, choosing the matching human description with an independent semantic encoder improved from [36.48% to 41.36% to 54.91%](results/story_test_matching_summary.csv) at 64, 144 and 256 words. From the first to last level, 168 improved and 50 worsened. Using full chapters reached 63.49%. A control without diffusion was competitive. [Chapter protocol](CHAPTER_RETRIEVAL.md).
+- **Can the reader find the chapter first?** Reverse the direction. Given a human description, look up the chapter from its source terms. In 949 requests the [learned admission rule](ADDRESSES.md) at 64 terms reached 87.11%, a [13.82-point gain over TF-IDF](results/address_test_diff.csv) (95% interval 9.63 to 18.12), and 13.41 points over admission by the same BM25 scoring weights. Scores average within book first. About 11.16% of all entry counts survived. This is a count of term records, not a byte ratio. Full TF-IDF reached **89.55%**. With [only 24 query words](results/address_test_short.csv), the learned index reached 46.35%. Under the original learned rule retaining every term reduced the full-query score to 79.81%.
+- **Can it locate a missing quotation?** In the harder [RELiC experiment](RELIC.md) the [trained reranker](results/critical_gap_test.csv) selected the complete quotation on 26.71% of 292 held-out requests, at both eight and 32 candidates. The right quote was available in 56.85% of the 32-candidate sets. Ranking is a bottleneck even when representation is sufficient. The [saved responses](results/relic_responses.csv) of long-context generative systems can win on partial overlap and lose on complete coverage. Different output lengths prevent a direct efficiency claim.
+
+An additional [live quotation search](results/word_live_hold.csv) used 51 novels with no title hint, 10,000 queries, and a pooled mean budget of 585 words. It is a stress test on training titles, separate from the 292 held-out requests. The price field covered the whole quote in **43.43%** of requests versus 42.84% for the strongest direct membership rule. The [paired difference](results/word_live_hold_diff.csv) was 0.59 points (0.40 to 0.78 by book). The field connected evidence in **5.03 vs 10.29** fragments. Both retained earlier evidence. Their times, 49.70 and 50.24 s, were indistinguishable. Some requests consumed more than 585 words.
+
+### A short excerpt may erase the exception
+
+The [Multi-LexSum panel](ACCOUNTS.md) begins with a long expert account, not the underlying court filings. It holds out 908 cases. Expert one-sentence summaries exist for 312 and short accounts for 616, with 312 providing both. Caps are 48 and 144 whitespace words. Report ROUGE-L F1 on each available set and average the two scores equally. No claim is made that these excerpts are legal analyses.
+
+1. **Quantify what is impossible.** [Exact reference-dependent optimization](results/accounts_test_oracle.csv) over all ordered subsets of complete sentences yields 43.12 points across the paired levels when each can start over. The best nested pair reaches 41.98. This 1.14-point gap is unavoidable within that family even with access to the correct answers. Shorter phrases enlarge the set of possible outputs.
+2. **Control for the equation.** [Word and phrase selection](results/phrase_test.csv) with BGE features and graph propagation reached 33.20 vs 31.59 using local inputs. The same attention features without propagation reached **33.26**. The [difference from direct evaluation](results/phrase_test_diff.csv) was −0.06 points (−0.41 to +0.27). Shuffled links and a single propagation step did just as well. The value comes primarily from better features and choice of evidence.
+3. **Protect meaning where it can be specified.** In 388 of 616 longer views, a retained sentence lost a word from a specified [20-word list](SCOPE.md) of negations, uncertainty and qualifications. Adding obligations prevented all such omissions. A model could meet this rule by avoiding hard sentences. The [phrase retention rule](CORE.md) also attempts to keep one named phrase of up to three words per originally selected sentence. It kept *every* named phrase in 306 of 312 highlights and 609 of 616 longer excerpts, with zero cue omissions and [32.57 points](results/core_test.csv). A list cannot prove that a qualification still refers to the correct person or event.
+4. **Compare with a real generator.** A [released PEGASUS model](GENERATORS.md) generated the one-sentence account from the same long input. It scored [25.83](results/released_tiny.csv) vs 21.41 for the protected excerpts. A short abstractive summary can be better than a perfectly located fragment. It also needs a mechanism to verify its claims.
+
+### Scientific papers
+
+On [1,536 papers](results/outline_all.csv) from two additional panels, strict nested extracts reached 28.96 ROUGE-L points across three levels versus 26.58 for the earlier strict writer. Most of the gain came from matching list-style references. The strongest independent views reached 29.36. Strict retention costs [0.40 points](results/outline_all_diff.csv) (0.26 to 0.56) and avoids deleting evidence. A display that can fold material into a visible history used **191.60 vs 234.90** distinct words, removed **14.53 vs 60.44** words from active display and scored 29.30 vs 29.35. This mode preserves access through the history, not every word on screen.
+
+A [new test on another 1,274 papers](results/article_all_diff.csv) isolated the marginal value of a reversible sentence field. Its strict score was 28.68, about 0.22 points above the previous writer, but 0.02 behind the matched local model. [Shuffling edges and removing propagation](REFRACTION.md) did not resolve this tie. Shortcuts in reference creation and imperfect summary metrics limit what these gains say about understanding.
+
+## 3 · Repeated inference and adaptive depth
+
+### Search the collection before reading paragraphs
+
+Pool 2,067 SQuAD development paragraphs and hide the source of each question. Search across all titles for each of 10,570 requests. An answer is a contiguous span with a source address. Report normalized token F1, retrieval of the annotated paragraph, and F1 multiplied by correct paragraph identification. The last metric prevents an answer such as “1945” in another article from receiving full credit. This is a local open-collection evaluation. The original task supplies the paragraph.
+
+| Policy, 10,570 questions | F1 | Right paragraph | Paragraphs read in full | Right paragraph on 288 late cases |
+|---|---:|---:|---:|---:|
+| Eight reads in original order | 83.44 | 88.23% | 8.00 | 52.43% |
+| Learned location, then bounded verification | **84.68** | **90.31%** | 1.46 | **59.72%** |
+| Cheap answer can compete with verified answers | 84.63 | 90.28% | 1.39 | 58.68% |
+| Direct exit using the same location features | 84.14 | 89.77% | 1.16 | 54.17% |
+| Allow a cheaper mixed exit | 84.16 | 89.78% | 1.12 | 55.90% |
+
+[Matched replay](results/competition_main_test.csv) · [Paired uncertainty](results/reorder_main_test_diff.csv) · [Static competitors](results/frontier_main_test_hull.csv) · [Out-of-domain controls](SHIFT.md). The learned location head inspects all eight compressed address records. “Full reads” counts only expensive question-passage evaluations. Working on better proposals improves accuracy. The near tie between the last two rows shows why the incremental value of the flow needs its own control. The joint rule agrees with its own exhaustive score on every test item. That agreement need not transfer to the eight-read baseline, which uses another score.
+
+### Charge setup, use distinct questions and then change the control
+
+The [first service run](SERVICE.md) charged 9.58 s for indexing and reload. The same 10,000 different question strings went through real retrieval, tokenization, conditional reading and answer extraction for each policy. The [full results](results/live.csv) and [time intervals](results/live_time.csv) include these costs. Shared model training and downloads are separate.
+
+| Comparison, same run | Total seconds | Ratio | Interpretation |
+|---|---:|---:|---|
+| Balanced vs eight fixed reads | 202.32 vs 388.15 | 1.92× | Primary bounded rule misses 2× |
+| Tuned two-sided rule vs eight fixed reads | 157.82 vs 388.15 | 2.46× | Answer F1 83.45 vs 83.43 and source 88.68% vs 88.29% |
+| Same rule vs a hard-case protection rule | 157.82 vs 231.50 | 1.47× | The faster rule can miss late evidence |
+| One-point tolerance vs tuned direct exit | 130.89 vs 139.56 | **1.07×** | F1 82.88 vs 82.62, source 88.05% vs 87.50% |
+
+An exact floor on sample means can be brittle. The protective rule misses the original F1 floor by **0.0033 points**. The rule taking 157.82 s clears that point floor, yet its [paired F1 difference](results/live_quality.csv) against eight reads is +0.016 points with interval −0.272 to +0.317. This experiment alone cannot establish equal population performance. The [later comparison](LENS_SERVICE.md) gives direct exits the new location head as well.
+
+The original index cost 1.97 MB versus 1.60 MB of input and 0.91 MB for the text compressed with zstd. The [independent DensePhrases experiment](results/precision_confirm.csv) reduced a **different** 522.65 MB phrase array to 87.85 MB on 8,522 held-out questions, with 78.26 vs 78.33 F1. The 5.95× gain concerns that array only. Shared models can be much larger than either text or index.
+
+### Two related pieces of evidence
+
+Use HotpotQA distractor development requests with the supplied pool of candidate documents. Recover **both** supporting titles. No answer string is generated. The [released Beam Retrieval checkpoint](BEAM.md) reproduced 97.50% exact retrieval on 7,405 requests, close to the [published 97.52% in Table 3](https://aclanthology.org/2024.naacl-long.96.pdf#page=7). This is a particularly demanding quality baseline.
+
+- A [bounded two-reader score](TWO_READERS.md) combines a lexical proposal, a trained small model and a full model in either document order. Outside the proposal list it can delegate search. It got **7,232 vs 7,220** pairs correct (difference +0.16 points, −0.04 to +0.38). The average cost is 498 large-reader tokens and 303 small-reader tokens versus 5,397 large tokens. Pricing small tokens at 8% gives [10.33× less estimated work](results/duet_train_test.csv). The benefit of adaptivity over a reoptimized mixture of tested static readers is [0.71 points](results/duet_test_static_difference.csv) (0.39 to 0.96) at that price.
+- The [live second block](results/guard_live.csv) measured **55.52 vs 429.30 s**, including loads, for 384 fresh, preselected requests. It answered 379 vs 377 pairs correctly. [Paired timing](results/guard_live_diff.csv) gives **7.73×** (6.47 to 9.30) vs the released reader and **1.37×** (1.19 to 1.61) vs the small-model gate. A different [first block](results/beam_live.csv) had already shown how a simpler gate can beat a verification policy.
+- **Regressions matter.** For the 88 cases outside the proposal list, the fast adaptive policy dropped to 45 correct vs 51. A [targeted protection rule](ROUTING.md) preserved all 51 earlier off-list successes, reached [53 on that slice and 7,229 overall](results/routing_test.csv), and retained a 5.71× work ratio against Beam. This is an exploratory replay after seeing failures. The protection proof is relative to the reference decision.
+- **Transfer.** On [1,252 MuSiQue two-hop requests](results/musique.csv), the same frozen HotpotQA policy got 734 correct vs 643 with the transferred Beam reader. The [paired difference](results/musique_diff.csv) was +7.27 points (5.35 to 9.19). An inexpensive fixed four-proposal method got **733**, but recovered none of 348 off-list pairs. The adaptive reader recovered 101. The targeted protection rule kept all 96 earlier off-list successes at a smaller estimated speed benefit. No comparison to an in-domain MuSiQue-trained record is implied.
+
+### Cost of a correct answer versus the cost of a proof
+
+A large margin can eliminate nearly all later checks. If every query still requires one expensive call, the saving has a hard floor. [Section 37](THEORY.md) quantifies it. A better architecture must either answer many requests safely before that first call, reduce its cost with a smaller model or share computation among distinct requests. A faster solver for the final ordering alone cannot remove that floor. A valid certificate can save work even when its scoring rule is a poor predictor of truth.
+
+## 4 · Which breakthroughs would change the result?
+
+The detailed [research plan and comparison with current methods](RESEARCH.md) separates three priorities.
+
+| Priority | Intervention and decisive test | Present status |
+|---|---|---|
+| **1. Scientific** | Learn a utility for retaining roles, qualifications and evidence together. Prove a single family of nested optima. Test even against a reader that can restart at each scale. | Exact for complementary evidence under prices. Hard limits, factual equivalence and reference-dependent quality require separate tests. |
+| **2. Architectural** | Separate exact text, task-specific addresses, progressive views and a conditional verifier. Give direct readers access to the same learned coefficients. | Useful improvements in addressing, coherence and adaptive depth. Much of the gain survives removal of graph propagation. |
+| **3. Engineering** | Solve on sparse events or on the short question, retain residual certificates, quantize only measured bottlenecks, then run a complete service under load. | Large kernel gains in sparse settings. Strong specialized direct algorithms often match them. Real service timings are substantially smaller gains. |
+
+Three scale experiments illustrate the distinction.
+
+1. [Field resolution](results/field_resolution.csv) tests interpolation of 58,895 coordinates, including decisions deliberately close to a threshold. Extra nodes reduce numerical errors. They cannot restore a distinction the writer removed. [Prior book work](../bookfield/results/stress.csv) evaluated 2.51 billion velocities without improving the 33/72 top-three retrieval result.
+2. [Sparse propagation](results/wave_scale.csv) handles a synthetic axis of 100 million positions with 100,000 impulses. Skipping gaps is hundreds of times faster than a dense sweep, yet a direct sparse radius rule is just as fast. At high density that advantage disappears. A [10,000-query retrieval test](results/indexed_10k.csv) on 51 books showed about 2.23× vs dense including setup, with no advantage over the best sparse control.
+3. [The question-sized solve](QUESTION_FIELD.md) reduces a reversible diffusion on $n$ passage tokens to a small system on $m$ question tokens. For $n=2048,m=16$ the [CPU calculation](results/question_scale.csv) took about 0.17 ms versus 44 ms for the full linear solve. One propagation step was faster again. The exact reduction does not guarantee better answers. [Matched learned readers](results/competition_qflow_test.csv) test that separate question.
+
+## Evidence map
+
+- **Foundations.** [Protocol](PROTOCOL.md), [dated follow-ups](FOLLOWUP.md), [prior art](RESEARCH.md), [proofs](THEORY.md), [scope of changes](CLARIFICATIONS.md). Local SHA-256 files establish content identity, not an external timestamp or a guarantee against selection effects.
+- **Books.** [Novel search](NOVEL.md), [quote alignment](RELIC.md), [sentence spacing](SPACING.md), [evidence prices](LEVELS.md), [story order](STORY.md), [focus changes](ORDER.md), [protected limits](PROMISE.md), [search keys](ADDRESSES.md), [consistency](CONSISTENCY.md).
+- **Reading.** [Overview](OVERVIEW.md), [independent paths](PATHS.md), [structured articles](READING.md), [propagation controls](REFRACTION.md), [expert accounts](ACCOUNTS.md), [phrase selection](PHRASE_ZOOM.md), [exceptions](SCOPE.md), [phrase preservation](CORE.md).
+- **Retrieval and systems.** [Fixed and adaptive exits](STOPPING.md), [evidence bundles](BUNDLES.md), [off-domain transfer](SHIFT.md), [abstention](REFUSAL.md), [token locations](APERTURE.md), [competing answers](JOINT_ANSWER.md), [two-reader verification](TWO_READERS.md), [transfer to MuSiQue](CROSS_DOMAIN.md), [live service](LENS_SERVICE.md).
+- **Reproduction.** [Commands and environments](REPRODUCE.md), [source pointers](sources.json), [small demonstrations](output/), [measurements](results/), [algorithms](src/), [test suite](tests/).
+
+A deployment would still need source access controls, model and tokenizer versioning, a refresh strategy for changed books, language-specific boundary tests, user studies of interpretation and an end-to-end benchmark including any final generated response. An exact span and a low-cost lookup are valuable intermediate results, not full guarantees of comprehension.

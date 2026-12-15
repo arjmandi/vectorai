@@ -4,6 +4,10 @@
 
 These are design hypotheses. I ranked them by value to a reader, how often the work could be reused and how many new capabilities they require beyond the [book experiment](bookfield/README.md). The ranking assumes an ideal implementation of the [proposed design](resources/book-field-design.png). It is a research judgment, with no market forecasts implied.
 
+## Research priorities
+
+**Semantic zoom**, **drastically cheaper repeated inference** and **adaptive computation** are the three goals against which to judge every application below. A reader should be able to change detail without losing the point, reuse a document across many distinct questions and spend extra effort where uncertainty warrants it. The [third study](zoom/README.md) evaluates each goal against direct alternatives. The original ranking below records the motivation for the work.
+
 ## What an ideal design would do
 
 The writer processes a document once. It stores a compact set of equation coefficients, the relations they represent, progressively finer corrections and an optional reversible record for exact quotations. A question conditions the equation. A second model predicts the relevant parts of its gradient field. A solver refines the read, and a decoder returns an answer with evidence. The reader can operate after the original book embeddings and attention matrices have been removed.

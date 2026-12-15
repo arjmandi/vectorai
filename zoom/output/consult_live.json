@@ -1,0 +1,285 @@
+{
+  "fixed1": {
+    "kind": "direct",
+    "old": {
+      "defer": "fixed1"
+    }
+  },
+  "fixed2": {
+    "kind": "direct",
+    "old": {
+      "defer": "fixed2"
+    }
+  },
+  "fixed4": {
+    "kind": "direct",
+    "old": {
+      "defer": "fixed4"
+    }
+  },
+  "fixed8": {
+    "kind": "direct",
+    "old": {
+      "defer": "fixed8"
+    }
+  },
+  "direct_0.015": {
+    "kind": "single",
+    "old": {
+      "gain": 3.0,
+      "defer": "dual-1.35",
+      "exit_at": -0.5
+    }
+  },
+  "mixed_0.015": {
+    "kind": "single",
+    "old": {
+      "gain": 2.0,
+      "defer": "two-1.35",
+      "exit_at": -0.5
+    }
+  },
+  "fixed1r": {
+    "kind": "single",
+    "old": {
+      "gain": 2.0,
+      "defer": "fixed1"
+    }
+  },
+  "dflow_96": {
+    "cap": 96,
+    "kind": "dflow",
+    "weight": 0.125,
+    "mode": "core"
+  },
+  "single_96": {
+    "cap": 96,
+    "kind": "single",
+    "weight": 0,
+    "mode": "core"
+  },
+  "single_128": {
+    "cap": 128,
+    "kind": "single",
+    "weight": 0.125,
+    "mode": "core"
+  },
+  "dflow_112": {
+    "cap": 112,
+    "kind": "dflow",
+    "weight": 0.5,
+    "mode": "core"
+  },
+  "single_96_round": {
+    "cap": 96,
+    "kind": "single",
+    "weight": 0,
+    "mode": "round"
+  },
+  "try_fixed_0": {
+    "kind": "single",
+    "consult": {
+      "mode": "fixed",
+      "id": 0
+    }
+  },
+  "try_fixed_1": {
+    "kind": "single",
+    "consult": {
+      "mode": "fixed",
+      "id": 1
+    }
+  },
+  "try_fixed_2": {
+    "kind": "single",
+    "consult": {
+      "mode": "fixed",
+      "id": 2
+    }
+  },
+  "try_fixed_3": {
+    "kind": "single",
+    "consult": {
+      "mode": "fixed",
+      "id": 3
+    }
+  },
+  "try_fixed_4": {
+    "kind": "single",
+    "consult": {
+      "mode": "fixed",
+      "id": 4
+    }
+  },
+  "try_fixed_5": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "fixed",
+      "id": 5
+    }
+  },
+  "try_fixed_6": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "fixed",
+      "id": 6
+    }
+  },
+  "try_fixed_7": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "fixed",
+      "id": 7
+    }
+  },
+  "try_fixed_8": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "fixed",
+      "id": 8
+    }
+  },
+  "try_direct_3": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "direct",
+      "rate": 3
+    }
+  },
+  "try_direct_6": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "direct",
+      "rate": 6
+    }
+  },
+  "try_early_3_18": {
+    "kind": "single",
+    "consult": {
+      "mode": "threshold",
+      "id": 3,
+      "offer": false,
+      "limit": -0.25043721006923736
+    }
+  },
+  "try_early_2_18": {
+    "kind": "single",
+    "consult": {
+      "mode": "threshold",
+      "id": 2,
+      "offer": false,
+      "limit": -0.25043721006923736
+    }
+  },
+  "try_expected_3": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "expected",
+      "rate": 3
+    }
+  },
+  "try_expected_6": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "expected",
+      "rate": 6
+    }
+  },
+  "try_large_3": {
+    "kind": "single",
+    "consult": {
+      "mode": "large",
+      "rate": 3
+    }
+  },
+  "try_large_6": {
+    "kind": "single",
+    "consult": {
+      "mode": "large",
+      "rate": 6
+    }
+  },
+  "try_option_3": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "option",
+      "rate": 3
+    }
+  },
+  "try_option_6": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "option",
+      "rate": 6
+    }
+  },
+  "try_paid_3": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "paid",
+      "rate": 3
+    }
+  },
+  "try_paid_6": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "paid",
+      "rate": 6
+    }
+  },
+  "try_threshold_3_0.5_19": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "threshold",
+      "id": 3,
+      "offer": true,
+      "null": 0.5,
+      "limit": 14.85899543762207
+    }
+  },
+  "try_threshold_2_0.5_19": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "threshold",
+      "id": 2,
+      "offer": true,
+      "null": 0.5,
+      "limit": 14.85899543762207
+    }
+  },
+  "try_large_7": {
+    "kind": "single",
+    "consult": {
+      "mode": "large",
+      "rate": 7
+    }
+  },
+  "try_direct_7": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "direct",
+      "rate": 7
+    }
+  },
+  "try_paid_7": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "paid",
+      "rate": 7
+    }
+  },
+  "try_option_7": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "option",
+      "rate": 7
+    }
+  },
+  "try_expected_7": {
+    "kind": "stitch",
+    "consult": {
+      "mode": "expected",
+      "rate": 7
+    }
+  }
+}

@@ -1,0 +1,38 @@
+"""Declare optional backends without modifying study tests frozen before evaluation."""
+
+import pytest
+
+# Each of these files imports torch directly, or through an evaluation module during
+# collection. The remaining files may mix pure numerical tests and local importorskip.
+TORCH_AT_IMPORT = frozenset(
+    f"test_{name}.py"
+    for name in (
+        "density",
+        "enumeration_model",
+        "intent_grade",
+        "lead",
+        "occlusion",
+        "occlusion_field",
+        "occlusion_limits",
+        "occlusion_live",
+        "occlusion_sparse",
+        "occlusion_view",
+        "plural_grade",
+        "rates_view",
+        "recall",
+        "second",
+    )
+)
+
+
+class WithTorch(pytest.Module):
+    def collect(self):
+        pytest.importorskip("torch", exc_type=ModuleNotFoundError)
+        return super().collect()
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_pycollect_makemodule(module_path, parent):
+    if module_path.name in TORCH_AT_IMPORT:
+        return WithTorch.from_parent(parent, path=module_path)
+    return None

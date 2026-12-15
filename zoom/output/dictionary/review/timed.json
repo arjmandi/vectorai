@@ -1,0 +1,117 @@
+{
+  "checker": "survival-2",
+  "policies": {
+    "buyer_law8_16": {
+      "after": {
+        "price": "1.0",
+        "rule": "combined"
+      },
+      "anchor": 16,
+      "kind": "buyer",
+      "option": "law8"
+    },
+    "buyer_law8_4": {
+      "after": {
+        "price": "1.0",
+        "rule": "combined"
+      },
+      "anchor": 4,
+      "kind": "buyer",
+      "option": "law8"
+    },
+    "buyer_law8_8": {
+      "after": {
+        "price": "1.0",
+        "rule": "combined"
+      },
+      "anchor": 8,
+      "kind": "buyer",
+      "option": "law8"
+    },
+    "buyer_shared_8": {
+      "after": {
+        "price": "1.0",
+        "rule": "combined"
+      },
+      "anchor": 8,
+      "kind": "buyer",
+      "option": "shared"
+    },
+    "fixed_16": {
+      "after": {
+        "price": "1.0",
+        "rule": "linear"
+      },
+      "anchor": 16,
+      "kind": "number"
+    },
+    "fixed_32": {
+      "after": {
+        "price": "0.75",
+        "rule": "combined"
+      },
+      "anchor": 32,
+      "kind": "number"
+    },
+    "fixed_4": {
+      "after": {
+        "price": "0.5",
+        "rule": "law16"
+      },
+      "anchor": 4,
+      "kind": "number"
+    },
+    "fixed_8": {
+      "after": {
+        "price": "0.5",
+        "rule": "law16"
+      },
+      "anchor": 8,
+      "kind": "number"
+    },
+    "resolve_fastest_16": {
+      "after": {
+        "price": "1.0",
+        "rule": "combined"
+      },
+      "anchor": 16,
+      "kind": "list",
+      "options": {
+        "duty": "large",
+        "names": [
+          "cheap"
+        ],
+        "number": false
+      }
+    },
+    "resolve_largest_32": {
+      "after": {
+        "price": "1.0",
+        "rule": "combined"
+      },
+      "anchor": 32,
+      "kind": "list",
+      "options": {
+        "duty": "all",
+        "names": [
+          "cheap"
+        ],
+        "number": false
+      }
+    },
+    "rule_blend_8": {
+      "after": {
+        "price": "0.5",
+        "rule": "blend"
+      },
+      "anchor": 8,
+      "kind": "number"
+    }
+  },
+  "solver": "last16",
+  "static": {
+    "direct": 0.75,
+    "rich": 1.0,
+    "table": 0.5
+  }
+}

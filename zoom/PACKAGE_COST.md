@@ -1,0 +1,9 @@
+# Can we decide when wider evidence search is worth paying for?
+
+The fixed 16-of-32 solver in [the first trial](PACKAGE_ORDERS.md) had an average upper bound of about 0.88 points on its four-level predicted gain from a wider search. It gave up only 0.0001 points due to nesting in the inner problem. Its test recovery was 46.35% vs 47.45% for a different learned method allowed to rescore 64 passages. This analysis follows those observations and is exploratory.
+
+**Control the first stage.** Hold the dense, late and lexical retrieval fixed. Rank the original 32, 64 or all using the same families. Rerun at equal admissible width. Show the oracle coverage of the proposed lists on each group. Measure what still goes missing when output is capped at eight.
+
+**Control search error.** Freeze the first trial's model. Evaluate nested solutions on 8, 10, 12, 14, 16 and 18 candidates from the same 32. For each query compute an upper bound on the predicted reward of all still unsearched sets and stop when its difference from the achieved objective is no more than 0.01 on average across the four prescribed levels. If nothing qualifies return the last answer and record a failure to certify. Also check 0.001, 0.005, 0.02 and 0.05. Compare the original bound based on marginal probabilities to a tighter bound using pairwise evidence. Report incurred work including the posterior and checking the bound itself. Do not equate loss under a fitted model with observed retrieval error or combine these different time trials into a claim of service speed.
+
+**Budget.** State count alone is a poor proxy for time at short widths. Include direct order by marginal mass, localized search at each fixed size, a version that uses all hypotheses and a simpler approximation when useful. Report how many predictions change, how many pass the stated limit, and how often the reader actually improves.

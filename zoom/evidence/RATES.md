@@ -1,0 +1,34 @@
+# Can we solve all quotation prices at once?
+
+[Study guide](../STATUS.md) · [Rule fixed in advance](../RATES.md) · [Proof](../THEORY.md#379-one-field-for-every-quotation-price) · [Browser example](../output/Vectorai-Quotations.html)
+
+**Yes, under a specific model of disjoint excerpts.** For a given source and question the neural reader scores every possible opening and closing. The best response can contain zero, one or several quotations. A price controls how willing the model is to start another. A stack can compute, in time linear in the number of source positions, the exact price at which each opening or closing should enter the solution. No trial price grid is needed. This changes how we read a learned representation. It cannot determine whether the learned scores are accurate.
+
+## Two different things can happen on zoom
+
+Imagine a sentence containing **Mia not Jo**. Set the opening scores to 5, −20, 1 and the closing scores to 1, −20, 5. At a cost of 4 for each quotation, selecting all three words scores 6, against 4 for the two outside words separately. At a cost of zero, the two outside words together score 12, beating the full span at 10. Showing only the selected words would now present *Mia Jo*. This is a [constructed test](../tests/test_rates_view.py).
+
+An opening or closing already selected must stay selected as price falls. They can still change partners. We can compute the smallest additional field that keeps every previously visible word on the page. Display the old words as context, clearly separate from the current answer. This prevents a word from vanishing. It cannot establish that the answer correctly interprets the negation.
+
+On the [ten existing test folds](../results/rates_paths.csv), the writer produced **4,418,932 token positions** for 120,000 question occurrences. Across every possible transition, 457,947 positions disappeared at least once. At least one wordpiece disappeared on **94,106** requests. This calculation includes extreme negative prices that pay for each split. On the fixed nine-price schedule between +8 and −8, there were **7,906** affected requests, including 23,184 disappearing positions. These counts measure a change in highlights. They do not measure changes in meaning.
+
+We compared the endpoints with an ordinary maximum recursion, a reduced recursion using the lowest supported price, a sparse index and an indexed tree. Across **1,313,900 request and price combinations** there were [zero differing answers](../results/rates_parity.csv). The [reconstructed original decisions](../results/rates_issued.csv) also agreed on all 131,390 instances including the fixed-property set. These checks cover measured rows. The [rounding argument](../THEORY.md#381-what-precision-is-really-necessary) and [boundary tests](../tests/test_rates_native.py) cover distinctions masked by ordinary binary64 addition. The first compilation of the gate failed because its C++ function had the name of a system function. We [renamed the symbol](../RATES-PACE-BUILD.sha256) before timing and retained [the first source](../history/rates_gate.cpp.txt).
+
+## Does the solution make the answer better?
+
+The [earlier writer](ABSENCE.md) was fitted independently for each set of withheld relationships. We kept each fit and changed only how to interpret it. A common price charges the same for the first answer and each additional quote. A separate price preserves the original **refusal** decision and charges separately for extra quotations. Select prices on each writer's previous development set without the new grades. The benchmark gives credit for exact equality of the normalized set of words. Even a single quotation can occasionally contain two required values.
+
+| Policy | Mean F1 | Correct positive responses | All required words on 1,434 multiple-value requests | Negative rejection |
+|---|---:|---:|---:|---:|
+| Previous, extra fee zero | 66.06 | 40,673 | 241 | 80.65% |
+| Only the best single | **66.69** | **41,062** | 56 | 80.65% |
+| One price for all | 64.71 | 38,492 | **414** | 83.96% |
+| Separate fee selected on development | 66.67 | 41,050 | 57 | 80.65% |
+
+On the [four prespecified contrasts](../results/rates_effects.csv), the selected separate price beat the previous decision by **0.61 points** [0.35, 0.87] and the common-price version by 1.96 [1.40, 2.55]. It trailed the single by 0.019 [−0.051, 0.000]. The common price lost 1.35 [−1.81, −0.92] against the previous decision. These are paired intervals adjusted for all four comparisons. They vary the 120 properties together across both appearances. A zero upper bound on the difference against the single gives no evidence of improvement.
+
+**Why did F1 improve when so many lists got worse?** The [selected extra price](../results/rates_selection.csv) forced a single answer in nine of ten folds. Of 60,000 positive occurrences, 58,566 have only one value. The separate-price rule fixed 561 more of these on net, while getting 184 fewer complete lists. The metric rewards the trade. A reader who specifically asks for every child or every author has a different priority.
+
+On 11,390 fixed-property requests, separate pricing moved F1 from 82.16 to 83.54, while the number of completely correct lists fell from 62 to 17 of 133. The single reached 83.35 with only two complete lists. Reusing the same source representation allows a different tradeoff, but it does not choose one. The [follow-up](PLURAL.md) found that 866 of the 1,434 open lists could already be answered from the available options. Deciding which one to show remains difficult.
+
+[Full grade table](../results/rates_grade.csv) · [By fold](../results/rates_detail.csv) · [Official evaluator check](../results/rates_judge.csv) · [Words retained at each screen](../results/rates_retention.csv) · [Timing design](../RATES-CLOCK.md)

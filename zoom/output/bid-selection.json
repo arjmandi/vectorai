@@ -1,0 +1,98 @@
+{
+  "start": {
+    "free": "start/base_none_0",
+    "all": "start/base_strong_32",
+    "1": {
+      "best": "start/whole_one_1",
+      "fixed": "start/base_none_0",
+      "simple": "start/boundary_one_1",
+      "exact": "start/whole_one_1",
+      "alternate": "start/fractional_one_1"
+    },
+    "2": {
+      "best": "start/count_two_2",
+      "fixed": "start/early_fixed_4",
+      "simple": "start/boundary_one_2",
+      "exact": "start/count_two_2",
+      "alternate": "start/fractional_two_2"
+    },
+    "4": {
+      "best": "start/fractional_one_4",
+      "fixed": "start/change_fixed_4",
+      "simple": "start/price_one_4",
+      "exact": "start/change_one_4",
+      "alternate": "start/fractional_one_4"
+    },
+    "8": {
+      "best": "start/fractional_two_8",
+      "fixed": "start/change_fixed_16",
+      "simple": "start/density_one_8",
+      "exact": "start/change_two_8",
+      "alternate": "start/fractional_two_8"
+    }
+  },
+  "full": {
+    "free": "full/base_none_0",
+    "all": "full/base_strong_32",
+    "1": {
+      "best": "full/fractional_one_1",
+      "fixed": "full/base_none_0",
+      "simple": "full/price_one_1",
+      "exact": "full/change_one_1",
+      "alternate": "full/fractional_one_1"
+    },
+    "2": {
+      "best": "full/count_two_2",
+      "fixed": "full/change_fixed_2",
+      "simple": "full/boundary_one_2",
+      "exact": "full/count_two_2",
+      "alternate": "full/fractional_one_2"
+    },
+    "4": {
+      "best": "full/whole_one_4",
+      "fixed": "full/change_fixed_6",
+      "simple": "full/rank_one_4",
+      "exact": "full/whole_one_4",
+      "alternate": "full/fractional_two_4"
+    },
+    "8": {
+      "best": "full/fractional_two_8",
+      "fixed": "full/change_fixed_8",
+      "simple": "full/density_one_8",
+      "exact": "full/whole_two_8",
+      "alternate": "full/fractional_two_8"
+    }
+  },
+  "any": {
+    "free": "full/base_none_0",
+    "all": "full/base_strong_32",
+    "1": {
+      "best": "full/fractional_one_1",
+      "fixed": "full/base_none_0",
+      "simple": "full/price_one_1",
+      "exact": "full/change_one_1",
+      "alternate": "full/fractional_one_1"
+    },
+    "2": {
+      "best": "full/count_two_2",
+      "fixed": "full/change_fixed_2",
+      "simple": "full/boundary_one_2",
+      "exact": "full/count_two_2",
+      "alternate": "start/fractional_two_2"
+    },
+    "4": {
+      "best": "full/whole_one_4",
+      "fixed": "full/change_fixed_6",
+      "simple": "full/rank_one_4",
+      "exact": "full/whole_one_4",
+      "alternate": "start/fractional_one_4"
+    },
+    "8": {
+      "best": "full/fractional_two_8",
+      "fixed": "full/change_fixed_8",
+      "simple": "full/density_one_8",
+      "exact": "full/whole_two_8",
+      "alternate": "full/fractional_two_8"
+    }
+  }
+}

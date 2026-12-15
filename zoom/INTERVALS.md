@@ -1,0 +1,13 @@
+# Recovering a full quote is a different objective from separating windows
+
+The [spacing comparison](results/spaced.csv) showed that a disjoint list loses coverage. Full quotation containment dropped to 27.02% from 29.50%. The most likely quote can straddle a boundary. This follow-up explicitly models uncertainty about both ends of a quotation. All evaluation sets are now exploratory. No target information from evaluation enters learning or explicit settings selection.
+
+## Inference
+
+Assign mass to each hypothesis h about a missing quote's start and length, from one to five. Let A(h) be all the centers at which a five-sentence window contains it. For each query, choose K centers to maximize the **total mass of all distinct hypotheses covered**. Do not count the same hypothesis twice. Compare independent top scores, spacing, greedy marginal gain, exact interval coverage and a version that must keep all previous displays. Test our own finite-rank proof and dynamic program against full enumeration, including ties. Charge every discarded mass computation. Compare coverage of full quotes at budgets 1, 3, 5, 8, 12, 16, 24, 32, 40 and 80, together with the observable number of different sentences. A score model might be wrong even if its optimum is exact.
+
+## Prediction and checks
+
+Use the previous 12,288 training records for one model conditional on the quote being within a retrieved five-sentence window. Classify the 15 legal offsets and lengths using the lexical features. Use those distributions, uniform offsets at a training-derived length frequency, and a simple singleton as separate priors. Select temperature, prior, source mixture and any numerical refinement on the 2,048 validation records from distinct books. Compare the earlier overlapping and separated lexical variants on seven newly evaluated novels and the wider frozen dense pool. Report which steps see all candidates. For a test with no additional training use the same local field on the 51-book stress test. Label any effects of field shape or inference depth separately from learning, and audit mismatches. Reuse an existing test set only as a check of the next engineering iteration.
+
+For a separate scientific test represent the posterior by a probability-conserving flow. The predicted probabilities of covering a quote at different widths and of belonging to a quote are dependent. Allow one latent outside state. Fit a single distribution consistent with noisy predictions through a convex loss and an entropy term. Compare solving the flow to a direct convex optimizer. Distinguish correction of mathematical inconsistency from improved question outcomes. Number of steps and prior strength belong to the validation choice. Keep the unrefined and best direct results.

@@ -1,0 +1,2260 @@
+[
+  {
+    "agreement_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "agreement_strict": {
+      "family": "agreement",
+      "config": {
+        "cut": 3.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam2"
+      }
+    },
+    "agreement_near": {
+      "family": "agreement",
+      "config": {
+        "cut": 3.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_half": {
+      "family": "agreement",
+      "config": {
+        "cut": 2.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_point": {
+      "family": "agreement",
+      "config": {
+        "cut": 0.5,
+        "limit": 3.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "both_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "both_strict": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 10.0,
+        "small_slope": 1.5,
+        "big_cap": 10.0,
+        "big_target": 3.0,
+        "big_slope": 2.0,
+        "outside": -9.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_near": {
+      "family": "both",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 10.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 2.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_half": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -8.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_point": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "cheap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "cheap_strict": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 2.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": 1.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "cheap_near": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 18.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_half": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 18.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_point": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "direct_strict": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 10.0,
+        "big_target": 2.0,
+        "big_slope": 2.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_near": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 8.0,
+        "big_target": 2.0,
+        "big_slope": 1.5,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_half": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 6.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -7.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_point": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 4.0,
+        "big_slope": 0.5,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "fixed_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_strict": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_near": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_half": {
+      "family": "fixed",
+      "config": {
+        "k": 4,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "fixed_point": {
+      "family": "fixed",
+      "config": {
+        "k": 3,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "gap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "gap_strict": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 6.0,
+        "base": "beam2"
+      }
+    },
+    "gap_near": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 4.0,
+        "base": "beam1"
+      }
+    },
+    "gap_half": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_point": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 2.0,
+        "base": "beam1"
+      }
+    },
+    "joint_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "joint_strict": {
+      "family": "joint",
+      "config": {
+        "small_cap": 4.0,
+        "small_target": 16.0,
+        "small_slope": 0.5,
+        "big_cap": 8.0,
+        "big_target": 5.0,
+        "big_slope": 1.0,
+        "outside": -10.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_near": {
+      "family": "joint",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 14.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_half": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_point": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "lead_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "lead_strict": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 6.0,
+        "limit": 4.0,
+        "base": "beam1"
+      }
+    },
+    "lead_near": {
+      "family": "lead",
+      "config": {
+        "kind": "reverse",
+        "cut": 4.0,
+        "limit": 1.0,
+        "base": "beam1"
+      }
+    },
+    "lead_half": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 4.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "lead_point": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 2.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "small_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "small_strict": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 6.0,
+        "limit": 7.0,
+        "base": "beam2"
+      }
+    },
+    "small_near": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_half": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 3.0,
+        "base": "beam1"
+      }
+    },
+    "small_point": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 1.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    }
+  },
+  {
+    "agreement_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "agreement_strict": {
+      "family": "agreement",
+      "config": {
+        "cut": 5.0,
+        "limit": 7.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_near": {
+      "family": "agreement",
+      "config": {
+        "cut": 3.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_half": {
+      "family": "agreement",
+      "config": {
+        "cut": 1.0,
+        "limit": 7.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_point": {
+      "family": "agreement",
+      "config": {
+        "cut": 0.5,
+        "limit": 3.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "both_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "both_strict": {
+      "family": "both",
+      "config": {
+        "small_cap": 4.0,
+        "small_target": 16.0,
+        "small_slope": 0.5,
+        "big_cap": 8.0,
+        "big_target": 5.0,
+        "big_slope": 1.0,
+        "outside": -10.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_near": {
+      "family": "both",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 6.0,
+        "big_target": 1.0,
+        "big_slope": 1.0,
+        "outside": -10.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_half": {
+      "family": "both",
+      "config": {
+        "small_cap": 5.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 1.0,
+        "outside": -14.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_point": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "cheap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "cheap_strict": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 14.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": 2.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_near": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 18.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_half": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 18.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_point": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "direct_strict": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 10.0,
+        "big_target": 2.0,
+        "big_slope": 2.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_near": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_half": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 6.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "direct_point": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "fixed_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_strict": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_near": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_half": {
+      "family": "fixed",
+      "config": {
+        "k": 4,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "fixed_point": {
+      "family": "fixed",
+      "config": {
+        "k": 3,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "gap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "gap_strict": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 6.0,
+        "base": "beam2"
+      }
+    },
+    "gap_near": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 4.0,
+        "base": "beam1"
+      }
+    },
+    "gap_half": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_point": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 2.0,
+        "base": "beam1"
+      }
+    },
+    "joint_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "joint_strict": {
+      "family": "joint",
+      "config": {
+        "small_cap": 5.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 8.0,
+        "big_target": 3.0,
+        "big_slope": 1.0,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_near": {
+      "family": "joint",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 6.0,
+        "big_target": 1.0,
+        "big_slope": 1.0,
+        "outside": -10.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_half": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 0.5,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "joint_point": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "lead_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "lead_strict": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 6.0,
+        "limit": 3.0,
+        "base": "beam1"
+      }
+    },
+    "lead_near": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 4.0,
+        "limit": 1.0,
+        "base": "beam1"
+      }
+    },
+    "lead_half": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 4.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "lead_point": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 2.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "small_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "small_strict": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 5.0,
+        "limit": 7.0,
+        "base": "beam1"
+      }
+    },
+    "small_near": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_half": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 3.0,
+        "base": "beam1"
+      }
+    },
+    "small_point": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 1.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    }
+  },
+  {
+    "agreement_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "agreement_strict": {
+      "family": "agreement",
+      "config": {
+        "cut": 7.0,
+        "limit": 7.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_near": {
+      "family": "agreement",
+      "config": {
+        "cut": 3.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_half": {
+      "family": "agreement",
+      "config": {
+        "cut": 2.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_point": {
+      "family": "agreement",
+      "config": {
+        "cut": 0.5,
+        "limit": 3.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "both_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "both_strict": {
+      "family": "both",
+      "config": {
+        "small_cap": 4.0,
+        "small_target": 16.0,
+        "small_slope": 0.5,
+        "big_cap": 8.0,
+        "big_target": 5.0,
+        "big_slope": 1.0,
+        "outside": -10.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_near": {
+      "family": "both",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 10.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 2.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_half": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -8.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_point": {
+      "family": "both",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 10.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -9.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "cheap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "cheap_strict": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 18.0,
+        "small_slope": 1.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": 2.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "cheap_near": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -1.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_half": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 16.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -3.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_point": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 4.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -4.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "direct_strict": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 10.0,
+        "big_target": 2.0,
+        "big_slope": 2.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_near": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_half": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 6.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -7.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_point": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "fixed_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_strict": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_near": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_half": {
+      "family": "fixed",
+      "config": {
+        "k": 4,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "fixed_point": {
+      "family": "fixed",
+      "config": {
+        "k": 3,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "gap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "gap_strict": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 6.0,
+        "base": "beam2"
+      }
+    },
+    "gap_near": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 4.0,
+        "base": "beam1"
+      }
+    },
+    "gap_half": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_point": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 2.0,
+        "base": "beam1"
+      }
+    },
+    "joint_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "joint_strict": {
+      "family": "joint",
+      "config": {
+        "small_cap": 5.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 8.0,
+        "big_target": 3.0,
+        "big_slope": 1.0,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_near": {
+      "family": "joint",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 14.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_half": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_point": {
+      "family": "joint",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 10.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "lead_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "lead_strict": {
+      "family": "lead",
+      "config": {
+        "kind": "reverse",
+        "cut": 6.0,
+        "limit": 2.0,
+        "base": "beam2"
+      }
+    },
+    "lead_near": {
+      "family": "lead",
+      "config": {
+        "kind": "reverse",
+        "cut": 4.0,
+        "limit": 1.0,
+        "base": "beam1"
+      }
+    },
+    "lead_half": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 4.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "lead_point": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 2.0,
+        "limit": 1.0,
+        "base": "beam1"
+      }
+    },
+    "small_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "small_strict": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 7.0,
+        "limit": 7.0,
+        "base": "beam1"
+      }
+    },
+    "small_near": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 4.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_half": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_point": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 1.0,
+        "limit": 7.0,
+        "base": "beam1"
+      }
+    }
+  },
+  {
+    "agreement_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "agreement_strict": {
+      "family": "agreement",
+      "config": {
+        "cut": 3.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_near": {
+      "family": "agreement",
+      "config": {
+        "cut": 2.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_half": {
+      "family": "agreement",
+      "config": {
+        "cut": 0.5,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_point": {
+      "family": "agreement",
+      "config": {
+        "cut": 0.5,
+        "limit": 3.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "both_buffer": {
+      "family": "both",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 16.0,
+        "small_slope": 1.5,
+        "big_cap": 12.0,
+        "big_target": 3.0,
+        "big_slope": 2.0,
+        "outside": -10.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_strict": {
+      "family": "both",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 10.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 2.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_near": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 14.0,
+        "small_slope": 0.5,
+        "big_cap": 5.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -8.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_half": {
+      "family": "both",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": -1.0,
+        "big_slope": 2.0,
+        "outside": -7.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_point": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "cheap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "cheap_strict": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 18.0,
+        "small_slope": 1.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": 2.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "cheap_near": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 16.0,
+        "small_slope": 1.0,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -3.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_half": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -4.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_point": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_buffer": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 10.0,
+        "big_target": 3.0,
+        "big_slope": 2.0,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_strict": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_near": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 6.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -7.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_half": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_point": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": -1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "fixed_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_strict": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_near": {
+      "family": "fixed",
+      "config": {
+        "k": 4,
+        "both": true,
+        "weight": 0.5
+      }
+    },
+    "fixed_half": {
+      "family": "fixed",
+      "config": {
+        "k": 4,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "fixed_point": {
+      "family": "fixed",
+      "config": {
+        "k": 3,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "gap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "gap_strict": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 4.0,
+        "base": "beam1"
+      }
+    },
+    "gap_near": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_half": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_point": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 2.0,
+        "base": "beam1"
+      }
+    },
+    "joint_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "joint_strict": {
+      "family": "joint",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 14.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_near": {
+      "family": "joint",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 8.0,
+        "small_slope": 0.5,
+        "big_cap": 6.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_half": {
+      "family": "joint",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 12.0,
+        "small_slope": 1.5,
+        "big_cap": 5.0,
+        "big_target": 1.0,
+        "big_slope": 2.0,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_point": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "lead_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "lead_strict": {
+      "family": "lead",
+      "config": {
+        "kind": "reverse",
+        "cut": 4.0,
+        "limit": 1.0,
+        "base": "beam1"
+      }
+    },
+    "lead_near": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 4.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "lead_half": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 3.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "lead_point": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 4.0,
+        "limit": -3.0,
+        "base": "beam1"
+      }
+    },
+    "small_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "small_strict": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 5.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_near": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_half": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 2.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_point": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 1.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    }
+  },
+  {
+    "agreement_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "agreement_strict": {
+      "family": "agreement",
+      "config": {
+        "cut": 7.0,
+        "limit": 7.0,
+        "threshold": 7.0,
+        "base": "beam2"
+      }
+    },
+    "agreement_near": {
+      "family": "agreement",
+      "config": {
+        "cut": 3.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_half": {
+      "family": "agreement",
+      "config": {
+        "cut": 2.0,
+        "limit": 5.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "agreement_point": {
+      "family": "agreement",
+      "config": {
+        "cut": 0.5,
+        "limit": 3.0,
+        "threshold": 7.0,
+        "base": "beam1"
+      }
+    },
+    "both_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "both_strict": {
+      "family": "both",
+      "config": {
+        "small_cap": 4.0,
+        "small_target": 16.0,
+        "small_slope": 0.5,
+        "big_cap": 8.0,
+        "big_target": 5.0,
+        "big_slope": 1.0,
+        "outside": -10.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_near": {
+      "family": "both",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 14.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_half": {
+      "family": "both",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 12.0,
+        "small_slope": 1.5,
+        "big_cap": 5.0,
+        "big_target": 1.0,
+        "big_slope": 2.0,
+        "outside": -9.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "both_point": {
+      "family": "both",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 2,
+        "base": "beam1"
+      }
+    },
+    "cheap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "cheap_strict": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 5.0,
+        "small_target": 18.0,
+        "small_slope": 1.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": 0.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "cheap_near": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 4.0,
+        "small_target": 16.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": 0.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_half": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 8.0,
+        "small_target": 16.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -2.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "cheap_point": {
+      "family": "cheap",
+      "config": {
+        "small_cap": 6.0,
+        "small_target": 18.0,
+        "small_slope": 0.5,
+        "big_cap": 0.0,
+        "big_target": 0.0,
+        "big_slope": 1.0,
+        "outside": -5.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "direct_strict": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 10.0,
+        "big_target": 3.0,
+        "big_slope": 2.0,
+        "outside": -9.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_near": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 8.0,
+        "big_target": 2.0,
+        "big_slope": 1.5,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_half": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 6.0,
+        "big_target": 2.0,
+        "big_slope": 1.0,
+        "outside": -7.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "direct_point": {
+      "family": "direct",
+      "config": {
+        "small_cap": 0.0,
+        "small_target": 0.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.0,
+        "outside": -8.0,
+        "directions": 1,
+        "base": "beam2"
+      }
+    },
+    "fixed_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_strict": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_near": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "fixed_half": {
+      "family": "fixed",
+      "config": {
+        "k": 4,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "fixed_point": {
+      "family": "fixed",
+      "config": {
+        "k": 3,
+        "both": false,
+        "weight": 0.5
+      }
+    },
+    "gap_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "gap_strict": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 8.0,
+        "base": "beam2"
+      }
+    },
+    "gap_near": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_half": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 3.0,
+        "base": "beam1"
+      }
+    },
+    "gap_point": {
+      "family": "gap",
+      "config": {
+        "kind": "gap",
+        "cut": 2.0,
+        "base": "beam1"
+      }
+    },
+    "joint_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "joint_strict": {
+      "family": "joint",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 16.0,
+        "small_slope": 1.5,
+        "big_cap": 12.0,
+        "big_target": 3.0,
+        "big_slope": 2.0,
+        "outside": -10.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_near": {
+      "family": "joint",
+      "config": {
+        "small_cap": 2.0,
+        "small_target": 14.0,
+        "small_slope": 1.0,
+        "big_cap": 4.0,
+        "big_target": 1.0,
+        "big_slope": 1.5,
+        "outside": -6.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_half": {
+      "family": "joint",
+      "config": {
+        "small_cap": 3.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 5.0,
+        "big_target": -1.0,
+        "big_slope": 2.0,
+        "outside": -7.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "joint_point": {
+      "family": "joint",
+      "config": {
+        "small_cap": 10.0,
+        "small_target": 12.0,
+        "small_slope": 1.0,
+        "big_cap": 3.0,
+        "big_target": 3.0,
+        "big_slope": 0.5,
+        "outside": -14.0,
+        "directions": 1,
+        "base": "beam1"
+      }
+    },
+    "lead_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "lead_strict": {
+      "family": "lead",
+      "config": {
+        "kind": "reverse",
+        "cut": 6.0,
+        "limit": 4.0,
+        "base": "beam2"
+      }
+    },
+    "lead_near": {
+      "family": "lead",
+      "config": {
+        "kind": "reverse",
+        "cut": 4.0,
+        "limit": 1.0,
+        "base": "beam1"
+      }
+    },
+    "lead_half": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 3.0,
+        "limit": 0.0,
+        "base": "beam1"
+      }
+    },
+    "lead_point": {
+      "family": "lead",
+      "config": {
+        "kind": "first",
+        "cut": 5.0,
+        "limit": -3.0,
+        "base": "beam1"
+      }
+    },
+    "small_buffer": {
+      "family": "base",
+      "config": {
+        "name": "beam2"
+      }
+    },
+    "small_strict": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 7.0,
+        "limit": 7.0,
+        "base": "beam2"
+      }
+    },
+    "small_near": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 4.0,
+        "limit": 5.0,
+        "base": "beam1"
+      }
+    },
+    "small_half": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 3.0,
+        "limit": 3.0,
+        "base": "beam1"
+      }
+    },
+    "small_point": {
+      "family": "small",
+      "config": {
+        "kind": "small",
+        "cut": 2.0,
+        "limit": 3.0,
+        "base": "beam1"
+      }
+    }
+  }
+]

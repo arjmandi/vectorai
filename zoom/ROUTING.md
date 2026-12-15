@@ -1,0 +1,7 @@
+# Can we keep off-list evidence without forcing an inside decision?
+
+The guard in [GUARD.md](GUARD.md) restores all 51 off-list successes on HotpotQA validation but erases the entire net gain of 12. Among the 540 questions where the earlier rule deferred, the full search returned an in-list pair and the new local scorer accepted, the latter was right seven more times. This diagnosis already uses validation labels. Treat every result here as exploratory.
+
+When the earlier filter A rejects, run width two. Intervene only when that fallback itself leaves the four proposals. Otherwise use the answer from B, including its own width-one fallback when necessary. The first beam's completed scores are a subset of width two. This keeps every success of A outside the proposals while transferring many within them back to B. Compare with asking width two *only* on direct failure by B and conditional choice of width one or width two. Measure costs with and without reuse of identical inputs. Also test a cheaper sufficient guard that treats an unproved acceptance of A as a rejection. The strength of the certificate at each stage and the price of being conservative are separate variables.
+
+No tuning of the proposal generator, either score or their thresholds. Counts, rates, paired changes and off-list successes will be shown beside ordinary one- and two-reader gates. Analyze how much work is irreducible for exact preservation given adversarial unknown logits. Any improvement in this exploratory comparison still needs an independent benchmark.

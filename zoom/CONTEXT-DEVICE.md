@@ -1,0 +1,13 @@
+# Can we accelerate the contextual writer itself?
+
+Replacing the book representation with static features reduced the address ceiling. Over the first 512 proposals on the known-title task, the cheaper selection retained 79.34% of complete evidence sets and the earlier system retained 84.03%. Conditional on enough address and word capacity, further failures accounted for 37.19 and 38.61 percentage points respectively. These are counts of overlapping challenges across the methods, not a causal decomposition of the gap.
+
+## Engineering experiment
+
+Keep the existing fitted contextual reader and its original inputs. Compile all three costly banks (BGE paragraphs, BGE short groups and ColBERT token interactions) on the same Apple Silicon device as the cross-encoder. Reuse a single tokenizer cache across methods but charge it to every arm consuming it. Preserve all word limits and return the actual text for every view. Compare device encoders to the public CPU implementations in seven configurations including punctuation and query expansion. The first CPU exercise retained every tested length. On the device require average cosine at least 0.999 and worst cosine at least 0.92 for every configuration. If 16-bit fails, examine the cause and use 32-bit on the affected network after checking it. Report any such change.
+
+Run at the same original 32-request blocks. Recompute the entire book, including index serialization and reopen. Charge one shared front end to all alternatives. Include the 400M model at 32, released 32M at 32, initial ranking, adapted prior without review, adapted 32M at 8, 24, 48, 96 and the three previously selected adaptive ratios. Measure all actual purchases. Randomize method order within block. Primary comparison uses adapted 96 vs 400M as in the earlier deployment. The separate adaptive question compares half against the best fixed point mixture on observed service times. Reuse the earlier table analysis and paired 10,000 title draws. Report same-device quality, warm time, preparation, time to recover the extra preparation, any disagreement against prior outputs, and the same exact subgroup denominators.
+
+## Criteria
+
+A convincing repeated-reading result must beat the strong reference by at least 4x at a one-point tolerance on both complete and partial recovery. A stronger cold result would also maintain that factor including indexing. Record the cheapest competitive alternative, the mixture at the same warm cost and the interval for both quality measures. A cross-device accuracy change of less than one point alone cannot establish that the outputs are identical. These titles have already informed the design. This exercise examines implementation and cost sensitivity.

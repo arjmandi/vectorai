@@ -1,0 +1,17 @@
+# Freeze the word-limited certificate comparisons
+
+This implements the [admissions idea](ADMISSIONS.md). Only the eight validation books' outcome-free hypothetical response tables have been prepared. Reused evaluation titles informed the purpose and the budget, as disclosed earlier. No change to prior models, references, eligibility or fees.
+
+## Outcomes and controls
+
+For each of 32 addresses keep a deterministic table of ten possible membership logits. Include the two local models, the teacher evaluated at the mean context and over 16 scrambled digital points, a 50% mixture of discrimination with either version and a 50% mixture of Bayes with integrated teacher. Use the fixed fitting-title medians and the observed predictive channel to weight the ten bins. Tail addresses share the corresponding unreviewed features. A hypothetical intervention fixes a single score and recomputes its six relative features against hypothetical other replies. It receives no real contextual scores, even when some have been purchased. This ensures that the object being certified remains fixed.
+
+Limit each response in logit units around the logit of the predictive mean probability. Use radii 0, 0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 3 and unbounded. Divide by a temperature of 0.5, 0.75, 1, 1.25 or 1.5 and subtract the earlier log waiting price at scale 1,024 to get priority. Uncertainty endpoints are computed from the actual finite set. Do not mask an extreme reply because it has low predicted probability.
+
+Use original mixed priority index for deterministic ties, and display chosen paragraphs in source order. The single-limit task uses 1,024. The progressive task repeatedly fills to 256, 512, 1,024 and 1,536, protecting earlier admissions. For an independent counterfactual, restart from scratch at each of those limits. Report average completion, fraction and the score completion plus half fraction. Choose based on 1,024 for the single and on the equal average of the four levels for the progressive task. Report the single 1,024 result inside the progression, even if packing from scratch fares better.
+
+## Decisions
+
+Choose independently for the single and progressive tasks using **only validation**. Keep the highest score overall, the best unbounded and zero-radius options, and an adaptive compromise. Among positive-radius settings within half a point on both completion and fraction of the highest scoring option minimize observed token purchases using the priority forecast from weighted mean logits and the minimum-cost certificate for its predicted displays. Break ties by score then configuration name. Include the lowest-token options at one and two points as sensitivity checks. Retain every radius of the compromise family. Look at the empirical frontier and the effect of replacing the stepwise purchase schedule by upper and lower envelopes, alternate quantiles and simpler acquisition. Compare the correct hindsight optimum in both tokens and number of purchases. It receives the outcomes for setting the proof obligations only. Never count that advantage as an available online rule.
+
+No tuning of priority formulas on test. Keep earlier full and quarter-budget forecasts as independent controls. Apply earlier unpriced rankings to the identical nested rule as a stronger control. A policy which retains exact passages for a changed model still has to justify that model's quality. Report revision of any test because of a code defect.

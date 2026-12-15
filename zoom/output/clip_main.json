@@ -1,0 +1,79 @@
+{
+  "all_0.005": {
+    "job": "credible",
+    "exit_at": -0.1,
+    "signal": "margin",
+    "threshold": 11,
+    "defer": "two-1.7"
+  },
+  "all_0.01": {
+    "job": "credible",
+    "exit_at": -0.2,
+    "signal": "mass",
+    "threshold": 9,
+    "defer": "two-1.5"
+  },
+  "all_0.015": {
+    "job": "credible",
+    "exit_at": -0.2,
+    "signal": "mass",
+    "threshold": 6,
+    "defer": "two-1.5"
+  },
+  "direct_0.01": {
+    "job": "none",
+    "exit_at": -0.4,
+    "signal": "raw",
+    "threshold": -100,
+    "defer": "two-1.7"
+  },
+  "direct_0.015": {
+    "job": "none",
+    "exit_at": -0.2,
+    "signal": "raw",
+    "threshold": -100,
+    "defer": "two-1.5"
+  },
+  "probe_0.005": {
+    "job": "credible",
+    "exit_at": 0.0,
+    "signal": "margin",
+    "threshold": 11,
+    "defer": "two-1.7"
+  },
+  "probe_0.01": {
+    "job": "credible",
+    "exit_at": 0.0,
+    "signal": "mass",
+    "threshold": 9,
+    "defer": "two-1.5"
+  },
+  "probe_0.015": {
+    "job": "credible",
+    "exit_at": 0.0,
+    "signal": "mass",
+    "threshold": 6,
+    "defer": "two-1.5"
+  },
+  "packed_0.005": {
+    "job": "pack128",
+    "exit_at": -0.1,
+    "signal": "mass",
+    "threshold": 11,
+    "defer": "two-1.7"
+  },
+  "packed_0.01": {
+    "job": "pack96",
+    "exit_at": -0.2,
+    "signal": "mass",
+    "threshold": 9,
+    "defer": "two-1.7"
+  },
+  "packed_0.015": {
+    "job": "pack96",
+    "exit_at": -0.2,
+    "signal": "margin",
+    "threshold": 9,
+    "defer": "dual-1.5"
+  }
+}

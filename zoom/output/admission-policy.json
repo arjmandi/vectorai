@@ -1,0 +1,78 @@
+{
+  "nested": {
+    "best": {
+      "model": "blend",
+      "radius": 100.0,
+      "temperature": 0.75,
+      "method": "blend@100/0.75"
+    },
+    "unbounded": {
+      "model": "blend",
+      "radius": 100.0,
+      "temperature": 0.75,
+      "method": "blend@100/0.75"
+    },
+    "none": {
+      "model": "local",
+      "radius": 0.0,
+      "temperature": 0.5,
+      "method": "local@0/0.5"
+    },
+    "primary": {
+      "model": "blend",
+      "radius": 0.75,
+      "temperature": 0.5,
+      "method": "blend@0.75/0.5"
+    },
+    "one": {
+      "model": "local",
+      "radius": 0.5,
+      "temperature": 0.75,
+      "method": "local@0.5/0.75"
+    },
+    "two": {
+      "model": "balanced",
+      "radius": 0.125,
+      "temperature": 1.0,
+      "method": "balanced@0.125/1"
+    }
+  },
+  "single": {
+    "best": {
+      "model": "blend",
+      "radius": 100.0,
+      "temperature": 1.0,
+      "method": "blend@100/1"
+    },
+    "unbounded": {
+      "model": "blend",
+      "radius": 100.0,
+      "temperature": 1.0,
+      "method": "blend@100/1"
+    },
+    "none": {
+      "model": "local",
+      "radius": 0.0,
+      "temperature": 0.75,
+      "method": "local@0/0.75"
+    },
+    "primary": {
+      "model": "blend",
+      "radius": 0.75,
+      "temperature": 0.5,
+      "method": "blend@0.75/0.5"
+    },
+    "one": {
+      "model": "blend",
+      "radius": 0.5,
+      "temperature": 1.0,
+      "method": "blend@0.5/1"
+    },
+    "two": {
+      "model": "local",
+      "radius": 0.125,
+      "temperature": 0.75,
+      "method": "local@0.125/0.75"
+    }
+  }
+}

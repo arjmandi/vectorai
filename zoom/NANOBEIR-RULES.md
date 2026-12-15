@@ -1,0 +1,14 @@
+# Transfer scoring commitments
+
+Supplement to [NANOBEIR.md](NANOBEIR.md). Locked before reading any qrels or assessing a ranking. The release includes 27 empty texts for FiQA and 344 for SCIDOCS, with no separate titles. Preserve them, use zero for empty static means and include them in denominators. Use each string exactly as released. No special treatment for self-matches, long questions or document lengths. The positional method has the same limit of the first 80 eligible distinct query stems as in the book reader, preserving all input for the other channels. State how often the limit binds.
+
+Use 512 initial candidates per method, then 512 positions per ranking in reciprocal rank fusion with equal weights, reciprocal of (60 + one-based rank) and zero for absent IDs. Independently search all documents for each raw channel. Order equal scores by ascending corpus row number, including a tie for the last place. Keep supplied BM25 order for that baseline. For trained books break final tree ties by corpus row after using the original stable 512-candidate proposal. Compare all six families with all six fits of the locked library weights. The primary positional target remains `combined_pairs` against `combined_direct` and `combined_distance` without fusion or reranking. All other contrasts are secondary.
+
+- `two` combines the local BM25 and full Bekko.
+- `three` combines those two and SSE.
+- `static` combines those three and Shimmer. Check adding each of `combined_direct`, `combined_distance`, `combined_pairs` separately and adding Potion instead as a fourth control.
+- `dense` combines local BM25 and instructed BGE.
+- `hybrid` combines the four static inputs with instructed BGE. Check adding each of the three static fits above, `together_direct`, `together_subsets` or plain BGE as a sixth channel. Never pick the best combination using the transfer results as a fresh confirmatory finding.
+- All systems return 100 results for grading. Rerank the first 32 of each of `static`, `static_pairs` and `hybrid` by the public Ettin 32M raw logit. Break ties by corpus row, append ranks 33 onward in unmodified order. Reuse shared query-document pair predictions only for analysis. Measure separate independent work where making a cost comparison. Report 4, 8, 16 and 32 positions and the unchanged order. No book fine-tuning in this control.
+
+Use 5,000 common random draws. For task resampling draw 13 whole tasks with replacement and equal weight. For conditional query resampling draw each task's own number of questions with replacement independently and average the 13 means, preserving equal task weight. For both, report ordinary 2.5/97.5 percentiles and 1.25/98.75 percentiles for the two primary contrasts. Also report the range after dropping any one task. Pooled scores weight questions equally. Treat the task bootstrap as a sensitivity check on 13 related datasets. Document solutions to data or runtime issues in the log.

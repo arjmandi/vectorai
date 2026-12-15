@@ -1,0 +1,12 @@
+# What if the baseline also uses sparsity?
+
+The first 32,768-address example took about 5 ms under adaptive quadrature and about 2.52 s under exact quadrature. That reflects a comparison with quadratic kernels on one sparse synthetic item. It is an invitation to improve the baseline. It is inadequate evidence for an application speedup.
+
+Here are two alternatives for one pair of titles with independently marked sentences conditional on at least one mark per title.
+
+* First keep only the best eight candidate addresses in each title for the ordering decision. Prove dominance. All other probabilities still affect the score. As a discrete algorithm, retain the exact distribution of the number of marks in each tail only up to a cutoff. Propagate omitted mass into an upper bound. Seek a size and order certificate. Compare several fixed cutoffs.
+* As a continuous algorithm, store the first few power sums of the remaining probabilities and a maximum. These bound the solution of a scalar differential equation for the tail. Combine its two-sided field bounds with a small positive reciprocal table. Open a larger representation only on a failed certificate. The small code need not recover any of the discarded addresses. Test both a full scan including selection and reuse when the law is already stored. Compare to direct marginal ranking with a plug-in size estimate and to the direct count recurrence. A direct, unevaluated distribution of tail counts and a differential equation should have to compete for the same job.
+
+Use independent seeded examples across lengths, sparse inclusion and dense inclusion, high/low inclusion mixtures, one near symmetry, wide/small gaps, and a held-out test on real question-conditioned laws. Vary order, cache size and read work. For large problems where brute force is infeasible, compare independent enclosures and label any unresolved output. Include failures, code and setup in cost accounts. Do not label a simulation as a measured result on long books. Timing excludes learned representation construction unless separately measured. No global performance claim depends on this experiment.
+
+For a real law use the most probable pair to give both methods the same two-title input. That choice is a diagnostic on a restricted posterior. The full four-component result in the main experiment remains separate. Apply inclusion probabilities derived from the training panels. Never use annotated sentences to build a law.

@@ -1,0 +1,7 @@
+# Can we guarantee that a reading list opens?
+
+The main plan delivered no first view on 58 of 1,953 requests at a shared budget of 256 words each. Giving everyone their first paragraph before subsequent paragraphs left three blank across two groups. We have seen these results.
+
+1. For the groups that cannot afford every preferred first paragraph, and only those groups, allow a lower-ranked opening from the same 64. Minimize the number of questions that have to change their first paragraph. Then find the smallest possible sum of rank penalties among solutions with that number of changes. Prove feasibility or report it. Put the substitute first and move the displaced earlier paragraphs back one place, preserving all other relationships. Keep the same gain attached to each paragraph as a simple forecast for this intervention. This last practical step is an approximation.
+2. Keep the same first-then-pooled ordering elsewhere. Charge actual words and require zero retractions and capacity violations. Report how many questions were rerouted and what happened to quality, including judgments that differ at more than one stage. Include a stricter 2,048-word cap.
+3. Examine an equal opportunity control with an unconditional first paragraph and no further sharing. Retain the old schedule and compare with fixed-depth or fixed-size mixtures over all 512 and the same shortlist. Include a ceiling-aware control using unrestricted future allocation of the reviewer, with additional cost reported separately.

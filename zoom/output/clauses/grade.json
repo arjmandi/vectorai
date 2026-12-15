@@ -1,0 +1,212 @@
+{
+  "checkpoints": {
+    "map": "4d654984159ec105add45fa679b5a8cfaa7ec3d98cac935fde1a02af7f20af71",
+    "mean": "4d654984159ec105add45fa679b5a8cfaa7ec3d98cac935fde1a02af7f20af71"
+  },
+  "comparators": [
+    "independent",
+    "independent_reverse"
+  ],
+  "epochs": {
+    "map": 10,
+    "mean": 10
+  },
+  "exits": {
+    "half": "peak_0_4",
+    "selected": "sign_1_3"
+  },
+  "joint_comparators": [
+    "separable",
+    "chain_reverse",
+    "independent_reverse"
+  ],
+  "lexical": {
+    "lexical.json.gz": "e7db479b0ea4ae5dfc9cabb0003a837c513b6f56573c0c5fe957e0b09fe2da76",
+    "lexical.npz": "4e362f476c55c322eb91e4990ade9bccd84b8aa5ad84be8e92e515ef7b110e55"
+  },
+  "menu": {
+    "average": {
+      "association": "net_2.0",
+      "calibration": "scale",
+      "decision": "split_45_60",
+      "digest": "c40c9ede24e9864718db2c808f7fef74689495852be5d3402df4c3db92309617",
+      "evidence": "raw",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "early": {
+      "association": "net_1.0",
+      "calibration": "scale",
+      "decision": "split_65_60",
+      "digest": "7308c447fae209bb8ad31f4154e2d4f06507f51827d3be0aee5423562ff675a9",
+      "evidence": "raw",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "external": {
+      "association": "2.0",
+      "calibration": "scale",
+      "decision": "split_60_60",
+      "digest": "0598d1b34510831a4199d44949465e696eca35d8fef15ea68a331eae6643c40f",
+      "evidence": "scale",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "lexical": {
+      "association": "4.0",
+      "calibration": "joint",
+      "decision": "split_45_60",
+      "digest": "c3c32e142536ebdb52994a5719c963462ea95c2f80de21a21e7d8122d00be7ef",
+      "evidence": "joint",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "mix_half": {
+      "association": "4.0",
+      "calibration": "joint",
+      "decision": "post",
+      "digest": "689d752a8738e9c959110593af63453d78651746d3208d5f277e4d999ce62a7a",
+      "evidence": "joint",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "mix_selected": {
+      "association": "4.0",
+      "calibration": "joint",
+      "decision": "post",
+      "digest": "40c51f3964ed82bcb554f60ead505fc85082577b45b5d23d8c12b16229b2ab47",
+      "evidence": "joint",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "rank": {
+      "association": "4.0",
+      "calibration": "joint",
+      "decision": "split_50_40",
+      "digest": "2fb1c00fc360ed737163930247dc4d0a6f5c54b7d97a34f16c45a6464cdb5c34",
+      "evidence": "joint",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "reverse": {
+      "association": "net_2.0",
+      "calibration": "scale",
+      "decision": "raw",
+      "digest": "b933cb163cc516f488339592af626d05d720579f9b3ed737680821cd459ca051",
+      "evidence": "scale",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "chain",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "chain",
+          "single": "independent_single"
+        }
+      }
+    },
+    "shared": {
+      "association": "4.0",
+      "calibration": "joint",
+      "decision": "split_50_40",
+      "digest": "2fb1c00fc360ed737163930247dc4d0a6f5c54b7d97a34f16c45a6464cdb5c34",
+      "evidence": "joint",
+      "view": {
+        "span": {
+          "direct": "independent",
+          "law": "dep_net_1.0",
+          "single": "independent_single"
+        },
+        "word": {
+          "direct": "independent_reverse",
+          "law": "dep_1.0",
+          "single": "independent_single"
+        }
+      }
+    }
+  },
+  "metrics": [
+    "map",
+    "p80",
+    "acc",
+    "c",
+    "e"
+  ],
+  "policy": "chain",
+  "primary": "shared",
+  "replicates": 5000,
+  "resample": "document",
+  "seed": 83
+}

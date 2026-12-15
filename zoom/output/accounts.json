@@ -1,0 +1,204 @@
+{
+  "anchor": {
+    "kind": "anchor",
+    "mix": 0.05,
+    "edge": 0.6,
+    "scale": 1.0
+  },
+  "free": {
+    "kind": "free",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.0
+  },
+  "front": {
+    "kind": "front"
+  },
+  "greedy": {
+    "kind": "greedy",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.0
+  },
+  "hierarchy": {
+    "kind": "hierarchy",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "independent": {
+    "kind": "independent",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "joint": {
+    "kind": "joint",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "lead": {
+    "kind": "lead"
+  },
+  "lock": {
+    "kind": "lock",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.0
+  },
+  "marginal": {
+    "kind": "hierarchy",
+    "link": "marginal",
+    "mix": 0.05,
+    "edge": 0.6,
+    "scale": 1.0
+  },
+  "no_link": {
+    "kind": "hierarchy",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "shuffle": {
+    "kind": "hierarchy",
+    "link": "shuffle",
+    "mix": 0.05,
+    "edge": 0.6,
+    "scale": 0.6
+  },
+  "single": {
+    "kind": "single",
+    "weight": 0.0,
+    "mix": 0.05,
+    "edge": 1.6,
+    "scale": 0.6
+  },
+  "single_shuffle": {
+    "kind": "single",
+    "weight": 0.0,
+    "mix": 0.05,
+    "edge": 1.6,
+    "scale": 0.6,
+    "link": "shuffle"
+  },
+  "single_marginal": {
+    "kind": "single",
+    "weight": 0.0,
+    "mix": 0.05,
+    "edge": 1.6,
+    "scale": 0.6,
+    "link": "marginal"
+  },
+  "single_none": {
+    "kind": "single",
+    "weight": 0.0,
+    "mix": 0.05,
+    "edge": 1.6,
+    "scale": 0.6,
+    "link": "none"
+  },
+  "hierarchy_shuffle": {
+    "kind": "hierarchy",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "link": "shuffle"
+  },
+  "hierarchy_marginal": {
+    "kind": "hierarchy",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "link": "marginal"
+  },
+  "hierarchy_none": {
+    "kind": "hierarchy",
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "link": "none"
+  },
+  "joint_shuffle": {
+    "kind": "joint",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "link": "shuffle"
+  },
+  "joint_marginal": {
+    "kind": "joint",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "link": "marginal"
+  },
+  "joint_none": {
+    "kind": "joint",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "link": "none"
+  },
+  "same_free": {
+    "kind": "free",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "same_greedy": {
+    "kind": "greedy",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "same_hierarchy": {
+    "kind": "hierarchy",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "same_independent": {
+    "kind": "independent",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "once": {
+    "kind": "joint",
+    "weight": 0.5,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6,
+    "limit": 1
+  },
+  "unweighted": {
+    "kind": "joint",
+    "weight": 1.0,
+    "mix": 0.05,
+    "edge": 0.0,
+    "scale": 1.6
+  },
+  "free_levels": {
+    "level0": {
+      "kind": "lock",
+      "mix": 0.05,
+      "edge": 0.0,
+      "scale": 0.6
+    },
+    "level1": {
+      "kind": "free",
+      "mix": 0.05,
+      "edge": 0.0,
+      "scale": 1.0
+    }
+  }
+}

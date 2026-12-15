@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Read four books locally, change how much source text is visible, and test the difference between solving a field and retrieving evidence.">
+  <title>Vectorai · The reading experiment</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="page mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 39" width="38" height="36" fill="none" stroke="currentColor" stroke-width="2.15" aria-hidden="true">
+        <path d="M1 7Q16 8 21 24Q27 8 41 7M1 13Q16 14 21 29Q27 14 41 13M1 19Q15 20 21 35Q27 20 41 19"/>
+      </svg>
+      <span>Vectorai</span>
+    </div>
+    <nav aria-label="Experiments">
+      <button data-tab="reader" aria-current="page">Passages</button>
+      <button data-tab="overview">Overview</button>
+      <button data-tab="field">Equation</button>
+      <button data-tab="evidence">Benchmarks</button>
+    </nav>
+    <span class="stamp">Study 03</span>
+  </div>
+</header>
+<main class="page">
+  <noscript>Enable JavaScript to use the local reader. No connection is required.</noscript>
+  <section id="reader" class="view">
+    <div class="heading">
+      <div>
+        <span class="eyebrow">01 &nbsp; / &nbsp; Semantic zoom</span>
+        <h1>How much context do you need?</h1>
+        <p>Find a passage, then expand the original wording around it.</p>
+      </div>
+      <label class="book-choice">Book<select class="book-list" aria-label="Book for passage search"></select></label>
+    </div>
+    <div class="workbench">
+      <aside class="controls">
+        <form id="lookup">
+          <label for="query">Search the book</label>
+          <div class="search">
+            <input id="query" type="search" value="wine tea" required maxlength="200" autocomplete="off" spellcheck="false">
+            <button type="submit" class="primary">Find</button>
+          </div>
+        </form>
+        <div id="examples" class="examples" aria-label="Example searches"></div>
+        <details id="match-list" open>
+          <summary>Chapter matches <span id="count"></span></summary>
+          <div id="matches" class="chapters"></div>
+          <div id="rank-note" class="note"></div>
+        </details>
+      </aside>
+      <article class="paper" id="reading">
+        <div id="missing" role="status" hidden>
+          <h2>No matching content words</h2>
+          <p>Try a character’s name, a place, or a distinctive spelling from the book. A keyword search can miss a paraphrase.</p>
+        </div>
+        <div id="located">
+          <div class="stripe">
+            <span id="work"></span><span id="author"></span>
+          </div>
+          <h2 id="chapter-title"></h2>
+          <div class="meter">
+            <div class="labelrow">
+              <label for="extent">Word limit</label>
+              <div class="amount"><input id="amount" type="number" min="1" value="39" aria-label="Exact word limit"><span id="total"></span></div>
+            </div>
+            <input type="range" id="extent" min="0" max="1000" value="500" aria-label="Word limit, logarithmic scale">
+            <div class="meter-actions">
+              <div class="presets" id="quick"></div>
+              <label class="check"><input id="whole" type="checkbox"> Complete blocks only</label>
+            </div>
+          </div>
+          <div class="stripe counts" aria-live="polite">
+            <span id="used"></span><span id="offset"></span>
+          </div>
+          <div id="passage" class="prose"></div>
+          <p id="edge" class="note"></p>
+          <div class="paper-actions">
+            <button id="expand" class="secondary">Next complete block</button>
+            <button id="copy" class="secondary">Copy excerpt</button>
+            <button data-go="field" class="text-btn">Inspect the field ↗</button>
+          </div>
+          <div class="legend"><span><i class="swatch fixed"></i>Anchor sentence</span><span><i class="swatch hit"></i>Search terms</span><span id="status" role="status"></span></div>
+        </div>
+      </article>
+    </div>
+    <details>
+      <summary>What the reader can and cannot tell you</summary>
+      <p>A model compiled a score for each chapter and an order for revealing its sentences. This reader rebuilds a word index from the book, groups known spellings and finds the strongest match. The exact quotation expands to the left or right, keeping earlier words visible for that query and chapter. The book stays on this device.</p>
+      <p>Complete blocks wait for a whole group of sentences. At other settings an excerpt can end inside a sentence. Opening a chapter shows the full context. A matching passage can still be irrelevant, and a short excerpt may omit an exception. Use the displayed character offsets to check the source.</p>
+      <p id="archive"></p>
+    </details>
+  </section>
+  <section id="overview" class="view" hidden>
+    <div class="heading">
+      <div>
+        <span class="eyebrow">02 &nbsp; / &nbsp; A change of focus</span>
+        <h1>From book to chapter</h1>
+        <p>Pin the sentences you have already seen as you move into a chapter.</p>
+      </div>
+      <label class="book-choice">Book<select class="book-list" aria-label="Book for overview"></select></label>
+    </div>
+    <div class="workbench">
+      <aside class="controls">
+        <label for="bcap">Book limit in words</label>
+        <div class="range-num"><input id="bcap" type="range" min="16" max="2048" step="16" value="512"><output for="bcap" id="bval">512</output></div>
+        <label for="ccap">Chapter limit in words</label>
+        <div class="range-num"><input id="ccap" type="range" min="16" max="512" step="8" value="64"><output for="ccap" id="cval">64</output></div>
+        <label class="check"><input id="protect" type="checkbox" checked> Reserve room in every chapter</label>
+        <p class="note">Reserving room can shorten the book view. Turn it off to see when keeping earlier text forces an overrun.</p>
+        <div class="rule"></div>
+        <label for="focus">Read a chapter</label>
+        <select id="focus"></select>
+        <div id="distribution" class="chapters" aria-label="Words per chapter in the book view"></div>
+      </aside>
+      <article class="paper">
+        <div class="stripe"><span>Source excerpts in reading order</span><span id="book-total"></span></div>
+        <h2 id="ov-title"></h2>
+        <div id="focus-counts" aria-live="polite"></div>
+        <p id="focus-note" class="note"></p>
+        <div id="highlights"></div>
+        <div class="paper-actions"><button class="secondary" id="return-book">All chapters</button><button class="secondary" id="busiest">Most represented chapter</button></div>
+      </article>
+    </div>
+    <details><summary>How to read the overview</summary><p>The overview selects whole groups from an offline order. It may show disjoint excerpts, marked separately. The chapter inherits its earlier selections from the book. When a chapter has too many inherited words to fit, the reader reports the overrun. Adjusting either budget with protection on changes the plan for both views.</p><p>The model was trained to predict useful fragments. This selection can be repetitive, incomplete or misleading. It demonstrates preservation of text and gives access to the original.</p></details>
+  </section>
+  <section id="field" class="view" hidden>
+    <div class="heading">
+      <div>
+        <span class="eyebrow">03 &nbsp; / &nbsp; The role of resolution</span>
+        <h1>What do more arrows recover?</h1>
+        <p>Watch a numerical solution approach a known curve for a real passage.</p>
+      </div>
+      <button data-go="reader" class="secondary">Change the search</button>
+    </div>
+    <div id="nopath" hidden><p>Choose a matching passage first.</p></div>
+    <div id="withpath" class="workbench">
+      <aside class="controls">
+        <div class="eyebrow" id="which-query"></div>
+        <h2 id="which-chapter"></h2>
+        <label for="block">Additional sentence group</label>
+        <select id="block"></select>
+        <div class="rule"></div>
+        <label for="mesh">Numerical steps</label>
+        <div class="presets" id="mesh">
+          <button data-n="4">4</button><button data-n="8">8</button><button data-n="16">16</button><button data-n="64">64</button><button data-n="256">256</button>
+        </div>
+        <label for="threshold">Reveal threshold</label>
+        <div class="range-num"><input id="threshold" type="range" min="0" max="1100" value="985"><output id="threshold-value" for="threshold"></output></div>
+        <p class="note">A group opens above this fraction of its final state.</p>
+        <div class="rule"></div>
+        <div class="math">dz/dt = u − z</div>
+        <p class="note">The group’s gain per word is <i>u</i>. Its state starts at zero. Time runs to 4. The solution is <i>u</i> × (1 − e<sup>−t</sup>).</p>
+      </aside>
+      <article class="paper">
+        <div class="stripe"><span id="field-cost"></span><span id="field-rate"></span></div>
+        <div id="chart" role="img" aria-label="Slope field for the selected group, numerical Euler steps and exact solution"></div>
+        <div class="legend"><span><i class="line analytic"></i>Exact solution</span><span><i class="line numeric"></i>Euler steps</span><span><i class="line limit"></i>Threshold</span></div>
+        <div id="calculation" class="readouts" aria-live="polite"></div>
+        <div class="rule"></div>
+        <h3>Text at this boundary</h3>
+        <div id="group-text" class="prose small-prose"></div>
+        <p class="note" id="group-note"></p>
+      </article>
+    </div>
+    <details open><summary>Where the model stops and the solver starts</summary>
+      <p>The writer estimates sentence value. A search adds credit for matched terms and nearby context. On each side of the anchor, neighboring groups are merged until gain per word decreases. The next group with the highest rate is revealed first. Its rate becomes the target <i>u</i> in a scalar gradient flow with energy ½(<i>z</i> − <i>u</i>)².</p>
+      <p>This plot computes the arrows from that equation. Every group already has a stored or computed rate. Solving the equation more accurately can settle a threshold decision but cannot add a missing name or change the source. Directly reading the rates gives the same final order. The quote reader uses that shortcut.</p>
+    </details>
+  </section>
+  <section id="evidence" class="view" hidden>
+    <div class="heading">
+      <div>
+        <span class="eyebrow">04 &nbsp; / &nbsp; Empirical results</span>
+        <h1>What changes in a fair comparison?</h1>
+        <p>Compare the text a reader must inspect with the time a computer spends retrieving it.</p>
+      </div>
+    </div>
+    <div class="paper evidence-panel">
+      <span class="eyebrow">A &nbsp; / &nbsp; Reading cost</span>
+      <h2>All marked evidence in complete novels</h2>
+      <p>1,861 aligned questions across 19 held-out works. Every method stops before the next whole paragraph would exceed the word limit. Books count equally.</p>
+      <div id="word-caps" class="presets" aria-label="Word limit for narrative retrieval"></div>
+      <div id="novel-data"></div>
+      <p class="note" id="novel-note" aria-live="polite"></p>
+      <details><summary>What this test measures</summary><p>The source is a complete English edition. A question may require one to four paragraphs. “Any” credits finding at least one annotated passage, and “All” requires every one. Other plausible support receives no credit. The scoring benchmark uses NovelHopQA annotations. The length-aware policy was selected on eight separate validation works for a 1,024-word limit. Its competitors use the same word limit. This experiment measures evidence location, separate from writing an answer.</p><p>The 19-work panel excludes one label that failed edition checks and requires complete source alignment. Broader denominators and duplicate-work checks are reported separately. These trained systems are different from the small lexical search available in the Passages tab.</p></details>
+    </div>
+    <div class="paper evidence-panel">
+      <span class="eyebrow">B &nbsp; / &nbsp; Repeated inference</span>
+      <h2>Ten thousand different questions</h2>
+      <p>The same 2,067-paragraph SQuAD collection, measured on Apple Silicon. Time includes writing and loading. Answer F1 measures token overlap. Source accuracy requires the correct paragraph.</p>
+      <label for="rival">Compare the adaptive policy with</label>
+      <select id="rival"></select>
+      <div id="qa-data"></div>
+      <p id="qa-note" class="note" aria-live="polite"></p>
+      <details><summary>How to interpret these timings</summary><p>The machine ran the original search and reader for each question. Training and initial downloads are excluded. Results apply to this collection and hardware. A direct confidence exit can use the same location features. The interval quantifies timing variation across paired request blocks within this run. It does not estimate speed on a different device.</p></details>
+    </div>
+    <div class="paper evidence-panel">
+      <span class="eyebrow">C &nbsp; / &nbsp; A decision under uncertainty</span>
+      <h2>Can two safe views disagree?</h2>
+      <p>Three passages have unknown model weights. A safe selection may lose at most 43.75% of the total mass compared with the best same-size selection after all weights are known. Check a passage to reveal its weight.</p>
+      <div id="checks" class="checks"></div>
+      <div class="readouts" id="gate" aria-live="polite"></div>
+      <p id="explanation" class="note"></p>
+      <button class="secondary" id="restore">Hide all three weights</button>
+      <details><summary>Why a single order matters</summary><p>Each possible view is tested against every combination of upper and lower bounds. At the start, C must come first for a safe one-passage view, but only A and B make a safe two-passage view. Revealing a score can resolve the conflict. This constructed example tests a mathematical guarantee about model weights. It says nothing about whether a particular passage is true.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="page">
+  <div>Vectorai &nbsp; / &nbsp; Research edition · December 2026</div>
+  <details>
+    <summary>Texts, data and methods</summary>
+    <p>Original narrative text from the Standard Ebooks source editions. The archive uses normalized chapter text. It omits the surrounding publication matter. No model invents or modifies the words shown in the Passages and Overview tabs.</p>
+    <div id="sources"></div>
+    <p><a href="https://aclanthology.org/2025.emnlp-main.1328/">NovelHopQA</a> · <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD</a> · <a href="https://gutenberg.pglaf.org/">Project Gutenberg mirror</a></p>
+    <p>Reader calculations use the text, segmentation, alias groups, chapter scales and reveal orders packaged here. The project includes Python reproduction commands, uncertainty estimates, exact limitations, source manifests and full numerical results. The example searches are illustrations. Nothing is sent to a server when you read or search.</p>
+  </details>
+</footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Can we identify a missing partner?
+
+[The transfer test](evidence/TRANSFER-ZOOM.md) on MultiRC found an unwelcome exchange. A flexible display completed more questions while losing first hits. A question typically needs two sentences. Treating every sentence independently assigns some mass to empty evidence and singleton answers. Conditioning on at least two may help on its own. A stronger claim is that there is information in the **identity of a partner**, beyond the probability of every sentence and the number of sources needed. Test those separately.
+
+This is a follow-up on known outcomes. Never fit a model or select a threshold on the 83 test documents. We have previously measured those documents. Neither the new estimates nor intervals on this panel are independent confirmation. Keep questions alone, no answer choices, the same source boundaries, original fixed budgets, unmodified charges and all the earlier competitors. A missing first sentence hurts even when it cannot complete the answer.
+
+## A learned equation over evidence sets
+
+For each question, estimate the distribution over two, three or four source sentences. Pool larger counts into four for fitting and report exceptions to support. Predict which sentence a human would nominate as a randomly chosen partner of a first sentence. Learn using ordered pairs from training only, giving every possible true first sentence equal weight within a question. Get the underlying membership scores by five-fold cross-fitting at document level. Use the resulting predictor with the original test-time ensemble of lexical, BGE and MiniLM features. When many sentences have already been proposed, average their partner forecasts, remove repetitions and renormalize. This extrapolation to later steps is a testable modeling assumption.
+
+Condition on a proposed count $r$. A unit-rate continuous-time chain at set $A$ adds item $i$ with transition weight $R_i(A)$, stopping when $|A|=r$. Its probabilities evolve by
+$$
+p'_A=\sum_{i\in A}p_{A\setminus i}R_i(A\setminus i)-\mathbf{1}_{|A|<r}p_A .
+$$
+Start with unit mass on the empty set. All paths into a state of size $j$ have made exactly $j$ jumps. Their common time factor comes from a Poisson clock. Therefore a forward recursion on subsets gives the eventual distribution exactly up to arithmetic. Increasing solver precision at a fixed horizon is distinct from letting the clock run longer. Both differ from permitting another sentence on screen. Compare the exact recursion with simulated integration and isolate those errors. Do not equate exact propagation of estimated rates with correct human evidence.
+
+## Remove precisely the interaction we want to measure
+
+For each $r$ separately, use the learned process to compute the marginal probability that sentence $i$ occurs. Construct the highest entropy law with the same count and inclusion probabilities, using additive sentence logits. This control uses the learned partner model and the same count forecast. Its only missing information is higher-order association conditional on count. Verify marginal equality numerically. Test probability assigned to the true evidence set separately from performance under actual word budgets. Add a simpler conditional product of the original marginal odds, plus the same count forecast, and independent Bernoulli controls. A two-source posterior can improve log score without changing the displayed text.
+
+For any allowed source subset, sum the posterior mass of requirements contained in that subset to get completion probability. Sum the mass of requirements missing it entirely to obtain one minus first-hit probability. Use the subset zeta transform twice. For long documents a display menu may have to work on a restricted alphabet of sentences. Sum the probability of omitted supports correctly in both calculations and measure exactly how many references are representable. Price the first screen by completion plus a nonnegative bonus for first hit. Protect a fraction of the probability of a hit under the fixed display. Later levels pay for completion and may only append sentences. Use only the original document's realized fixed words at every level, with the original four-times individual maximum.

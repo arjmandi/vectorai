@@ -1,0 +1,7 @@
+# Verify the perturbed reading service
+
+[Robustness comparison](ALTER.md) · [Service definition](FLOWS-SERVE.md) · [Original grading](PREDICATES-ANSWERS.md)
+
+The operating implementation of multiple-value readout is `fixed` from the stored sets experiment. It can reuse a previously aligned quote when the requested property only needs one value. We disable the computation-saving screen, so even these locations receive a fresh full assessment. The readout still keeps the known quotation in those cases. The benchmark comparison of `sets` with `single` permits replacement. Its April score can differ slightly. The replay check will use `fixed` as the exact reference with the same contract. The first four clean runs finished and the adversarial one has started, with no new grade computed.
+
+The scoring sensitivity with outdated aliases computes the standard April v1.1 answer score on the altered question for illustration only. The literal answer follows the [authors' script](https://github.com/Alab-NII/multi-hop-analysis/blob/5831c482efc72e6c543946a2ff8956eddc3a29ed/official_evaluation.py). Check all sixteen script columns against a second implementation. Only its text answer columns are meaningful after an altered question. Other raw outputs are retained for auditing. For changed contexts, check both equality of support sentence strings up to whitespace and exact expansion at every emitted address. Integrated evidence accuracy can still be lower due to alternative segmentations and repeated source passages.

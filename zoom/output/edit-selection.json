@@ -1,0 +1,241 @@
+{
+  "state": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "raw": {
+    "name": "difference.endpoints",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "field": {
+    "name": "difference.weighted",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "direct": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false,
+    "add": "difference.endpoints",
+    "mix": 0.25
+  },
+  "projection": {
+    "name": "ensemble",
+    "weights": [
+      0.8,
+      1.0,
+      1.0
+    ],
+    "free": false,
+    "add": "difference.weighted",
+    "mix": 0.75
+  },
+  "selected": {
+    "name": "ensemble",
+    "weights": [
+      0.8,
+      1.0,
+      1.0
+    ],
+    "free": false,
+    "add": "difference.weighted",
+    "mix": 0.75
+  },
+  "state_free": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": true
+  },
+  "raw_free": {
+    "name": "difference.endpoints",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": true
+  },
+  "field_free": {
+    "name": "difference.weighted",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": true
+  },
+  "direct_free": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": true,
+    "add": "difference.endpoints",
+    "mix": 0.25
+  },
+  "projection_free": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": true,
+    "add": "difference.weighted",
+    "mix": 0.25
+  },
+  "selected_free": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": true,
+    "add": "difference.weighted",
+    "mix": 0.25
+  },
+  "matched_endpoints": {
+    "name": "difference.endpoints",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "matched_average": {
+    "name": "difference.average",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "matched_similar_avg": {
+    "name": "difference.similar_avg",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "matched_one": {
+    "name": "difference.one",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "matched_limit": {
+    "name": "difference.limit",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "matched_weighted": {
+    "name": "difference.weighted",
+    "weights": [
+      1.45,
+      1.15,
+      1.55
+    ],
+    "free": false
+  },
+  "fixed_absolute": {
+    "name": "absolute",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "fixed_relative": {
+    "name": "relative",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "fixed_center": {
+    "name": "center",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "fixed_ranking": {
+    "name": "ranking",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "fixed_ensemble": {
+    "name": "ensemble",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "fixed_word": {
+    "name": "word",
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "free": false
+  },
+  "same_free": {
+    "name": "ensemble",
+    "weights": [
+      0.8,
+      1.0,
+      1.0
+    ],
+    "free": true,
+    "add": "difference.weighted",
+    "mix": 0.75
+  }
+}

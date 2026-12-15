@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Vectorai · One sentence, 25 questions</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><nav aria-label="On this page">
+  <strong>VECTORAI</strong><span>READING LAB</span>
+  <a href="#view">Answer</a><a href="#field">Field</a><a href="#limits">Limits</a>
+</nav></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">01 / Write once</p>
+  <h1>One sentence, 25 questions</h1>
+  <p>Give the model a subject and an English sentence. It looks for 25 kinds of facts in one reading. Then switch questions, inspect the quotations and check what changes as you zoom.</p>
+</section>
+<section class="sheet">
+  <form id="reader" novalidate>
+    <div class="columns">
+      <label>Subject or title<input type="text" id="subject" maxlength="180" required autocomplete="off"></label>
+      <label>Try a fictional example<select id="sample"></select></label>
+    </div>
+    <label>Source sentence<textarea id="source" rows="3" maxlength="2800" required autocomplete="off" spellcheck="false"></textarea></label>
+    <div class="actions">
+      <button id="submit" type="submit">Read sentence</button>
+      <span class="muted" id="work" role="status">Loading the local model…</span>
+    </div>
+    <div id="warning" role="alert" hidden></div>
+  </form>
+  <noscript>Enable JavaScript to run the local model. No data are sent anywhere.</noscript>
+</section>
+<div id="active" hidden>
+<section id="view">
+  <div class="split-title">
+    <div><p class="eyebrow">02 / Ask</p><h2 id="question">Which fact?</h2></div>
+    <label>Property<select id="role"></select></label>
+  </div>
+  <div class="sheet answer">
+    <div class="kicker" id="prediction">Model prediction</div>
+    <div id="answer" aria-live="polite"></div>
+    <div id="confidence"></div>
+    <div id="quote-warning" hidden></div>
+    <hr>
+    <div class="kicker">In the original sentence</div>
+    <div id="origin" dir="auto"></div>
+    <div class="legend"><span><i class="selected"></i>Quoted now</span><span id="keepkey"><i class="context"></i>Earlier context</span></div>
+    <div id="positions"></div>
+  </div>
+  <details id="inventory">
+    <summary id="all-count">All predictions</summary>
+    <p>Click a property to inspect it. Empty entries are refusals. Each answer comes from the same reading of the sentence.</p>
+    <div id="all"></div>
+  </details>
+</section>
+<section id="field">
+  <p class="eyebrow">03 / Change the view</p>
+  <h2>When does a phrase appear?</h2>
+  <p class="intro">The model gives every token a score for opening a quote and one for closing it. A higher price per quote favors fewer phrases. Lowering it can split a phrase in two.</p>
+  <div class="sheet">
+    <div class="split-title">
+      <label for="price">Price per quote <output id="price-value"></output></label>
+      <button type="button" class="link" id="use-standard">Use calibrated answer</button>
+    </div>
+    <input id="price" type="range" min="0" max="640" step="1" value="320" aria-describedby="fee-caption">
+    <div class="scaleline"><span id="high">Fewer</span><span id="low">More</span></div>
+    <div class="actions advance">
+      <button type="button" id="previous" class="secondary">One fewer level</button>
+      <button type="button" id="next" class="secondary">One more level</button>
+      <button type="button" id="free" class="link">Set price to zero</button>
+    </div>
+    <p id="fee-caption" class="muted"></p>
+    <label class="flag"><input type="checkbox" id="protect" checked> Keep earlier words visible as context</label>
+    <div class="kicker gap">Current quotations with context retained when selected</div>
+    <div id="excerpt" dir="auto" aria-live="polite"></div>
+    <div id="retained" class="muted"></div>
+    <hr>
+    <div class="kicker">First appearance as price falls</div>
+    <p class="muted">Each cell is one token. A solid underline marks a current quotation. Select a token to inspect its two thresholds.</p>
+    <div id="tape" role="group" aria-label="Select a token"></div>
+    <div id="numbers"></div>
+    <div id="verified"></div>
+  </div>
+</section>
+<section>
+  <p class="eyebrow">04 / Change numerical precision</p>
+  <h2>Does a finer field fix the answer?</h2>
+  <p class="intro">Run the same trained network with a different number of implicit steps per token. This recomputes the scores for every property. The view above uses the selected resolution.</p>
+  <div class="sheet">
+    <label for="steps">Solver <output id="steps-value"></output></label>
+    <input id="steps" type="range" min="0" max="8" value="8" step="1">
+    <div class="scaleline"><span>1 step</span><span>Analytic solution</span></div>
+    <div id="delta"></div>
+    <div class="comparison">
+      <div><div class="kicker">Selected solver</div><div id="numeric"></div></div>
+      <div><div class="kicker">Analytic solution</div><div id="exact"></div></div>
+    </div>
+    <p class="muted">The comparison uses the calibrated decision at both resolutions, independent of the price experiment above. Matching an exact computation does not guarantee a true statement.</p>
+  </div>
+</section>
+</div>
+<section id="limits">
+  <h2>What this can establish</h2>
+  <p>This small model proposes literal spans from one sentence. It can miss information, split a name, or select a person even when the sentence says they did <em>not</em> do something. Read the source before relying on a prediction. A blank answer does not prove a fact is missing.</p>
+  <details>
+    <summary>What the differential equation does</summary>
+    <p>In each of four layers the model predicts a local target <em>v</em> and a positive rate <em>r</em>. The state follows <em>dz/dt = r(v − z)</em> over one unit of time. Half the coordinates run forward and the other half backward. An analytic step retains <em>exp(−r)</em> of the prior state. With <em>m</em> implicit steps it retains <em>(1 + r/m)<sup>−m</sup></em>.</p>
+    <p>For each property a final linear map gives two boundary scores per token relative to an empty answer. The program finds nonoverlapping quotes maximizing the sum of opening and closing scores minus a price per quote. A stack computes all boundary thresholds in one pass. Each new price selects every boundary strictly above it.</p>
+    <p>The calibrated decision first compares the best span with a refusal threshold learned on a separate selection split. If accepted, it uses the zero-price solution or the best single span if that solution is empty. The slider instead tests a single common price. Negative prices can reward arbitrary fragments.</p>
+    <p>A second stack records when each token first appears. It lets us keep earlier words even when a later optimum drops them. These words are context. They carry no new claim from the model.</p>
+  </details>
+  <details>
+    <summary>Local model, scope and credits</summary>
+    <p>The writer runs on this device. The page makes no network requests and saves no input. This English demonstration supports up to 40 subject tokens and 509 subject and source tokens together. A token can be a part of a word. Normalization of unusual Unicode and numerical rounding can differ from the research implementation.</p>
+    <p>Vectorai fitted this four-layer writer on the fixed-property split of the relation extraction study using examples from Levy and colleagues. The word table is a learned projection of normalized weights from cross-encoder/ms-marco-MiniLM-L-6-v2, revision 233902d25c440f23af6f7d6e94d2946bac0bee0a. The tokenizer vocabulary is from the same project. These components are covered by the Apache License, version 2.0.</p>
+    <pre>%NOTICE%</pre>
+  </details>
+</section>
+</main>
+<footer>VECTORAI <span>Quotation experiment</span></footer>
+<script id="weights" type="application/json">%MODEL%</script>
+<script>/*CORE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

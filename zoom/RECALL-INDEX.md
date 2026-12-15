@@ -1,0 +1,3 @@
+# Correct a display count before scoring
+
+The [initial grade script](history/recall_grade.py.txt) stopped while assembling the first sensitivity group. A quotation index is an unsigned byte. For the single quotation at slot 1, looking for the competing set at slot 0 by subtracting two gave 255. The check was unnecessary for a single quote. Only nonempty even slots represent sets. Check that condition before the two lookups. The [predictions](RECALL-PREDICTIONS.sha256), models, thresholds and all primary decisions were written before this correction. No score was read or written on the first attempt.

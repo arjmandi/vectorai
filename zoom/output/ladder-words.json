@@ -1,0 +1,542 @@
+{
+  "choices": {
+    "strict": "attention-tuned-plan",
+    "free": "pool-tuned-free",
+    "direct": "attention-tuned-plan",
+    "flow": "flow-tuned-plan",
+    "cheap": "soft-tuned-ascend",
+    "planned": "attention-tuned-plan",
+    "common": "scramble-common-plan",
+    "by_short": "rich_hard-tuned-ascend",
+    "by_medium": "rich_hard-tuned-center",
+    "by_long": "attention-tuned-descend"
+  },
+  "settings": {
+    "common": {
+      "aims": [
+        {
+          "runs": 2,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 6,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 185,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "soft": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "hard": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "shap": {
+      "aims": [
+        {
+          "runs": 2,
+          "least": 5,
+          "target": 9,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "near": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "rich": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "context": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "attention": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 8,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "effect": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "rich_hard": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "rich_shap": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "rich_near": {
+      "aims": [
+        {
+          "runs": 2,
+          "least": 5,
+          "target": 9,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "pool": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "flow": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    },
+    "scramble": {
+      "aims": [
+        {
+          "runs": 1,
+          "least": 5,
+          "target": 20,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 112,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        },
+        {
+          "runs": 10,
+          "least": 5,
+          "target": 90,
+          "fee": 0.05,
+          "mention": 0.03,
+          "pair": 0.25,
+          "focus": 0.5,
+          "copy": false
+        }
+      ],
+      "future": 0.0
+    }
+  },
+  "candidates": 140
+}

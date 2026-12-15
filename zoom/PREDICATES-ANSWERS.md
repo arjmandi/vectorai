@@ -1,0 +1,22 @@
+# Can we turn the retrieved evidence into words?
+
+[Main hypothesis](PREDICATES.md) · [What the original reader returned](evidence/TWOWIKI.md) · [Authors' evaluator](https://github.com/Alab-NII/2wikimultihop/blob/main/2wikimultihop_evaluate_v1.1.py)
+
+Support addresses are only part of the task. Extend the new experiment to return an answer and the triples used to form it. This is exploratory. The earlier evaluation exposed the development questions, some labeled examples and the support scores for different approaches. We have also seen the training question patterns, public paper and grading rules. Freeze choices on training partitions before computing the new development grades. The first epoch of the new writer is still running. All other pre-existing study endpoints stand.
+
+## A source, an assertion and an operation
+
+Given a predicted article and role, use the writer's distribution over valid spans in the article. The best sentence, the best phrase, the most likely value after grouping different spellings and the most likely result after comparing two values need not agree. Compare the simpler alternatives directly. Try the role-specific field on its own and in conjunction with an earlier observation from a training source when the title, visible stream and role are compatible. Record whether the entire result can actually be expanded to the quote, its containing sentence and the set of linked sentences supplied to the reader. A phrase from a different sentence than the support decision is a consistency failure even if its answer is right.
+
+Infer an operation from the question. It can return a phrase, compare two normalized values, compare dates and select a title, or compare the number of values. When the input asks about two linked articles, estimate the direction of their links. Use the supplied articles in a single release, shared writer parameters, a finite grammar and training-extracted tables. No web lookup, outside knowledge graph, other-edition development data, question IDs, benchmark label, official alias table or test answer at prediction time. If the operation is unknown, record that failure. Never silently omit a question.
+
+## Evaluation
+
+- Use every question of April public development as primary. The older edition is a separate sensitivity check. Keep support exact match (EM), F1, and title EM. Report answer EM and token F1, evidence triple set scores, and joint grades under the authors' version 1.1 convention. Test the scoring code independently. Also report answer scores without extra aliases and triple results with one-to-one matching. The official evaluator checks whether each distinct prediction has *some* reference that accepts it. It can count multiple aliases against a single reference. A large alias list can contain a wrong entry. No stage is allowed to exploit this in prediction.
+- Report the families of questions separately after grading, including literal answers versus comparisons. Where the article actually contains the answer, check exact source positions. Include hard cases, later sentences, known training evidence and previously unseen articles. Use paired differences with resampling by components linked through marked titles. The 95% / 98% targets concern supporting addresses. A score on a public split cannot be ranked as a blind test submission.
+- [Beam Retrieval, Table 5](https://aclanthology.org/2024.naacl-long.96.pdf#page=8) reports 88.47 answer exact and 90.87 answer F1 on the private 2Wiki test. Treat these as landmarks only. The public release of saved predictions allows a direct check on article retrieval, not answer quality or latency.
+- Report the cost and status of the information available before each request. Neural work is not free just because it happened before the question. Compare conditional and repeated use, full precomputation, direct reading, a cache for previous fields, and a policy allowed to purchase a new reading. Pay for initial construction, memory and any reuse. Separate measured time, counted operations and analytical limits.
+
+## Scope of a positive result
+
+This is a constrained language of relations induced from a templated dataset. It provides a small example of many questions acting on a reusable function of a text. It cannot certify unrestricted prose, a book-wide summary, the truth of a biographical assertion, or a gain from drawing more arrows. Only a controlled comparison with the same coefficients and the same inputs can attribute a gain to a solver.

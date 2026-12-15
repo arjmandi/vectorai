@@ -1,0 +1,7 @@
+# Training and initialization of the shorter verifier
+
+The untrained compatibility check compared 160 training observations to full runs and 288 others for the ordering of candidate copies. The best common output criterion at six layers was the first layer of each pair. The minimum local error path had worse terminal loss. Keep that failure visible and freeze the choices from [the initialization](output/shortcut-paths.json).
+
+Use four epochs, 32 examples per update, AdamW, initial peak step size 0.00006, global norm clipping to one, warm-up over 5% of updates and a shared decline to 15% of peak. Start from exactly the same six-layer subset, with a matched seed and sample order. Compare endpoint distillation, integrated competition, hidden trajectory plus endpoint, and the same trajectory plus competition. Optimize all trained parameters in float32. Keep embeddings fixed. Selection uses question-level decisions from the real training-side `check` ordering, priced at 128. Prefer F1 plus one quarter of source hit, then the earliest milestone. Reports separate the substantial time to train these shared models from the incremental cost of each new index.
+
+If the four-way six-layer comparison selects a single rule, transfer that rule to four and eight layers. Include ordinary endpoint distillation as the common training control. If they agree, choose the best integrated competitor as well. If a candidate clearly fails to converge, keep its results and describe any separate new experiment. No final test labels influence these choices.

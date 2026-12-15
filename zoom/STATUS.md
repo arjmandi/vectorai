@@ -1,0 +1,443 @@
+# Vectorai research results and open questions
+
+[Read the research checkpoint](DECISION.md) · [Five design questions](DESIGN.md) · Updated 15 December 2026
+
+**The useful discovery is where to spend the next read.** On familiar questions a small model can select enough evidence to approach a much more expensive reader. Compiling a book also makes changing an existing view extremely cheap. A separate, much harder problem is deciding what the book must retain for a question that has never been asked. We have no general result that an AI-generated picture of a vector field preserves this information or beats a direct computation.
+
+[Try the reader offline](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Study guide](README.md) · [Criteria set before testing](PROTOCOL.md) · [Scientific comparisons](RESEARCH.md) · [Proofs](THEORY.md)
+
+## What we built
+
+1. **A book memory.** Keep reversible text and source coordinates. Learn where evidence might be, how items relate and when each should enter a view. The [four-book demonstration](output/Vectorai-Zoom.html) lets you locate the exchange about wine in *Alice* and expand a short answer into its surrounding context. This changes a view of stored information. Different questions can still require different model work.
+2. **An equation with a reading interpretation.** In one version each word and link has a predicted credit rate for the reader's current purpose. Integrate the rates and assign release times under word and dependency constraints. In another version, estimates of which passage could change an answer determine where to spend more computation. We tested [actual attention features](README.md#1--what-is-actually-encoded), learned fields, analytic solutions, and direct controls given the same inputs.
+3. **A way to challenge the output.** Ask what exhaustive scoring would select, what independent references say and what the service actually costs. A proof of agreement with the expensive model covers only the first question. The [audit](WITNESS.md) samples a fixed queue of questions, finishes those sampled and uses their results to decide how far the rest should be read.
+
+## Did the equation retain what distinguished one book from another?
+
+In the [new attention experiment](evidence/TANGENTS.md) we applied the same 847 question-token queries to both *Alice* and *Oz*. At 399,360 bytes per book, using the rate of change of the attention response to learn the keys reduced ordinary relative error from 7.30% to **6.64%**. The error in the **difference between books** fell from 11.82% to **10.94%**. At twice the query strength, the two improvements were 18.83% to 17.00% and 23.07% to 21.34%. All four adjusted intervals favored derivative training. Both models support direct evaluation after training.
+
+There is also a [finite exact result](THEORY.md#407-a-finite-set-of-observations-can-be-matched-exactly). Given a list of queries, at most four weighted entries per query suffice to retain the response, normalization and both strength derivatives in exact arithmetic. We did this for 32 probes per head. The price was **30.28% error on unseen ordinary questions**, measured on the response. A larger grid cannot repair that gap. The storage comparison covers one virtual attention layer. It does not imply the same reduction for a novel or its words.
+
+## Did the derivative result survive a stronger control?
+
+[On four new books](evidence/RAYS.md), at ordinary strength the derivative fit reduced attention response error from 7.14% to **5.62%**. At double strength it raised error from 13.42% to **14.45%**. The strong direct control spent its extra teacher reads on more directions. A single derivative variant scored 4.55% and 14.76% in the two regimes, meeting both numerical thresholds in a diagnostic comparison. We had chosen the other rule before seeing those results.
+
+We evaluated 492.4 billion combinations of head, question token, book position and strength. Choosing a title by normalized attention mass returned the same title for every question, even with full keys. That gave 77 correct out of 406. The nearest paragraph by hidden-state cosine identified the right title **390 times**. A good approximation of this particular mass cannot solve the title problem.
+
+## Can the equation return a source address?
+
+Yes. Give every passage a variable in the attention potential. The derivative with respect to that variable equals the passage's exact attention mass. On [four other novels](evidence/BEARINGS.md), ranking by the original last-layer mass found a marked passage in the first three on just **8 of 406 questions**. Comparing tokens through the same value projection on both sides found **322**. An earlier trained reranker found **368**. The first two share one encoder. The way the question addresses the memory changed.
+
+At eight passages the value-based rule recovered all required paragraphs on 34.48% of requests, versus 33.25% for a hidden-state maximum and 40.15% for the trained reranker. The first two were statistically hard to distinguish, and the amounts of text differed substantially. On the 105 hardest questions, the value rule recovered all four sources in eight passages **once**.
+
+## Can we discard the original token vectors?
+
+[Within 399,360 bytes per book](evidence/COMPASS.md) we retained 68.13% of the original top eight addresses on average. A single fitted vector per passage retained 20.97%, and a maximum plus a correction retained 55.30%. We wanted 80%. With the shared dictionary included once, the four records used **15.75 times less storage than the four V arrays**. This compares one retrieval operation. The original wording and query encoder are separate costs.
+
+There was a direct conflict between numerical and semantic quality. The selected fit reached 18.38% centered error, below our 20% target, and displayed all the marked sources in eight passages for 123 of 406 questions. A separate correction using the slope and average curvature had higher error at 28.79% yet completed **139** questions, versus **140** using the full V arrays. This motivated a test of the words people ask for.
+
+## How much did the missing words matter?
+
+We [gave every WordPiece eight different contexts](evidence/CARRIERS.md) in other books and adjusted the fit toward high-scoring passages. Matching only the dictionary at the new settings added 3.85 points of address retention. Together the changes brought the number of complete sets back to **139 of 406**. Compared with 140 on the original reader that is eight gains and nine losses. The new record had 23.32% centered error and kept 70.57% of the first eight addresses. Neither target was reached. It still found all four sources just once in 105 attempts.
+
+## Can lower precision keep more of what matters?
+
+The [size-aware fit](evidence/WIDTHS.md) chose four bits per coordinate, keeping 160 to 232 coordinates per paragraph in place of 40 to 56. It also corrected the mean error after rounding. At **15.75× less storage than the four V arrays**, including the shared table, the reader reached **13.75% error and 80.70% address retention**. Both met their point targets. The two readers each completed 140 questions. Six gained complete evidence and six lost it. The adjusted interval of −2.22 to +2.22 points does not yet rule out a loss greater than a point.
+
+## Three goals and what the numbers mean
+
+| Goal | Best supported result | Remaining obstacle |
+|---|---|---|
+| **Semantic zoom** | On 1,044 scientific papers a [nested quotation system](results/ladder_test.csv) scored 32.72 mean ROUGE-L at 48, 112 and 224 words. It gained 2.76 points over the earlier local system. On 19 novels, [ordered evidence](evidence/PATHS.md) improved early coverage by 0.63 points over the strongest selected direct mixture. | The stronger matched summary control scored 32.65. The 95% interval on that difference includes zero. Four-source evidence was complete in only 9.28% of questions at 32 passages for the ordered reader. Word overlap gives limited evidence about meaning. |
+| **Drastically cheaper repeated inference** | In one [10,000-question run](evidence/SERVICE.md) the 128-token allocator took 46.08 seconds, 6.03× faster than verifying eight passages, including the collection write. Answer F1 changed by +0.30 points, with a paired interval of −0.33 to +0.95. Source hit rose by 1.49 points. | The same gain falls to 1.42× against the previous adaptive exit. In a separate comparison, giving a direct exit the same features reduced a 4.24× headline to 1.001×. The 2× target applies against the cheapest competitive alternative. |
+| **Adaptive computation** | With three reads per question on average, the [priority model](results/reopening_test.csv) recovered 10,564 of 10,570 eight-read winners. It gained 3.42 agreement points over the best mix of fixed plans at that budget. | Answer F1 fell 0.26 points relative to the matched fixed mix. Agreement on [adversarial queries](results/reopening_adv.csv) fell to 90.07%. Strong agreement on familiar queries gives little protection against a change of topic. |
+
+These observations come from distinct experiments. No single deployed method achieved all three together. The public benchmark names identify data sources. Searching an entire collection instead of receiving the correct passage, varying word caps and classifying sets of evidence all change the task. Published numbers using other rules cannot establish a leaderboard victory here.
+
+## Can we show more evidence for the same total reading?
+
+**Yes, if a reader can share words across questions.** On 109 contracts with 17 predefined statements each, we kept the same evidence scores and changed the word limits. A short answer can now use up to 192 words if another one uses fewer, with no increase in total words for that document. This removes a real constraint. At an individual 48-word limit, even perfect selection can cover only 422 of the 1,047 mentioned statements. The [flexible reader](evidence/ELASTIC.md) covered **742**, versus **374** with the fixed reader. Across three levels the change was **68.32% to 85.26%**, an adjusted gain of 16.94 points [15.31, 18.63]. Total words were 698,791 versus 698,792.
+
+A different adaptive rule on the same inputs reached 85.13%. We cannot distinguish the two approaches on this sample. More concerning, the new first view was empty on 135 statements that actually had evidence. Keeping a first quotation wherever the old reader supplied one reduced that count to three, retaining 82.78% complete views overall. The [earlier specialist test](evidence/HINGE.md) had added only six complete views over the first pass under the old limits. More inference could not make the quotations shorter.
+
+**Protecting a first answer.** We then gave credit for the first useful quotation as well as for the last missing one. The [protected reader](evidence/RETAIN.md) cut initial blanks to **two**, showed at least one correct passage on 917 of the 1,047 relevant statements, and kept 2,674 of the 3,141 views complete. That is four fewer on net than full flexibility. Its strongest matched alternative completed 2,675.
+
+**Cost of the three views together.** The [live reader](evidence/ELASTIC.md#what-did-a-complete-service-cost) took 139.15 CPU seconds on all 123 contracts versus 729.14 for the public Laya model run with 17 statements together. With the same flexible display, complete views on the 109 rose from 81.15% to 85.26%, and evidence F1 from 73.32 to 75.57. The first pass alone already showed 84.75% at 39.19 seconds. A simpler local pricing rule tied the 800-window mixed reader at 135.82 seconds. Extra verification matters much more for identifying relevant evidence than for displaying it.
+
+## Did that work on new questions?
+
+**Sharing the word allowance did.** We froze the planner and trained a source predictor for each new setting. On [two new collections](evidence/TRANSFER-ZOOM.md) it gave more complete answers for slightly fewer words across each document. The confidence intervals account for all eight primary comparisons.
+
+| Question set | All required evidence, fixed | Flexible with protection | Change in points | First hit, fixed to flexible |
+|---|---:|---:|---:|---:|
+| [102 CUAD contracts](results/checklist_cuad_test_effects.csv) | 60.69% | 73.39% | +12.70 [10.54, 14.79] | 54.66% to 70.66% |
+| [953 MultiRC questions](results/checklist_multirc_test_effects.csv) | 45.58% | 52.47% | +6.89 [5.33, 8.46] | 79.64% to 75.24% |
+
+The first-hit problem is still open. On the contracts, 253 short answers touched a required passage without showing a whole clause. On the questions, 84 lost their first useful sentence and only 42 gained one. Another adaptive objective on the same scores beat ours by 1.05 points on the contracts and effectively tied on MultiRC. These are excerpt coverage results. The CUAD experiment uses [public saved predictions](https://arxiv.org/abs/2609.13274v1) with uncertain training overlap. The MultiRC reader sees the questions alone, with all answer choices removed.
+
+## Can we repair the missing first sentence?
+
+**Model which sentences belong together.** On the same MultiRC questions, [a new equation](evidence/PARTNERS.md) predicts the possible sets of supporting sentences. The reader now found a useful first quotation on **776 of 953**, up from 717. Complete displays rose from 1,500 to **1,536 of 2,859**, at eight fewer words overall. At the smallest setting alone it completed 19 fewer answers. A benefit on average can hide a cost at one level.
+
+We made a control that preserved every predicted probability for each individual sentence and the distribution of how many sentences were needed. Erasing only the remaining links between sentences lost 28 complete views. That difference was **+0.98 points [0.29, 1.75]** after adjustment. Using the links with a common distribution of counts scored almost as well. This is a follow-up on known test outcomes, and the observation is about choosing evidence, with no speed claim.
+
+## The decision that changes the reader
+
+**Make linked excerpts the normal zoom view.** Let each expand locally. A single rectangle of text has a hard limit when the answers sit in different chapters. We have [proved how to find the strongest possible single window](THEORY.md#276-how-many-answers-can-ever-fit-on-one-screen), even for a reader that knows the correct locations. We also [tested separated excerpts](results/window_evidence.csv) that have to find those locations for themselves. They used the same learned scores as the ordinary window.
+
+| Word limit | One learned window | Best single window with the key | Linked excerpts | Best separate excerpts with the key |
+|---:|---:|---:|---:|---:|
+| 128 | 13.99% | 16.61% | 14.80% | 20.35% |
+| 512 | 21.59% | 26.59% | 33.25% | 79.03% |
+| 1,024 | 23.12% | 28.44% | 39.75% | 96.53% |
+| 4,096 | 27.83% | 33.25% | **54.27%** | 100% |
+
+Each entry is the fraction showing **every** marked paragraph in full, averaged equally over 19 novels with 1,861 eligible questions. Both learned displays keep everything already shown. At 4,096 words the gain of linked excerpts over the best possible single window is **21.02 points**. All 19 titles benefited. The [paired 95% interval](results/window_effect.csv) runs from 18.09 to 24.07. This follow-up reuses the books and their earlier predictions. It shows a limit of the display rule. It does not show that the learned method beats other systems that also use several passages.
+
+At the same 4,096-word limit, **only 12.06%** of four-source questions had complete evidence in the linked view. There was room for every one. Finding the other sources is the next obstacle. A [faster planner](results/window_timing.csv) cut the one-window calculation from 7.40 to 0.26 seconds on 1,953 requests and preserved every address. It could not make the paragraphs closer together.
+
+**Trying to find the last source.** A new [reader](evidence/MOTIFS.md) follows a shared word, then a different clue within that theme. At 32 paragraphs it recovered all four sources on **49 of 480** questions. The previous conditional model found 55. The main test failed. At a separate 4,096-word limit it found 80 complete sets versus 67 for the starting search. Averaging over titles gave 17.09% versus 14.45%, an exploratory difference of 2.64 points [0.58, 5.12]. The new overall rate was 55.73%. The best development choice followed just one connection. Increasing the number of numerical steps did little.
+
+[What is actually stored](README.md#1--what-is-actually-encoded) · [Evidence across zoom levels](#does-a-longer-view-lead-to-a-better-answer) · [Answer cost](#what-did-the-larger-timing-run-show) · [Remaining work](#remaining-bottlenecks-in-priority-order)
+
+## Does a longer view lead to a better answer?
+
+We gave a Qwen3 4B reader the same 228 questions across 19 novels at four increasing word budgets. The test began with [76 questions](results/turn_test1.csv) and added two panels. All four outputs were actually generated. The [pooled results](results/turn_pool3.csv) include time to reach that point while reusing the input context.
+
+| Words allowed | All marked passages in view | Answer F1 | Total generation time per question |
+|---:|---:|---:|---:|
+| 256 | 65 / 228 | 23.27 | 2.75 s |
+| 512 | 78 / 228 | 23.23 | 5.37 s |
+| 1,024 | 101 / 228 | 23.03 | 9.47 s |
+| 1,536 | 103 / 228 | 22.84 | 13.85 s |
+
+Complete evidence increased by [16.67 points](results/turn_pool3_diff.csv) with a 95% interval of +12.72 to +20.61. F1 changed by −0.43 points with a 95% interval of −2.62 to +1.59. Among the 38 questions gaining the last missing source, F1 improved on 13 and fell on 12. Giving the model just the marked sources produced 31.28 F1. Evidence selection and accurate generation both matter.
+
+The reader abstained less, from 21 to 4 times. It also wrote longer answers, 39 words on average at the top level, against about 8 in the references. [Independent similarity scores](results/turn_vote_diff.csv) rose overall but stayed flat on the 206 questions answered at both ends.
+
+**A fresh set of 228 questions changed the diagnosis.** We asked the same model for a short phrase that kept all necessary qualifications. At 1,536 words of evidence this change alone raised F1 from 20.45 to **30.19**. Generating all four answers went from 13.31 to 10.43 seconds per question. More than nine seconds still went to reaching the first token of each response.
+
+| What the concise reader saw | F1 | Gain from the full selection, adjusted interval |
+|---|---:|---:|
+| Initial 256 words | 27.00 | +3.19 [−0.27, +6.87] |
+| Same initial text, then replacement passages from the book | 26.16 | +4.03 [+0.31, +7.42] |
+| Chosen passages up to 1,536 words | 30.19 | Reference |
+
+We matched the number of paragraphs in every replacement and fell short by just three words over 684 additions. **Selection helped against this control.** The gain over the actual starting answer remains uncertain. In this second set, 38 questions also gained complete support. Their F1 rose by 10.11 points. The 64 with all the required passages already present lost 1.89. These groups are only known after grading. Can we tell them apart in advance? [Full generation study](evidence/TURN.md) · [Paired uncertainty](results/brief_all_diff.csv).
+
+## Could a finer field solve the excerpt problem?
+
+On the [already graded concise questions](FINISH-PAID.md), a model ranked the chance of gaining the last missing paragraph. The top quarter contained 21 of the 38 gains. Uncertainty about the initial reading found eight. Predicting which answer will improve is harder. Giving the controller the true paragraph labels and paying to complete as many as possible improved the evidence count from 79 to 101 but reduced F1 slightly in this replay.
+
+We then allowed **a contiguous run of sentences** from each paragraph within a 256-word view. On the [eight development books](FINISH-FIT.md), the average rate of touching every required source rose from 24.90% to 37.05%. Including every required paragraph in full fell to 24.06%. Both outcomes can occur together. The reader can now see an answer it would have missed, but it can also lose a qualification.
+
+**Numerical precision is a small part of this error.** On [683 development questions, at two word limits](FINISH-VERIFY.md), an integer checker certified the best possible utility for all 1,366 menus. At 256 words, an exact solution changed 79 displays and improved the score by 0.000615 on average on a scale from zero to four. That proves an optimum for the stated quality estimate. It says nothing about whether that estimate captures truth.
+
+We reserved [1,366 other questions](FINISH-ISSUE.md) from 19 books for actual answer testing. They are separate from both development and the two earlier generation studies. The public sentence compressor [LEAN-base](FINISH-WINDOWS.md) processed 100,396 sentence candidates, retaining about 222 of 1,534 words per question. Its [filtering work](results/finish_lean_test.csv) took 1.78 seconds per question on a single busy CPU thread. Any reduction in language inference has to pay for that work. This is a local implementation cost, not a latency result from the authors.
+
+## Can another AI generate the field in one pass?
+
+**Yes for a fixed family of ranking equations.** We built a [6,992-parameter network](evidence/BRUSH.md) that predicts an entire curve for each candidate. Initially it ran 255× faster than direct 16-node integration. A [faster exact solver](results/flip_test.csv) cut the advantage to 10.8×. With a [new exact Fourier sweep](evidence/HARMONIC.md), the advantage is now **3.53× for computing all 32 prices**. The latest matched run took 0.213 seconds for the network, 0.753 for exact integration and 0.151 for a two-point approximation that was more accurate than the network. The much larger cost of actually reading posts is separate.
+
+The approximation changed 83 top results. Increasing the number of integration steps from one to 64 took the retrieval score from 32.76 to 35.61. The analytic solution of the learned field reached 35.64. The exact reference scored 35.58 and a simple prior scored 35.65. With [identical networks trained in 12 matched pairs](results/brush_matched_diff.csv), learning the curve improved integral accuracy by 7.15% on new ordinary examples and lifted retrieval by only 0.067 points. Difficult inputs still produced large errors. Returning words requires a recoverable source.
+
+**A positive result for adaptive resolution.** We proved when a coarser calculation is sufficient to choose exactly the same posts. The [new method](evidence/HARMONIC.md) used five field samples per question and rechecked 273 questions at eight additional depths. It took **0.337 seconds** versus 0.784 with exact integration and 1.772 for the [previous adaptive solver](evidence/PRECISION.md). An [independent integer check](results/harmonic_proof.csv) certified every purchase across all 223 queues in another 7.706 seconds. A fixed five-point approximation also selected the right purchases here in 0.310 seconds. Neither the speed nor the proof covers the truth of the answers.
+
+**Can we enforce a conservation law for the neural output?** We [repaired the predicted curves](evidence/CONSERVE.md) so each contribution stays within its theoretical limits and the total matches the increase in expected reward. On 1,024 new extreme input vectors, the root mean squared error of the individual contributions fell by **94.4%**. On the forums it fell by only 1.84%. The largest individual error in a question increased on 3,554 of 10,901 questions. Ranking quality changed by −0.016 points. Across 288 real examples, 32 measurements of the total drove its trajectory error down from 647 to 0.91 millionths with a signed correction. The final individual prices were mathematically identical to those from a single total measurement. This is a concrete limit of increasing one type of resolution.
+
+## Can an equation support a million positions?
+
+Yes for a structured probability law. In our [scale experiment](results/anchor_scale.csv), a new [algorithm](THEORY.md#223-price-a-joint-explanation-using-its-missing-positions) compiled 1,048,576 positions into a list of changes in 0.31 to 0.68 seconds per synthetic case. In the rare-event example it stored 55,672 views in 5.75 MB as changes to a selection. The original source, model and an estimate of the probability of needing each span are additional inputs. A dense table with a byte per position and word limit would take 34.6 TB. That is a calculated size, not an array we allocated or a measured compression ratio against a competitive algorithm.
+
+**Why more resolution can fail.** In a separate dense synthetic field, we recovered every one of 1,048,576 positive increments across 17 topics by computing their logarithms. We then [bounded every possible display](THEORY.md#241-an-integer-certificate-for-the-dense-field). Even the best half has less than a one in 2³⁰⁰⁶⁹ chance of complete evidence. This reflects the deliberately dense requirements.
+
+We gave some credit for complete evidence and the rest for partial coverage. As a price per position changes, each optimal intermediate view must beat both reading nothing and reading everything. The [number of intermediate views](results/sheet_weights.csv) falls from **175,526** at 10% weight on completeness to **12** at 30%. Above roughly **33.01%** the display jumps straight to full. These counts are certified for this particular example. They explain why we should offer an overview and a separate indication of which claims are fully supported.
+
+## Can changing the price by one machine step select the wrong text?
+
+Yes. The [exact audit](evidence/DYADIC.md) confirmed all 989,994 supported views of a million-position independent example. The slower reference had lost significant distinctions on smaller inputs. Even with the correct list, the log-price lookup selected a different set on **1,476,507 of 2,969,979** deliberately difficult requests at or within one machine step of a change.
+
+We [proved](THEORY.md#288-an-exactly-rounded-slider-at-any-machine-price) how to store a single rounded price per change to return the exact view for every nonnegative finite binary64 price under this law. The new lookup made **zero** errors. For a million widely distributed prices both versions already agreed. The corrected lookup took 0.150 seconds, against 0.156 for the previous one. It needed 5.56 seconds to build the certified schedule, 0.69 to convert it and 0.65 to verify it. This fixes repeatability near a switch. It says nothing about whether the model chose the right facts.
+
+## How much does planning all views at once buy?
+
+The [shared quotation experiment](SHEET-NEST-CHOICE.md) gives 17 statements about one document a **single** expanding display of 112, 256 and 512 words. In the 123-document test, the original planner bounded the best possible predicted reward to within 0.000003 on 368 out of 369 reader–document pairs. In a [follow-up](NEST-PRICE.md) we put a price on one word limit at a time. This let us rule out expansions that could never repay the words they used. The [smaller table](results/nest_price_cost.csv) met tolerance on **all 369 pairs** at one quarter of the original forward capacity. The one repaired case took 0.048 seconds. On the other 368, search time went from 48.27 to 46.47 seconds. The paired speed ratio of 1.04 had a 95% interval of 0.95 to 1.18.
+
+Only one schedule changed. **No measured human score changed.** On the 1,188 statements with supporting or contradicting evidence, the public reader had the right conclusion and showed all marked sources **46.13%** of the time on average. A [simpler broad-first plan](results/nest_diff_external_test.csv) got 46.07%. The [shared reader](results/nest_diff_shared_test.csv) scored 45.65% versus 45.51%. The unresolved problem here is predicting which evidence a human needs.
+
+## Which answer loses when many share the same reading?
+
+A [follow-up](evidence/SOLE.md) found an important exception to the average result. One common display helped statements that used a quotation another statement also needed by **5.55 points**. It hurt statements depending only on their own evidence by **5.36 points**. The comparison splits the word budget first, then merges overlapping results and fills the room it saved.
+
+We changed the equation to give extra credit for complete evidence when the planner predicts no other statement will use it. It recovered 3.62 points on the unique cases and retained 3.71 points of the advantage on shared cases. Overall the three plans scored 44.36% for the split rule, 45.51% for planning together and **45.88% for the new compromise**. The new rule still trailed the better specialist within each group. This follow-up reused the documents that exposed the problem.
+
+An independent version scored 45.79%. A [specialized calculation](results/sole_wall.csv) reduced its planning time from 14.26 to **3.44 seconds** with every quotation unchanged. Both implementations used the same independently estimated marker law. The speed ratio measures the planning stage after the model has read the source.
+
+## Can the reader tell when to buy help?
+
+In a second test each statement gets its **own** expandable 48, 112 and 224-word answer. A 34-million-parameter model shares each pass across 17 known statements. We combined its evidence estimates with a word-based classifier. A policy can pay a specialist to reconsider a particular statement. An inspection succeeds when the verdict is right and the reader sees every required quotation. Correctly saying a document is silent also counts.
+
+Across all 2,091 decisions the [buyer](results/opinion_scores_test.csv) used 1,605 of 13,004 possible specialist windows and revisited 390 decisions. It helped 59 and harmed 34. Mean inspection rose from **70.97% to 71.83%**. Reviewing every statement got **72.04%**. The buyer beat the selected direct rule by 0.69 points, but the [adjusted interval against random review](results/opinion_diff_test.csv) ran from −0.19 to +1.70. On statements that actually need quotations the buyer trailed full review by 1.54 points. The all-statement average hides that loss.
+
+Against a [recent packed reader](CLEAN.md) on the 109 documents with less overlap with training, our one-pass method scored **72.81** evidence F1 versus **74.59**. It showed full evidence within the three budgets on **67.97%** versus **66.79%** of the mentioned statements. Neither advantage is decisive. Paying for the public specialist throughout and combining both systems yielded [77.11 F1](results/clean_scores_external.csv). That is a more expensive system. We cannot claim the same result at the one-pass price.
+
+**Actual cost.** In [fresh execution](results/opinion_live_test.csv) over all 123 documents, shared scoring took 82.86 seconds, the selective buyer 473.31 and full review 3,123.98. This is a 6.60× improvement against full specialist access. The buyer took 5.71× the time of the first pass by itself. A direct buyer took 517.20 seconds for almost exactly the same number of specialist windows. This was one complete run per policy. The [audit](results/opinion_parity_test.csv) found no differences from replay in purchases, decisions or delivered excerpts.
+
+## Can we pay for just the missing pieces?
+
+A [finer purchase rule](MARKERS.md) selects individual windows and changes a local score only after every window covering its marker has actually been bought. In a [masked replay](results/marker_scores.csv) on the same 109 documents, evidence F1 rose from **72.81** to **74.70**, **75.85** and **76.62** with limits of 1/32, 1/16 and 1/8 of the specialist windows per group. The largest of those limits used 1,611 of 13,004 windows across **all** 123 documents. Full review with the same local update scored 76.45 at its own threshold. At one eighth, complete source coverage at the three word limits was 68.32%, up only 0.35 points over the first pass.
+
+The [adjusted differences](results/marker_diff.csv) on F1 were positive against the first pass and random purchases. Against the packed public reader the gain was 2.04 points with an adjusted interval from −0.34 to +4.31. A simpler fixed price scored **76.57** at the same allowance. So far the strongest evidence is for choosing the unit to review. A continuously adjusted price has little demonstrated advantage. A window count alone cannot establish wall time.
+
+**Timed specialist review.** On [a fresh CPU run](evidence/MARKERS.md) the one-eighth rule took **229.32 seconds**, against 1,615.56 for full local review, 2,365.74 for public Laya at four statements per pass and 715.60 for Laya at seventeen. This gives **7.04×**, **10.32×** and **3.12×** respectively. The corresponding evidence F1 scores were 76.62, 76.45, 74.63 and 73.32 on the 109 documents. There were no changed purchases or returned excerpts against the matching replay. The simpler rule took 226.49 seconds and got 76.57. The one-sixteenth option took 133.85 seconds with 75.85 F1, within one point of full. This applies to the inventory of 17 statements and uses hardware shared with other work. Each comparison here uses services interleaved in this run.
+
+## Can all the best excerpts fit on one slider?
+
+On the [first 1,044 papers](results/route_sizes_older.csv) the answer was **no on 975** of the long displays. Even with the exact reference, keeping a contiguous view of the offered text and adding one eight-word block at a time cost 0.18 points of [average match contribution](results/route_summary_older.csv). The best nested path scored 17.83 and reselecting independently at every width scored 18.02. Both figures give credit against the final offer's fixed length. They use a different metric from the three-summary evaluation above.
+
+The learned paths scored 16.24 versus 15.77 for the same architecture trained on whole scores and 16.28 for the equally informed direct interval model. A benefit of supervising the **inside** of a summary is more plausible than an advantage of a particular differential equation. A second [planner](SUBVIEW-CLOSURE.md) lets a screen wait until it can show protected words together. It [removed every recorded violation](results/closure_summary_older.csv), down from 43.97% of long offers with at least one offending screen, at a cost of 0.07 points. It checks a short list of markers. Implication checks cannot establish meaning. Requiring intact quoted runs on the same grid left 37.14% of intermediate screens empty, a reason to [use the actual word boundaries](SUBVIEW-QUOTES.md).
+
+**The boundary fix.** On the same [earlier long offers](results/quotation_summary_older.csv) we let whole quotations enter as soon as the words actually fit. Empty screens fell from **37.14% to 3.31%**, and then to **1.50%** when complete quotations could enter from different parts of the text. Match contribution increased from 6.78 to 15.02 to 15.82. The earlier word scorer reached 15.63 under the same final rule. We checked [17,054,720 possible combinations](results/quotation_cost_older.csv) on the long offers, with at most 16 quotations each. That exact search grows exponentially. The short offers contained only one quotation each. Requiring that one to remain whole makes every intermediate screen empty.
+
+**A mathematical limit.** Take the source `abc` with references `cab` and `acb`. Every contiguous chunk receives identical ordered-match scores against both. Show just `ac` and the scores become one and two. Our [new equation](THEORY.md#271-a-completion-of-the-interval-field-for-separated-quotations) estimates the missing responses. Even given every true contiguous score, its choices scored 17.31 versus 18.46 for the best possible schedule with the answers. There is real information in *which* nonadjacent passages go together.
+
+**A test on 919 additional papers.** The new [reader](results/subview_summary_remaining.csv) scored 29.80 average ROUGE-L at the three requested summaries, compared with 29.81 for the matched control. The adjusted difference was −0.01 points [−0.11, +0.09]. Absolute scores on different populations do not measure progress. On the [long offers](results/quotation_summary_remaining.csv), keeping whole quotations and letting them enter at real word boundaries again cut empty intermediate screens from **34.65% to 3.16%**. Allowing separated quotations reduced this to **1.32%**. It added 0.80 contribution points [0.66, 0.94]. In the [stronger comparison](results/sets_diff_remaining.csv) the path learner surpassed direct subset prediction at long displays by 0.13 points [0.04, 0.23] but tied at medium and tied the transferred approach. Three of the six primary tests passed. A better way of expanding a quotation is valuable even while selecting a better summary remains unresolved.
+
+## How fast can a specialist be when the questions are known?
+
+We measured [all 123 documents and all 17 fixed statements](results/clean_live_time.csv) through delivery of original quotations, with two CPU threads. The [quality scores](results/clean_live_scores.csv) use the 109 documents with less training overlap. Each method supplied the same output format.
+
+| Reader | Warm seconds | Evidence F1 | Average precision across topics | All sources shown |
+|---|---:|---:|---:|---:|
+| Public Laya, four statements per pass | 3,777.47 | 74.63 | 84.74 | 66.73% |
+| Public Laya, seventeen per pass | 1,129.31 | 73.32 | 83.41 | 66.25% |
+| Vectorai, shared encoder and evidence model | 79.66 | 72.81 | 83.37 | 67.97% |
+| Same local inputs, direct alternative | 80.71 | 72.84 | 83.63 | 67.94% |
+| Vectorai with six layers | 41.25 | 72.54 | 82.27 | 67.43% |
+
+The shared reader was [14.18× faster](results/clean_live_ratios.csv) than the seventeen-at-once public version and 47.42× faster than the four-at-once version. Against the latter it lost 1.82 points of F1, outside the intended one-point tolerance. Against seventeen at once it lost 0.51 points, with a [95% interval](results/clean_live_diff.csv) from −1.95 to +0.92. Its speed ratio against the direct local alternative was 1.01 [0.96, 1.07]. The main advantage comes from knowing the questions in advance and sharing work. The public model also supports unfamiliar statements. This timed test used the official list order, which [changed some public predictions](results/clean_live_parity.csv) relative to the saved scores above. Setup, concurrent machine load and claim packing matter.
+
+**A stability problem hidden by F1.** Keep the same public checkpoint, CPU and passages. Change statement order using the other published schedule. At seventeen statements per pass, [3,660 of the 6,273 excerpt views changed](results/permutation_changes.csv), although just 164 of 171,037 evidence scores crossed the selection threshold. Evidence F1 on the 109 documents moved −0.24 points [−0.75, +0.27]. At four statements per pass, the order also changes which statements share a call. It changed 4,560 excerpt views and F1 moved +0.34 points [−0.38, +1.09]. This is a [two-order sensitivity test](PERMUTATION.md). Count changed source sets, lock the input order when citations must be stable, and check the returned text as well as mean answer quality.
+
+## What did the larger timing run show?
+
+We ran [111 configurations](results/focus_live_test.csv) on the same 10,000 questions. The 112-token policy took **40.02 seconds versus 282.86**, including setup. Its answer F1 was 83.17 versus 83.41, with a paired difference of −0.25 points [−0.77, +0.36]. Source hit rose by 1.15 points. This 7.07× ratio against eight full reads fell to 1.09× against the prior 112-token policy and 1.05× against a simple alternative. A 160-token policy was 5.28× faster than eight reads and improved both overall metrics. On the 140 difficult questions, F1 was only 16.90 and 24.00, respectively, versus 42.69. These leaders were selected after timing. [Individual intervals](results/focus_live_test_diff.csv) omit the cost of selecting the best row.
+
+## Can we preserve the hardest answers while spending less?
+
+**A new live comparison found a better tradeoff.** The system first checked one likely passage, then estimated which other passage could change the winner. It could assign more checks to a difficult question at the expense of an easier one. In the [same timed run](results/reopening_live_test.csv) on 10,000 distinct requests, the three-read policy retained **9,984 exact source-and-span choices**. The simpler rule that capped each request at three used essentially the same time and retained 9,621. Both scored well on average. Only one kept the hard-case score.
+
+| Rule | Total seconds | Exact choices changed vs eight | Answer F1 | Hard F1 on 140 |
+|---|---:|---:|---:|---:|
+| Eight full checks | 283.55 | 0 | 83.41 | 42.69 |
+| Fixed three, informed by the first check | 132.08 | 379 | 83.49 | 21.23 |
+| Adaptive, two on average | 103.80 | 101 | 83.61 | 41.33 |
+| **Adaptive, three on average** | **132.27** | **16** | **83.46** | **42.69** |
+| Adaptive, four on average | 165.10 | 3 | 83.42 | 42.69 |
+| Earlier 128-token rule | 47.56 | 1,529 | 83.71 | 20.51 |
+
+The three-read policy's [2.14× ratio](results/reopening_live_test_diff.csv) [2.13, 2.16] is against eight full reads. The speed advantage disappears against fixed three. Its benefit there is where it spent those reads. The policy changed [14 source passages and two additional spans](results/reopening_live_test_matches.csv) relative to eight. Earlier replay on 10,570 requests had no differences at four. The fresh service used different blocks, a distinct subset of requests and fresh numerical execution. Its three discrepancies at four defeat a claim of exact live agreement. We also cannot generalize one small difficult subset to all unfamiliar questions.
+
+## Could we get closer to one check per answer?
+
+The [short-first policy](evidence/RECOVERY.md) can return to the same passage at full length and also consult other candidates. On 10,570 ordinary questions, replay used **1.72 checks** per request with F1 of **83.39 versus 83.44** for eight full checks. F1 on the 153 hard questions was 42.82 versus 42.26. The uncertainty interval for the difference goes from −3.03 points to +3.90. Spending the same token allowance but forbidding another look at that passage reduced mean F1 by 0.34 points [0.17, 0.54]. A simple rule buying the most likely gains per token got within 0.03 points.
+
+The cheaper policy made a different passage or span choice on 964 questions. On **852** of those it never saw the eventual full-reader winner. Even perfect final selection among the replies it received could repair at most the other **112**. On 3,000 adversarial questions there were 1,240 differences, **1,207** of them due to missing replies. F1 on the hard group dropped from 16.12 to 12.18. We can retain a strong mean score while losing the answers that need the most investigation. These are counts of reads in a simulation. The [live test](RECOVERY-LIVE.md) measures actual time for new arrivals and adds three new collections held out from the policy selection.
+
+**The additional live workload is now complete.** On [30,000 questions from separate training articles](evidence/RECOVERY.md#live-requests-on-three-additional-collections), charging for the indexes and every response, the 256-token rule took 216.39 seconds versus 822.55 for eight checks and 295.82 for the prior two-read rule. It lost 1.12 F1 points overall and 2.00 on the 480 difficult questions versus eight. Allowing a second look at the same passage added 0.41 points [0.31, 0.52] at the same budget. The strongest 320-token greedy rule cost 270.75 seconds and met all four one-point limits on the observed means.
+
+## Could a better router alone halve the time?
+
+**No for these measured blocks.** We let a hypothetical chooser see every score and time in advance. It could pick any of 33 readers separately for each batch of up to 128, at no routing cost, and pay just the cheapest index in each collection. On the three additional collections, the [lowest possible expected bill](evidence/FRONTIER.md) that stayed within one point on all four outcomes was **151.96 seconds**. Half the previous two-read bill was **147.91 seconds**. Half the cheapest qualifying single system was **135.38 seconds**. Eliminating every recorded allocation stage still cost 151.11. The [exact certificate](output/reader-frontier.json.gz) covers those recordings, not a new reader, different grouping or an individual choice within a batch. Removing the difficult-case constraint lowered the best bill to 141.16 seconds.
+
+## Could we decide separately for each question?
+
+With the answer key and all 33 recorded replies, a chooser could reproduce every original location and quotation on 30,000 requests for **82.74 verifier tokens each** on average. Preserving each individual grade cost **51.41**. Protecting only the four averages within one point required just **30.09**. If the choice was shared between questions with the same first three cheap ranks, the best cost under that last criterion rose to **160.74**. These [verified optima](evidence/INVOICE.md) expose the value of knowing which question needs help. They exclude the costs of finding out and do not predict the timing of a new batch.
+
+## What actually went wrong when we bought shorter views?
+
+We gave each competing passage its [own width](evidence/RADIUS.md). At 160 tokens per question, the variable-width policy acquired the full reader's exact choice on **9,714 of 10,570** questions compared with **9,587** for a fixed challenger width. It returned 9,349 versus 9,403. Even if the correct answer is on the screen, the reader still has to distinguish it from its competitors.
+
+A [new calculation](evidence/RIVALS.md) predicted how the competitors' scores could change if they were all read in full. Without another purchase it returned **9,510** correct choices. A simple rule keeping the highest latest score got **9,509**. The model improved agreement but reduced answer F1 against human references by about 0.4 points. After strengthening both sides on development, the variable policy lost 34 matches on ordinary questions and 64 on adversarial ones. The strongest reason to choose the next read is that it could change a decision for the better.
+
+## Can we predict when the next read will hurt?
+
+An extra passage can replace the right answer with the wrong one. We measured the [signed change](evidence/DISPLACEMENT.md) as each of eight possible purchases joins competing replies. Four quadrature points were sufficient for an exact training label. The practical bottleneck was predicting this change before seeing the new reply. With a 224-token allowance the selected policy spent **1.55 checks per question** and reached **83.53 F1** versus 83.44 for eight checks. It beat the best fixed mixture at the same actual token bill by **0.73 points** [0.17, 1.10]. On the 153 hard cases it lost 1.15 points against eight and on 174 adversarial hard cases it lost 5.09. The policy missed the one-point floor. These are replayed purchases, without a new service timing.
+
+## Can we tell which sentence matters?
+
+The [2Wiki test](evidence/TWOWIKI.md) asks for every supporting sentence among ten supplied candidate articles. On 12,576 public development questions, the title selector reached **99.36%** exact. The sentence reader reached **88.98%** exact and 94.41 F1. The targets were 95% and 98%. On the matching December release, the [published Beam article predictions](https://github.com/canghongjian/beam_retriever/blob/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval/2wiki_pred_best.json) got 99.94% of title sets right. Passing these through our sentence reader raised December exact support only from 91.09% to 91.58%.
+
+With the quick title selector, the adaptive reader purchased 23,770 of 152,883 second-reader lines. Its **88.64%** exact evidence beat the best fixed mixture at equal review volume by 1.37 points [0.80, 1.75] and trailed full review by 0.17 points [−0.38, 0.00]. A direct risk rule reached 88.70%. On [10,000 new requests](results/twowiki_live_apr.csv) the adaptive reader took 6.80 seconds against 18.79 for full review. The adaptive system did not beat a cheaper margin rule by enough to justify the speed target. These are times to return evidence addresses, without an answer model.
+
+**Exact retrieval of a known location is a different problem.** Both releases preserved the order of every non-whitespace character. By storing the two endpoint positions of a known citation, we [moved all 30,687 quotations](evidence/COORDINATES.md) exactly between editions. Sentence numbers alone failed on 289. Direct substring search also worked in every case. The first 13 binary levels of position were sufficient and further refinement did nothing. Even on the 6,489 stable questions needing a later sentence, the April reader still missed 1,116. This motivates [predicting the position of a fact before a question arrives](PREDICATES.md).
+
+## Can one equation answer several questions about a source?
+
+We have a [working example](FLOWS.md) with 34 possible relationships. A shared neural network reads the source in both directions. At each token it supplies a target and an attraction rate for each component of the hidden state. Solving $z'=r(v-z)$ passes information to the next position. A final layer supplies two lists of scores per relationship, suggesting where a phrase starts and ends. Questions select channels. The same article can supply the date of birth and date of death of a person. A comparison of lifespans needs **both** dates for each person. The predictions can be wrong, even though each displayed phrase has a real source.
+
+On 8,335 [April control questions](results/fact_apr_control_curve_flow64_4.csv) kept out of fitting, the most likely phrase had all 34 channels available. The [resolution experiment](results/fact_apr_control_curve_flow64_4_states.csv) without a stored quotation illustrates how the levels differ.
+
+| Steps per token | Score error, RMS | Questions with different quotes from exact | Different answers | Correct answers |
+|---:|---:|---:|---:|---:|
+| 1 | 0.40069 | 357 | 101 | 7,990 |
+| 4 | 0.11703 | 100 | 28 | 7,999 |
+| 16 | 0.03040 | 29 | 7 | 8,000 |
+| 256 | 0.00192 | 4 | 1 | 7,999 |
+| 4,096 | 0.00012 | 0 | 0 | 7,998 |
+| Direct exact update | 0 | 0 | 0 | 7,998 |
+
+The [closed form](THEORY.md#322-a-neural-gradient-field-along-each-direction-of-a-document) computes the result of all implicit steps without a loop. The model emits all channels and the numerical comparison retains the requested ones. Finer grids matched the exact update more closely. They could still turn a correct answer into an incorrect one. The direct exact gate has a known equivalent in recurrent networks.
+
+On the same [training control questions](results/fact_apr_control_sets.csv), allowing several values per property gave 98.62% answers and 95.56% relationship sets correct. Requiring the answers, relationships and the sentences containing all quoted values to match at once gave **90.56%**. The first-phrase rule with duration handling gave 87.82%. Predicting sentences independently raised the multi-value score to 92.25%, while 3.19% of questions had some quotation missing from the stated support. These are training diagnostics with many previously observed facts. The public development questions have a different composition.
+
+The [bounded probability calculation](results/fact_apr_control_integral.csv) checked 2.89 candidate values per question versus 3,083 for the full marginal decision and reproduced every decision. The normalization, indexing and source encoding were already paid. Taking a single peak was slightly more accurate. This is a distinction between approximating a chosen mathematical target and selecting a good target.
+
+## Which of those results held up beyond training control?
+
+**The 64-unit flow located the right property at the right coordinates more often than its equally wide local control**, 68.98% versus 67.26%. The advantage was 1.72 points [0.51, 2.75]. A six-layer attention reader still did better at 73.76%. The [April public evaluation](evidence/PREDICATES.md) included 12,576 questions. With one numerical step per token, 8.56% of the questions changed quotation against the exact solution. At 1,024 and 4,096 steps none changed. Most of the answer errors survived.
+
+With aligned training observations and multiple allowed values, the reader matched **88.73% of answers, 91.54% of sentence sets, 85.49% of claim sets and 83.65% of all three together** using the authors' rules. The last measure improved by 0.80 points [0.23, 1.68] against a matched local model. It fell to 76.19% where the referenced sources were absent from the writer fit. In another experiment the small flow could decide which articles to pass to the six-layer reader. It used 10.59% of available **additional** tokens and reached 81.06% joint exact versus 79.55% for the strongest static mixture and 81.63% for buying every upgrade. This latter comparison fixes one quote per field. Neither run establishes a speed ratio against another complete service.
+
+## Is it worth preparing every answer?
+
+**Only if enough of the answers are used.** On [10,000 distinct questions](evidence/FACT-COST.md) building 1,561,960 positions ahead of time took 16.41 seconds. Answering cost 3.87 more, for a total of 20.28 seconds. Retaining just the properties requested cost **8.75 seconds** from an empty index for the same grades. Only 574 of 11,543 calls that needed a model repeated a source and property. With those 10,000 answers already selected, opening all the cited articles took 51.52 ms, plus 584 ms if we had to reorganize the raw inputs again.
+
+A reader that could call for help reached **81.20%** joint exact in 49.69 seconds versus 81.75% in 127.01 seconds with a deep model alone. A simpler estimate of risk cost only 44.85 seconds at 80.83%. More important, allowing several quoted values and using a cheap test to select candidate articles reached 83.48% in 10.97 seconds. The latter changes the output rule. Choosing the right scope of the answer helped more than choosing a deeper network.
+
+## Can one paid answer be reused for a different question?
+
+A reader that found where a film's director was born has usually already identified the director. We can ask that earlier question, using the same evidence. Simply repeating the old text worked on only 5.57% of [12,576 changed questions](evidence/ALTER.md). Even the old reader rerun from scratch got just 36.49%. We taught it to recognize an explicit request for one intermediate fact and to separate the requested comparison from its operands.
+
+After diagnosing the failure on a tenth of the questions and four examples, the [remaining 11,277 cases](evidence/INTENT.md) rose from 54.06% for the first repair to **90.40% fresh and 92.58% with compatible previous quotations**. The simpler reader with the same privileges reached 92.34%. On forms missing from the diagnostic examples, reuse scored 82.81%. The main improvement came from interpreting the question and retaining useful intermediate values. The previous benchmark had already been studied. These are exploratory results.
+
+When the articles changed instead, the old reader still lost about seven answer points. We [verified every earlier quotation](evidence/ALTER.md#how-much-of-the-support-loss-is-an-address-issue) after sentence insertions. On the same 250,120 question-version pairs with checkable reference locations, exact support increased from 75.40% at the published locations to 88.58% after locating the old reference text. The predictions were identical. A quotation can survive while new surrounding words contradict it.
+
+**A fresh read after an insertion.** Without the previous evaluation article, [matching the training text and recognizing a likely opening sentence](evidence/LEAD.md) brought exact answers back from 79.45% to **86.45%** across all 20 versions. A training match alone achieved 86.31%. On 3,307 questions with entirely new supporting titles the gain over reading the whole text was only 0.31 points [−0.13, 0.77]. The reader can skip a true correction just as easily as a distraction.
+
+## Did a different question actually cost less?
+
+**Yes, against restarting the same reader.** We measured [10,000 pairs of different questions](evidence/SECOND.md) on the same supplied articles. No follow-up matched any original wording after normalizing case and spacing. The reader reused an earlier quoted fact 9,578 times. Exact answers rose from 90.89% fresh to 93.00% with reuse. The second service took 3.92 seconds versus 20.85 seconds. Including both turns and loading changed the **5.32×** advantage to **1.40×**.
+
+A cheaper four-option reader also knew how to reuse earlier work. It reached 92.49% and took 15.77 seconds for both turns including loading versus 42.31 seconds for the main system. Its own improvement over restarting was 2.51× on the second turn and 1.35× overall. The equally equipped local model had virtually the same second-turn cost as the main flow. The gain came primarily from saving the intermediate facts and checking what the follow-up asks.
+
+## Can we tell a paraphrase from a new request?
+
+On [435 original questions](evidence/ECHO.md) with both kinds of follow-up, checking the requested operation and using stored facts reached **87.49% exact**, against 70.86% for starting again, 76.65% with a duplicate-question classifier and 86.75% for a local model given our operation check. Each original contributed half its weight to the change of meaning and half to its rewordings. This is a new mixed comparison on previously examined public data.
+
+The clearest warning came from ten changed questions the reader could not interpret. It copied the old answer and **all ten were wrong**. The copying rule worked on many unresolved paraphrases because the two sources of questions had recognizably different styles. That is a poor basis for trusting automatic reuse in a real conversation.
+
+## Can we discard the writer after it has read an article?
+
+For **a fixed set of 34 properties**, yes. We processed 45,940 distinct source articles, retained the highest-scoring phrase for every property and removed all attention states and learned weights from the read path. The [compact index](evidence/ARCHIVE.md) reproduced every one of **1,561,960** positions. It added 1,103,588 bytes to 12,280,315 bytes of indexed source. On the 45,288 articles absent from the encoding fit, the overhead was 8.97%. The compact version took 1.58 seconds per 10,000 random lookups. A larger table took 0.97 seconds. Responding to an unrestricted question needs additional computation.
+
+**The failure is serious.** The writer proposed a phrase even when a fact was absent. In the [offline demonstration](evidence/ARCHIVE.md#1-try-it-without-any-model) it selected the same name when told a filmmaker directed a film and when told she did **not**. A narrow wording check withheld that answer, at the cost of missing some valid credits. Our [next test](ABSENCE.md) introduces an empty path in the equation so abstention can compete directly with an answer. It includes a public benchmark of unknown relationships and a separate test of known property names.
+
+## Can the reader tell whether an answer is present?
+
+[Testing actual negative examples](evidence/ABSENCE.md) changed the result. Among 5,479 negative cases with known properties, false answers fell from 5,473 to 507. With the new training objective, the recurrent reader scored 82.16 F1, 2.77 points above its local control [1.81, 3.74]. A model trained to return one span scored 83.20. The field helps relative to the local control. The more elaborate training objective has yet to earn its keep on the typical question.
+
+When the requested relationship was **unseen during fitting**, our joint reader scored **66.06** F1 on ten complete [Levy et al.](https://aclanthology.org/K17-1034/) folds. The independent single-span model tied it at 66.05. Both exceeded the [published 58.9](https://aclanthology.org/2023.eacl-main.224.pdf#page=7) with supplied questions in [every fold](results/absence_landmark.csv). The official evaluator verified our results. We could check the published scores, but could not establish that the authors used identical test files. The 120,000 occurrences include 52,009 unique inputs. Giving each exactly one vote produced 67.49 F1 for the primary reader. The question-independent article writer managed **38.50**. Replacing the complete joint model with a fixed memory therefore remains a major barrier.
+
+[Reading adaptively](evidence/EXITS.md) bought a significant advantage in the middle. At four layers a flow readout beat a linear head by **10.85** points, at eight by 2.48. Under a strict budget of half of full token-layer work it reached 59.61 F1, **6.25** points above the best question-independent mixture at the same work [5.09, 7.06]. The loss of 6.45 points against reading all twelve layers is too large. Giving one span even when several are available helps the average, while reducing F1 on the 1,434 multi-value cases from 17.64 to 3.64. This is a risk for any zoom rule that always returns the shortest plausible answer.
+
+Would saving earlier answers help? At half work, a chooser with the reference answers could select a quote or abstain and reach 82.43 F1 on a [new schedule](evidence/RECALL.md). Using real information, the fitted choice reached only 59.46. Generating a better candidate and knowing when to rely on it are two separate problems.
+
+
+## Can we vary how many quotations to show without rereading?
+
+**Yes.** For disjoint quotations, [one linear pass](evidence/RATES.md) finds the price at which each opening and closing enters the optimal answer. The compiled solution agreed with the ordinary calculation for **1,313,900** request and price combinations. An important exception concerns words between the boundaries. A quotation can split and lose a word in the middle. At nine fixed prices this happened on 7,906 of 120,000 open requests. A second field preserves those words as context.
+
+Changing the price lifted mean F1 from 66.06 to **66.67** while complete answers on **1,434** multiple-value questions fell from **241 to 57**. Selecting a single span every time the original reader agreed to answer scored 66.69. A [learned selector](evidence/PLURAL.md) found 105 complete lists at 66.55 F1. Giving list completeness four times the weight found 244 at 66.24 F1. This also increased incorrect replies with several spans from 1,302 to 2,337.
+
+**Where did the missing names go?** Of those 1,434 requests, the original reader refused 243. For another 325 there was no complete answer in the menu it produced. The remaining **866** could have been answered from what was already there. Choosing the closest number of quotations if told the true number of values recovered 829. That information is unavailable to the reader. These are matches under the benchmark's normalized word-set rule, which ignores order.
+
+## Can we turn all of a document's claims into a consistent view?
+
+A [test on 500 held-out articles](evidence/EDGES.md) exposed the limits of the [offline sentence reader](output/Vectorai-Quotations.html). For 21 shared properties, the two entities in a true claim appeared together in only 2,881 of 5,949 cases. The calibrated sentence reader achieved 10.43 F1 with every aligned mention available. A document model trained for this task scored 82.53 on those properties. The one-sentence model cannot substitute for it.
+
+On all 96 properties the document field stored a value at each possible claim. We required linked replies to be shown together whenever one implied the other by the training convention. The short view reached **95.77% precision and 50.52% recall**. At the middle setting those became 81.84% and 76.07%. Review reached 70.27% and 84.38%. All three are read from the same record. More facts were found, with more false claims.
+
+The middle view eliminated 128 missing implications and achieved **78.85 F1**, above 77.80 for the released reader but close to 78.81 with the same calibrated scores and independent decisions. Simpler propagation with entity types reached 79.04. A [published system](https://aclanthology.org/2026.acl-long.1603.pdf#page=6) reports 82.13. Our reader receives the correct entity clusters. It has not solved entity identification or established the truth of every link.
+
+## Can we predict what changes when a sentence disappears?
+
+On [3,947 single-sentence removals](evidence/OCCLUSION.md), copying the existing claims scored 96.21 F1 on the final answers while missing every change. Choosing 1,973 requests to read again gave **90.83 F1 on the changes themselves**. The field recovered 85.73% of actual changes. A simpler policy using only attention mass alongside other document features reached 90.73 F1. Even with perfect allocation the field's provisional answers limited recall to 95.48% at this budget.
+
+A related check concerned 2,254 true claims with usable human evidence labels. A predictor trained only to foresee model changes put an annotated sentence first **82.30%** of the time. Raw attention reached 69.34%, the actual score change 71.30% and a simpler learned predictor 83.36%. The sentence that most changes a model's answer need not be the best citation.
+
+## How much did those 10,000 questions cost?
+
+On a [fresh service run](evidence/ABSENCE-COST.md) with unfamiliar relationships, loading and reading took **52.22 seconds** at full depth and 28.99 at a strict half allowance. Answer F1 on these 10,000 distinct first-fold requests fell from 69.83 to 64.97. Even at seven eighths of the work it was 1.0104 points below full. Reusing the small article field took 2.11 seconds, with a much larger loss to 38.43 F1.
+
+When the inventory was fixed, a compact table reproduced **all 245,300** decisions of a writer supporting 25 properties. It added 112,353 compressed bytes to the source. Reading 10,000 answers after loading and expanding took 8.21 milliseconds. Including preparation and loading, this became **1.58 seconds**, close to the 1.64 seconds of a direct single-phrase model. There were 9,812 different sources in those 10,000 requests. A very cheap subsequent question matters most when somebody actually returns.
+
+## Can I start with a new book and no existing model?
+
+The [source-only writer](evidence/PORTABLE.md) compiled all 17 volumes without learned weights. Every one of the 1,401 supplied chapter views retained the relevant parent sentences within budget when the reader explicitly protected the chapter limit. In an initial check I supplied the order but omitted that limit. One 640-word view exceeded its four chapters' joint capacity. The corrected reader withheld 41 words there.
+
+On 949 synopsis queries the source index reached **90.54%** chapter accuracy, averaged equally by title, versus 91.97% for the trained alternative. For the first 24 words alone it reached 54.02% versus 51.68%. Its overviews scored about two ROUGE-L points below the learned writer. Switching its graph diffusion on or off had little effect on that gap.
+
+## Where did another read help?
+
+On 10,901 duplicate-question searches on nine forums, [reading titles first](results/forum_b_full_diff.csv) scored 32.31 nDCG@10 at half the token allowance of 16 full reviews. A new [follow-up](results/access_diff.csv) let any of the first 32 posts compete for that allowance. The gradient policy reached 35.57, compared with 35.48 for the 16-full default, 35.53 for the strongest mixture of fixed plans at its token price and 35.76 for the selected direct alternative. The adjusted intervals on all three differences include zero. This follow-up reused the same communities. The benefit over the earlier title reader is credible on this set. A benefit over the best simpler buyer is unproven.
+
+## Did a model actually draw a useful field?
+
+Yes, in a restricted sense. A [small neural network](evidence/BRUSH.md) took the coefficients of a specified equation for 32 possible purchases. In one pass it produced every coefficient of a curve predicting how the benefit of reading each post changes as other posts are read. The field can be sampled at arbitrary resolution or integrated analytically. In the [latest comparison](results/harmonic_clock.csv), integration including field generation took **0.213 seconds** on 10,901 queries, versus 0.753 for our fastest exact integration. It changed 83 top results. The equations were for **where to look next**, with a fixed set of possible responses.
+
+In the [live service](evidence/FORUM.md), this approach scored 35.64 on the ranking measure, against 35.37 for a model trained only to predict the integral. The benefit in points was +0.265 [0.145, 0.390]. The simpler rule using only the initial probabilities scored 35.65. Including search, the field took **251.38 seconds** against 408.12 for 16 full reviews and 251.21 for the simple rule. Including construction too, those times became 928.98, 1,085.70 and 928.81 seconds.
+
+A different initial index built with BGE-small reached **37.74** before any review, with 64.09 seconds of search if the collection was ready. It took 14,890.77 seconds to prepare on the CPU. The number of new questions per collection update can reverse which system looks most attractive.
+
+## What if one question is used thousands of times?
+
+Using an [exact compiled index](SUBVIEW-WINDOWS-FIT.md), scoring 16,384 different long excerpts for each of 152 known questions took 0.64 seconds including construction, versus 1.95 seconds for the best of three direct matchers chosen in hindsight per request. The [3.06× timing ratio](results/window_diff_books.csv) fell below one at 1,000 long excerpts or even 16,384 short ones. Every score agreed. These queries ask **how many words occur in the same order**. On the 19 novels, optimizing that match across all widths recovered only 6.06% of required evidence on average at the four tested limits. The learned paragraph field with the same one-window restriction recovered 41.81%. Speeding up the wrong objective can leave almost all the evidence invisible.
+
+## How much work protects an unfamiliar batch?
+
+The first audit asks for at most 1% failed winning addresses in a fixed collection with 95% confidence over a fresh random sample. It uses no test answer key. Sampled questions are fully checked and charged. Mean work below is calculated over **all** assignments of that sample. The guarantee is separate for each row in the table. The timing of a complete neural service is a different measurement.
+
+| Collection | Questions | Reads per question | Saving factor against eight | Mean answer F1 |
+|---|---:|---:|---:|---:|
+| [DROP](results/witness_scores_DROP.csv) | 1,260 | 5.41 | 1.48× | 27.99 |
+| [DuoRC](results/witness_scores_DuoRC.ParaphraseRC.csv) | 1,499 | 5.26 | 1.52× | 48.10 |
+| [RACE](results/witness_scores_RACE.csv) | 646 | 5.64 | 1.42× | 34.58 |
+| [RelationExtraction](results/witness_scores_RelationExtraction.csv) | 2,122 | 2.44 | 3.28× | 82.06 |
+| **Pooled, first four transfer tasks** | **5,527** | **4.25** | **1.88×** | **54.98** |
+| [Supplementary TriviaQA-web](results/witness_scores_TriviaQA-web.csv) | 7,785 | 4.99 | 1.60× | 63.53 |
+| [Supplementary SearchQA](results/witness_scores_SearchQA.csv) | 16,979 | 5.48 | 1.46× | 36.90 |
+| [Ordinary SQuAD, previously seen](results/witness_scores_test.csv) | 10,570 | 2.55 | 3.14× | 83.51 |
+| [AdversarialQA, previously seen](results/witness_scores_adv.csv) | 3,000 | 5.59 | 1.43× | 25.00 |
+
+The four transfer collections required 915 input tokens per question versus 1,462 for eight reads, a 1.60× work ratio. Preserving three winners jointly, even just at the initial setting, generally required almost eight reads. A reader that is wrong can remain wrong with very high confidence. Compare [what was fixed](WITNESS-FIT.md), [what was actually read in one random replay](results/witness_replay_DROP.csv) and [the sample distribution](results/witness_draw_DROP.csv).
+
+**A failure in the recorded run.** On [DROP](results/witness_replay_DROP.csv) that first survey led to 14 different winning addresses even though the cap was 12. The chance of a violation before drawing this particular sample was [4.94%](results/witness_draw_DROP.csv). The guarantee describes a sampling procedure. It cannot certify every realized batch. Trying a [learned estimate of the value of continuing](evidence/CONTINUATION.md) increased the average price from 4.99 to 5.56 reads on TriviaQA-web and from 5.48 to 5.82 on SearchQA. A theoretically optimal strategy needs information that our trained predictor lacked.
+
+## Did the audit actually save time?
+
+**On a live 10,000-question batch**, a [direct neural priority](evidence/SURVEY.md) took 93.21 seconds including the index, versus 283.82 for all eight checks. It preserved 9,912 of 10,000 winning addresses. F1 changed by +0.052 points [−0.066, +0.170]. A two-round competitor took 94.51 seconds, kept four more winners and scored slightly higher against the human references. That reduces the 3.04× gain to 1.014× in one run.
+
+One audited method exceeded the 100-change allowance, with **176** changes. All fixed-shape response checks passed. The survey bounds how often this can happen for each frozen policy. Choosing a favorite policy after examining the scores is outside that protection. The field method for every winning address across a range of prices finished in 107.76 seconds, 1.04× faster than a direct price rule with fewer omissions.
+
+## Can I choose the precision after looking at the results?
+
+Yes, for agreement with a fixed exhaustive reader. On each of eight queues, using separate 95% checks for each setting gave a **14.54% to 15.26%** chance that some setting failed. A [joint calculation](evidence/SLIDER.md) counts the samples that would first violate any limit. It brought the risk below 5% for every individual queue, with each guarantee covering all settings in that queue. It used 2.17% to 5.42% fewer reads than a more conservative correction for multiple checks. Only two queues averaged fewer than four reads across the requested levels.
+
+For [16,979 SearchQA questions](results/slider_curve_test.csv), 680 integer caps on errors gave just nine distinct reading depths. Tightening the limit from 5% to 1% required 3.66 to 5.62 reads per question on average. Answer F1 remained close to 36.9. The 1% limit also bounds the drift in mean per-answer F1 from the exhaustive reader by one point whenever the guarantee holds. A small subgroup can still suffer a large loss.
+
+Across 43,861 questions, moving through the supported settings in [the recorded replays](results/slider_service_test.csv) purchased 222,339 separate passage replies. Switching every slider back purchased **zero** more. Finishing all eight on every question required another 128,549. The experiment reused immutable observations, so it measured work in passage calls. A direct reader can cache those calls too.
+
+## Does a fast writer return the same evidence?
+
+A [same-device test](evidence/CONTEXT.md) over 1,953 requests made the 96-check model **4.93× faster** than the 400M model when the books were ready. It was **2.96× faster** including indexing. At 1,024 words it showed every required passage on 43.11% of questions averaged across the 19 eligible books, versus 42.75%. An eight-check alternative was cheaper again and within one point of the 400M reader on both quality measures. In four-source cases the 96-check model reached just 2.71% completion at this word limit.
+
+Rebuilding the earlier CPU representations reproduced all 440 audited single displays. Moving the writer to 16-bit GPU arithmetic changed 216, and 32-bit changed 51. Even the latter kept all 440 top-eight candidate sets. A reproducible citation requires the original source and versioned coordinates. A near-perfect cosine score on input vectors cannot guarantee it.
+
+## Remaining bottlenecks in priority order
+
+1. **Scientific.** Resolution has three meanings. A finer numerical grid estimates an equation more accurately. A larger evidence set can admit a missing source. A longer explanation can preserve a qualification. Raising the first does not force the other two. Our [large-scale field tests](evidence/CLOCK.md) exploit change points to avoid billions of redundant evaluations. Our [learned continuation test](evidence/CONTINUATION.md) lost to simpler policies on both large transfers. Predicting the value of unseen evidence remains unresolved.
+2. **Architectural.** A lost dependency can be impossible to retrieve from the shortlist. At the other extreme, verifying every plausible alternative defeats the saving. Keep source addresses, optimize for groups of complementary passages, and separate a verified answer from an expandable list of supporting or conflicting evidence. [The admission test](evidence/ADMISSIONS.md) quantifies the best possible result even when a planner is told the answers.
+3. **Engineering.** Count index construction, neural encoding, ranking, irregular batches, the cost of the audit and final decoding. Measure first use, warm new questions and slider changes separately. Numerical precision can change decisions at ties. [The timing report](evidence/SERVICE.md) and [the field service](evidence/PRICE.md) show which costs eventually dominate.
+
+**Decision.** Pursue a source-linked reader whose stopping policy can be checked. Retain the equation where it supplies a reusable solution, identifies a change of answer or certifies how much detail is sufficient. An unrestricted promise of arbitrary-precision book reconstruction, a twofold advantage over every competitive system and a general state-of-the-art claim remain unsupported.

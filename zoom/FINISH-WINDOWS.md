@@ -1,0 +1,30 @@
+# How much of each paragraph does an answer need?
+
+A hard paragraph budget has a hidden price. A 260-word paragraph is invisible at a 256-word limit, even if it is the best evidence in the book. A reader who accepts excerpts might learn more by reading the key sentence, the speaker and the response. A careless crop can also hide the negation.
+
+This protocol extends the [one-answer forecast](FINISH.md). The screen still stores source addresses. The initial display is a subset of the same delivered 1,536-word catalog used for the long answer. It can expand to that entire catalog without withdrawing a word. We test two different kinds of zoom. One changes the number of intact paragraphs. The other changes how much of each paragraph to reveal. Neither is equivalent to changing the number of solver steps.
+
+## Current comparator and matching rules
+
+Use the released [LEAN-base weights](https://huggingface.co/nlpai-lab/LEAN-base/tree/439b35cf1d72eff2d471d88dd9d1003f567636ed) and [the authors' implementation](https://github.com/dltmddbs100/LEAN/tree/b7993885c7c6421451df610ce7be87e23f2c621c/src) to check a local batch reader. This is the sentence compressor from [Lee et al.](https://arxiv.org/abs/2612.03679). It was trained to filter documents for question answering. This comparison moves the method to novels, a different domain from the five QA tests in the paper. We make **no inference about their reported latency on other hardware**.
+
+- Supply exactly the same eligible paragraph set to both compressors. A whitespace scanner identifies plausible sentence boundaries and excludes common abbreviations. No words are dropped by that partition. We give both systems those exact candidate sentences. Each LEAN input begins with the original question, the book title folded into the first sentence and the remaining sentences from that paragraph. Follow the published 512-token input policy, report truncation and score every original sentence. Reproduce the authors' eight-head attention readout. Use argmax keep as the released greedy condition, including cases with nothing retained. Do not silently fill the budget. The maximum source cost is 1,536 words. Count the resulting input tokens and model work.
+- Present material in the order of the catalog, with original paragraph numbers and explicit omission marks around any cropped area. Keep the existing concise answer instruction. No summarization model may add words to an excerpt. The LEAN arm is allowed arbitrary gaps inside a paragraph. The new reader can choose **one contiguous sentence range** per paragraph, including the empty or full range. The compact screen is capped at 256 source words. Every selection has a frozen expansion to the full 1,536-word screen. An intermediate 512-word excerpt view must contain the initial one. Distinguish partial source presence, full presence and reference overlap.
+- Test the released condition on all 1,366 reserved questions. It is an operating point at its own length. Also compare fixed-length controls on the evidence task, including a budgeted ranking from the same released scores. A gain at a different length cannot be billed as the gain at equal cost. Count the time to split, prepare and score the passages, and report hardware along with the total. These runs begin from an already prepared passage service. CPU timing under concurrent training is a cost observation, not an isolated throughput claim.
+
+## A learned attention field with a checkable upper bound
+
+Estimate a conditional distribution over the sentences in each paragraph. Use only training questions, marked training passages and their answers for the learning signal. Give credit for matching answer words absent from the question. A signal based on word overlap will miss paraphrases. Never infer that a retained phrase substantiates a claim. Use a held-out development collection to set word and coverage trade-offs before the new generator comparison.
+
+For paragraph `i` and exposed window `A`, let `s_i` be a mixture of the predicted mass of sentences inside `A` and a bonus earned only by the full paragraph. A model that needs a specific sentence with some probability and the entire paragraph otherwise gives this interpretation exactly. Let `w_i` be a positive weight from the previously purchased paragraph score. Write `e_h` for the elementary symmetric polynomial of degree `h`. With probability `p_h` the question requires exactly `h` paragraphs and they are all in the candidate bank. A surrogate for coverage is
+
+$$
+U(s)=\alpha\sum_i r_i s_i+
+ \sum_{h=1}^4 p_h \left(\frac{e_h(w\odot s)}{e_h(w)}\right)^{1/h}.
+$$
+
+Here `r_i` is the expected share of all required sources at address `i`, including partial sets. Give any site outside the catalog zero exposure. The power is deliberate. The unrooted term models a success probability. Its root makes the objective concave on the nonnegative orthant and changes the relative weight of difficult questions. **The surrogate is not itself a probability or a measure of truth.**
+
+A gradient yields an additive promise per paragraph for any proposed reading plan. Solve the resulting linear problem exactly by a multiple-choice knapsack over complete source windows. Update the exposure, compute the gradient again, and keep the best actual discrete plan. Each valid tangent bounds all legal plans from above. Refinement can never reduce the running best utility or increase the running upper bound. An open gap may be due to integrality. The solver must keep the actual feasible plan. Do not present an unrounded mixture to the language model. Compare a linear objective, a single evaluation, later evaluations and the full operation at the same candidate set. Validate tiny cases by enumeration.
+
+The [Marcus–Lopes concavity inequality](https://arxiv.org/abs/1803.10141) and [conditional-gradient certificates](https://proceedings.mlr.press/v28/jaggi13.html) are established results. The experiment asks whether their combination with a book-specific source distribution and intact sentence ranges pays off on this task. These are method hypotheses. No discovery priority is asserted.

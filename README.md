@@ -4,14 +4,35 @@
 
 [Ten potential applications](APPLICATIONS.md) · [Book study](bookfield/README.md) · [Mathematical model](bookfield/THEORY.md) · [Original design sketch](resources/book-field-design.png)
 
-## Start with the two experiments
+[Five design questions](zoom/DESIGN.md) · [Research checkpoint](zoom/DECISION.md) · [Detailed results](zoom/STATUS.md) · [Offline reader](zoom/output/Vectorai-Zoom.html) · [Explore a learned field](zoom/output/Vectorai-Field.html) · [Try your own sentence](zoom/output/Vectorai-Quotations.html) · [Two-page PDF](zoom/output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](zoom/output/pdf/Vectorai-Research.pdf)
+
+## Three goals
+
+| Goal | What a reader should be able to do | What counts as evidence |
+|---|---|---|
+| **Semantic zoom** | Start with one claim and expand it to a coherent explanation and the original source. | Retain prior claims, preserve qualifications and outperform strong summaries at each word budget. |
+| **Drastically cheaper repeated inference** | Process a collection once, then ask thousands of different questions. | At equal quality, halve total time against the cheapest competitive alternative, including the initial write. |
+| **Adaptive computation** | Spend less on clear cases and follow uncertain evidence further. | Beat fixed and randomized budgets at equal mean cost, protect difficult cases and identify when a decision is certified. |
+
+The [third study](zoom/README.md) tests these goals separately. The [evaluation plan](zoom/PROTOCOL.md) defines the thresholds. A numerical certificate can establish which answer a particular scoring rule would select. Whether that answer is right is a separate measurement.
+
+## What works today
+
+The strongest design is a reader that **keeps the original words, links the evidence and lets each excerpt expand**. On [19 novels](zoom/evidence/WINDOWS.md), at 4,096 words the reader showed every required paragraph for 54.27% of questions averaged across books. Even a single continuous excerpt selected with the answer key could reach only 33.25%. Finding all four sources of a complex question remains difficult.
+
+On [10,000 distinct requests](zoom/evidence/SURVEY.md), paying for more work only when needed cut one run from 283.82 to 93.21 seconds including setup. The closest simpler alternative took 94.51 seconds. The stronger goal of halving cost against the cheapest competitive alternative remains open.
+
+The [attention experiment](zoom/evidence/TANGENTS.md) gives a separate reason to study differential equations. Teaching a compact model how a response changes improved how well it preserved the differences between two books. Refining the numerical mesh alone soon stopped helping. [Compile a book locally](zoom/CATALOG.md) to try an approach that also preserves exact source addresses.
+
+## Studies
 
 | Study | Question | Report | Reproduce |
 |---|---|---|---|
+| Semantic zoom and inference | Which information belongs in the writer, and what can a reader safely skip? | [Research and findings](zoom/README.md) · [Mathematical results](zoom/THEORY.md) | [Reproduce the study](zoom/REPRODUCE.md) |
 | Books and attention | Can a reader recover relationships and words after the original book activations are removed? | [Book fields PDF](bookfield/output/Vectorai-Book-Fields.pdf) · [Offline lab](bookfield/output/Book-field-lab.html) | [Reader and tests](bookfield/REPRODUCE.md) |
 | Direction fields and tides | Can a picture suggest a differential equation, and when does an equation compress a long numerical record? | [Numerical pilot PDF](output/pdf/Vectorai.pdf) · [Offline lab](output/Vectorai.html) | [Commands and results](PILOT.md) |
 
-To use a lab, download the HTML file and open it locally in a browser. Each contains the results it displays. The two Python studies have separate installation instructions and test suites.
+To use a lab, download the HTML file and open it locally in a browser. Each contains the results it displays. The Python studies have separate installation instructions and test suites.
 
 ## How a book becomes a query
 

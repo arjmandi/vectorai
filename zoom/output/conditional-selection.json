@@ -1,0 +1,114 @@
+{
+  "local": {
+    "all": "local/base_every_32",
+    "free": "local/base_none_0",
+    "1": {
+      "best": "local/fractional_one_1",
+      "exact": "local/change_one_1",
+      "simple": "local/price_one_1",
+      "fixed": "local/change_fixed_1"
+    },
+    "2": {
+      "best": "local/count_two_2",
+      "exact": "local/count_two_2",
+      "simple": "local/boundary_one_2",
+      "fixed": "local/rate_fixed_4"
+    },
+    "4": {
+      "best": "local/whole_one_4",
+      "exact": "local/whole_one_4",
+      "simple": "local/rank_one_4",
+      "fixed": "local/rate_fixed_8"
+    },
+    "8": {
+      "best": "local/fractional_two_8",
+      "exact": "local/whole_two_8",
+      "simple": "local/density_one_8",
+      "fixed": "local/change_fixed_8"
+    }
+  },
+  "blend": {
+    "all": "blend/base_every_32",
+    "free": "blend/base_none_0",
+    "1": {
+      "best": "blend/fractional_one_1",
+      "exact": "blend/change_one_1",
+      "simple": "blend/price_one_1",
+      "fixed": "blend/rank_fixed_1"
+    },
+    "2": {
+      "best": "blend/count_one_2",
+      "exact": "blend/count_one_2",
+      "simple": "blend/price_two_2",
+      "fixed": "blend/rate_fixed_4"
+    },
+    "4": {
+      "best": "blend/count_two_4",
+      "exact": "blend/count_two_4",
+      "simple": "blend/price_one_4",
+      "fixed": "blend/rate_fixed_8"
+    },
+    "8": {
+      "best": "blend/pair_one_8",
+      "exact": "blend/count_one_8",
+      "simple": "blend/uncertain_one_8",
+      "fixed": "blend/rank_fixed_12"
+    }
+  },
+  "teacher": {
+    "all": "teacher/base_every_32",
+    "free": "teacher/base_none_0",
+    "1": {
+      "best": "teacher/slots_one_1",
+      "exact": "teacher/change_one_1",
+      "simple": "teacher/price_one_1",
+      "fixed": "teacher/early_fixed_2"
+    },
+    "2": {
+      "best": "teacher/whole_one_2",
+      "exact": "teacher/whole_one_2",
+      "simple": "teacher/price_two_2",
+      "fixed": "teacher/rate_fixed_4"
+    },
+    "4": {
+      "best": "teacher/change_two_4",
+      "exact": "teacher/change_two_4",
+      "simple": "teacher/price_two_4",
+      "fixed": "teacher/rate_fixed_8"
+    },
+    "8": {
+      "best": "teacher/density_one_8",
+      "exact": "teacher/count_one_8",
+      "simple": "teacher/density_one_8",
+      "fixed": "teacher/change_fixed_12"
+    }
+  },
+  "any": {
+    "all": "blend/base_every_32",
+    "free": "local/base_none_0",
+    "1": {
+      "best": "local/fractional_one_1",
+      "exact": "local/change_one_1",
+      "simple": "local/price_one_1",
+      "fixed": "local/change_fixed_1"
+    },
+    "2": {
+      "best": "local/count_two_2",
+      "exact": "local/count_two_2",
+      "simple": "local/boundary_one_2",
+      "fixed": "local/rate_fixed_4"
+    },
+    "4": {
+      "best": "blend/count_two_4",
+      "exact": "blend/count_two_4",
+      "simple": "blend/price_one_4",
+      "fixed": "blend/rate_fixed_8"
+    },
+    "8": {
+      "best": "blend/pair_one_8",
+      "exact": "blend/count_one_8",
+      "simple": "blend/uncertain_one_8",
+      "fixed": "blend/rank_fixed_12"
+    }
+  }
+}

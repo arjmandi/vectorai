@@ -1,0 +1,21 @@
+# Can we identify a missing second answer?
+
+[Price study](RATES.md) · [Unfamiliar properties](evidence/ABSENCE.md) · [Official score](https://nlp.cs.washington.edu/zeroshot/evaluate.py)
+
+**Observed failure.** On the previous ten open folds the rejection decision followed by a fixed fee for further quotations produced 66.67 mean F1. It returned only 57 complete answers on 1,434 requests with multiple values. The previous multiple-answer default returned 241, while a different one-price rule returned 414 at 64.71 overall F1. We already know all of those grades. This is diagnostic work on known outcomes. Separate overall quality, the rare requests and the cost of revisiting a question.
+
+## Freeze the observations
+
+Use the same fitted 12-layer joint readers on their original folds. Reconstruct the start and end rates on the 128 untouched **training** requests after the 384 used to fit each property, 10,752 per fold. Some of these examples were previously used for calibration in other studies. Use only that fold's held-back training examples for the new model. No labels from a different fold, test data, category names, lookup of names, sentence identities or extra reader calls may be used for decisions. Only the supplied source and question and its computed endpoints may be inspected. Keep the original refusal decision fixed.
+
+## Compare answers that are actually available
+
+Always include the canonical best single span. For an accepted request, add the existing optimal disjoint sets through the first eight different attainable levels of two to eight spans, and at the seven fixed additional fees $-4,-2,-1,0,1,2,4$. Keep each distinct nonempty **interval set** once, even if a different set would yield the same normalized words. Do not invent text. Distinguish a longer single phrase from a list of separated phrases. Count how often even an oracle cannot return all values from this menu and the incremental ceiling beyond the prior system. This is a more demanding target than simply increasing the number of spans.
+
+Fit three controls independently per fold. The first is a price selected on the reserved training requests. The second selects between the best single and the zero-fee alternative using their own features. The third picks from the complete menu given just numerical endpoint and gap information. Our main reader uses the full menu with the same numerical quantities **plus** structural indicators from the proposed literal text, separators, casing and question form. Use CatBoost on per-alternative correctness, no property label. Use 220 trees of depth 5, seed 41369, learning rate 0.08 and regularization 5. Maximize the predicted probability of a completely correct nonempty response. Resolve a tie by the single answer, otherwise prefer fewer spans. Do not tune a new rejection threshold, switch to another reader based on test, or award credit for an unreported option.
+
+Additional exploratory policy for users who explicitly value complete lists. Weight a correct response to a multiple-value question $1,2,4,8$ times as much as a correct response to a single-value question. Estimate the two probabilities separately and take their weighted sum. A control choosing how many spans to use from the true answer count has access to privileged information. Its result is a diagnostic only. At each setting report the cost in incorrect extra guesses as well as recovered complete lists, one-value accuracy, strict order, negative errors, spans offered and words shown. The same gold request can earn at most one unit of ordinary credit.
+
+## Primary comparisons
+
+Compare the main learned choice to the best single, previous multiple-value answer, two-item calibrated menu and larger numerical menu on ten-fold mean F1. Compare complete recovery on all multiple-value occurrences to those four and the previous one-price selection. Compare the fourfold weighted policy to the main policy on multiple-value recovery. Apply ten two-sided Bonferroni intervals to 10,000 paired resamples of the 120 properties with both appearances weighted together. Score multiple-value recovery by pooled fraction of those requests. Include the original benchmark evaluator for the principal systems. Report observations and counterexamples without treating this follow-up as prospective evidence.

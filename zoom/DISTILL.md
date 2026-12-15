@@ -1,0 +1,12 @@
+# Can we eliminate the first expensive span read?
+
+A compact proposal can identify the paragraph much more often than it returns an accurate span. The current conditional solver still opens more than one cross-encoder call on average near the desired score. In the first live comparison even one such call exceeds half the budget of a good direct competitor. A computational improvement needs to change what can be done without that call.
+
+## Design
+
+1. Ask the fitted reader for full start and end score distributions on only the four fitting article groups. Include both the target paragraph and a wrong paragraph from the head of the first-stage ranking. Match the tokenizer, clipping, and null answer convention. Keep teacher and reference disagreement. A teacher trained on the same benchmark training set may already know these labels.
+2. Fit a small conditional response model on saved source-only representations. Compare distillation with a hard-label control, refine answer boundaries, and learn how useful it would be to ask for verification. A learnt estimate of incremental accuracy divided by extra work can be more useful than the probability that a cheap proposal is correct. The full model often makes the same mistake. Where tractable use a dual price on additional work and expose the requested trade-off. Do not silently relax the requirement for identifying the correct source.
+3. Choose on the existing tuning articles and show the separate check. Compare the same vector, confidence only, and the previous rules before evaluating on the two development panels. These datasets have been studied repeatedly. Treat all these comparisons as follow-ups. Include the same full reader with the original prior, a fixed first read and full eight, the previously selected direct and adaptive exits and simple controls using the same new predictions. Count the cost of the new code, extra models and any actual verification. Differences in offline cost should be charged to every new collection.
+4. Measure the effect of replacing propagation by one step, and of training on teacher scores. A quality increase from better features or labels is useful by itself. It does not show a gain from a numerical solver. Report the fastest competitive direct comparator and the fixed-eight comparison separately with any reduced quality or weaker protection of difficult examples.
+
+The initial teacher inputs are the public training articles, not newly authored user documents. All token labels, teacher outputs and source text remain in the local scratch directory.

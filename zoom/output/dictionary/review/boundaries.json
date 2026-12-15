@@ -1,0 +1,97 @@
+{
+  "additive": {
+    "duty": "add",
+    "name": "short_add",
+    "names": [
+      "short"
+    ],
+    "number": false,
+    "rule": "pooled"
+  },
+  "calibrated": {
+    "duty": "reading",
+    "name": "every_reading",
+    "names": [
+      "prefix",
+      "gain",
+      "price",
+      "outside",
+      "long",
+      "edge",
+      "short",
+      "count",
+      "cheap"
+    ],
+    "number": false,
+    "rule": "calibrated"
+  },
+  "fastest": {
+    "anchor": 16,
+    "duty": "large",
+    "name": "cheap_large",
+    "names": [
+      "cheap"
+    ],
+    "number": false,
+    "rule": "pooled"
+  },
+  "largest": {
+    "anchor": 32,
+    "duty": "all",
+    "name": "cheap_all",
+    "names": [
+      "cheap"
+    ],
+    "number": false,
+    "rule": "pooled"
+  },
+  "number": {
+    "duty": "all",
+    "name": "prefix_number",
+    "names": [
+      "prefix"
+    ],
+    "number": true,
+    "rule": "pooled"
+  },
+  "pooled": {
+    "duty": "all",
+    "name": "prefix_all",
+    "names": [
+      "prefix"
+    ],
+    "number": false,
+    "rule": "pooled"
+  },
+  "popular": {
+    "duty": "all",
+    "name": "prefix_all",
+    "names": [
+      "prefix"
+    ],
+    "number": false,
+    "rule": "pooled"
+  },
+  "portfolio": {
+    "duty": "reading",
+    "name": "portfolio_reading",
+    "names": [
+      "prefix",
+      "gain",
+      "price",
+      "long",
+      "edge"
+    ],
+    "number": false,
+    "rule": "pooled"
+  },
+  "selected": {
+    "duty": "all",
+    "name": "prefix_all",
+    "names": [
+      "prefix"
+    ],
+    "number": false,
+    "rule": "pooled"
+  }
+}

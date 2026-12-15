@@ -1,0 +1,15 @@
+# Tests for what the position field adds
+
+No quality comparison from the validation pass is available yet. Use all 384 development manuscripts to select. The 124 current-year primary papers, 39 language transfer papers and 2,139 supplementary articles are never used to fit, choose or stop the training of any reader. Preserve each comparison independently. There are many trials, making replication important.
+
+## 1. Single models and fixed blends
+
+Score the same legal candidates with the earlier sentence and word estimates, their scalar extensions, new direct whole-view estimates and learned interval estimates. Include slot reversal, a mismatched source association, non-adaptive length and word-mass splits, a fixed shape, and full composition at six numerical grids. Try relative weights for the short and long views of 0.6, 1 or 1.6 times the middle. Select the overall best direct state estimator, best order-free endpoint model, best fixed shape, best direct split and best learned shape. Blend the direct state winner with the best of each other method group using fractions of 0.10, 0.25, 0.50 or 0.75. Choose by mean of the three ROUGE-L F1 scores, allowing an independent view at each length as a separate exercise. Compare with the prior locked word reader even though it can display fragments.
+
+## 2. Calibration of entire paths
+
+A position estimate complements the state predictors if it can help predict the *choice* among compatible paths. Give direct predictors the same opportunity. Fit a separate, low-dimensional linear calibration to predict deviations from the mean quality among these paths. Compute its covariance exactly over the feasible graph, by conditioning on the middle. Test the calculation against enumeration. Marginal sets alone can give too much importance to alternatives that do not extend. Compare this weighting with an unweighted estimate on single views, and with concentration near the earlier direct winners. Keep only the best development rule for each family. Use four folds of entire manuscripts for the calibration, then refit on all 384. This extra supervision, if used, must be charged and identified. The summary references on validation are no longer a test. Keep the primary direct, calibrated direct and field-plus-direct comparisons separate.
+
+## 3. Decision
+
+Choose using validation and preserve the authors' scales. Report the winning nested reader even if a direct model wins. Compare the best interval-based and direct estimates at matched data and decisions. Also report pure contrasts on the fixed 32-slot response with an otherwise identical endpoint model, and the 1 to 32-slot curve. Estimate paired uncertainty over papers. Cost includes graph generation. Timing only over the already materialized alternatives isolates the solver. Decompose the result into training, candidate positions, selection, grid and output constraints. A full grid result shows the optimum on that grid under the chosen score, subject to finite precision. Retain the strongest unconstrained result.

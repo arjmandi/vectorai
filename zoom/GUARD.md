@@ -1,0 +1,13 @@
+# Preserve the option to leave the shortlist
+
+Exploratory follow-up fixed after looking at HotpotQA validation results. No claim of independent confirmation on these labels. We saw that a cheap two-reader score improved overall exact match but lost six cases in aggregate among the 88 questions whose two gold titles did not occur together in the four lexical proposals. The experiment asks if we can preserve successes there without knowing that membership at serving time.
+
+## Decision fixed before evaluation
+
+Use two existing rules without further threshold fitting. A is verify_high from beam_rule.json. B is both_strict from duet_train.json. Each scores up to four proposals plus an outside action. The protected rule returns B's proposal only if **both** accept some proposal. In every other case return the original width-two Beam Retrieval search. Pools of just two titles always return those titles. Use stable earliest-index ties and put the outside action last. Thus failures to leave the shortlist by B can no longer erase any successes of A where the right answer is outside. This does not imply protection of all Beam Retrieval successes, or even all A successes within the shortlist.
+
+Compare the two evaluation orders. Checking A needs only a witness at or above its outside threshold. Skip any unresolved components as soon as the answer is known. Reuse an identical large-model second-stage score within the request including during fallback. Count both with and without this reuse. For a simpler version evaluate B with a width-two fallback and no A. Include the cheaper single-reader lead and confidence checks already selected in the preceding studies. Additional diagnostic controls can expose the cost of the logical requirement. Compare absolute title-pair accuracy, gains and losses, the 88 missed-shortlist cases, and work measured separately for each model. All original validation questions are eligible with no resampling by correctness.
+
+## Timing
+
+Use the next 384 distinct questions (offset 384) in the original deterministic Beam service order, blocks of 32. Their model outputs were already studied, their fresh dual-reader wall times were not. Randomized method order within block. Primary comparison to width two, also width one, lead_high, small_high, verify_high and B. Report service and model-load-inclusive measurements separately. A measured speed gain over a released model does not grant priority over unpublished systems or every contemporary model. This task returns supporting titles in a supplied pool. It tests adaptive computation, not reuse of one book over many queries.

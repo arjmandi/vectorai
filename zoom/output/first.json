@@ -1,0 +1,794 @@
+{
+  "selection": {
+    "primary": "soft_joined",
+    "one": "soft_bart",
+    "first_bart": "soft_bart",
+    "first_pegasus": "pegasus",
+    "one_retrieval": "graph",
+    "small": "soft_joined",
+    "long": "soft_joined",
+    "tiny_long": "soft_pegasus",
+    "bart_long": "effect",
+    "pair": "soft_joined"
+  },
+  "plans": {
+    "direct": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "local": {
+      "tiny": {
+        "runs": 2,
+        "least": 5,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "graph": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "position": {
+      "tiny": {
+        "runs": 2,
+        "least": 5,
+        "target": 10.0,
+        "fee": 0.12,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 4,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 4,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 4,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "lexical": {
+      "tiny": {
+        "runs": 2,
+        "least": 5,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "encoder": {
+      "tiny": {
+        "runs": 2,
+        "least": 5,
+        "target": 18.0,
+        "fee": 0.12,
+        "mention": 0.1,
+        "pair": 1.0,
+        "focus": 1.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "attention": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "effect": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "measured": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "bart": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "pegasus": {
+      "tiny": {
+        "runs": 2,
+        "least": 5,
+        "target": 10.0,
+        "fee": 0.12,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "both": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "joined": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 18.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "soft_graph": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 4,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "soft_bart": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "soft_pegasus": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.0,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "soft_both": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 10.0,
+        "fee": 0.12,
+        "mention": 0.1,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    },
+    "soft_joined": {
+      "tiny": {
+        "runs": 3,
+        "least": 3,
+        "target": 18.0,
+        "fee": 0.12,
+        "mention": 0.1,
+        "pair": 1.0,
+        "focus": 1.0,
+        "copy": false
+      },
+      "nested": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "independent": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      },
+      "pair": {
+        "runs": 6,
+        "least": 3,
+        "target": 60.0,
+        "fee": 0.0,
+        "mention": 0.15,
+        "pair": 0.0,
+        "focus": 0.0,
+        "copy": false
+      }
+    }
+  },
+  "fixed": [
+    {
+      "runs": 2,
+      "least": 5,
+      "target": 12.0,
+      "fee": 0.0,
+      "mention": 0.1,
+      "pair": 0.0,
+      "focus": 0.0,
+      "copy": false
+    },
+    {
+      "runs": 6,
+      "least": 3,
+      "target": 72.0,
+      "fee": 0.0,
+      "mention": 0.15,
+      "pair": 0.9,
+      "focus": 0.5,
+      "copy": false
+    }
+  ]
+}
