@@ -25,6 +25,12 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 **Can we reach four reads by improving the stopping rule?** [A lower bound](evidence/CURTAIN.md) says the first four collections require at least 5.97 on average when the last unchecked score can still win, the order is fixed and both limits must hold. Across all six, keeping the present earliest offers requires at least 5.44. The opportunity is to learn something verifiable about an unread passage more cheaply than scoring it.
 
+**Can we learn which passages to read from the first paid answer?** On [30,000 prior questions](evidence/LANTERN.md), the first response helped cut work from 2.480 to 1.938 reads while improving F1 by 0.291 point. At a fixed price most of the benefit came from a single confidence bit. [Predicting the actual source](evidence/BEACON.md) and then updating with five score bands passed the four stricter pooled quality tests at 1.956 reads in a secondary comparison. A second batch still costs time. These results do not settle the twofold timing goal.
+
+**Is it worth computing the field more precisely?** Increasing [the grid](evidence/PRISM.md) from eight to 128 intervals narrowed the forecast gap 117 times with little change to what people would read. A [continuous competition model](evidence/CHIME.md) with a new observation lowered the main method to 1.670 reads. A simpler source estimate passed the four stronger checks at 1.698. This is a secondary result, short of the one-read target. The actual responses did not follow the continuous model's proposed distribution.
+
+**Will that advantage transfer?** The [same reading rule](evidence/CROSSING.md) used 1.87 passages on SQuAD, compared with at least 5.94 for the tested fixed choices at the same four quality limits, a **3.18× reduction in passage evaluations**. On AdversarialQA the ratio fell to **1.11×** and the uncertainty on both difficult groups exceeded the allowed loss. A perfect selector of the current nine answers could reach only 42.69 F1 there. A better answer from the correct paragraph is as important as the stopping decision.
+
 ## What should change first?
 
 1. **Science.** Predict whether another passage will complete or contradict an answer. Test against human references. Agreement with a full reader can preserve its errors.
@@ -54,6 +60,8 @@ A reader can move from a claim to its supporting passages and then to the origin
 **Can a single fit cover all future attention splits?** We [proved a formula](evidence/SEAM.md) for a continuum of mixtures. It needed only one regression row per probe. That [improved the assumed average loss](evidence/SEAM-FIRST.md) while raising actual output error from 8.00% to 8.25%. A better estimate of what the reader will ask still matters.
 
 **Can we halve the work just by shrinking attention memory?** [Counting the dense operations](evidence/PREFIX.md) on 1,552 questions shows that keeping 216 out of about 6,575 positions can reduce that work by at most 1.505× against an already cached story. Halving it would also require doing less work on the new words. For example, a uniform early exit would have to finish by layer 27 of 36. Memory traffic may change the elapsed time substantially.
+
+**Can we predict when the model has seen enough?** At layer 28 of 36, a [forecast from consecutive observations](evidence/VELOCITY.md) agreed with the final model 980 times in 1,006 calibration questions. A fit using just the current state also achieved 980. Both missed more than the 1% target. Selectively accepting only some answers could still save work.
 
 ### When extra evidence changes the answer
 
@@ -124,6 +132,10 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 **Can we get twice the speed on new questions?** A [14-way comparison](evidence/COURIER.md) on 30,000 questions put the short opening at 245.63 seconds. That is 3.32× as fast as eight full reads but only **1.08×** as fast as the cheapest alternative meeting all four targets. The short reader lost 1.07 F1 points overall and 3.68 on 480 difficult questions. The earlier rule using 265.11 seconds remains the better choice on this workload.
 
 **Could a faster shared step change that decision?** For [47 recorded choices](evidence/UNION.md), a calculation that gives the router every answer in advance limits its advantage to **1.776×** at any common acceleration of the reading step. This applies to routing whole blocks, even with free switching. To go further, change what happens inside a block or what gets stored for a new question.
+
+**How much more does the reader need to know?** A [calculation on five fixed actions](evidence/CHANNEL.md) found the least work if the reader sees the locator's returned rank and quotation length class. It needs 7.29 full reads on average. If it sees every outcome first, 0.33 reads suffice. Under an allowance of one read, a useful signal must carry at least 0.1148 additional bits per request. A larger signal can still be useless if it misses the cases that need more evidence.
+
+**Would a single bit be enough?** Even a sender that knows every answer needs the reader to spend [0.938 reads with a binary message](evidence/SIGNAL.md) on the same questions. A third symbol reduces that to 0.372. At one read on average, two symbols fail if randomly flipped 0.9% of the time. This suggests testing at least three choices for how far to read.
 
 **Can we train a reader to see beyond its short window?** On [3,072 design questions](evidence/OUTSIDE.md) and four 48-token windows, a learned field for missing context scored 80.60 F1 versus 79.04 for the original reader and 80.44 for averaging. In [2,556 ways of asking for longer inspections](evidence/RECHECK.md), none met all four accuracy targets. In one 256-unit configuration, even a perfect final choice would repair just four of 156 differences from the full model. We have to buy the missing evidence earlier.
 

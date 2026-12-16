@@ -1,0 +1,24 @@
+# Can we predict where to spend a read before seeing the full reader's outputs?
+
+[Project goals](PROTOCOL.md) · [Measured service](evidence/COURIER.md) · [Information needed](evidence/CHANNEL.md) · [Single-message limits](evidence/SIGNAL.md)
+
+The one-message calculation has a large gap between two and three possible instructions. The sender in that calculation can inspect the complete outcomes. This study replaces that privilege with model outputs available **before** a complete passage is opened. The first step builds a set of auditable observations for controlled experiments. A separate rule will freeze the policies and comparisons before they are scored.
+
+## Data boundary
+
+- Fit on the existing `tune` training subset of 3,072. Use `check`, another 3,072, to select hyperparameters, thresholds and budgets. Reserve the existing three 10,000-request panels for evaluation. All came from SQuAD training. Earlier aggregate and conditional results on these collections are already known. Do not fit on the three panels, their subgroup labels or any of their individual grades. No result here is a first look at a fresh collection or a published benchmark result.
+- Keep the exact locator and the original five fixed choices of [the short-answer service](RECOVERY-LIVE.md). For each question record only the features the search and cheap locator can supply. These include the prior scores, the six outputs per retrieved candidate, question and passage lengths, the character coordinates of the candidate quotations and indicators derived from question and boundary tokens. No new embedding of a stored passage is needed. A fresh question still requires encoding.
+- Store the numerical search and locator observations, ungraded expensive replies and grading tables in separate local files. The policy must be able to run on the first alone. Use separate checksums for these three kinds of data. Do not release question strings, answer strings, token identifiers, per-question coordinates or private trace files.
+- Reuse the three earlier indexes. Run the same question order with the same 128-request grouping and the existing 8-bit document codes. Test equality of all eight retrieved addresses, the ordering by the locator and the winning cheap quotation. If there are discrepancies, keep counts and diagnose before reporting identical observations or a direct paired comparison. Never repair a live forecast using a reference answer.
+
+## Why pay for all the answers again?
+
+The old records expose what the selected reader returned after one, two, four or eight **prefix** reads. They do not tell us what would have happened if the reader had checked the sixth passage first. For the counterfactual panel, obtain one actual response to each of the eight passages in exactly the original full-reader grouping. Store candidate index, character coordinates, peak, null, separation and real wrapped token count. Compare the resulting full winner to the old live answers and compare each prefix of the same table to its separately batched original call. A perturbation to batch shape may affect an answer. Preserve the differences.
+
+Report prefix decisions on the original five recorded answer columns. Report any proposed new subset decision on the common table of eight responses, including the corresponding recomputed competitors. These scores are **replay of paid observations**. They do not establish the performance, numerical identity or speed of an online execution with different padding. Real deployment requires measuring the reader afresh with verification, decision and indexing costs included.
+
+## Reproduction and safeguards
+
+Run an interface check on a training sample before the full capture. Use the existing BGE question encoder, locator, prior and complete reader with the publication's 384-token wrapper and verification batches of 32. Grade only after collecting the predictions. Rebuild a response from its source coordinates and verify every reference grade. Retain the common hard and late definitions for the protected comparison. Audit the panel, output sizes, model inputs and passage coverage. Record a timer to identify incomplete captures. Do not count this offline generation as a live cost saving.
+
+For context, [Adaptive-k](https://aclanthology.org/2025.emnlp-main.1017/) uses a gap in sorted relevance, [DynamicRAG](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f69d2246a85e28c3e63dee3daf8d4af8-Abstract-Conference.html) learns reranking with downstream feedback, and [Stop-RAG](https://arxiv.org/abs/2510.14337) estimates when to stop an iterative search. Here we buy a subset of a fixed list after observing all eight locator outputs. Use a matched score-gap control and a direct learned control under this visibility rule. This setting cannot stand in for the original systems on their tasks.

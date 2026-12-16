@@ -10256,3 +10256,601 @@ $$
 With an empty maximum take zero. Each violated constraint is repaired by linearity. The others cannot be violated by a mixture of two feasible values for that coordinate. Compute the rate of the resulting channel or use the convex combination of the individual rates as an upper bound. Every upper witness may depend on all grades. It makes no claim to being learnable from the free features.
 
 Within a group, rows with identical costs and signed loss vectors at every action can be collapsed into one row of their combined weight. Replace the original conditional distributions inside that class by their average. This preserves expected loss, expected cost and marginal action probabilities by group. Concavity of entropy shows that $H(A\mid I)$ cannot go down, so information cannot go up. Conversely a policy on the smaller table lifts by repetition with exactly the same information. Thus only multiplicities and distinct decision outcomes within each group are needed. A table of coarser bins of **outcomes** could change the problem and needs its own error bounds. This is different from coarsening only the side information.
+
+## 638. Closing a cost gap without a tolerance
+
+In the grouped linear program of [the routing experiment](CHANNEL.md), write the vector of total cost and losses of action $a$ in group $g$ as $v_{ga}=(c_{ga},l_{ga})$. Include one nonnegative slack variable in each budget equality. At a basic feasible solution, pick one basic action $a_g$ per group. There has to be at least one, since its weights sum to one. Subtract its column from the other columns in the same group. The first coordinates of the resulting columns are their incremental costs, and the remaining coordinates are their loss differences. A slack has first coordinate zero and a unit vector of losses. Dropping the selected base columns and the normalization constraints leaves $k$ basic columns for $k$ budgets. With $C$ their incremental costs as a column vector and $D$ their matrix of loss columns, solve
+$$
+D^\top\lambda=-C .
+$$
+Each unused action has reduced price $c_{ga}-c_{ga_g}+\lambda^\top(l_{ga}-l_{ga_g})$. The reduced price of an unused slack is its own multiplier. If all are nonnegative then the base action is a minimum within each group, every positive action ties it and every positive slack has zero multiplier. Evaluating the lower bound by summing group minima and subtracting the budget prices therefore gives exactly the feasible cost.
+
+If an unused column has negative reduced price, increasing it by one unit requires changing the other incremental weights by $-D^{-1}d$ for its loss difference $d$. Restore each group's base weight by subtracting the total change of the other weights. Increase along this direction to the first zero of a decreasing basic variable. Every resulting weight is rational and nonnegative. This step preserves the equality constraints, even at a degenerate pivot with step zero. The [implementation](src/channel_polish.py) breaks ties by first variable index and imposes a step limit. The final [checker](src/channel_verify.py) needs no pivot trace. It independently tests the original constraints and equality of the two prices. This separates failure to find a suitable starting basis from a claim that no other policy is cheaper.
+
+## 639. Checking conditional information with integer arithmetic
+
+The [lower bound](#636-a-lower-bound-at-any-nonnegative-vector-of-prices) and [upper bound](#637-a-feasible-upper-bound-and-lossless-reduction-of-the-table) use logarithms and exponentials. Floating point optimization proposes candidates. A second calculation using only integers and rational arithmetic gives the interval. Use unit $2^{-192}$ for function values, rounding outward on every operation. Here is why the two elementary routines in [the checker](src/channel_math.py) enclose the true values.
+
+1. For $x\ge0$ and $h=2^{84}$,
+$$
+\max(0,1-x/h)^h\le e^{-x}\le(1+x/h)^{-h}.
+$$
+Apply $e^u\ge 1+u$ with both signs of $x/h$. Start at outward roundings of the two bases, using the reciprocal on the right, and square 84 times. Squaring on a nonnegative interval preserves endpoint order.
+2. Extract a power of two by exact integer comparisons, $x=2^m u$, $1\le u<2$. For $v=(u-1)/(u+1)$,
+$$
+\ln u=2\sum_{j=0}^{k-1} \frac{v^{2j+1}}{2j+1}+\rho,\qquad
+0\le \rho\le\frac{9 v^{2k+1}}{4(2k+1)}.
+$$
+Integrate the geometric series for $2/(1-v^2)$ and bound the tail using $0\le v\le1/3$. With $k=28$ all terms are nonnegative, so simple outward rounding suffices. Apply the same expansion to $u=2$ for $\ln2$. A negative exponent $m$ reverses its endpoints.
+
+Prices are multiples of $10^{-15}$ in nats. Trial group probabilities are multiples of $10^{-30}$. Subtract the smallest priced cost in each request before applying the exponential routine. The subtraction cancels in each likelihood ratio. For a lower bound on $-\ln z_i$, add the subtracted minimum back and use an upper endpoint for the shifted normalizer and its logarithm. In the correction term take an upper numerator over a lower denominator, retain **every** action and round its log maximum upward. Subtract an upper bound on the priced limits. Clip the result below by zero and divide by the upper endpoint of $\ln2$.
+
+For the upper witness, multiply the trial law by the lower endpoint of the shifted exponentials and normalize these integers. Round probabilities down on the same $10^{-30}$ grid, giving the remainder to the largest. All results of this operation are legal candidate channels. Generate the repair law from the strict, unrestricted policy in §638 using the same rounding convention. Require strict slack on every constraint. Round the common repair fraction **up** to the $10^{-28}$ grid. Test every mean in the repaired channel by integer comparisons, including both small subsets. For each positive action probability, evaluate the upper log of its exact ratio to the conditional marginal, multiply by that probability, and sum. This sum is nonnegative. Divide by the lower endpoint of $\ln2$. Round the final two bit endpoints outward on a $10^{-12}$ grid. The [verification program](src/channel_rates.py) rejects insufficient precision in a positive denominator and a negative, crossed or excessively wide final interval.
+
+Only prices and trial group probabilities are needed beside the preceding action certificate. The upper witness does not rely on exact equality in any first-order optimality condition. A poor optimization could widen the interval, but cannot by itself certify a false feasible cost or threshold.
+
+## 640. One message about the value of more reading
+
+In the [single-use experiment](SIGNAL.md) let $X$ be the request, $G$ its visible description, $U$ public randomness independent of the request, $M$ the sender's symbol and $Y$ the received symbol. The sender knows the true outcome of every action on its request. The receiver chooses the action $A$ given $(U,G,Y)$ and possible private randomness. An alphabet of size $K$ at error probability $p$ has transition probabilities $1-p$ on the diagonal and $p/(K-1)$ off it. Use $0\le p\le(K-1)/K$ when $K>1$. A single symbol at $K=1$ has no transmission error and no information.
+
+**Convexification.** For fixed $G=g$ any strategy is a mixture of deterministic encoders and decoders. Fix all public and private coins in advance, assigning unused random choices to the other possible inputs. Each resulting code specifies a message for each request and one action per received symbol. Conversely any lottery over such codes can be sampled using the public coin. Within one group, averaging the sender's strategy over identical rows and drawing from that average preserves expected work and quality. Fixing those draws again shows that the grouped table suffices. Distinct groups can choose their lotteries separately using a vector of public draws. Thus the whole problem is a linear program with one convex combination per group and four linear quality constraints.
+
+**Pricing every code.** At nonnegative loss prices $\lambda$, let $r_{ia}=c_{ia}+\lambda^\top\ell_{ia}$ and $C_{ga}=\sum_{i\in g}r_{ia}$ with multiplicities included. A decoder lists the $K$ actions $d_1,\ldots,d_K$, allowing repeats. At intended message $j$ the expected price is
+$$
+\alpha r_{i,d_j}+\beta\sum_{b=1}^K r_{i,d_b},\qquad
+\beta=p/(K-1),\qquad \alpha=1-K\beta .
+$$
+For $K=1$ put $\alpha=1$, $\beta=0$. Since $\alpha\ge0$, the optimal sender chooses an action minimizing $r_{ia}$ on the support $S$ of the decoder. For a fixed support, assign one slot to each action and give any unused slots to an action minimizing $C_{ga}$ in $S$. The lowest possible group price is therefore
+$$
+\min_{1\le |S|\le K}
+\left\{
+\alpha\sum_{i\in g}\min_{a\in S}r_{ia}
++\beta\left(\sum_{a\in S} C_{ga}+(K-|S|)\min_{a\in S}C_{ga}\right)
+\right\}.
+$$
+The sum of these minima less the priced total allowances divided by $N$ is a lower bound when all totals and allowances use the same sum convention. A feasible mixture meeting it is globally optimal. This proof includes codes giving the same output on different symbols and rules using private coins. It gives the sender advance knowledge of the answers and scores. With an unchanging decoder per group the sender can still randomize. Requiring a single fixed decoder restricts the available mixtures, so an impossibility for the larger problem also applies to that case.
+
+## 641. Computing every price without enumerating every encoder
+
+For a single request sort priced outcomes $r_1\ge\dots\ge r_m$, retaining the action labels and the sets $P_j$ of labels in the first $j$ ranks. For any nonempty support $S$,
+$$
+\min_{a\in S} r_a=r_m+\sum_{j=1}^{m-1}(r_j-r_{j+1}){\bf1}\{S\subseteq P_j\}.
+$$
+Indeed the indicator first becomes true when the cheapest selected label enters the prefix. Ties give zero differences. Add $r_m$ at the full set and the gaps at their prefix sets. Do this for every request in the group. For each label in turn, add the current value at each set containing that label to its copy with that label removed. After processing a label, every table cell includes the contributions that differ only by including it. Induction over labels gives the sum over all supersets after $m$ passes. Thus each nonempty cell now holds the required sum of minima. The work per group is $O(n_g m\log m+m2^m)$, plus the time to reconstruct a winning assignment. In this experiment $m=5$.
+
+Solve a smaller linear program with only a few codes, always including the full reader when arbitrary decoders are allowed. Its multipliers determine these prices. Add an improving code for each group that has one and repeat. If there are no improvements, the rational multipliers on the restricted optimum also certify the unrestricted lower bound. Before accepting any result, [check the entire price minimum again](src/signal_game.py). This uses the decomposition idea of [Dantzig and Wolfe](https://doi.org/10.1287/opre.8.1.101). Termination within a computational limit is a separate issue.
+
+For a proposed fixed decoder, an artificial expensive full reader can keep early restricted problems feasible. For a claim of feasibility it must have zero mass in every group. To show impossibility for that decoder set the work charge to zero, take a nonnegative vector of prices and check that even the minimum total priced loss exceeds the priced allowance. If so no feasible policy could have that decoder. This argument says nothing about another choice of fixed decoder.
+
+## 642. Necessary information and the reliability of the symbol
+
+With $K\ge2$,
+$$
+I(X;A\mid G)\le I(X;U,Y\mid G)=I(X;Y\mid G,U)
+\le \log_2 K-h_2(p)-p\log_2(K-1),
+$$
+where $h_2$ is binary entropy, taking $0\log 0=0$. The receiver has no further information about $X$. Public randomness is independent of it even within a group. Conditioning on the intended symbol bounds the remaining channel uncertainty below by the entropy of one row of the transition matrix. Output entropy is at most $\log_2 K$. These facts give the displayed inequality, including a randomized sender. Combine it with §635. An allowance whose lower rate bound exceeds the right side is impossible with one symbol. Satisfying this capacity inequality need not suffice for one use.
+
+The symmetric channel is $\alpha I+(1-\alpha)\mathbf1\mathbf1^\top/K$. Sending the result through a second channel of this form multiplies the two coefficients $\alpha$. Thus any larger error up to $(K-1)/K$ can be simulated by a smaller error and additional randomization. Where $\alpha=0$, the receiver has no input-specific information besides its group. The minimum feasible cost is nondecreasing in the error rate. A pair of checked points, one feasible and one impossible, brackets the greatest tolerable error. At zero noise enlarging the alphabet never hurts because a sender can ignore new symbols. At positive noise simply ignoring a new symbol does not give the old transition probabilities.
+
+## 643. A forecast for all sets of passages
+
+Consider [eight archived replies per question](BEACON.md) at a fixed numerical precision. Every candidate has a score, source and span fixed before deciding what to buy. Break ties in the original retrieval order. On any nonempty selected set $S$, return its highest-scoring candidate. An empty set returns the cheap quotation. Let $W$ be the full reader's winning position, $c$ the cheap quotation's position and $T$ the event that the cheap answer has the same source and character interval as the full answer. Distinct candidates refer to distinct sources. Then
+$$
+\operatorname{agree}(S)={\bf1}\{W\in S\}+{\bf1}\{S=\emptyset\}{\bf1}_T,\qquad
+T\ \Longrightarrow\ W=c.
+$$
+This identity can fail for a reader that recomputes scores under different padding, compares a paid score to an unpaid candidate or changes its tie convention. Check the original live answers separately.
+
+Condition on all cheap inputs $X$. Set $p_j=\Pr(W=j\mid X)$, $q=\Pr(T\mid W=c,X)$ and $p_0=p_cq$. Take $q=0$ on a zero-probability conditioning event. Give candidate $j$ nonnegative weight $r_j$ known from $X$. This weight can reflect the price of missing a later item. Define $w_j=r_jp_j$ and $b=r_cp_0$. Independently buy each candidate with probability $x_j$ using fresh coins. The expected weighted agreement is
+$$
+A(x)=\sum_j w_jx_j+b\prod_i(1-x_i).
+$$
+Indeed, the only way to agree after a purchase is to have bought the full winner. With no purchases we rely on the cheap match. These two events are disjoint. The product uses independent purchasing coins. It needs no assumption of independence between candidate scores.
+
+This yields the gradient and a differential equation for a path of purchase probabilities $x(t)$,
+$$
+g_j(x)=w_j-b\prod_{i\ne j}(1-x_i),\qquad
+a'(t)=\langle g(x(t)),x'(t)\rangle,\qquad a(0)=A(x(0)).
+$$
+The chain rule gives the unique integral $a(t)=A(x(t))$ for each differentiable path. Two scans of prefix and suffix products evaluate the entire gradient in linear work, even if some $x_i=1$. The derivative is the expected change from forcing a purchase instead of withholding it, with the other purchase probabilities fixed. A forecast of $p$ and $q$ therefore describes all $2^m$ expected agreement scores with $m+1$ numbers. It does not specify their realized outcomes or a human reference answer.
+
+## 644. When the best next read has negative value
+
+Let the price of checking candidate $j$ be $c_j\ge0$. At an empty decision the value including cost is $b$. At any nonempty set it is $\sum_{j\in S}(w_j-c_j)$. Thus choose all candidates with strictly positive $w_j-c_j$ if their total surplus exceeds $b$. Otherwise make no purchases. This is optimal over all subsets, and over all randomized selections independent of unobserved grades conditional on $X$, because mixing cannot improve the maximum. Equalities are resolved using fewer purchases. If restricted to a prefix menu, compare prefix sums less prefix costs and include $b$ only when the empty decision is allowed.
+
+However, a greedy controller compares the best *individual* surplus with $b$. If $w=(0.40,0.35,0.25)$, $b=0.37$ and $c_j=0.1$, no first step looks profitable. Buying all three gives 0.70 after cost instead of 0.37. The reserve value of the cheap answer is lost just once. At the empty decision all three derivatives after cost are negative. Refining a numerical gradient at this point cannot cure the failure. The nonnegative cross derivatives $b\prod_{h\ne i,j}(1-x_h)$ describe why these choices can be complementary. With zero reserve value the independent threshold is already optimal.
+
+For the [placement premiums](BEACON-FIT.md), take $r_j=1+u{\bf1}_{j\ge4}+v{\bf1}_{\rho(j)\ge4}$ where $\rho$ is the locator's ranking. This weights a full-reader winner that was hard to find. It cannot exactly weight all questions on which the **human** source was hard to find. If $W$ is wrong, these can be different. The difference between any two scores in $[0,1]$ is bounded above by the indicator that the returned source or span changed, when the score is a function of that response and the fixed reference. This gives a conservative upper bound on loss with true subgroup indicators. The proxy premiums have no such guarantee for human subgroups.
+
+## 645. Which field errors can affect the decision?
+
+Let $\widehat w,\widehat b$ be estimates at the same costs. Define $e=\widehat w-w$. Every paid decision has value error $\sum_{j\in S}e_j$, which lies between the sum of all negative errors and the sum of all positive errors. Include the empty decision's error $e_0=\widehat b-b$. The loss in true net value from using an estimated optimum is at most
+$$
+\max\{e_0,\sum_j(e_j)_+\}-\min\{e_0,-\sum_j(-e_j)_+\}.
+$$
+To prove it, add and subtract the two estimated values. The difference of the chosen and optimal value errors bounds the regret, since the estimated optimizer has at least as large an estimated value. This gives a uniform result for every subfamily of the same actions. If the true gap to the second best is strictly larger than this bound, every estimated maximizer is correct.
+
+The unrestricted solver also has an exact decomposition. A wrong purchase sign on candidate $j$ costs $|w_j-c_j|$ when the chosen and true optima are both nonempty. Sum over the symmetric difference. A mistaken empty decision costs the excess of the true sum of positive surpluses over $b$. Selecting a nonempty set when the empty decision was optimal costs the reverse difference plus the price of all its wrong signs. These identities follow by summing positive and negative terms. Predicting the sign on a consequential late source can matter more than making many small changes to estimates already on the right side of the price.
+
+## 646. Why a second observation can improve human utility
+
+Condition on a question's available features $X$. Its paid responses have random utilities $U_j$ and scores $Z_j$. The returned position $J_S$ maximizes score in a fixed nonempty purchase set $S$, with a fixed tie rule. Put $\mu_j=E[U_j\mid X]$ and $p_{j,S}=\Pr(J_S=j\mid X)$. Then
+$$
+E[U_{J_S}\mid X]=\sum_{j\in S}\mu_jp_{j,S}
++\sum_{j\in S}\operatorname{Cov}\big(U_j,{\bf1}\{J_S=j\}\mid X\big).
+$$
+Expand $U_{J_S}$ as the sum of the selected utilities and apply the definition of covariance. This expression also applies to a linear combination of human scores and subgroup-weighted utility.
+
+Suppose the second sum is nonpositive for all $S$. At any fixed nonnegative prices $c_j$, the net value of a nonempty purchase set is then at most
+$$
+\sum_{j\in S}p_{j,S}(\mu_j-c_j)\le\max_{j\in S}(\mu_j-c_j).
+$$
+The inequality uses $\sum_{j\in S}c_j\ge\sum_{j\in S}p_{j,S}c_j$. If the reader can return the sole paid response from any singleton, the best feasible action is therefore among the empty decision and the singletons. A model that separately estimates each response's utility and the winning probabilities, then multiplies them as if conditionally independent, cannot justify buying multiple responses at once under this objective. The claim requires that all the singletons are available. It can fail for a reader forced to buy prefixes.
+
+More precisely, let $a$ maximize $\mu_j-c_j$ in $S$. A strict improvement over that singleton is equivalent to
+$$
+\sum_{j\in S}\operatorname{Cov}\big(U_j,{\bf1}\{J_S=j\}\mid X\big)
+>\sum_{j\in S}p_{j,S}(\mu_a-\mu_j)+\sum_{j\in S}c_j-c_a.
+$$
+This criterion is exact, with no ranking model assumption. A large covariance in a pooled sample can be caused by differences between questions. Only the conditional quantity controls the decision at fixed $X$.
+
+## 647. A signed field for every subset of graded replies
+
+Fix one realization with positions $\pi_1,\ldots,\pi_m$ in decreasing order of score. Write $u_j$ for the utility at position $\pi_j$ and $u_{m+1}=b$ for the utility of the cheap answer. Define $P_j=\{\pi_1,\ldots,\pi_j\}$ and $d_j=u_j-u_{j+1}$. On an arbitrary selected set $S$,
+$$
+U(S)=b+\sum_{j=1}^m d_j{\bf1}\{S\cap P_j\ne\emptyset\}.
+$$
+If the first selected rank is $k$, the terms from $k$ through $m$ telescope to $u_k-b$. If there are no purchases all the indicators vanish. This proof assumes the scoring and tie order are fixed across all choices, as in §643. It does not apply to a generator whose entire answer changes according to which sources it is given.
+
+Average over independent purchasing coins with probabilities $x_i$, holding this realization fixed. The resulting potential and its derivatives are
+$$
+F(x)=b+\sum_{j=1}^m d_j\left(1-\prod_{i\in P_j}(1-x_i)\right),\qquad
+\partial_iF(x)=\sum_{j:i\in P_j}d_j\prod_{h\in P_j\setminus\{i\}}(1-x_h).
+$$
+These coefficients are signed. A higher-ranked, incorrect passage can displace the correct answer. At most $m$ prefix coefficients and one base utility suffice for the complete realized field. For correct source, when at most one position is correct, at most two differences are caused by entering and leaving that position and at most one by the cheap baseline. Some of these can coincide.
+
+For a new request only $X$ is known. Its expected coefficient at a nonempty support $T$ is
+$$
+a_T(X)=E\left[\sum_{j:P_j=T}d_j\ \middle|\ X\right].
+$$
+The conditional potential has the same formula using $E[b\mid X]$ and these coefficients, by linearity. In general there can be as many as $2^m-1$ nonzero coefficients after averaging. A short representation per realized ranking does not establish a short representation of its conditional expectation. For any approximation, the sum of absolute coefficient errors bounds the worst error of **differences** between two expected utilities on the entire cube. Each difference of coverage weights lies in $[-1,1]$ and the base term cancels. This also bounds the regret of optimizing the approximate potential with any unchanged price rule.
+
+## 648. A rival that can displace the true source
+
+Let $G$ denote the index of the human source, with an additional outcome for a missing source. Conditional on $G=j$ and the cheap information $X$, denote the token F1 of the paid answer at $j$ by $Y_j\in[0,1]$. Define $R_j$ to be the set of other candidates that outrank $j$ according to the reader with fixed scores and tie order. Put $s_j=\Pr(G=j\mid X)$, $m_j=E[Y_j\mid G=j,X]$. Split the law of $R_j$ into two distributions by weighting it by $Y_j$ and $1-Y_j$, respectively, then normalizing. Omit a term whose total mass is zero. Equivalently, draw a private auxiliary coin with probability $Y_j$ of heads after fixing the paid outcomes. Conditional on $G=j$, call the two coin outcomes $+$ and $-$. For each $D$ write
+$$
+H_j^\pm(D)=\Pr(R_j\cap D=\emptyset\mid X,G=j,\pm).
+$$
+
+For a paid set $S$, the expected correctly sourced F1 equals
+$$
+\sum_{j\in S}s_j m_j H_j^+(S\setminus\{j\})
+$$
+and expected source accuracy is this expression plus $\sum_{j\in S}s_j(1-m_j)H_j^-(S\setminus\{j\})$. This follows by conditioning on the true passage and the auxiliary coin. No correctness of the reader is assumed. The construction permits low-utility replies and high-utility replies from the same source to face different competition. In contrast, using the same survival function for both groups discards their dependence conditional on the source.
+
+For the empty set, let $c$ be the locator choice and replace these predictions by $s_c m_c^{\rm cheap}$ and $s_c$. To estimate the contribution of the late group to correctly sourced F1, retain only sources beyond third place. Apply the corresponding known position filter in the locator order for the hard group. The resulting sums are unconditional contributions with respect to the question distribution. A subgroup mean separately requires the subgroup probability. The discrepancy between correctly sourced and ordinary F1 is the nonnegative expected overlap on a wrong source, bounded above by the probability of missing the correct one.
+
+## 649. Recovering a law from the individual and collective risks
+
+Fix one of the distributions in §648. Put $p_i=\Pr(i\in R)$ for $d$ rivals and $B=\Pr(R\ne\emptyset)$. Any such distribution satisfies
+$$
+\max_i p_i\le B\le\min(1,\sum_i p_i).
+$$
+These limits follow from inclusion and the union bound. Conversely **every** $B$ between them is feasible. If $B=0$ the set is empty. Otherwise put $r_i=p_i/B$. Then $0\le r_i\le1$ and $\sum_i r_i\ge1$. Conditional on a nonempty set we need these marginals.
+
+If $\sum_i r_i=1$ the conditional set must have cardinality one and $\Pr(R=\{i\}\mid R\ne\emptyset)=r_i$. Otherwise solve for the strictly positive $t\le1$ satisfying
+$$
+t=1-\prod_i(1-tr_i).
+$$
+To see existence and uniqueness, put $f(t)=1-\prod_i(1-tr_i)$. It is increasing and strictly concave on $(0,1)$ because at least two $r_i$ are positive. Expanding its second derivative gives the negative sum of all ordered two-factor products $r_ir_j\prod_{a\ne i,j}(1-tr_a)$. Also $f(0)=0$, $f'(0)>1$ and $f(1)\le1$. Thus $f(t)/t$ decreases continuously from $\sum_i r_i$ to a value at most one. A component equal to one gives $t=1$.
+
+Now draw independent inclusions with probabilities $tr_i$, conditioning on at least one inclusion. This event has probability $t$. The resulting marginals are exactly $tr_i/t=r_i$. Prepend an empty set with probability $1-B$ to obtain the desired law. This proves sufficiency as well as a construction.
+
+**Maximum entropy.** The log of the conditional law on each permitted nonempty subset is a constant plus a linear combination of its indicators. Remove any coordinates fixed at zero or one, which all competing laws must also fix. Every law satisfying the same marginals thus has the same expectation of this log. Subtracting its entropy from that of the constructed conditional law gives the nonnegative relative entropy to the constructed law. Equality requires the two to coincide. Since $B$ itself is fixed, the unconditional entropy is $h(B)$ plus $B$ times this conditional entropy. This proves the claimed optimum for the [specified information](CANOPY.md) without a claim that the actual reader follows it.
+
+## 650. Computing the field without dividing by a vanishing normalizer
+
+For independent rival purchase probabilities $x_i$, the survival probability under §649 is
+$$
+H(x)=1-B\,\frac{1-\prod_i(1-tr_ix_i)}{t}.
+$$
+Any event in which a purchased rival is included in $R$ already implies $R\ne\emptyset$, explaining the division by $t$. With $a_i=r_i x_i$, the quotient equals the polynomial
+$$
+Q(t,a)=\sum_i a_i\prod_{h<i}(1-ta_h).
+$$
+The equality follows by telescoping the products. This gives the stable extension $Q(0,a)=\sum_i a_i$ and avoids subtracting two almost equal quantities at small $t$. Bisection compares $Q(t,r)$ to one, so the spurious zero solution of the original equation cannot trap the solver. After $k$ bisections the midpoint error is at most $2^{-(k+1)}$ in exact arithmetic. Moreover
+$$
+0\le-\partial_t Q(t,a)\le\sum_{h<i}a_ha_i\le d(d-1)/2.
+$$
+This bounds the resulting survival error by $B\,d(d-1)2^{-(k+2)}$. It is an approximation bound for the selected law. It does not bound the error from using inaccurate $p_i$, $B$ or a wrong dependence model.
+
+The partial derivative of $H$ with respect to $x_i$ is $-p_i\prod_{h\ne i}(1-tr_h x_h)$, including the categorical limit. The complete potential for independent purchases is the empty value times $\prod_i(1-x_i)$ plus the weighted sum of terms $x_j H_j^\pm(x_{-j})$ from §648. Its directional derivative along an observation path gives a scalar differential equation with the empty value as its initial condition. Each extra coordinate may contribute a new source and displace other sources. Prefix and suffix scans yield the value and every partial derivative in $O(m^2)$ operations for $m$ candidates at fixed parameters. A complete grid over all purchase sets still has $2^m$ vertices.
+
+In particular, the model agrees exactly with the prescribed no-competition value, every one-rival marginal and the all-rivals survival probability. Intermediate sets are generally unidentified. For three rivals consider the distributions assigning equal probability to $\{1\},\{2,3\}$ and to $\{2\},\{1,3\}$ respectively. Both give $p_i=1/2$ and $B=1$. The probability of surviving rivals 2 and 3 together is one half under the first and zero under the second. Even perfect parameters and an arbitrarily fine solve cannot recover this missing distinction.
+
+## 651. What can one initial read tell us about the rest?
+
+Fix the initial evidence $X$, with $m$ candidate passages. Let $J$ be the index of the eventual full-reader winner, $p_j=\Pr(J=j\mid X)$, and $r_j\ge0$ a known weight. Put $w_j=r_jp_j$. By §643, after buying any nonempty set we match the full answer if and only if $J$ was bought, holding the table and scoring order fixed. Let $b$ be the expected weighted agreement of taking the free answer instead. Each bought candidate costs $\lambda\ge0$.
+
+Read $a$ first and observe $Z_a$, with $q_{az}=\Pr(Z_a=z\mid X)$. Denote the conditional response law by $L_{ajz}=\Pr(Z_a=z\mid J=j,X)$. An entire additional set can be bought once, and the final decision among purchases uses the usual scores. The best expected objective for this first choice is
+$$
+V_a(\lambda)=w_a-\lambda+\sum_{j\ne a}\sum_z(w_j L_{ajz}-\lambda q_{az})_+.
+$$
+Indeed, the first term counts the event $J=a$ independently of later choices. For every other candidate and every observed $z$ the unconditional expected gain from buying it in that branch is $w_j L_{ajz}-\lambda q_{az}$. There is no overlap between the distinct winning events and no common upper limit on the next set. Buy precisely the positive terms. This proves the formula, even when some responses have probability zero. The best value is $\max(b,\max_a V_a)$. A mixed plan cannot do better because its objective is linear in mixing probabilities. A one-round plan is feasible by ignoring $Z_a$ and choosing any first member of its set, so this value always weakly dominates §643 **in the same probability model**.
+
+When $J$ denotes the human source, missing is an additional possible state of zero reward. Exactly the same proof optimizes the chance of **including** that source in the paid set. An incorrect paid answer can outrank the correct one, as in §648. This second objective is a proxy for a human grade. Neither objective is equivalent to maximizing the observed F1 on each group. An answer-dependent permission to keep the cheap answer after spending would also change this derivation.
+
+## 652. A resolution identity for the first passage
+
+For a fixed $a$, define $M_j=r_j\Pr(J=j\mid Z_a,X)$ for $j\ne a$. If the first response is retained at a coarser resolution $U=g(Z_a)$, define $N_j=E[M_j\mid U,X]$. Let $D_a(\lambda)$ be the difference of the two optimized values in §651 for the **same paid first candidate**. Then
+$$
+D_a(\lambda)=\sum_{j\ne a}E[(M_j-\lambda)_+-(N_j-\lambda)_+\mid X]\ge0,
+\quad
+\int_0^\infty D_a(\lambda)\,d\lambda=
+\tfrac12\sum_{j\ne a}E[(M_j-N_j)^2\mid X].
+$$
+The inequality follows by conditional convexity. For the identity integrate the triangle of area $u^2/2$ for every nonnegative ordinate $u$ and use $E[M_jN_j\mid X]=E[N_j^2\mid X]$. The prices have bounded support for positive gain, so the exchange of integral and expectation is valid. For a fixed price the improvement is zero if and only if for every candidate the posterior value never falls strictly on both sides of the price within a positive-probability coarse cell. Equality on the boundary can be assigned either way. The area formula is candidate-specific. It need not survive a varying choice of the best first observation or a difference of maxima with the free answer.
+
+A direct consequence is that a large total change in a forecast can be operationally irrelevant at the chosen price. Refining a numerical grid for integrating a fixed posterior is also different from observing a finer response. If $\widehat M$ is an approximate posterior payoff and we buy when $\widehat M>\lambda$, the true conditional loss per decision is at most $|M-\widehat M|$ because a wrong decision lies across the price boundary. Averaging this bound covers one fixed opening. It does not repair errors in choosing which opening to use.
+
+## 653. A compact response model and a value for every first choice
+
+Suppose that, for fixed $a$, the response is distributed as $A_a$ if $J=a$ and $B_a$ otherwise. This assumes that, conditional on $X$ and a losing $a$, the response is independent of which other candidate won. Then $q_a=p_a A_a+(1-p_a)B_a$ and
+$$
+M_j=w_j\,B_a(Z_a)/q_a(Z_a)\qquad(j\ne a)
+$$
+on positive-mass outcomes. All other candidates share the same multiplier. For $q=0$ no branch is needed. The optimal next candidates are therefore a prefix of the other candidates ranked by decreasing $w_j$. The [planned trial](LANTERN.md) estimates $A_a,B_a$ directly. A rank-changing response would invalidate this restriction but not the general identity in §651.
+
+For price $s$, the useful work following observation $z$ can be computed without dividing by its predicted probability. If $B_a(z)>0$, define $k$ as the number of other weights strictly greater than $s\,q_a(z)/B_a(z)$. With $U_k$ their sum, the contribution is $B_a(z)U_k-sq_a(z)k$. Otherwise it is zero. Summing over outcomes gives $V_a$ after adding the mandatory first term. Sorting once, omitting the first candidate from prefix sums, and searching each branch by threshold gives all $m$ first values at one price in $O(mh\log m)$ time and $O(mh)$ space for $h$ response categories. The arithmetic code may use direct comparisons for the eight-candidate case.
+
+To see why it matters **which** item we open, take three equally likely winners, equal rewards, no free value and price $0.30$. First consider an item with a response independent of the winner. Its value is $1-3(0.30)=0.10$. An equally likely item revealing whether it wins allows immediate stopping when it does. Otherwise both remaining weights become $1/2$. This gives value $1-0.30(1+2\cdot2/3)=0.30$. Marginal winner probability alone does not capture the value of an observation.
+
+## 654. A scalar information state for any sequence of paid observations
+
+Fix the cheap evidence and use §653 for every candidate. In addition assume that given the eventual winner $J$, candidate responses are independent. Require $B_i(y)>0$ for every possible response. A candidate is read at most once. The $B_i$ are the laws of a reply when candidate $i$ is **not** the full winner. Take independent draws from all $B_i$ as a reference probability measure. The actual density of observed replies to the already purchased set $D$, relative to the reference, is
+$$
+z=1+\sum_{i\in D}d_i(Y_i),\qquad d_i(y)=p_i\left(\frac{A_i(y)}{B_i(y)}-1\right).
+$$
+For each possible winner, all likelihood ratios are one except for the single winning candidate if it has been visited. Averaging over that winner proves the formula. If the order and stopping decisions are functions of past observations, their same factors are present in both measures and cancel. Every $d_i$ has mean zero under $B_i$ and lower bound $-p_i$. A never-observed missing outcome of mass $1-\sum p_i$ is possible. In particular $z$ is at least the sum of the remaining prior masses and the missing mass. Given a positive-density history, each unread candidate still has conditional probability $p_j/z$. **All changes to unread probabilities pass through one scalar**, in addition to the set of unread addresses.
+
+What is the expected additional paid value? It suffices to account for the winner at the moment it enters the purchased set. If $J$ was already purchased, no subsequent answer can displace it under the fixed scoring rule. Reward for earlier purchases is sunk and contributes nothing to later incremental decisions. In the human source version this is only an inclusion reward. Write $S$ for the remaining set and $F_S(z)$ for the optimal additional expected reward **multiplied by the current density**. The posterior gain for buying $j$ immediately is $w_j/z-\lambda$. Future replies have actual probability $B_j(y)(z+d_j(y))/z$. Multiplication by $z$ gives the recursion
+$$
+F_\varnothing(z)=0,\qquad
+F_S(z)=\max\left(0,\ \max_{j\in S}\left[w_j-\lambda z+
+\sum_y B_j(y)F_{S\setminus\{j\}}(z+d_j(y))\right]\right).
+$$
+When there is no nonempty extension of a zero-density history its value can be set to zero. At the root compare $F_{[m]}(1)$ with the cheap answer's value $b$. There is no cheap option after paying for a read. A plan with a limited number of future observations is feasible here. In particular the optimal forecasted value cannot be less than §651 under the same law, price and weights. That statement makes no assumption that the realized answers benefit when the forecast model is wrong.
+
+## 655. A differential equation for stopping and a safe elimination test
+
+Fix a remaining set and view $F_S$ as a function of $z$. The recursion makes it the maximum of finitely many affine functions. Equivalently, for any fixed strategy its payment under the reference process is $\lambda z$ times the expected number of future reads plus a term independent of the starting $z$. Its benefit is independent of the starting $z$ when expressed in density units. Therefore $F_S$ is convex, continuous, nonincreasing and $\lambda |S|$-Lipschitz. For $\lambda>0$ it vanishes once $\lambda z\ge \sum_{j\in S}w_j$. At a point with a unique active slope,
+$$
+\frac{dF_S}{dz}=-\lambda E_B[N_S^\star(z)],\qquad
+F_S(z)=\lambda\int_z^\infty E_B[N_S^\star(v)]\,dv .
+$$
+Here $N_S^\star$ counts future purchases under a strategy optimal at the indicated density. The integral is unaffected by choices at isolated kinks. One-sided derivatives use the smallest and largest expected counts among optimal strategies, respectively for right and left. The expectation is under the reference measure. It is not the observed mean work on a question population. For $\lambda=0$ the optimal value is the sum of all nonnegative weights. A distinct derivative with respect to the price at the initial state, when defined, is minus expected purchases under the actual forecast distribution, by the envelope of the strategies' affine price functions.
+
+**Skip a possible first choice without exploring its children.** Compare buying $i$ next with ignoring it and optimizing over the other items. Since $d_i\ge-p_i$ and $F_{S\setminus\{i\}}$ is decreasing and Lipschitz, the improvement over ignoring is at most
+$$
+w_i-\lambda z + (|S|-1)\lambda p_i .
+$$
+If this is negative, $i$ cannot be the optimal next choice. Equality allows a tie. The argument does not eliminate $i$ permanently. A later observation may change the state. If every immediate gain is negative, stopping still need not be optimal. Two equally likely winners, reward one, perfect disclosures and price 0.6 give an expected net gain $1-1.5(0.6)=0.1$ from searching, even though the first gain is $-0.1$. A sufficiently small symmetric disclosure error gives the same strict inequalities.
+
+## 656. Bounding the value without solving the entire observation tree
+
+**Perfect disclosure.** Replace every paid response by a truthful indicator of whether the purchased candidate is $J$. This dominates any channel in §654 for the stated objective. Given a true indicator we can generate the old reply using the chosen law and fresh independent randomness. If the indicator is positive there is no further reward. Along the path of all negatives the policy therefore follows a single list. For a list $i_1,\ldots,i_k$ and current state $z$, its value in density units is
+$$
+\sum_{t=1}^k\left[w_{i_t}-\lambda\left(z-\sum_{h<t}p_{i_h}\right)\right].
+$$
+For a fixed set of $k$ items the largest prior probabilities should go first, since an adjacent inversion wastes $\lambda$ times the probability gap. To choose the subset, process the candidates in increasing prior order, prepending a larger candidate or skipping it. With $k$ selected so far, prepending $i$ adds $w_i+\lambda k p_i$ to the intercept. Maximizing by count and then subtracting $\lambda k z$ gives a quadratic-time upper bound at that state. Its use is legitimate for pricing a different channel under a *fixed* initial utility $b$. If the cheap answer itself is recalibrated under the perfect disclosures the comparison changes.
+
+**A second upper bound for eliminating branches.** We can discard every item's negative drift at once by replacing $z$ in later costs by the smallest possible remaining density. Starting from a node with remaining candidates $S$, the $t$-th charge on any path is at least $\lambda(z-P_{t-1})$, where $P_{t-1}$ sums the $t-1$ largest prior probabilities still in $S$. The first $k$ rewards sum to at most the $k$ largest weights. This bound follows path by path under the reference law and applies even when the policy length depends on the replies. The maximum difference over $k$ is an upper bound. An even simpler stopping test is $\max_{i\in S} w_i\le\lambda(z-\sum_{i\in S}p_i)$. A sufficient condition for buying *all* remaining items to be optimal is $\min_{i\in S} w_i\ge\lambda(z+\sum_{i\in S}\max_y d_i(y))$. Every future immediate gain is then nonnegative on every path. The all-purchase value is $\sum_i w_i-\lambda |S| z$ since the reference increments have mean zero.
+
+## 657. A finite price for discretizing the information state
+
+Consider approximating the recursion in §654 on a mesh of width $h$. Require the next states and both interpolation endpoints to lie in the domain used. One way to guarantee this is to allocate a common margin for all upward shifts and one additional mesh cell per future stage, extending the algebraic recursion to all real inputs for bounding purposes. Let $\widehat F$ be the linearly interpolated solution obtained by maximizing the same alternatives at mesh points. It is an upper bound on the true value. By induction the inputs at the knots are upper bounds. The true function is convex so their chords are upper bounds between knots. A convex nonincreasing $L$-Lipschitz function at relative position $u$ inside a cell lies at most $Lh\,u(1-u)$ below its chord. The left endpoint can be at most $Lhu$ above the function and the right cannot be above it. This proves an error at most $Lh/4$ per interpolation.
+
+An average, addition of fixed payoffs and maximum over the same alternatives cannot amplify a common sup-norm error. Thus for $k$ remaining items
+$$
+0\le \widehat F_S(z)-F_S(z)\le\lambda h\,k(k+1)/8 .
+$$
+The errors need not be incurred along every branch. This bound is for value, not for the identity of the next passage. When an estimated action's lower bound exceeds the upper bounds of all other choices, it is uniquely optimal. Otherwise one may calculate the ambiguous branches exactly. An exact computation on $m$ candidates with $h_0$ possible observed states per candidate has at most $(1+h_0)^m$ distinct partial assignments by marking each as unseen or observed. This count can be reduced by the stopping and elimination bounds. The mesh spacing $h$ and the number of observable categories $h_0$ measure two different sources of resolution.
+
+## 658. A tighter test for a branch that cannot win
+
+The elimination argument of §655 does not need the worst possible negative shift. On a given branch the gain from a lower future density is bounded by $(|S|-1)\lambda(-d_i)_+$. Positive shifts only lower the optimal continuation. Taking expectation under the reference process yields the sharper test
+$$
+w_i-\lambda z+(|S|-1)\lambda p_i\sum_y(B_i(y)-A_i(y))_+<0 .
+$$
+The sum is the total variation distance. A candidate with the same response distribution when winning or losing cannot be the best next probe if it would make an immediate loss. This test assumes the strategy that ignores the candidate is allowed. It is not safe for a mandatory first purchase or an ordering that requires visiting this candidate before any other. The [binary solver](native/trail.cpp) excludes those uses and allows the candidate to reappear later. It also checks the all-purchase and immediate-stop bounds before branching.
+
+The binary recursion labels each item unseen, observed low or observed high. Its cache therefore has at most $3^8=6,561$ entries for one initial decision on eight items. A live service can solve the smaller decision again after each actual paid observation. Re-solving in this way visits at most $\sum_{j=1}^8 3^j=9,840$ nonempty state slots along any full sequence, counting repeated states in fresh solves. The fully observed terminal set does not require a slot. The distinction matters when comparing memory retained across calls with total planning work.
+
+## 659. A finite, one-dimensional domain for the sequential information field
+
+Let $\lambda>0$. Use the assumptions of §654. Write $p_0=1-\sum_i p_i$ for probability of missing the winner altogether, $r_S=p_0+\sum_{j\in S}p_j$ and
+$$
+x=z-r_S=\sum_{i\notin S}e_i(Y_i),\qquad e_i(y)=p_i A_i(y)/B_i(y).
+$$
+A purchase increases $x$ by a nonnegative amount. In these coordinates the optimal noninitial value $G_S(x)=F_S(r_S+x)$ obeys
+$$
+G_S(x)=\max\left(0,\max_{j\in S}\left[w_j-\lambda(r_S+x)+
+ \sum_y B_j(y)G_{S\setminus\{j\}}(x+e_j(y))\right]\right).
+$$
+The initial answer compares $G_{[m]}(0)$ with $b$. A common finite stopping boundary and a smaller boundary for each subset are
+$$
+X_S=\max\left(0,\ \max_{j\in S}\left[\frac{w_j}{\lambda}-p_j-p_0\right]\right),\qquad X=X_{[m]}.
+$$
+The empty set has boundary zero. Any later purchase of $j$ pays at least $\lambda(x+p_j+p_0)$ in density units because $x$ never decreases and $j$ is then still in the remaining set. Above $X_S$ no purchase can add strictly positive value even on an individual reference path. Thus $G_S(x)=0$ for every $x\ge X_S$, including equality. There is no artificial boundary error. For a singleton the boundary is sharp. If $X=0$, initial stopping is optimal. A width may be zero despite a nonzero price and positive benefits.
+
+The elimination test in §658 also gives a second ceiling on the range where $j$ can be an optimal next purchase,
+$$
+x\le \frac{w_j}{\lambda}+(|S|-1)p_j\,\mathrm{TV}(A_j,B_j)-r_S .
+$$
+Above the maximum of these ceilings, all next purchases lose to some feasible alternative and stopping is optimal. Either test can be applied to noninitial subsets. It suffices to keep zero for the other entries beyond the boundary. We still evaluate every candidate at the initial point to get separate upper bounds for competing first decisions.
+
+## 660. A lower approximation one can actually execute
+
+Put knots $0=x_0<\cdots<x_N=X$ on the common domain when $X>0$. At each knot of each noninitial subset store an upper value $U$, a strategy with value $L$ at that knot, its expected number of future reads $c$ under the reference laws, its expected number $C$ under the forecast times the starting density, and its next action. Take all numbers zero for a stop. A strategy at a knot is a finite tree mapping replies to choices. Its value if followed starting at a nearby point $t$ is **exactly**
+$$
+L-\lambda c(t-x_k),\qquad C(t)=C+c(t-x_k).
+$$
+For each prefix, the density of arriving at its node under the forecast relative to the reference measure increases by $t-x_k$ when translating the initial coordinate. Its contribution to the read count thus changes by this constant times the reference probability of that node. Sum over purchases. Each purchase's added reward in density units is independent of the starting coordinate. These statements are for a fixed tree, even if a different strategy is optimal at $t$.
+
+For a new child coordinate $t=x_k+e_j(y)$ use the better of the two neighboring strategies evaluated by this formula and stopping. Resolve ties deterministically. Use zero beyond the common boundary. Call the resulting lower value $\ell_y$ and its counts $c_y,C_y(t)$. Use the chord of the two upper values for the upper estimate $u_y$. For action $j$ at the parent knot,
+$$
+L_j=w_j-\lambda(r_S+x_k)+\sum_y B_j(y)\ell_y,\qquad
+U_j=w_j-\lambda(r_S+x_k)+\sum_y B_j(y)u_y .
+$$
+For this lower strategy store $c_j=1+\sum_y B_j(y)c_y$ and $C_j=r_S+x_k+\sum_y B_j(y)C_y(t)$. Maximize the two value estimates separately, including stopping, and store the counts of the lower maximizer. At the root include $b$ with both counts zero. Since $z=1$ there, the root $C$ is an expected purchase count. Convexity of $G_S$ and induction give the upper bound. An executable strategy gives the lower bound. If the chosen root strategy's lower value exceeds all other first actions' upper values, the initial action is uniquely optimal under the model. Equalities do not certify uniqueness.
+
+**Execution must retain the selected knot.** Start at the root knot and pay for its stored action. Only after paying, obtain the local response. From the parent knot and response, compute the same proposed child coordinate and select the same neighboring strategy used during construction. Move to that strategy's knot even when the actual information coordinate is some distance away. This follows the tree evaluated above, by induction. Recomputing the later comparisons at the actual coordinate with different successors would implement a different policy and could invalidate the stated lower value. The computation can store knot actions and reconstruct the child choices on demand. No future responses belong in this stored policy.
+
+## 661. A bound on the gap between the executable and upper solutions
+
+Let $h$ denote the largest knot spacing. Consider an interpolation at fractional position $u$ inside a cell of width $\Delta$ in a subset with $k$ remaining purchases. Let $D_k$ bound the largest knot gap at this stage. The maximum of the two translated strategies and zero is at least the $(1-u,u)$ mixture of the translated strategies. Their slopes lie in $[-\lambda k,0]$. Consequently the mixture falls below the chord of their lower values by at most $\lambda k\Delta u(1-u)$. The upper chord exceeds this lower chord by at most $D_k$. The off-knot gap is at most $D_k+\lambda kh/4$. The same bound trivially holds above the terminal boundary. The weighted average and maximization in §660 cannot increase the largest gap between corresponding actions. Values at one remaining item are exact at knots. Hence
+$$
+D_m\ \le\ \frac{\lambda h\,m(m-1)}8 .
+$$
+The root is a knot. This bound also applies to the actual strategy's suboptimality there. The computed difference $U-L$ may be much tighter. Eliminating provably suboptimal actions at internal knots preserves the upper bound because an exact maximizer remains. An adaptive rule may choose any mesh using these intervals before receiving replies. Its bound is the interval for the mesh actually executed. These inequalities are in real arithmetic. Ordinary floating-point calculations need independent checks or outward rounding for a machine certificate.
+
+A direct implementation uses at most $2^m(N+1)$ nodes and $O(2^m m N H)$ work with $H$ reply symbols per location. Shifted positions can be mapped to cells by one monotone scan per location and response, independent of the subset. The scalar reduction avoids storing $(H+1)^m$ different histories but the unread subsets still grow exponentially with their number of addresses. For eight candidates, fifteen response symbols and 128 intervals the two counts are 33,024 nodes and 4,294,967,296 partial assignments. These are storage opportunities. Reachable states, initialization and the expense of buying actual evidence determine runtime.
+
+## 662. Recovering a competition winner from independent continuous observations
+
+Consider the following alternative to §654. Fix the cheap evidence. Let $p_i>0$ with $\sum_i p_i=1$. Give each address an independent exponential time $T_i$ of rate $p_i$. A paid read reveals its time. The address $J$ with the smallest time is the winner. For address $i$, integrating $p_i\exp(-t\sum_j p_j)$ over $t\ge0$ gives $\Pr(J=i)=p_i$. Give reward $\alpha_i\ge0$ when we buy the eventual winner and it is $i$, and put $w_i=p_i\alpha_i$. The random times are signals in the model. They do not measure processor seconds.
+
+Let $S$ contain the addresses still unseen and write $P=\sum_{i\in S}p_i$. Let $t$ be the best time seen, initially infinity. The unrevealed variables are independent with their original distributions, even under adaptive ordering. This follows by conditioning on any paid history and the private randomness of the strategy. Selection of the history does not involve any of the unobserved values. For nonempty $S$ the probability the winner is already covered is $u=\exp(-Pt)$, initially zero. The expected additional reward credited immediately upon purchasing $i$ is
+$$
+\alpha_i\Pr(J=i\mid\text{history})=\alpha_i\int_0^t p_i e^{-Ps}\,ds
+=\frac{w_i}{P}(1-u).
+$$
+Credit at purchase, whether or not the reader can then tell it has won. Each candidate can be paid for only once. The price is $\lambda>0$ per read. Additions of such expected credits and costs therefore give the correct expected value of a strategy. Once we make a purchase there is no free fallback. At the initial decision the reader can instead take the cheap answer worth $b$.
+
+Given next purchase $i$ and nonempty child $S'=S\setminus\{i\}$, let $P'=P-p_i$, $r=P'/P$, and $Z=\exp(-P'T_i)$. Then
+$$
+u'=\max(u^r,Z),\qquad \Pr(Z\le v)=v^{p_i/P'},\quad 0\le v\le1.
+$$
+This update uses a maximum rather than a sum of contributions. The relative probabilities of the remaining addresses are unchanged. The joint law of losing observations differs from §654 because losers must have times above the winner.
+
+## 663. An exact continuous decision field with finitely many slopes
+
+For a nonempty remaining set define $G_S(u)$ as $P$ times the maximum expected future net gain, excluding all previous rewards. Stopping now adds zero. The scaled Bellman equation takes the form
+$$
+G_S(u)=\max\left(0,\max_{i\in S}\left[
+w_i(1-u)-\lambda P+\frac1r E\,G_{S'}(\max(u^r,Z))
+\right]\right).
+$$
+Omit the last term when $S'$ is empty. This equation has no time mesh. To see why, put $h_c(v)=(c-v)_+$ for $0\le c\le1$. Use the cumulative distribution in §662 to integrate a single such function,
+$$
+\frac1r E\,h_c(\max(u^r,Z)) =
+\frac1r \int_0^c {\bf1}_{v>u^r}v^{p_i/P'}\,dv
+=(c^{1/r}-u)_+ .
+$$
+Each slope change is carried to a new position **without changing its size**. The all-stop solution is zero. Inductively each child is convex, decreasing in the weak sense, piecewise affine and zero near $1$. Thus it is a nonnegative sum of the $h_c$, the coefficients being the upward jumps in slope. The equation preserves these properties, since the finite maximum of convex nonincreasing piecewise affine functions has them and all paid actions have negative value at $1$.
+
+At any interior point of a linear piece with active purchase $i$, outside finitely many changes of slope,
+$$
+G'_S(u)=-w_i+G'_{S'}(u^r).
+$$
+The child derivative is zero for a last purchase. Starting with slope zero at a stop and repeating this identity shows that every slope is minus the sum of weights over some subset of $S$. One interpretation is the list of purchases under the hypothetical continuation in which none improves the current best time. A branch of zero probability can be read by a limiting choice of the derivative. The function can be recovered by integrating this step field back from $G_S(1)=0$. The negative derivative is an unnormalized benefit, distinct from expected reads. At a differentiable price the negative price derivative of $G_S/P$ is instead the expected number of reads. To see this, bound the value at neighboring prices below by the affine value of the current optimal strategy at those prices. The derivative, when it exists, must equal this affine slope.
+
+**Finite algorithm.** Start each action at the right with line $w_i-\lambda P-w_i u$. Traverse the child's breakpoints $c$ from right to left. At a positive slope jump of size $a$, increase the intercept by $a c^{1/r}$ and increase the magnitude of the negative slope by $a$. The upper envelope of all these lines from all available paid choices and the stop line gives $G_S$. Retain each first action on the interval it wins. At the root evaluate every paid action at $u=0$ and compare with $b$ after dividing by $P$. If a first purchase is required, drop both the free answer and stopping **only at this first step**. In particular a required purchase can have negative value. Later actions see only their own current unread set and best observed time.
+
+There are at most $2^{|S|}$ distinct slopes including stopping, and at most that many pieces after merging ties. Across all subsets at most $3^m$ pieces suffice by the binomial theorem. With unrestricted first choices there are at most $m3^{m-1}$ lines generated from children before adding stops. Either count is an upper bound, not a measured runtime. If the order must be fixed, each suffix has only one candidate action and clipping at zero can add at most one segment. At most $O(m^2)$ pieces are needed over the suffixes. All claims concern the model in real arithmetic. Ties need a deterministic choice. Near machine-precision crossings one should check the value and the actions separately.
+
+## 664. Turning one paid answer into a time and checking whether the model fits
+
+Under §662, observing $T_i=t$ before any other observation implies $q_i=\Pr(J=i\mid T_i=t)=e^{-(1-p_i)t}$. For $0<p_i<1$ and $0<q_i<1$ the inverse is
+$$
+t_i=-\frac{\log q_i}{1-p_i}.
+$$
+A single-observation classifier can therefore feed this controller. For a discrete reply with prior $p_i$ and conditional likelihoods $A_i(y),B_i(y)$ from §654, the Bayes probability is $q_i=p_i A_i(y)/(p_i A_i(y)+(1-p_i)B_i(y))$. One can also fit $q_i$ directly. These inversions use only information at the paid position and the pre-existing features. They require a separate calibration test. For a coarse observation the implied time generally is not itself exponential. For example, an uninformative reply has $q_i=p_i$ deterministically. Its inferred time is constant at a given prior.
+
+In the ideal model, $U_i=\exp(-p_i T_i)=q_i^{p_i/(1-p_i)}$ is uniform on $[0,1]$ given the original evidence. The $U_i$ are conditionally independent and their marginal laws do not depend on that evidence. The smallest transformed time wins. Testing uniformity, checking the agreement of that ordering with the recorded winner and measuring proper scoring losses on single observations can detect failures of these assumptions. Even perfect marginal calibration of $q_i$ alone need not imply a correct joint model. These tests are diagnostics and must not be used to peek at unbought replies when deciding whether to pay.
+
+## 665. What one local probability identifies about the next purchase
+
+Fix a paid set $D$, its complement $S$ and $P=\sum_{j\in S}p_j>0$. For this section put $\sum p_j=1$ over all candidates. For each paid reply observe just $q_i$, the posterior that address $i$ wins when using its own reply and the original evidence. Under the assumptions of §654,
+$$
+e_i=p_i A_i(y_i)/B_i(y_i)=(1-p_i)q_i/(1-q_i),\qquad
+D_{\rm sum}=\Pr(J\in S\mid y_D)=\frac{P}{P+\sum_{i\in D}e_i}.
+$$
+This is simply Bayes' formula at a single site followed by the density calculation. On ordinary positive-density histories the posterior of an unseen $j$ is $D_{\rm sum}\,p_j/P$. A limiting exact disclosure $q_i=1$ covers the winner. If every observation is uninformative, $q_i=p_i$ and $D_{\rm sum}=P$. This last property need not hold for a literal inversion to times.
+
+Under §662 with exact times, instead,
+$$
+D_{\rm time}=1-\exp(-P\min_{i\in D}t_i)=1-\max_{i\in D} q_i^{P/(1-p_i)} .
+$$
+Again the unseen address $j$ has posterior $D_{\rm time}\,p_j/P$. With no purchase take both probabilities as one. With exactly one paid observation, both give $1-q_i$. If ordered by descending $w_j$, both therefore make the same first two purchase decisions for the same prior, initial action, prices and single-site measurement. A difference in acquired sets can start only with the third attempted purchase. Each update uses one additional scalar, either a sum or a running minimum. After sorting, immediate-gain evaluation at every stage takes linear time. The spending rule does not require the entire distribution of future observations.
+
+**Two realizations with the same first evidence.** With three equally likely candidates and two uninformative responses, the sum rule gives $1/3$. Treating the two nominal posteriors $q_1=q_2=1/3$ as exact time observations gives $1-\sqrt{1/3}$, about $0.423$. This numerical disagreement also occurs with very narrow bins around the indicated clock times, in the limit. The posterior of the winner at a single observed address does not determine the combination law.
+
+## 666. Bounds when the race time is only partially observed
+
+Suppose independent exponential times are observed through independent local channels that see only their own time, given the cheap features. Decisions may adapt to earlier channel outputs. Conditional on the observed output history the hidden observed times remain independent. Indeed the likelihood of these outputs factors by location and the policy's choices contribute no additional information after conditioning on that history. Set $X_i=\exp(-(1-p_i)T_i)$ and $a_i=P/(1-p_i)$, so $0<a_i\le1$. Then $q_i=E[X_i\mid Y_i]$, and
+$$
+D_{\rm partial}=1-E\left[\max_{i\in D}X_i^{a_i}\mid Y_D\right] .
+$$
+Here $q_i$ always means the original *single-location* update. Unobserved competitors are independent of all releases. Since $X_i\le X_i^{a_i}$, the probability of coverage is at least $\max_i q_i$. Also $1-\max_i b_i\ge\prod_i(1-b_i)$ on the unit cube. Taking expectations, using independence and Jensen's inequality for the concave powers gives
+$$
+\prod_{i\in D}(1-q_i^{a_i})\ \le\ D_{\rm partial}\ \le\ 1-\max_{i\in D} q_i .
+$$
+The exact-time plug-in estimate also lies inside these bounds. At a single observation they coincide. With multiple observations neither the upper nor the lower expression must reproduce the true remaining probability. Computing the product by revisiting the stored scalar summaries at each step costs at most quadratic arithmetic over the initial list, with no new evidence cost. The inequalities concern an assumed distribution, not an assurance of coverage on a particular request.
+
+**A falsifiable implication of the coarsening model.** Given the original visible features, a calibrated $q_i$ must have mean $p_i$. For every convex $f$ for which the expectations exist, Jensen's inequality gives $E f(q_i)\le E f(X_i)$. In particular $E(q_i^2)\le E(X_i^2)=p_i/(2-p_i)$, hence $\mathrm{Var}(q_i)\le p_i(1-p_i)^2/(2-p_i)$. An observed violation tests both forecasts and their assumptions. The diagnostic of §664 requiring a uniform distribution is stronger. Uniformity is expected of exact times and can fail with honest partial observation.
+
+## 667. Computing every pair of opening and continuation prices
+
+Sort the candidates once using cheap weights. Let $v=w_{\rm first}-b$. With opening price $\alpha$ the immediate rule pays if $v>\alpha$. If it pays, every later action depends on observed history and continuation price $\lambda$, independently of $\alpha$. A mandatory first purchase sets the opening test to true. For a fixed recorded row, let $d_k$ be the expected immediate benefit of position $k$ at the prefix through $k-1$ using one specified probability update. One can precompute these on a complete response archive offline. A deployed reader observes the required prefix only. The rule reaches $k\ge2$ if and only if $v>\alpha$ and $\min_{2\le l\le k} d_l>\lambda$. This statement uses prefix minima. The raw sequence of benefits need not be monotone.
+
+A grid of $A$ opening prices and $B$ continuation prices need not be tested by $AB$ complete evaluations per row. For any additive statistic let $Y_0$ denote its value when declining and $Y_\lambda$ its value under a compulsory first purchase. The aggregate for the price pair is
+$$
+\sum_i Y_{0i}+\sum_{i:v_i>\alpha}(Y_{\lambda i}-Y_{0i}).
+$$
+Sort the opening prices. Bin each row by the number of opening prices strictly below its $v_i$. For each continuation price, suffix sums of adjustments over these bins return all opening results. A single shared sort or binary search costs $O(n\log A)$ for $n$ rows with an already sorted price list. The work per statistic after computing compulsory outcomes is $O(nB+AB)$ for all paired prices. Subgroup means use indicators in the numerator and fixed subgroup counts in the denominator. This exact identity does not protect against overfitting when selecting among many prices.
+
+## 668. Learning the value of the next passage when outcomes can deteriorate
+
+Fix a rule for nominating the next location and a rule for returning the current answer. Both can depend on previous paid observations. Imagine all the observations recorded offline under that nomination order. Let $\mathcal F_k$ describe the actual information available after $k$ of $m$ purchases. The reward $R_k$ for stopping then is bounded and may depend on **hidden** references. Even a purchased response need not reveal its reward. The increments $Y_j=R_j-R_{j-1}$ can be negative. Write $c_j>0$ for the bounded cost of buying observation $j$, known at the decision, uniformly bounded away from zero. Let $p\ge0$ denote a common price per unit of cost and $g_j=E[Y_j\mid\mathcal F_{j-1}]$. These assumptions cover a finite tree and extend to arbitrary finite-horizon filtered observations with regular conditional laws. The question is whether to continue, with no possibility of jumping past an unpaid entry.
+
+For any stopping rule $\tau$, the expected net gain over the free response is
+$$
+E\sum_{j=1}^m {\bf1}_{\{\tau\ge j\}}(g_j-pc_j).
+$$
+Indeed, the decision inside the indicator is made at $j-1$. There is no need to observe $R_{j-1}$. The incremental value before purchase $j$ thus satisfies
+$$
+V_j(p)=\big[g_j-pc_j+E[V_{j+1}(p)\mid\mathcal F_{j-1}]\big]_+,
+\qquad V_{m+1}=0 .
+$$
+The inside is continuous and strictly decreasing by at least $c_j$ per unit of price, eventually negative. Set $h_j$ to its unique positive zero when one exists, otherwise to zero. A reader who reaches $j$ buys if $h_j>p$. Stopping at a tie is optimal. Let $H_{j,k}=\min_{j\le i\le k} h_i$. The price controls all stopping decisions simultaneously. A single fully observed path only tells us the reward of each answer on that path. It does not reveal the conditional thresholds.
+
+**Value at every price from future thresholds.** One has
+$$
+V_j(p)=E\left[\sum_{k=j}^m c_k (H_{j,k}-p)_+ \mid \mathcal F_{j-1}\right].
+$$
+The last step follows immediately. Inductively replace $V_{j+1}$ in the recursion by this expression. If $p\ge h_j$, both sides are zero. Otherwise subtract the inside of the recursion at its zero $h_j$. The change in the immediate term is $c_j(h_j-p)$. For every future threshold $a=H_{j+1,k}$, the change in its contribution divided by cost is $(a-p)_+-(a-h_j)_+=(\min(a,h_j)-p)_+$. This proves the identity. Its right derivative is minus the expected future work under the strict rule, including ties on the stopping side. The expectation of the minimum over a path cannot in general be replaced by the minimum of expected thresholds.
+
+## 669. A local convex loss that learns the entire price curve
+
+Let $a_k=H_{j+1,k}$ for $k>j$. Regress on the **visible history at step $j-1$** using the following sample loss for a proposed threshold $z\ge0$,
+$$
+L_j(z)=\tfrac12 c_j z^2-Y_jz+\tfrac12\sum_{k>j} c_k(a_k-z)_+^2 .
+$$
+The negative derivative of the conditional expected loss is exactly the inside of the Bellman recursion at price $z$, by §668. The first term gives strict convexity. Consequently its unique conditional minimizer over nonnegative prices is $h_j$, including the corner at zero. The continuation terms here use future **conditional prices** in the respective future histories, not hindsight winners. The gradient and curvature for fitting are
+$$
+c_jz-Y_j-\sum_{k>j}c_k(a_k-z)_+,\qquad
+c_j+\sum_{k>j}c_k{\bf1}_{a_k>z},
+$$
+using the right curvature at a breakpoint. Extending the same convex expression to negative $z$ and clipping its unconstrained conditional minimizer at zero gives the same answer. For unit costs and any reward interval of width $M$, $h_j\le M$ since even a single purchase costs at least $M$ at this price and the total reward improvement cannot exceed $M$. A tree fit within a restricted function class need not recover the conditional minimizer.
+
+**Example.** A first observation worth zero reveals whether the second would earn one or lose one, with equal probability. The last threshold is either one or zero. The first solves $z=(1-z)/2$, hence $z=1/3$. An immediate-change regression and an average-change regression to the end would both give zero. In contrast, if the first observation never reveals the sign, the second threshold is zero and buying the first has no value either. The two examples have the same distribution of complete reward paths. It is the information released along them that changes the field.
+
+For a constant fit, average the $Y_j$ over training histories and find the zero of the corresponding monotone equation with every future term and weight. A scalar bisection suffices. We fit backwards. To limit optimism, a complete inner fit on other articles constructs the continuation terms for each held-out training article. Refitting on these terms still need not yield an unbiased estimate of the ideal continuation. A wrong future prediction, limited features, finite data and shifts of the observation law all matter.
+
+## 670. A uniform regret bound from local equation errors
+
+Take arbitrary nonnegative bounded predictions $z_j$ measurable at the appropriate histories. Define $A_{j,k}=\min_{j\le i\le k} z_i$. Given these predictions put
+$$
+d_j=c_j z_j-E\left[\sum_{k>j} c_k(A_{j+1,k}-z_j)_+\mid\mathcal F_{j-1}\right],
+\qquad
+\tilde g_j=\begin{cases}
+d_j& z_j>0,\\
+\min(d_j,g_j)& z_j=0.
+\end{cases}
+$$
+Under these altered conditional gains the predictions are the **exact** local thresholds. Backward substitution proves this because the continuation value is the conditional sum of positive parts in §668, with $A$ in place of $H$. At a zero prediction the value of even a free step is nonpositive. This construction needs no interpretation of the altered gains as calibrated human scores.
+
+Let $\Delta_j=g_j-\tilde g_j$. This is a local conditional gradient error, with the appropriate one-sided test at zero. At **every** price the expected regret of the learned stopping rule relative to the optimal rule for the same order and answer function satisfies
+$$
+0\le \mathcal R(p)\le E\sum_j |\Delta_j|\,
+\left|{\bf1}_{H_{1,j}>p}-{\bf1}_{A_{1,j}>p}\right|\le \sum_j E|\Delta_j|.
+$$
+Subtract the two expected gains. The part evaluated under $\tilde g$ is nonpositive by optimality of the predicted rule for those gains. The remainder is bounded termwise as displayed. The proof does not multiply the error by the number of possible histories.
+
+For the price integral we have the sharper bound
+$$
+\int_0^\infty \mathcal R(p)\,dp\ \le\ \tfrac12 E\sum_j \Delta_j^2/c_j .
+$$
+Indeed for a bounded, nonnegative, adapted nonincreasing path $q$ of purchase cutoffs the integral of net utility over price equals
+$J_g(q)=E\sum_j(g_j q_j-\tfrac12 c_j q_j^2)$
+by integration of each indicator. The set of such paths is convex. Put $q=H_{1,\cdot}$ and $v=A_{1,\cdot}$. Since $v$ maximizes $J_{\tilde g}$, the directional derivative toward $q$ is nonpositive. Expanding the quadratic gives
+$$
+J_g(q)-J_g(v)\le E\sum_j[\Delta_j(q_j-v_j)-\tfrac12 c_j(q_j-v_j)^2]\le \tfrac12 E\sum_j\Delta_j^2/c_j .
+$$
+This compares causal policies in a common nomination order, not an unrestricted selector. Measuring $\Delta_j^2$ itself would require knowledge of the conditional means. A realized squared gradient includes variation from future observations. It is an upper bound in expectation by conditional Jensen, using a positive part at the boundary, and can be very loose.
+
+**Observable comparison.** For unit costs, record the gains $Y_j$ and the causal cutoffs $q_j$ over a full trajectory. The sum of $Y_jq_j-q_j^2/2$ estimates the integrated net gain against stopping free. The differences between these sums compare learned policies directly. A hindsight upper bound is the area under $\max_k(R_k-R_0-kp)$ including $k=0$. Adjacent slopes of the least concave majorant of the reward sequence, clipped below at zero, yield its optimal cutoffs. Indeed the upper envelope of lines of slopes $-k$ changes where two points of that majorant meet the same supporting line of slope $p$. Pooling adjacent increasing slopes computes these cutoffs, counting each block's slope once per step in that block. The comparison with a hindsight reader measures both the cost of missing information and errors of the learned policy. It is not a regret measurement relative to the unknown optimal causal policy.
+
+## 671. A balance law for the recoverable deficit
+
+For the chain of §668 assume the final reward dominates every other reward on every realization. Early rewards may rise or fall. Define $D_i=R_m-R_i\ge0$. This is a training label. It is not a forecast made from the current input. For example, take $D_i$ to be a sum of the positive losses of the early answer against the full answer, computing a loss separately on each measure, and set $R_i=-D_i$. Agreement with the final winner also meets the premise. Ordinary signed F1 change need not.
+
+At zero price, going to the end is optimal, so
+$V_{j+1}(0)=E[D_j\mid\mathcal F_j]$.
+For any $p\ge0$ the inside of the recursion in §668 becomes
+$$
+E\left[D_{j-1}-pc_j-\sum_{k>j} c_k\min(p,H_{j+1,k})\mid\mathcal F_{j-1}\right].
+$$
+Indeed $Y_j=D_{j-1}-D_j$, so the future contribution can be written as $V_{j+1}(p)-V_{j+1}(0)$. Apply the representation in §668, using $(a-p)_+-a=-\min(a,p)$ for $a\ge0$. Thus the exact threshold $h_j$ is the unique nonnegative solution of
+$$
+E[D_{j-1}\mid\mathcal F_{j-1}]
+=c_jh_j+E\left[\sum_{k>j}c_k\min(h_j,H_{j+1,k})\mid\mathcal F_{j-1}\right].
+$$
+A zero left side gives zero. Otherwise the price is strictly positive. In particular with unit fees
+$$
+\frac{E[D_{j-1}\mid\mathcal F_{j-1}]}{m-j+1}
+\ \le h_j\le\
+E[D_{j-1}\mid\mathcal F_{j-1}].
+$$
+These endpoints are the two regression controls. The price depends on what future observations might reveal even when the expected current shortfall is known perfectly.
+
+**A differential form.** For a fixed history let $B(p)$ be the right side evaluated at $p$. Then $B(0)=0$ and its right derivative is
+$$
+B'_+(p)=c_j+E\left[\sum_{k>j} c_k{\bf1}_{H_{j+1,k}>p}\mid\mathcal F_{j-1}\right].
+$$
+The field is precisely expected future work after forcing the next action. It decreases weakly with price and is bounded below by the price unit $c_j$. Integrate the field until it equals the expected recoverable deficit. This is the crossing price. Marginal responses, not pictures of trajectories, supply the data for the field. The derivative can jump. The integral is continuous, strictly increasing and concave. Its inverse is Lipschitz with constant $1/c_j$. With fixed future thresholds, adding $\epsilon$ to each target changes the price by at most $\epsilon/c_j$. It does not bound the combined effect of refitting the future thresholds.
+
+## 672. Two convex fits to the same threshold with different noisy labels
+
+For nonnegative price $z$, define $K_a(z)=\frac12[z^2-(z-a)_+^2]$. It has derivative $\min(z,a)$. So one sample loss for §671 is
+$$
+\tfrac12 c_j z^2-D_{j-1}z+\sum_{k>j} c_k K_{a_k}(z),\qquad a_k=H_{j+1,k}.
+$$
+It is strongly convex. The same formula extends to negative $z$ with derivative $\min(z,a)$ in each added term. Its conditional optimum with ideal futures is the same as in §669. To use the logarithm $x=\log z$, simply substituting the exponential in the last display need not preserve convexity. Instead choose a new loss with derivative in $x$ equal to the old derivative in $z$ at $e^x$. With $a>0$, set
+$$
+T_a(x)=
+\begin{cases}
+e^x& e^x\le a,\\
+a(1+x-\log a)& e^x>a.
+\end{cases}
+\qquad T_0(x)=0.
+$$
+This continuous function has derivative $\min(e^x,a)$. Minimize the sample loss
+$$
+c_j e^x-(D_{j-1}+\epsilon)x+\sum_{k>j}c_k T_{a_k}(x).
+$$
+Its right curvature is $e^x(c_j+\sum_{k>j}c_k{\bf1}_{a_k>e^x})>0$. Hence the conditional optimum is unique and finite when the smoothed conditional mean is positive. For finite $x$ the prediction $e^x$ can never forbid buying a free observation. Positive smoothing avoids a divergent optimum when all the observed deficits in a group are zero. With unit costs, adding $10^{-4}$ shifts the ideal threshold for **fixed futures** by at most $10^{-4}$. In the actual fit we also cap prices at the maximum reward width, restrict each tree update and estimate future prices.
+
+**What changes in the statistical task?** For $z\ge0$ the difference between the §669 gradient and the raw gradient here, in that order, is
+$$
+D_j-\sum_{k>j}c_k a_k .
+$$
+It is independent of the trial price. With the true continuation thresholds its conditional expectation is zero, even conditional on $\mathcal F_j$ by §668 at price zero. It need not vanish per realization. This gives another way to view the new estimator. It removes one zero-mean term under the ideal model, but the variance need not decrease because this term may have either sign of covariance with the rest of the gradient. With imperfect future estimates it need not have zero mean. For example, if the only end reward is one after two purchases and neither purchase reveals a random result, the first price is $1/2$. Suppose the second price has been underestimated as $0.2$. The signed-change equation gives the first price $0.1$, whereas the balance equation gives $0.8$. These biases face opposite directions.
+
+## 673. Measuring residuals at zero and at the fitted price
+
+The two errors in the preceding example can be separated even if the full conditional means are unknown. For arbitrary nonnegative predictions $z_j$ let $A_{j,k}$ be their running minima from §670. Define
+$$
+B_j(p)=c_jp+E[\sum_{k>j}c_k\min(p,A_{j+1,k})\mid\mathcal F_{j-1}],
+\qquad
+r_j=E[D_{j-1}\mid\mathcal F_{j-1}]-B_j(z_j).
+$$
+Define $r_{m+1}=0$. Since $\min(z_j,A_{j+1,k})=A_{j,k}$ and $A_{j,j}=z_j$, the expression $B_j(z_j)$ is the fitted total price area of the remaining policy. The signed conditional residual in §670 **before applying the corner correction** is exactly
+$$
+g_j-d_j=r_j-E[r_{j+1}\mid\mathcal F_{j-1}].
+$$
+To verify this identity substitute $g_j=E[D_{j-1}-D_j\mid\mathcal F_{j-1}]$, expand both areas and cancel the uncapped terms by iterated expectation. The corner correction reduces its magnitude.
+
+Thus for unit costs the anytime regret bound in §670 is at most $2\sum_j E|r_j|$, and the integrated bound at most $2\sum_j E[r_j^2]$, by conditional Jensen and $(a-b)^2\le2a^2+2b^2$. There is no exponential propagation term. These are population statements. On scored records, $D_{j-1}-\sum_{k\ge j}c_k A_{j,k}$ has conditional mean $r_j$. Its mean square upper-bounds $E[r_j^2]$ in expectation and also includes noise. Averages can cancel across histories. Neither a small average residual nor an accurate empirical price area guarantees useful results at a particular operating point.

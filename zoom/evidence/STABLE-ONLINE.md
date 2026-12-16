@@ -26,3 +26,20 @@ The new bill is **0.134% above the lower bound**, including all its additional c
 For the ordinary maximum-reuse method, 39 of 2,736 requests ended in a different arithmetic class from their original fresh run. The same 39 had a different class somewhere in their active part. None shared a prior position in a different class. A change of class indicates a potential difference. A match does not prove equality.
 
 With a minimum of ten, the new rule has 55 short final blocks. An uncorrected visibility shortcut would expose 8,368 positions to later words across 142 requests under the formula for the pinned GPU. The actual reader explicitly supplies a mask for these shapes. No inference speed or equivalence claim follows until running the reader. A short-block rule alone is insufficient if changes within the long blocks also matter.
+
+## What happened on the device?
+
+The [randomized timing run](../results/stable_online_timing.csv) compared the same 18 sessions as the [earlier timing test](STABLE-LIVE.md). Each method ran in order on all four views, seeing only the current and previous request. Each response used the original pinned Qwen3 4B model, greedy decoding and the same 80-token cap. Timings include the schedule and generation from token IDs. Preparation of the model, tokenization and equality checks were outside the price. Each method generated 1,867 tokens over 72 requests.
+
+| Run | Positions | Calls | First tokens, s | Complete answers, s | Complete ratio to online |
+|---|---:|---:|---:|---:|---:|
+| Original fresh | 91,159 | 207 | 365.59 | 406.89 | 1.814 |
+| Uniform reuse | 61,463 | 149 | 254.46 | 295.75 | 1.319 |
+| Ordinary corrected reuse | 42,313 | 110 | 183.04 | 224.15 | 0.999 |
+| **Protect short blocks online** | **42,313** | **110** | **183.12** | **224.28** | **1** |
+
+All three reuse methods matched fresh prefill on every checked key and value (6,720,970,752 entries), first-token score (10,939,392 entries), generated token and decoded answer. See [summary](../results/stable_online_summary.csv) and [session hashes](../results/stable_online_sessions.csv). This is an equality test against the original fresh schedule.
+
+The [paired intervals](../results/stable_online_pairs.csv) for the complete time ratios were [1.776, 1.856], [1.296, 1.343] and [0.9982, 1.0007] respectively, using [all 262,144 ordered stratified redraws](../REPRODUCE.md#gw-enumerate-the-paired-session-resamples). Online won 18, 18 and 8 times out of 18. The first-token ratio against fresh was 1.996. These are exploratory intervals for this set of sessions under one realization of device load.
+
+**Did the new rule actually have to act?** No. Compute the last fresh call as $1+((n-1)\bmod512)$ with $n$ from the `positions` column. Its smallest size was eleven. The corresponding minimum for the new work under ordinary reuse, using `tokens`, was twenty. Thus every block here was long enough and the online rule used the same boundaries as ordinary reuse. This run measures the added check on everyday prompts. The separate [six-token example](STABLE-TAIL.md) is evidence that the short case matters. We need to test the rule on all 39 changes of class before judging it there.

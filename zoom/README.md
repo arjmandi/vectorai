@@ -19,9 +19,12 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Does the answer improve as more evidence appears? | [Corrected novel comparison](evidence/TURN-REVISED.md), [all possible title resamples](PERCENTILE.md) and [the original generation study](evidence/TURN.md) |
 | How will we test these claims on stories held out from fitting? | [The 32-reader experiment](HORIZON.md), [its scoring rules](HORIZON-GRADE.md) and [the new stopping guarantee](VELOCITY-LIVE.md) |
 | Can we shrink the memory and process fewer new words? | [43 readers on four training stories](evidence/MATCH.md) and [the early decision rule](VELOCITY-RULES.md) |
+| Do bounded messages preserve answers in a complete story? | [One to sixteen steps on four stories](evidence/BARY-TRIAL.md) and [the measurement plan](BARY-TRIAL.md) |
 | Can finer integration lose information? | [An exact counterexample and a conservation rule](evidence/BARY.md) |
 | Does the same memory give the same answer when heads are regrouped? | [Placing the question at fixed positions](evidence/MATCH-DRIFT.md) |
-| Can a reader reuse work without seeing the next view in advance? | [Preserving short final calls](evidence/STABLE-ONLINE.md) |
+| How much does protecting short blocks cost? | [Online measurements and the missing cases](evidence/STABLE-ONLINE.md#what-happened-on-the-device) |
+| Did the planned reuse save actual time? | [Every generated answer on eighteen sessions](evidence/STABLE-LIVE.md) and [the measurement plan](STABLE-LIVE.md) |
+| Can a reader reuse work without seeing the next view in advance? | [Six tokens that changed an answer](evidence/STABLE-TAIL.md) and [preserving short final calls](evidence/STABLE-ONLINE.md) |
 | Can four views share exactly the same computation? | [The optimal placement of shared block boundaries](evidence/STABLE.md) |
 | Can a small field serve the actual language model? | [Changing all 36 layers](evidence/FOLIO.md) and [the numerical mask audit](evidence/TRIANGLE.md) |
 | How much work survives even perfect prefix compression? | [Dense arithmetic limits](evidence/PREFIX.md), [the all-layer reader](FOLIO.md) and [the rotary position test](ORBIT.md) |
@@ -35,6 +38,18 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Can a history of questions help? | [Testing a 16-number record for each address and protecting the first 96 places](evidence/FLOCK.md) |
 | Can we check early answers in arrival order? | [An equation for the value of future checks and a finite guarantee on errors](evidence/SENTRY.md) and [the price of protecting late answers](evidence/SHIELD.md), with [a way to resume early decisions](evidence/RESUME.md) and [a proof of the minimum cost](evidence/CURTAIN.md) |
 | Can a new opening halve repeated answering time? | [14 readers on 30,000 requests](evidence/COURIER.md) and [the best possible choice at every shared reading speed](evidence/UNION.md) |
+| How much must a routing signal tell us? | [Five actions on 30,000 questions](evidence/CHANNEL.md) and [the limits of a single message](evidence/SIGNAL.md) |
+| Can we choose a useful set of passages first? | [The 30,000-question comparison](evidence/BEACON.md), [the expected value of a set](evidence/BEACON-DESIGN.md) and [what the reader can see](BEACON.md) |
+| Does the same reading price work on adversarial questions? | [Two transfer results](evidence/CROSSING.md), [plan](CROSSING.md), [cost analysis](CROSSING-COST.md) and [two exact fixed costs](output/crossing-fixed.json) |
+| Can we protect the last answer when later reads are free? | [The price of the remaining loss](evidence/RESERVE.md), [plan](RESERVE.md) and [proof](THEORY.md#671-a-balance-law-for-the-recoverable-deficit) |
+| Can we learn the value of continuing directly? | [The price of the next passage](evidence/SNELL.md), [plan](SNELL.md), [the conditional proof](THEORY.md#668-learning-the-value-of-the-next-passage-when-outcomes-can-deteriorate) and [an alternative equation](RESERVE.md) |
+| How does the probability change after each paid observation? | [The remaining evidence](evidence/FUSION.md), [plan](FUSION.md) and [proofs](THEORY.md#665-what-one-local-probability-identifies-about-the-next-purchase) |
+| Is there a continuous model we can solve exactly? | [The first clock to ring](evidence/CHIME.md), [plan](CHIME.md), [calculation](THEORY.md#663-an-exact-continuous-decision-field-with-finitely-many-slopes) and [remaining probability](FUSION.md) |
+| Does a finer decision field actually change what we read? | [Resolution from two to 4,096 intervals](evidence/PRISM.md), [plan](PRISM.md), [why the strategy has an error bound](THEORY.md#661-a-bound-on-the-gap-between-the-executable-and-upper-solutions) and [a continuous alternative](CHIME.md) |
+| Is it worth searching all possible sequences? | [Exact ordering versus just choosing when to stop](evidence/TRAIL.md), [plan](TRAIL.md), [proof](THEORY.md#654-a-scalar-information-state-for-any-sequence-of-paid-observations) and [varying numerical resolution](PRISM.md) |
+| What can we learn from just one paid answer? | [One score bit, five bins or fifteen combinations](evidence/LANTERN.md), [design](LANTERN.md) and [the information value proof](THEORY.md#651-what-can-one-initial-read-tell-us-about-the-rest) |
+| Could another answer displace the correct source? | [One extra probability for seven competing passages](evidence/CANOPY.md), [the plan](CANOPY.md) and [the proof](THEORY.md#648-a-rival-that-can-displace-the-true-source) |
+| Can we forecast the answer before the last layer? | [Training and calibration on 118 stories](evidence/VELOCITY.md) and [the first device check](results/velocity_on_device.csv) |
 | Can a short read recover context outside its window? | [Training, comparison with averages and an answer ceiling](evidence/OUTSIDE.md) · [Buying the next full inspection](evidence/RECHECK.md) |
 | Can we forecast the effect of one more passage? | [7,424 fresh model responses](evidence/CUBE.md), [interactive comparisons](output/Vectorai-Passages.html) and [why moving a sample can beat a finer grid](evidence/PROBES.md) |
 | Can we recognize an improvement? | [Holding out each book reduced searches with a decline from 643 to 248](evidence/JURY.md) |

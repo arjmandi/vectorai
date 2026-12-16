@@ -4968,6 +4968,339 @@ The pilot uses only the first training article at shortened and original sizes. 
 
 The five primary intervals are in `folio_horizon_contrasts.csv`. The catalog of reader trials, per-article input checks, numerical diagnostics, decision costs, all static alternatives and auxiliary intervals use the same `folio_horizon_` prefix. `replay.csv.gz` contains one numerical observation per policy per story. No individual trajectory is published there. Reconstruct the fixed alternatives from its `kind=stop` rows. The timing table uses the corresponding actually charged layer totals from `frames.csv`. The `service.csv` table covers four live adaptive readers only. The cost of the general weight inventory is separate in `shared.csv` and excludes allocator and Python object overhead.
 
+## GN. Verify five actions and their information requirements
+
+Check the fifteen linear optima and all 24 conditional information intervals from the two compact numerical certificates. From `zoom` the following needs only a recent Python standard library. The time to recompute the nonlinear bounds is longer than the time to read the summary CSV.
+
+```sh
+python3 -S -m src.channel_verify
+python3 -S -m src.channel_rates
+```
+
+To rebuild the action table, first restore the three original `recovery_live_part*.npz` archives and their grade summaries using the earlier measurement instructions. The tests, exact pivots and rate calculation can run independently of those archives. These are CPU steps with one numerical thread. The final hashes cover the original search outputs. A different optimizer build can propose other valid witnesses.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_channel*.py
+shasum -c CHANNEL-PLAN.sha256 CHANNEL-RECORDS-CODE.sha256
+python -um experiments.channel_records
+shasum -a256 results/channel_{audit,floor}.csv output/channel-actions.json.gz >CHANNEL-RECORDS.sha256
+shasum -c CHANNEL-EXACT-CODE.sha256
+python -um experiments.channel_exact
+shasum -a256 results/channel_{pivots,exact}.csv output/channel-optimum.json.gz >CHANNEL-EXACT.sha256
+shasum -c CHANNEL-RATE-CODE.sha256
+python -um experiments.channel_rates
+python -S -um src.channel_rates
+shasum -a256 output/channel-rates.json.gz results/channel_{fit,rates}.csv >CHANNEL-RATES.sha256
+```
+
+The anonymous histograms contain multiplicities, rank, length class, difficulty flags and signed grade changes at each action. They do not contain the questions, answers, tokens, source indices or request order. The separate block sums allow the block oracle comparison. Verification establishes optimality for that numerical problem. The [raw scoring pass](experiments/channel_records.py) checks that the original traces implement it. Read [the interpretation](evidence/CHANNEL.md) before turning the bit costs into a systems claim.
+
+## GO. Verify fixed-length messages and transmission errors
+
+The verifier prices every possible decoder support and derives the best encoder at the proposed prices, checks grade and cost equality for the supplied feasible lotteries, checks the fixed-decoder control separately and reproduces all noise and capacity brackets from the earlier tables. No data downloads or fitted models are needed for this pass.
+
+```sh
+python3 -S -m src.signal_verify
+```
+
+For the complete column search in the project environment, use the two published channel files from the preceding section.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c CHANNEL-EXACT.sha256 CHANNEL-RATES.sha256 SIGNAL-PLAN.sha256 SIGNAL-SEARCH-CODE.sha256 SIGNAL-CODE.sha256
+python -m pytest -q tests/test_signal_{game,verify}.py
+python -um experiments.signal_costs
+python -S -um src.signal_verify
+shasum -a256 output/signal-laws.json.gz results/signal_{costs,minimum,limits,fixed,fit}.csv >SIGNAL-PRICES.sha256
+```
+
+In all the `signal_` tables the `errors` field is a count per **thousand** messages. Divide by ten to obtain percent. `centi` is the work allowance in hundredths of a full read. Blank endpoints in `signal_limits.csv` indicate that none of the tested noise values on that side is possible. The column-generation log counts rounds, active columns in the last restricted problem and additional rational pivots. A different valid optimal lottery can lead to a different modal decoder. [Results and conditions](evidence/SIGNAL.md).
+
+## GP. Fit a decision before seeing the full reader's response
+
+[Recording plan](BEACON.md) · [Pilot correction](BEACON-CORRECTION.md) · [Decision and analysis plan](BEACON-FIT.md) · [Equation](THEORY.md#643-a-forecast-for-all-sets-of-passages)
+
+Use the main study environment for this trial, including the device stages. It is separate from the Python 3.11 language-model environment. Restore the earlier `tune` and `check` value tables, the three 10,000-request panels, the earlier five action archives and their direct and single indexes. The original `recovery_live_<panel>_index_single` directory contains the passage tokens and the search index. Use the same ordering and device precision to check numerical agreement. The fresh question pass and the 240,000 complete comparisons take time. Avoid another workload on the same GPU.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c BEACON-PLAN.sha256 BEACON-FIT-PLAN.sha256 BEACON-*-CODE.sha256
+python -m pytest -q tests/test_beacon*.py
+python -um experiments.beacon_capture cpu
+python -um experiments.beacon_fit
+shasum -a256 results/beacon_fit.csv >BEACON-FIT.sha256
+python -um experiments.beacon_select
+shasum -a256 results/beacon_{selection,controls}.csv results/beacon_search.csv.gz output/beacon-settings.json >BEACON-SELECT.sha256
+python -um experiments.beacon_capture pilot
+shasum -a256 results/beacon_pilot.csv >BEACON-PILOT.sha256
+python -um experiments.beacon_grade pilot
+shasum -a256 results/beacon_pilot_{grades,receipts}.csv >BEACON-PILOT-GRADE.sha256
+python -um experiments.beacon_capture capture
+shasum -a256 results/beacon_part{1,2,3}.csv results/beacon_observations.csv >BEACON-PANEL.sha256
+python -um experiments.beacon_grade grade
+shasum -a256 results/beacon_{grades,receipts}.csv >BEACON-GRADE.sha256
+python -um experiments.beacon_test
+python -S -um src.beacon_bound
+shasum -a256 results/beacon_{fixed,mixture,calibration,summary,intervals,envelope,paired,decision}.csv results/beacon_articles.csv.gz output/beacon-fixed.json >BEACON-TEST.sha256
+```
+
+The decision settings are JSON to retain leading zeroes in the prefix menus. For instance `018` includes the locator, the top result and all eight. The `price` grid contains zero followed by quarter-octave steps. The index of a setting in this grid is `step`. For constant counts `step` is instead the number of complete passages. The `full` flag overrides the selector with all eight.
+
+The models, observations, source addresses, paid scores and labels remain under `tmp/beacon`. Each type of private array has its own digest and file. Restoring those files is unnecessary to run the fixed-mixture price verification on the published aggregate integers. Use `beacon_articles.csv.gz` to reproduce the paired analysis by article. The five original service outcomes carry suffix `_live` when the decision can use them. The elapsed time required to buy an arbitrary subset was not measured by this replay.
+
+## GQ. Predict when another response can displace the true passage
+
+[Statistical question](CANOPY.md) · [Survival calculations](THEORY.md#648-a-rival-that-can-displace-the-true-source) · [Reconstruction code](src/canopy_verify.py)
+
+Use the main environment with the preceding section's inputs, models and sealed files. Fitting and selection need just the prior design data and the earlier learner. Test grading needs the three new paid tables, their receipts and the article controls. In the original order, the design and policy started before opening the evaluation grades. Use the fixed settings for a reproduction. Re-selecting on the test data would invalidate this comparison.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c CANOPY-PLAN.sha256 CANOPY-*-CODE.sha256
+python -m pytest -q tests/test_canopy*.py
+python -um experiments.canopy_fit
+shasum -a256 results/canopy_fit.csv >CANOPY-FIT.sha256
+python -um experiments.canopy_select
+shasum -a256 results/canopy_selection.csv results/canopy_search.csv.gz output/canopy-settings.json >CANOPY-SELECT.sha256
+python -um experiments.canopy_test
+shasum -a256 results/canopy_{decisions,summary,prediction,forecast,grounded,intervals,envelope,paired,decision,survival}.csv results/canopy_articles.csv.gz >CANOPY-TEST.sha256
+```
+
+An action byte uses bit zero for the first retrieval result and bit seven for the eighth. Its zero value returns the initial cheap answer. The code checks that the choices remain the same for two different prediction block sizes. The compressed search grid includes each family's settings, outcomes and eligibility metrics. The prefix variants allow either five lengths (0, 1, 2, 4 and 8) or all nine lengths. The singleton variant may always decline and can never fall back to eight.
+
+The source-conditioned predictor uses weighted F1 and its complement. `grounded` means F1 times the correct-source indicator here. A right source alone does not establish that its answer is supported. A wrong source can still contain the right text. `canopy_survival.csv` reports the separate diagnostic using the actual event frequencies within each group. Its interior column averages over all 119 masks of sizes two through six. `canopy_prediction.csv` evaluates the learned forecast on individual examples. The `depth` of -1 indicates a method without a numerical solve.
+
+## GR. Repeat the two article bootstrap comparisons from public results
+
+The two compressed files of article sums suffice to reproduce the means and paired comparisons. No private inputs, fitted predictors, model downloads or generation hardware are needed. Use the main study environment. The verifier checks the histogram totals, each denominator, measured scores, 10,000 paired article resamples, fixed-depth F1 comparisons at the observed work, and the decision screens. It also checks the correct-source F1 contrasts for the second trial. It cannot verify the attribution or original scores without the private underlying examples.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c BEACON-TEST.sha256 CANOPY-TEST.sha256 READER-REPLAY-CODE.sha256
+python -m pytest -q tests/test_reader_replay.py
+python -um experiments.reader_replay
+python -S -um src.beacon_bound
+```
+
+## GS. Buy the first response for its effect on the next decision
+
+[Protocol](LANTERN.md) · [Expected decision value](THEORY.md#651-what-can-one-initial-read-tell-us-about-the-rest) · [Policy boundary](src/lantern_stage.py)
+
+For just the public grade check, use the main study environment and the aggregate article files from sections GP to GR. The source of the three sets of decisions is fixed before scoring. No model or original passages are needed for this paired resampling check.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -c 'from experiments.lantern_test import rerun; rerun()'
+```
+
+For the complete trial, first reproduce GP to GR. Keep the same earlier forecasts. A local C++17 compiler and pybind11 are needed. The [native kernel](native/lantern.cpp) builds automatically under `tmp` when first used.
+
+```sh
+shasum -c LANTERN-PLAN.sha256 LANTERN-*-CODE.sha256
+python -m pytest -q tests/test_lantern*.py
+python -um experiments.lantern_fit
+shasum -a256 results/lantern_fit.csv >LANTERN-FIT.sha256
+python -um experiments.lantern_select
+shasum -a256 results/lantern_{selection.csv,search.csv.gz} output/lantern-settings.json >LANTERN-SELECT.sha256
+python -um experiments.lantern_test
+shasum -a256 results/lantern_{decisions,curve,calibration,summary,resolution,intervals,envelope,paired,decision}.csv results/lantern_articles.csv.gz >LANTERN-TEST.sha256
+```
+
+The primary setting is `winner_fine_target`. The fixed series `fixed_1` through `fixed_15` keeps the same actor weights and read price. Only the response partition changes. The single-batch controls charge all reads to the first round and disclose no response before all purchases are settled. In a sequential row `extra` is the proportion triggering a second round. The `first_observation_tokens` receipt counts only observations released to a subsequent decision. Use `tokens` for the entire paid count.
+
+The no-information controls repeat the original one-round policy at separately selected prices. The executable verifies every design selection by re-querying a callback restricted to the paid first row. The [masking test](tests/test_lantern_stage.py) replaces every other response with a missing value. The response itself contains only coordinates and the original numerical reader outputs. The labels and grades are available to the scoring procedure only.
+
+## GT. Decide after each complete observation
+
+[Design](TRAIL.md) · [Decision equation](THEORY.md#654-a-scalar-information-state-for-any-sequence-of-paid-observations) · [Exact two-state recursion](native/trail.cpp)
+
+The [public verification](experiments/trail_test.py) reads the published article sums from this trial and the three previous purchase experiments. It also checks the stated cost of each action and the distinction between ordinary and privileged controls in the summary.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -c 'from experiments.trail_test import rerun; rerun()'
+```
+
+For the full reconstruction use the preceding trials and main environment. The solver is C++17 with pybind11. No additional estimator is trained.
+
+```sh
+shasum -c TRAIL-PLAN.sha256 TRAIL-*-CODE.sha256
+python -m pytest -q tests/test_trail*.py
+python -um experiments.trail_select
+shasum -a256 results/trail_{selection.csv,search.csv.gz} output/trail-settings.json >TRAIL-SELECT.sha256
+python -um experiments.trail_test
+shasum -a256 results/trail_{choices,ideal,summary,fixed,intervals,envelope,paired,decision}.csv results/trail_articles.csv.gz >TRAIL-TEST.sha256
+```
+
+`winner_exact_target` is the primary binary controller. `paid` forces a first read, `rank` follows the probability order, `weight` follows the order including premiums and `first` requires a first read in probability order. The suffix on `now` and `start` is the number of observable categories. These are immediate-gain rules. The latter always starts at the most probable candidate. The `oracle` families and `fixed_oracle` are privileged disclosure controls. The `full` fallback buys everything in one round.
+
+In the search grid, the native replay reads only the next position it chose. The [live decision interface](src/trail.py) instead requests those rows through a checked callback, verifies the returned sizes and recomputes its continuation. The two paths are compared on every selected design rule. In a receipt, the little-endian 32-bit trace packs the one-based retrieval rank in four bits per step starting at the least significant bits. Zero marks an unused step. Only the digest of each panel's orders is released. `visits` counts visited solver states including any repeated fresh solves after new observations. It is not a time measurement.
+
+## GU. Compare numerical resolution and the information in a reply
+
+[Design](PRISM.md) · [Finite boundary](THEORY.md#659-a-finite-one-dimensional-domain-for-the-sequential-information-field) · [Strategy](THEORY.md#660-a-lower-approximation-one-can-actually-execute) · [Gap bound](THEORY.md#661-a-bound-on-the-gap-between-the-executable-and-upper-solutions) · [Code](native/prism.cpp)
+
+Run the [public verification](experiments/prism_test.py) using the existing published article totals. It needs the main Python environment. The full reconstruction also needs the earlier paid observations, forecasts and separate panel labels.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -c 'from experiments.prism_test import rerun; rerun()'
+```
+
+```sh
+shasum -c PRISM-PLAN.sha256 PRISM-*-CODE.sha256
+python -m pytest -q tests/test_prism*.py
+python -um experiments.prism_design
+shasum -a256 results/prism_{design,fine,service}.csv >PRISM-DESIGN.sha256
+python -um experiments.prism_test
+shasum -a256 results/prism_{exact,precision,refinement,forecast,summary,intervals,envelope,paired,decision}.csv results/prism_articles.csv.gz >PRISM-TEST.sha256
+```
+
+`winner_15_128` is the primary method. The first number is the information available after a paid answer. The second sets numerical resolution. The value in `exact` in the mesh reports counts near-zero gaps, at most $2\cdot 10^{-10}$. `within` uses $10^{-4}$. The strict first-action margin requires a difference greater than $2\cdot 10^{-10}$. The [reference test](tests/test_prism.py) independently enumerates the Bayes-optimal decisions on small problems and separately executes every continuation under every latent winner. The public binary comparison uses an exact finite recursion with ordinary floating-point operations. Changes of order are distinct from changes of purchased set. The decision timestamps and order digests exclude training and device inference.
+
+In [the planning measurements](src/prism_trial.py) `knots` counts nontruncated cells visited, `actions` counts competing paid actions evaluated and `lookups` counts response branches at those actions with a nonempty child grid. The last two include branches that stopped. `max_plan_bytes` counts one native plan instance and the payload of its allocated vectors. This excludes the forecasting models, Python rows and the allocations of any other grid. The optional multi-grid deployment function keeps one instance for each candidate resolution. The adaptive rule compares gaps before reading a reply. All its work counts include the earlier grids it tried. Its evaluation is assembled from the independent grid records. We verify this assembly against the actual multi-grid callback on development data and in automated tests. The reported CPU seconds cover individual solver replays, with no passage inference or training. They can vary substantially under other device workloads.
+
+## GV. Solve for a continuous competition signal
+
+[Design](CHIME.md) · [Bellman equation and proof](THEORY.md#663-an-exact-continuous-decision-field-with-finitely-many-slopes) · [Single-answer inversion](THEORY.md#664-turning-one-paid-answer-into-a-time-and-checking-whether-the-model-fits)
+
+Use the main environment for the following commands. The first verification works directly with the public article summaries. The full sequence requires the prior passage models and records. As before, creating fresh serialized CatBoost models produces new file hashes. Record them in a separate clean run.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -c 'from experiments.chime_test import rerun; rerun()'
+```
+
+```sh
+shasum -c CHIME-PLAN.sha256 CHIME-*-CODE.sha256
+python -m pytest -q tests/test_chime*.py
+python -um experiments.chime_fit
+shasum -a256 results/chime_fit.csv >CHIME-FIT.sha256
+python -um experiments.chime_select
+shasum -a256 results/chime_{design.csv,selection.csv,search.csv.gz} output/chime-settings.json >CHIME-SELECT.sha256
+python -um experiments.chime_test
+shasum -a256 results/chime_{actions,contrasts,calibration,summary,intervals,envelope,paired,decision}.csv results/chime_articles.csv.gz >CHIME-TEST.sha256
+```
+
+The primary label is `fixed_winner_full_direct`. Within a method name `full` refers to unrestricted search, `weight` to benefit order, `prior` to probability order, `paid` to a compulsory start and `now` to an immediate-gain comparison. A Boolean `full` in the settings file denotes the eight-reader fallback. Methods starting with `fixed` use the two fixed prices of §GU. The four `blind` comparisons choose a subset in advance. The clock transformation uses a direct estimate of the event probability given one reply or a single likelihood update from two, five or fifteen response categories. We clip that probability to $[10^{-12},1-10^{-12}]$ before the inversion. Only the diagnostic calibration table has access to a complete row of paid replies.
+
+The [native routine](native/chime.cpp) is called with an optional restricted replay in the design search. A deployed [live rule](src/chime.py) rebuilds the remaining decision at each step from past observations, verifies new purchases through a separate callback and uses no replay array. Cross-check both on the selected design policies. The root counts in the receipts refer to a single solve. The service counts include rebuilding. In the immediate-gain calculation the value of the next action is not the expected value of a full policy and is omitted. Timings are for the decision loop over a response archive.
+
+## GW. Enumerate the paired session resamples
+
+Use the main environment with the public timing tables from the two GPU trials in [§GG](#gg-reproduce-the-remaining-difference-and-time-a-fixed-prefill-schedule) and [the online study](STABLE-ONLINE.md). This is an exploratory summary added after observing the first timing comparison. The resampling unit is a session with all four levels. Within each of the nine original strata of two, select two with replacement and apply the same counts to every method. Each stratum's three possible count patterns have multiplicities 1, 2 and 1. Thus $3^9$ weight vectors cover $4^9$ ordered replicates. The [code](src/stable_pair.py) linearly interpolates the 2.5% and 97.5% percentiles over the expanded ranks. It also recomputes the original totals and leave-one-session-out ratios. This accounts only for recorded-session variation.
+
+```sh
+shasum -c STABLE-PAIR-CODE.sha256 STABLE-LIVE.sha256 STABLE-ONLINE.sha256
+python -m pytest -q tests/test_stable_pair.py
+python -m experiments.stable_pair live
+shasum -a256 results/stable_live_pairs.csv >STABLE-LIVE-PAIRS.sha256
+python -m experiments.stable_pair online
+shasum -a256 results/stable_online_pairs.csv >STABLE-ONLINE-PAIRS.sha256
+```
+
+## GX. Combine evidence after each purchase
+
+Use the main environment with the fitted probabilities and input archives from [§GV](#gv-solve-for-a-continuous-competition-signal). For a [public check](experiments/fusion_test.py) the result tables, article archives and choice files suffice. In particular no request, paid observation, source text or answer string is required by `rerun`.
+
+```sh
+shasum -c FUSION*.sha256
+python -m pytest -q tests/test_fusion*.py
+python -c 'from experiments.fusion_test import rerun; rerun()'
+```
+
+For a private reproduction from the numerical observations, use a separate results directory or save the earlier result tables before rewriting them. Use the same article resampling as for [the earlier readers](#gr-repeat-the-two-article-bootstrap-comparisons-from-public-results).
+
+```sh
+python -um experiments.fusion_select
+shasum -a256 results/fusion_selection.csv results/fusion_search.csv.gz output/fusion-settings.json >FUSION-SELECT.sha256
+python -um experiments.fusion_test
+shasum -a256 results/fusion_{actions,contrasts,calibration,summary,intervals,envelope,paired,decision}.csv results/fusion_articles.csv.gz >FUSION-TEST.sha256
+```
+
+The primary is `policy_winner_sum_paid_direct`. The [live decision](src/fusion.py) requires a paid call for each element of the observation history. The search uses the [two-price identity](THEORY.md#667-computing-every-pair-of-opening-and-continuation-prices) and checks each selected decision against the live implementation. The order hash is SHA-256 on little-endian four-byte integers, one per question, using the least significant nibble for the first one-based location and zero for unused nibbles. No label contributes to these commitments. The subsequent diagnostic asks what the forecast would be with up to seven paid observations. Aggregate by weighting every question and prefix equally. Family `paid` always buys the first, `single` uses one price, and `split` admits separate opening and continuation prices. The exact continuous comparison at separate prices values a compulsory start at the continuation price and adjusts only the opening charge when comparing this value to the cheap answer.
+
+## GY. Audit the rare short calls
+
+Use the pinned generation environment after [the ordinary timing check](STABLE-ONLINE.md). The [test plan](STABLE-RISK.md) fixes the selected sessions using only prompt sizes and reuse. Keep the original local input and output records in order to verify which requests were served. Four class and record tests can run without the GPU.
+
+```sh
+python -m pytest -q tests/test_stable_risk.py
+shasum -c STABLE-RISK-PLAN.sha256 STABLE-RISK-CODE.sha256
+python -um experiments.stable_risk
+shasum -a256 results/stable_risk_{sessions,timing,summary,counts}.csv >STABLE-RISK.sha256
+```
+
+The [runner](experiments/stable_risk.py) verifies the hash and call plan of any completed receipt before continuing. Use an empty `tmp/stable/risk` for an independent measurement. The timing table identifies affected requests with `risk`, and the original six-token example with `example`. The subset `new` means affected requests other than this example. It does not imply a new book. The summary uses all four requests per session.
+
+## GZ. Learn the value of an option to continue
+
+Use the main environment with the C++17 extension toolchain and the [training and design observations](BEACON.md) from earlier. A copy of the training library is only needed to fit the models and run their training tests. The packed [prediction code](native/snell.cpp) evaluates numerical splits on finite features and checks the address of every node. The [public replay](experiments/snell_test.py) needs the compressed article and price files, the earlier result files and the frozen choices.
+
+```sh
+shasum -c SNELL*.sha256
+python -c 'from experiments.snell_test import rerun; rerun()'
+```
+
+We used the installed LightGBM 4.7.0. If the macOS loader cannot find its OpenMP runtime, the tested environment contains it in the installed scikit-learn wheel. Run Python directly after setting the fallback path in this shell. On our system wrapping this invocation in `nice` cleared the loader setting.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_snell*.py
+python -um experiments.snell_fit
+shasum -a256 results/snell_fit.csv >SNELL-FIT.sha256
+python -um experiments.snell_select
+shasum -a256 results/snell_selection.csv results/snell_search.csv.gz output/snell-settings.json >SNELL-SELECT.sha256
+python -um experiments.snell_test
+shasum -a256 results/snell_{actions,area,summary,intervals,envelope,paired,decision}.csv results/snell_{prices,articles}.csv.gz >SNELL-TEST.sha256
+```
+
+The primary is `option_protect_single_target`. The [fit](src/snell_model.py) stores only local numerical arrays under `tmp/snell`. Training and loading use 189 cheap features for the first choice, then 243 including the observations so far. The [cutoffs](src/snell_policy.py) use zero-based premium index `level` in the order (0,0), (2,8), (2,32), (8,8), (8,32). Nonnegative `start` and `price` index `src.beacon_field.PRICES`. A `start` of −1 means to buy the first passage unconditionally. Nonnegative `fixed` denotes a fallback to zero or eight. Control `inside` constructs the subsequent fit on the same samples. Control `remaining` predicts the whole current protected loss. The [proof tests](tests/test_snell.py) include exact comparisons with signed path enumeration and direct finite-tree optimization. The [price evaluator](src/snell_grade.py) compares integrated net reward against the free answer. It checks every learned decision against a counterfactual path reconstructed after the service commitments. For the article calculations use [§GR](#gr-repeat-the-two-article-bootstrap-comparisons-from-public-results).
+
+## HA. Balance the benefits and costs of remaining actions
+
+Use the main environment with the OpenMP path and single-thread settings from [§GZ](#gz-learn-the-value-of-an-option-to-continue). Follow the [second stopping plan](RESERVE.md), starting with the same input and evaluation archives. The first three commands check the released records and numerical implementation. Check the test count because the training tests require a working LightGBM installation. The public calculation does not load it.
+
+```sh
+shasum -c RESERVE*.sha256
+python -m pytest -q tests/test_reserve*.py
+python -c 'from experiments.reserve_test import rerun; rerun()'
+python -um experiments.reserve_fit
+shasum -a256 results/reserve_fit.csv >RESERVE-FIT.sha256
+python -um experiments.reserve_select
+shasum -a256 results/reserve_selection.csv results/reserve_search.csv.gz output/reserve-settings.json >RESERVE-SELECT.sha256
+python -um experiments.reserve_test
+shasum -a256 results/reserve_{actions,area,residuals,summary,intervals,envelope,paired,decision}.csv results/reserve_{prices,articles}.csv.gz >RESERVE-TEST.sha256
+```
+
+The primary is `reserve_log_protect_single_target`. The [fit](src/reserve_model.py) uses the same price lookup as the earlier study and a new [objective](src/reserve.py). Its numerical files live under `tmp/reserve`. Premium indices, price indices and the two fallback types are unchanged. The [search](src/reserve_policy.py) uses the existing code to enumerate price axes and map tie-breaking rules. Each actual price comes from its own model. The [residuals](src/reserve_grade.py) use all eight possible prefixes, including unreached states. For an outcome, level and rule, average the three panel means equally. Group results by step for a conditional diagnostic or average all eight equally for the mean over potential histories. The residual is realized deficit minus predicted total cost area under the remaining price cutoffs. The single-trajectory square contains noise. It is not the squared conditional mean in the proof.
+
+## HB. Transfer the frozen prices and explain the cost difference
+
+Use the main environment with the OpenMP path from [§GZ](#gz-learn-the-value-of-an-option-to-continue). The [transfer plan](CROSSING.md) and [later cost analysis](CROSSING-COST.md) use the previously evaluated SQuAD 1.1 development and AdversarialQA collections. The public reproduction starts with the existing numeric files and checks 88 rows, 2,264 comparisons, the seven group contributions to the cost difference and the two exact mixture certificates.
+
+```sh
+shasum -c CROSSING*.sha256
+python -m pytest -q tests/test_crossing*.py
+python -m experiments.crossing_grade replay
+python -m experiments.crossing_cost replay
+```
+
+For an independent rebuild recover the [candidate and paid answers](experiments/value_data.py) under `tmp/checks` for `test` and `adv` including the original versions of the datasets. Prepare the fit and selection archives through [§HA](#ha-balance-the-benefits-and-costs-of-remaining-actions), including the continuous and summed observations. Do not copy any grading records into an input archive. The first command below records the orders and charges in `tmp/crossing`, with a separate digest for each collection. On a new machine run in an independent copy. Regenerate new input and receipt digests if needed and document the differences against the released records before interpreting the new outcomes.
+
+```sh
+python -um experiments.crossing_service
+shasum -a256 results/crossing_{actions,service}.csv >CROSSING-SERVICE.sha256
+python -um experiments.crossing_grade
+shasum -a256 results/crossing_{audit,summary,intervals,envelope,paired,decision}.csv results/crossing_articles.csv.gz >CROSSING-GRADE.sha256
+python -um experiments.crossing_cost
+shasum -a256 results/crossing_{breakdown,shift}.csv output/crossing-fixed.json >CROSSING-COST.sha256
+```
+
+The primary [rule](src/crossing.py) is `source_time_paid_target`. Labels `test` and `adv` denote separate collections throughout. The [grade audit](experiments/crossing_grade.py) compares literal source contexts and question text normalized with Unicode NFKC, case folding and collapsed spaces. Article comparisons use the existing labels in the respective source archives. The later [breakdown](src/crossing_cost.py) contains sums. Within a panel pick one partition, `two` or `five`. Divide `correct_source_f1` by `present` for the conditional value, and divide the two ceilings by `n`. Do not sum across partitions. Work is exactly the total of `before`, `paid_source`, `after` and `unsuccessful`. Each of the 27 entries in the cost proof is independently rebuilt from the released article totals and checked against the exact sums made directly from the scored requests.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.
