@@ -191,10 +191,69 @@ def further(b):
         "What to compare",
         "If the question is new, include all the work of processing it. If only the view changes, compare methods allowed to reuse the same scores. Numerical accuracy, true answers and source coverage are three separate outcomes.",
     )
-    b.label(L, y + 25, "Browse every page     >", 9.7, BOLD, TEAL, link="catalog0")
+    b.label(L, y + 25, "More topics     >", 9.7, BOLD, TEAL, link="evidence_index")
     b.label(R, y + 25, "Previous topics     >", 9.7, BOLD, TEAL, "right", link="topics")
     b.stop(y + 28)
     b.foot("Linked topics   /   For individual tables, see the source files named on each page.")
+
+
+def evidence(b):
+    y = b.section(
+        "evidence_index",
+        "Study 03   /   Additional evidence",
+        "Choosing the next piece of evidence",
+        "Choose a question to see how we tested it. The price of a new source depends on what the reader already knows and which computations it can reuse.",
+        3,
+    )
+    sections = [
+        (
+            "The value of a fourth passage",
+            (
+                ("When did a correct new source make the answer worse?", "reversals"),
+                ("Could an equation pick the best of sixteen views?", "edge_policy"),
+                ("Would better sampling help more than a finer grid?", "probe_gains"),
+                ("Does a good ranking produce a sufficient set of clues?", "judgments"),
+                ("Which reviews could we skip even with an answer key?", "shelfprice"),
+                ("When is it safe to change an answer?", "answer_bound"),
+                ("Can a model recognize a better reply?", "choose_reply"),
+            ),
+        ),
+        (
+            "Where to look in the rest of the book",
+            (
+                ("Can one passage suggest a partner outside the initial list?", "linkedsearch"),
+                ("Should we spend the same effort on every question?", "extent"),
+                ("Do earlier questions help find missing evidence?", "pastquestions"),
+                ("Can two statistics put a few scores in the context of a novel?", "moments"),
+                ("Did checking fewer paragraphs reduce time?", "queue_audit"),
+                ("What happens when we include the cost of preparation?", "whole_bill"),
+            ),
+        ),
+        (
+            "More than one answer",
+            (
+                ("Which lists could benefit from a second reader?", "whoagain"),
+                ("How many intervals must we examine on a million-token line?", "selectspan"),
+                ("Can we avoid a quadratic search with a fixed forecast?", "switches"),
+                ("Can we estimate how many answers the question needs?", "count_names"),
+                ("Can we afford to stop after the first four layers?", "depth_cost"),
+            ),
+        ),
+    ]
+    for label, marks in sections:
+        b.label(L, y, label, 12.15, BOLD, INK)
+        y += 24
+        for tag, key in marks:
+            b.label(L + 6, y, tag, 9.95, SANS, MID, limit=U - 64)
+            b.label(R - 5, y, f"{b.idx[key]:03}  >", 9.4, MONO, TEAL, "right")
+            b.link(L, y - 13, U, 20, key)
+            b.line(L, y + 7, R, y + 7, LINE, 0.5)
+            y += 21
+        y += 14
+    b.label(L, y + 8, "Browse every page     >", 9.7, BOLD, TEAL, link="catalog0")
+    b.label(R, y + 8, "Previous topics     >", 9.7, BOLD, TEAL, "right", link="further")
+    b.stop(y + 11)
+    b.foot("Linked topics   /   To return, use Contents or Experiment guide in any footer.")
 
 
 def catalog(b):

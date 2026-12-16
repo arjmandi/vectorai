@@ -1,0 +1,17 @@
+# A fixed record for repeated passage use
+
+[Question](FLOCK.md) · [Earlier training and grading](EXTENT-FIT.md)
+
+## One question
+
+Use every eligible paragraph of at least 30 words. For the new individual model give a passage its word count, location in the book, the rank, strength, contrast with the leader and absence flag in the earlier unreviewed ranking, the paid 64-review ranking and contextual proposal score. Include the four positional scores for nominated passages. The contextual score already exists on every nomination as part of this comparison. Add the marginal and incoming scores, log mass, rank and score ranges, and the strongest link and strongest product from a landmark. Do not request more neural replies. Never give the model the source count. Include a small question sketch. Fit a binary predictor on all locations for each mapped development question using unit weight for each location. Include *all* copies of a marked paragraph. CatBoost Logloss, 192 depth-six trees at 0.075, penalty 5, no bootstrap, no split noise, 48 borders, one CPU thread and seed 8923. Refit the [previous count forest](src/extent.py) without changes, using the old Incoming order for training targets. Supervised data are the eight prior development editions. Use four out-of-book pairs as before. Write out predictions for development. Train the final individual predictor on all eight editions and apply it once to the test books. Hold all these inputs constant across the record policies.
+
+## The record
+
+At location $j$ for question $i$, let $p_i$ be the single-question posterior score, clipped between $10^{-7}$ and $1-10^{-7}$. Let $u_i$ be the predicted distribution of count from the forest. Initially take $P_i(h)=p_i u_{ih}$ for $h>0$, else $1-p_i$. This convenient factorization ignores possible count dependence in the scores for one passage. Write $o_{ih}=p_i u_{ih}/(1-p_i)$.
+
+Store 16 nonnegative masses for each eligible address indexed by the subset of counts used in the past. Start at the empty set. An unmarked question contributes one. A hit at count $h$ extends a subset lacking $h$ with multiplier $o_{ih}$. Prohibit a repeat. Multiply a subset's mass by $\alpha^{\max(|S|-1,0)}$ when reading it, with $\alpha=1,2,4,8,16,32$ for the selection. Compare to removing the prohibition (only empty probability is needed), to no record, and to keeping exclusivity only. Compute exact summaries both for preceding requests and for the other requests in a whole edition. Use the same frozen ordering by SHA-256 of question text. Test exactness with independent enumeration. Verify permutation equivariance of the batch calculation, the causal prefix property, conservation and finite output. See if cancellation makes removing a question from the aggregate record unreliable. If so, use a positive recurrence for the main study and preserve a diagnostic.
+
+## Candidate and word decisions
+
+Use direct posterior ordering with ties resolved by original paragraph index. Include a mixture with the old Paid order, and a direct score average without a new fit. For words use the [same prefix-preserving rule](src/reciprocal_view.py) as in the earlier comparison. Freeze the exact mixture grid, choices, population and uncertainty tests before evaluation. Write the new decisions before computing grades. Report a procedure with no pre-existing cache of questions separately from the full-edition comparison. All text, model output and request decisions remain local.

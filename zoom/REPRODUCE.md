@@ -4114,6 +4114,276 @@ python -m experiments.extent_grade
 shasum -a256 results/extent_{curves,levels,costs,effects,limits,mixtures}.csv >EXTENT-RESULTS.sha256
 ```
 
+## EV. A short record of passage use
+
+Use the [frozen inputs](FLOCK-FIT.md) from the subject study and from ET and EU. The held pair of development editions changes for every fit. The full test reader uses all eight. Precomputed paid and unreviewed scores are checked before producing the new scores. The last command requires the saved schedules from EU and the earlier book orders. It checks all 505 points of the previous schedule and 216 published comparisons.
+
+```sh
+shasum -c FLOCK-{PLAN,FIT-CODE,RECORD,COMPARE,SELECT-CODE,READ-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_flock*.py
+python -m experiments.flock_fit val
+shasum -a256 results/flock_{counts,val}.csv >FLOCK-VAL.sha256
+python -m experiments.flock_fit test
+shasum -a256 results/flock_test.csv >FLOCK-TEST.sha256
+python -m experiments.flock_select
+shasum -a256 results/flock_{grid,choice}.csv >FLOCK-SELECT.sha256
+python -m experiments.flock_read
+shasum -a256 results/flock_{display,precision}.csv >FLOCK-READ.sha256
+python -m experiments.flock_grade
+shasum -a256 results/flock_{views,shelves,levels,effects}.csv >FLOCK-RESULTS.sha256
+```
+
+## EW. Inspect all sixteen answers on the same question
+
+[Findings](evidence/CUBE.md) · [Gradient placements](evidence/PROBES.md) · [Interactive experiment](output/Vectorai-Passages.html)
+
+This is the public replay after sections EG and EH. Use the published [score tables](results/cube_test_responses.csv) and [out-of-fold predictions](results/cube_test_forecast.csv). No model, source novel, question text or reference string is required. The extra reversal checks use another enumeration of all twenty-four orders, including and excluding the empty screen. Their 95% resampling intervals over works are exploratory and pointwise. For the check in an actual browser use Python with Playwright and installed Chrome. The independent computation uses Node and NumPy.
+
+```sh
+shasum -c CUBE-TEST-{REPLIES,LEARNED,RESULTS}.sha256 PROBES-TEST-RESULTS.sha256 CUBE-PRECISION-TEST.sha256
+python -m experiments.cube_reversals
+python -S -m reports.cube
+python -m reports.cube_check
+python -m reports.cube_browser --no-shots
+```
+
+The offline tool offers a single-question budget. The main quantitative comparison across each book uses shared allowances and the decision optimizer in EG. A slider setting gives the inclusion probability of an entire marked paragraph. The independent reference uses finite differences at binary endpoints, a polynomial basis and exact discrete moments for left and midpoint quadrature. The browser test checks layout, interaction and network isolation in two color schemes at seven widths.
+
+## EX. Bound changes in answers across views
+
+[Experiment](DAMAGE.md) · [Early stopping](PAUSE.md) · [Results](evidence/DAMAGE.md) · [Timing](evidence/PAUSE.md)
+
+Use the verified earlier Qwen outputs for the three intact prompts and all sixteen masks from the book studies. Only local generation products contain the actual prompts and response strings. In the study environment with NumPy, pandas and PyArrow, run
+
+```sh
+shasum -c DAMAGE{,-CODE}.sha256 PAUSE{,-CODE}.sha256
+python -m pytest -q tests/test_damage*.py tests/test_pause.py
+python -m experiments.damage
+python -m experiments.pause
+```
+
+Tests of the fraction algorithm and the online rule use synthetic answers and need no model. The replay verifies each private answer against its earlier public digest before using the score. It uses no inference calls. For newly generated answers refresh the earlier grades first and expect new digests. The measured report uses word-overlap F1 and a zero score for abstention. The compact public tables contain no source or generated answers.
+
+## EY. Choose a reply after an expansion
+
+[Comparison](JURY.md) · [Results](evidence/JURY.md) · [Proof](THEORY.md#549-turning-inconsistent-answer-comparisons-into-values)
+
+Use the answer files and whole-book sources from EX. The fit requires the study CatBoost environment on CPU. Execute the following commands in an independent copy. For a fresh replication re-seal changed inputs and every subsequent stage. Episode timings can change the fold ledger even when predictions match.
+
+```sh
+shasum -c JURY{,-FIT-CODE,-CHOOSE-CODE,-GRADE-CODE}.sha256
+python -m pytest -q tests/test_jury*.py
+python -m experiments.jury_inputs
+shasum -a256 experiments/jury_inputs.py experiments/damage_inputs.py results/jury_inputs.csv >JURY-INPUTS.sha256
+python -m experiments.jury_fit
+shasum -a256 results/jury_folds.csv >JURY-FITTED.sha256
+python -m experiments.jury_choose
+shasum -a256 results/jury_{project,choices}.csv >JURY-OBSERVED.sha256
+python -m experiments.jury_grade
+shasum -a256 results/jury_{scores,works,errors,effects}.csv >JURY-RESULTS.sha256
+```
+
+Tests use synthetic data only. With real replies each held-out book's predictions are checked by digest. The final pass repeats all choices, verifies that the reference-free checks agree with the prior study and recomputes paired effects. Each of the two panels has 19 works. Treat each passage order as repeated data from its own question. Three screening and switching variants and the original book order are descriptive.
+
+## EZ. Pass information across an omitted portion of a source
+
+[Research question](OUTSIDE.md) · [Training and price controls](OUTSIDE-LEARN.md) · [Tests](OUTSIDE-PRICE.md) · [CPU adjustment](OUTSIDE-CPU.md) · [Cache adjustment](OUTSIDE-MEMORY.md)
+
+Use the original SQuAD partitions and all the stored ninth-layer states from C and D, full-length teacher scores from `experiments.distill_source`, fitted locator, trained retrieval prior and the earlier `experiments.value_data tune check` arrays. Require the exact rank files on all inputs. Use independent working copies for a new fit. Keep local model snapshots under `tmp/outside` and report the fingerprints from that run. Avoid overlapping GPU work. Commands below use a shell with brace expansion.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c OUTSIDE{,-LEARN,-PRECISION,-FIT-CODE,-MEMORY,-PRICE,-READ-CODE,-PRICE-CODE}.sha256
+python -m pytest -q tests/test_outside*.py
+python -m experiments.outside_cpu
+python -m experiments.outside_audit --cpu
+shasum -a256 results/outside_{inputs,audit}_cpu.csv >OUTSIDE-CPU.sha256
+python -m experiments.outside_prepare
+python -m experiments.outside_audit
+shasum -a256 results/outside_{inputs,audit_gpu}.csv >OUTSIDE-GPU.sha256
+for model in decay average plain local; do
+  python -m experiments.outside_fit "$model" --pilot
+done
+shasum -a256 results/outside_pilot_{decay,average,plain,local}.csv >OUTSIDE-PILOT.sha256
+for model in decay average plain local; do
+  name=$(printf '%s' "$model" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.outside_limited "$model"
+  shasum -a256 results/outside_{fit,choice,selected}_"$model".csv >"OUTSIDE-$name.sha256"
+done
+for model in original decay average plain local; do
+  name=$(printf '%s' "$model" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.outside_read "$model"
+  shasum -a256 "results/outside_read_$model.csv" >"OUTSIDE-READ-$name.sha256"
+done
+python -m experiments.outside_price
+shasum -a256 results/outside_{prices,effects,scores,signals,grades,groups}.csv >OUTSIDE-PRICES.sha256
+```
+
+The first, interrupted training attempt produced no snapshot. Step one was identical to displayed precision on restart. At step 20 with the same seed the loss changed from 3.4521 to 3.4528 and the gradient norm from 12.874 to 12.872. Do not expect bitwise identical accelerator optimization. Within each fit retain and use only that fit's selected checkpoint.
+
+## FA. Start with a complete small reader
+
+[Plan](GRAFT.md) · [Results](evidence/GRAFT.md) · [Cost comparison](THEORY.md#552-a-fixed-comparator-with-unequal-reader-sizes)
+
+Use section ES and the original MiniLM endpoint fits with all fourth-pass reserve and validation arrays. This stage uses the existing predictions. It runs on CPU. Keep the original data split by passage. Use a copy of the experiment directory for a fresh run, as the commands below create the certificates of that run. Native table extensions must be built and CatBoost installed.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c GRAFT-{PLAN,FIT-CODE,DISPLAY-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_graft*.py
+python -m experiments.graft_fit
+shasum -a256 results/graft_{models,folds,charges,tilt,lock}.csv >GRAFT-LOCK.sha256
+python -m experiments.graft_display
+shasum -a256 results/graft_display.csv >GRAFT-DISPLAY.sha256
+python -m experiments.graft_grade
+shasum -a256 results/graft_{static,scores,frontier,views,expansions,reliability,effects}.csv >GRAFT-RESULTS.sha256
+shasum -c GRAFT*.sha256
+```
+
+Intermediate score, choice, model and address arrays stay in `tmp/enumerate/graft`. Expect serialized model fingerprints to be run specific. Check that the reloaded models reproduce the sealed purchases before reading the larger validation scores. The last program checks all earlier addresses across prices and independently reconstructs net benefits using the changes in exposure.
+
+## FB. Transfer legal answers across count forecasts
+
+[Design](PUPIL.md) · [Loss and optimizer](PUPIL-LEARN.md) · [Evaluation](PUPIL-TEST.md) · [Divergence](THEORY.md#553-what-to-keep-from-a-teacher-with-many-possible-answers) · [Order of two answers](THEORY.md#556-the-least-relative-entropy-needed-to-reverse-two-answers)
+
+Use ES and the original MiniLM endpoint fits as in FA. Use fresh copies of the receipt files for a replication. The GPU commands use the same MLX environment as ES, and the reference encoder uses PyTorch. The two vocabularies and the original training and reserve splits must be available locally. Run the independent CPU audit first. Each fitting command starts afresh or from its own completed epoch record. Do not select among epochs.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c PUPIL-{PLAN,LEARN,TEST,LAW,FIT-CODE,CHOICE-CODE,OBSERVE-CODE,DISPLAY-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_pupil*.py
+python -m experiments.pupil_audit --cpu
+python -m experiments.pupil_base inputs
+python -m experiments.pupil_base reference
+python -m experiments.pupil_base cpu
+shasum -a256 results/pupil_{inputs,cpu_base,cpu_audit}.csv >PUPIL-CPU.sha256
+python -m experiments.pupil_audit
+python -m experiments.pupil_base gpu
+shasum -a256 results/pupil_gpu_{audit,base}.csv >PUPIL-GPU.sha256
+python -m experiments.pupil_teacher
+shasum -a256 results/pupil_teacher.csv >PUPIL-TEACHER.sha256
+for model in hard posterior guard; do
+  python -m experiments.pupil_fit "$model" --pilot
+done
+shasum -a256 results/pupil_pilot_{hard,posterior,guard}.csv >PUPIL-PILOT.sha256
+for model in hard posterior guard; do
+  name=$(printf '%s' "$model" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.pupil_fit "$model"
+  shasum -a256 results/pupil_fit_"$model".csv >"PUPIL-FIT-$name.sha256"
+  python -m experiments.pupil_select "$model"
+  shasum -a256 results/pupil_{sweep,reserve,settings}_"$model".csv >"PUPIL-CHOICE-$name.sha256"
+done
+for model in hard posterior guard; do
+  name=$(printf '%s' "$model" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.pupil_observe "$model"
+  shasum -a256 results/pupil_observed_"$model".csv >"PUPIL-VALID-$name.sha256"
+done
+python -m experiments.pupil_display
+shasum -a256 results/pupil_{display,views}.csv >PUPIL-DISPLAY.sha256
+python -m experiments.pupil_grade
+shasum -a256 results/pupil_{scores,zoom,public,effects,cost,fidelity}.csv >PUPIL-RESULTS.sha256
+shasum -c PUPIL-*.sha256
+```
+
+The CPU price sweep of a finished fit can overlap GPU fitting of another configuration. Keep all fits sequential on one accelerator. Do not open the new validation observations until every set of prices is frozen. The counterfactual views use identical imposed counts. No correct count is given for ordinary answer evaluation. Preserve private teacher records and snapshots under `tmp/enumerate/pupil`.
+
+## FC. Time the three-resolution quotation service
+
+[Measurement design](CLERK.md) · [Accuracy convention](CLERK-CHECK.md)
+
+First complete ES, FA and FB in the current copy, preserving the local model files and their receipts. Use one GPU without overlapping other device work. The initial CPU check can run before FB for the six methods below. For the actual comparison use a fresh process for every timed run, as launched by the runner. The timing files retain all three repetitions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c CLERK-{PLAN,CHECK,CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_clerk*.py
+for mode in small teacher12 teacher8 discount500 signed500 fused; do
+  python -m experiments.clerk_read 0 "$mode" --cpu
+done
+python -m experiments.clerk_run --pilot
+shasum -a256 results/clerk_pilot{,_queues}.csv >CLERK-PILOT.sha256
+python -m experiments.clerk_run
+shasum -a256 results/clerk_time{,_queues}.csv >CLERK-TIME.sha256
+python -m experiments.clerk_grade
+shasum -a256 results/clerk_{scores,effects,changes,zoom,summary}.csv >CLERK-RESULTS.sha256
+shasum -c CLERK-*.sha256
+```
+
+Intermediate addresses and routing decisions remain under `tmp/enumerate/clerk`. The service receives words from the request and a policy identifier. Grading compares the measured decisions with the earlier saved observations in a separate process.
+
+## FD. Price a second look after inspecting another source
+
+[Question](RECHECK.md) · [Registered comparisons](RECHECK-TEST.md) · [Conditional value of information](THEORY.md#559-buying-the-first-source-last)
+
+Complete EZ, retaining all original answers in `tmp/checks` and all five short-reader response archives under `tmp/outside`. The numerical policy tests use the CPU and the local allowance extension. The archive loader also imports MLX. The model files in `tmp/recheck` are local training products. Use separate receipts for a replication. The integrity checks in the grade program include the fitted model digests.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c OUTSIDE-PRICES.sha256 RECHECK-{PLAN,TEST,CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_recheck*.py
+for model in original decay average plain local; do
+  name=$(printf '%s' "$model" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.recheck_fit "$model"
+  shasum -a256 "results/recheck_fit_$model.csv" >"RECHECK-FIT-$name.sha256"
+done
+python -m experiments.recheck_grade
+shasum -a256 results/recheck_{scores,baseline,selection,effects}.csv >RECHECK-RESULTS.sha256
+shasum -c RECHECK-*.sha256
+```
+
+The replay enumerates 2,556 designs. The predeclared ten comparisons are the only primary effects. In particular a time measurement from this program includes replays of already computed responses and cannot be reported as a cost of answering requests.
+
+## FE. Measure the complete cost on 30,000 questions
+
+[Success criterion](COURIER.md) · [Earlier timing](evidence/RECOVERY.md#live-requests-on-three-additional-collections) · [New controller](RECHECK.md)
+
+Complete FD. The service also uses the original retrieval models, the archived `recovery-live.json` settings and corresponding decision trees, public SQuAD training release and the same MLX hardware as the earlier measurement. Create fresh receipts in a replication copy. The support tables can be graded without the model weights or requests once the measured results and receipts are present.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c COURIER-{PLAN,LIVE-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_courier*.py
+python -m experiments.courier_live menu
+shasum -a256 results/courier_menu.csv >COURIER-MENU.sha256
+for job in pilot part1 part2 part3; do
+  name=$(printf '%s' "$job" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.courier_live "$job"
+  shasum -a256 results/courier_"$job"_{blocks,setup,run}.csv >"COURIER-$name.sha256"
+done
+python -m experiments.courier_grade
+shasum -a256 results/courier_{articles,times,scores,effects,decision}.csv >COURIER-RESULTS.sha256
+python -m experiments.courier_grade --replay
+shasum -c COURIER-*.sha256
+```
+
+The replay uses only article totals, block times, setup and design records. The live reader retains addresses under `tmp/courier` for local grading. Run the jobs one by one on an otherwise idle device. The pilot has disjoint warm-up questions from the questions it times. If its validation fails, investigate and repeat the pilot with new code receipts before timing the three panels.
+
+## FF. Decide which generated replies to buy
+
+[Question](SURPLUS.md) · [Test criteria](SURPLUS-PRICE.md) · [Initial restart](SURPLUS-RESTART.md) · [Value of a future observation](THEORY.md#561-a-field-for-the-value-of-the-next-answer)
+
+Complete EY with the corresponding generation and feature archives intact. The following code uses the CPU environment. The two nested scoring passes can proceed independently, each followed by its panel's policy fit. The choice program uses both. Use fresh result receipts for new runs. Labels may enter the training-side examples for every fold but must stay hidden on its test work until the purchasing record is sealed.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SURPLUS-{PLAN,PRICE,NESTED-CODE,FIT-CODE,APPLY-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_surplus*.py
+for panel in found given; do
+  name=$(printf '%s' "$panel" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.surplus_scores "$panel"
+  shasum -a256 "results/surplus_nested_$panel.csv" >"SURPLUS-NESTED-$name.sha256"
+  python -m experiments.surplus_fit "$panel"
+  shasum -a256 "results/surplus_fit_$panel.csv" >"SURPLUS-FIT-$name.sha256"
+done
+python -m experiments.surplus_apply
+shasum -a256 results/surplus_decisions.csv >SURPLUS-APPLIED.sha256
+python -m experiments.surplus_grade
+shasum -a256 results/surplus_{scores,works,mixtures,minimum,effects,final}.csv >SURPLUS-RESULTS.sha256
+shasum -c SURPLUS-*.sha256
+```
+
+The local `tmp/surplus` directory contains out-of-sample score arrays, model forecasts and all requested screens. Model generation time comes from each original run. Choice times are for local replay and exclude model fitting. The grading script independently checks that the fixed schedules which use all original views reproduce the earlier answer scores and declines.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

@@ -1,7 +1,7 @@
 # What Vectorai can do today
 
 **16 December 2026 · Research checkpoint**  
-[Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
+[Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
 
 A reader can move from a claim to its supporting passages and then to the original pages without running the original model again. We have demonstrated this on complete books. **We have yet to demonstrate that one AI-generated field replaces the book or that a higher numerical resolution reliably gives a better answer.**
 
@@ -21,6 +21,14 @@ A reader can move from a claim to its supporting passages and then to the origin
 | **Drastically cheaper repeated inference** | [10,000 distinct questions](evidence/SURVEY.md) took 93.21 seconds including index construction versus 283.82 for eight checks each. Answer F1 changed by +0.05 points. | The closest measured alternative took 94.51 seconds and matched the full reader four more times. The goal is **2× against the cheapest competitive alternative**. |
 | **Adaptive computation** | On [12,576 questions](TWOWIKI-FIT.md), the adaptive reader reviewed 23,770 of 152,883 sentences. Exact evidence was 88.64%, versus 87.27% for the [best mixture of static plans](results/twowiki_apr_effects.csv) at equal review volume. | A simpler estimate of error achieved 88.70%. The highest-accuracy primary reader achieved 88.98%, short of the 95% target. |
 
+**Can we trust an answer to improve as we zoom?** [All 16 views](output/Vectorai-Passages.html) on 464 questions showed that adding a marked source sometimes lowered F1 on **408** of them. At a 60% token budget, deciding from a [learned gradient](evidence/CUBE.md) scored 26.84, direct prediction scored 28.30 and the unrestricted full view scored 30.16. A finer numerical grid cannot repair a predicted change with the wrong sign.
+
+**Can we protect the answer itself?** [Without knowing the reference](evidence/DAMAGE.md), we can guarantee that word-overlap F1 will never fall. In practice this almost always keeps the first nonempty answer. On 1,366 searches the guarantee scored 30.65 versus 30.66 for the latest answer. On 464 questions given all four true passages in stages, it scored 18.42 versus 30.16. [Stopping after the first real answer](evidence/PAUSE.md) used 2.40 recorded model seconds per search question, the same as a simple rule. A word-overlap guarantee can miss reversed roles.
+
+**Can we let the answer change selectively?** [Leaving out one book at a time](evidence/JURY.md), a model choosing among the replies already generated lifted search F1 from 30.66 to 33.45. The number of questions with a decline at any stage fell from 643 to 248. With marked passages F1 rose from 30.16 to 31.10. A simpler direct model scored 33.72 and 30.48. The result supports choosing among answers. The extra benefit of predicting differences and correcting them is unclear. Every method paid for all the calls.
+
+**Which answers are worth buying?** [Replaying the decisions in order](evidence/SURPLUS.md) cut search generation time from 14.48 to 5.54 seconds at 32.86 versus 33.72 F1. At equal time the improvement over the best fixed mix was 0.65 points [0.14, 1.37]. With true passages already located, a single wide answer scored higher in less time. These costs exclude retrieval and routing.
+
 **Where did a larger field help?** On [480 four-source questions](evidence/RECIPROCAL.md), expanding the search across the book let us find all four sources in 390 cases at 512 candidates, up from 269. A [simple addition using the same links](evidence/BREADTH.md) reached 394. At 32 locations the field found only 44. Finding the missing evidence and choosing the best few passages remain separate problems.
 
 **Can we send fewer passages to the next reader?** A [shared list](evidence/EXTENT.md) reached the old 512-place evidence targets at 247 candidates on average. A simpler adaptive reader did it at 240. The best common fixed mixture needed 265.91. Harder questions got more places, but the one-source group lost nine successes at 247 compared with the old 512. All methods still have to pay for their predictions.
@@ -37,7 +45,11 @@ A 256-word field scored 31.58 F1, versus 31.60 without the nonlinear terms and 3
 
 These are separate experiments. The hardest comparison is with a well-tuned alternative given the same inputs. We cannot claim a general state-of-the-art win.
 
-**Do earlier quotations survive a closer look?** On [1,959 document questions](evidence/ENUMERATION.md) two expansions added 238 names without removing or moving any earlier answer. Of the additions 107 were correct. On the 653 multiple-answer cases the [released reader](evidence/DIAGONAL.md) still led 74.90 to 66.84 F1. Preserving an earlier answer and finding the next correct one require different measures.
+**Do earlier quotations survive a closer look?** On [1,959 validation questions](evidence/TALLY.md), the new reader reached 71.45 exact F1, up from 67.21. With the new weights held fixed, estimating counts as well as positions improved F1 by 1.42 points [0.50, 2.40]. Two expansions added 349 names without moving any earlier answer. Only 133 additions were correct. The released specialist still led 74.90 to 70.20 on questions with several answers.
+
+**Can we read less by deciding when to stop?** [Adapting depth](evidence/RUNGS.md) reached 61.05 F1 at half the token-layer work, versus 53.39 for the best fixed mixture and 71.45 at full depth. A simpler policy choosing the largest immediate gains tied. At three quarters of the work we reached 70.70. These are replayed computation counts.
+
+**What if the small reader finishes first?** [Letting it request a second opinion](evidence/GRAFT.md) on 594 of 1,959 questions lifted half-budget F1 to 70.23. This beat the best fixed mix by 1.58 points [0.35, 2.66]. A simpler adaptive rule reached 70.49. The gap to the full 71.45 remains too large to certify a loss of at most one point. These comparisons count multiply-adds.
 
 **Can we tell who needs a specialist?** [We chose 392 questions](evidence/REFERRAL.md). Most were list questions as intended, but the specialist improved the selected lists by only 1.20 points. On the skipped lists the advantage was 24.18. The primary policy added 0.44 points overall. The interval included zero, and this specialist may have seen the validation questions.
 
@@ -58,6 +70,8 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 **What prevents a twofold gain on new questions?** In [78,120 live retrievals](evidence/LAST.md#what-happened-on-actual-requests), the fastest direct alternative within one point of the original on both quality measures took 9.64 ms per question. The common query encoder took about 8.7 ms. Even perfect search would miss the 4.82 ms target at that cost.
 
 **What if we replace both encoders?** A [new trial of 175,770 requests](evidence/RAPID.md) reached **3.09 ms**, down from 9.86 for the original shortlist. The smaller model completed 623 questions to the original's 618, yet the uncertainty across works still permits a loss greater than one point. A simpler static competitor completed 620 at 2.76 ms. The strongest trained original reader in this trial completed 663. These are source retrievals. Generating an answer is a further expense.
+
+**Can we compare a few candidates with the entire novel?** A [formula for the book-wide score distribution](evidence/SPECTRUM.md) reproduced every top eight over 1,953 requests at 0.500 ms per query, compared with 5.192 ms to compute the same comparison by scanning. A simpler sparse scorer took 0.248 ms and completed 634 versus 646. Including setup, the two costs were 15.42 and 27.03 seconds. The formula accelerates one operation. Choosing a different scorer can save more.
 
 **What if we inspect only the passages likely to change a decision?** The [joint three- and eight-passage reader](evidence/RIVER.md) checked 5.17 of 512 candidates on average. It completed 658 questions in 2.98 ms per request against 659 in 7.58 ms for a full local comparison. A simpler positional rule matched the 658 at 2.03 ms. The best quality on this trial came from a stronger original reader with 691 successes in 16.86 ms. It completed only three of 509 requests for four pieces of evidence.
 

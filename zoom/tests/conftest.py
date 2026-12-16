@@ -18,6 +18,7 @@ TORCH_AT_IMPORT = frozenset(
         "occlusion_sparse",
         "occlusion_view",
         "plural_grade",
+        "pupil_grade",
         "rapid_cost",
         "rates_view",
         "recall",
@@ -35,8 +36,16 @@ class WithTorch(pytest.Module):
         return super().collect()
 
 
+class WithMLX(pytest.Module):
+    def collect(self):
+        pytest.importorskip("mlx.core", exc_type=ModuleNotFoundError)
+        return super().collect()
+
+
 @pytest.hookimpl(tryfirst=True)
 def pytest_pycollect_makemodule(module_path, parent):
     if module_path.name in TORCH_AT_IMPORT:
         return WithTorch.from_parent(parent, path=module_path)
+    if module_path.name == "test_clerk_grade.py":
+        return WithMLX.from_parent(parent, path=module_path)
     return None

@@ -2,7 +2,7 @@
 
 **Vectorai · Third study · 16 December 2026**
 
-[Five design questions](DESIGN.md) · [Research checkpoint](DECISION.md) · [Detailed results](STATUS.md) · [Open the four-book reader](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf)
+[Five design questions](DESIGN.md) · [Research checkpoint](DECISION.md) · [Detailed results](STATUS.md) · [Open the four-book reader](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf)
 
 A reader asks why Alice cannot drink the wine. One excerpt says that there is only tea. A longer excerpt adds the offer and Alice's objection. A closer view opens the exchange in its original chapter. The central engineering question is how much of that work can be done **once per book**, how much depends on the **question**, and how much can be reused when the reader changes **level**.
 
@@ -17,12 +17,19 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Does it work on larger books? | [Measuring 16 editions of 15 works](evidence/SHELVES.md), [proving when it is safe to skip a passage](evidence/WATER.md) and [starting from a stronger reader](evidence/VERTICES.md) |
 | How much detail must a new question open? | [The last necessary passage](evidence/LAST.md), [opening individual word matches](evidence/NEIGHBORS.md), [measuring whole requests](LAST-CLOCK.md) and [teaching two smaller encoders](evidence/TWINS.md) |
 | Can we remove the cost of the original question encoder? | [A live query in 3.09 ms](evidence/RAPID.md) and [a joint decision for two levels](evidence/RIVER.md) |
+| Can we compare a passage with a whole novel instantly? | [The same 1,953 lists with 10.38× faster normalization, and a cheaper alternative](evidence/SPECTRUM.md) |
 | Can we skip a review without dropping evidence? | [Simulating three judgments](evidence/ROOTED.md), [preserving all the selected passages](evidence/CARRY.md) and [a limit on the total saving](evidence/TARIFF.md) |
 | Can scale reveal information we missed? | [Searching outside the first 512](evidence/RECIPROCAL.md) and [measuring every width from 1 to 512](evidence/BREADTH.md) |
 | Can we shorten a list of candidates? | [Matching the original 512-place evidence targets at 247 places on average](evidence/EXTENT.md) |
-| What does a field say about adding a passage? | [All sixteen choices on a practice question](evidence/CUBE-PILOT.md), [what a second model can see](CUBE-COST.md) and [when refining further cannot change the purchase](CUBE-PRECISION.md) |
+| Can a history of questions help? | [Testing a 16-number record for each address and protecting the first 96 places](evidence/FLOCK.md) |
+| Can we forecast the effect of one more passage? | [7,424 fresh model responses](evidence/CUBE.md), [interactive comparisons](output/Vectorai-Passages.html) and [why moving a sample can beat a finer grid](evidence/PROBES.md) |
+| Can we recognize an improvement? | [Holding out each book reduced searches with a decline from 643 to 248](evidence/JURY.md) |
+| Should we buy the next reply? | [Search used 5.54 instead of 14.48 generated seconds. With known passages one wide answer was better](evidence/SURPLUS.md) |
+| Can the answer keep improving as we zoom? | [The exact cost of a replacement](evidence/DAMAGE.md) and [when the next model call cannot change the answer](evidence/PAUSE.md) |
 | How to zoom on a claim | [Linked excerpts in novels](evidence/SCROLL.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
 | How large can the field get? | [One million positions and half a trillion intervals](evidence/CENSUS.md) · [A local rule](evidence/CHORD.md) · [A general search with a fixed forecast](evidence/CROWN.md) |
+| Can the reader estimate how many quotations to return? | [71.45 exact F1 on expanded public validation](evidence/TALLY.md) and [the price of stopping at an earlier layer](evidence/RUNGS.md) |
+| Can a complete smaller reader improve the first decision? | [70.23 F1 at half the arithmetic, versus 68.65 for the best fixed mixture](evidence/GRAFT.md) |
 | Who needs a second opinion? | [The easiest list questions and the most valuable ones](evidence/REFERRAL.md) and [the effect of tied priorities](REFERRAL-TIES.md) |
 | Does the second opinion improve the answer? | [Integrating every display price and checking the cost of withdrawing a name](evidence/REVISION.md) |
 | Can a closer look remove an earlier answer? | [Stable names in a list](evidence/ENUMERATION.md), [compiling a published reader](evidence/DIAGONAL.md) and [pricing a quotation in one pass](evidence/LATCH.md) |

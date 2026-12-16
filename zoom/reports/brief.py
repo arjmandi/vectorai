@@ -44,7 +44,12 @@ SECTIONS = (
     ("fresh", "bottleneck partial rapid river drift"),
     ("horizon", "depths disappearing additions charges"),
     ("screens", "surface hidden certificate"),
-    ("endmatter", "topics further catalog"),
+    ("passages", "changes selection sampling"),
+    ("shelves", "judgments trade links extent record"),
+    ("quantity", "another intervals crossings"),
+    ("spectrum", "normalize audit service"),
+    ("choices", "bound pause jury differences tally comparisons schedule depth"),
+    ("endmatter", "topics further evidence catalog"),
 )
 
 

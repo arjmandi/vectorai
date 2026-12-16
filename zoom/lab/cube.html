@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Vectorai · The fourth passage</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <strong>VECTORAI</strong><span>RESPONSE LAB</span>
+    <a href="#choices">Choices</a>
+    <a href="#field">Field</a>
+    <a href="#experiment">Study</a>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Does one more passage help?</h1>
+      <p>One question, four known sources, sixteen ways to ask. Explore how the same reader’s answer changed when we gave it more of the book.</p></div>
+    <div class="chooser">
+      <div class="row"><label for="case">Recorded question</label><span id="case-number" class="muted"></span></div>
+      <select id="case"></select>
+      <div class="row"><button id="prev" class="link">← Previous</button><button id="example" class="link">Find a reversal</button><button id="next" class="link">Next →</button></div>
+    </div>
+  </div>
+  <section id="choices" aria-label="All sixteen measured scores">
+    <div class="paper">
+      <div class="row"><h2><i>01</i> All sixteen readings</h2><button class="link" id="reset">Show all four</button></div>
+      <p class="note">Choose a combination to see what happened. Follow a line to the right to add one passage while keeping the others in book order.</p>
+      <div id="lattice" class="lattice">
+        <svg id="edges" viewBox="0 0 1000 408" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="key"><span><b class="good"></b>Higher F1</span><span><b class="loss"></b>Lower F1</span><span><b class="tied"></b>Tie</span>
+       <span class="unit">Measured answer F1 · 0 to 100</span></div>
+    </div>
+    <aside class="detail">
+      <div class="row"><h2 id="picked"></h2><span class="muted" id="bill"></span></div>
+      <div class="scoreline"><strong id="actual"></strong><span>answer F1</span></div>
+      <p id="verdict"></p>
+      <div class="row smallheads"><span>Change one</span><span>Forecast</span><span>Actual</span></div>
+      <div id="moves"></div>
+      <div class="divider"></div>
+      <label class="row" for="budget">Input allowance <output id="budget-text"></output></label>
+      <input id="budget" type="range" min="1" max="500" step="1">
+      <div id="offers"></div>
+      <div id="allowance" class="note"></div>
+    </aside>
+  </section>
+  <div class="explain"><span>How to read</span><p>A, B, C and D are four marked passages in their original order. F1 measures word overlap with a reference after normalization. A correct-looking answer without its sources may be a guess. Each number comes from a fresh call to the same reader.</p></div>
+  <section id="field">
+    <div class="row heading"><h2><i>02</i> Where the arrows lead</h2><button id="start" class="link">Use selected passages</button></div>
+    <p class="note lead">Each slider sets the probability of including a whole passage. An arrow points toward the quickest local rise in expected score. Try a finer grid, then check whether the prediction improves.</p>
+    <div class="grid">
+      <div class="knobs">
+        <label for="source">Where the slopes come from</label>
+        <select id="source">
+          <option value="edge">Predicted changes</option>
+          <option value="actual">Measured outcomes</option>
+          <option value="direct">Predicted scores</option>
+        </select>
+        <label for="degree">Interactions retained</label>
+        <select id="degree">
+          <option value="1">Individual effects</option>
+          <option value="2">Through pairs</option>
+          <option value="3">Through triples</option>
+          <option value="4" selected>All four</option>
+        </select>
+        <label for="axes">Axes of the plot</label><select id="axes"></select>
+        <div id="sliders"></div>
+        <small>The other two probabilities stay fixed across the plot. The score change is relative to showing no passages.</small>
+      </div>
+      <div class="plot">
+        <canvas id="surface" width="840" height="780" role="img" aria-label="Conditional gradient field. The sliders provide keyboard access to the selected point."></canvas>
+        <div class="legend"><span id="low"></span><b></b><span id="high"></span></div>
+        <p id="slope"></p>
+      </div>
+      <div class="solve">
+        <label for="steps" class="row">Resolution <output id="nsteps"></output></label>
+        <input id="steps" type="range" min="0" max="16" step="1" value="2">
+        <div class="row scale"><small>1 step</small><small>65,536 steps</small></div>
+        <label for="rule">Integration rule</label>
+        <select id="rule"><option value="left">Left endpoint</option><option value="mid" selected>Midpoint</option><option value="simpson">Simpson’s rule</option></select>
+        <div class="stats">
+          <div class="row"><span>Integrated change</span><b id="computed"></b></div>
+          <div class="row"><span>Exact field change</span><b id="exact"></b></div>
+          <div class="row"><span>Measured change</span><b id="measured"></b></div>
+        </div>
+        <div class="errors">
+          <div class="row"><span>Integration error</span><b id="grid-error"></b></div>
+          <div class="row"><span>Field error</span><b id="field-error"></b></div>
+        </div>
+        <p class="note" id="meaning" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <details id="math">
+    <summary>What equation are we solving?</summary>
+    <p>Each of the sixteen sets has a score. A second model predicts the effect of adding a passage on each of 32 edges, without seeing this book’s answers. Those predictions can disagree about the total effect of taking two different paths.</p>
+    <p>Let <em>D</em> take edge differences, <em>g</em> be the predicted changes and <em>u</em> the 16 scores we seek. Evolve <span class="eq">du/dt = Dᵀ(g − Du)</span> from zero. The program solves for the equilibrium directly and anchors its value at the empty set to zero. A separate control learns the scores directly.</p>
+    <p>Give each passage an independent inclusion probability. Weight each set’s score by its probability to get the smooth function <em>F(p)</em>. We integrate <span class="eq">dz/dt = p · ∇F(tp)</span> from <em>t</em> = 0 to 1 with <em>z</em>(0) = 0. This predicts the change from no passages to the selected probabilities. Slopes along that line form a cubic, so three samples with Simpson’s rule suffice. A denser drawing alone cannot change the measured answers.</p>
+    <p>Keeping only individual effects gives the best additive fit across all sixteen choices. Higher orders retain interactions up to the number shown. The comparison with measured outcomes always uses all sixteen measured scores.</p>
+  </details>
+  <section id="experiment">
+    <h2><i>03</i> What happened across all questions?</h2>
+    <p id="cohort"></p><div class="study">
+      <div><h3>Adding one marked passage</h3><div id="outcomes"></div><p class="note" id="stable"></p></div>
+      <div><h3>Mean answer F1 across every choice of that size</h3><div id="averages"></div></div>
+    </div>
+    <p class="note">These are repeated observations on the same questions. The reader was given locations selected with an answer key. Neither finding those locations nor judging a new book is part of this test. The individual allowance above uses each question separately, while the study’s cost comparison shares a budget across questions.</p>
+    <details><summary>About the records and the model</summary>
+      <p>We used the four-source cases from NovelHopQA with a recorded answer and four distinct, unambiguous addresses in the supplied edition. Qwen3 4B, quantized to four bits, generated each answer greedily with at most 80 new tokens. A small tree ensemble trained on the other works predicted changes from the question and the passages. The controls use the same information. Question identifiers refer to the local evaluation tables. Original prompts and generated strings are omitted.</p>
+      <p>The numerical measurements and the precomputed predictions are embedded here. The field, integration and choices are calculated on this device. No network connection is needed. The reader never runs again when a slider moves.</p>
+    </details>
+  </section>
+</main>
+<footer><span>Vectorai &nbsp; / &nbsp; December 2026</span><a href="#choices">Return to the choices ↑</a></footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*CORE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

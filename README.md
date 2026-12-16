@@ -4,7 +4,7 @@
 
 [Ten potential applications](APPLICATIONS.md) · [Book study](bookfield/README.md) · [Mathematical model](bookfield/THEORY.md) · [Original design sketch](resources/book-field-design.png)
 
-[Five design questions](zoom/DESIGN.md) · [Research checkpoint](zoom/DECISION.md) · [Detailed results](zoom/STATUS.md) · [Offline reader](zoom/output/Vectorai-Zoom.html) · [Explore a learned field](zoom/output/Vectorai-Field.html) · [Try your own sentence](zoom/output/Vectorai-Quotations.html) · [Two-page PDF](zoom/output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](zoom/output/pdf/Vectorai-Research.pdf)
+[Five design questions](zoom/DESIGN.md) · [Research checkpoint](zoom/DECISION.md) · [Detailed results](zoom/STATUS.md) · [Offline reader](zoom/output/Vectorai-Zoom.html) · [Explore a learned field](zoom/output/Vectorai-Field.html) · [Try your own sentence](zoom/output/Vectorai-Quotations.html) · [Test all sixteen views](zoom/output/Vectorai-Passages.html) · [Two-page PDF](zoom/output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](zoom/output/pdf/Vectorai-Research.pdf)
 
 ## Three goals
 

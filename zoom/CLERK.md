@@ -1,0 +1,21 @@
+# Does the saving in transformer arithmetic survive a complete run?
+
+[Complete small reader](evidence/GRAFT.md) · [Conditional students](PUPIL.md)
+
+Test on 1,959 expanded MultiSpanQA validation questions. This is a new-question service with the relevant passage supplied for each question. It measures the cost of deciding when to ask for a second opinion and producing three resolutions. It does not measure reuse of a book index. The earlier reader results on this panel are known. The conditional students are still untested.
+
+## Timer
+
+Use a fresh Python process per method and repeat three times in a permuted order fixed by seed 184672. Run only one GPU job at a time. Use the same input word sequences, arranged in input-digest order, in four successive queues of at most 512 questions. A method starts from its own weights on local disk. Inside the main timer include model loading, tokenizer creation and encoding, sorting by length within each queue, all neural work, read decisions, extracting and validating character addresses, all three views and packing the reply. Include the price of reading both tokenizations to forecast the cost of buying the large reader. Allow shared vocabulary-piece caches **within the method's own process**, with no cached response to any question. Retain the timing and resource receipts. Exclude interpreter and library imports, source file parsing and experimental assignment, preflight checks of source digests, saving receipts and grading. Record outer wall time as a second measurement. GPU synchronization is required before timing boundaries. Starting with an already warm filesystem is possible.
+
+Use MLX half-precision transformer operations with float32 exit projections and decisions at least as precise as in the original code. Use the teacher's own vocabulary and the small reader's own vocabulary. A different batch shape or a change from the original PyTorch MiniLM can change an answer. Verify both reachable display changes relative to the archived decisions and agreement between independent repetitions. Keep any differences. Report the resulting scores separately from the original replay.
+
+## Comparisons
+
+1. Measure the large count reader at eight and twelve layers, and the original endpoint reader at charge .35. Add the three independently fitted small count readers at six, nine and twelve layers. Give each standalone rule the option to skip materializing rows that cannot enter even its widest display.
+2. Run the [same two-reader design](GRAFT.md) at 35, 50, 62.5 and 75 percent of the large reader's unpadded transformer multiply-adds. At half include the simpler signed-gain regressor. Also run the fully fused alternative. Recompute the priorities in each process. The primary timed policy uses the discounted forecast at 50 percent. Do not select among replicates.
+3. Produce the three nested displays for every method. Use the earlier price offsets for that method. Report exact validation F1 at the center, separately on all questions, multiple-answer questions and passages absent from training. Include actual upgrades, unpadded multiply-adds, padded pieces and times by stage. Verify the saved addresses and expansions in a separate grading pass.
+
+Report median and range over the three measured passes. A candidate is competitive on point estimates if expanded F1 is at least the full count reader's minus one point. For evidence of retention use a one-sided requirement on the lower limit of a two-sided paired 95% interval, dividing the tail probability by the number of competitors. Use 10,000 paired passage resamples and seed 184673. A time lead must survive the closest quality-eligible alternative. Show whether even the slowest candidate repetition takes at most half the fastest eligible competitor repetition. This conservative comparison is descriptive. Three passes cannot establish the behavior on other machines.
+
+Build a small control before measurement on the first 32 questions of the training reserve with no labels. Check all configurations, including the independent decision calculation and the replayed route with the same live scores. Do not use any speed observation on validation to pick a device configuration.

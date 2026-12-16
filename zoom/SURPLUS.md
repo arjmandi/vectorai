@@ -1,0 +1,25 @@
+# Can we decide which answers are worth generating?
+
+[Earlier answer choice](evidence/JURY.md) · [Earlier strict stopping rule](evidence/PAUSE.md) · [Cost of a wrong threshold](THEORY.md#562-exactly-what-threshold-error-costs-across-prices)
+
+A reader asks a question about a novel. The short answer arrives first. Should we pay for a second answer with more context, skip directly to the widest view, or keep the first answer? A middle view can also tell us whether the final read would be worth it. We test this last proposition with the independently generated Qwen replies already recorded. Every part of the task asks about a new question. Reusing an existing reply here simulates buying it.
+
+## Questions
+
+1. **Scientific.** Is the price at which an answer stops paying for itself predictable? A cost-weighted regression of F1 change per second has an [exact relation to regret integrated across prices](THEORY.md#562-exactly-what-threshold-error-costs-across-prices). Test against unweighted regression on identical features and against estimating benefit and time separately.
+2. **Architecture.** Is the option to make a later decision useful? After the first answer, compare stopping and skipping ahead with plans that wait to see a second answer. Estimate a full curve of expected costs and benefits from a single set of predictions. Compare with requiring a commitment after the first observation.
+3. **Engineering.** Test whether the policy can save half the recorded generation time and stay within one F1 point of buying every view. Compare separately with the **cheapest mixture of fixed plans** meeting the same quality threshold. Charge every prompt, response and recorded generation second that the simulated policy uses. The results omit retrieval, planning and serving overhead, training and the cost of obtaining new ground truth for a different domain. They cannot establish a full-service speed ratio. A replayed answer has exactly its earlier wording and cost. No new latency observation can enter a decision.
+
+[Self-Route](https://aclanthology.org/2024.emnlp-industry.66/) and [Adaptive-k](https://aclanthology.org/2025.emnlp-main.1017/) concern when or how much context a model should receive. [Latency-aware best-of-N](https://arxiv.org/abs/2611.07453) relates later draws to observed rewards and time. A [study of learned and static exits](https://arxiv.org/abs/2606.30852) compares the two at an accuracy-risk target. Our calls use different evidence, can displace an earlier answer, and never observe its reference score. The fixed plans use the same generator and the same forecast of each answer. We do not compare latency numbers across those papers.
+
+## Workloads
+
+Use the previous 1,366 searches in 19 books and the 464 questions with four known sources in the same 19 books. Fit separate models for each panel. Do not mix the overlapping sets. The three views $A,B,C$ use 256, 512 and 1,536 words in search and one, two and four marked passages in the supplied-source test. Average the latter over 12 distinct paths. They correspond to all 24 passage orders with the third-passage view omitted. The last two unseen passages enter together and their order in the prompt always follows the source. When considering earlier controls that can also use the three-passage view, average over the full 24 paths. Each question still has weight one. Report the two panels separately.
+
+Preserve the previously fitted direct [single-answer scorer](experiments/jury_fit.py) for choosing among purchased replies at every stage. It predicts F1 separately for each. Set empty-answer estimates to zero, clip at zero and one and use the latest maximizer within $10^{-8}$. Final policies see only observed features. No labels, future model tokens, timing, article identifier or gold locations enter a search forecast. The supplied-source setup receives reference passages as in the original task. A later *evidence display* remains available even if we decide to keep the wording of a previous answer.
+
+## Out-of-sample construction
+
+Leave one work out and split the other 18, in ascending work-number order, into six inner groups of three by round-robin assignment. First produce out-of-sample display scores for each inner group using the other 15 works. To predict the final threshold for that group, fit on those 15 works with their display scores learned in turn from 12 works, always excluding the target group, the group being scored and the outer test work. Reuse an identical 12-work fit for the two excluded groups. This independence of held-out labels matters when a training target depends on a learned decision.
+
+Train the final threshold for the outer test work on the 18-work sample with its 15-work scores. Fit the opening estimates from all 18 using the held-out inner scores and inner thresholds. Evaluate only with the outer test work's original 18-work display scorer. Keep comparisons of all price decisions on each work together. This is exploratory re-use of the same benchmark. The models for different test works have overlapping training sets.

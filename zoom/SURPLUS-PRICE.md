@@ -1,0 +1,23 @@
+# Tests of a decision made in stages
+
+[Setup and split](SURPLUS.md) · [Derivation](THEORY.md#561-a-field-for-the-value-of-the-next-answer)
+
+## Prediction
+
+At the last decision predict the change in the chosen answer's **fractional** F1 divided by the recorded time for the last call. Fit the primary with weights proportional to that time and mean weight one. Controls use unit weight, the ratio of separate predictions of change and duration, and a single aggregate ratio on the training queries. Clip ratios to ±1, with a 0.1 second minimum for a predicted denominator. Use the existing pair features for the first two answers plus both single-answer scores, their difference, absolute difference and maximum. At the opening use only the existing features and forecast of the first answer. Fit the additional trees with 96 iterations, depth four, learning rate 0.065, L2 penalty six, 48 borders, no bootstrap, seed 674381 and one thread. Use squared error. The internal single-answer fits keep their original parameters.
+
+The first decision is among stop, jump to the last answer and several plans that buy the middle answer. The latter include always stopping after the second, always going to the third, and going to the third when the newly observed threshold exceeds a cutoff in 0, 0.001, 0.003, 0.005, 0.01, 0.02 and 0.05. Each option has its own **realized** time and F1 gain relative to stopping. Use the held-out inner decisions to construct these targets. Fit the vector of all changes and durations together on first-answer features with MultiRMSE. Use seconds divided by 100 in fitting and restore the original scale for decisions. Include two controls using the same fitted estimates. The first removes the conditional cutoffs, forcing a commitment after the opener. The second keeps just the single cutoff at the requested price plus the immediate stop and jump, correcting the plan for the possibility of a bad middle answer. For prices outside the finite cutoff set the second control uses the nearest available cutoff, with lower one winning ties.
+
+Only answers can confer evidence. For an explicit cheap control, continue directly to the last call on an abstention and stop otherwise. For a fitted threshold control tune a cutoff on the opening score, continuing to a fixed choice of middle, last or both below that cutoff. Compare all observed scores including the always and never choices on inner training histories and maximize mean F1 less price times duration. This control uses the same out-of-sample observations as the multi-option policy. No actual grades enter forecasts on the held-out book.
+
+## Comparisons
+
+Use prices 0, 0.0005, 0.001, 0.002, 0.003, 0.005, 0.0075, 0.01, 0.015, 0.02, 0.03 and 0.05. Main comparisons use 0.003 for searches and 0.01 with given passages. Report actual purchased seconds and F1, probability of any F1 decline when a new answer is displayed, calls and token counts. Use all seven fixed nonempty subsets of the three calls, including ones omitting the compulsory opener, to bound the best query-independent mixture at the same time. Also consider the full four-stage fixed plans on supplied passages. Include the already fitted difference and joint-score choices for the broader fixed comparison.
+
+Compute paired differences within question and resample whole works 20,000 times with seed 674382. Give nominal and Bonferroni-adjusted 95% intervals over the following ten primary contrasts, five per panel.
+
+1. With both earlier calls made on all questions, compare the cost-weighted threshold against equal-weight regression and the ratio of separate forecasts. Report their reductions in integrated area loss to an informed final decision, divided by the price width 0.05. Use the exact integral in §562.
+2. At the main price compare the option to observe with forced commitment and fitted early stopping. Use the mean gain in F1 less price times seconds.
+3. At the main price compare with the best mixture of fixed three-view subsets under the same average recorded time and same single-answer choice. Refit the mixture within each resample. Use the change in F1.
+
+All further comparisons are descriptive. A fixed mixture combines whole schedules with probabilities independent of which question arrived. It can achieve any expected cost and quality in the convex hull. Compare the time to reach within one point of reading all three with both that full sequence and the minimum time for a fixed mixture. If two alternative schedules tie on the predicted utility, prefer lower predicted time and then earlier plan. The main record uses the specified prices, even if a different price looks better after evaluation. Check per-request purchases separately from these statistical comparisons.
