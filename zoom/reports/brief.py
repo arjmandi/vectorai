@@ -49,7 +49,14 @@ SECTIONS = (
     ("quantity", "another intervals crossings"),
     ("spectrum", "normalize audit service"),
     ("choices", "bound pause jury differences tally comparisons schedule depth"),
-    ("endmatter", "topics further evidence catalog"),
+    ("purchases", "second another threshold edges cuts recheck mixture"),
+    ("students", "protect live"),
+    ("couriers", "measured margins moving"),
+    (
+        "prefixes",
+        "reader positions angles continuations continuations_real capacity arithmetic groups",
+    ),
+    ("endmatter", "topics further evidence services prefixes catalog"),
 )
 
 

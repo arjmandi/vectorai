@@ -250,9 +250,124 @@ def evidence(b):
             b.line(L, y + 7, R, y + 7, LINE, 0.5)
             y += 21
         y += 14
-    b.label(L, y + 8, "Browse every page     >", 9.7, BOLD, TEAL, link="catalog0")
+    b.label(L, y + 8, "More topics     >", 9.7, BOLD, TEAL, link="service_index")
     b.label(R, y + 8, "Previous topics     >", 9.7, BOLD, TEAL, "right", link="further")
     b.stop(y + 11)
+    b.foot("Linked topics   /   To return, use Contents or Experiment guide in any footer.")
+
+
+def services(b):
+    y = b.section(
+        "service_index",
+        "Study 03   /   Additional evidence",
+        "The cost of a new answer",
+        "Which observations change the decision? Compare the arithmetic, the measured time and the cost of protecting difficult questions.",
+        3,
+    )
+    sections = [
+        (
+            "The case for another answer",
+            (
+                (
+                    "Should a smaller model finish before it decides to ask for help?",
+                    "finish_first",
+                ),
+                ("How many answers are worth generating?", "buy_replies"),
+                ("What value do we assign to an extra second?", "answer_price"),
+            ),
+        ),
+        (
+            "Reading outside a quotation",
+            (
+                ("What can an equation carry through an edge?", "edge_context"),
+                ("When do short replies make success impossible?", "crop_ceiling"),
+                ("Is it worth waiting for a competing passage?", "who_to_recheck"),
+                ("How do we know that no fixed mix can meet the target?", "rule_mixture"),
+            ),
+        ),
+        (
+            "The cost of a second opinion",
+            (
+                ("Can a small student imitate an unlikely forecast?", "count_transfer"),
+                ("How long did it take to answer all 1,959 requests?", "count_live"),
+                ("Did a cheap first read help on 30,000 questions?", "opening_times"),
+                ("How much accuracy did the short reader lose?", "opening_test"),
+                ("Can a faster shared kernel ever double the lead?", "common_gain"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "evidence_index",
+        "prefix_index",
+        "Writing a story memory",
+        "A guide to the units",
+        "Time in replay sums costs recorded on earlier calls. A live service also pays for building its index, ranking passages and arranging batches. A count of tokens or transformer operations cannot give that time on its own.",
+    )
+
+
+def prefixes(b):
+    y = b.section(
+        "prefix_index",
+        "Study 03   /   Additional evidence",
+        "Writing a story memory",
+        "How much can we learn about the next question before anyone asks it? These tests separate the mathematical response, the words that follow and the cost of computing each answer.",
+        3,
+    )
+    sections = [
+        (
+            "Preparing for an unknown question",
+            (
+                ("What function corresponds to attention at a single head?", "prefix_reader"),
+                ("Should we move the probes beyond the end of the story?", "prefix_positions"),
+                ("Why did the first experiment need a correction?", "prefix_angles"),
+            ),
+        ),
+        (
+            "Where the new words enter the answer",
+            (
+                ("How do we account for a whole range of future mixtures?", "prefix_future"),
+                ("What happened on the first layer of the real model?", "prefix_outcomes"),
+                ("What is impossible to represent with fewer entries?", "prefix_capacity"),
+            ),
+        ),
+        (
+            "The cost of an answer",
+            (
+                ("Could compressing the story alone halve the work?", "prefix_arithmetic"),
+                ("Can we avoid paying for the longest head everywhere?", "prefix_groups"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "service_index",
+        "catalog0",
+        "Browse every page",
+        "What the early trials can tell us",
+        "An error on one layer measures how well we reproduced intermediate vectors. Changing that layer changes the inputs to all the others. We need final answers to measure comprehension.",
+    )
+
+
+def linked_guide(b, y, sections, back, forward, label_next, heading, detail):
+    for label, marks in sections:
+        b.label(L, y, label, 12.15, BOLD, INK)
+        y += 24
+        for tag, key in marks:
+            b.label(L + 6, y, tag, 9.95, SANS, MID, limit=U - 64)
+            b.label(R - 5, y, f"{b.idx[key]:03}  >", 9.4, MONO, TEAL, "right")
+            b.link(L, y - 13, U, 20, key)
+            b.line(L, y + 7, R, y + 7, LINE, 0.5)
+            y += 21
+        y += 14
+    y = b.callout(y + 8, heading, detail)
+    b.label(L, y + 25, label_next + "     >", 9.7, BOLD, TEAL, link=forward)
+    b.label(R, y + 25, "Previous topics     >", 9.7, BOLD, TEAL, "right", link=back)
+    b.stop(y + 28)
     b.foot("Linked topics   /   To return, use Contents or Experiment guide in any footer.")
 
 

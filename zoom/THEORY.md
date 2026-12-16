@@ -9156,3 +9156,539 @@ E[c\,|t-p|1_{\{|t-p|\le d+\epsilon\}}\mid H_A].
 $$
 
 Here $h$ and $t$ must use the same scale. For a clipped score at a boundary compare the actual decisions or include an always/never rule. An exact envelope cannot remove errors in the learned thresholds or conditional line coefficients.
+
+## 564. One potential per internal attention head with an exact external memory
+
+For the [story experiment](FOLIO.md), split a cached sequence into the interior $I$ and the remaining positions $O$. The latter include intact boundary entries and the eligible part of the new request. For this calculation hold the query and the other positions fixed. Write $x_i=q^\top k_i/\sqrt d$, including any fixed positional rotation in the vectors. A finite bank of keys, log weights $b_i$ and values gives
+
+$$
+\phi_I(t,a)=\log\sum_{i\in I}\exp(b_i+t x_i+a^\top v_i),\qquad
+y(t)=\nabla_a\phi_I(t,0).
+$$
+
+For the original bank $b_i=0$. Define $p_i=\exp(b_i+t x_i-\phi_I(t,0))$. Differentiation gives
+$\phi_I'=\bar x=\sum p_i x_i$, $p_i'=p_i(x_i-\bar x)$ and $y'=\sum_i p_i(x_i-\bar x)v_i$.
+The probability equation with initial condition $p_i(0)\propto\exp b_i$ has a unique trajectory on the simplex. The right side is polynomial and locally Lipschitz, the sum is constant there and a component reaching zero stays zero. The explicit expression solves it. It is cheaper to evaluate the expression once than to follow thousands of steps to $t=1$. For a compact bank it is the compact solution that becomes arbitrarily precise.
+
+The joint potential is $\log(\exp\phi_I+\exp\phi_O)$. At $a=0$ put $\rho=\mathrm{sigmoid}(\phi_I-\phi_O)$ and $u=\nabla_a\phi_O$. Total response is $z=\rho y+(1-\rho)u$. A compact interior yields
+
+$$
+\widehat z-z=\widehat\rho(\widehat y-y)+(\widehat\rho-\rho)(y-u).
+$$
+
+This identity gives a failure case for response fitting. Repeat each interior entry $m$ times. Even the whole curve $y(t)$ and every derivative of it stay fixed. With equal original masses the interior share grows from $1/2$ to $m/(m+1)$, regardless of the two answers. A model that preserves only the normalized response cannot distinguish these two cases. Matching the log mass as well as the response suffices for arbitrary fixed outside content. Conversely if we demand equality for **all** outside values at one positive mass, comparing two distinct outside values first forces equality of the shares, hence masses, and then of the responses.
+
+For $\delta=\widehat\phi_I-\phi_I$, the maximum possible share error over outside masses is $\tanh(|\delta|/4)$. Indeed the difference of the two sigmoid curves has its extremum at log odds $-\delta/2$, by symmetry and strict decrease of the sigmoid derivative with distance from zero. Therefore
+
+$$
+\|\widehat z-z\|\le\widehat\rho\|\widehat y-y\|+
+\tanh(|\delta|/4)\,\|y-u\|.
+$$
+
+This is local to one invocation. Query projections and request states change as errors pass through later layers.
+
+## 565. Fitting the field of a smaller bank
+
+Take the interior softmax at $t=1$ separately for each calibration query. Store the probabilities and their derivatives as matrices $P,D$ with one row per query. Select a shared subset $J$ of columns for the key-value head. All query heads that address it take part in the fit. Use positive weights $w$ with $b=\log w$. Then
+
+$$
+r=P_J w,\qquad r'=D_Jw,\qquad
+H=\operatorname{diag}(1/r)P_J\operatorname{diag}(w),
+$$
+
+$$
+H'=\operatorname{diag}(1/r)D_J\operatorname{diag}(w)
+-\operatorname{diag}(r'/r)H .
+$$
+
+Here $r$ is compact mass divided by original mass. $r'$ differentiates that ratio, so $r'/r$ is exactly the error in the slope of log mass. $H$ and $H'$ are the compressed probabilities and their rates. A first fit minimizes the squared norms of $r-1$ and $h r'$ with constraints on $w$. A second fit, for fixed weights, targets $HV_c=PV$ and $hH'V_c=hDV$. These are two separate convex regressions. Neither asserts joint optimality in keys, weights and values. With a positive penalty $\lambda\|V_c-V_J\|_F^2$ the second fit is unique and the correction satisfies
+
+$$
+(H^\top H+h^2 H'^\top H'+\lambda I)(V_c-V_J)=
+H^\top(PV-HV_J)+h^2 H'^\top(DV-H'V_J).
+$$
+
+A mass fit can be evaluated independently of a value fit. Setting $h=0$ in both gives a response and mass control. Using the same retained positions with unit weights and unmodified values tests selection alone. Elaborate reference generation or key selection can strengthen all three. This formulation is related to [Attention Matching](https://arxiv.org/abs/2602.16284), with additional information from the differential equation.
+
+## 566. What a slope protects and what it leaves open
+
+For an error curve $e$ in a Euclidean space, let $a=e(1)$ and $b=e'(1)$. For equally likely changes of strength by $+h$ or $-h$, the exact squared error of the linear approximation averages to $\|a\|^2+h^2\|b\|^2$. If $\|e''\|\le M$ over the interval, the root mean square of the actual errors differs from the square root of that expression by at most $Mh^2/2$. Apply the integral Taylor remainder at both endpoints, then the reverse triangle inequality on the two-vector product space. An analogous result holds for centered random displacements with second moment $h^2$ and finite fourth moment, replacing $h^2$ in the bound by the square root of that fourth moment.
+
+For example, $y''=\sum_i p_i(x_i-\bar x)^2(v_i-y)$ by differentiating §564. Thus for $R=\max_i\|v_i\|$ and range $B=\max_i x_i-\min_i x_i$, we have $\|y''\|\le 2R\,\mathrm{Var}_p(x)\le RB^2/2$. Sum the two such bounds for the difference between two banks. This bound can be large. Comparing two ordinary response evaluations at $1-h,1+h$ is a useful control for the same perturbation. Radial training offers no universal protection for other directions. For example, keys $(0,1)$ and $(0,-1)$ with values $+1,-1$ have zero response along the first coordinate, as does a single zero-valued entry with the same total weight. Rotate the query to the second coordinate and the two responses differ.
+
+## 567. From a head error to a choice of letter
+
+Consider the full and compact maps $F_l,\widehat F_l$ for suffix states at layer $l$. A fixed cache does not depend on the suffix. At the exact state $s_l$, bound the local discrepancy by $\epsilon_l$. On the segment between true and predicted states let the compact map have Lipschitz constant $L_l$ in the chosen norm. Starting with identical suffix embeddings and position indices gives
+
+$$
+\|\widehat s_m-s_m\|
+\le\sum_{l=0}^{m-1}\epsilon_l\prod_{j=l+1}^{m-1}L_j .
+$$
+
+Insert and subtract $\widehat F_l(s_l)$ and use induction. Compose with the final normalization and four-logit map using its own Lipschitz bound in maximum norm. A strict winning logit margin greater than twice the resulting bound guarantees the same choice. In practice such products may be unusable. A small calibration error alone supplies none of these bounds for a new question. Directly test the four logits, decisions and labeled accuracy. Matching the original winner can preserve its errors.
+
+## 568. Mixing rules that already adapt to individual requests
+
+Index the 2,556 observed rules by $i$. They may each make many internal decisions. Choose one rule with probabilities $p_i$ independently of the observed questions. In particular, randomizing the choice for each full block, using the same probabilities across blocks, gives expected aggregate losses $d=\sum p_i d_i$ for the four fixed denominators. In this calculation each loss is a fractional decrement from eight complete reads, with an improvement allowed to be negative. The work $C$ is also a linear average. These are expectations of reported sums divided by fixed counts.
+
+For any $\lambda\in[0,1]$,
+
+$$
+\max_j d_j \ge \lambda d_{\rm F1}+(1-\lambda)d_{\rm hard}
+\ge \min_i[\lambda d_{i,\rm F1}+(1-\lambda)d_{i,\rm hard}].
+$$
+
+At $\lambda\simeq0.610571$ the minimum is attained by two rows. Mix them so that the two losses coincide. The other two losses are smaller. Thus the bound is sharp. If we allow the full reader as well, choose $u,v\ge0$ so that $C_i+u d_{i,\rm F1}+v d_{i,\rm hard}$ has the same value as the full reader for the two support rows. Verify that every other row gives at least that value. Then a feasible mixture at loss at most $c$ needs at least $C_{\rm full}-(u+v)c$ work. Mixing the first solution with the full reader until both losses equal $c$ attains this bound at $c=0.01$.
+
+The [verification program](experiments/recheck_bound.py) checks feasibility, both inequalities and both equalities in rational arithmetic on the recorded decimals. Its support rows were found after inspecting the data. A new decision from the question or partial reply, index sharing across different methods, a change in batching or a different menu can invalidate a cost comparison. The proof does not convert an average loss into a guarantee for a particular request.
+
+## 569. The trajectory of a query at a new position
+
+Write a pre-rotary query as $q_0\in\mathbb R^d$, $d$ even. For this reader the first half of the vector is paired with the second half. Let $D$ be diagonal with $D_{ii}=\theta^{-2i/d}$ for $0\le i<d/2$. With $\theta=5{,}000{,}000$ the rotation in the [model](../bookfield/data/llm.json) gives
+
+$$
+q(s)=\exp(s\Omega)q_0,\qquad
+\Omega=\begin{pmatrix}0&-D\\D&0\end{pmatrix},
+\qquad \frac{dq}{ds}=\Omega q,\qquad q(s+t)=\exp(t\Omega)q(s).
+$$
+
+This follows by solving each independent pair, using cosine on the diagonal and opposite signs for sine. Skew symmetry preserves the norm. This is a vector field. In the plane of a nonzero frequency its curl is twice that frequency, so it cannot be the gradient of a scalar there. For keys at fixed positions, logits $s_j(q)=q^\top k_j/\sqrt d+\beta_j$ have derivative $g_j=(\Omega q)^\top k_j/\sqrt d$. The scalar potential $\log\sum_j \exp(s_j)$ has gradient $\sum p_j k_j/\sqrt d$ in query space, with $p$ the softmax. On the trajectory its derivative is $\sum p_j g_j$. Thus $p'_j=p_j(g_j-\sum_i p_i g_i)$ and the value response has derivative $\sum p'_j v_j$. These are exact for fixed content. The mass and value objectives in §565 also apply along this curve with these derivatives. A turn along one path and a radial change in §566 are different perturbations.
+
+For nonzero frequencies, a single linear function $q(s)^\top u$ cannot equal one on an open interval. It is an analytic trigonometric sum, hence equality on an interval gives equality on the entire real line. Its mean on $[0,T]$ tends to zero as $T$ tends to infinity by integrating each sine and cosine. Slow rotations can nevertheless approximate a constant very well on a finite range. This matters when trying to absorb an additive bias by shifting only the key. It places no restriction on a method permitted to change queries as well.
+
+## 570. Which coordinate can the reader afford to lose?
+
+Take $x=(q,1)$ and $y=(k/\sqrt d,\beta)$ as column vectors. The desired attention logit is $x^\top y$. Include keys for the boundary and a forecast of the suffix with zero bias. A suffix query may be on a different trajectory from every calibration query. For independent draws from the two calibration populations, define
+
+$$
+A_0=E[xx^\top]+h^2 E[x'x'^\top],\qquad
+B_0=E[(y-Ey)(y-Ey)^\top],\qquad x'=(\Omega q,0).
+$$
+
+Use a **single** mean over all key types. Adding a common scalar to a row of logits preserves its softmax. Centering the stored keys alone while ignoring the suffix could change how the reader divides its attention. For any rank at most $d$ matrix $P$ of order $d+1$, the mean squared error in centered logits plus $h^2$ times the squared error of their derivative is
+
+$$
+\operatorname{tr}\big(A_0 (I-P) B_0 (I-P)^\top\big)
+$$
+
+by conditioning on $x,x'$ and expanding. Replace $A_0,B_0$ with $A,B$ by adding positive multiples of the identity for stability. This adds nonnegative terms and defines the penalized objective. With $B=LL^\top$ let $z$ be a unit eigenvector for the smallest eigenvalue of $L^\top A L$. Then
+
+$$
+a=Lz,\qquad b=L^{-\top}z,\qquad P=I-ab^\top,\qquad a^\top b=1.
+$$
+
+This transform is optimal for the penalized objective. Indeed, $\|A^{1/2}(I-P)L\|_F^2$ is the squared error of approximating $A^{1/2}L$ by $A^{1/2}PL$. Any such approximation of rank at most $d$ annihilates some unit vector. Its error on that vector alone is at least the smallest squared singular value. The proposed choice has rank $d$, since $Pa=0$ and $P$ is the identity on the kernel of $b^\top$. Its residual is $A^{1/2}Lzz^\top$ and attains that lower bound. This is a one-coordinate application of singular-value approximation to the augmented, centered system.
+
+The exact error for a given pair is $(x^\top a)(b^\top y)$ before centering. With the same allowed keys and values the distance between the two attention outputs is bounded by
+
+$$
+\frac{\operatorname{diam}\{v_j\}}{4}|x^\top a|\,
+\big(\max_j b^\top y_j-\min_j b^\top y_j\big).
+$$
+
+Interpolate the logits linearly and project the derivative of the output on any unit vector. It is a covariance between projected values and logit errors. Bound each standard deviation by half its range, use Cauchy–Schwarz and integrate. Take the supremum over projections. The bound also follows from the argument used for [key-only folding](https://arxiv.org/abs/2610.36520). It must use the actual allowed suffix at the current position. It omits rounding, new value fits, and subsequent changes of hidden state.
+
+## 571. One scalar correction per new query and key
+
+Write $a=(u,s),\ b=(v,t),\ c=u^\top v=1-st$. Rescaling $a$ and inversely rescaling $b$ leaves $P$ unchanged. For $c\ne0$, set $\ell=(t-1)/c$ and $r=(s-1)/c$. In the original head width, after applying rotary positions, use
+
+$$
+\widetilde q=q+v\big(\ell u^\top q-1\big),\qquad
+\widetilde k=k+u\big(r v^\top k-\sqrt d\,\beta\big).
+$$
+
+The resulting scaled dot product is $x^\top P y$. Expanding gives the coefficients $\ell+r+\ell r c=-1$, $1+\ell c=t$, $1+r c=s$ and $c=1-st$. These four identities give all four blocks of $P$. The transformed cached keys can be prepared once. At query time the new keys have $\beta=0$. Reuse two vectors and two scalars per head. The compressed prefix and the new suffix share an ordinary causal attention operation. A constant shift of the query does **not** go through the original rotary operator.
+
+If $|c|$ is small, rescale to $s=1$, which is possible because $st=1-c$. Set $\ell=-1,r=0$ without division, valid even when $c=0$. This variant also works for any $s\ne0$ after rescaling. A small original $s$ may give huge vectors, which is why the other factorization is useful. For the other branch we balance the Euclidean norms of $v$ and $\sqrt d\,u$. This scaling controls the additive terms heuristically. The choice cannot prevent all floating-point cancellation.
+
+## 572. Leaving every future key untouched
+
+For a fixed fold direction $w$, use $a=(-w,1)$ in §570. The usual key-only fold uses $b=(0,1)$, yielding $\widetilde k=k+\sqrt d\,\beta w$ and $\widetilde q=q$. The best $b$ for this $a$ under the same penalized criterion is
+
+$$
+b_*=\frac{B^{-1}a}{a^\top B^{-1}a}.
+$$
+
+Apply Cauchy–Schwarz with $a^\top b=1$. The optimum value is $(a^\top A a)/(a^\top B^{-1}a)$. The $s=1$ factorization in §571 leaves the folded keys exactly as before. It adds a fixed multiple of $q^\top w-1$ to the query and leaves every incoming key unchanged. It can only improve or tie the penalized logit objective relative to the key-only fold, since the latter was feasible. The unrestricted solution in §570 can only improve or tie this value. This ordering is a statement about the specified geometry in exact arithmetic. It need not survive new requests, normalization, answer scoring or a change in hardware.
+
+## 573. How much work survives a perfect prefix reduction?
+
+Let the hidden width be $D$, the inner width of the gated MLP be $M$, the query and key-value head counts be $H,G$, the head width be $d$ and the layer count be $L$. Count one dense matrix multiply-add once regardless of weight precision. For each new token and each layer the projections of this reader alone use
+
+$$
+W=2D(H+G)d+3DM=100{,}925{,}440 .
+$$
+
+Indeed the two wide projections map to the queries and from the attention outputs. Two narrower projections produce keys and values. The gating, up and down projections each cost $DM$. A query token also interacts with each prefix position through scores and values for $C=2Hd=8{,}192$ multiply-adds. Thus $W/C=12{,}320$. Each suffix of length $t$ with $n$ prefix entries per head costs
+
+$$
+L\{t(W+Cn)+Ct(t+1)/2\}+D|\mathcal V|
+$$
+
+for the dense operations in these blocks and the full-vocabulary projection at the last position. Count only eligible pairs. Some kernels also process masked pairs. The reader slices four entries of a full projection. A four-entry version of the last operation would change the common term. This is a declared count of dense arithmetic. It excludes comparisons, nonlinearities, elementwise operations, quantization, reads, writes and host overhead.
+
+For all requests let $S$ be the sum of suffix lengths and $\bar n$ the suffix-token-weighted mean prefix length. Keeping $k$ entries in place of each long prefix, a speed ratio in this arithmetic metric cannot exceed
+
+$$
+\frac{W/C+\bar n}{W/C+k}.
+$$
+
+The omitted common terms are nonnegative and equal under the two choices, moving the ratio closer to one. Any additional work in the compact reader lowers this upper bound. The same calculation holds for different allocations by layer, head and request if $k$ is their average weighted by suffix length. Even discarding **all** prefix interactions cannot give a twofold reduction at $\bar n<12{,}320$. At $k=216$ the necessary threshold rises to 12,752. With cached prefixes, reducing the number of dense layers, routing requests to another reader or doing less work per new word could change this result.
+
+For a tighter aggregate interval from the inventory alone, for each story suppose $m$ suffixes have total length $s$ and maximum $b$. For $m>1$, subtract one occurrence of $b$. The remaining $m-1$ positive lengths have a fixed sum $s-b$. For the minimum of the sum of triangular numbers make those lengths differ by at most one. For the maximum, start at length one and fill to $b$ one at a time until the sum is exhausted. Transferring one unit from a larger to a smaller length lowers the sum by their difference minus one, proving both extrema. Both are attainable under the stated constraints. Substitution into the formula gives sharp bounds from these counts alone. This audit needs no individual question. It leaves wall-clock performance open, particularly when moving cache entries through memory is expensive.
+
+## 574. An exact place to stop working on earlier words
+
+Number the hidden states $H_0,\ldots,H_L$ with $H_0$ the embeddings. Each layer of the causal model uses only earlier or equal positions from the previous state. Its attention mixes projected keys and values, then the output projection, residual updates, normalizations and feed-forward computation act separately at each position. The prediction uses only the last state in $H_L$.
+
+Therefore the last layer needs the normalized key and value projections of every eligible position in $H_{L-1}$, but only the final position needs its query projection and further work. Cutting all other positions after $L-1$ complete layers and retaining their true input states for the last keys and values is exact in real arithmetic. The same proof applies to a whole final segment of active positions. Masking must still use the corresponding rows and the same absolute indices. Discarding the other positions **before** projecting the keys and values is generally wrong. For example, take one equally scored inactive position with value one and one active position with value zero. Removing the former changes the response by one half.
+
+More generally, freeze $b=t-a$ of the earliest positions of a new request of length $t$, retaining $1\le a\le t$ active positions, after $s$ complete layers. In each remaining layer, if the inactive positions are supplied as states that require key and value projection, the dense work per upper layer is
+
+$$
+aW+2bDGd+C\{a(k+b)+a(a+1)/2\},
+$$
+
+where $k$ is the prefix size and $W,C$ are from §573. Drop the $2bDGd$ and $Cab$ terms if we omit the inactive positions entirely. This excludes the cost of predicting the missing states. At $s=L-1,a=1$ the first formula gives an exact saving for the last logit. At smaller $s$ the count still applies, but exactness requires valid upper states or some other proof. When using just the very first prompt token in place of the prefix for the upper layers, its key and value are already known because it cannot attend to later tokens. Using positions zero and one implements a two-position continuation. Retaining the original final position instead changes the rotary distances.
+
+## 575. Fitting the unseen change from the visible trajectory
+
+Normalize each token's state to unit root mean square with the model's small positive stabilizer. Denote the scalar at coordinate $i$ and depth $j$ by $z_j$. At a chosen stopping depth $s$ use the fixed features $x=z_s$ and $v=(z_s-z_{s-r})/r$ with $1\le r\le s$. For $s\le j<L-1$ fit the piecewise constant equation
+
+$$
+\frac{d\widehat z}{du}=a_j(x-\bar x)+b_j(v-\bar v)+c_j,
+\quad j\le u<j+1,\qquad \widehat z(s)=x .
+$$
+
+Estimate each right side from the observed changes $z_{j+1}-z_j$ over a sample of document tokens. Minimize mean squared residual plus $\lambda_x a_j^2+\lambda_v b_j^2$. The intercept is the mean change. Positive penalties give a unique solution even for perfectly correlated or constant features. Use $\lambda_x,\lambda_v$ proportional to the respective sample variances, each subject to a positive floor. The direct-state control sets $b_j=0$. A copy sets the entire derivative to zero. A second control uses both earlier states as regressors.
+
+All fitted slope vectors solve the **same** two-by-two system for this channel with a different right hand side. Summing from $s$ to $l-1$ is exactly the same as fitting the single displacement $z_l-z_s$ with those features and the same penalty. This follows by linearity of the inverse system and telescoping. Thus no numerical integration is needed at serving time. More samples along a linear segment cannot improve this estimate. Multiplying by the gain of the layer's input normalization after predicting $z_l$ yields an estimate of the normalized input to its key and value projections. The predicted normalized vector need not have unit root mean square. Renormalization would give a different rule.
+
+The two features $x,v$ are an invertible linear change of coordinates from $z_s,z_{s-r}$. Without penalties their attainable predictions are identical. In the earlier-state basis the derivative penalty induces the quadratic form $\lambda_x(p+q)^2+\lambda_v r^2 q^2$ for the coefficients $p=a+b/r,\ q=-b/r$. Matching this penalty gives the identical fit. A comparison to a diagonal penalty on both earlier states tests a different prior. A gain over a single state may reflect additional history. There is no universal privilege of a derivative notation.
+
+## 576. Which keys preserve the largest part of an attention field?
+
+Take a fixed bank and its probe distribution. Let $p_i$ be a key's probability for a given probe and $d_i$ its derivative along the path of §569. Consider the unrenormalized approximation that omits an individual term. For a reference calculation suppose the random value vectors $V_i$ are centered and pairwise uncorrelated given the probes, with conditional second moments $s_i=E\|V_i\|^2$. The expected squared error of dropping the complement of $S$, including the derivative penalty, is
+
+$$
+E\left[\left\|\sum_{i\notin S}p_i V_i\right\|^2+
+h^2\left\|\sum_{i\notin S}d_i V_i\right\|^2\right]
+=\sum_{i\notin S} E[(p_i^2+h^2d_i^2)s_i].
+$$
+
+Expand the squares and the cross terms vanish. Assign the largest scores to the available slots. For equal constant $s_i$ and $h=0$ this is the [RMS selection](https://arxiv.org/abs/2602.16284) rule. With multiple heads sum the losses. If each head has a lower and upper count, reserve its required highest scores, pool the rest up to each upper limit and take the largest remaining scores across heads. An exchange proves optimality under these assumptions. Resolve ties within a head by rank, so the result always consists of prefixes. An equivalent algorithm awards the next slot to the head with the largest next score, a discrete marginal improvement. This is a fixed total memory budget. It does not adapt to a future question.
+
+Actual values can be correlated with each other and the probes. After normalization, even a constant collection of values can have positive omitted energy but **zero** output error with any nonempty retained set. The mass still matters if later words compete with it. For a stricter counterexample to the ranking, take probabilities $(0.45,0.35,0.2)$ and unit scalar values $(1,-1,-1)$. The response is $-0.1$. Keeping only the largest probability gives error $1.1$, whereas keeping the second gives error $0.9$. A subsequent change of values or weights also changes the objective. Always test actual readout.
+
+## 577. Optimal execution groups for unequal lengths
+
+In a layer, sort head lengths $m_1\le\cdots\le m_G$ including intact boundaries. A rectangular group pays its size times the largest length, plus $\rho\ge0$ for one call in units of slots. A common suffix adds the same total length to every partition. At fixed group sizes order groups by their maxima. The cumulative number of heads assigned through group $j$ is $u_j$. Its maximum is at least $m_{u_j}$, because the first $j$ groups together contain that many heads no larger than that maximum. Reassigning consecutive blocks in sorted order attains all those lower bounds at once. Thus a contiguous optimum exists. With $F(0)=0$ compute
+
+$$
+F(j)=\min_{0\le i<j}\{F(i)+(j-i)m_j+\rho\}.
+$$
+
+Backtracking yields an optimum in $O(G^2)$ time. Restricting the number of available blocks instead gives the recurrence $F_b(j)=\min_{i<j}\{F_{b-1}(i)+(j-i)m_j\}$. Each additional group can trade a kernel dispatch for fewer inactive slots. An optimum of this accounting model need not optimize elapsed time. The grouped computation permutes corresponding queries and restores their order before the output projection. Padded positions have log weight $-\infty$, hence contribute neither numerator nor denominator. Causality for the live suffix still begins after the padded width. Positions for rotary embeddings use the original uncompressed index. With these conventions all partitions compute the same head outputs in exact arithmetic.
+
+## 578. Two mass fits give different emphasis to different probes
+
+In a given row let $p_i=e^{x_i}/\sum_j e^{x_j}$ and $p_*=\max_i p_i$. For retained columns $J$ and weights $w$ the relative mass error is $e=p_Jw-1$. Subtracting the row maximum from the logits before taking exponentials, then fitting the retained mass to the full mass, gives residual $e/p_*$. Thus the [reference implementation](https://github.com/adamzweiger/compaction/blob/main/compaction/algorithms/highest_attention_keys.py) assigns a squared weight $1/p_*^2$ relative to a uniform average of squared relative errors. In a row with uniform probabilities over $m$ entries the factor is $m^2$. It tends to one on a concentrated row. Because all weights are positive, the two fits share zero residuals whenever these are feasible. Otherwise a direct comparison must control which rows and columns are used. A clipped unconstrained solution followed by two projected steps is an approximate constrained solve.
+
+## 579. The best replacement when one response must survive all possible continuations
+
+[Problem](SEAM.md). Hold one head and one query fixed. Write $y$ for the original story response, $z$ for the replacement and $r>0$ for the ratio of replacement to original mass. An arbitrary additional memory takes fraction $s$ of the original combined mass and contributes mean value $u$. Put $a=1/r-1$. The replacement story's share is $h=(1-s)/(1+as)$, so
+
+$$
+\widehat Y-Y=h[(z-y)-as(y-u)].
+$$
+
+This is the solution with a variable amount of additional information. Multiplying the external mass by $e^\tau$ gives $ds/d\tau=s(1-s)$. The trajectory varies the *relative weight* given to the existing evidence. The new value itself stays fixed. A model receiving arbitrary new words can vary both.
+
+Take all $0\le s\le1$ and $\|u-c\|\le R$. Set $d=\|y-c\|$. At fixed $s$ the exact worst error is
+
+$$
+h\left(\|z-y-as(y-c)\|+|a|sR\right).
+$$
+
+The upper bound follows by the triangle inequality. If the second term is positive, an external vector on the sphere can align the two terms. The formula at $s=1$ is the continuous zero limit. Projecting $z-y$ onto the line of $y-c$ cannot increase this expression for any $s$. If $d=0$ take any line. Let $x$ be signed displacement from $y$ along its unit vector pointing away from $c$. A tolerance $T\ge0$ requires
+
+$$
+-T+f(a d+|a|R,T/r)\ \le x\le\
+ T-f(-a d+|a|R,T/r),\qquad
+ f(b,k)=\left(\sqrt{\max(0,b)}-\sqrt k\right)_+^2 .
+$$
+
+Indeed $1/h=1+s/[r(1-s)]$ and the supremum of $bs-ks/(1-s)$ is $f$. For $b>k>0$ differentiate to obtain $s=1-\sqrt{k/b}$. Otherwise the supremum is zero or the limit $b$ when $k=0$ and $b>0$. Intersecting the separate intervals gives the display.
+
+The least possible worst error is the unique nonnegative $T$ for which the bounds meet. The lower endpoint strictly decreases, the upper strictly increases and both are continuous. They are in reverse order or coincide at zero. The displacement at equality achieves the bound. Taking $z=y$ costs exactly $(R+d)\tanh(|\log r|/4)$ by §564. For $r=4$ and $R=d=1$, that is $2/3$. The better response shifts toward the center by $T=1.5/(\sqrt 2+1/2)^2$, about 0.4094, and has this smaller worst error. It changes the answer even before a new word arrives. If the original answer must stay fixed at $s=0$, this option is unavailable.
+
+## 580. A finite check for every outside share, including when values are shared
+
+For the proposed vector $z$, let $x=z-y$, $b=a(y-c)$ and $L=|a|R$. The test of §579 for all $s$ is precisely nonnegativity on $[0,1]$ of
+
+$$
+G=T(1+as)-Ls(1-s),\qquad
+H=G^2-(1-s)^2\|x-sb\|^2 .
+$$
+
+The first condition prevents an invalid squaring. These polynomials have degree at most two and four. Their minima occur at the endpoints or at real roots of the derivatives inside the interval. A constant polynomial needs only an endpoint. This is a finite exact test in exact arithmetic. Near zero a floating-point root or an evaluation rounded to zero is insufficient as proof.
+
+Now fix the retained keys shared by a finite set of probes. Per row let $P$ consist of their original, **unrenormalized** probabilities and let $r_0,D_0$ be the mass and weighted value contributions of any intact prefix entries in the original normalization. Choose nonnegative multipliers $w$ and weighted values $X_j=w_jv_j$. Put $r=r_0+Pw$ and $D=D_0+PX=rz$. Require positive mass, for example $r\ge\epsilon$ for a fixed $\epsilon>0$. Bounds on value norms become $\|X_j\|\le B w_j$, so unused entries can be set to zero with $X_j=0$. At tolerance $T$ each outside share requires
+
+$$
+(1-s)\left[\|D-ry-(1-r)s(y-c)\|+s|1-r|R\right]
+\le T[r(1-s)+s] .
+$$
+
+Multiply the initial inequality by $r(1+as)$ to verify it. This is convex in $X,w$ for fixed $T,s$. Intersecting the constraints for the full interval and all probes gives a convex feasibility test at a fixed tolerance. A violating share, if one exists, can be obtained from the two polynomial minimum tests. The objective is quasiconvex. This does not yield a cheap exact solver in high dimensions. In particular there can be different worst shares at different probes. The per-row optimum in §579 is a lower bound with the masses fixed. Shared values need not realize all those individual choices.
+
+Increasing a nested set of keys cannot worsen the optimal tolerance **when new entries may have zero weight**. Extend the old optimum by zeros, or a minimizing sequence if necessary. A required positive weight floor invalidates this argument. Keeping the same effective number of keys while resampling the field more finely cannot change the above optimal tolerance on a fixed set of probes and continuations.
+
+## 581. What positive rescaling can guarantee about every mixture
+
+For share error alone, omit intact boundaries from the bank under study and allow any nonnegative weights on fixed keys with at least one positive. Let $P$ contain the corresponding original probabilities, each strictly positive. For a ray of such weights let $m,M$ be the extreme entries of $Pw$. Multiplication by $2/(m+M)$ minimizes the largest absolute relative mass error. Multiplication by $1/\sqrt{mM}$ minimizes the largest absolute log error. In each case balance the two extreme deviations. The errors are $(M-m)/(M+m)$ and $\tfrac12\log(M/m)$, increasing in the same ratio.
+
+Hence solve a **single linear program** for $E=\min_{w\ge0}\|Pw-\mathbf 1\|_\infty$. A small positive uniform weight shows $E<1$. A minimizer exists since $P$ is positive and the sublevel set at one is compact. At the optimum the extremes balance. Rescale its weights by $1/\sqrt{1-E^2}$. The least possible maximum share error over the given probes and every possible outside mass is exactly
+
+$$
+\tanh\!\left(\tfrac14\operatorname{atanh} E\right).
+$$
+
+This follows from §564 and the common optimal ray. A lower bound comes from any vector $v$ with $\|v\|_1\le1$ and $P^\top v\le0$, since $\mathbf1^\top v\le(\mathbf1-Pw)^\top v\le E$ at the minimizer. Linear programming duality gives equality at a dual optimum. A row of numerical zeros caused by underflow, an additive block of immutable masses or fixed weight bounds requires a different calculation.
+
+## 582. Fit against a continuum of future questions with one value solve
+
+Let $s$ be the external fraction in §579 under the **original** probabilities. Suppose the external vector has conditional mean $c$ and conditional mean squared deviation $\sigma^2$ independent of $s$. Set $A=\mathbb E[h^2]$, $D=\mathbb E[h(1-s)]$, $C=\mathbb E[(1-s)^2]$. For $A>0$, expanding the square gives
+
+$$
+\mathbb E\|\widehat Y-Y\|^2 =
+ A\left\|z-c-\frac DA(y-c)\right\|^2
+ +\left(C-\frac{D^2}{A}\right)\|y-c\|^2
+ +(A-2D+C)\sigma^2 .
+$$
+
+The last two terms are independent of $z$. Both are nonnegative by Cauchy–Schwarz and the definition of a second moment. With $A=0$ the additional words have all the mass and the entire expression is zero. Different rows may use different means and ratios. A mistaken center has an exact price. If the true center is $c'$ and one is free to choose $z$ per row, acting on $c$ instead increases risk by $A(1-D/A)^2\|c-c'\|^2$. If the user never adds anything, preserving $y$ itself is best.
+
+For uniform $s$ on $[0,1]$, put $t=1/r$. Integration gives
+
+$$
+ A=\frac{t^2-1-2t\log t}{(t-1)^3},\quad
+ D=\frac{t^2\log t-\tfrac32t^2+2t-\tfrac12}{(t-1)^3},\quad
+ C=1/3 .
+$$
+
+Substitute $u=1+(t-1)s$ and integrate $(t-u)^2/u^j$ for $j=2,1$ respectively. At $t=1$ both are $1/3$. For $|a|=|t-1|<1$ the power series for $D$ has terms $2(-a)^j/[(j+1)(j+2)(j+3)]$, $j\ge0$. Multiply each term by $j+1$ for $A$. This follows by termwise integration of the uniformly convergent series for $1/(1+as)$ and its square.
+
+For one calibration row let $z=z_0+H U$, where $z_0$ is the known contribution of fixed entries to the **compact** response, $H$ its probabilities on the other keys and $U$ their unknown values. Form a weighted regression with input row $\sqrt A H$ and target $\sqrt A[c+(D/A)(y-c)-z_0]$. With positive ridge penalty toward the old values the solution is unique. This is the same matrix size as an ordinary value fit, with **one row per probe** for an entire continuum. The uniform prior is a modeling choice. Better expected loss for this model can coexist with worse errors on real question tokens or on a downstream task.
+
+## 583. A memory where the last omitted location matters
+
+Take $n\ge2$ probes with an address $i$ associated with each one. The probability matrix is
+
+$$
+P_{ij}=p\,\mathbf1[i=j]+(1-p)/n,\qquad 0<p<1 .
+$$
+
+One realization uses queries $\sqrt n e_i$, keys formed by the columns of $\log P$ (entrywise), zero biases and values $e_j$, with scale $1/\sqrt n$. The mass at every probe is one. Each answer $y_i$ is $p e_i$ plus a common offset. This is deliberately a difficult, growing-width problem.
+
+**Keeping $m<n$ original keys.** Let $W>0$ be the sum of their nonnegative weights. The ratio at a missing address is $(1-p)W/n$. At some retained address the ratio is at least this plus $pW/m$. Equal weights attain this bound for the largest ratio. By §581, the least worst error in share over every probe and outside mass is
+
+$$
+\tanh\left[\frac18\log\left(1+\frac{pn}{(1-p)m}\right)\right].
+$$
+
+When $m=n$ the error is zero. At $p=0.99$ even the loss of just one original key costs over half the possible unit of share error on some continuation, no matter how fine the numerical drawing.
+
+**Allowing entirely new keys and values.** Any $m$ replacement values give responses in an affine space of dimension at most $m-1$. Their average squared distance from the prescribed outputs is at least $p^2(n-m)/n$. To see this, project the centered outputs onto the orthogonal complement of that space's direction. Their covariance is $p^2(I-\mathbf1\mathbf1^\top/n)/n$, with $n-1$ equal positive eigenvalues. Moving the affine space away from the centroid can only increase the error. Thus even the worst single Euclidean error must be at least $p\sqrt{1-m/n}$. At least $n[1-(\eta/p)^2]$ locations are necessary to achieve worst error at most $\eta$ on the unaugmented probes. This lower bound applies even if log mass can be kept exactly.
+
+The bound is sharp for these probes with unrestricted values and $m-1$ orthonormal, zero-sum directions whose squared lengths per coordinate sum to $(m-1)/n$. Take complete real sine and cosine pairs and include the alternating sign direction for an odd number of directions when $n$ is even. This works for every $m\le n$ if $n$ is even and for odd $m$ when $n$ is odd. Project the outputs onto the corresponding affine space through their centroid. They all incur the same error. Enclose the projected points *strictly* inside an $(m-1)$-simplex in that space and choose its $m$ vertices as replacement values. The positive barycentric coordinates of each projection sum to one. The logs of the coordinates, read as the columns of a new key matrix, realize exactly these responses at unit mass for every original probe. For $m=1$ the centroid alone suffices. For arbitrary additional words the shares therefore agree and the error is the old error times the common share, so this construction attains the same bound uniformly over continuations. It does not impose a norm bound on the new values. The result is a worst-case limitation on the number of mixture components. It is not a storage lower bound for arbitrary programs or a prediction for natural language. The regular probability law in this example itself has a short description.
+
+## 584. What crosses a stretch of words without a matching occurrence?
+
+For [this calculation](RELAY.md) a path consists of any set of disjoint nonempty intervals in order. Each selected start $i$ contributes $x_i>0$, each selected end $j$ contributes $y_j>0$. Use a formal variable $z$ with $z^4=z^3$. Thus a polynomial with four nonnegative coefficients counts paths with zero, one, two or at least three intervals. Convolution capped at three is associative by $\min(3,\min(3,a+b)+c)=\min(3,a+b+c)$. The program works in logarithms, so adding probabilities becomes a stable two-term log sum.
+
+Write $F$ for closed paths and $O$ for paths with a start but no end yet. Process the start event before the end event at the same word. The updates are $O\leftarrow O+x_i F$ and $F\leftarrow F+z y_i O$. Keeping the previous coefficient at each event accounts for skipping the event. An open path can pass an end without closing. The path never carries two live starts. Every legal set therefore occurs exactly once in the closed output of the full sweep started at $F=1,O=0$.
+
+For a contiguous run of these **events**, store $(a,b,c,d)$ such that
+
+$$
+F'=aF+bO,\qquad J=cF+dO,\qquad O'=O+J .
+$$
+
+Here $J$ contains precisely the starts created inside this run, including those preceded by a closure in the run. The empty transformation is $(1,0,0,0)$. A start gives $(1,0,x_i,0)$ and an end $(1,z y_i,0,0)$. For transformation 1 followed by 2 the entries are
+
+$$
+(a_2a_1+b_2c_1,\ a_2b_1+b_2+b_2d_1,\
+ c_1+c_2a_1+d_2c_1,\ d_1+c_2b_1+d_2d_1).
+$$
+
+Substitution proves the rule. It is associative, being the expanded product of the associated two-by-two transformations with the identity contribution to the last entry tracked separately. All coefficients are nonnegative. It would be numerically hazardous to recover $J$ by subtracting $O$ from $O'$.
+
+For $2n$ events use dyadic ranges split in half. Store suffix products of the left half and prefix products of the right half at each level, preserving order. For an inclusive non-singleton query the highest differing bit of its end indices gives a split between the indices. Use the two products meeting there, once each. A singleton uses its elementary transformation. This [range structure](https://algorithm.tamnd.com/disjoint-sparse-table/) takes $O(n\log(n+1))$ time and space and resolves each request in constant time on a word RAM. Executing two transformations and accumulating their two $J$ values also avoids materializing the product.
+
+## 585. How to forbid the first occurrence without scoring a string twice
+
+Normalize each source word to a possibly empty list of atoms. Ignore leading and trailing atom-free words when identifying a nonempty string, but count them in span probabilities. Each occurrence of the string has a **core** from its first to its last atom-bearing word. Its possible starts run from the word after the previous atom-bearing word through the first core word. Its ends run from the last core word to just before the next atom-bearing word. Denote these ranges by $S_i,E_i$. They generate exactly the legal intervals yielding that occurrence. The start ranges of different occurrences are disjoint and ordered. The end ranges are also disjoint and in the same order, because starting a fixed positive number of atoms later also ends later. This includes overlapping occurrences such as pairs of equal successive words. The start *events* for an occurrence finish before the first of its closing events even for a one-word core.
+
+Sweep up to the last matching start, cutting only where a start or end range begins or ends. Use inclusive ranges of events, from the first permitted start event through the last such event and similarly for ends. Between these cuts, one start group at most is being collected and one earlier end group at most is forbidden. Maintain the following invariant.
+
+- $F$ counts closed histories that have not completed the requested name.
+- Starts that do not belong to an unfinished occurrence, or for which the forbidden end range has already passed, can always close. All other completed groups of starts wait in a queue. The current unfinished group is tracked separately.
+- At the start of an end range remove precisely the earliest pending group. Keep it apart until the end of that range and then add it to the permanently available starts. It can close at any later end. Its mass cannot generate any closure inside the forbidden range.
+
+The sum of available starts, pending groups and the current unfinished group is the $O$ used in §584. No start created inside the current piece is forbidden from closing in that same piece. A possible forbidden end for that start would require another cut first. Thus the range transformation gives precisely the closed histories still avoiding the name and the new starts $J$. Add $J$ to the collecting group if one is active and to permanent starts otherwise. At the final start of a group append its accumulated polynomial $A_i$ to the queue. At simultaneous boundaries, close the previous pieces before entering the next ones. This proves the invariant by induction over the cuts. A queue of two stacks with running sums supports all these operations in amortized constant time without subtraction.
+
+Let $B_i$ sum the end weights over $E_i$, each multiplied by the unrestricted partition function of the words *after* that end. The numerator for membership of the string is
+
+$$
+\sum_i z A_i B_i.
+$$
+
+Before the chosen first interval the prefix avoids this string. Between its endpoints no other interval can start or close. After it any suffix is valid. Hence every path containing the name has exactly one decomposition. $B_i$ is available from the ordinary backward sweep, aggregated once for each possible final core word. Divide the four coefficients by the corresponding total partition functions where positive. Count zero gives zero membership for every string. An atom-free answer is a different event from the empty path. There is only one atom-free string, so the existing linear scan suffices for it.
+
+For a nonempty name with $k$ occurrences, merging the two ordered lists of start and end cuts costs $O(k)$, with at most $4k$ cuts. Exposing every occurrence costs $O(k)$ after preprocessing. The one-group case uses the ordinary precomputed prefix and suffix sums directly. This proves an arithmetic work bound. Reassociating finite-precision sums can still affect a near-tie.
+
+## 586. All distinct names in quadratic time, including normalized overlaps
+
+Let $m\le n$ be the number of atom-bearing words, $A$ the total number of atoms, each an integer in $[0,A)$. There are $M=m(m+1)/2$ cores. Precompute ranks of each contiguous power-of-two atom block by doubling. At each length, assign equal ranks exactly when the two half-block ranks agree, using two stable counting sorts. For a block of length $l>0$, the ranks at the first and last $2^{\lfloor\log_2 l\rfloor}$ atoms and the length identify its contents exactly. The two pieces cover it, possibly overlapping. Group the cores by these three integers with stable counting passes. Generate them in start-major order, ensuring the required order within each group. Using probability hashes alone would give no deterministic equality guarantee.
+
+Produce an answer for each group by §585. The canonical source interval is the one with greatest ordinary unconditional interval probability, with ties to the earlier start and then to the earlier end. On a given core, all permitted endpoint pairs are legal, and their masses factor into a start and an end term. Use the two precomputed maxima and compare the resulting representatives across the group. Sorting the outputs by these addresses takes two more counting passes.
+
+Since the sum of the group sizes is $M$, all probabilities, canonical intervals and conditional count vectors can be computed in $O(n\log(n+1)+A\log(A+1)+M)$ arithmetic or word operations with the same space bound. This assumes fixed-width count vectors and constant-cost real arithmetic, with the input already normalized. There is no materialization of every string. Returning each as a copy of its text can have cubic cost. For a sequence with distinct words and one atom per word there are $\Theta(n^2)$ different answers, so this output bound is optimal there. Repeating a list of $n/2$ distinct words twice exhibits the previous cubic cost. Each of the quadratically many substrings of the first list occurs again in the second. Scanning to its final end starts a fresh traversal of at least $n/2$ words for each.
+
+A selective computation can feed the same range structure only a shortlist of promising names, using the earlier Cartesian-tree search and an occurrence dictionary. That version has a different cost for finding and verifying occurrences. Its performance should be measured separately from the all-core theorem.
+
+## 587. A cheaper search when only the displays are needed
+
+For a fixed count forecast $\pi$ the bound of §518 becomes
+
+$$
+h_\pi=\min\{p,\max(b_*,\pi_0,\max_{c>0} \pi_c z_c)\}.
+$$
+
+Every term inside the maximum is a lower bound on $B$ of §518. A name of mixture membership strictly below $h_\pi$ cannot replace the best single choice. At any price at least $p$ its contribution to any longer list is negative. Removing these names therefore preserves all decisions at the specified and higher prices, even when several answers enter at the same price. In particular there need be no remaining name if silence beats them all individually. Keep all equalities. When the following procedure needs a table for other forecasts or uses weaker names as inputs to a further model, it must retain the original universal threshold.
+
+For an occurrence with start group $i$ and end group $j$ define
+
+$$
+U_{ij,c}=\sum_{u,v:\,u\oplus1\oplus v=c} X_i(u)Y_j(v)/Z_c
+$$
+
+over feasible classes. This is the exact conditional probability of an interval realizing **that occurrence** since no two intervals with that same core can appear together. The probability of seeing a name is at most the sum of these numbers over all its occurrences. Thus before calculating first hits, discard a name if this upper bound falls strictly below the threshold in every feasible class, or in weighted average for a known forecast. The atom-free name is handled separately.
+
+For the known forecast multiply each summand of the Cartesian tree test in §518 by $\pi_{u\oplus1\oplus v}$ and set the threshold on the right to $h_\pi/(4f_i)$. A qualifying name has a witnessing occurrence and suffix class by the same averaging argument. All searches are valid for real arithmetic. The [implementation](native/relay.cpp) allows downward slack in the logarithmic cutoff and an additional allowance for intermediate bounds. These tolerances do not give a floating-point proof in a degenerate tie.
+
+A practical variation pays for at most $12n$ words of repeated scans before using the range transformations. The final direct traversal can overrun this budget by at most $n$ words. Small workloads can thereby avoid the index, with at most linear additional work. This statement concerns the membership calculation after grouping. It does not bound the cost of the selective dictionary.
+
+## 588. A trajectory fit can collapse to one direct prediction
+
+For the [early answer study](VELOCITY.md) let $r_t$ be the four last-position logits after transformer layer $t$, centered by their mean. Adding a constant leaves their softmax and winner unchanged. At depth $s$ we may observe $r_s$ and features $x$ consisting of any states through $s$. Define a piecewise constant field of increments $g_j(x)$ on $j-1<t\le j$ with initial condition $u(s)=r_s$. The terminal estimate is $u(L)=r_s+\sum_{j>s}g_j(x)$.
+
+Let $X$ contain training features, $R_j$ the target logits and $P$ a common positive semidefinite penalty. Fit each of the future residuals $R_j-R_{j-1}$ by linear least squares with this penalty. Use the minimum-norm solution in case of ambiguity. For every $x$,
+
+$$
+\sum_{j>s}g_j(x)
+=x^\top (X^\top X+P)^+X^\top\sum_{j>s}(R_j-R_{j-1})
+=x^\top (X^\top X+P)^+X^\top(R_L-R_s).
+$$
+
+Thus one fit of the integrated update has precisely the same terminal forecast. The result also holds for a common fixed kernel ridge map, including a common centering of the targets to fit an unpenalized intercept. A fit of $R_L$ **alone** differs unless the map already reproduces $r_s$. A recent slope is a linear combination of two observed states. An invertible change between this pair and state-plus-slope preserves unregularized predictions at full column rank. Ridge regression can change if we keep the same coefficient penalty in the new coordinates. With design $XA$, reproducing the old penalty requires $A^\top P A$, by substitution of $A\beta$ for the original coefficient.
+
+This gives a cheap test and a necessary control. A nonlinear field using its own predicted state, a noise model that treats future layers differently or a goal that depends on what happens between depths might make the path useful. More steps for this particular field cannot improve its terminal value in exact arithmetic.
+
+## 589. Charge the held-out story for actual early exits
+
+We extend the [cluster calculation in §497](#497-calibrate-a-variable-stopping-rule-by-work) to a decision on a whole story. Regard a story as a list of $N_b$ requests with positive weights $w_{bi}$ summing to one. Equal weights select a random question within a random story. The sizes and weights of a waiting batch are available. The score for each possible early answer uses only the information paid for at that point. Larger scores favor stopping. Before calibration, fix the score functions, possible early proposals, behavior on ties and full reader. Later routing can use calibration observations and choose among any of these proposals. We need the completed set of allowable scores to be defined independently of that routing.
+
+For a completed request define $Z_{bi}$ as the largest score of **any** permitted early proposal disagreeing with the specified full answer. If none disagree put $Z_{bi}=-\infty$. Write
+
+$$
+L_b(t)=\sum_i w_{bi}{\bf1}\{Z_{bi}\ge t\},\qquad B=(n+1)\alpha.
+$$
+
+There are $n$ calibration stories. Serve a new story $b$ with arbitrary early answers on a subset $A_b$. Let $d_b$ be the smallest accepted score, assumed finite. Require, whenever the subset is nonempty,
+
+$$
+\boxed{\quad \sum_{a\ne b} L_a(d_b)+\sum_{i\in A_b} w_{bi} \le B .\quad}
+$$
+
+The first sum uses only the calibration stories. All other requests receive the full answer. The second sum counts **all** early stops on the new story, even the ones that would agree with the teacher. There is no need to observe the teacher on an accepted request. This rule allows an arbitrary choice of the early stopping fraction in response to the actual query scores.
+
+**Claim.** If the completed $n+1$ stories are exchangeable as groups independently of the fit, the expected wrong-answer weight on a new story is at most $\alpha$, relative to the full reader. We require that applying the rule to a designated story with the other stories as calibration is symmetric in the calibration set. We make no independence assumption on requests or depths within a story.
+
+**Proof.** Hold out each of the $n+1$ groups in turn. This step is hypothetical. If nobody exits, the claim holds. Otherwise take a group $b$ with the smallest $d_b$ among those with any accepted request. Its own error weight is at most its accepted weight. Each wrong early decision on every other group $a$ would have score at least $d_b$, hence contributes to $L_a(d_b)$. Summing all the held-out errors therefore gives at most $B$ by just the check for $b$. Average over the choice of held-out group. Exchangeability identifies that mean with the expected error on a new group. The deterministic sum argument holds even if the stories are adversarial. Transporting the mean to the actual deployment group uses the exchangeability assumption.
+
+This is related to [hierarchical prediction](https://arxiv.org/abs/2306.06342), [conformal risk control](https://arxiv.org/abs/2208.02814) and choosing from a [certified family of actions](https://arxiv.org/abs/2610.35821). It is a bound on a marginal **fraction** of mismatches. It does not bound the probability of at least one error in a batch by the same number. The absolute difference in the two methods' accuracies, averaged with the same weights, is at most the mismatch fraction by the triangle inequality. The full model's own mistakes are unrestricted. A public training and development split need not be exchangeable. A comparison of label and score distributions can reveal problems but cannot certify the assumption.
+
+## 590. What the held-out charge buys and why it is necessary
+
+One may online accept a new early answer if replacing the running minimum by the lesser of it and the proposed score and adding the new weight still passes §589. Preserve the running state across the entire story, even at a transition to a new author's question set. Do not clear the account at each price or depth. A failed proposal can be tried again deeper. The invariant is immediate by induction. A work with unknown final size needs predetermined weights summing to at most one or a different protocol.
+
+With 59 calibration stories, a one percent objective leaves $B=0.60$. A uniform reserve of one whole story cannot allow any early answers under §497. If the calibration set has no false answer scoring as high as the proposed minimum, §589 allows six early answers among ten questions. If two calibration stories each have one such error in ten, it allows four. A fixed cap of four early answers would always be feasible at that second score, even if it is untenable at a lower score. The rule cannot spend more than 60% of the new story even with perfect proposals.
+
+The term for the held-out story cannot simply be dropped. With $n+1$ fixed stories in random order let all proposals on one exceptional story have score 1 and be wrong. On every other story give only correct answers. If we charge only the calibration tail, every question on the exceptional story can be accepted when it is held out. The mean error is $1/(n+1)$ even for arbitrarily small positive $\alpha$. Likewise, replacing $\ge$ by $>$ in the tail fails when all stories have equally confident wrong answers. With equal weights one can attain the bound when $B\le1$ and $N_b B$ is an integer by accepting the fraction $B$ on the exceptional story.
+
+## 591. An optimal single-depth allocation after observing confidence
+
+Suppose all $N$ questions of a work have been processed to one depth. For question $i$ we know a proposed letter, score $d_i$ and a nonnegative estimate $c_i$ of the cost saved by accepting it. All questions have equal evaluation weight. Rank the distinct scores from high to low. At a cutoff $t$, admit as candidates all questions with $d_i\ge t$. The maximum affordable cardinality at this cutoff is
+
+$$
+k(t)=\max\{0,\lfloor N ( B-\sum_a L_a(t))\rfloor\}.
+$$
+
+Take the $k(t)$ largest savings among the admitted questions, or everyone admitted if fewer are available. A nonempty output satisfies §589 since its actual minimum score is at least $t$. Every feasible nonempty set has some observed minimum, so trying these cutoffs plus the empty set solves the stated optimization exactly. Estimated costs need not be accurate for the error argument.
+
+The capacity is nonincreasing as the cutoff decreases. Maintain the best savings in a min-heap. Insert the entire group of tied scores before deleting the smallest savings until the capacity is met. An item removed cannot improve a later answer because later capacities can only fall. Store the best cutoff then replay once to recover the selected set. With a sorted calibration tail this takes $O(N\log(N+1)+N\log(M+1))$ operations for $M$ total calibration requests. In particular with all $c_i=1$ the optimum number of exits is the largest $k$ for which the $k$th highest score passes with weight $k/N$. This is a joint computation for a queued set of requests. A reader forced to decide irrevocably in arrival order can earn less.
+
+## 592. How much can adaptive choice gain if the competitor can also change?
+
+Let $r$ be the remaining fraction of a shared reading bill after acceleration. At fixed outputs, a single service has cost $C_i(r)=a_i+r b_i$ for nonnegative overhead $a_i$ and measured reading time $b_i$. Among individually acceptable services $I$, write $B(r)=\min_{i\in I} C_i(r)$. Let $X$ be **any** nonempty, price-independent collection of challenger policies. Assume each fixed policy $x$ has affine cost $A_x(r)$ and $F(r)=\inf_{x\in X} A_x(r)>0$. The challenger may know the price when picking its policy. For example, $X$ may allow hindsight mixtures of several individually unacceptable services under linear constraints on expected quality, with routes chosen separately for every block of requests.
+
+Form $K$ from 0, 1 and every interior intersection of distinct, nonparallel eligible cost lines **attaining the minimum at the intersection**. Then
+$$
+\sup_{0\le r\le1} \frac{B(r)}{F(r)}
+=\max_{t\in K} \frac{B(t)}{F(t)}.
+$$
+
+**Proof.** On an interval between successive knots the competitor is affine, including its values at the endpoints. Write $c$ for the larger of the two endpoint ratios. For each fixed $x$, $B\le cF\le cA_x$ at both ends. Affine interpolation gives $B\le cA_x$ everywhere between. Taking the infimum over $x$ proves the upper bound. The reverse inequality follows by evaluating the finite set of knots. This argument includes switches in the challenger at unobserved prices. It never needs a guess at their locations.
+
+**The two endpoints can miss the largest lead.** Take two blocks and two equally accurate services. Charge $(1+8r,1)$ for the first service across blocks and $(1+2r,5)$ for the second. The blockwise oracle buys the second on the first block and the first on the second, paying $2+2r$. The cheapest complete service pays $\min(2+8r,6+2r)$. Endpoint speed ratios are 1 and 2. At $r=2/3$ they tie for best single and the ratio is $11/5$. The [test](tests/test_union_bound.py) checks this example with rational arithmetic.
+
+## 593. Which conclusions survive a change of costs?
+
+The same argument covers several price factors in a bounded polytope. Intersect the price set with each region where a particular eligible competitor is cheapest. These are polytopes. At every vertex of a nonempty region, bound its competitor by $c$ times the challenger, using one common $c$. A convex combination of vertices now gives the bound throughout the region, by applying it first to each fixed policy as in §592. Each vertex needs a separate optimization or a certified inequality. Testing just the corners of the original price box can miss competitor changes.
+
+For [the one-dimensional experiment](UNION.md), the actual program sums recorded binary64 values as integers and rescales every constraint by the denominator of $r$. It checks the realized weighted loss in each group and the price lower bound of the finite menu. For a budget $L$, block costs $d_{gj}$, losses $\ell_{gj}$ and nonnegative prices $p$, every feasible allocation costs at least
+$$
+\sum_g\min_j(d_{gj}+p^\top\ell_{gj})-p^\top L .
+$$
+Indeed, the sum of those minima cannot exceed the weighted sum of the same adjusted costs, and the loss charge is at most $p^\top L$. A feasible witness meeting that lower bound certifies the optimum. Shared units cancel in the ratio.
+
+This conclusion depends on which outputs, eligibility constraints, timings, grouping and allowed choices remain fixed. A kernel that changes answer quality, memory residency, overhead, or batching can invalidate the affine model. Adding a reader or making choices inside the recorded blocks changes the feasible set. A measured full-service improvement needs another timing study.
+
+## 594. Checking what a cached token can see, without a trained model
+
+Let $n$ positions be in memory and $t$ new tokens arrive. In a causal layer the query at new index $i$ (zero based) may use columns $0,\ldots,n+i$. The explicit mask is $M_{ij}=[j\le n+i]$. If $n$ is compressed, it is the **retained length**. The rotary angle may still use the original full length. If inactive question positions contribute keys before the active rows, include those positions in $n$.
+
+Choose $t$ at most the value dimension. Set queries, keys and prefix values to zero. Set new value $j$ equal to the $j$th basis vector. With no other bias, output channel $j$ on row $i$ equals $[j\le i]/(n+i+1)$. This follows immediately by uniformity over the allowed entries. A nonzero channel above that diagonal directly identifies a contribution from a future position. An ordinary logit comparison can miss this error if later layers remove the signal. Summing the forbidden channels measures the exact probability assigned to future keys in this test, up to rounding.
+
+## 595. Counting exposed rows for the pinned shortcut
+
+This derivation concerns a specific unweighted kernel path in [the MLX 0.27.1 dispatcher](https://github.com/ml-explore/mlx/blob/v0.27.1/mlx/backend/metal/scaled_dot_product_attention.cpp#L25-L47) and its [attention loop](https://github.com/ml-explore/mlx/blob/v0.27.1/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention.h#L219-L294). It is conditional on that dispatch. The separate short-query path for at most eight queries needs a separate check. For the described dense path, the query tile has $q=32$ rows and each key tile has $b=16$ columns for width 128 or $b=32$ for width 64. Write $K=n+t$. For a query tile beginning at $a$ the kernel stops the key loop just before
+$$
+L=\min(\lceil K/b\rceil,\lceil(n+a+q)/b\rceil).
+$$
+It applies the per-entry causal test only to the last $q/b+[K\bmod b\ne0]$ tiles of that loop. Earlier keys are assumed safe. Define
+$$
+u=b\max(0,L-q/b-[K\bmod b\ne0]).
+$$
+The unchecked columns end at $u-1$. The row $a+i$ should stop at $n+a+i$. Exactly $\max(0,u-n-a-i-1)$ columns are therefore exposed on that row.
+
+If $K$ is unaligned, the extra checked tile suffices, since $b\lceil(n+a)/b\rceil-b\le n+a$. If the query tile is last, $u\le \max(0,K-q)\le n+a$ when $K$ is aligned. On every earlier query tile with aligned $K$, $u=b\lceil(n+a)/b\rceil$. Because $a$ is divisible by $b$, the number of affected rows is then
+$$
+[b\mid K]\left\lfloor \frac{t-1}{32}\right\rfloor
+\max\{0,(-n\bmod b)-1\}.
+$$
+The remainder is taken in $0,\ldots,b-1$. At $n=97,t=63,b=16$ we get fourteen affected rows, with fourteen disallowed columns on the first. Its forbidden probability in §594 is $14/112=1/8$. The **last** query may still receive a changed answer because an earlier layer's incorrect rows become its keys and values.
+
+When an input is processed in chunks of 512, every full chunk advances the offset by a multiple of both tile sizes. An aligned offset exposes no such rows. If the starting offset is unaligned the total length at the end of each full chunk is also unaligned. Only the last partial chunk can meet this condition. Retaining cache rows across another request can carry an earlier discrepancy forward. Trimming to a prefix that ends before the first potentially changed row removes it. These tests flag possible dependence. They do not prove a change of decoded answer, nor do they apply to unrelated numerical discrepancies.

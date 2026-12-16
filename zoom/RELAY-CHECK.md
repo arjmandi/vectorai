@@ -1,0 +1,13 @@
+# Can we speed up the decisions without changing the displays?
+
+[Question](RELAY.md) · [Proof](THEORY.md#585-how-to-forbid-the-first-occurrence-without-scoring-a-string-twice) · [Earlier service](evidence/CLERK.md)
+
+## Two tests
+
+**All names.** Concatenate a list of distinct words and a second copy, for 64, 128, 256, 512, 1,024 and 2,048 words in total. Keep every possible answer. Draw endpoint scores with seed 406192 plus length, standard deviation 0.3 and a fee of 5 on each start. Compare the deterministic all-core calculation with the old dense mode through 512 words. Beyond that mark the old work as a formula only. Record all conditional probabilities compared, address changes, scans and range queries. Include a second family made from just one word repeated. Use three repetitions, include construction and the output arrays and omit warm-up and numerical comparison. Record the peak size of the returned arrays separately from scratch space.
+
+**Selective.** Replay all 1,959 expanded MultiSpanQA public validation requests on the saved second-stage observations of the twelve-layer large reader and the protected and teacher-weighted twelve-layer students. Use their existing reserve-chosen settings. Check the original screened calculation against the original scans with an upper bound, the range index, and the hybrid with a direct scan allowance of twelve passage lengths. Check the hybrid and the direct scan upper bound with a fixed forecast. The first three variants must return the entire old table. The last two need only return the same displays. Compare sorted addresses in order of display, including the case where the reader stays silent. Compare retained conditional columns with absolute tolerance of $2\times10^{-9}$. Require zero changes in all three views before claiming these measurements preserve the behavior of the reference. If a near-tie changes, identify it.
+
+## Cost and reporting
+
+Use the same thread, platform and precomputed endpoint arrays. Include construction of the native partitions and tables and the calculation of the three address sets in the replay timer. Exclude loading and converting saved scores, labels, grading and equality checks. Rotate the order of methods by a fixed random permutation per repeat. Make three complete passes per method and reader. Give medians, ranges and any exceptions. This estimates the isolated portion of the service, with numerical observations that differ slightly from the live service. Do not combine these seconds with another service time as a new measurement. If the best method proves interesting, test the full reader again, offering identical optimizations to competitors.

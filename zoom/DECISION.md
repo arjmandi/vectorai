@@ -21,6 +21,30 @@ A reader can move from a claim to its supporting passages and then to the origin
 | **Drastically cheaper repeated inference** | [10,000 distinct questions](evidence/SURVEY.md) took 93.21 seconds including index construction versus 283.82 for eight checks each. Answer F1 changed by +0.05 points. | The closest measured alternative took 94.51 seconds and matched the full reader four more times. The goal is **2× against the cheapest competitive alternative**. |
 | **Adaptive computation** | On [12,576 questions](TWOWIKI-FIT.md), the adaptive reader reviewed 23,770 of 152,883 sentences. Exact evidence was 88.64%, versus 87.27% for the [best mixture of static plans](results/twowiki_apr_effects.csv) at equal review volume. | A simpler estimate of error achieved 88.70%. The highest-accuracy primary reader achieved 88.98%, short of the 95% target. |
 
+## What should change first?
+
+1. **Science.** Predict whether another passage will complete or contradict an answer. Test against human references. Agreement with a full reader can preserve its errors.
+2. **Architecture.** Retain exact source coordinates, show linked evidence together and explicitly represent what is missing. Give the reader an option to spend more on that gap.
+3. **Engineering.** Count index writes, new questions, first answers and subsequent zoom changes separately. Use the simplest policy that preserves quality on difficult cases.
+
+**Recommendation.** Continue with a verifiable reader for actual books and collections. Make the next release contingent on finding the missing evidence and preserving difficult answers at lower total cost. A visually convincing field alone would not meet either test.
+
+## Questions behind the decision
+
+[A memory for new questions](#a-memory-for-new-questions) · [When extra evidence changes the answer](#when-extra-evidence-changes-the-answer) · [Finding several sources](#finding-several-sources) · [The cost of a new request](#the-cost-of-a-new-request) · [Quotations and second opinions](#quotations-and-second-opinions) · [Resolution and missing information](#resolution-and-missing-information) · [Searching a whole book](#searching-a-whole-book) · [What slows the reader down](#what-slows-the-reader-down) · [Which comparisons can we skip](#which-comparisons-can-we-skip) · [Further limits and smaller models](#further-limits-and-smaller-models)
+
+**Numerical correction.** An [audit of cached language-model requests](evidence/TRIANGLE.md) found a GPU mask discrepancy. It could affect 253 of 23,691 earlier generation calls, including some progressive views. Those results are provisional. The main 9,830 passage-expansion calls and 7,424 all-subset calls have no such exposure. We corrected all readers in the new whole-story experiment before evaluating complete stories.
+
+### A memory for new questions
+
+**Can we write a better memory before seeing the questions?** In a [GPU test of the first layer](evidence/ORBIT.md), moving a story's internal queries to likely future positions lowered output error from 24.51% to 8.04%. Changing both sides of each dot product removed a separate weight mask at 0.27% additional error. This rerun supersedes the [earlier CPU calculation](evidence/ANGLES.md), which lost positional precision. All 66 questions used four training stories. The test stops before grading any answer.
+
+**Can a single fit cover all future attention splits?** We [proved a formula](evidence/SEAM.md) for a continuum of mixtures. It needed only one regression row per probe. That [improved the assumed average loss](evidence/SEAM-FIRST.md) while raising actual output error from 8.00% to 8.25%. A better estimate of what the reader will ask still matters.
+
+**Can we halve the work just by shrinking attention memory?** [Counting the dense operations](evidence/PREFIX.md) on 1,552 questions shows that keeping 216 out of about 6,575 positions can reduce that work by at most 1.505× against an already cached story. Halving it would also require doing less work on the new words. For example, a uniform early exit would have to finish by layer 27 of 36. Memory traffic may change the elapsed time substantially.
+
+### When extra evidence changes the answer
+
 **Can we trust an answer to improve as we zoom?** [All 16 views](output/Vectorai-Passages.html) on 464 questions showed that adding a marked source sometimes lowered F1 on **408** of them. At a 60% token budget, deciding from a [learned gradient](evidence/CUBE.md) scored 26.84, direct prediction scored 28.30 and the unrestricted full view scored 30.16. A finer numerical grid cannot repair a predicted change with the wrong sign.
 
 **Can we protect the answer itself?** [Without knowing the reference](evidence/DAMAGE.md), we can guarantee that word-overlap F1 will never fall. In practice this almost always keeps the first nonempty answer. On 1,366 searches the guarantee scored 30.65 versus 30.66 for the latest answer. On 464 questions given all four true passages in stages, it scored 18.42 versus 30.16. [Stopping after the first real answer](evidence/PAUSE.md) used 2.40 recorded model seconds per search question, the same as a simple rule. A word-overlap guarantee can miss reversed roles.
@@ -29,11 +53,15 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 **Which answers are worth buying?** [Replaying the decisions in order](evidence/SURPLUS.md) cut search generation time from 14.48 to 5.54 seconds at 32.86 versus 33.72 F1. At equal time the improvement over the best fixed mix was 0.65 points [0.14, 1.37]. With true passages already located, a single wide answer scored higher in less time. These costs exclude retrieval and routing.
 
+### Finding several sources
+
 **Where did a larger field help?** On [480 four-source questions](evidence/RECIPROCAL.md), expanding the search across the book let us find all four sources in 390 cases at 512 candidates, up from 269. A [simple addition using the same links](evidence/BREADTH.md) reached 394. At 32 locations the field found only 44. Finding the missing evidence and choosing the best few passages remain separate problems.
 
 **Can we send fewer passages to the next reader?** A [shared list](evidence/EXTENT.md) reached the old 512-place evidence targets at 247 candidates on average. A simpler adaptive reader did it at 240. The best common fixed mixture needed 265.91. Harder questions got more places, but the one-source group lost nine successes at 247 compared with the old 512. All methods still have to pay for their predictions.
 
 **Can we double the gain just by choosing smarter reviews?** For [three decisions on 1,953 requests](evidence/CARRY.md), allowing slightly larger views preserved every selected passage with 25.53% of the full review tokens. A simple rule already used 26.99%. A separate [check of 124,992 schedules](evidence/TARIFF.md) limits any further improvement over that rule to **1.127×** across all word prices under the same retention and stopping conditions. Finding better evidence and sharing work across requests matter more here.
+
+### The cost of a new request
 
 **When does reuse pay?** For [25 known kinds of question](evidence/DENSITY.md), storing compact replies beat re-reading the sentence at two different questions per source and was 2.67× faster at three. Across all 245,300 distinct requests, the compact reader took 1.95 seconds versus 34.28 to recompute and 1.70 to store and serve the full replies. All agreed. Only the original 10,000 have independent answer labels.
 
@@ -45,13 +73,19 @@ A 256-word field scored 31.58 F1, versus 31.60 without the nonlinear terms and 3
 
 These are separate experiments. The hardest comparison is with a well-tuned alternative given the same inputs. We cannot claim a general state-of-the-art win.
 
+### Quotations and second opinions
+
 **Do earlier quotations survive a closer look?** On [1,959 validation questions](evidence/TALLY.md), the new reader reached 71.45 exact F1, up from 67.21. With the new weights held fixed, estimating counts as well as positions improved F1 by 1.42 points [0.50, 2.40]. Two expansions added 349 names without moving any earlier answer. Only 133 additions were correct. The released specialist still led 74.90 to 70.20 on questions with several answers.
 
 **Can we read less by deciding when to stop?** [Adapting depth](evidence/RUNGS.md) reached 61.05 F1 at half the token-layer work, versus 53.39 for the best fixed mixture and 71.45 at full depth. A simpler policy choosing the largest immediate gains tied. At three quarters of the work we reached 70.70. These are replayed computation counts.
 
 **What if the small reader finishes first?** [Letting it request a second opinion](evidence/GRAFT.md) on 594 of 1,959 questions lifted half-budget F1 to 70.23. This beat the best fixed mix by 1.58 points [0.35, 2.66]. A simpler adaptive rule reached 70.49. The gap to the full 71.45 remains too large to certify a loss of at most one point. These comparisons count multiply-adds.
 
+**Did that save half the time?** [Timing all 1,959 questions end to end](evidence/CLERK.md), the fastest reader within one point took 20.50 seconds. The full model took 36.23 and the next fastest eligible competitor took 25.20. The measured advantage was **1.23×** against the closest competitor. The quality interval still allows a loss of 2.84 points. A [small model taught to protect unlikely answers](evidence/PUPIL.md) reproduced the larger reader's choices more often, yet ordinary F1 was still 4.23 points lower.
+
 **Can we tell who needs a specialist?** [We chose 392 questions](evidence/REFERRAL.md). Most were list questions as intended, but the specialist improved the selected lists by only 1.20 points. On the skipped lists the advantage was 24.18. The primary policy added 0.44 points overall. The interval included zero, and this specialist may have seen the validation questions.
+
+### Resolution and missing information
 
 **Is more resolution always useful?** In [100 searches](evidence/FANS.md) every compact score could increase and yet an eventual winner temporarily disappeared in 58. [Calculated gradients](evidence/PROBES.md) show how the choice of direction can hide two interactions forever, however finely we sample one line. For a [million scores](evidence/SHORE.md), where we placed 99 samples mattered more than using a larger uniform allocation.
 
@@ -63,13 +97,25 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 
 **Did the mathematics improve what the book remembers?** On [four novels](evidence/RAYS.md), learning attention responses and their rates of change reduced error in the difference between books from 13.02% to 10.70% at ordinary strength. Doubling query strength reversed the advantage. Choosing a book by attention mass failed even with the original keys.
 
+### Searching a whole book
+
 **Can we retrieve evidence after discarding the original book vectors?** Across [16 editions of 15 works](evidence/SHELVES.md), a 41.54 MB memory replaced 4.40 GB of source vectors. The compact and original readers found all evidence in eight passages on 452 and 451 of 1,547 questions. Fourteen gained a complete answer and thirteen lost it. With the two editions of the same work grouped, the adjusted interval still allows a loss of 1.06 points. A trained reranker found 547 complete sets. The [adaptive calculation](evidence/WATER.md) reproduced every top eight for the compact score while fully evaluating 0.69% of candidates in the contextual search. Exact quotation still needs the source.
 
 **What happened with a stronger starting model?** On [1,953 questions across 19 works](evidence/VERTICES.md), the twelve-byte memory was 14.66× smaller than the half-precision document vectors. It kept 81.39% of the first eight passages and found all required evidence on 615 questions, compared with 626 for the original model and 710 for a trained reranker. The [stopping experiment](evidence/LAST.md) showed why better ordering matters. At 32 passages, even knowing the winners ahead of time could save at most 1.97× at the measured success if we always have to read through the last winner.
 
+### What slows the reader down
+
+**Can we get twice the speed on new questions?** A [14-way comparison](evidence/COURIER.md) on 30,000 questions put the short opening at 245.63 seconds. That is 3.32× as fast as eight full reads but only **1.08×** as fast as the cheapest alternative meeting all four targets. The short reader lost 1.07 F1 points overall and 3.68 on 480 difficult questions. The earlier rule using 265.11 seconds remains the better choice on this workload.
+
+**Could a faster shared step change that decision?** For [47 recorded choices](evidence/UNION.md), a calculation that gives the router every answer in advance limits its advantage to **1.776×** at any common acceleration of the reading step. This applies to routing whole blocks, even with free switching. To go further, change what happens inside a block or what gets stored for a new question.
+
+**Can we train a reader to see beyond its short window?** On [3,072 design questions](evidence/OUTSIDE.md) and four 48-token windows, a learned field for missing context scored 80.60 F1 versus 79.04 for the original reader and 80.44 for averaging. In [2,556 ways of asking for longer inspections](evidence/RECHECK.md), none met all four accuracy targets. In one 256-unit configuration, even a perfect final choice would repair just four of 156 differences from the full model. We have to buy the missing evidence earlier.
+
 **What prevents a twofold gain on new questions?** In [78,120 live retrievals](evidence/LAST.md#what-happened-on-actual-requests), the fastest direct alternative within one point of the original on both quality measures took 9.64 ms per question. The common query encoder took about 8.7 ms. Even perfect search would miss the 4.82 ms target at that cost.
 
 **What if we replace both encoders?** A [new trial of 175,770 requests](evidence/RAPID.md) reached **3.09 ms**, down from 9.86 for the original shortlist. The smaller model completed 623 questions to the original's 618, yet the uncertainty across works still permits a loss greater than one point. A simpler static competitor completed 620 at 2.76 ms. The strongest trained original reader in this trial completed 663. These are source retrievals. Generating an answer is a further expense.
+
+### Which comparisons can we skip
 
 **Can we compare a few candidates with the entire novel?** A [formula for the book-wide score distribution](evidence/SPECTRUM.md) reproduced every top eight over 1,953 requests at 0.500 ms per query, compared with 5.192 ms to compute the same comparison by scanning. A simpler sparse scorer took 0.248 ms and completed 634 versus 646. Including setup, the two costs were 15.42 and 27.03 seconds. The formula accelerates one operation. Choosing a different scorer can save more.
 
@@ -81,6 +127,8 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 
 **How far should a question look?** [Buying the most useful reviews](evidence/SCATTER.md) recovered 741 of the 742 complete sets found by the same scorer after inspecting every candidate, at 17.18% of its token bill. A simpler rule made the same 741 questions complete. A better interpretation of the replies mattered more than the precision of the decision field.
 
+### Further limits and smaller models
+
 **How far did we push resolution?** On [1,048,576 generated candidates](evidence/STRIPS.md), even 160 ordinary samples missed nearly the entire gain in a symmetric test. We recovered over 99.9999% with 149 concentrated near the ends. On the first question of 20 actual editions, just five ordinary samples already chose every one of the 772 reference purchases.
 
 **Can the model connect different clues?** A [new law for different parts of a question](evidence/ROLES.md) made the correct evidence combinations more probable. [Passing scores through related passages](evidence/INFLUENCE.md) still failed to beat the simpler local correction.
@@ -88,11 +136,3 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 **Can we learn from earlier questions?** [A reader with memory](evidence/SUBJECTS.md) completed 745 requests, tying a running average and trailing 751 for the original reader. Even knowing the subject and the best budget split could recover at most 32 of 250 feasible four-source answers if the order within each group stayed fixed. The next reader must distinguish passages about the same subject.
 
 **Can we shrink the models?** [Two smaller encoders](evidence/TWINS.md) used 13.99 MB of shared files versus 134.32 MB, while complete evidence dropped from 626 to 596 cases. In the separate [six-layer quotation test](evidence/HALF.md), teaching from the full model helped but left a gap of 7.80 F1 points. Storage, work and accuracy must all be measured independently.
-
-## What should change first?
-
-1. **Science.** Predict whether another passage will complete or contradict an answer. Test against human references. Agreement with a full reader can preserve its errors.
-2. **Architecture.** Retain exact source coordinates, show linked evidence together and explicitly represent what is missing. Give the reader an option to spend more on that gap.
-3. **Engineering.** Count index writes, new questions, first answers and subsequent zoom changes separately. Use the simplest policy that preserves quality on difficult cases.
-
-**Recommendation.** Continue with a verifiable reader for actual books and collections. Make the next release contingent on finding the missing evidence and preserving difficult answers at lower total cost. A visually convincing field alone would not meet either test.

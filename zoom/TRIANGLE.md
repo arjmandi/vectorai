@@ -1,0 +1,24 @@
+# Can a position inside a question see later words?
+
+[Reproduction](experiments/folio_triangle.py) · [Derivation](THEORY.md#594-checking-what-a-cached-token-can-see-without-a-trained-model) · [Measured cases](results/folio_triangle.csv)
+
+**Observed before any complete-story pilot.** A synthetic three-layer reader compared two equivalent cache representations. The CPU passed. In the first GPU test the unweighted shortcut and a zero-bias explicit mask differed by 0.05220 in the largest tested letter logit. Both methods using the same shortcut agreed with one another. We kept the original failed checks and their thresholds.
+
+The new basis-vector test isolated nonzero contributions from later words within an appended request on MLX and MLX-Metal 0.27.1 on this machine. The tests include both 16-bit and 32-bit calculations and head widths of 64 and 128. We have inspected the 58 cases on each device. The [pinned dispatcher](https://github.com/ml-explore/mlx/blob/v0.27.1/mlx/backend/metal/scaled_dot_product_attention.cpp#L25-L47) and [inner loop](https://github.com/ml-explore/mlx/blob/v0.27.1/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention.h#L219-L294) inform a proposed exact count of potentially affected rows for the path used by the local reader. See [§595](THEORY.md#595-counting-exposed-rows-for-the-pinned-shortcut). The [public API](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.fast.scaled_dot_product_attention.html) also admits explicit array masks.
+
+## Correction for the all-layer study
+
+Use an [explicit mask](src/folio_mask.py) for cached multi-position calls. This covers the writer, weighted and unweighted banks, native full-cache control and recorded trajectories. The causal triangle follows the actual number of earlier keys. Keep the original absolute positions for rotary angles. A one-token request has no later key and needs no triangle. All correction costs are inside the corresponding timing boundaries.
+
+The [implicit control](results/folio_implicit_gpu.csv) is reproducible with the old mask rule. The first 12 synthetic trials found two results outside tolerance. With explicit cached masks the maximum difference from a direct prompt fell from 0.05220 to 0.00000219 on that device. The CPU check remained byte-identical. Both [real shortened requests](results/folio_interface.csv) matched one-shot letter scores exactly. Keep the same 0.001 limit on the synthetic test and the original limits on model checks. No change to reader selection, labels or pilot menu. This observation concerns the pinned environment. Other versions, devices and kernels require their own measurements.
+
+## Audit of earlier generation work
+
+The historical outputs are already known. An exploratory scan of the saved prompt lengths suggests a minority of warmed requests and no independent full prompts meet this particular condition. The following comparison is a retrospective correction. Do not select examples by the text or accuracy of their replies.
+
+1. Reconstruct the shapes and cache reuse of every saved request in the generation, progressive reading, book comparison, passage expansion and all-subset studies. Include each pilot and every uncached control. Verify that chain lengths and retained lengths agree with the recorded input. Count a second exposure if retained entries could carry an earlier discrepancy. Count the union once. Report possible exposure by family, role and resolution.
+2. Check the formula on a denser grid of offsets and both widths, including all remainders for the first two full query tiles and several aligned and unaligned lengths. Independently validate a set of actual widths and request lengths. Use exact future-channel zeros as the test and require no discrepancies with the explicit mask. Code should fail if the formula disagrees with the pinned path in that check.
+3. For each affected chain reconstruct the actual prompt and original greedy generation. Compare at the same retained positions with the explicit correction. Save corrected text locally for grading only. Do not use any later document or generated answer to correct an earlier one. Count changes in text and in scores. Verify replay of the unmodified calculation where feasible. Disclose discrepancies, distinguish answer scores from speed and keep earlier releases reproducible. A cost measured on a subset of affected requests cannot replace a complete service timing.
+4. Inspect the first-layer studies separately. A benchmark of first-layer query, key and value projections can be independent of the output of that layer. Check the actual code path before transferring the conclusion.
+
+All release artifacts use aggregate counts, timing and numerical data. The source documents, user requests, token arrays and individual completions stay in the local working directory.

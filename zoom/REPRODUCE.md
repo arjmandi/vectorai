@@ -4384,6 +4384,310 @@ shasum -c SURPLUS-*.sha256
 
 The local `tmp/surplus` directory contains out-of-sample score arrays, model forecasts and all requested screens. Model generation time comes from each original run. Choice times are for local replay and exclude model fitting. The grading script independently checks that the fixed schedules which use all original views reproduce the earlier answer scores and declines.
 
+## FG. Separate stories from requests before writing a language model memory
+
+[Question](FOLIO.md) · [Local derivatives](THEORY.md#564-one-potential-per-internal-attention-head-with-an-exact-external-memory) · [QuALITY release](https://github.com/nyu-mll/quality)
+
+Use the project CPU environment for the mathematical tests and the isolated CPython 3.11 generation environment for the tokenization inventory. In these instructions `$GEN` is the absolute path to the Python executable for `requirements-generation.txt`. The [existing model manifest](../bookfield/data/llm.json) fixes the Qwen weights, vocabulary and chat template under `../bookfield/tmp/qwen`.
+
+```sh
+mkdir -p tmp/folio
+curl --fail --location --silent --show-error --retry 3 'https://raw.githubusercontent.com/nyu-mll/quality/main/data/v1.0.1/QuALITY.v1.0.1.zip' -o tmp/folio/QuALITY.v1.0.1.zip
+echo '58552970c3dc4fe199654579e9f74139becd90fca61ddc2eb0b0d82cbb437341  tmp/folio/QuALITY.v1.0.1.zip' | shasum -a256 -c -
+shasum -c FOLIO-{PLAN,INPUT-CODE,LAW}.sha256
+python -m pytest -q tests/test_folio_data.py tests/test_folio_law.py
+"$GEN" -m experiments.folio_inputs
+shasum -c FOLIO-INPUTS.sha256
+```
+
+The upstream Git blob is `8337510bd999fde4c9fbcb811363fe9c52dc97ad`. Only the HTML-stripped train and development members are read. Keep all source materials local, including tokens, suffixes and the correspondence of questions to annotation IDs. Leave text out of numerical release files. All 3,552 assembled prompts must match direct full tokenization, including the version with no story. The program refuses to overwrite a different inventory item.
+
+## FH. Validate the attention field across all layers of a small model
+
+[Writer plan](FOLIO-PILOT.md) · [Field fitting](THEORY.md#565-fitting-the-field-of-a-smaller-bank) · [Reader](src/folio_reader.py)
+
+Complete FG. For the independent numerical comparisons install SciPy 1.14.1 alongside the generation environment in `$GEN`. These checks use a synthetic model built from the installed Qwen3 classes. They need no story or question access. Keep the CPU and GPU records separate. Run the GPU part on an otherwise idle device.
+
+```sh
+shasum -c FOLIO-{PILOT-PLAN,FIT-CODE,READ-CODE}.sha256
+python -m pytest -q tests/test_folio*.py
+for dev in cpu gpu; do
+  name=$(printf '%s' "$dev" | tr '[:lower:]' '[:upper:]')
+  "$GEN" -m experiments.folio_audit "$dev"
+  shasum -a256 "results/folio_audit_$dev.csv" >"FOLIO-$name.sha256"
+  "$GEN" -m experiments.folio_validate "$dev"
+  shasum -a256 "results/folio_validate_$dev.csv" >"FOLIO-READ-$name.sha256"
+done
+```
+
+The first audit compares a batched single-precision writer against direct double-precision sums, constrained least squares for mass, and tall least squares for values with the same fitted masses. The optimization table gives excess **squared** loss over the constrained reference. The second audit exercises twelve combinations of suffix length and head width in three-layer random networks, including unequal repetition counts and an intentionally wrong position offset. It also checks the saved Qwen chat template. This runs the integration check even if the primary CPU environment lacks MLX-LM and skips its optional test. Neither audit measures answer quality on narratives.
+
+## FI. Exercise the language model on short and complete training examples
+
+[Interface and pilot settings](FOLIO-TRIAL.md) · [Study](FOLIO.md) · [Writing](src/folio_build.py) · [Requests](src/folio_call.py) · [Scoring](src/folio_score.py)
+
+Complete FG and FH, using the generation interpreter throughout this section. The two commands that load the actual model check its files against the frozen manifest. The pilot uses only the first four training articles under the declared ordering and the interface check uses the first of those. Do not mix the short smoke test with complete article measurements. The private store refuses to replace an earlier run at the same path. Replication should start with an unused `tmp/folio/runs` directory. Keep old results separately.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c FOLIO-{SERVICE-CODE,TRIAL-PLAN,TRIAL-CODE,PICK-CODE}.sha256
+"$GEN" -m pytest -q tests/test_folio*.py
+"$GEN" -m experiments.folio_trial interface
+shasum -a256 results/folio_interface{,_run,_cost}.csv >FOLIO-INTERFACE.sha256
+"$GEN" -m experiments.folio_trial pilot
+shasum -a256 results/folio_pilot_{0,1,2,3}.csv >FOLIO-PILOT.sha256
+"$GEN" -m experiments.folio_pick
+shasum -a256 results/folio_pilot_{frames,summary,errors,heads}.csv >FOLIO-PICK.sha256
+shasum -c FOLIO-*.sha256
+```
+
+The call order, exact prefill tokens, number of requests, charges and heads are checked again before aggregation. An entry in `crossover` is the estimated new requests per story needed to recoup extra write time, assuming the measured per-question saving and the same workload mix indefinitely. It is empty if the per-question saving is nonpositive. This is separate from the actual billed total and it has no accuracy requirement. The pilot has few independent stories. It is for procedure selection.
+
+## FJ. Follow the rotary trajectory and test a change of coordinates
+
+[Motivation](ORBIT.md) · [First layer plan](ORBIT-FIRST.md) · [Projection and proof](THEORY.md#569-the-trajectory-of-a-query-at-a-new-position)
+
+Reuse the same local QuALITY inventory and Qwen3 model as in FG. This test uses lazy loading and only the embedding and first attention block in the generation environment. The full model hash is still checked. Leave all material in `tmp/folio` private. Run in `zoom` with the same `$GEN` used in FI.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c ORBIT-{PLAN,LAW,FIT-CODE,FIRST-PLAN,FIRST-CODE}.sha256
+"$GEN" -m pytest -q tests/test_orbit_{law,fit,first}.py
+"$GEN" -m experiments.orbit_first
+shasum -a256 results/orbit_{first,first_pool}.csv >ORBIT-FIRST.sha256
+shasum -c ORBIT-*.sha256
+```
+
+The authoring and request phases share a model. Raw input tokens, positions, correction vectors and all activations stay local. The saved first-layer rows group all questions for one story by key-value head. A memory's byte count covers all eight groups in that layer. The count `n` includes the sampled suffix positions for all four query heads per group. Entries measuring change from the weighted parent are blank outside the folding experiment. Reducing the error of a head on new queries leaves service time an open question.
+
+## FK. Bound the work left after compressing a prefix
+
+[Workload](FOLIO.md) · [Proof](THEORY.md#573-how-much-work-survives-a-perfect-prefix-reduction) · [Result](evidence/PREFIX.md)
+
+Use the ordinary CPU environment and the aggregate counts from FG. The script reads only the length inventory, its checksum and the verified model configuration.
+
+```sh
+shasum -c FOLIO-{INPUTS,LIMIT-CODE}.sha256
+python -m pytest -q tests/test_folio_limit.py
+python -m experiments.folio_limit
+shasum -c FOLIO-LIMIT.sha256
+```
+
+## FL. Verify an upper-layer reader that updates only the last few words
+
+[Purpose](SPINE.md) · [Exact case](THEORY.md#574-an-exact-place-to-stop-working-on-earlier-words) · [Regression](THEORY.md#575-fitting-the-unseen-change-from-the-visible-trajectory)
+
+The double-precision tests need only NumPy. Use the same generation environment as in FJ for the checks with real Qwen3 module classes. These create small networks with random weights on the CPU. They never open a real question or article.
+
+```sh
+shasum -c SPINE-{PLAN,LAW,STATE-CODE,READ-CODE}.sha256
+python -m pytest -q tests/test_spine_law.py
+"$GEN" -m pytest -q tests/test_spine_{law,state,read}.py
+```
+
+Tests cover the integrated estimator versus a tall least-squares system for every individual step, its equivalent two-state penalty, projections at sampled positions, the exact final-layer shortcut, two choices of absolute positions, stopped states versus an independent full update with matching frozen inputs, masks, compression and corrections. A test of a three-layer random model cannot establish the quality or speed of an approximation in a 36-layer trained reader.
+
+## FM. Verify unequal head budgets and the physical grouped reader
+
+[External comparison](MATCH.md) · [Proof](THEORY.md#576-which-keys-preserve-the-largest-part-of-an-attention-field) · [Grouping tradeoff](evidence/GROUPS.md)
+
+Keep the [authors' Qwen3-4B allocation](https://github.com/adamzweiger/compaction/blob/main/head_budget_optimization/head_budgets/Qwen3-4B/optimized_agnostic.json) local. Its Git blob is `d24d6c4545a83a12f9b9128282311b3ab6c46fb5`. The source and raw download were compared by digest. No public schedule supplies a label for an incoming question. It is still possible that the schedule was tuned on the same corpus. Use the same isolated CPython 3.11 generation environment with SciPy 1.14.1 as in FH.
+
+```sh
+mkdir -p tmp/folio
+curl --fail --silent --show-error --location --retry 3 'https://raw.githubusercontent.com/adamzweiger/compaction/main/head_budget_optimization/head_budgets/Qwen3-4B/optimized_agnostic.json' -o tmp/folio/optimized_agnostic.json
+echo '89cfc50cd9c708759ecb44c0ed7c2db3883fabe48f9e4ccca20c0011adf53762  tmp/folio/optimized_agnostic.json' | shasum -c -a256 -
+shasum -c MATCH-{PLAN,LAW,GROUP-CODE,FIT-CODE,PACK-CODE}.sha256 SPINE-SERVICE-CODE.sha256
+python -m experiments.match_groups
+shasum -c MATCH-GROUPS.sha256
+"$GEN" -m pytest -q tests/test_match_{budget,groups,fit,pack}.py tests/test_spine_calls.py
+```
+
+The schedule audit requires no book or model. The numerical tests use synthetic inputs and small random model weights. They cover the public method's mass normalization, clamping, power steps, least-squares calculations, zero-weight padding and equivalence under rearrangement. The stored tables report the exact probability-independent array costs and supported vertices of the grouping tradeoff. Wall time is a different measurement.
+
+## FN. Exercise all 43 readers on a common training-only panel
+
+[Pilot](MATCH-TRIAL.md) · [Menu](src/match_menu.py) · [Measurements](src/match_local.py)
+
+Use the generation environment and verified inputs from FG and FM. The first step builds a reduced random network with 36 layers, 32 query heads and eight key-value heads. Use a single local CPU thread. Fit every configuration and check both possible grouping extremes plus the last-layer shortcut. Then clear the device of competing workloads before running the timing trials.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c MATCH-{TRIAL-PLAN,TRIAL-CODE,SERVICE-CODE,LOCAL-CODE}.sha256
+"$GEN" -m pytest -q tests/test_match_{writer,local,trial}.py
+"$GEN" -m experiments.match_synthetic
+shasum -a256 results/folio_mixed_synthetic.csv >MATCH-SYNTHETIC.sha256
+"$GEN" -m experiments.match_trial interface
+shasum -a256 results/folio_mixed_check_{0,parity,cost}.csv >MATCH-INTERFACE.sha256
+"$GEN" -m experiments.match_trial pilot
+shasum -a256 results/folio_mixed_{0,1,2,3,check_0,check_1,check_2,check_3}.csv >MATCH-PILOT.sha256
+```
+
+Leave the local traces in `tmp/folio/runs/mixed_check` and `tmp/folio/runs/mixed`. The pilot measures both a plain prefix run and an instrumented one that collects sampled states. The latter must produce the same keys and values. Each method pays only for the run it actually needs. Timings and corresponding hashes will vary. Rebuilding in a clean directory avoids overwriting existing evidence.
+
+Before using any question scores, recheck all four runs against the published roster and the parity controls. Summarize the responses in the same environment.
+
+```sh
+shasum -c MATCH-{PILOT,PICK-CODE}.sha256
+"$GEN" -m pytest -q tests/test_match_score.py
+"$GEN" -m experiments.match_pick
+shasum -a256 results/folio_mixed_{frames,summary,errors,heads}.csv >MATCH-PICK.sha256
+```
+
+## FO. Check a replacement against every outside share
+
+Use the main Python environment including SciPy, SymPy and mpmath. The reference code in [§§579–583](THEORY.md#579-the-best-replacement-when-one-response-must-survive-all-possible-continuations) has no model or data dependency. The programs use exact arithmetic for fixed-rational continuation tests. The linear program uses floating point with independent dual and closed-form checks. In the scale table the dual column `lp_lower` refers to **relative mass error**, before transformation to the error in mixing probabilities.
+
+```sh
+shasum -c SEAM-{PLAN,LAW,CHECK,SCALE-CODE}.sha256
+python -m pytest -q tests/test_seam_{law,scale}.py
+python -m experiments.seam_scale
+shasum -a256 results/seam_{scale,continuation}.csv >SEAM-SCALE.sha256
+```
+
+Keep the rows marked `numeric` separate from those marked `analytic`. Only the former create the probability matrix, solve the linear program and construct the synthetic replacement keys and values. The large examples use formulas alone.
+
+## FP. Change how first-layer values compete with the incoming request
+
+Use the Qwen and QuALITY assets from §FG and the separate generation environment. Check the first-layer controls from §FJ. A GPU run needs sole use of the experimental device. The result on an independent CPU run can differ slightly.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c {SEAM,ORBIT,FOLIO}*.sha256
+"$GEN" -m pytest -q tests/test_seam_first.py
+"$GEN" -m experiments.seam_first gpu
+shasum -a256 results/seam_{first,first_pool}.csv >SEAM-FIRST.sha256
+```
+
+The anonymous score table contains total squared errors per head and story. The pooled table divides by the appropriate full norms before taking square roots for actual responses. The `integrated` column is a mean squared loss for hypothetical continuations. All seven fits share one set of keys per story. The reference method's own controls use a fresh projection of those keys.
+
+## FQ. Check the rotary implementation on the serving device
+
+[Reason for the correction](evidence/ANGLES.md) · [Plan](ORBIT-DEVICE.md) · [Corrected results](evidence/ORBIT.md)
+
+Complete §FJ for the historical CPU control and §FP for the shared GPU control. Use the same frozen Qwen model and the separate generation environment on an Apple GPU. The CPU and GPU precision measurements below are specific to MLX 0.27.1 on this machine. A newer implementation can legitimately produce different errors.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c ORBIT-{DEVICE-PLAN,DEVICE-CODE,ANGLE-CODE,FIRST}.sha256 SEAM-FIRST.sha256
+"$GEN" -m experiments.orbit_device
+shasum -a256 results/orbit_{gpu,gpu_pool,devices}.csv >ORBIT-GPU.sha256
+"$GEN" -m experiments.orbit_angles
+shasum -a256 results/orbit_angles.csv >ORBIT-ANGLES.sha256
+```
+
+Use `orbit_gpu_pool.csv` when interpreting the first-layer comparisons. The earlier CPU results from §FJ are retained for audit only. Comparing with the direct trigonometric formula uses the same unrotated input on both devices.
+
+## FR. Share the work across repeated names
+
+[Scientific question](RELAY.md) · [Test plan](RELAY-CHECK.md) · [Derivation](THEORY.md#586-all-distinct-names-in-quadratic-time-including-normalized-overlaps)
+
+Use the main Python environment with pybind11 and a C++17 compiler. The dense test is synthetic. The selective replay also requires the TALLY and PUPIL validation observations, earlier training receipts and reserve-chosen settings. It uses no validation labels. Warm up the native extensions before collecting measurements and give the process sole use of the experimental hardware.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c RELAY-{PLAN,CHECK,CODE,MEASURE}.sha256
+python -m pytest -q tests/test_relay*.py tests/test_census.py
+python -m experiments.relay_decide dense
+shasum -a256 results/relay_dense.csv >RELAY-DENSE.sha256
+python -m experiments.relay_decide selective
+shasum -a256 results/relay_select.csv >RELAY-SELECTIVE.sha256
+```
+
+In the dense table, `steps` counts the number of word visits that direct scans would require. There is no measured old run beyond 512 words. In the selective table, `steps` refers only to the visited names for that individual method, before its additional check on the sum of occurrence weights. In both tables `scans` counts actual direct repeated scans in words. The range transformations are measured separately in `lookups`. The fixed-forecast tables cannot serve a different count forecast. To change it, run the universal calculation or recompile.
+
+## FS. Observe and predict the final four scores
+
+[Question](VELOCITY.md) · [Data collection](VELOCITY-TRAIN.md) · [Algebra](THEORY.md#588-a-trajectory-fit-can-collapse-to-one-direct-prediction) · [Whole-story error allowance](THEORY.md#589-charge-the-held-out-story-for-actual-early-exits)
+
+Use the main environment for the analytical checks. Use the separate Qwen environment and assets of §FG for all forward passes. The CPU unit tests use random short networks. The training collection uses the physical model on the serving GPU.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c VELOCITY-{PLAN,LAW,TRAIN-PLAN,TRAIN-CODE}.sha256
+python -m pytest -q tests/test_velocity_{law,risk}.py
+"$GEN" -m pytest -q tests/test_velocity_trace.py
+"$GEN" -m experiments.velocity_train
+shasum -a256 results/folio_velocity_{warm,train}.csv >VELOCITY-TRAIN.sha256
+```
+
+An optional `--until 4` stops after the first four training stories. The full command resumes by verifying each complete earlier record before saving new ones. The archive is local at `tmp/folio/velocity/`. The numerical receipts give the error between the small projection and the original readout, plus a separate first-request check of the full immutable reader. The trace time includes the cost of collecting the additional states and readouts. It cannot be used as the latency of a full or early answer.
+
+## FT. Calibrate less than one whole story of early answers
+
+[Readout and risk rules](VELOCITY-RULES.md) · [Cost of a single queued decision](THEORY.md#591-an-optimal-single-depth-allocation-after-observing-confidence)
+
+Use the main Python environment after §FS. Everything here uses private training trajectories. The selected coefficients and risk scores remain private. All reported measurements describe fitting, tuning or calibration. Do not select any thresholds from a validation run.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c VELOCITY-{RULES,LAW,TRAIN,FIT-CODE}.sha256
+python -m pytest -q tests/test_velocity_{law,risk,fit,select}.py
+python -m experiments.velocity_select
+shasum -a256 results/velocity_{choices,fit,profiles,reserve}.csv >VELOCITY-FIT.sha256
+```
+
+The local file `tmp/folio/velocity/readouts.npz` is checked against the fit receipt. The reserve table shows how the confidence cutoff would change for a hypothetical queue of 100 questions. Its last two fields use the actual calibration story sizes, query lengths and earliest stop to bound the maximum possible exits and minimum possible work with a perfect selector. The same bound appears once per method and illustrative cutoff. An infinite threshold means the stated number of early answers is infeasible.
+
+## FU. Compare to the fastest eligible reader at every shared reading price
+
+[Moving benchmark](UNION.md) · [Endpoint argument](THEORY.md#592-how-much-can-adaptive-choice-gain-if-the-competitor-can-also-change)
+
+The public certificate uses integer costs and anonymous differences summed over each of 237 blocks. Only the standard library is needed for the independent check. Run the first group after the results are published.
+
+```sh
+shasum -c UNION-RESULTS.sha256
+python -S -m src.union_bound output/union-frontier.json.gz
+```
+
+The local reconstruction also needs the three earlier private response files and the three private files in `tmp/courier`. First reproduce the original 33-service frontier and the 14 new timings and grades. Preserve the matching result seals. Rebuilding the measured inputs on another device changes the timing coefficients.
+
+```sh
+shasum -c UNION-PLAN.sha256
+shasum -c UNION-CODE.sha256
+python -m pytest -q tests/test_union_bound.py tests/test_menu_bound.py
+python -um experiments.union_test
+```
+
+The program checks order, strata and earlier integer scores against the old certificate. It regrades each new answer from its source coordinates and recenters both menus on the same reference. The checker reconstructs each intersection of the cheapest eligible lines. It rejects missing knots, altered comparisons and a gap between the feasible bill and the price lower bound. The reported sensitivity also grants the challenger zero measured decision and prediction time. Earlier timers include `time_preselect` and `time_focus` in that discount. The competitor always pays its normal non-reading fees.
+
+## FV. Test the causal mask on continued prompts
+
+[Scope](TRIANGLE.md) · [Address calculation](THEORY.md#595-counting-exposed-rows-for-the-pinned-shortcut) · [Checks](evidence/TRIANGLE.md)
+
+Use the generation interpreter with the pinned versions for the device test. The first command with `--prior` restores the old implicit rule only inside the synthetic comparison. The normal reader always uses the corrected implementation. The saved hardware-specific measurements need not reproduce on another system.
+
+```sh
+shasum -c TRIANGLE-{PLAN,CODE}.sha256
+"$GEN" -m experiments.folio_triangle --prior
+"$GEN" -m experiments.folio_validate gpu
+python -m pytest -q tests/test_triangle.py
+python -S -m experiments.triangle_cases
+"$GEN" -m experiments.triangle_grid cpu
+"$GEN" -m experiments.triangle_grid gpu
+```
+
+The historical scan needs the original private prompt inputs and saved replies under `tmp/turns` and `tmp/gen_*`, plus the 96 selected account identifiers. The first six tests can use the published numerical table alone. The program validates the stored prompt digests for the later studies. It reconstructs each cache trim and counts possible exposure. The larger GPU test samples authentic final-call shapes from the same inventory and uses numerical marker vectors. Keep the saved pilot data separate from the main test.
+
+## FW. Replay possible cache errors from the same prompt
+
+[Retrospective protocol](TRIANGLE-REPLAY.md) · [Paired histories](src/triangle_branch.py)
+
+Complete FV and preserve the original answers locally. For a fresh replication, save the two denser grid tables with hashes before proceeding. The paired test takes the first affected chain from each study including pilots. A saved chain is reusable only with matching prompts, limits and previous outputs.
+
+```sh
+for dev in cpu gpu; do
+  name=$(printf '%s' "$dev" | tr '[:lower:]' '[:upper:]')
+  shasum -a256 "results/triangle_grid_$dev.csv" >"TRIANGLE-GRID-$name.sha256"
+done
+shasum -c TRIANGLE-REPLAY-{PLAN,CODE}.sha256
+"$GEN" -m pytest -q tests/test_triangle_{branch,replay}.py
+"$GEN" -um experiments.triangle_replay pilot
+"$GEN" -um experiments.triangle_replay all
+```
+
+The replay writes only to `tmp/triangle` and summary tables. It leaves earlier answers alone. The code counts each potentially exposed row and verifies its realized call against the predicted shape. On the corrected branch it supplies a mask only for a call where the original shortcut would have exposed a row. This isolates the diagnosed intervention. For the primary whole-story reader, the more conservative correction applies throughout cached multi-position calls. Record timings for the replay as diagnostic costs. The two branches share some work, so neither aggregate duration is an independently timed service.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

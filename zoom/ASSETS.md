@@ -25,6 +25,12 @@ The three user-facing levels target 48, 112 and 224 words. The reader can also r
 
 The [Stanford Question Answering Dataset](https://rajpurkar.github.io/SQuAD-explorer/) was created by Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev and Percy Liang ([SQuAD 1.1 paper](https://aclanthology.org/D16-1264/)). The dataset is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Treat any material adapted from this dataset under those same terms. Our [passage-ranking program](experiments/rank.py) computes new numerical features and a binary relevance target, fits a small tree ensemble on the fitting partition and saves its coefficients as `output/prior.cbm`. This supplies a score for selecting candidate passages. The full pretrained encoder is a separate download.
 
+## Whole stories and reusable model memory
+
+[Pang and colleagues](https://aclanthology.org/2022.naacl-main.391/) released the [QuALITY corpus](https://github.com/nyu-mll/quality). We use the Gutenberg stories in the HTML-stripped training and development files in v1.0.1. The [input checks](src/folio_data.py) specify the archive digest and [story inventory](results/folio_inputs.csv). Both question sets for a single story stay together. The original source material, choices, answers and token arrays remain local. The [model manifest](../bookfield/data/llm.json) identifies the shared language model.
+
+The comparison with [Attention Matching](https://arxiv.org/abs/2602.16284) uses a local copy of the authors’ [Qwen3-4B allocation](https://github.com/adamzweiger/compaction/blob/main/head_budget_optimization/head_budgets/Qwen3-4B/optimized_agnostic.json) as one control. The [method note](MATCH.md) lists which features we implemented and where the comparison differs. We do not distribute the calibration inputs, model parameters or the external allocation.
+
 ## External material
 
 Rebuilding individual experiments may require datasets, language models, trained task checkpoints, evaluation scripts or numeric intermediate arrays that do not accompany the public source. Their upstream licenses and terms remain relevant. The [experiment guide](REPRODUCE.md) identifies source manifests, expected local files and procedures. In particular, keep the Multi-LexSum experiments within the [dataset's stated research terms](https://huggingface.co/datasets/allenai/multi_lexsum). The public copy does not include that dataset, its fitted phrase predictors or generated case summaries.
