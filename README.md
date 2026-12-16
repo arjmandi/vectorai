@@ -26,6 +26,8 @@ Across [16 editions of 15 novels](zoom/evidence/SHELVES.md), a 41.54 MB retrieva
 
 For [a stronger retrieval model](zoom/evidence/VERTICES.md), the twelve-byte reader used 70.87 MB and recovered 81.39% of the original top eight. It found complete evidence on 615 of 1,953 questions, versus 626 originally. After finding a [limit on stopping early](zoom/evidence/LAST.md), we let the reader [open individual word matches](zoom/evidence/NEIGHBORS.md). It then matched the fine memory's three ordered lists together 97.08% of the time. A less expensive numerical search can still reproduce a bad answer.
 
+On [1,366 reserved questions](zoom/evidence/FINISH.md), choosing the reading depth for each question increased complete evidence from 33.62% to 35.58% at the same average input allowance. The answer improvement remained uncertain. At 256 words, exact numerical optimization produced almost the same answer F1 as the approximate solution. By contrast, [fixing one packing error](zoom/evidence/GAUGE.md) in a published reader recovered 162 additional complete sets in a different retrieval test.
+
 The [attention experiment](zoom/evidence/TANGENTS.md) gives a separate reason to study differential equations. Teaching a compact model how a response changes improved how well it preserved the differences between two books. Refining the numerical mesh alone soon stopped helping. [Compile a book locally](zoom/CATALOG.md) to try an approach that also preserves exact source addresses.
 
 ## Studies

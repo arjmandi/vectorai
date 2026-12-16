@@ -1,6 +1,6 @@
 # What Vectorai can do today
 
-**15 December 2026 · Research checkpoint**  
+**16 December 2026 · Research checkpoint**  
 [Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
 
 A reader can move from a claim to its supporting passages and then to the original pages without running the original model again. We have demonstrated this on complete books. **We have yet to demonstrate that one AI-generated field replaces the book or that a higher numerical resolution reliably gives a better answer.**
@@ -21,9 +21,13 @@ A reader can move from a claim to its supporting passages and then to the origin
 | **Drastically cheaper repeated inference** | [10,000 distinct questions](evidence/SURVEY.md) took 93.21 seconds including index construction versus 283.82 for eight checks each. Answer F1 changed by +0.05 points. | The closest measured alternative took 94.51 seconds and matched the full reader four more times. The goal is **2× against the cheapest competitive alternative**. |
 | **Adaptive computation** | On [12,576 questions](TWOWIKI-FIT.md), the adaptive reader reviewed 23,770 of 152,883 sentences. Exact evidence was 88.64%, versus 87.27% for the [best mixture of static plans](results/twowiki_apr_effects.csv) at equal review volume. | A simpler estimate of error achieved 88.70%. The highest-accuracy primary reader achieved 88.98%, short of the 95% target. |
 
+**When does reuse pay?** For [25 known kinds of question](evidence/DENSITY.md), storing compact replies beat re-reading the sentence at two different questions per source and was 2.67× faster at three. Across all 245,300 distinct requests, the compact reader took 1.95 seconds versus 34.28 to recompute and 1.70 to store and serve the full replies. All agreed. Only the original 10,000 have independent answer labels.
+
 **When is the field precise enough?** On [10,901 forum searches](evidence/HARMONIC.md), an adaptive calculation took 0.337 seconds versus 0.784 to solve all prices exactly. A separate 7.7-second integer check proved the same passages would be bought in all 223 batches. The proof covers the purchase rule. A much cheaper probability rule still matched retrieval quality.
 
-**Does zoom improve the answer?** On [228 fresh questions about 19 novels](evidence/TURN.md), asking for concise answers increased F1 from 20.45 to 30.19 for the same passages. The selected additions beat length-matched replacements by 4.03 points. Expanding from 256 to 1,536 words gained 3.19 points with an adjusted interval from −0.27 to +6.87. We cannot yet promise a better answer each time someone zooms in.
+**Does zoom improve the answer?** We made [9,830 fresh model calls](evidence/FINISH.md) on 1,366 reserved questions. When expanding an intact display recovered the final missing paragraph, answer F1 rose by 5.73 points on average. When all evidence was already available, it fell by 3.60. Predicting the last missing source increased complete support from 33.62% to **35.58%** at equal average input cost. The answer gain was inconclusive.
+
+A 256-word field scored 31.58 F1, versus 31.60 without the nonlinear terms and 31.55 after certifying an optimal solution. It beat the released LEAN sentence filter's 25.14 here. It took about a quarter of the long view's ready time, while intact support fell from 43.41% to 26.65%.
 
 These are separate experiments. The hardest comparison is with a well-tuned alternative given the same inputs. We cannot claim a general state-of-the-art win.
 
@@ -37,7 +41,19 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 
 **What happened with a stronger starting model?** On [1,953 questions across 19 works](evidence/VERTICES.md), the twelve-byte memory was 14.66× smaller than the half-precision document vectors. It kept 81.39% of the first eight passages and found all required evidence on 615 questions, compared with 626 for the original model and 710 for a trained reranker. The [stopping experiment](evidence/LAST.md) showed why better ordering matters. At 32 passages, even knowing the winners ahead of time could save at most 1.97× at the measured success if we always have to read through the last winner.
 
-**Can we open just part of each passage?** [Buying individual matches](evidence/NEIGHBORS.md) recovered all three lists in order 97.08% of the time. At eight this cost 7.62 times fewer detailed comparisons than a matched whole-passage strategy. The observed ratio against a simpler partial reader was 1.26 at the fitted settings. Neither improvement fixes the fine reader's inability to assemble four sources.
+**What prevents a twofold gain on new questions?** In [78,120 live retrievals](evidence/LAST.md#what-happened-on-actual-requests), the fastest direct alternative within one point of the original on both quality measures took 9.64 ms per question. The common query encoder took about 8.7 ms. Even perfect search would miss the 4.82 ms target at that cost.
+
+**Can we open just part of each passage?** [Buying individual matches](evidence/NEIGHBORS.md) recovered all three lists in order 97.08% of the time. At eight a matched whole-passage strategy used 7.62 times as many detailed comparisons. A simpler partial reader used 1.26 times as many at the fitted settings. The live rule still took 11.00 ms per request versus 10.06 ms to read all 58 candidates. Neither approach assembled even one complete set in the four-source task at eight.
+
+**Can we repair an arithmetic loss?** [Adding six constants](evidence/GAUGE.md) left every mathematical ranking unchanged but raised actual complete sets in one packed reader from 464 to 626. The direct computation also reached 626. [On a second model](evidence/ARGUMENT.md), the repaired search returned 7,027 of 7,030 requested addresses. Its adaptive version still lost 13 marked answers on balance.
+
+**How far should a question look?** [Buying the most useful reviews](evidence/SCATTER.md) recovered 741 of the 742 complete sets found by the same scorer after inspecting every candidate, at 17.18% of its token bill. A simpler rule made the same 741 questions complete. A better interpretation of the replies mattered more than the precision of the decision field.
+
+**How far did we push resolution?** On [1,048,576 generated candidates](evidence/STRIPS.md), even 160 ordinary samples missed nearly the entire gain in a symmetric test. We recovered over 99.9999% with 149 concentrated near the ends. On the first question of 20 actual editions, just five ordinary samples already chose every one of the 772 reference purchases.
+
+**Can the model connect different clues?** A [new law for different parts of a question](evidence/ROLES.md) made the correct evidence combinations more probable. [Passing scores through related passages](evidence/INFLUENCE.md) still failed to beat the simpler local correction.
+
+**Can we learn from earlier questions?** [A reader with memory](evidence/SUBJECTS.md) completed 745 requests, tying a running average and trailing 751 for the original reader. Even knowing the subject and the best budget split could recover at most 32 of 250 feasible four-source answers if the order within each group stayed fixed. The next reader must distinguish passages about the same subject.
 
 **Can we shrink the models?** [Two smaller encoders](evidence/TWINS.md) used 13.99 MB of shared files versus 134.32 MB, while complete evidence dropped from 626 to 596 cases. In the separate [six-layer quotation test](evidence/HALF.md), teaching from the full model helped but left a gap of 7.80 F1 points. Storage, work and accuracy must all be measured independently.
 

@@ -8,7 +8,7 @@ from .layout import BOLD, INK, LINE, MID, MONO, SANS, TEAL, L, R, U
 def concise(b):
     y = b.section(
         "concise",
-        "Q   /   The reader's answer      01",
+        "R   /   The reader's answer      01",
         "Was a shorter answer more accurate?",
         "For another 228 questions on the same 19 books we asked the same model for a short phrase. Keep qualifications, details and negations. The wording cost ten extra input tokens. It saved far more when generating the answer.",
         0,
@@ -87,7 +87,10 @@ def topics(b):
                 ("When does numerical refinement run out of useful work?", "meshLimit"),
                 ("Can the equation tell us where to look for evidence?", "bearings"),
                 ("When do fewer bits keep more useful information?", "recordWidths"),
+                ("Can I search a book after discarding its original vectors?", "shelves"),
+                ("Can I skip most of the word comparisons?", "neighbors"),
                 ("What changed when we asked for a short answer?", "concise"),
+                ("Can finding the last paragraph improve an answer?", "expansion"),
             ],
         ),
         (
@@ -98,6 +101,7 @@ def topics(b):
                 ("How can we verify an address after the text changes?", "edition"),
                 ("What if we remove one sentence at a time?", "occlusion"),
                 ("Does the most influential sentence support the claim?", "citations"),
+                ("Why can the right subject still give the wrong passages?", "subject_oracle"),
             ],
         ),
         (
@@ -108,6 +112,13 @@ def topics(b):
                 ("What happens when the user asks for an unfamiliar fact?", "unfamiliar"),
                 ("Can a changed question reuse an earlier quotation?", "intent"),
                 ("What does a local model offer without an internet connection?", "quotationLab"),
+                ("Which questions should receive a longer view?", "last_source"),
+                (
+                    "When do saved answers to different questions pay for themselves?",
+                    "density_clock",
+                ),
+                ("How large a field of possible quotations did we test?", "fee_scale"),
+                ("When do more than a million sites need finer resolution?", "million_edge"),
             ],
         ),
     ]
@@ -117,9 +128,9 @@ def topics(b):
         for tag, key in items:
             b.label(L + 6, y, tag, 9.7, SANS, MID, limit=U - 64)
             b.label(R - 5, y, f"{b.idx[key]:03}  >", 9.2, MONO, TEAL, "right")
-            b.link(L, y - 12, U, 18, key)
+            b.link(L, y - 12, U, 17, key)
             b.line(L, y + 6, R, y + 6, LINE, 0.5)
-            y += 20
+            y += 18.5
         y += 13
     b.label(L, y + 1, "Browse every page     >", 9.7, BOLD, TEAL, link="catalog0")
     b.label(R, y + 1, "First experiment guide     >", 9.7, BOLD, TEAL, "right", link="guide")

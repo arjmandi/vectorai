@@ -32,3 +32,36 @@ On the [four prespecified contrasts](../results/rates_effects.csv), the selected
 On 11,390 fixed-property requests, separate pricing moved F1 from 82.16 to 83.54, while the number of completely correct lists fell from 62 to 17 of 133. The single reached 83.35 with only two complete lists. Reusing the same source representation allows a different tradeoff, but it does not choose one. The [follow-up](PLURAL.md) found that 866 of the 1,434 open lists could already be answered from the available options. Deciding which one to show remains difficult.
 
 [Full grade table](../results/rates_grade.csv) · [By fold](../results/rates_detail.csv) · [Official evaluator check](../results/rates_judge.csv) · [Words retained at each screen](../results/rates_retention.csv) · [Timing design](../RATES-CLOCK.md)
+
+## Time to change the price 257 times
+
+[Plan](../RATES-CLOCK.md) · [Timings and memory](../results/rates_test_profile.csv) · [All repetitions](../results/rates_test_totals.csv) · [Output agreement](../results/rates_test_verification.csv) · [Large sequences](../results/rates_test_scale.csv)
+
+The test now covers every one of 120,000 question occurrences at 257 prices between −2 and +6, requested one at a time in a fixed order. The nine implementations returned the same row pointers and ordered endpoint addresses for **30,840,000 request and price combinations** in all three repetitions. Each delivered 14,946,588 active endpoints across the whole schedule. The recorded hashes cover both the row pointers and addresses.
+
+The table reports median total milliseconds on one CPU thread, **including** data structure construction. The clock starts with the neural scores available. It ends with actual arrays of addresses. The memory column counts retained arrays in decimal megabytes. The required text and the common, previously computed neural read are separate.
+
+| Algorithm | 1 price | 9 prices | 33 prices | 257 prices | MB |
+|---|---:|---:|---:|---:|---:|
+| Solve directly each time | 23.06 | 197.25 | 720.51 | 5,607.35 | 35.83 |
+| Skip empty outputs | **18.83** | 40.84 | 108.89 | 735.40 | 36.79 |
+| Also recognize single quotations | 22.14 | **27.60** | **42.26** | **171.51** | 39.67 |
+| Scan all compiled rates | 76.78 | 130.13 | 290.30 | 1,780.65 | 71.18 |
+| General tree of rates | 121.48 | 129.27 | 152.08 | 358.75 | 141.89 |
+| Solve again on survivors at −2 | 25.92 | 35.41 | 63.54 | 311.90 | **1.77** |
+| Compile only survivors at −2 | 26.80 | 33.62 | 53.60 | 227.43 | 2.42 |
+
+At 257 prices the general tree took **15.63 times less time** than a fresh solve each time. The [two-threshold shortcut](../THEORY.md#384-a-direct-shortcut-for-zero-or-one-quotation) took **32.69 times less**. It re-solved only 341,345 of 30,840,000 cases. A method that handled the hard cases efficiently was slower overall because the easy cases dominate. Restricting the contract to a known minimum price cut the field to 2.42 MB. The direct shortcut preserves the original 35.83 MB in addition to its small table. A warm memory saving and a latency gain are different claims.
+
+## How large did the field get?
+
+At **16,777,216 synthetic positions**, the largest run assigned rates to 33,554,432 potential endpoints. Each row below is one fresh process, including a direct check at the same high price. The direct time solves from scratch. The read time assumes the field and the tree have both been built. The test stresses the numerical algorithm, including deep stacks, without simulating a book of that length or the cost of predicting the input values.
+
+| Pattern | Compile | Build tree | Read | Direct | Returned endpoints | Tree visits |
+|---|---:|---:|---:|---:|---:|---:|
+| Constant, tied | 175 ms | 122 ms | 0.013 ms | 94.6 ms | 0 | 1 |
+| Increasing | 137 ms | 85 ms | 0.015 ms | 101.5 ms | 4 | 5 |
+| Late cascade | 163 ms | 114 ms | 0.017 ms | 92.3 ms | 2 | 3 |
+| Irregular | 352 ms | 229 ms | 0.648 ms | 97.3 ms | 4,234 | 8,469 |
+
+The irregular query attained the proven upper bound of twice the returned endpoint count plus one. The complete rates, pairing and context arrays occupied 536.87 MB before discarding the latter two. The threshold array alone took 268.44 MB. The tree used a further 536.87 MB. The largest observed process high-water mark was 1.38 GB. On this test the index paid for itself only after repeated queries. None of these times includes the language model.

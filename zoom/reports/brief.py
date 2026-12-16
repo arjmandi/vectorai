@@ -31,8 +31,17 @@ SECTIONS = (
     ("reuse", "prepayment upgrade followup mixed"),
     ("lists", "lab events prices plural"),
     ("articles", "transfer consistency editions occlusion citations"),
-    ("equations", "portable response pins mesh_limit rays bearings compass carriers widths"),
-    ("endmatter", "concise topics catalog"),
+    (
+        "equations",
+        "portable response pins mesh_limit rays bearings compass carriers widths "
+        "shelves water vertices last neighbors twins gauge argument",
+    ),
+    ("completion", "roles influence scatter subjects oracle"),
+    ("endmatter", "concise"),
+    ("answers", "expansion compression last_source"),
+    ("timed", "density half fee long_row"),
+    ("measured", "omissions attention_clock retrieved prices edge_mass"),
+    ("endmatter", "topics catalog"),
 )
 
 

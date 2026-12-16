@@ -28,7 +28,7 @@ def start(b, key, title, lead):
     b.new(key, title, cover=True)
     b.label(L, 36, "VECTORAI", 10.1, BOLD, DARK, link="progress")
     b.label(L + 73, 36, "RESEARCH CHECKPOINT", 9.0, MONO, SLATE)
-    b.label(R, 36, "15 DEC 2026", 9.0, MONO, TEAL, "right")
+    b.label(R, 36, "16 DEC 2026", 9.0, MONO, TEAL, "right")
     b.line(L, 48, R, 48)
     b.label(L, 91, title, 26.0, SER, INK, limit=U)
     y = b.par(118, lead, pt=11.4, leading=16.7, color=MID)
@@ -124,15 +124,15 @@ def progress(b):
     )
     y = b.callout(
         y + 8,
-        "Decision",
-        "Keep building a reader that shows its sources and spends extra work on gaps. These "
-        "are three separate tests. No single system has met all three goals or established "
-        "a general lead over the strongest alternatives.",
+        "Where reuse paid off",
+        "With 25 known question types, compact answers were 2.67× as fast as recomputation "
+        "at three distinct questions per source. Across all 245,300 calls, they took 1.95 seconds "
+        "versus 34.28 to recompute and 1.70 for a simple answer cache. Only 10,000 had labels.",
     )
     b.stop(y)
     end(
         b,
-        "Study 03   /   NovelHopQA windows   ·   SQuAD survey service   ·   2WikiMultihopQA April development set",
+        "Study 03   /   NovelHopQA windows   ·   SQuAD survey   ·   2WikiMultihopQA April development   ·   Density test",
         "Next page    /    The equation, the AI model and the remaining work",
         "design",
     )
@@ -143,9 +143,9 @@ def design(b):
         b,
         "design",
         "What does the equation add?",
-        "We tried two roles for the field. It can reproduce how a model combines information "
-        "or help decide which passages to read. A more precise calculation can still make "
-        "the same mistake about a book.",
+        "The field can approximate how a model combines information or help decide what "
+        "to read next. No one system has met all three goals. The strongest direct methods "
+        "often match the result with less work.",
     )
     y = group(b, y, "01", "From a book to an equation", "REPRESENTATION")
     y = b.par(
@@ -188,13 +188,13 @@ def design(b):
     for title, text in [
         (
             "Science",
-            "Predict whether another source completes or contradicts an answer. "
-            "Check the answer against human references, including difficult cases.",
+            "Find the missing source. In a 1,366-question book trial, F1 rose "
+            "5.73 points when expansion recovered the final missing paragraph.",
         ),
         (
             "Architecture",
-            "Keep exact source positions and links between passages. Let readers "
-            "expand a missing step without losing a qualification they already saw.",
+            "Keep source positions and links. When all the evidence was already "
+            "visible, F1 fell 3.60 points with extra text. These are averages.",
         ),
         (
             "Engineering",
@@ -207,7 +207,7 @@ def design(b):
     b.stop(y)
     end(
         b,
-        "Study 02   /   Attention, inversion and scale   ·   Study 03   /   Field prices, harmonic integration and integer verification",
+        "Study 02   /   Attention and scale   ·   Study 03   /   Field prices, harmonic integration and answer expansion",
         "Previous page    /    The three goals",
         "progress",
     )

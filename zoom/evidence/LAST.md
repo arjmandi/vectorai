@@ -55,3 +55,41 @@ Imagine we are given the winning ranks. Pay just the minimum eight inspections o
 At 32 the twofold goal is **impossible on this sample at the observed success, for a prefix in this order**. Even advance knowledge falls short. At eight it would require at most 17.73 opened passages. There is only a 4.52-passage margin above the ideal floor. A better policy needs either much better knowledge of unknown scores or the ability to buy a late passage without buying all those before it.
 
 With the **original model** as the final authority the primary live rule returned all three exact lists on 1,841 questions. At eight it opened 98.67 passages, compared with a 70.50 matched fixed mixture. It found 624 complete sets versus 626 in a full read. That use requires the original document vectors. These are counts from a verified replay. The [live service](../LAST-CLOCK.md) measures actual latency from the raw question.
+
+## What happened on actual requests?
+
+The [service comparison](../LAST-CLOCK.md) started from the raw question string, ran the selected encoder and reader and returned all eight ordered addresses and their exact UTF-8 paragraphs. Each of the 20 methods made independent calls on all 1,953 questions in two opposite orders, for **78,120 timed requests** on one CPU thread. The service uses half-precision original document vectors expanded once in memory. The earlier calibrated reference used single precision. We retained every difference.
+
+**Both adaptive readers saved work against a full scan. Neither beat its fixed-size alternative.** The fastest tested direct control meeting the empirical one-point tolerance on both hits at three and completion at eight used BM25 to select 128 candidates for the original-vector reader. Its 9.64 ms mean includes about 8.76 ms of neural query encoding. To be twice as fast at this quality, the entire service would have to finish in **4.82 ms**. Even zero-cost search could not meet that target with the same measured single-question encoder.
+
+| Operation | Mean ms | 95th percentile ms | Any in 3 | Complete in 8 | Complete count | Four-source count |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.19 | 0.36 | 63.82% | 24.76% | 469 | 1 |
+| Full original | 16.85 | 27.88 | 83.14% | 33.37% | 626 | 1 |
+| BM25 then 32 original | 9.11 | 9.50 | 79.41% | 30.15% | 564 | 1 |
+| **BM25 then 128 original** | **9.64** | **10.12** | **83.19%** | **33.08%** | **618** | **3** |
+| BM25 then 512 original | 11.78 | 13.37 | 83.00% | 33.35% | 626 | 1 |
+| BM25 then 128 compact | 9.65 | 10.22 | 82.61% | 33.10% | 617 | 2 |
+| Three-byte word score | 9.40 | 10.13 | 79.70% | 30.81% | 576 | 0 |
+| Full twelve-byte score | 14.20 | 21.20 | 82.46% | 32.79% | 615 | 0 |
+| Fixed 34 compact | 9.95 | 11.10 | 82.46% | 32.74% | 614 | 0 |
+| Adaptive compact | 10.26 | 11.93 | 82.52% | 32.64% | 612 | 0 |
+| Fixed 72 original | 9.90 | 10.65 | 83.20% | 33.27% | 624 | 1 |
+| Adaptive original | 10.49 | 12.08 | 83.15% | 33.27% | 624 | 1 |
+
+Means and percentages weight each of 19 works equally. Counts use all 1,953 requests including the two editions of the same work and any missing address mappings. Four-source counts are out of 509. Percentiles use all individual calls. The table shows a selection. The [20 services](../results/last_test_service.csv) include coverage, word counts, stage breakdowns and ranking agreement. The [timing and storage table](../results/last_test_costs.csv) gives pooled totals. The control was identified from point estimates on this panel. That is a demanding retrospective comparison, without a new confidence guarantee of equivalence for the selected control.
+
+## Were the speed and quality goals met together?
+
+The [adjusted intervals](../results/last_test_intervals.csv) use 20,000 paired whole-work resamples with a common adjustment across twelve planned contrasts.
+
+| Adaptive reader | Time ratio against own exhaustive target | Against fixed policy | Against one extra batch | Completion change against own exhaustive target |
+|---|---:|---:|---:|---:|
+| Twelve bytes | 1.38× [1.24, 1.54] | 0.970× [0.961, 0.977] | 0.997× [0.992, 1.004] | −0.15 points [−0.41, 0.00] |
+| Original vectors | 1.61× [1.37, 1.88] | 0.944× [0.931, 0.956] | 0.991× [0.981, 1.000] | −0.10 points [−0.33, 0.00] |
+
+Against the exhaustive **original**, the compact adaptive reader lost 0.73 points of completion, with an adjusted interval from −1.61 to +0.33. This fails the stipulated lower limit of −1. Both adaptive time ratios failed the twofold requirement. The policy with no shift found 627 complete sets with the original vectors. One more complete request than the original remains compatible with a changed set of errors.
+
+**Finite checks.** Every live order, depth and batch count matched an independent serial replay on the newly computed scores. Both timing passes agreed. Comparing to earlier saved rankings, the word, offset and twelve-byte readers had no order or set changes. Neither did the current original reader compared with the earlier **half-precision** array. Only 1,837 of 1,953 original-vector orders matched the earlier full-precision benchmark. The live adaptive original reader changed 113 orders, 24 sets and 365 stopping depths relative to its full-precision calibration replay. The maximum absolute discrepancies were zero for query coordinates and gathered original scores versus their own full scan, $1.12\times10^{-16}$ or less for the word score and $1.53\times10^{-8}$ or less for the compact score. [Checks by edition](../results/last_test_verification.csv)
+
+**Repeated use.** Across all editions, the two compact records for adaptive retrieval occupied 81.17 MB and their ready numerical arrays 457.69 MB. Their shared files added 140.26 MB. The BM25 plus original alternative stored 1,071.14 MB plus 134.32 MB shared. Exact quotation also needs the book text. The [cost projections by edition](../results/last_test_volumes.csv) give each edition 10,000 fresh questions at its measured mix. Across the resulting 200,000 projected calls, writing, loading and reading total 3,703 seconds for adaptive compact, 3,690 for adaptive original and 3,382 for BM25 plus 128 original. A full original scan gives 4,809 seconds. Initial application startup adds about 0.57 to 0.58 seconds per fresh process. Earlier writing measurements ran with other work present. These are projections with a shared fixed model and no new training. There were no 200,000 fresh calls or downstream answer generations in this comparison.

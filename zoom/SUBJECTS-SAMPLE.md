@@ -1,0 +1,3 @@
+# Common observations for the three predictors
+
+Before training, clarify one detail of [the matching rule](SUBJECTS-FIT.md). Keeping the **same observations** and **every positive** requires retaining the union of positive rows across the two tasks. That common sampling frame and its negative sampling weights can depend on the training keywords. The Shared target and all its features are formed without those keywords. The sampling procedure can affect a particular finite fit. Shared is a control for what is predicted with a common training sample. It cannot be described as a fully independent training procedure that was never affected by the keyword column. No held-out keywords enter training or prediction.

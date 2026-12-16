@@ -69,7 +69,7 @@ def write(net, kind, data):
         raise ValueError("Use a fresh destination with sufficient space")
     encode = net.encode_document if kind == "document" else net.encode_query
     file = path.with_suffix(".stage.npy")
-    d = np.lib.format.open_memmap(file, mode="w+", dtype="<f4", shape=(p[-1], D))
+    d = np.lib.format.open_memmap(file, mode="w+", dtype="<f4", shape=(int(p[-1]), D))
     norm = 0.0
     t = time.perf_counter()
     for i in range(0, len(text), 384):

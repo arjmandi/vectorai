@@ -1,0 +1,19 @@
+# Can repeated questions teach the reader a book's recurring subjects?
+
+**16 December 2026 in Berlin.** [The missing sources](evidence/SCATTER.md) · [Earlier topic inference](CONNECTIONS.md) · [Data and attribution](ROLES-SOURCES.md)
+
+## A scientific hypothesis
+
+On a novel, questions that appear unrelated can concern a common person, object or place. A single answer can need several passages with little lexical resemblance except for that shared subject. Suppose a reader learns which subjects interest its users from earlier **unlabeled** questions. Will this help predict the next necessary passages? Can it do so without retaining the earlier questions or rereading the book?
+
+This test uses a deliberate prior about the research collection. [Gupta et al., §3](https://aclanthology.org/2025.emnlp-main.1328.pdf#page=3) describe a small set of recurring anchor terms and the addition of linked paragraphs. We examined the released keyword column and support pattern on **the 16 training editions only** for this study. Each of the 428 inspected four-source training questions had the indicated first term as a case-insensitive substring in all four supplied paragraphs, after normalizing apostrophes and spaces. This can produce coincidences within unrelated words. An example in training involves a short name matching part of the word for a writing material. More generally, repeated subjects in machine-written questions need not resemble those in queries posed by real readers.
+
+The [previous connection study](CONNECTIONS.md) predicted content terms common to several marked passages, from the current question and its book. The new comparison will use **training** first-term labels to teach a predictor which recurring subject is involved. It will compare independently processing each question, remembering past predictions in a running mean, and a probabilistic filter over sets of plausible subjects. A strong result would be a task-specific improvement in selecting evidence. It could not establish a general compression or reasoning result on its own.
+
+## Create inputs without answers
+
+Fit a fresh copy of the 210-tree [first-stage scorer](ROLES-FIT.md) on twelve of the sixteen training editions, holding out each edition group by index modulo four. Apply each copy to every question in its four omitted books. Reuse the fixed 512 static nominees, earlier training word features, initial sampling weights, winner-trained student and tokenization. The student distillation saw training books and questions without reference passage labels. The first-stage fits use evidence labels only in the other training books. Record numerical output hashes, charges, width and book grouping.
+
+Retain the original val and test first-stage scores. Test books have been used for earlier studies. No new method may use the evaluation keywords, answers, actual number of hops, true context window, paragraph numbers from the annotated source, other questions' answer histories or the benchmark's paragraph-exclusion and minimum length rules to select a result. The basic benchmark still supplies the requested title. The only history for the online setting will be computed before each question, reset per book, with no future questions. The first question must be processed from the book alone. Keep first-stage candidates and chargeable reviews matched between all the subject-based alternatives.
+
+Before fitting first-term predictors, define a vocabulary derived solely from raw source text, the training task, unknown-subject handling and what could actually be kept between requests. Before seeing any new test grades state the comparisons, operating points and feasibility criteria. Preserve a completely independent single-question comparison. This distinguishes the value of the representations from the advantage of knowing which topics users ask about.

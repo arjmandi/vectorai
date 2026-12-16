@@ -3272,6 +3272,9 @@ python -m experiments.stream_clock long
 shasum -a256 results/stream_long_{hardware.csv,index.csv,live.csv,responses.npz} > STREAM-HELD.sha256
 shasum -a256 -c STREAM-HELD.sha256
 python -m experiments.stream_report long
+shasum -a256 results/stream_long_{totals,pairs,quality}.csv > STREAM-RESULTS.sha256
+python -m experiments.stream_sensitivity
+shasum -a256 experiments/stream_sensitivity.py results/stream_long_sensitivity.csv > STREAM-WORKS.sha256
 ```
 
 The first program chooses the fastest full and adaptive variants on the four familiar titles. Check the names before making comparisons. The live program requires the original frozen pair. For replay on a computer that selects a different pair, keep the original `stream_pick.csv` and save the local selection separately. The six-question pilot is a software check. Its reporter evaluates the earlier batched reader to compare order but times none of that work. The second pass reverses both the question order and the order of methods for every question. Keep the machine free of long training jobs for the final measurement. Each individual fresh query includes the question encoder or the table as specified, the new type lookup and the native search. The trained control in the quality table uses the earlier saved ranks. It has no time in this comparison.
@@ -3496,6 +3499,146 @@ shasum -a256 results/argument_{outcomes,pairs}.csv >ARGUMENT-RESULTS.sha256
 ```
 
 The new encode step starts with a fresh destination below `tmp/argument`. An interrupted read can be resumed with unchanged inputs. Every 64 requests it saves a numerical trace privately. The dataset checks use source identifiers and duplicate bodies to define exclusions and grouped uncertainty before scoring. The last program alone combines those judgments with the captured addresses.
+
+## DU. Distinguish missing sources from repeated matches
+
+Use the main Python 3.13 environment and the same book inputs, independent question and document encodings, student checkpoints, static word models and source maps as CH, DP and the [book vector study](VERTICES-MENU.md). Work in a separate reproduction tree. The following commands regenerate measurement and output manifests in that tree. For a test with the supplied numerical fits skip the fit and preserve `ROLES-TREES.sha256` with its original files. The [data credits](ROLES-SOURCES.md) describe independent inputs.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+python -m pytest -q tests/test_role*.py tests/test_wordpiece.py
+shasum -a256 -c ROLES{,-FIT,-FEATURES,-LEARN,-PRIOR-CODE,-SCORE,-MENU,-DECODER,-DISPLAY,-GRADE}.sha256
+python -m experiments.role_samples
+shasum -a256 results/role_train{,_features}.csv >ROLES-SAMPLES.sha256
+python -m experiments.role_prior
+shasum -a256 results/role_prior.csv >ROLES-PRIOR.sha256
+python -m experiments.role_fit
+shasum -a256 results/role_fit.csv output/roles/*.cbm >ROLES-TREES.sha256
+python -m experiments.role_score val
+shasum -a256 results/role_val_{records,features}.csv >ROLES-VAL.sha256
+python -m experiments.role_select
+shasum -a256 results/role_{loss,laws,prices,choices}.csv >ROLES-CHOICES.sha256
+python -m experiments.role_score test
+shasum -a256 results/role_test_{records,features}.csv >ROLES-TEST.sha256
+python -m experiments.role_orders
+shasum -a256 results/role_orders.csv >ROLES-ORDERS.sha256
+python -m experiments.role_eval
+shasum -a256 results/role_test_{loss,math,outcomes,works,paired,anchors,upper,possible}.csv >ROLES-RESULTS.sha256
+```
+
+The 26 final order files in `tmp/roles` are local numerical readings. Each contains one list of purchases for the independent single view, another for the four nested views and one for the two fixed ranks. Check their hashes before joining with the location map. The last program also reads the earlier [live SWIFT results](results/swift_live_test_books.csv). Keep the original file and verified manifest when comparing to that original run. The [explanation](evidence/ROLES.md) covers the different eligibility rules for prediction and delivery.
+
+## DV. Decide whether to transmit the new information
+
+Complete DU first. The live numerical acquisition uses the [same adapted pair scorer](RACE-REVIEW.md) from the race experiment. The [source inventory](INFLUENCE-SOURCES.md) and [input checks](experiments/influence_read.py) fix its exact identity. GPU and CPU versions can give different scores, especially at near ties. To train a fresh adapter independently, record its new hash in a separate tree and report the changed input. The supplied final numerical score correctors are independent of the private question-level arrays. The four development folds must be regenerated to repeat the parameter selection.
+
+```sh
+python -m pytest -q tests/test_influence*.py
+shasum -a256 -c INFLUENCE{,-READ,-FIT,-FEATURES,-LEARN,-SELECTION,-FINAL,-GRADE}.sha256
+python -m experiments.influence_read smoke
+python -m experiments.influence_read val
+shasum -a256 results/influence_val_read.csv >INFLUENCE-VAL.sha256
+python -m experiments.influence_read test
+shasum -a256 results/influence_test_read.csv >INFLUENCE-TEST.sha256
+python -m experiments.influence_panel
+shasum -a256 results/influence_val_features.csv >INFLUENCE-SAMPLES.sha256
+python -m experiments.influence_fit
+shasum -a256 results/influence_{models,reference}.csv output/influence/*.{cbm,npz} >INFLUENCE-MODELS.sha256
+python -m experiments.influence_select
+shasum -a256 results/influence_{menu,selected}.csv >INFLUENCE-CHOICES.sha256
+python -m experiments.influence_test
+shasum -a256 results/influence_decisions.csv >INFLUENCE-ORDERS.sha256
+python -m experiments.influence_eval
+shasum -a256 results/influence_test_{outcomes,work,forecasts,paired,changes}.csv >INFLUENCE-RESULTS.sha256
+```
+
+The acquisition code uses no evidence outcomes. A prefix is copied into separate storage before it reaches any update rule. On every book the full 512-dimensional solve is checked against the narrow solve for one request at each price. The independent single-view grade, nested grade, paired contrasts and feasible successes are computed only after sealing every new decision file. The grading program independently reproduces the first-stage control.
+
+## DW. Separate influence on the reading order from the 512 paid observations
+
+Complete DU and DV, keeping the first 96 observations and their exact address permutations. Read [the acquisition plan](SCATTER.md) and [the operating points](SCATTER-FIT.md). Each new observation uses the same on-device model as DV. Expect **1,124,032** distinct new pair evaluations, plus smoke and audit samples. Verify the forecasts and test decisions in this order.
+
+```sh
+python -m pytest -q tests/test_scatter*.py
+shasum -a256 -c SCATTER{,-READ,-FIT,-LEARN,-POLICY,-SELECT,-FINAL,-GRADE}.sha256
+python -m experiments.scatter_read smoke
+python -m experiments.scatter_read val
+shasum -a256 results/scatter_val_read.csv >SCATTER-VAL.sha256
+python -m experiments.scatter_read test
+shasum -a256 results/scatter_test_read.csv >SCATTER-TEST.sha256
+python -m experiments.scatter_fit
+shasum -a256 results/scatter_models.csv output/scatter/*.{npz,cbm} >SCATTER-MODELS.sha256
+python -m experiments.scatter_select
+shasum -a256 results/scatter_{grid,interpret,prices,selected}.csv >SCATTER-CHOICES.sha256
+python -m experiments.scatter_test
+shasum -a256 results/scatter_{decisions,audit,precision,calibration}.csv >SCATTER-ORDERS.sha256
+python -m experiments.scatter_grade
+shasum -a256 results/scatter_test_{bills,forecasts,outcomes,work,envelope,paired,changes}.csv >SCATTER-RESULTS.sha256
+```
+
+The comparison uses paid masks for each group of at most 32 consecutive requests. The second round of the numerical audit conditions on the shared initial event and the actual purchases of the first round. The reference comparator sees the entire list only at its full operating point. The result files contain aggregates. The per-candidate response tables remain local. See the [outcomes and operating limits](evidence/SCATTER.md).
+
+## DX. Ask whether previous questions help find the next subject
+
+Start with the model environment and the complete local training, development and test arrays from DU and DV. Keep the 44 book files, 16 sample tables used to train the first-stage model, all eight development correction panels and the sealed local decisions for 20 final editions. The common sample has a [documented qualification](SUBJECTS-SAMPLE.md). The forecast for each question may use its own features and the in-memory state before that question. A history always starts empty on the next book.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_subjects*.py
+shasum -a256 -c SUBJECTS{,-PRIOR,-FIT,-SAMPLE,-LEARN,-HISTORY,-OBSERVE,-SELECTION,-FINAL,-GRADE,-ORACLE,-BOUND}.sha256
+python -m experiments.subjects_prior
+shasum -a256 results/subjects_{prior,inputs}.csv >SUBJECTS-INPUTS.sha256
+python -m experiments.subjects_fit
+shasum -a256 results/subjects_{training,models}.csv output/subjects/*.cbm >SUBJECTS-MODELS.sha256
+python -m experiments.subjects_read val
+shasum -a256 results/subjects_val_read.csv >SUBJECTS-VAL.sha256
+python -m experiments.subjects_read test
+shasum -a256 results/subjects_test_read.csv >SUBJECTS-TEST.sha256
+python -m experiments.subjects_select
+shasum -a256 results/subjects_{val_filter,menu,selected}.csv >SUBJECTS-CHOICES.sha256
+python -m experiments.subjects_test
+shasum -a256 results/subjects_{decisions,test_filter}.csv >SUBJECTS-ORDERS.sha256
+python -m experiments.subjects_grade
+shasum -a256 results/subjects_test_{outcomes,work,changes,paired,terms}.csv >SUBJECTS-RESULTS.sha256
+python -m experiments.subjects_oracle
+shasum -a256 results/subjects_oracle.csv >SUBJECTS-LIMIT.sha256
+```
+
+The last command involving Python is an answer-key diagnostic. Its comparisons intentionally see information no production reader can obtain. In its bound rows the word and item values use −1 for quantities not measured. See [the oracle definition](SUBJECTS-ORACLE.md) and [the resulting limits](evidence/SUBJECTS.md). Numerical histories, dictionary entries and individual rankings stay in local scratch space. The three released trees accept only derived numerical features.
+
+## DY. Integrate every price on the same field
+
+[Problem](STRIPS.md) · [Frozen cases](STRIPS-CLOCK.md) · [Outcomes](evidence/STRIPS.md)
+
+Complete DW for the 20 actual requests. The synthetic and rational tests need no book text. Use one numerical thread throughout. The large random case runs again in an isolated child process for each method. Its peak RSS includes the interpreter. One pass above 8,192 is a scale probe. The warm-up sizes and construction of fixed nodes are outside the timed interval.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -a256 -c STRIPS{,-CLOCK,-EXACT,-NATIVE,-MEASURE}.sha256
+python -m pytest -q tests/test_strips*.py
+python -m experiments.strips_clock pilot
+python -m experiments.strips_clock test
+shasum -a256 results/strips_{scale,memory,books,boundary,resolution,hardware}.csv >STRIPS-RESULTS.sha256
+```
+
+## DZ. Control the sum of absolute errors
+
+[Question](SHORE.md) · [Schedule](SHORE-PLAN.md) · [Results](evidence/SHORE.md)
+
+Use the main interpreter with mpmath 1.3.0. The scalar program evaluates a closed-form derivative. The independent Gaussian check polishes roots at 75 decimal places and uses an analytic bound on omitted terms. The published estimate column implements the bound on the same polynomial. The optional upper sizes in that table do not allocate arrays proportional to the nominal number of candidates. For the full vector program complete DW as in DY.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -a256 -c SHORE-PLAN.sha256 SHORE-CODE.sha256
+python -m pytest -q tests/test_shore.py
+python -m experiments.shore_scalar pilot
+python -m experiments.shore_vectors pilot
+python -m experiments.shore_scalar test
+shasum -a256 results/shore_{grid,scalar}.csv >SHORE-ANALYTIC.sha256
+python -m experiments.shore_vectors test
+shasum -a256 results/shore_{vectors,books}.csv >SHORE-RESULTS.sha256
+```
 
 ## What counts as a replication?
 

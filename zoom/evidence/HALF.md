@@ -37,3 +37,21 @@ The sixth primary contrast, correct answer or refusal against full sets, was **�
 ## Costs
 
 The full and reduced models use twelve and six blocks on the same tokens. The reduced model retains 10,845,698 trainable and 11,720,448 frozen parameters. The shared input table remains. Across folds, producing both sets of teacher targets took 4,271 seconds and stored 258.88 MB. Teaching the set version took another 13,812 seconds of training across ten folds. These are elapsed times summed across independent, sometimes concurrent CPU runs. They exclude fitting the original teachers. Inference uses only one fitted model per request. A [separate timing](../experiments/half_clock.py) charges for tokenization, loading, deciding, decoding and returning addresses. A factor of two in token layers is not a twofold reduction in total service time.
+
+## Time to answer a different question on every call
+
+[Totals and uncertainty](../results/half_test_times.csv) · [Checks of both orders](../results/half_test_details.csv) · [Block times](../results/half_test_service.csv)
+
+We ran the same 10,000 distinct first-fold requests in two passes, reversing the seven readers on the second pass. This is a separate subset of the overall study. It includes 5,407 positive questions and 4,593 negatives. Starting with local files, we paid to load each model, process requests in groups up to 512 on two CPU threads, find the spans, extract the text and serialize the replies. Across all **140,000 replies**, the actual words and character offsets matched their saved predictions, as did the counts of layers used.
+
+| Reader | Total seconds | F1 | Correct answer or refusal | Replies changed from full sets |
+|---|---:|---:|---:|---:|
+| Full sets | 52.22 | 69.83 | 76.35% | 0 |
+| Full endpoints | 51.97 | 69.37 | 76.03% | 894 |
+| Adaptive half | 29.07 | 64.97 | 73.11% | 1,610 |
+| Taught endpoints | 26.75 | 61.82 | 70.69% | 2,245 |
+| Taught sets | 26.70 | 60.65 | 67.13% | 2,500 |
+| Plain endpoints | 26.68 | 59.79 | 70.34% | 2,535 |
+| Plain sets | 26.72 | 56.95 | 65.55% | 2,812 |
+
+The **51.97-second** full endpoint reader was the cheapest to stay within one point of both full scores. Its time divided by the taught set time was 1.95× [1.94, 1.96] on the paired block resampling. The taught set reader used exactly half the token layers yet failed both quality checks. The adaptive route spent almost the same number of useful token layers and had to make extra decisions and process more padding. For 2.37 seconds more across all 10,000 calls it recovered 4.32 F1 points. Even that left a deficit of 4.86 points to full sets. The much smaller adaptive advantage in the ten-fold table above is a warning against generalizing from the first fold.

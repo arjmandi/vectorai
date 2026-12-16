@@ -108,3 +108,19 @@ We integrated the equation of the selected 128-entry field on every token query 
 Solver error compares to the exact calculation on the compact coefficients. Source error compares to the full book's original attention. At ordinary strength eight steps happened to offset a little model error. By 32 steps the solver almost disappeared as a source of error. Increasing the grid all the way to 256 added no meaningful accuracy against the source.
 
 **Adaptation had a price.** A bound on probability error let the solver stop at different resolutions for different queries. For a total variation tolerance of 0.001 it stopped at 8.17 steps on average for ordinary queries and 13.63 for doubled queries. The largest observed discrepancy was below 0.00075 in each case, with no fallbacks. Generating every attempted grid took 5.98 and 8.82 repeated squarings per row respectively. A fixed 16-step calculation needed four, and its upper bound stayed below 0.001 on both panels. The extra control was useful for certifying the decision. It did not save arithmetic against this good fixed choice.
+
+## What did a second read cost?
+
+We supplied 10,000 distinct **token query vectors** from each book to each of 40 readers. These queries come from the novels themselves. They differ from the 847 tokens of the 72 questions above. All 12 heads produce a fresh output. No passage retrieval, natural-language question encoding or answer generation is included. This is a timing comparison for one operation, starting with original key and value arrays available.
+
+| Representation | *Alice* ready | *Oz* ready | *Alice* with fit | *Oz* with fit | Error on *Alice* | Error on *Oz* |
+|---|---:|---:|---:|---:|---:|---:|
+| Original projection arrays | 6.238 s | 8.605 s | 6.26 s | 8.62 s | 0 | 0 |
+| Direct fit, 128 | 0.0317 s | 0.0332 s | 49.61 s | 60.90 s | 7.42% | 6.58% |
+| Derivative fit, 128 | 0.0316 s | 0.0316 s | 49.61 s | 60.90 s | **6.97%** | **6.27%** |
+| Same coefficients, 32 numerical steps | 0.0451 s | 0.0451 s | 49.62 s | 60.91 s | 6.97% | 6.27% |
+| Derivative fit, 512 | 0.0966 s | 0.0961 s | 127.91 s | 162.74 s | 4.85% | 4.11% |
+
+Once prepared, the 128-entry derivative reader evaluated the 10,000 positions **197×** as fast as the original arrays for *Alice* and **272×** for *Oz*. Direct fits had nearly the same speed. Both use a small attention calculation. The independently timed 32-step solver added about 43% to the derivative reader's batched time. For one position at a time the corresponding median was 97.7 versus 24.3 microseconds on *Alice* and 95.3 versus 25.4 on *Oz*.
+
+**Would writing the book have paid for itself?** Charging each compact reader the entire recorded capacity search, including discarded fits, favors the original at 10,000 positions. Linear extrapolation from batched rates predicts a crossover at **79,855** positions for *Alice* and **70,972** for *Oz* for the 128-entry derivative reader. At 512 the thresholds rise to 208,096 and 191,122. Model selection was measured separately under other load. A single chosen fit could cost less. The [full run](../results/tangent_clock.csv) used one numerical thread and blocks of 256. [Short batches](../results/tangent_blocks.csv) used seven rotations. These are operation counts for deciding whether to reuse the book, with no evidence of equal answer quality from the compressed coefficients alone. [Measurement plan](../TANGENTS-READ.md)

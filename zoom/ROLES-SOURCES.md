@@ -1,0 +1,14 @@
+# Attribution and scope of the ranking models
+
+[Study](ROLES.md) · [Feature design](ROLES-FIT.md) · [Training programs](experiments/role_fit.py)
+
+The new CatBoost files under `output/roles` are numerical prediction rules. Training used labels from the 16 earlier edition groups and numerical features of candidate addresses. Trees split on real-valued inputs such as a match score, the difference between two matches, or the dispersion of supporting positions. Inputs have numeric indices. The distributed fits do not include the dataset, candidate text, source quotations, token sequences, per-request records, vocabulary tables or third-party encoder checkpoints. They carry model-specific thresholds and leaf values. They have not been tested for formal privacy guarantees.
+
+## Sources
+
+* Abhay Gupta, Kevin Zhu, Vasu Sharma, Sean O’Brien and Michael Lu, [NovelHopQA, EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1328/). We use the [dataset release](https://huggingface.co/datasets/abhaygupta1266/novelhopqa/tree/c642bf8ab04edcc23441b179799a0984a8a49eee) for questions and supporting locations. Its pinned card does not identify a data license. We make **no grant of rights to the data**. See the [authors' project](https://novelhopqa.github.io/) and [input inventory](experiments/hop_sources.json) before obtaining the data independently.
+* Project Gutenberg supplied the [specific editions](experiments/volume_sources.json) used in this research. We matched supplied paragraph labels to independently parsed editions. See the [Project Gutenberg license](https://www.gutenberg.org/policy/license.html) and the notice for each edition.
+* Answer.AI's [answerai-colbert-small-v1](https://huggingface.co/answerdotai/answerai-colbert-small-v1/tree/934fa8bb4ce2284f4c2baa232d81aca4d076fa5e) model card identifies Apache 2.0. It supplies the original comparison and training signals for the [two student models](evidence/TWINS.md). Their auxiliary question bank uses [SQuAD 1.1](https://rajpurkar.github.io/SQuAD-explorer/) training data and procedure-generated examples. Those inputs stay separate from these trees.
+* The position-aware retrieval features use [RikkaBotan's stable static embedding v2](https://huggingface.co/RikkaBotan/stable-static-embedding-fast-retrieval-mrl-en-v2/tree/928b418b2741b7f7b1b557a53845ac88ad5054c4) and [MinishLab Shimmer](https://huggingface.co/minishlab/shimmer/tree/5340bba846fb05cd1f1b8f027f2659f5fdbf2f06). Their pinned model cards identify Apache 2.0 and MIT respectively. The [file inventory](experiments/dictionary_files.json) identifies the exact versions.
+
+These facts describe the provenance of the fitted scores. Reproduction requires independent access to the underlying inputs. Consult each linked release for its own terms. The experimental scores concern recovering marked locations in familiar English-language works. The trees are unvalidated for other tasks.

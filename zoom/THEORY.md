@@ -7270,3 +7270,656 @@ $$
 If all such bounds are at most $E$, a true lead greater than $2E$ guarantees the same winner. The refined value of the winning word lies between the true maximum and that maximum minus $2E$, since the rounded winner beat the rounded true winner. For the unweighted average over directions one may average these one-sided errors. Gaps are sufficient conditions. A failure to clear a bound does not imply a changed answer. Additional error terms would be needed to certify an actual implementation's normalization and accumulation.
 
 For each reference address in a top list record whether it occurs in the packed full list and in the adaptive list. The four counts are common entries $c$, remaining misses $m$, dropped entries $d$ and rescued entries $r$. The change in overlap due to adaptive selection is exactly $(r-d)/K$ and $c+m+d+r=K$. Even elimination can improve agreement with an external authority when the packed full method has errors. Overlap with the packed authority alone cannot reveal this effect.
+
+## 439. Distinct addresses and a differential equation for competing explanations
+
+A passage can respond to several parts of a question. Suppose we want a law on sets of **distinct** source addresses, where each contributing address plays one of four distinct roles. Let $e_1,\ldots,e_4$ be commuting variables, $e_r^2=0$, with no further relations. A basis is $e_M=\prod_{r\in M}e_r$ for the 16 subsets of roles, with $e_\emptyset=1$. For a nonnegative matrix $W$ define $A_i=\sum_r W_{ir}e_r$. A source can occupy at most one role and a role can receive at most one source. These conditions follow respectively from the linear factor and from the multiplication rule in
+
+$$
+ P_S(t)=\prod_{i\in S}(1+tA_i).
+$$
+
+All positive degrees above four vanish. Each factor has inverse $\sum_{j=0}^4(-t A_i)^j$. Differentiation therefore gives the initial value problem
+
+$$
+ P_S'(t)=\left(\sum_{j=1}^4(-t)^{j-1}\sum_{i\in S}A_i^j\right)P_S(t),\qquad P_S(0)=1.
+$$
+
+Every degree depends only on lower degrees. Recursively integrating gives a unique global solution. In the coefficient of $e_M$ only the power $t^{|M|}$ appears. The state at one is enough to reconstruct the entire path for this fixed set. This statement concerns the distribution over role subsets. It gives no way to recover the names, identities or sentences of the sources from those 16 entries alone.
+
+## 440. Storing a field and evaluating its solution
+
+For $M\ne\emptyset$ set $m=|M|$ and
+
+$$
+ C_M=(-1)^{m-1}(m-1)!\sum_{i\in S}\prod_{r\in M}W_{ir}.
+$$
+
+Indeed $A_i^m$ contains $m!$ copies of the product on each size-$m$ subset. The field multiplying $P$ has coefficient $mC_M t^{m-1}$. Substituting $P_S(t)=\sum_M p_M t^{|M|} e_M$ gives the triangular solution
+
+$$
+ p_\emptyset=1,\qquad
+ p_M=\frac1{|M|}\sum_{\emptyset\ne J\subseteq M}|J|C_J p_{M\setminus J}.
+$$
+
+The 15 field coefficients add across disjoint groups of addresses. In floating point the alternating signs may destroy relative accuracy. A second solution adds an address $i$ to the product by $p_M\leftarrow p_M+\sum_{r\in M}W_{ir}p_{M\setminus\{r\}}$, updating larger masks first. All operations here are nonnegative. It costs $R2^{R-1}$ products per address for $R$ roles. At $R=4$ this is 32. The exponential dependence on $R$ limits the approach for long explanations. [Independent expansion](src/role_math.py) and [the incremental solver](native/role_policy.cpp) use different arithmetic paths. A discrepancy in their last digits is not evidence that a discrete text has changed.
+
+## 441. From one set of coefficients to each request's conditional likelihood
+
+Let $Z_k(S)=\sum_{|M|=k}p_M(S)$. Grouping terms by the set of occupied addresses gives
+
+$$
+ Z_k(S)=\sum_{\substack{G\subseteq S\\ |G|=k}}\ 
+ \sum_{\phi:G\hookrightarrow\{1,\ldots,4\}}
+ \prod_{i\in G} W_{i,\phi(i)}.
+$$
+
+For the proposed addresses $U$ and $Z_k(U)>0$ this defines a distribution on $k$ distinct visible contributors, with probability $Z_k(G)/Z_k(U)$ of exactly $G$ given its size. At size zero the only set is empty. At size one the row normalization in [the plan](ROLES-MENU.md) cancels any role preference. If $W_{ir}=a_i$ is independent of $r$, then $Z_k(S)=(4)_k\sum_{|G|=k,G\subseteq S}\prod_{i\in G}a_i$ where $(4)_k=4!/(4-k)!$. Thus the exchangeable control already models distinct source identities. A common permutation of role labels leaves every likelihood unchanged. Rotating different rows independently generally changes likelihoods for $k\ge2$.
+
+## 442. Gradients are inclusion probabilities
+
+Multiply each row of $W$ by $\exp(\eta_i)$. A term on $G$ acquires factor $\exp(\sum_{i\in G}\eta_i)$. At fixed $k$ the first derivative of $\log Z_k(U)$ with respect to $\eta_i$ equals $m_{ik}=\Pr(i\in G\mid k)$. A second derivative with respect to $\eta_j$ equals the covariance of the two inclusion indicators. This follows by differentiating the finite sum and its normalizer. In particular $\sum_i m_{ik}=k$. It also follows that $m_{ik}=1-Z_k(U\setminus\{i\})/Z_k(U)$. Direct subtraction can lose the inclusion probability of an unlikely address.
+
+An alternative stores the successive positive states. For an objective linear in the final $p_M$, propagate its derivatives $d_M$ backwards. At insertion of row $i$, the derivative with respect to $\eta_i$ is $\sum_{M,r\in M}d_M W_{ir}p^{\rm old}_{M\setminus\{r\}}$. The old adjoint on mask $J$ is $d_J+\sum_{r\notin J}d_{J\cup\{r\}} W_{ir}$. Terminal weights $b_{|M|}/Z_{|M|}(U)$, held fixed in this pass for positive degrees, give all $\sum_k b_k m_{ik}$ in a single sweep. No evidence labels are required by the solver at read time.
+
+## 443. Completion, coverage and complementarity
+
+Let $\pi_{hk}$ be a fixed probability distribution on $1\le h\le4$ and $0\le k\le h$. First draw the number of sources needed and the number available. Then draw the $k$ visible contributors using §441. Each of the $h-k$ missing contributors is by definition outside the proposed set. For display $S\subseteq U$, expected completion and expected fractional coverage are
+
+$$
+ C(S)=\sum_{h=1}^4\pi_{hh}\frac{Z_h(S)}{Z_h(U)},\qquad
+ L(S)=\sum_{i\in S}l_i,\qquad
+ l_i=\sum_{h,k}\frac{\pi_{hk}}h m_{ik}.
+$$
+
+The first expression sums over cases in which all sources are visible and in $S$. The second is linearity of expectation over inclusion indicators. When $i\notin S$ the gain in $C+\tfrac12L$ from adding $i$ is exactly
+
+$$
+ \tfrac12 l_i+\sum_r W_{ir}
+ \sum_{M:r\notin M}p_M(S)\frac{\pi_{jj}}{Z_j(U)},\qquad j=|M|+1
+$$
+
+with $j$ determined inside the sum. This follows from the one-address update in §440. Four numbers shared across every remaining candidate suffice for the changing part of the score. All coefficients are nonnegative and all $p_M$ increase weakly with set inclusion. Hence this objective is monotone and **supermodular**. A greedy purchase need not maximize it. For example, suppose a pair $\{a,b\}$ is required with probability $0.7$ and the single address $c$ with probability $0.3$. With two equal-cost places the first gains are $0.175,0.175,0.45$. Greedy gets $0.625$ while the pair gets $1.05$. This last example concerns general set laws and illustrates why a guarantee needs more than supermodularity.
+
+## 444. A check on the most an optimizer could add
+
+For each possible complete set split the reward equally over the members. Define $s_i=\sum_h(\pi_{hh}/h)m_{ih}$. For a particular set of $h$ addresses the fraction in $S$ always dominates the indicator that all are in $S$. Taking expectations proves
+
+$$
+ C(S)+\tfrac12L(S)\le \sum_{i\in S}(s_i+\tfrac12 l_i).
+$$
+
+Relax each indivisible paragraph to any fraction between zero and one with proportional charge. Taking decreasing value per word, including the fraction at the boundary, maximizes the right side under that relaxation. Otherwise exchanging an equal positive charge from a lower ratio to a higher ratio improves the value. The gap between this bound and an attained value bounds the improvement available from changing the optimizer **under the fitted model only**. Estimated completion can itself be badly calibrated.
+
+## 445. What a perfect selection from the same proposals could reveal
+
+Let $B_i$ mark every gold source that an address can satisfy. Give each mask a minimum cost, initialized to zero on the empty mask and infinity elsewhere. For each address $i$ and old mask $J$ relax the cost of $J\cup B_i$ with the old cost of $J$ plus the charge of $i$. Use a snapshot before that address. Induction over included addresses proves the minimum charge of every attainable mask, including cases with multiple possible locations or one paragraph covering multiple targets. The largest number of covered bits at cost at most the cap is an oracle upper bound on the actual task. A separate optimum for each cap need not be nested. Using this oracle at read time would disclose the answer. It is an evaluation diagnostic in [the grading code](src/role_eval.py).
+
+## 446. How far can a paid signal travel?
+
+For nonnegative address-to-word weights $A$ let $d,e$ be the row and column sums. Remove isolated vertices from the calculation and restore zero rows and columns afterward. Define $B_{ij}=A_{ij}/\sqrt{d_i e_j}$. Weighted Cauchy–Schwarz gives
+
+$$
+ \|Bx\|_2^2
+ =\sum_i\frac1{d_i}\left(\sum_j A_{ij}x_j/\sqrt{e_j}\right)^2
+ \le \sum_{ij}A_{ij}x_j^2/e_j=\|x\|_2^2.
+$$
+
+Consequently $P=BB^\top$ is symmetric positive semidefinite with eigenvalues in $[0,1]$. For any matrix of observations $H$ and $0\le\alpha<1$, consider
+
+$$
+ F'(t)=-(I-\alpha P)F(t)+(1-\alpha)PH,\qquad F(0)=0.
+$$
+
+This is descending the quadratic potential $\tfrac12\langle F,(I-\alpha P)F\rangle-(1-\alpha)\langle F,PH\rangle$ under the Frobenius inner product. The unique equilibrium is $KH$ for $K=(1-\alpha)(I-\alpha P)^{-1}P$. In each eigendirection the error decays at rate $1-\alpha\lambda$. The operator norm of $K$ is at most one by its eigenvalues. Hence $\|F(t)-KH\|_F\le e^{-(1-\alpha)t}\|H\|_F$. The solution before deleting the diagonal is a true potential flow. This is a property of the score propagation and makes no claim about the final nonlinear prediction.
+
+## 447. A short exact solve and a finite expansion
+
+By induction $P^{j+1}=B(B^\top B)^jB^\top$. Expand the resolvent and regroup absolutely convergent terms to get
+
+$$
+ K=(1-\alpha)\sum_{j=0}^\infty \alpha^j P^{j+1}
+  =(1-\alpha)B(I-\alpha B^\top B)^{-1}B^\top .
+$$
+
+At zero damping only direct connections remain. Keeping terms $0$ through $m-1$ incurs operator error at most $\alpha^m$. At positive damping there is no need to evaluate the series in this experiment. Solve with at most 48 rows on the word side. The condition number is bounded by $1/(1-\alpha)$, or $6.67$ to two decimals at 0.85. With $n$ addresses, $r$ active word types and $c$ channels, forming both narrow factors and applying the result costs $O(nr^2+r^3+nrc)$ operations and $O(nr+r^2+nc)$ space. A full reference solves the system of $n$ rows instead. A narrower solve need not be faster than a one-step operation that omits the inverse.
+
+## 448. Did a passage send itself a message?
+
+Let $L=(1-\alpha)B(I-\alpha B^\top B)^{-1}$. The diagonal at address $i$ is $L_{i:}B_{i:}^\top$. Return the matrix
+
+$$
+ T=L(B^\top H)-\operatorname{diag}\big((L_{i:}B_{i:}^\top)_i\big)H.
+$$
+
+Then $T_{i:}=\sum_{j\ne i}K_{ij}H_{j:}$. If the incidence and purchased set do not depend on reply values and each $H_{j:}$ is a function only of its own reply and precomputed information, the derivative of $T_{i:}$ with respect to the reply at $i$ is zero. This removes even the paths that leave $i$ and return later. Any locally applied function of this row and the cheap information shares this invariance. The complete model may also use its own local score and request-wide summaries in **separate** channels. The deliberately broken comparator relocates the observations, so the zero diagonal there concerns the reassigned sender and does not imply invariance to the original reply.
+
+The exact off-diagonal entries are nonnegative by the series. In the [implementation](src/influence.py) we reject a negative transmitted value below $-10^{-10}$ for nonnegative seeds and replace smaller roundoff excursions by zero before computing ratios. Subtracting the diagonal from a finite series and from its limiting kernel increases the operator discrepancy to at most twice the original bound by the triangle inequality. This controls numerical accuracy, not the relevance of a graph edge to a question in a novel.
+
+## 449. A word budget makes the value of a display an expected maximum
+
+At a given question let the conditional expected reward for finishing paragraph $i$ be $v_i\ge0$, with positive reading length $w_i$. Assume additive rewards, no mutual exclusions or prerequisites and an independent patience with survival $e^{-x/\tau}$ for $x$ words. Write $D_i=e^{-w_i/\tau}$ and $q_i=1-D_i$. For order $\sigma$ the expected reward is
+
+$$
+ \sum_{r=1}^n v_{\sigma_r}D_{\sigma_r}\prod_{\ell<r}D_{\sigma_\ell}.
+$$
+
+Swap adjacent items $i,j$. Given arrival, the advantage of $i$ first is $v_iD_iq_j-v_jD_jq_i$. Later terms are unchanged. Repeated exchanges give the descending order of $x_i=v_iD_i/q_i=v_i/(\exp(w_i/\tau)-1)$, consistent with the earlier ranking in §156 under different assumptions on the objective. Equalities are harmless. This is the order for the exponential objective. A reader with an exact number of words, a 32-site ceiling or an all-or-nothing target needs a separate evaluation.
+
+Draw independent indicators $K_i$ with success probabilities $q_i$. The optimum equals
+
+$$
+ V(v)=\mathbb E\max_i K_i x_i
+ =\int_0^\infty\left[1-\prod_i (1-q_i\mathbf1\{x_i>h\})\right]\,dh.
+$$
+
+Indeed the first retained site in the optimal order wins the maximum. Its probability is $q_i$ times the preceding product of discounts. Multiplication by $x_i$ gives precisely its original contribution. The second identity integrates a survival probability. The Bernoulli construction computes the **mean** of the reader's reward. The imaginary retained set does not model which words a person has read.
+
+## 450. Prices of independent observations with different costs
+
+Condition on all initial observations. For each optional site model the density after paying as a nonnegative finite random variable $X_i$ with mean $x_i$. Assume independence under this forecast, with a value known after revelation. A site bought with probability $t_i$ contributes its realized value, otherwise its prior. Freeze sites already observed to point masses. Define $A_i(h)=\Pr(X_i>h)$, $B_i(h)=\mathbf1\{x_i>h\}$. By §449 the expected optimal display after decisions has value
+$$
+ U(t_1,\ldots,t_n)=\int_0^\infty(1-\prod_i f_i(t_i,h))\,dh,\qquad
+ f_i=1-q_i[B_i+t_i(A_i-B_i)].
+$$
+
+One field for paying for observations is the gradient of $U$. At common depth $t$ the solution of the initial-value problem
+$$
+ \dot\Phi_i(t)=g_i(t)=\int_0^\infty q_i(A_i-B_i)\prod_{j\ne i} f_j(t,h)\,dh,\qquad
+ \Phi_i(0)=0
+$$
+has $\sum_i\Phi_i(1)=U(\mathbf1)-U(\mathbf0)$. Finite support makes the integral a finite sum of polynomials. As in §222, integrating the derivative on the diagonal assigns a site's expected marginal value in a random order of reviews. This is an application of [Owen's multilinear extension](https://doi.org/10.1287/mnsc.18.5.64). The density in this derivation uses the posterior probability itself. The actual hard-budget display in [the study](SCATTER-FIT.md) uses log odds and a fitted length penalty.
+
+To bound $g_i$ fix the maximum $h$ among the other retained, realized or skipped values. Conditional on retaining $i$, buying increases expected reward by
+$$
+ H_i(h)=\mathbb E (X_i-h)_+-(x_i-h)_+.
+$$
+This is nonnegative by convexity. Below $x_i$, write it as $\mathbb E(h-X_i)_+$, so it increases. Above $x_i$ it decreases. Consequently at every point of the cube
+$$
+ 0\le \partial_i U \le q_i H_i(x_i)
+ =\tfrac12 q_i\mathbb E|X_i-x_i|
+ =\tfrac12 D_i\mathbb E|v_i^{\rm observed}-v_i|.
+$$
+The final expression gives the Solo control. Equality at the upper end is possible for a fixed competitor exactly at the prior density. The bound also holds for the integrated value. In particular a site's decision can be excluded cheaply if its upper bound per unit charge is below an already validated cutoff. Substituting true unknown correlated posteriors would change other sites at the same time and can invalidate this local interpretation.
+
+**An obstruction to greedy optimality.** Let $X_1$ take 0 or 0.6 equally, and $X_2$ take 0.4 or 1 equally and independently. The means are 0.3 and 0.7. When both sites are retained, observing either alone cannot reverse their order. Observing both can, on a quarter of trials, for a gain of 0.2. With just one retained, its mean reward never changes. Thus either alone is worth zero and both together give $0.05q_1q_2$. Diminishing returns fails. In particular an exact one-step derivative can miss every useful purchase, and a high integrated price is no proof of an optimal budget allocation.
+
+## 451. All the variable-length derivatives in one sweep
+
+Let $L$ be the total number of skip atoms and paid atoms. Coalesce any fixed site to one event. Sort heights in increasing order. Immediately below zero $f_i=D_i$, $\delta_i=q_i(A_i-B_i)=0$. Maintain $P=\prod_i f_i$ and $H(h)=\int_0^h P(u)\,du$. Between events all factors are constant. Increasing height past a paid atom of mass $p$ increases $f_i$ by $q_i p t$ and decreases $\delta_i$ by $q_i p$. At the skip atom increase $f_i$ by $q_i(1-t)$ and $\delta_i$ by $q_i$. A fixed event has both updates together.
+
+Just before changing site $i$ at $h$, add
+$$
+ [H(h)-H(h_{\rm prev,i})]\delta_i/f_i
+$$
+to its pending price and update its saved integral. In this expression the ratio belongs to the old interval from the preceding event of $i$. It is constant throughout that interval, regardless of how many other factors have changed. The product update divides by the old positive factor and multiplies by the new. The last event of each site leaves its multiplier zero. Ties have zero width. The invariant proves that every price is paid exactly once on every strip. Total value can be accumulated as width times $1-P$. The method needs $O(L\log L+rL)$ arithmetic and comparisons at $r$ sample times, plus output and $O(L+n)$ working memory. In contrast to §353, each site may have its own discount and law and there is no frequency loop. The speed comes from exponential patience and additive credit.
+
+An order-$\lceil n/2\rceil$ Gaussian rule suffices for exact integration in real arithmetic by §222. The [native implementation](native/scatter.cpp) checks the terminal product, starts in log space on very long lists and clamps tiny negative excursions in the [policy](src/scatter.py). It does not provide an interval guarantee for floating-point arithmetic. [Small exhaustive tests](tests/test_scatter.py) enumerate both the paid laws and the retention experiment. Separate comparisons measure the lower-order purchase decisions on books.
+
+## 452. A single polynomial contains all variable-height games
+
+The field from §450 has up to $n$ coefficients per coordinate. We seek the $n$ integrals. There is no requirement to return the $n$ separate polynomials. Let $L$ be the total number of height events over all sites, including the skip atoms. Retain fixed sites as a single event. Assume the positive part of every site's score is bounded by the largest event height $H$. A shift $z_i$ replaces its review probability $t$ by $t+z_i$. Interpret shifts as formal variables, so that taking a derivative at a boundary requires no assertion about probabilities outside the cube.
+
+Write $f_i(t+z_i,h)$ for the factor from §450. With $0\le a\le b\le1$, define
+$$
+ F(t,z)=\int_0^H\prod_i f_i(t+z_i,h)\,dh,\qquad
+ J(z)=(b-a)H-\int_a^b F(t,z)\,dt .
+$$
+Linearity and the polynomial identity of §450 give $\partial_{z_i}J(0)=\Phi_i(b)-\Phi_i(a)$. Integrate one circuit, then differentiate one scalar. All derivatives come from one reverse pass. This uses the principle behind [Baur and Strassen's theorem](https://doi.org/10.1016/0304-3975(83)90110-X). The new issue for this calculation is that the product is **different on each height interval**.
+
+Sort the $L$ events as $0=h_0\le h_1\le\cdots\le h_L$, set $h_{L+1}=h_L$, and give leaf $j$ the width $h_{j+1}-h_j$, for $0\le j\le L$. Event $j$, counted from one, changes one factor between leaves $j-1$ and $j$. Process equal heights in any fixed order. They introduce only zero-width intermediate strips. The final leaf ensures the last changing site occurs in the tree. Each site has at least one event.
+
+For a contiguous group of leaves $I=[l,r)$ let $C_I$ contain the sites of events $l<j<r$. Store the polynomial
+$$
+ R_I=\sum_{d=l}^{r-1}(h_{d+1}-h_d)\prod_{i\in C_I} f_{i,d}(t+z_i),
+$$
+where $f_{i,d}$ is its factor after the first $d$ events. A leaf has no changes and stores its width. Split at $k=\lfloor(l+r)/2\rfloor$ with children $A=[l,k)$ and $B=[k,r)$. For any site in $C_I\setminus C_A$ the factor is constant across the leaves of $A$, although it can depend on $t$. Using its common value $f_{i,A}$, form
+$$
+ R_I=R_A\prod_{i\in C_I\setminus C_A} f_{i,A}
+      +R_B\prod_{i\in C_I\setminus C_B} f_{i,B}.
+$$
+Every term acquires the missing factors exactly once. Induction proves that the root is $F$. No polynomial division is used, including when a factor vanishes identically.
+
+**How to find those factors without storing sets.** For every event record the preceding and following event of the same site, using sentinels $0,L+1$. Scan $k\le j<r$ and keep the factor just **before** $j$ if its preceding index is at most $l$. This picks exactly the first interior change of each site missing from $A$. Scan $l<j\le k$ and keep the factor just **after** $j$ if its following index is at least $r$. This picks the last interior change of each site missing from $B$. The same site can be missing on both sides when its only change is the boundary event. The two sides then need different factors.
+
+## 453. A near-linear arithmetic bound for all integrated prices
+
+A node with $s$ leaves has at most $s-1$ changing sites. Its polynomial degree in $t$ is at most $s-1$ even for formal shifts. Univariate coefficient multiplication to total degree $s$ takes $O(s\log(2s))$ arithmetic operations by padding the operands, evaluating at roots of unity, multiplying pointwise and inverting. A transform at the next power of two splits into even and odd halves with linear work per level. Each node uses balanced products for the missing factors, two multiplications by child polynomials and a sum, costing $O(s\log^2(2s))$. Arrays with index and coefficient values need only be computed at $z=0$. Each tree level has total size $L+1$, with $O(\log(2L))$ levels. The final integration of powers uses $(b^{j+1}-a^{j+1})/(j+1)$.
+
+For a scalar operation $u=v+w$ pass its output derivative to both arguments. For $u=vw$ multiply the output derivative by the other argument before accumulating. Reverse order therefore gives the derivative of the scalar with respect to every shifted factor at a constant multiple of the arithmetic cost. Equivalently, the transpose of polynomial multiplication is a truncated correlation. For $f_i=\alpha+\beta(t+z_i)$, pass $\beta$ times the adjoint of its constant coefficient to $z_i$, **adding across its disjoint occurrences**. Sorting and the pattern of occurrences do not depend on $z$.
+
+The total is $O(L\log L)$ comparisons and $O(L\log^3(2L))$ arithmetic operations to recover **every integrated marginal**, including for a subinterval $[a,b]$. With coefficient arrays retained at product nodes and transposed products computed as needed, $O(L\log^2(2L))$ coefficient storage suffices. These are algebraic operation counts over real or complex numbers with roots of unity available. They do not bound the number of bits for exact rational products, establish stable finite-precision rankings or imply a speed advantage at small $n$. An $r$-node approximate sweep from §451 remains less expensive asymptotically for fixed $r$. A full-order sweep costs $O(L\log L+nL)$ for the same exact-in-real-arithmetic integral.
+
+## 454. One construction also covers rank-dependent rewards
+
+Let a retained score contribute at rank $j$ with weight $d_j$, where $d_1\ge\cdots\ge d_K\ge0$, with later ranks worth zero. At each height let $N$ be the number of retained scores above it. Integrating $\sum_{j=1}^{\min(N,K)}d_j$ in height recovers the realized sum of weighted top scores. Write $p_i=1-f_i$ for site $i$'s probability of being above the height and retained. Independence gives the polynomial in a **second** variable $y$
+$$
+ P(y)=\prod_i (f_i+p_i y)\pmod {y^K}.
+$$
+The coefficient at $y^r$ equals $\Pr(N=r)$ for $0\le r<K$. A term discarded at any intermediate product can never return to these degrees. For $D_r=\sum_{j=r+1}^K d_j$ the expected reward per unit of height is
+$$
+ D_0-\sum_{r=0}^{K-1}D_r[y^r]P(y).
+$$
+Replace the factors of §452 by their bivariate versions, integrate the indicated linear combination at the root and pass its derivatives backward. The shift of a factor now changes the two constant-in-$t$ coefficients by $\beta$ and $-\beta$ respectively. For $K=1,d_1=1$ the result is the maximum. With retention one, general $K$ permits the finite-rank objective as in §220 for ordinary probability laws. A separately specified additive reward for singular outcomes must be differentiated separately.
+
+A product of $t$-degree at most $s$ can be computed by encoding exponents $(u,r)$ as $(2K-1)u+r$, multiplying univariate polynomials, discarding the high rank terms and decoding. The padding prevents carries, since $r+r'\le2K-2$. This gives $O(KL\log^2(2L)\log(2KL))$ arithmetic for all integrated prices. Near-linear growth here requires a fixed rank cap. The [small independent implementation](src/strips_exact.py) uses ordinary rational products to expose every operation. [Tests](tests/test_strips_exact.py) compare with explicit coalition and outcome enumeration, subinterval sums, fixed and repeated values, zero retention, certain retention, multiple rank discounts and the two-site complementary example from §450.
+
+## 455. Avoid large alternating powers in a numerical implementation
+
+For $t=(2+u+u^{-1})/4$ on the unit circle, use coefficients $c_0,\ldots,c_d$ representing $c_0+\sum_{j=1}^d c_j(u^j+u^{-j})$. The factor with values $f_0,f_1$ at the endpoints has $c_0=(f_0+f_1)/2$ and $c_1=(f_1-f_0)/4$. The weighted absolute sum $|c_0|+2\sum_{j>0}|c_j|$ equals $\max(f_0,f_1)\le1$ for each factor. Laurent convolution is submultiplicative in this norm by the triangle inequality. Every weighted sum in §452 therefore has norm at most the sum of its widths. A tiny result can still have large relative error.
+
+Write $t=(1+\cos\theta)/2$. The mean over $t$ of $\cos(j\theta)$ is $\frac12\int_0^\pi\sin\theta\cos(j\theta)d\theta$, equal to zero for odd $j$ and $1/(1-j^2)$ for even $j$, by expansion into sines. Use an adjoint pairing that counts positive modes twice. For the negative integral on $[0,1]$ initialize the adjoint at even $j$ to $1/(j^2-1)$ and at odd $j$ to zero. A real symmetric Laurent sequence equals its own reversal. The transposed multiplication by it is therefore the same convolution followed by restriction to the required modes. Shifting $t$ at a site adds $(f_1-f_0)z_i$ only to the constant mode. These properties avoid any need for inversion of a product whose coefficients may be small.
+
+## 456. An error bound for numerical resolution independent of the number of sites
+
+The circuit in §§452–455 recovers an exact integral in real arithmetic. There is also a short approximate route. Write $M_i=q_i\int_0^H |A_i-B_i|\,dh$. With a deterministic prior, $M_i=q_i\mathbb E|X_i-x_i|$ by integrating individually below and above $x_i$. This remains true for a skip value different from the mean. For the finite-rank problem of §454 let $d_1$ be the highest reward. Take the log-odds coordinate $t=\sigma(z)=1/(1+e^{-z})$, spacing $s>0$ and $2m+1$ points. With $0<d\le\pi/2$ and $r=\cos d$, define
+$$
+ Q_i=s\sum_{j=-m}^m g_i(\sigma(js))\sigma(js)\sigma(-js).
+$$
+For $K>1$ require $d<\pi/2$. For $K=1$ interpret the following zeroth power as one even when $r=0$. Then
+$$
+ |Q_i-\Phi_i(1)|\le d_1 M_i
+ \left(\frac{\pi r^{1-K}}{\exp(2\pi d/s)-1}
+        +\frac{2s e^{-(m+1)s}}{1-e^{-s}}\right).
+$$
+
+**Proof of the dimension-free factor.** At a fixed real height let $p_j(z)$ interpolate the two endpoint exceedance probabilities of a rival with parameter $\sigma(z)$. Conditioning on the number of rivals above the height gives the derivative integrand
+$$
+ q_i(A_i-B_i)\sum_{j=0}^{K-1} d_{j+1}[y^j]
+ \prod_{\ell\ne i} (1-p_\ell(z)+p_\ell(z)y).
+$$
+This follows by changing the candidate's success probability. Increasing the count from $j$ to $j+1$ adds $d_{j+1}$ when $j<K$, otherwise zero. The identity extends to complex $z$ by the polynomial formula.
+
+In the strip $|\operatorname{Im} z|\le d$, write $e^z=R e^{i\theta}$. By convexity $p$ lies in the convex hull of $0,1,\sigma(z),1-\sigma(z)$. At these four points $|1-p|+r|p|\le1$. For the two nontrivial ones this is just
+$$
+ \max(1+rR,R+r)\le |1+R e^{i\theta}|.
+$$
+Square both sides and use $r\le\cos\theta$ and $r\le1$. Convexity gives the same inequality at $p$. The sum of coefficient magnitudes of a factor weighted by $r^j$ is at most one, as is that of their product. Hence the unweighted sum through degree $K-1$ is at most $r^{1-K}$. For $K=1$ use only the constant term. In particular the complex bound has **no power of the number of rivals**. Integration in height gives $|g_i(\sigma(z))|\le d_1 M_i r^{1-K}$.
+
+**Proof of the quadrature.** The function $G(z)=g_i(\sigma(z))\sigma'(z)$ is analytic in that strip. There $|\sigma'(x+i\theta)|\le e^x/(1+e^{2x})$, whose integral is $\pi/2$. Shift the Fourier integral to one of the boundary lines according to the sign of frequency. The vertical edges vanish by this exponential decay. Thus at frequency $\omega$ its magnitude is bounded by $(\pi/2)d_1 M_i r^{1-K}e^{-d|\omega|}$. Periodizing $G$ at period $s$ gives Fourier coefficients $\hat G(2\pi j/s)/s$ by integrating the absolutely convergent sum over one period. The geometric bound makes the Fourier series absolutely convergent. At zero its nonconstant terms yield the first error term after multiplication by $s$. This is the standard [analytic trapezoidal argument](https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf#page=20). On the real line use $|g_i|\le d_1M_i$ and $|\sigma'(x)|\le e^{-|x|}$. The two omitted geometric series give the second term.
+
+For a prescribed normalized absolute tolerance $\epsilon$ and $K=1$, choose
+$$
+ s=\frac{\pi^2}{\log(1+2\pi/\epsilon)},\qquad
+ m=\left\lceil\frac{\log(4/\epsilon)}s\right\rceil .
+$$
+Each term is at most $\epsilon/2$ since $s/(e^s-1)\le1$. This gives $O(\log^2(1/\epsilon))$ nodes independent of the number of sites. The [software](src/strips_depth.py) also selects a strip width for larger rank bounds. The guarantee is absolute in units $d_1 M_i$. It can be uninformative for a tiny price, for a near tie, or after summing many small errors. Floating-point error is additional. No positivity or monotonicity of the **derivative as a function of depth** is assumed.
+
+## 457. Uniformly discard low scores when rivals are certain enough
+
+Return to one maximum and a prior equal to the mean. At a fixed opening probability $t$, condition on the maximum $Y$ among all retained rivals including the zero fallback. Replacing the lower integration endpoint in height by $c\ge0$ changes the marginal value from $q_i\mathbb E H_i(Y)$ to $q_i\mathbb E H_i(\max(Y,c))$ in §450. This follows by integrating the difference in the two survival probabilities above $c$. The pointwise change vanishes for $Y\ge c$ and is at most $M_i/2$ otherwise, since both conditional values are in $[0,M_i/2]$. Thus the omission costs at most $(M_i/2)\Pr(Y<c)$, in absolute value.
+
+Let $T_0(c),T_1(c)$ be the sum of all endpoint probabilities of being retained and scoring **at least** $c$ before and after purchase. They count ties at $c$ because the event in the bound is strict. For every $t$ the corresponding total is at least their minimum. Deleting any one site subtracts at most $\max_j q_j$. Independence and $1-x\le e^{-x}$ give a sufficient condition for every rival probability to be at most $\delta$,
+$$
+ \min(T_0,T_1)\ge -\log\delta+\max_j q_j .
+$$
+Use median partitions to locate the highest simultaneous crossing before sorting. The unresolved region at least halves each time. With linear expected time for one partition, all partitions take expected $O(L)$ time. Sort only the $R$ events above the chosen threshold. If no threshold exists start at zero.
+
+At a particular quadrature node one can stop descending even sooner. Once the all-site product is at most $\delta(1-\max_j q_j)$ and $\max_j q_j<1$, dropping any one factor leaves probability at most $\delta$. Stopping partway through a group of tied events is conservative because including all of them cannot increase the product. Either cutoff gives one omitted lower interval, so use the same bound only once. An exactly represented positive quadrature rule adds at most $\frac12\delta M_i$ times the sum of its weights to its untruncated error. With $r$ nodes the [descending sweep](native/strips_depth.cpp) takes expected time $O(n+L+R\log(2R)+rR)$ for $R>0$, plus reading the nodes, and memory $O(n+L+r)$. The sparse initialization touches only sites whose events are reached at that node. This argument places no universal upper bound below $L$ on $R$.
+
+## 458. When five samples miss the entire gain
+
+Give $n$ sites identical prior density 1, equal-probability replies 0 and 2, and independent retention probability one half. At depth $t$ each retained, inspected site with high reply contributes a 2. A retained, uninspected site contributes a 1. The expected maximum is
+$$
+ U(t\mathbf1)=2-(1-t/4)^n-(1/2+t/4)^n .
+$$
+At $t=0$ it is $1-2^{-n}$. At $t=1$ it is $2(1-(3/4)^n)$. Symmetry gives each site $1/n$ of the difference. Yet at any fixed $t>0$ the sum of all marginal values tends to zero, since
+$$
+ \frac{d}{dt}U(t\mathbf1)=\tfrac n4[(1-t/4)^{n-1}-(1/2+t/4)^{n-1}] .
+$$
+Every **fixed finite quadrature** with only strictly positive nodes and fixed weights therefore misses a total approaching one. Evaluating only at zero instead diverges. The gain concentrates in a vanishing interval near zero. This does not contradict §456, which bounds error per site in variation units. A fixed tolerance on the **sum** can be met by reducing the normalized tolerance in proportion to $1/\sum_i M_i$. Log-odds resolution then grows only quadratically in $\log n$ at fixed absolute accuracy. The counterexample concerns a synthetic population. It does not show that an unfamiliar plot detail will appear after refining a book's field.
+
+[Calculation and stress tests](STRIPS-CLOCK.md) · [Unit circle implementation](native/strips.cpp) · [Small numerical checks](tests/test_strips.py) · [Truncation checks](tests/test_strips_depth.py)
+
+## 459. What a small history can remember
+
+In [the online study](SUBJECTS-HISTORY.md), let $N$ be the size of the dictionary and $0<m<N$ the cardinality of a hidden set $H$. Write $I_i$ for its membership indicators. Suppose
+$$
+ P_w(H)=\frac{\prod_{i\in H}w_i}{e_m(w)},\qquad
+ e_j(w)=[t^j]\prod_i(1+w_i t),\quad w_i>0 .
+$$
+There are $\binom{320}{5}=27{,}097{,}728{,}064$ possible sets at the chosen dimensions. The description has 319 independent real parameters. This [fixed-size sampling law](https://doi.org/10.1093/biomet/81.3.457) makes a restrictive assumption about how likely pairs are given marginals. It cannot represent arbitrary distributions over all those sets.
+
+Let $p$ be the current question's normalized likelihood across subjects, interpreted as a prediction under a uniform prior. With probability $\epsilon$ draw a subject uniformly, otherwise draw it uniformly from $H$. Conditional independence of the question and $H$ given the subject implies
+$$
+ \pi_i=\frac{p_i[\epsilon+\lambda\mu_i]}{\epsilon+\lambda\sum_j p_j\mu_j},\qquad
+ \lambda=\frac{N(1-\epsilon)}{m},\quad \mu_i=P_w(i\in H).
+$$
+Indeed, the marginal prior on subject $i$ is $\epsilon/N+(1-\epsilon)\mu_i/m$. The likelihood of $H$ is proportional to $\epsilon+\lambda\sum_{j\in H}p_j$. Positivity of $\epsilon$ gives a nonzero denominator. With no history, $\mu_i=m/N$ and the new forecast is exactly $p$. No update from the future can enter this expression. The first-term classifier is trained discriminatively on a nonuniform collection. Treating its tempered output as a likelihood is a modeling assumption. This calculation proves the conditional inference rule given that assumption.
+
+## 460. A positive recurrence for the next observation
+
+Compute two coefficient arrays $E_k$ and $S_k$, the total product weight of sets of size $k$ and the same weight multiplied by $\sum_{i\in H}p_i$. Start with $E_0=1$, all other entries zero. When adding position $i$,
+$$
+ E'_k=E_k+w_i E_{k-1},\qquad
+ S'_k=S_k+w_i(S_{k-1}+p_i E_{k-1}).
+$$
+These are disjoint cases according to whether the new position was included. Splitting before and after each $i$ gives omission tables $E^-,S^-$ by convolution, taking the product for $E^-$ and its directional derivative for $S^-$. For one desired coefficient this takes $O(m)$ operations per position. Compute
+$$
+ a_i=w_i[(\epsilon+\lambda p_i)E^-_{m-1}+\lambda S^-_{m-1}],
+ \qquad b_i=\epsilon E^-_m+\lambda S^-_m .
+$$
+These are the joint unnormalized masses including and excluding $i$. Redrawing a uniform set with probability $\rho$ gives the target
+$$
+ y_i=(1-\rho)\frac{a_i}{a_i+b_i}+\rho\,m/N .
+$$
+All operations through the formation of $a_i,b_i$ are additions and multiplications of nonnegative inputs. Omitting the observation is equivalent to $\epsilon=1$ and $\rho=0$. The ordinary moments use only the $E$ tables. The calculation takes $O(Nm)$ operations and temporary storage. The next step fits weights anew after each question. Only the weights or equivalent coordinates need to persist. The verification code also stores traces for subsequent independent checks.
+
+## 461. The gradient flow for a projection
+
+Write $w_i=\exp\theta_i$, $A(\theta)=\log e_m(w)$. Differentiating the finite sum gives
+$$
+ \nabla A=\mu,\qquad \nabla^2 A=C=\operatorname{Cov}_{P_w}(I).
+$$
+On $\mathbf1^\perp$ the covariance is positive definite. Indeed, if $v^\top I$ is constant over the support, swap one position of any set for another to obtain $v_i=v_j$ for every pair. The nullspace consists of constant vectors. The convex hull of these indicators is exactly $\{0\le x\le1,\sum_i x_i=m\}$. Every nonintegral point has at least two fractional components. Moving them oppositely until hitting a boundary in each direction expresses the point as a convex combination with fewer fractional coordinates. Repetition proves the assertion.
+
+The target $y$ in §460 is in the relative interior. Minimize $A(\theta)-\theta^\top y$ on $\mathbf1^\perp$. The objective dominates $\max_H \theta^\top(I(H)-y)$, which is at least $r\|\theta\|_2$ for some $r>0$ by the relative ball about $y$. It is therefore coercive and strictly convex. The unique minimizing centered parameter has $\mu=y$ because both sides sum to $m$. It also minimizes forward relative entropy from the actual updated law to the product family, by expanding the log probability. This is a form of [assumed density filtering](https://tminka.github.io/papers/ep/).
+
+For the initial mean $\mu_0$ and target $y$, follow the line $\mu(t)=(1-t)\mu_0+t y$. Each interior point has a unique smooth inverse in centered coordinates by the preceding argument and the inverse function theorem. Thus the solution of
+$$
+ \frac{d\theta}{dt}=C(\theta)^+(y-\mu_0),\qquad
+ \mathbf1^\top\theta(0)=0,\quad \nabla A(\theta(0))=\mu_0
+$$
+ends at the projected state. The superscript denotes the pseudoinverse. Equivalently one can follow the autonomous negative gradient of $A-\theta^\top y$. Its trajectories stay in a compact sublevel set and the positive minimum curvature there yields exponential convergence. The [implementation](native/subjects.cpp) solves the endpoint by simultaneous odds adjustments. It does not construct an image or integrate a neural field. Exact projection preserves all predictions that depend only on $y$, including the very next prediction in §459. Two updates need pair moments. The procedure in general loses higher-order evidence about the more distant future.
+
+## 462. Why simultaneous adjustments converge
+
+Consider the exact arithmetic iteration
+$$
+ \theta_i^{+}=\theta_i+\operatorname{logit}(y_i)-\operatorname{logit}(\mu_i)
+ =\operatorname{logit}(y_i)+\log E_m^- -\log E_{m-1}^- .
+$$
+Here $E^-$ omits $i$. A common shift of the input shifts the result equally. The right side does not depend on $\theta_i$ at all. For $j\ne i$ the derivative with respect to $\theta_j$ is
+$$
+ \Pr(j\in H\mid i\notin H)-\Pr(j\in H\mid i\in H)>0.
+$$
+To see strictness let $F$ omit both indices. Cross multiplication reduces the claim to $F_{m-1}^2> F_{m-2}F_m$ with zero coefficients outside the allowed range. For a monomial of $F_a^2$ with $s$ repeated positions the coefficient is $\binom{2a-2s}{a-s}$, while in $F_{a-1}F_{a+1}$ it is $\binom{2a-2s}{a-s-1}$. The first is strictly greater. Every monomial of the second kind occurs in the first. All inputs are positive and $0\le a=m-1\le N-2$. Finally each derivative row sums to one by the shift identity.
+
+Let $\theta_*$ be a fixed point from §461. By integration of the Jacobian on the segment from $\theta_*$ to the current iterate, the new error vector is a stochastic average of the old one. Without normalization it remains in the compact box determined by its initial smallest and largest errors. On this box and the segments to zero error, each off-diagonal entry is bounded below by some $\eta>0$. Any two rows have common mass at least $(N-2)\eta$. Subtract that mass from both before bounding their difference by the old range times the remaining mass. For $N>2$ the error range therefore contracts by a factor at most $1-(N-2)\eta<1$. Subtracting a common shift at any step leaves the range unchanged. This proves convergence up to a common scale. There is no uniform claim about the number of iterations at the boundary or under floating-point arithmetic. For $N=2$ necessarily $m=1$ and $w=y$ is a direct solution. The approximate one-step version never assumes its proposed target has been met.
+
+## 463. Conserving mean passage weight
+
+Let $r_i$ be a distribution on proposals, $m_{hi}$ a term indicator, $f_h=\sum_i r_i m_{hi}$ and $\pi$ a distribution over terms. If $\delta>0$ and $0\le\alpha\le1$, then
+$$
+ b_i=\log\left[(1-\alpha)+\alpha\sum_h\pi_h\frac{m_{hi}+\delta}{f_h+\delta}\right],
+ \qquad \sum_i r_i e^{b_i}=1 .
+$$
+Sum over $i$ first. Every inner numerator averages to its denominator. A term matching none or all of the proposals contributes one inside the mixture. The identity pertains to $r$ before the adjustment and before raising the factor to a power. It implies no calibration guarantee for the subsequent score, and the same proposal features also enter the subject estimate.
+
+## 464. How far an oracle can get with one extra bit per passage
+
+A list of ordered items has positive integer costs $c_i$ and sets of evidence labels $B_i$. With a given allowance, process each item once in order, admitting it if it fits. Let $f_i(T)$ be the smallest allowance for which this procedure on the suffix beginning at $i$ covers every label of $T$, with infinity for impossibility. On the empty suffix only the empty target costs zero. Then
+$$
+ f_i(T)=
+ \begin{cases}
+ f_{i+1}(T)&f_{i+1}(T)<c_i,\\
+ c_i+f_{i+1}(T\setminus B_i)&\text{otherwise}.
+ \end{cases}
+$$
+In the first case skipping costs less than any admission. In the second no feasible allowance can skip the current item. Paying it leaves exactly the suffix problem for the remaining labels. The strict comparison is essential. The proof does not assume that better coverage is monotone in available words. A six-word distraction before a five-word answer with a maximum of ten words succeeds at five and fails at ten.
+
+Now consider any interleaving of two lists that preserves both internal orders. Run the same greedy rule under a global allowance $C$. For each list separately give it exactly the sum of costs paid in that list. When visiting any item, the remaining allowance in that list equals the sum of costs of its still-to-be-selected items, by induction. It covers the next selected item. It is also no larger than the global remaining allowance at that visit. Thus an item originally rejected is rejected again. The separate lists exactly reproduce **the selected sets**. This replay argument extends to any finite number of lists.
+
+Hence for two ordered groups a complete answer under any interleaving requires
+$$
+ \min_{T_1\cup T_2=T} f^1_1(T_1)+f^2_1(T_2)\le C .
+$$
+This condition is sufficient for independent allowances with unused money permitted. For interleavings it is an upper bound on achievable success. The optimal number of covered labels under independent allowances is $\max |T_1\cup T_2|$ over all pairs with affordable sum. With $k$ labels the reverse recurrence is $O(n2^k)$ plus $O(4^k)$ for this final combination. This includes alternative locations of any one label. Clamping all costs at $C+1$ is exact for this test. The [implementation](src/subjects_oracle.py) and [exhaustive checks](tests/test_subjects_oracle.py) use up to four labels.
+
+A binary keyword bonus which preserves order within matching and nonmatching passages must respect this bound, even if an oracle chooses that bonus separately for every question. It does not bound rules that reorder the passages within a group or change its membership. See the [experiment with perfect information](SUBJECTS-ORACLE.md).
+
+## 465. A one-price solution with no traceback
+
+Use the alternating opening and closing events and the tie rule of [section 379](#379-one-field-for-every-quotation-price). Charge the whole price $p$ on an opening and nothing on a closing. After at least one event, denote the preferred path ending closed by $C$ and the preferred path ending open by $O$. Either $O$ is $C$ followed by one opening or $C$ is $O$ followed by one closing. In particular, if the optimal prefix paths are kept as sequences of event addresses, **one extends the other by exactly one event**.
+
+At the first opening, $C$ is empty and $O$ contains the first event, even when its net weight is negative. Assume the assertion at the previous step. The longer path ends in a pending event $i$. Process event $j$.
+
+* If the events have the same type, only the longer path can change. Replace its last event exactly when $w_j>w_i$. The two paths continue to share all earlier events.
+* If the events have opposite types, only the shorter path can change. Its competitor is the longer path followed by $j$, improving the old shorter one by $w_i+w_j-p$. Take it on strict improvement. Both paths now contain $i$ and agree through it. Commit $i$ as permanent output and leave $j$ pending.
+* Equalities keep the previous path. In both tests the alternative uses the latest event. It loses the specified tie. Extending an earlier preferred path by the same event preserves its advantage.
+
+These are precisely the available transitions of the two-state recursion. Previously committed events belong to both paths, and no continuation can alter them. At the end keep the pending event only if it is a closing. With an output stream, the extra storage is constant and the time is linear. The guarantee concerns one fixed price. Finalizing an answer early at **another** price would require knowing its own pending events. For finite binary32 weights and binary64 prices the opposite-type test is exact using the upward comparison from [section 381](#381-what-precision-is-really-necessary). There is no accumulated objective whose rounding might alter a later decision.
+
+## 466. Combining the first two thresholds with a complete field
+
+Let $a\ge b$ be the two largest critical **pair** rates on a row. Include multiplicities and use negative infinity for missing entries. Store the two positions of one pair attaining $a$. If $p\ge a$ there is no quotation. If $b\le p<a$ the stored pair alone is active. It must be an opening followed by a closing by feasibility. When $a=b$, this case is impossible. The other prices require two or more pairs. Either filter the complete field or run the one-price procedure, skipping the earlier tests on this row. The fastest of these two procedures need not use the smaller record.
+
+With a declared lower bound $p_0$, the one-price procedure at $p_0$ outputs the complete list of positions that can ever matter above that bound, already in order. The proof of [section 383](#383-faster-queries-when-there-are-few-quotations) justifies applying either algorithm to that list. When it contains one pair, keep only the first entry and no lower array. For larger rows retain the reduced rates or reduced weights with original event numbers. The singleton output remains one pair of **original** addresses. Positions adjacent in the shortened listing can have arbitrarily many omitted words between them. The returned intervals continue to refer to the unshortened text.
+
+Rounding rates upward preserves every strict comparison to a representable price. A tie introduced between two rounded rates eliminates a putative single-pair region that contains no possible requested price. Comparing two original sums for the best single still uses the exact residual when needed. These statements are per row. Different rows may use unrelated prices without affecting the proof.
+
+## 467. An exact path from one question direction to many
+
+The [word record](VERTICES-MENU.md) represents passage $g$ by a finite cloud $D_g$ of vectors including the origin, the stored words and any additional marker. Its support function is $h_g(v)=\max_{x\in D_g}v^\top x$. Put the stored affine part $a_g(q)$ aside. The question is a list of $N$ directions $q_i$, with $N=32$ in the book study. A partition $\mathcal P$ of these indices gives a score
+
+$$
+s_g(\mathcal P)=a_g(q)+N^{-1}\sum_{B\in\mathcal P} h_g(v_B),
+\qquad v_B=\sum_{i\in B}q_i.
+$$
+
+We always evaluate the affine term on the original mean, including in the controls. At individual directions this is the full **compact** score. When $B$ is split into $A,C$, the gain is
+
+$$
+\delta_g(B)=[h_g(v_A)+h_g(v_C)-h_g(v_B)]/N\ge0.
+$$
+
+The inequality follows by evaluating both terms at the same maximizer for $B$. Equality holds exactly when the two children have a common maximizer. In particular many identical directions can be represented by one weighted direction with no loss. The increase need not be small if two directions expose different points. For a fixed binary tree, summing the gains down the tree telescopes to the full correction. Any order that splits parents before children gives the same final answer.
+
+There is an exact continuous interpretation. Independently open each potential split with probability $t$, subject to all its ancestors having opened. A node at depth $d$ with the root at depth zero contributes with probability $t^{d+1}$. The expected score satisfies
+
+$$
+z_g(0)=s_g(\{\{1,\ldots,N\}\}),\qquad
+\dot z_g(t)=\sum_{B\ {\rm internal}}(d_B+1)t^{d_B}\delta_g(B).
+$$
+
+This is a nonnegative derivative, also the gradient in $z$ of the time-dependent linear potential $\sum_g z_g\dot z_g(t)$ where the coefficients on the right are the known function of $t$. At $t=1$ the solution is the compact score. The polynomial requires the very gains we hoped to avoid computing. The practical approximation evaluates a cut through the tree directly. It does not get the deeper coefficients for free by drawing a finer grid.
+
+## 468. Exactly how large can the unseen split gains be?
+
+Suppose only a ball of radius $R$ about $c$ and the support of the cloud in a unit direction $u$ are known. Write $H=h(u)-u^\top c$ and $a=q^\top u$ for a unit query direction $q$. Every centered point lies inside the ball and obeys $u^\top(x-c)\le H$. The best upper bound from that information alone is
+
+$$
+h(q)-q^\top c \le
+\begin{cases}
+ R, & aR\le H,\\
+ aH+\sqrt{(1-a^2)(R^2-H^2)}, & aR>H .
+\end{cases}
+$$
+
+For the first line the unconstrained maximizer $Rq$ is feasible. Otherwise write the centered point as $bu+w$, $w\perp u$. At fixed $b$, the largest value is $ab+\sqrt{1-a^2}\sqrt{R^2-b^2}$ if the orthogonal space has positive dimension. This increases up to $b=aR$, so the best allowed $b$ is $H$. For parallel vectors the orthogonal term is zero and the same formula holds in dimension one. Include $Hu$ as a centered witness to the observed support, plus one maximizing point per desired query direction. This single finite cloud simultaneously reaches all the bounds. Any previously required origin can be included if consistent with the observations. For a zero resultant, no direction has been queried. The ball alone bounds each contribution by $q^\top c+R\|q\|$. Zero input directions contribute zero. Nonunit inputs scale by positive homogeneity.
+
+**Several observations.** If the observations are consistent, intersect the ball with all the observed upper half-spaces. Maximizing each desired linear functional separately over this intersection still yields the sharp joint upper bound. Add one witness per observed direction and one maximizer per desired query to a proposed cloud. Each observed value is attained and none can be exceeded. The argument assumes no smaller cap on the number of points. With a fixed tiny number of words, a bound may remain valid but lose sharpness.
+
+A matching characterization of the smallest possible sum needs only one witness $x_j$ for each observed direction $u_j$. Minimize $\sum_i y_i$ subject to $x_j$ in the intersection, $u_j^\top x_j=h(u_j)$ and $y_i\ge q_i^\top x_j$ for every $i,j$. Add $y_i\ge0$ if the origin must be present. Any consistent cloud supplies witnesses satisfying these inequalities. Conversely the witnesses themselves, plus a required origin, realize the optimal value. This is a convex problem. The inexpensive pooled lower bound in section 467 avoids solving it.
+
+For a proposed top list, keep a candidate when its upper score can reach the current $k$th lower score. This is safe in exact arithmetic. A floating implementation that checks containment numerically is a diagnostic unless it also encloses all rounding errors. In particular, even a perfect certificate for the compact geometry leaves the approximation to the original paragraph vectors unresolved.
+
+## 469. What a pooled score is missing
+
+The support of a ball centered at $c$ with radius $r$ is $v^\top c+r\|v\|$. For any question, define the angular loss
+
+$$
+D(\mathcal P)=N^{-1}\left(\sum_i\|q_i\|-\sum_{B\in\mathcal P}\|v_B\|\right).
+$$
+
+For a ball the missing score is exactly $rD(\mathcal P)$. The entire center cancels. If a cloud's support differs from this ball by at most $\epsilon$ in every unit direction, subtracting this correction leaves error at most $\epsilon N^{-1}(\sum_i\|q_i\|+\sum_B\|v_B\|)$. This follows by homogeneity and the triangle inequality. The diameter of a real book cloud need not be close to that of any such ball.
+
+A one-scalar approximation can be learned separately for each passage. For calibration questions indexed by $j$, let $x_j=D(\mathcal P_j)$ and let $y_{jg}$ be the full compact score minus its pooled value. The nonnegative least-squares fit without intercept is $r_g=\sum_j x_j y_{jg}/\sum_j x_j^2$, or zero when every $x_j$ vanishes. No relevance grades enter this calculation. Its correction vanishes at full resolution and is exact on every translated ball when at least one deficit is positive. Its intermediate score is an estimate. It is not necessarily a lower bound or monotone.
+
+Another possibility is to renormalize every pooled vector to the total length of its inputs. This is exact for a ball centered **at the origin**, with an arbitrary choice of direction when a group sums to zero. A translation changes its projection by $c^\top(\widetilde v_B-v_B)$. Learning one radius avoids this specific dependence on the choice of origin. The [experiment](FANS.md) counts the added coefficient and its preparation as work.
+
+## 470. A more precise score can have a worse ranking
+
+Take four unit directions $e_1,-e_1,e_2,-e_2$. The first passage has points $0,2e_2,-2e_2$ and an affine constant $1/8$. The second has points $0,e_1,-e_1$ with zero constant. At a single resultant the first wins $1/8$ to zero. First separate the pairs by axis, then split the first pair. The second passage now wins $1/2$ to $1/8$. Split the last pair and the first wins again, $9/8$ to $1/2$. Both trajectories are nondecreasing. Their difference changes sign twice. With either relevance judgment, at least one refinement moves the ranking in the wrong direction. The pieces of evidence required for a real answer are a further constraint.
+
+## 471. Which information does this response field encode?
+
+[Four-source experiment](CUBE.md). Fix a reader, instructions, question, reference and relative order of $m$ passages. Let $v(S)\in[0,1]$ be the resulting score when precisely the set $S\subseteq [m]$ is supplied. Include all randomness in the definition of a frozen table, or define $v$ as an expectation when repeated trials are available. Put
+
+$$
+V(p)=\sum_{S\subseteq[m]}v(S)\prod_{i\in S}p_i\prod_{i\notin S}(1-p_i),\qquad 0\le p_i\le1.
+$$
+
+This is the expectation under independent inclusion of each passage. It is the unique separately affine interpolant of the table. Affine interpolation in the last coordinate followed by induction proves uniqueness. For $R$ drawn from the remaining $m-1$ coordinates,
+$\partial_i V(p)=\mathbb E[v(R\cup\{i\})-v(R)]$. The derivative is independent of $p_i$. It lies between −1 and 1 and has the operational interpretation of changing a missing passage to a displayed one in the same random background.
+
+Along an absolutely continuous choice of exposures $p(t)$, the scalar differential equation is
+
+$$
+\dot z(t)=\nabla V(p(t))^\top\dot p(t),\qquad z(0)=v(\varnothing),\qquad p(0)=0.
+$$
+
+The solution is $V(p(t))$ by the chain rule. In particular every vertex can be recovered exactly by axis steps, with zero discretization error using a single field evaluation per step. A field without an anchor confuses even two distinct constant tables. A scalar score without a textual decoder and sufficient extra information cannot distinguish different texts of equal score. This construction presupposes the measured responses. Its existence gives no discount on the price of acquiring them.
+
+The straight diagonal has a second interpretation. The integral of component $i$ gives each subset of the other sites with size $k$ weight $\int_0^1 t^k(1-t)^{m-1-k}dt=k!(m-1-k)!/m!$. This is precisely its probability of being the predecessors of $i$ under uniform random revelation order. Summing the integrated components gives $v([m])-v(\varnothing)$. That equality can hold while important positive and negative changes cancel. Moreover, even knowing the entire gradient on this diagonal and the anchor can lose information. For $m\ge4$ add $c(p_1-p_2)(p_3-p_4)$ to the constant $1/2$, with $0<c\le1/2$. This is separately affine and remains in range. The perturbation and all its first derivatives vanish on the diagonal, yet some vertex scores change by $c$.
+
+## 472. What increasing interaction order can guarantee
+
+Write $x_i(S)=2\,1_{i\in S}-1$ and $\chi_T(S)=\prod_{i\in T} x_i(S)$. Under the uniform law on screens, these $2^m$ characters form an orthonormal basis. The product of two different characters has a factor with mean zero that is independent of all remaining factors. Define $a_T=2^{-m}\sum_S v(S)\chi_T(S)$. Thus
+
+$$
+ V(p)=\sum_T a_T\prod_{i\in T}(2p_i-1).
+$$
+
+Deleting terms with $|T|>r$ minimizes uniform mean squared error over **all** degree-at-most-$r$ multilinear approximations on screens. Expanding the squared error in the orthogonal basis gives exactly $\sum_{|T|>r}a_T^2$ at that optimum. Adding one order reduces this error by the sum of squares at that order. It need not improve any particular screen. For an indicator of the full three-source set, the constant approximation on the empty screen is $1/8$. The linear one there is $-1/4$, giving twice the absolute error and falling outside the legal range. Clipping is a separate nonlinear operation.
+
+On the diagonal, a degree-$k$ term with $k>0$ gives total differential proportional to $(2t-1)^{k-1}$. Each of its $k$ members receives $2a_T/k$ in the straight-line integral when $k$ is odd and zero otherwise. **All even interactions are invisible to this integrated allocation**, including terms with large effects on intermediate screens. At $m=4$, storing orders through 0, 1, 2, 3 and 4 takes 1, 5, 11, 15 and 16 scalar coefficients respectively before labels or quantization. Even an exact field can give a coarse one-number-per-paragraph account of interactions.
+
+If every subset could respond independently with a zero or one, there would be $2^{2^m}$ possible tables. Their exact identity requires at least $2^m$ bits in the worst case under a fixed-length code. An adaptive scheme observing fewer than $2^m$ vertices has identical observations for two tables differing at an unvisited vertex. Its error on that vertex for one of them must be at least $1/2$. A scientific claim of a smaller sufficient representation must therefore specify a restricted class of readers, an error measure, or a distribution.
+
+## 473. The smallest possible error of a monotone account of zoom
+
+A nondecreasing score on screens means $g(A)\le g(B)$ whenever $A\subseteq B$. For a collection $\mathcal C$ of screens define the largest drop between comparable members as
+$D=\max_{A,B\in\mathcal C,\ A\subseteq B}(v(A)-v(B))$, allowing $A=B$. The smallest uniform error of any nondecreasing approximation on this collection is exactly **$D/2$**.
+
+A maximizing pair forces that error, since
+$v(A)-v(B)\le |v(A)-g(A)|+|g(B)-v(B)|$.
+For the opposite direction set $g(B)=\max_{A\in\mathcal C,A\subseteq B}v(A)-D/2$ on the collection, clipped to $[0,1]$. The maximum includes $B$ and is at most $v(B)+D$ before subtraction. Every earlier option remains available on later screens. This proves both properties. On the full cube, extending $g$ by independent inclusion preserves monotonicity and the uniform error bound throughout $[0,1]^m$ by averaging. A continuous monotone interpolant cannot improve the bound because it must also fit the vertices. Only checking the largest adjacent drop can substantially understate it.
+
+For a **single path** exposing exactly one new passage per step, consider a nonnegative threshold $d$. At each screen $B$ maintain the smallest achievable running peak $P(B)$ of any path to $B$ with earlier-to-later drop at most $d$. Use $P(\varnothing)=v(\varnothing)$ and $+\infty$ when impossible. Let $p$ be the minimum predecessor peak. Return $\max(p,v(B))$ if $p\le v(B)+d$ and $+\infty$ otherwise. Induction works because the smaller peak always has the least demanding condition for continuing. A finite final value witnesses a path. Search over thresholds drawn from differences of vertex values, including zero, for the smallest feasible $d$. Its half is the least uniform monotone error if the reader may choose the release order with full knowledge of all outcomes. For a strict lower certificate redo the recurrence with $<$ at this threshold. Zero needs only nonnegativity. Each pass takes $O(m2^m)$, with one stored scalar per vertex plus the path. Explicitly listing all possible comparable differences costs $O(3^m)$, a real limitation.
+
+## 474. How much does keeping earlier evidence cost?
+
+Let $M_k$ be the highest score over sets of exactly $k$ sources. Define a vertex weight $r(S)=M_{|S|}-v(S)\ge0$. Fix the empty and complete endpoints and require one new source per step. The minimum largest regret over these paths satisfies
+
+$$
+ R(\varnothing)=0,\qquad
+ R(S)=\max\left(r(S),\min_{i\in S}R(S\setminus\{i\})\right).
+$$
+
+Every valid path uses one of those predecessors. Appending $S$ to the best predecessor attains the right side. Backtracking supplies the realizing path. If the final $R$ is positive, mark the vertices reachable from the empty set using only vertices of weight strictly below the final value. The full set is unreachable. The first step leaving this region along any path must meet or exceed the stated threshold. This gives a cut certificate that can be checked without trusting a chosen path. For zero regret the path is already sufficient. The same induction with addition instead of maximum minimizes the **sum** of regrets. These two criteria can choose different orders.
+
+A strict nested requirement can have a cost even with a perfectly monotone utility. On three sources, award $1/2$ for having source 1, one for having both 2 and 3, and take the maximum of the two awards. The best singleton is 1, the best pair is 2 and 3. Every path loses at least $1/2$ at one of the two levels. Conversely, if only the middle level is useful and all choices at a given size are tied, the regret is zero even when the response is highly nonmonotone. The operational costs of showing too much and of keeping earlier selections are distinct.
+
+## 475. Controlling all the prices at once
+
+[Research question](SHORE.md). Reuse the independent retention and inspection model of §§452–458, allowing any two distributions at each site. At a score height $y\in[0,H]$ let $p_i^0,p_i^1\in[0,1]$ be the two endpoint probabilities of exceeding $y$, including retention, and $\delta_i=p_i^1-p_i^0$. The probabilities depend on $y$. Let $M_i=\int_0^H|\delta_i|\,dy$, $M=\sum_i M_i\le nH$. Use the rank weights $d_1\ge\cdots\ge d_K\ge0$. Write $\Phi$ for the vector of integrated marginal values, $g(t)$ for the whole gradient at common inspection probability $t$ and $G(z)=g(\sigma(z))\sigma'(z)$, where $\sigma(z)=e^z/(1+e^z)$.
+
+**Claim.** Choose any $0<D<\pi/2$. Set $c=\cos(D/2)$, $r=\cos D$, $b=r/K$, $\rho=r-b$ and $a=bc$. Interpret $\rho^{1-K}=1$ for $K=1$. Then for either sign
+
+$$
+ \int_{\mathbb R} \|G(x\pm iD)\|_1\,dx
+ \le d_1 H B,\qquad B=\frac{2 e^a}{a c^2}\rho^{1-K}.
+$$
+
+The bound has no dependence on the number of sites, the number of possible replies or the number of score intervals. It is an integrated bound on the **sum of absolute magnitudes**, stronger for long lists than merely summing §456.
+
+**Proof.** Write $t=\sigma(x)$ on the real axis. At any $z=x+i\theta$ in the closed strip, $\lvert1+e^z\rvert\ge c(1+e^x)$ and therefore $\lvert\sigma'(z)\rvert\le t(1-t)/c^2$. For the complex success probability $p_j(z)=(p_j^0+p_j^1 e^z)/(1+e^z)$ the same triangle bound for the numerator and the upper triangle bound for the denominator give $|p_j(z)|\ge c p_j(x)$. By §456,
+
+$$
+ |1-p_j(z)|+\rho |p_j(z)|\le 1-b|p_j(z)|
+ \le \exp(-a p_j(x)).
+$$
+
+At this height the derivative with respect to the purchase of $i$ is $\delta_i$ times the weighted sum of the first $K$ coefficients of the product over rivals. Taking absolute values and weighting by powers of $\rho$ as in §456 bounds it by
+$d_1|\delta_i|\rho^{1-K}\exp(-a\sum_{j\ne i} p_j(x))$. For $K=1$ the constant term suffices. Put $P_0=\sum_j p_j^0$ and $P_1=\sum_j p_j^1$. Removing any one rival raises the exponential bound by at most $e^a$ and $\sum_i|\delta_i|\le P_0+P_1$. Since $t(1-t)dx=dt$, the remaining integral in $x$ is bounded, apart from the stated factors, by
+
+$$
+ \int_0^1 (P_0+P_1)e^{-a((1-t)P_0+tP_1)}\,dt\le 2/a .
+$$
+
+Indeed the $P_0$ term only increases when the $tP_1$ term in the exponent is deleted, and the resulting integral is at most $1/a$. For $P_1$ use the opposite endpoint. This also covers zero totals. Integrate the uniform bound in height to finish.
+
+## 476. How many depths suffice for the whole list?
+
+For spacing $s>0$ the two-sided infinite trapezoidal rule has summed absolute error at most $2d_1 H B/(\exp(2\pi D/s)-1)$. Apply the contour argument of §456 to each coordinate. At a given nonzero frequency take the sum of the magnitudes **after** shifting the integral, bounded above by integrating the sum of absolute values along one boundary. Section 475 gives the factor $d_1 H B$, and summing the two geometric series gives the claim.
+
+Retaining the indices $-J,\ldots,J$ adds at most $2d_1 Ms e^{-(J+1)s}/(1-e^{-s})$ by §456. Thus even without further compression, choosing
+$$
+ s=\frac{2\pi D}{\log(1+4B/\epsilon)},\qquad
+ J=\left\lceil\frac{\log(4n/\epsilon)}s\right\rceil
+$$
+gives $\ell^1$ error at most $\epsilon d_1 H$ for $0<\epsilon<1$. This costs $O_K(\log(2/\epsilon)\log(2n/\epsilon))$ **common depths**, including the ones very near zero and one. For a fixed tolerance the dependence on list size is only logarithmic. When the per-score cost is high, even a moderate reduction in this count matters.
+
+For any subset $S$, the error of its price sum is bounded by the same norm. If an algorithm maximizes the sum of prices over an arbitrary fixed family of allowed subsets, optimizing the approximate prices loses at most this norm in the exact objective. Indeed the difference of the two incidence vectors has maximum coordinate magnitude at most one. For some other decision rule, including greedy ordering by value per token, the subtotal guarantee still holds but need not imply this regret bound.
+
+## 477. Compressing nearly identical endpoint samples
+
+For rank one, the $\ell$th real derivative of $g_i$ on $[0,1]$ is bounded by $d_1 M_i (n-1)_{\ell}$, with the falling factorial interpreted as zero above $n-1$. Differentiate the product of the $n-1$ affine rival factors. An ordered tuple of different factors contributes at most one in absolute value times $|\delta_i|$. With general finite rank the same reasoning gives the additional factor $2^\ell$. Each differentiated factor is a multiple of $u-1$ in the count variable, of coefficient norm at most two, and each untouched factor has norm one in the sum of absolute coefficients.
+
+Keep indices $-m$ through $m$ exactly, for $0\le m\le J$. One remaining tail of the finite quadrature has locations $t_j=\sigma(-js)$, $j=m+1,\ldots,J$, and positive weights $s t_j(1-t_j)$. Write $W$ for their sum and $T$ for their largest location. The other tail is a reflection. For $k$ smaller than the number of tail atoms, apply $k$-point Gaussian quadrature **to this discrete measure**. It preserves positivity, total mass and polynomials through degree $2k-1$. For larger $k$ keep the atoms.
+
+For completeness, multiplication by the coordinate on polynomials of degree below $k$ with this discrete inner product has a symmetric tridiagonal matrix in an orthonormal polynomial basis. Match the norm of the constant by the total mass $W$. Its eigenvalues lie in the convex hull of the atoms by the Rayleigh quotient. Use each as a node, with weight $W$ times the squared first component of the eigenvector. The off-diagonals are nonzero while there are enough distinct atoms, so no weight vanishes. For moments through $2k-1$ a walk from degree zero back to itself cannot reach degree $k$ and return. Thus the compression preserves exactly those moments.
+
+Let $\lambda=1$ for the maximum and $\lambda=2$ for general rank. Interpolate each $g_i$ at the roots of the Chebyshev polynomial of degree $2k$ on $[0,T]$. The monic polynomial vanishing there has norm $2(T/4)^{2k}$, by shifting the cosine polynomial with leading coefficient $2^{2k-1}$. The interpolation remainder, applied to each positive measure of mass $W$ and summed over both tails and all coordinates, gives the additional bound
+
+$$
+ 8 W d_1 M \frac{(n-1)_{2k}(\lambda T/4)^{2k}}{(2k)!}.
+$$
+
+Here the sum of coordinatewise suprema is bounded using the same $M_i$ throughout. This avoids treating the integral of a supremum as a supremum of integrals. Take $m=\lceil \log n /s\rceil$ or smaller if the grid ends before that. Then $nT\le1$ and $W\le e^{-ms}\le 1/n$. At fixed rank, reserving part of the tolerance for this compression gives $O_K(\log(2n)\log(2/\epsilon))$ **retained evaluations** including endpoint samples. One may form the longer grid first. The number of gradient evaluations differs from the cost of constructing a reusable grid.
+
+For the maximum, §457's lower score cutoff at probability $\delta$ contributes at most $\delta M/2$ times the sum of the retained weights when each skip value equals its mean reply. For general endpoints, integrating the absolute difference in the two probabilities on discarded heights gives the safe bound $\delta M$ times that sum. This sum of weights is computed directly. Numerical error in generating the grid or evaluating the field is extra.
+
+## 478. No fixed positive rule can avoid logarithmic growth
+
+The rule may depend on $n$ and the tolerance. It must choose the **same** real nodes in $[0,1]$ and nonnegative weights before seeing the site probabilities. It must approximate the whole vector to summed absolute error at most $1/4$ on the following laws. These have $H=2$, so this is a fixed normalized tolerance of $1/8$.
+
+Let $n\ge16$. Use skip value one and equally likely replies zero and two. Retain every site independently with probability $2a$. For each of the $J=1+\lfloor\log_2(n/16)\rfloor$ choices $a=4\cdot2^j/n\le1/4$, $j=0,\ldots,J-1$, the sum of all derivatives is
+$$
+ F_a(t)=na[(1-at)^{n-1}-(1-2a+at)^{n-1}].
+$$
+The integral $1-2(1-a)^n+(1-2a)^n$ lies in $[1-2e^{-4},1]$. Thus the positive quadrature sum $Q(F_a)$ is between $3/4-2e^{-4}$ and $5/4$.
+
+**One node cannot cover all scales.** At $t=1$ all derivatives vanish. Else write $F_a(t)=na(1-at)^{n-1} U(x_a)$ for $x_a=2a(1-t)/(1-at)$ and $U(x)=1-(1-x)^{n-1}$. On successive allowed scales $x_{2a}\ge x_a>0$ and $x_{2a}/x_a=2(1-at)/(1-2at)\le8/3$. The increasing concave $U$ vanishes at zero. Consequently
+$$
+ 2\left(1-\frac{at}{1-at}\right)^{n-1}
+ \le F_{2a}(t)/F_a(t)
+ \le \frac{16}3 e^{-(n-1)at}.
+$$
+When $nat\le1/8$ the left bound is at least $12/7$ by Bernoulli's inequality. When $nat\ge4$ the right bound is below $1/4$. There are at most five intermediate dyadic indices. Summing the increasing and decreasing geometric tails gives
+$\sum_a F_a(t)\le(12/5+5+4/3)\max_a F_a(t)<9\max_a F_a(t)$ for $t<1$, and the non-strict bound suffices at one.
+
+A node with weight $w$ has $w\max_a F_a(t)\le5/4$ because every other weighted term at that maximizing scale is nonnegative. For $r$ nodes, summing over the laws implies
+$$
+ J(3/4-2e^{-4})\le\sum_a Q(F_a)\le 9(5/4)r .
+$$
+In particular $r\ge J/16$. Together with §476 this gives $\Theta(\log n)$ common positive nodes at any fixed normalized tolerance at most $1/8$ for this bounded maximum problem in the worst case. The constants in the lower bound are loose. It is not a bound for signed rules, nodes adapted to measured data, a circuit that integrates coefficients directly, or exploiting the known analytic answer for these laws.
+
+## 479. Why ordinary Gaussian resolution can need a square root
+
+Take just $a=1/4$ in §478. Let $Q_m$ denote ordinary Gauss–Legendre quadrature on $[0,1]$ with $m$ nodes. Its smallest node $t_*$ is at least $1/(m(m+1))$. Indeed the polynomial $(1/m!)\,d^m(t^m(1-t)^m)/dt^m$ is orthogonal to lower degrees by integration by parts. Its constant coefficient is one and its linear coefficient is $-m(m+1)$. Its roots are the Gaussian nodes. The sum of their reciprocals is $m(m+1)$.
+
+For $\lambda=(n-1)a$, on the support of this positive rule,
+$F_a(t)\le na\exp(-\lambda t)\le na\exp(-\lambda t_*/2)\exp(-\lambda t/2)$.
+The rule underestimates the integral of the last exponential. Its polynomial Hermite interpolant matching values and first derivatives at all nodes has degree at most $2m-1$ and lies below the function since the derivative of order $2m$ is positive and the node product is squared in the remainder. Integrate the interpolant exactly and use $\int_0^1 e^{-\lambda t/2}\,dt\le2/\lambda$. Thus
+
+$$
+ Q_m(F_a)\le \frac{2n}{n-1}\exp\left(-\frac{(n-1)a}{2m(m+1)}\right).
+$$
+
+For summed absolute error at most $1/4$, this must be at least $3/4-2e^{-4}$. It follows that $m=\Omega(\sqrt n)$ for ordinary Gaussian nodes on the original inspection axis. This does not apply to a Gaussian rule after changing variables or a Gaussian quadrature of the discrete tails as in §477. It also does not bound the best solver on small book questions.
+
+## 480. A published error bound on the same polynomial
+
+To compare with the positive-tolerance construction of [QuadraSHAP, Proposition 3](https://arxiv.org/html/2605.05870v4#S3), apply the product estimate to the two unit-height intervals separately. With $\ell=\log\rho>0$ its factor is
+$$
+ B(m,\Lambda)=\inf_{\ell>0}
+ \frac{32}{15(1-e^{-2\ell})}
+ \exp\left(\Lambda\sinh^2(\ell/2)-2m\ell\right).
+$$
+For positive $\Lambda$, the logarithmic derivative is $-2/(e^{2\ell}-1)+(\Lambda/2)\sinh\ell-2m$, strictly increasing through zero. This supplies a one-variable numerical check. For the upper interval the two factors are $1$ and $1-a$. For the lower they are $1-2a$ and $1-a$, whose largest magnitude is $1-a$. The two derivative signs oppose. Taking absolute errors before adding gives
+$$
+ na\left[B(m,(n-1)a)+(1-a)^{n-1}B(m,(n-1)a/(1-a))\right].
+$$
+When $2m\ge n$ the true quadrature error is zero by degree. We compare this sufficient bound, the observed error of Gaussian integration and the bound in §§475–477. A sufficient order may substantially overestimate the necessary one. The publication applies to more general product games. Our bound exploits the probability and rank structure, including an integral over height. No comparison to the paper's end-to-end software or hardware is implied.

@@ -57,3 +57,25 @@ Yes. The [live exhaustive audit](../results/water_long_audit.csv) compared 8,325
 | **Four types, chosen earlier** | **57,563** | **0.69%** | 6.13% | 10.10% |
 
 The chosen method used 623,620,160 interactions versus **10,174,847,649** in a complete pass. It also formed 448,984,265 vector products, the same as the direct method. The one-type alternative spent less overall while inspecting more paragraphs. Table-only queries also met the half-work target, at 6.51% or 10.46% including type products. [Index sizes](../results/water_long_storage.csv) · [Individual checks](../results/water_long_visits.csv) · [Does the score recover evidence?](SHELVES.md)
+
+## What changes when a reader types a question?
+
+**Passage selection was 2.22× faster for contextual questions. From raw text the advantage was 1.13×.** The tightest rule fully opened 0.69% of passages, yet a cheaper rule opening 5.98% finished first. For the latter, tokenization and neural encoding took 13.22 seconds, constructing the word comparison table and corrections took 12.32 seconds and selection took 2.98 seconds. Eliminating the search entirely would improve the resulting service by at most another 1.12× at these costs.
+
+Each reader received all 1,547 raw questions on the 16 larger editions, **twice**, in opposite orders. We also reversed method order within each question. No question embedding or previous answer was reused. The timer starts with the string and stops with eight addresses and eight scores. It assumes the book index, shared tables and any models are resident. It excludes excerpt display, response generation and the original cost of encoding a book. [Protocol](../STREAM-CLOCK.md) · [Hardware](../results/stream_long_hardware.csv)
+
+| Question input and passage rule | Fully opened | Selection, s | Entire retrieval, s | Median, ms | 95th percentile, ms |
+|---|---:|---:|---:|---:|---:|
+| Context, scan blocks of eight terms | 100% | 6.62 | 32.16 | 9.92 | 15.44 |
+| Context, four strongest types | 0.69% | 4.61 | 30.14 | 9.36 | 14.15 |
+| Context, mean and initial eight | 5.98% | **2.98** | **28.51** | 8.93 | 12.80 |
+| Word table, scan blocks of eight terms | 100% | 6.61 | 19.07 | 5.73 | 10.84 |
+| Word table, four strongest types | 1.01% | 4.51 | 16.96 | 5.17 | 9.20 |
+| Word table, mean and initial eight | 9.00% | **3.74** | **16.20** | 4.96 | 8.47 |
+| BM25, a different score | 100% | 0.22 | 0.72 | 0.21 | 0.40 |
+
+[Both passes combined](../results/stream_long_totals.csv). For the selected contextual method, simultaneous intervals for the selection and entire retrieval ratios were 1.95 to 2.45 and 1.08 to 1.18. For the word table the corresponding estimates were 1.77 [1.52, 1.97] and 1.18 [1.11, 1.24]. These are [20,000 paired edition draws](../results/stream_long_pairs.csv), adjusted for eight comparisons. The collection includes two editions of the same work. Grouping them in a [sensitivity analysis](../results/stream_long_sensitivity.csv) gives 1.95 to 2.47 and 1.09 to 1.18 for the first two ratios. Neither analysis establishes a twofold improvement for selection with the stipulated confidence.
+
+**What was preserved?** Within each question representation the three implementations returned identical ordered addresses and score bits on every run. The bounds certified the underlying real expression's entire top set on both passes. Four contextual requests on each pass had insufficient separation to certify the order by this criterion. The observed orders still matched both each other and the earlier batched readers. Switching question representations changed the scores. Contextual input completed **452** questions at eight, the word table 445, BM25 365 and the earlier trained ranker 547. The last is a saved quality reference, with no corresponding service time here. [Independent evidence grades](../results/stream_long_quality.csv)
+
+**What stayed resident?** Across editions the [ready numeric arrays](../results/stream_long_index.csv) would sum to 668.12 MB if retained together, from 16.92 MB of per-edition records. This measurement serves one edition at a time. Add a shared 24.62 MB table, token vocabulary and any required encoder. It took 0.80 seconds to read and verify records and 0.67 seconds to prepare them. Loading the tokenizer, encoder and shared lookup took a further 0.023, 1.215 and 0.033 seconds respectively. The separate BM25 build took 1.56 seconds. Its counted numeric arrays sum to 26.07 MB, excluding dictionaries and other runtime objects. The [original writing experiment](SHELVES.md) used 1,424 seconds for source encoding alone. Smaller saved files, lower ready memory and cheaper retrieval are separate objectives.

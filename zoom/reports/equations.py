@@ -628,3 +628,339 @@ def water(b):
     b.foot(
         "evidence/WATER.md   /   water_long_audit.csv   /   stream_times.csv   /   Theory 422-423"
     )
+
+
+def _original(panel, key):
+    v = row(panel, book="pooled", panel="all", subset="all", reader=key)
+    n = int(v["n"])
+    assert n == 1953
+    return [
+        f"{float(v['error']):.2%}" if v["error"] else "-",
+        f"{float(v['overlap']):.2%}",
+        *(f"{round(float(v[j]) * n):,}" for j in ("any3", "complete8", "complete32")),
+    ]
+
+
+def vertices(b):
+    y = b.section(
+        "vertices",
+        "P   /   A book without the original network      12",
+        "When only the best word counts",
+        "A stronger reader compares each of 32 question directions to all the words in a paragraph. Only the best response for each direction contributes. The winners also tell us how a small change in the question would change the score.",
+    )
+    y = b.heading(y, "How much should we remember about each position?")
+    tab = [["Book record", "MB", "Error", "Overlap", "Any at 3", "All at 8", "At 32"]]
+    for key, label, size in (
+        ("half", "Original, 16 bits", "1,039"),
+        ("rate2", "2 bytes", "16.76"),
+        ("field", "3 bytes", "22.17"),
+        ("rate4", "4 bytes", "27.58"),
+        ("rate6", "6 bytes", "38.40"),
+        ("rate12", "12 bytes", "70.87"),
+        ("rate24", "24 bytes", "134.07"),
+        ("trained", "Trained reranker", "-"),
+    ):
+        tab.append([label, size, *_original("vertices_quality", key)])
+    y = b.table(y, [U - 372, 57, 57, 70, 65, 65, 58], tab, emph=(6,), height=22, pt=9.15)
+    y = b.note(
+        y + 14,
+        "Overlap is the share of the original top eight retained, pooled over 1,953 questions. Error compares scores after centering within each question. Counts give requests with at least one source in three or all the required sources in eight or 32.",
+    )
+    y = b.two(
+        y + 16,
+        (
+            "Do derivatives earn their space?",
+            "At three bytes we obtained 71.70% overlap using 256 questions and their gradients. The same 256 scores alone gave 70.29%. Spending twice as many questions on ordinary scores reached 71.38%.",
+        ),
+        (
+            "The cost of a new question",
+            "There are 5.41 million retained positions in 20 editions of 19 works. The twelve-byte record cuts storage 14.66 times. Counting the shared question model and tokenizer reduces the factor to 5.72. Exact words still cost extra.",
+        ),
+    )
+    y = b.callout(
+        y + 12,
+        "What did the twelve-byte memory miss?",
+        "By work, the change in complete evidence was -0.58 points. The adjusted interval of -1.51 to +0.44 still permits a loss greater than a point. Of 509 questions needing four sources, it completed none at eight passages. The full model completed one.",
+        warm=True,
+    )
+    b.stop(y)
+    b.foot(
+        "evidence/VERTICES.md   /   vertices_quality.csv   /   vertices_changes.csv   /   Theory 424-426"
+    )
+
+
+def last(b):
+    y = b.section(
+        "last",
+        "P   /   A book without the original network      13",
+        "The cost of the last winner",
+        "Suppose the three best passages according to the detailed reader sit at positions 1, 5 and 7 in the quick ranking. If we always read in that order, even a perfect stopping rule must read through position 7 to find all three.",
+    )
+    y = b.heading(y, "When is the current list safe to return?")
+    y = b.par(
+        y,
+        "After three checks, estimate the usual difference between detailed and quick scores. Keep comparing the weakest current winner with the strongest unchecked candidate after that adjustment. Calibrate how large a lead to require on eight development books.",
+    )
+    y = b.par(
+        y + 4,
+        "The gap can only widen. In a retrospective calculation, the critical gap is the last one before finding the last true winner. A smaller threshold lets the reader stop too early. We computed the joint requirement for all three lists.",
+    )
+    y = b.heading(y + 17, "How many passages did the reader actually inspect?")
+    tab = [["Return", "Opened", "95th pct.", "Exact lists", "All evidence", "Full"]]
+    for k in (3, 8, 32):
+        v = row("last_results", target="rate12", alpha=0.05, rule="live", k=k, subset="all")
+        tab.append(
+            [
+                str(k),
+                f"{float(v['opened']):.2f}",
+                f"{float(v['p95']):.1f}",
+                *(f"{round(float(v[j]) * 1953):,}" for j in ("exact", "complete", "full")),
+            ]
+        )
+    y = b.table(y, [U - 394, 70, 75, 87, 100, 62], tab, emph=(2,), height=24)
+    y = b.note(
+        y + 14,
+        "Full counts all evidence found by the detailed twelve-byte reader. Exact lists require its order too. On 1,855 of 1,953 requests we reproduced all three lists. One more would have met the empirical 95% target.",
+    )
+    y = b.heading(y + 16, "Could a better stop halve the work?")
+    tab = [["Return", "Fixed mixture", "Perfect foresight", "Best ratio", "Actual ratio"]]
+    for k in (3, 8, 32):
+        v = row("last_limits", target="rate12", alpha=0.05, rule="live", k=k)
+        tab.append(
+            [
+                str(k),
+                f"{float(v['lower']):.2f}",
+                f"{float(v['oracle']):.2f}",
+                f"{float(v['best_possible']):.2f}×",
+                f"{float(v['mixture_ratio']):.2f}×",
+            ]
+        )
+    y = b.table(y, [U - 395, 95, 119, 90, 91], tab, emph=(3,), height=23)
+    y = b.par(
+        y + 21,
+        "At 32 results, even assigning every permissible failure to the most expensive questions leaves 53.54 passages to check on average. A random mixture of fixed limits matches the observed success at 105.67. There is no twofold gain here without changing what we open.",
+    )
+    b.stop(y)
+    b.foot("evidence/LAST.md   /   last_results.csv   /   last_limits.csv   /   Theory 427-429")
+
+
+def neighbors(b):
+    y = b.section(
+        "neighbors",
+        "P   /   A book without the original network      14",
+        "Can we open just one word?",
+        "A whole paragraph can be expensive to check when only one word could change its score. We tested a reader that opens promising individual word matches and keeps a running lower bound on each candidate's full score.",
+    )
+    y = b.heading(
+        y,
+        "The right order can survive the wrong scores",
+        "Suppose the three best scores are 7, 5 and 1. Finding lower bounds of 6 and 2 for the first two is enough to make them unbeatable in order. The first already beats 5 and the second beats 1. We can test that sufficient condition afterwards using a full pass.",
+    )
+    y = b.heading(y + 16, "The partial read on 1,953 questions")
+    tab = [["Return", "Exact lists", "Checks", "Distinct records", "All evidence", "Full"]]
+    for k in (3, 8, 32):
+        v = row("neighbor_outcomes", alpha=0.025, rule="live", version="fitted", k=k, subset="all")
+        tab.append(
+            [
+                str(k),
+                f"{int(v['wins']):,}",
+                *(f"{float(v[j]):,.0f}" for j in ("pairs", "distinct")),
+                v["answers"],
+                v["target"],
+            ]
+        )
+    y = b.table(y, [U - 395, 80, 74, 108, 87, 46], tab, emph=(2,), height=23)
+    y = b.note(
+        y + 14,
+        "Checks are detailed word comparisons per request. A record can serve more than one direction. Across all three list sizes, 1,896 requests reproduced the full order. The sufficient condition covered 1,892. All of them succeeded.",
+    )
+    y = b.heading(y + 17, "The saving depends on the alternative")
+    tab = [["Return", "Whole paragraphs", "Fixed word counts", "Cheap score band"]]
+    for k in (3, 8, 32):
+        gains = []
+        for challenge in ("prefix", "rank", "band"):
+            v = row(
+                "neighbor_frontier",
+                rule="live",
+                alpha=0.025,
+                version="fitted",
+                k=k,
+                metric="pairs",
+                challenge=challenge,
+            )
+            gains.append(f"{float(v['gain']):.2f}×")
+        tab.append([str(k), *gains])
+    y = b.table(y, [U - 395, 132, 131, 132], tab, emph=(2,), height=23)
+    y = b.note(
+        y + 14,
+        "Ratios compare mean detailed checks at the same or higher list accuracy, allowing mixtures of fixed settings. Each new column admits another family of controls. They use observed test success to match the operating point.",
+    )
+    y = b.callout(
+        y + 10,
+        "A simpler policy narrows the gap",
+        "The separately fitted score band spent 27,015 checks at eight, about 1.26 times the adaptive cost. It also recovered 15 more of the complete three-list orders. Both approaches need the underlying index and question encoding.",
+    )
+    b.stop(y)
+    b.foot(
+        "evidence/NEIGHBORS.md   /   neighbor_outcomes.csv   /   neighbor_frontier.csv   /   Theory 433-434"
+    )
+
+
+def twins(b):
+    y = b.section(
+        "twins",
+        "P   /   A book without the original network      15",
+        "Could we replace both encoders?",
+        "A smaller network learns to adjust the average vector of a word in the light of its neighbors. The writer does this once for the book. A second network applies the same idea to each new question. We replaced them one at a time and together.",
+    )
+    y = b.heading(y, "Three things a student can learn")
+    y = b.par(
+        y,
+        "Vector training copies coordinates. Value training adds the scores for the question and its individual directions. Winner training adds a penalty when the new reader gives a different word a better score than the original winner.",
+    )
+    tab = [["What changed", "Error", "Overlap", "Any at 3", "All at 8", "At 32"]]
+    for key, label in (
+        ("reference", "Original"),
+        ("faces_query", "Question only, winner"),
+        ("faces_document", "Book only, winner"),
+        ("static_both", "Both, static averages"),
+        ("vector_both", "Both, vector"),
+        ("values_both", "Both, value"),
+        ("faces_both", "Both, winner"),
+        ("trained", "Trained reranker"),
+    ):
+        tab.append([label, *_original("twins_quality", key)])
+    y = b.table(y + 9, [U - 326, 58, 68, 70, 69, 61], tab, height=23, emph=(7,))
+    y = b.note(
+        y + 14,
+        "Counts out of 1,953 requests. All paragraphs are scored. Replacing only the question encoder preserved more of the first eight addresses but lost more complete evidence than replacing only the book encoder.",
+    )
+    y = b.two(
+        y + 19,
+        (
+            "A smaller model",
+            "The two learned corrections have 387,072 parameters together. With the lookup table and tokenizer, their shared files take 13.99 MB. The original bundle took 134.32 MB. A full table of passage vectors still takes about a gigabyte.",
+        ),
+        (
+            "A different loss",
+            "Relative to value training, the winner penalty reduced score error by 1.57 points and increased overlap by 0.90, averaging by work. Its evidence gain of 0.97 points remained uncertain. Keeping the original vectors avoids that approximation.",
+        ),
+    )
+    y = b.par(
+        y + 16,
+        "The trained reranker uses different inputs. Its lead of 114 complete sets over the two small networks is a reminder to evaluate the passages, even when copying the teacher is the training objective.",
+    )
+    b.stop(y)
+    b.foot("evidence/TWINS.md   /   twins_quality.csv   /   twins_pairs.csv   /   Theory 430-432")
+
+
+def gauge(b):
+    y = b.section(
+        "gauge",
+        "P   /   A book without the original network      16",
+        "How can a perfect match lose?",
+        "One passage contains the exact question vector. Another word in the passage scores 0.647. The packed reader chooses that word first and refines only its score. A different passage scoring 0.800 then beats a passage that deserved 1.000.",
+    )
+    y = b.heading(
+        y,
+        "An exact symmetry exposes a numerical error",
+        "For unit vectors, append the same coordinates on both sides and normalize again. Every cosine distance shrinks by the same factor. All rankings stay fixed in exact arithmetic. In the released Col-Bandit 0.1.0 package, however, an early integer comparison can use different scales for different words.",
+    )
+    y = b.par(
+        y + 4,
+        "The scale depends on the sixth largest absolute coordinate. Six copies of 0.375 set that coordinate to a common value in all our vectors. The other ten new entries are zero. Five and sixteen copies at the same total length provide controls.",
+    )
+    y = b.heading(y + 14, "Eight results for each of 1,953 book questions")
+    tab = [["Search", "Overlap", "Exact lists", "Complete", "Words"]]
+    for k, label in (
+        ("direct", "Direct scoring"),
+        ("raw_packed", "Packed, original"),
+        ("five_packed", "Packed, five constants"),
+        ("six_packed", "Packed, six constants"),
+        ("sixteen_packed", "Packed, sixteen constants"),
+        ("raw_cb20", "Adaptive, original"),
+        ("six_cb20", "Adaptive, six constants"),
+        ("prefix64", "Shortlist of 64, then direct"),
+    ):
+        v = row("gauge_test_outcomes", subset="all", method=k)
+        tab.append(
+            [
+                label,
+                f"{float(v['overlap']):.2%}",
+                f"{int(v['n_exact']):,}",
+                v["n_complete8"],
+                f"{float(v['words']):,.0f}",
+            ]
+        )
+    y = b.table(y, [U - 298, 66, 85, 80, 67], tab, emph=(4, 7), height=22)
+    y = b.note(
+        y + 14,
+        "Overlap credits each direct address recovered. Exact lists require all eight in order. Complete counts the questions with all marked evidence, including any requests with unlocated paragraphs as misses. Words gives the mean length of the result.",
+    )
+    y = b.callout(
+        y + 10,
+        "A gain of 162 complete sets in one implementation",
+        "Six constants restored the direct count of 626, with one gain and one loss. Every main version still completed only one of 509 four-source requests. Input width rose from 96 to 112. The change restores a numerical property of the score.",
+    )
+    b.stop(y)
+    b.foot(
+        "evidence/GAUGE.md   /   gauge_example.csv   /   gauge_test_outcomes.csv   /   Theory 436-438"
+    )
+
+
+def argument(b):
+    y = b.section(
+        "argument",
+        "P   /   A book without the original network      17",
+        "Can the repair travel?",
+        "We kept all six constants and switched to a different encoder and task. The new reader searches for a counterargument among 8,674 documents. Each of the 1,406 queries also appears verbatim in that collection.",
+    )
+    y = b.heading(
+        y,
+        "First place concealed the error",
+        "Every reader agreed on the top result for every query. On 1,404 requests that result was a copy of the input. In 108 cases the copy had a different identifier. We removed it by matching the text and measured whether the remaining four choices included the marked counterargument.",
+    )
+    tab = [["Search", "Overlap at 5", "Ordered", "At 4", "Hits", "Hit rate"]]
+    for k, label in (
+        ("direct", "Direct scoring"),
+        ("raw_packed", "Packed, original"),
+        ("six_packed", "Packed, six constants"),
+        ("raw_adaptive", "Adaptive, original"),
+        ("six_adaptive", "Adaptive, six constants"),
+    ):
+        v = row("argument_outcomes", subset="all", method=k)
+        tab.append(
+            [
+                label,
+                *(f"{float(v[j]):.2%}" for j in ("overlap5", "exact5", "overlap4")),
+                v["hits"],
+                f"{float(v['hit4']):.2%}",
+            ]
+        )
+    y = b.table(y + 9, [U - 337, 82, 70, 69, 44, 72], tab, emph=(3, 5), height=25)
+    y = b.note(
+        y + 15,
+        "The first two columns of results compare the returned five to the direct top five. At 4 measures overlap after removing the copy. Five marked targets are absent from this release. They remain in the denominator.",
+    )
+    y = b.heading(y + 17, "Two chances to lose the only relevant result")
+    y = b.two(
+        y + 4,
+        (
+            "Before early stopping",
+            "The repaired full calculation recovered 7,027 of 7,030 addresses. It gained one hit and lost one. Both occurred in one group of related requests, so even a zero interval for the difference can hide a genuine change.",
+        ),
+        (
+            "After early stopping",
+            "The repaired adaptive reader gained six hits but lost 19. Against direct scoring that is -0.92 points, with an adjusted interval of -1.78 to -0.14. A close match to the full score still allowed losses from removing a passage too soon.",
+        ),
+    )
+    y = b.callout(
+        y + 12,
+        "Score the task after checking the arithmetic",
+        "Overlap improved by 4.55 points for full search and 3.74 for adaptive search. Neither change establishes a gain in judged relevance. Uncertainty uses 175 groups connected by debate or repeated query, with 20,000 paired resamples.",
+        warm=True,
+    )
+    b.stop(y)
+    b.foot(
+        "evidence/ARGUMENT.md   /   argument_outcomes.csv   /   argument_pairs.csv   /   ArguAna"
+    )

@@ -48,6 +48,24 @@ All [twelve planned comparisons](../results/occlusion_test_effects.csv) use the 
 
 **Cost.** Replaying the classifier on all surviving inputs from the original last layer before choosing the 1,973 purchases raised change F1 to 91.56. Replaying six layers first raised it to 93.27. The estimated neural work in these two cases was 60.51% and 105.82% of all exact intervention calls, including the additional replay. The estimate excludes common construction and overhead. The `upfront` and `cost` columns are additive. With a variable call price, the field spent 49.996% of this estimated allowance on 2,144 calls and reached 91.47 F1, versus 91.26 for the pair attention alternative. Its gain was +0.21 points [−0.61, +1.08]. This is a work estimate. A service also has to construct the field, select calls and return the actual claims.
 
+## How long did it actually take?
+
+We reran the [complete service](../experiments/occlusion_live.py) from the original 500 articles with one CPU thread. Each row includes a fresh model load, source read, initial claims, choice of which interventions to buy, the actual purchased reads and a binary list of every surviving claim for each request. The list includes both the claim addresses and the request boundaries. Independent verification and writing the diagnostic files are outside the clock. Methods ran once each in a seeded permutation. A difference of a few seconds is sensitive to the machine.
+
+| Reader | Read and prepare, s | Choose and deliver, s | Total with load, s | Stored arrays, MB | Change F1 | Change recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Always read again | 62.36 | 458.70 | 521.33 | 1.34 | 100 | 100% |
+| Margins and document attributes | 62.58 | 235.28 | 298.12 | 77.93 | 90.09 | 84.93% |
+| Also pair attention | 63.33 | 234.99 | 298.59 | 77.93 | 90.33 | 85.13% |
+| Field | 72.96 | 232.81 | **306.20** | **189.02** | **90.83** | **85.73%** |
+| Pair attention with selective classifier replay | 86.33 | 235.57 | 322.17 | 79.67 | 91.54 | 87.05% |
+
+The field was **1.70×** faster overall than 3,947 exact calls, or 1.97× if the original claims and estimates had already been prepared. The plain estimator ran about eight seconds faster than the field and delivered 39 fewer completely correct responses. The ratio to full reads depends on the cost of the interventions chosen. Half the calls still consumed more than half of the full service's time on the calls themselves. No method here met both the quality and twofold speed requirements.
+
+Stored arrays count the compact source, address and membership arrays, initial claim sets, forecast columns, proposal locations and any extra candidate margins, using decimal MB. They exclude the model, Python overhead, temporary activations, completed responses and the [result files](../results/occlusion_test_live.csv). This is a fixed queue of all candidate omissions. Retaining forecasts for more requests can increase memory.
+
+All methods agreed on the original claims. The first three selective readers reproduced the previous purchases. The selective classifier ran only the proposed rows and cannot recover surprises outside them on unpurchased requests. The maximum absolute margin difference versus the dense replay was 0.000352. Three cutoff decisions changed and one request was exchanged for another in the purchase list. The [verified service responses](../results/occlusion_test_quality.csv) gave 91.54 F1 versus 91.56 for the earlier all-row estimate. Every issued address was checked against the declared choice of full output or forecast.
+
 ## Did these forecasts find human evidence?
 
 Only **2,254 of 17,448** reference claims qualified. Of the total, 9,901 lacked sentence labels, 1,186 were missed initially and 4,093 had no eligible marked omission. Fourteen more lacked a real choice. The remaining claims spanned 379 articles and 17,243 candidate sentences. Only 400 of those claims ever changed under a permissible deletion. The following measures concern a small, selected subset. An unmarked sentence can also provide support.

@@ -1,6 +1,6 @@
 # Can one book support many levels of reading?
 
-**Vectorai · Third study · 15 December 2026**
+**Vectorai · Third study · 16 December 2026**
 
 [Five design questions](DESIGN.md) · [Research checkpoint](DECISION.md) · [Detailed results](STATUS.md) · [Open the four-book reader](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf)
 
@@ -17,6 +17,10 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Does it work on larger books? | [Measuring 16 editions of 15 works](evidence/SHELVES.md), [proving when it is safe to skip a passage](evidence/WATER.md) and [starting from a stronger reader](evidence/VERTICES.md) |
 | How much detail must a new question open? | [The last necessary passage](evidence/LAST.md), [opening individual word matches](evidence/NEIGHBORS.md), [measuring whole requests](LAST-CLOCK.md) and [teaching two smaller encoders](evidence/TWINS.md) |
 | How to zoom on a claim | [Linked excerpts in novels](evidence/SCROLL.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
+| Can a mathematically irrelevant change help a deployed model? | [Six extra coordinates and a failed exact match](evidence/GAUGE.md) and [the transfer to 1,406 arguments](evidence/ARGUMENT.md) |
+| What if different sources serve different roles? | [The 16-state assignment field](evidence/ROLES.md), [transferring predictions](evidence/INFLUENCE.md) and [buying beyond the first 64 passages](evidence/SCATTER.md) |
+| Can earlier questions teach a book what the reader wants? | [Online subject inference and a limit on identifying the right passages](evidence/SUBJECTS.md) |
+| Does semantic zoom help actual answers? | [9,830 measured calls on 1,366 reserved questions](evidence/FINISH.md) including a sentence compressor, exact finite verification and adaptive purchases |
 | What can be reused after a question changes | [A change of meaning](evidence/INTENT.md), [when an answer is missing](evidence/ABSENCE.md), [what six layers can learn](evidence/HALF.md) and [what happens when one sentence is removed](evidence/OCCLUSION.md) |
 | Whether cheaper computation holds up against alternatives | [End-to-end search](evidence/SURVEY.md), [a direct integration comparison](evidence/HARMONIC.md) and [the effect on citations](evidence/CONTEXT.md) |
 | How to put a manuscript in the reader | [Local guide](CATALOG.md), [source-only writer results](evidence/PORTABLE.md) and [installation](REPRODUCE.md) |

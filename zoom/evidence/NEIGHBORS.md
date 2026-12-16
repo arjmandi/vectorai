@@ -43,3 +43,24 @@ The best calibrated band in the primary comparison reproduced **1,911** joint li
 Both book records and one shared dictionary cost **87.11 MB** on disk. Their two unpacked search structures occupied 457.69 MB of numerical arrays, before question processing, runtime objects and workspace. The original encoder weights and tokenizer add 134.32 MB on disk. Exact quotations still need text. The initial coarse and fine projections, the identity of each candidate word and the first ranking are outside the interaction count. Even the partial rule touched some context in all 58 proposed passages on average. A direct, contiguous read can do many comparisons at once. The [fresh-call experiment](../NEIGHBORS-LIVE.md) charges for this difference.
 
 At eight and 32 the partial policy preserved the complete-evidence result on **every** request. This includes the failures. On 509 requests for four pieces of evidence it found all four in eight results **zero times** and in 32 results only 24 times. Agreement with a finite scoring function addresses efficiency. It leaves the main quality problem untouched.
+
+## Do those saved comparisons make the reader faster?
+
+**Only against some alternatives.** We ran 31,248 fresh requests, twice per method and question, reversing the service order on one CPU thread. Every request included the real question encoder and returned the UTF-8 bytes for the eight paragraphs. Fresh query coordinates, all eight service rankings per request and all partial charges matched the expected results in the [independent replay](../results/neighbor_test_verification.csv).
+
+| Reader | Correct orders | Complete | Mean pairs | Fine ms | After encoding ms | Total ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Entire fine memory | 1,953 | 615 | 6,033,045 | 5.381 | 5.402 | 14.180 |
+| Coarse alone | 3 | 576 | 0 | <0.001 | 0.695 | 9.472 |
+| First 34 full | 1,909 | 614 | 114,902 | 0.517 | 1.210 | 9.982 |
+| First 55 full | 1,947 | 615 | 180,932 | 0.579 | 1.275 | 10.048 |
+| First 58 full | 1,947 | 615 | 190,128 | 0.587 | 1.281 | 10.058 |
+| **Live correction** | **1,943** | **615** | **21,463** | **1.506** | **2.205** | **10.999** |
+| Cheap band | 1,941 | 615 | 27,015 | 1.205 | 1.901 | 10.675 |
+| Fixed ranks | 1,940 | 615 | 44,867 | 2.312 | 3.006 | 11.768 |
+
+The [service table](../results/neighbor_service.csv) averages requests. A separate [paired comparison](../results/neighbor_intervals.csv) weights works equally and adjusts six intervals together. For a competitive whole-passage control the ratio of 55 full to live was **0.385 [0.324, 0.459]** in the detailed step and **0.915 [0.901, 0.928]** overall. For the cheap band, the same ratios were 0.801 [0.772, 0.833] and 0.971 [0.964, 0.977]. For fixed ranks they were 1.541 [1.496, 1.596] and 1.071 [1.061, 1.078]. The 55-passage comparison used an endpoint obtained with the test success rates. Reading all 58 first-stage passages reaches the same conclusion without that selection.
+
+The full read of 58 passages paid almost nine times as many detailed comparisons as the partial rule yet was faster. Partial access still requires preparing lookups, finding contenders, sorting some of them and scanning candidates again. These measurements establish the net cost of this implementation. They do not assign each operation its own causal share.
+
+Preparing both records took about 1,649 seconds across all editions in the [earlier writing measurements](../results/last_test_costs.csv), with other work present. Full and partial readers of the same shortlist need the same records. The [measured loading costs](../results/neighbor_test_calls.csv) for the coarse and partial arrays totaled 1.62 seconds. The 81.17 MB of book records and [140.26 MB of shared model and table files](../results/neighbor_test_hardware.csv) exclude the original text. The 457.69 MB of active arrays count one copy of each required structure. Comparing every method in one process used additional copies.
