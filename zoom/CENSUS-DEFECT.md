@@ -1,0 +1,5 @@
+# Can we handle a perturbation close to the start as well?
+
+Before running the [second scaling check](CENSUS-COMPACT.md), analyzing the prefix argument exposed an immediate weakness. Even a change at the second position can make the prefix of perfect equality too short. Add an exact test for this case. Suppose both endpoint scores are bounded above by a common translation-invariant law and the first opening attains its bound. For any interval whose length exceeds the last deficient index, moving that interval to the front translates the prior intervals beyond every deficiency. It therefore cannot reduce any of their scores.
+
+Check this extra certificate against the original prefix rule, including the early perturbation planned as a counterexample. To expose the remaining limitation also use one negative perturbation in the middle and a field with unequal slopes. Both preserve the strict opening and closing orders. Count reported candidates exactly at small sizes, then use an integer calculation for much larger bad cases. Distinguish paying for a comparison from permanently retaining the result.

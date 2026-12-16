@@ -3922,6 +3922,198 @@ python -m experiments.tariff_limit
 shasum -a256 results/tariff_{independent,limit}.csv >TARIFF-LIMITS.sha256
 ```
 
+
+## EM. Separate the type of question from the benefit of review
+
+[Plan](REFERRAL.md) · [Question-order audit](REFERRAL-TIES.md) · [Proof](THEORY.md#510-choosing-which-answer-lists-to-send-back-for-review) · [Results](evidence/REFERRAL.md)
+
+Use the training archives, frozen local scores, membership extension and answer addresses from CY through DA. The local fits and per-request rankings stay in `output/referral` and `tmp/enumerate/referral`. Recreate both even if replaying on another machine. The classifier files include their own run metadata. Compare the hash of the complete rank archive and the final totals as well as model predictions. Check the original seals in a fresh checkout before making new ones in a replication copy. The external model has possible exposure to public validation data.
+
+```sh
+shasum -c REFERRAL-{PLAN,PRIORITY,GRADE,TIEPLAN,TIECODE}.sha256
+python -m pytest -q tests/test_referral*.py
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.referral_fit
+shasum -a256 results/referral_{fits,choices}.csv >REFERRAL-ORDERS.sha256
+python -m experiments.referral_grade
+shasum -a256 results/referral_{edits,panels,pairs,{replace,retain}_{limit,summary,curve}}.csv >REFERRAL-REPLAY.sha256
+python -m experiments.referral_ties
+shasum -a256 results/referral_{boundary,robust,gains,type}.csv >REFERRAL-ROBUST.sha256
+```
+
+
+## EN. Price a second read across a continuum of views
+
+[Plan](REVISION.md) · [Continuous release formula](THEORY.md#513-what-a-second-opinion-is-worth-across-a-continuous-range-of-displays) · [Results and audit](evidence/REVISION.md)
+
+Continue after EM using the same environment and all three local score archives from CY and DA. This experiment excludes the external span specialist. The private numeric menus and models are recreated under `tmp/enumerate/revision` and `output/revision`. Reproduce in a separate checkout after verifying the original seals. The commands intentionally separate local decision making from replay of the extra scores. If a newly fitted model has changed file metadata, compare the pre-grading local archive hash and outcome counts rather than assuming a changed binary equals a changed policy.
+
+```sh
+shasum -c REVISION-{PLAN,FIT,FREEZE,GRADE,CHECKPLAN,CHECKCODE}.sha256
+python -m pytest -q tests/test_revision_*.py
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m experiments.revision_fit
+shasum -a256 results/revision_{fits,folds,targets}.csv >REVISION-NETS.sha256
+python -m experiments.revision_freeze local
+shasum -a256 results/revision_{local,ranks}.csv >REVISION-LOCAL.sha256
+python -m experiments.revision_freeze full
+shasum -a256 results/revision_full.csv >REVISION-FULL.sha256
+python -m experiments.revision_grade
+shasum -a256 results/revision_{calibration,integral,displays,benefit,pairs,association}.csv >REVISION-RESULTS.sha256
+python -m experiments.revision_audit
+shasum -a256 results/revision_{identity,movements,binary}.csv >REVISION-CHECK.sha256
+```
+
+
+## EO. Count classes and a million exact source positions
+
+[Scaling design](CENSUS-SCALE.md) · [Sharper screen](CENSUS-COMPACT.md) · [Deficient endpoints](CENSUS-DEFECT.md) · [Results and limits](evidence/CENSUS.md)
+
+Use the C++17 environment of DA with 128-bit integer support. The source tools reuse the earlier membership and interval code. The reserve uses the original MiniLM endpoint fits from CY, temperature .75, with no additional training. Labels play no role in the scaling experiment. The large arithmetic cases are synthetic. Each can take several hundred MB of working storage. The new comparison caps a single returned array at four million rows and solves only the indicated small examples in the adverse families.
+
+```sh
+shasum -c CENSUS-{PLAN,CORE,SCALE,EXPANSION,COMPACT,DEFECT,FIRST,TRIM}.sha256
+python -m pytest -q tests/test_census.py tests/test_census_positions.py tests/test_census_compact.py
+python -m experiments.census_scale small
+shasum -a256 results/census_small.csv >CENSUS-SHORT.sha256
+python -m experiments.census_scale reserve
+shasum -a256 results/census_{search,dense,classes}.csv >CENSUS-RESERVE.sha256
+python -m experiments.census_scale large
+shasum -a256 results/census_large.csv >CENSUS-LARGE.sha256
+python -m experiments.census_compact
+shasum -a256 results/census_compact_{real,fields,growth}.csv >CENSUS-SAFETY.sha256
+```
+
+
+## EP. Three-depth model and the count gradient
+
+[Design](TALLY.md) · [Optimization](TALLY-LEARN.md) · [Meaning of the gradient](THEORY.md#524-what-the-three-losses-teach)
+
+The input audit needs the RoBERTa files from the original source manifest and the expanded archive from DA. Use the pinned Apple Silicon environment for the neural tests. The first calculation uses the CPU device explicitly. The short check includes an independent enumeration of legal paths, including adjacent answers, over lengths 1 through 8. The long check compares against the positive forward sum in C++.
+
+```sh
+shasum -c TALLY-{PLAN,LEARN,IMPLEMENTATION}.sha256
+python -m pytest -q tests/test_tally_{data,law,model,optim,io}.py
+python -m experiments.tally_inputs
+shasum -a256 results/tally_{sizes,windows}.csv >TALLY-SIZES.sha256
+python -m experiments.tally_audit
+shasum -a256 results/tally_cpu_{short,long}.csv >TALLY-CPU.sha256
+```
+
+## EQ. Interpolation certificates and a second hostile field
+
+[Plan](CHORD.md) · [Findings](evidence/CHORD.md)
+
+Use the C++ and reserve prerequisites of EO. The program measures through one million opening and closing positions except on the concave family, which stops at 1,024 and uses exact counts for larger sizes. Only the aggregate comparisons are written.
+
+```sh
+shasum -c CHORD-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_chord.py
+python -m experiments.chord_scale
+shasum -a256 results/chord_{real,fields,rules,dense}.csv >CHORD-RESULTS.sha256
+```
+
+
+## ER. The first quotation under a supplied count forecast
+
+[Design](CROWN.md) · [Rounding check](CROWN-PRECISION.md) · [Findings](evidence/CROWN.md)
+
+Run with the prerequisites of EO and EQ. The exact branch accepts nonnegative integer coordinates below $2^{60}$ and uses unsigned 128-bit products. The synthetic and reserve experiments use binary64 log arithmetic. Preserve the observed disagreements for the last two independent checks. The precision experiment assumes the recorded two discrepancies, and a different platform may yield different cases. The final table reports the correction for a proposed singleton, separate from the original price menu.
+
+```sh
+shasum -c CROWN-{PLAN,EXACT,SCALE,PRECISION,ARITHMETIC,CORRECTION}.sha256
+python -m pytest -q tests/test_crown*.py
+python -m experiments.crown_integer
+shasum -a256 results/crown_{integers,examples}.csv >CROWN-EXACT-RESULTS.sha256
+python -m experiments.crown_scale reserve
+shasum -a256 results/crown_real.csv >CROWN-RESERVE.sha256
+python -m experiments.crown_scale synthetic
+shasum -a256 results/crown_{prices,queries,dense}.csv >CROWN-RESULTS.sha256
+python -m experiments.crown_resolve
+shasum -a256 results/crown_precision.csv >CROWN-RESOLVED.sha256
+python -m experiments.crown_certify
+shasum -a256 results/crown_certified.csv >CROWN-CERTIFIED.sha256
+```
+
+
+## ES. Fit the count reader and freeze adaptive depth decisions
+
+[Calibration and comparisons](TALLY-CHOICE.md) · [Reader training](TALLY-LEARN.md) · [Parallel allocation](RUNGS.md) · [Formal results §§531–534](THEORY.md#531-how-much-is-the-right-to-make-another-decision-worth)
+
+Continue after EP. Prerequisites include the earlier MiniLM and SpanQualifier validation decisions for grading. Use an Apple Silicon machine with MLX, Transformers and the pinned model and tokenizer. The initial gradient tests and the untrained model comparison precede optimization. The pilot has separate state. The full fit can take hours. The choices use only the training reserve. Do not copy model checkpoints, private traces or validation answers into the repository. The essential order is to record the depths before scoring either group of answers.
+
+```sh
+shasum -c TALLY-{CHOICE,CHOICE-CODE,OBSERVE-CODE,GRADE-CODE}.sha256
+shasum -c RUNGS-{PLAN,CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_tally*.py tests/test_rungs*.py
+python -m experiments.tally_audit --gpu
+shasum -a256 results/tally_gpu_{short,long}.csv >TALLY-GPU.sha256
+python -m experiments.tally_base reference
+python -m experiments.tally_base device
+shasum -a256 results/tally_base.csv >TALLY-BASE.sha256
+python -m experiments.tally_fit --pilot
+shasum -a256 results/tally_pilot.csv >TALLY-PILOT.sha256
+python -m experiments.tally_fit
+shasum -a256 results/tally_fit.csv >TALLY-FIT.sha256
+python -m experiments.tally_select
+shasum -a256 results/tally_{search,reserve,selection}.csv >TALLY-SELECTED.sha256
+python -m experiments.tally_observe
+shasum -a256 results/tally_observed.csv >TALLY-OBSERVED.sha256
+python -m experiments.tally_display
+shasum -a256 results/tally_display.csv >TALLY-DISPLAY.sha256
+python -m experiments.rungs_fit
+shasum -a256 results/rungs_{model,charges,lock}.csv >RUNGS-LOCK.sha256
+python -m experiments.tally_grade
+shasum -a256 results/tally_{scores,zoom,effects,public,calibration}.csv >TALLY-RESULTS.sha256
+python -m experiments.rungs_grade
+shasum -a256 results/rungs_{scores,frontier,limits,views,changes,effects}.csv >RUNGS-RESULTS.sha256
+```
+
+
+## ET. Predicting a link from each end
+
+[Scientific question](RECIPROCAL.md) · [Reader design](RECIPROCAL-FIT.md) · [Comparisons](RECIPROCAL-COMPARE.md) · [Evidence across widths](BREADTH.md)
+
+Use the original whole-book editions, 512-position predictions, subject training outputs and earlier 64-review replies from EJ and the preceding experiments. Use the same compiler and CatBoost environment. One CPU thread suffices. The two conditional fits share their training sample. Predictions and local model files remain in `tmp/reciprocal`. These commands produce local observations, choose numerical strengths and prices on validation, and freeze the test readers before accessing their evidence labels. The last three commands are a separate analysis prompted by the results at the large candidate budget.
+
+```sh
+shasum -c RECIPROCAL-{PLAN,FIT,SAMPLE,FIT-CODE,READ,EQUATIONS,COMPARE,SELECTION,DISPLAY-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_reciprocal*.py tests/test_breadth.py
+python -m experiments.reciprocal_train examples
+shasum -a256 results/reciprocal_{examples,filter,terms}.csv >RECIPROCAL-EXAMPLES.sha256
+python -m experiments.reciprocal_train fit
+shasum -a256 results/reciprocal_fits.csv >RECIPROCAL-TRAINED.sha256
+python -m experiments.reciprocal_read pilot
+python -m experiments.reciprocal_read val
+shasum -a256 results/reciprocal_val_read.csv >RECIPROCAL-VAL-READ.sha256
+python -m experiments.reciprocal_read test
+shasum -a256 results/reciprocal_test_read.csv >RECIPROCAL-TEST-READ.sha256
+python -m experiments.reciprocal_select
+shasum -a256 results/reciprocal_{validation,selected}.csv >RECIPROCAL-SELECTED.sha256
+python -m experiments.reciprocal_display
+shasum -a256 results/reciprocal_{display,precision}.csv >RECIPROCAL-DISPLAY.sha256
+python -m experiments.reciprocal_grade
+shasum -a256 results/reciprocal_{cohorts,scores,works,effects}.csv >RECIPROCAL-RESULTS.sha256
+shasum -c BREADTH-{PLAN,CODE}.sha256
+python -m experiments.breadth_grade
+shasum -a256 results/breadth_{curves,depths,bounds,bands}.csv >BREADTH-RESULTS.sha256
+```
+
+## EU. Sharing a list of candidate passages
+
+The [procedure](EXTENT.md) and [operating points](EXTENT-FIT.md) start from the exact per-book score arrays and saved rankings in ET. The selection step uses training data from the development editions only. The reader checks the Incoming addresses for equality with ET, writes 11 local schedules, and publishes their joint checksum. The last step grades both the old and new rankings. Keep the one-thread environment for the numerical comparisons.
+
+```sh
+shasum -c EXTENT-{PLAN,FIT-PLAN,CODE,READ-CODE,GRADE-CODE}.sha256
+python -m pytest -q tests/test_extent*.py
+python -m experiments.extent_fit
+shasum -a256 results/extent_{folds,grid,choices}.csv >EXTENT-FIT.sha256
+python -m experiments.extent_read
+shasum -a256 results/extent_{bills,proof,display}.csv >EXTENT-READ.sha256
+python -m experiments.extent_grade
+shasum -a256 results/extent_{curves,levels,costs,effects,limits,mixtures}.csv >EXTENT-RESULTS.sha256
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

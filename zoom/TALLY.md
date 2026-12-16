@@ -1,0 +1,17 @@
+# Can a reader learn to count evidence before displaying it?
+
+The [count-based law](evidence/CENSUS.md) lets a reader change the relative weight of answers requiring zero, one, two or at least three source intervals. It gives that flexibility even when a class was very unlikely under the original model. It does not say which weights to choose. We will learn a second forecast and test whether giving it any influence can improve the answer.
+
+## Why this test?
+
+* The earlier [MiniLM experiment](evidence/ENUMERATION.md) gained 6.29 exact F1 points when told whether to expect evidence at all. That hint was privileged. Even the [extra readers](evidence/REVISION.md) withdrew many correct names. We want an attainable count signal and a way to know when further reading is useful.
+* Use a shared twelve-layer encoder with an early decision after four layers, a second after eight and a final one after twelve. At each depth estimate both endpoint scores and count logits. A later layer can revise the prediction. At any fixed layer and count mixture, a display expansion must retain previous answers at the same locations. Evaluate both early computation and zoom, with their distinct guarantees.
+* The established model comes from [deepset's RoBERTa base SQuAD 2 release](https://huggingface.co/deepset/roberta-base-squad2/tree/adc3b06f79f797d1c575d5479d6f5efe54a9e3b4). Do not use the third-party MultiSpanQA answer model or any of its output. The version and source digests are recorded in [the source manifest](sources.json). Use the same [MultiSpanQA](https://multi-span.github.io/) release as before. This is a new fit after inspecting previous models on **public validation**, with no access to the private answer key for the official test.
+
+## Data and checks before optimization
+
+Use the expanded training split of 15,690 requests, holding aside 1,574 by hash of the source text. Inspect only the fitting and reserved source structure at this stage. No reserved answer may update neural weights. Preserve every complete request, including the 0-answer cases and sources longer than one window. Use the original first and last byte-pair pieces of each labeled source word as possible opening and closing locations. Count intervals before text normalization. Questions and passages retain the spelling, capitalization and punctuation of the released word sequences joined by single spaces.
+
+Use RoBERTa's pair layout with the four explicit special positions. Repeat the full question for every window, and aim for overlap of up to 96 source pieces. A word present in more than one window uses the occurrence with most context on its shorter side. Break ties in favor of the earlier window. The count classifier uses the mean of the window start states. Keep an audit of window lengths, complete source coverage and parity of word tokenization with encoding a full joined source. If an unusual boundary requires separate treatment, document and check it.
+
+The likelihood uses the eight-state transfer of [§516](THEORY.md#516-separating-the-number-of-intervals-from-their-locations). Before a fitting run, check forward values and gradients with independent enumeration. Compare device arithmetic against the original encoder, using short fitting examples only. Record the precise optimization rule and schedule before training. Select operating parameters and layer routing on the held-aside training subset and separate all later answer evaluation. Keep all private input records, model weights and scores local. Publish aggregate outcomes and checksums.

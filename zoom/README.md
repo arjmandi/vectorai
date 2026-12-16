@@ -18,8 +18,13 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | How much detail must a new question open? | [The last necessary passage](evidence/LAST.md), [opening individual word matches](evidence/NEIGHBORS.md), [measuring whole requests](LAST-CLOCK.md) and [teaching two smaller encoders](evidence/TWINS.md) |
 | Can we remove the cost of the original question encoder? | [A live query in 3.09 ms](evidence/RAPID.md) and [a joint decision for two levels](evidence/RIVER.md) |
 | Can we skip a review without dropping evidence? | [Simulating three judgments](evidence/ROOTED.md), [preserving all the selected passages](evidence/CARRY.md) and [a limit on the total saving](evidence/TARIFF.md) |
+| Can scale reveal information we missed? | [Searching outside the first 512](evidence/RECIPROCAL.md) and [measuring every width from 1 to 512](evidence/BREADTH.md) |
+| Can we shorten a list of candidates? | [Matching the original 512-place evidence targets at 247 places on average](evidence/EXTENT.md) |
 | What does a field say about adding a passage? | [All sixteen choices on a practice question](evidence/CUBE-PILOT.md), [what a second model can see](CUBE-COST.md) and [when refining further cannot change the purchase](CUBE-PRECISION.md) |
 | How to zoom on a claim | [Linked excerpts in novels](evidence/SCROLL.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
+| How large can the field get? | [One million positions and half a trillion intervals](evidence/CENSUS.md) · [A local rule](evidence/CHORD.md) · [A general search with a fixed forecast](evidence/CROWN.md) |
+| Who needs a second opinion? | [The easiest list questions and the most valuable ones](evidence/REFERRAL.md) and [the effect of tied priorities](REFERRAL-TIES.md) |
+| Does the second opinion improve the answer? | [Integrating every display price and checking the cost of withdrawing a name](evidence/REVISION.md) |
 | Can a closer look remove an earlier answer? | [Stable names in a list](evidence/ENUMERATION.md), [compiling a published reader](evidence/DIAGONAL.md) and [pricing a quotation in one pass](evidence/LATCH.md) |
 | How far does numerical resolution go? | [A million price estimates](evidence/SHORE.md), [changing the question's directions](evidence/FANS.md) and [interactions missed by one zoom control](evidence/PROBES.md) |
 | Can a mathematically irrelevant change help a deployed model? | [Six extra coordinates and a failed exact match](evidence/GAUGE.md) and [the transfer to 1,406 arguments](evidence/ARGUMENT.md) |
