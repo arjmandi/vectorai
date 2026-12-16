@@ -41,7 +41,10 @@ SECTIONS = (
     ("answers", "expansion compression last_source"),
     ("timed", "density half fee long_row"),
     ("measured", "omissions attention_clock retrieved prices edge_mass"),
-    ("endmatter", "topics catalog"),
+    ("fresh", "bottleneck partial rapid river drift"),
+    ("horizon", "depths disappearing additions charges"),
+    ("screens", "surface hidden certificate"),
+    ("endmatter", "topics further catalog"),
 )
 
 

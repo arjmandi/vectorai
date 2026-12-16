@@ -132,10 +132,69 @@ def topics(b):
             b.line(L, y + 6, R, y + 6, LINE, 0.5)
             y += 18.5
         y += 13
-    b.label(L, y + 1, "Browse every page     >", 9.7, BOLD, TEAL, link="catalog0")
+    b.label(L, y + 1, "More topics     >", 9.7, BOLD, TEAL, link="further")
+    b.label(L + 173, y + 1, "Page index     >", 9.7, BOLD, TEAL, link="catalog0")
     b.label(R, y + 1, "First experiment guide     >", 9.7, BOLD, TEAL, "right", link="guide")
     b.stop(y + 2)
     b.foot("Linked topics   /   To return, use Contents or Experiment guide in any footer.")
+
+
+def further(b):
+    y = b.section(
+        "further",
+        "Study 03   /   Additional evidence",
+        "From a new question to a finer answer",
+        "Start with the sixteen calls on one question for a concrete example of what a field represents. Follow the links below to see how we measured each part of the cost.",
+        3,
+    )
+    sections = [
+        (
+            "The information in a field",
+            (
+                ("What does a derivative tell us about the next paragraph?", "surface"),
+                ("Can we miss an interaction at every resolution?", "blind_direction"),
+                ("Which missing bits can still change a purchase?", "bit_guard"),
+            ),
+        ),
+        (
+            "A new question",
+            (
+                ("What if we could search for free?", "raw_clock"),
+                ("Do fewer word comparisons mean a faster service?", "partial_clock"),
+                ("What happens when we replace both encoders?", "small_question"),
+                ("Can a deeper reading of five passages compete with 512?", "river"),
+                ("When does the equation justify stopping?", "score_drift"),
+            ),
+        ),
+        (
+            "A change of view",
+            (
+                ("When can 99 depths serve a million sites?", "depths"),
+                ("Why might a paragraph disappear as the score rises?", "disappearing"),
+                ("Can we show new names while leaving earlier quotations in place?", "additions"),
+                ("What does the next display cost?", "charges"),
+            ),
+        ),
+    ]
+    for label, marks in sections:
+        b.label(L, y, label, 12.15, BOLD, INK)
+        y += 24
+        for tag, key in marks:
+            b.label(L + 6, y, tag, 9.95, SANS, MID, limit=U - 64)
+            b.label(R - 5, y, f"{b.idx[key]:03}  >", 9.4, MONO, TEAL, "right")
+            b.link(L, y - 13, U, 20, key)
+            b.line(L, y + 7, R, y + 7, LINE, 0.5)
+            y += 23
+        y += 14
+    y = b.callout(
+        y - 11,
+        "What to compare",
+        "If the question is new, include all the work of processing it. If only the view changes, compare methods allowed to reuse the same scores. Numerical accuracy, true answers and source coverage are three separate outcomes.",
+    )
+    b.label(L, y + 25, "Browse every page     >", 9.7, BOLD, TEAL, link="catalog0")
+    b.label(R, y + 25, "Previous topics     >", 9.7, BOLD, TEAL, "right", link="topics")
+    b.stop(y + 28)
+    b.foot("Linked topics   /   For individual tables, see the source files named on each page.")
 
 
 def catalog(b):

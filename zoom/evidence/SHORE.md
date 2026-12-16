@@ -33,3 +33,21 @@ At 1,048,576 sites the new calculation reduced 277 lattice locations to 99. Thes
 The last column uses [QuadraSHAP, Proposition 3](https://arxiv.org/html/2605.05870v4#S3), applied to the two unit-height intervals with independent error allowances combined by the triangle inequality. These are sufficient orders from that bound or exact polynomial degree, whichever is smaller. They are **not minimum requirements or measured times**. At a million, using its 1,637 points gave an estimated absolute error of $3.84\times10^{-17}$. For smaller examples ordinary Gaussian integration often needed fewer points. The publication allows more general products, outside the probability structure used here. We have no direct hardware comparison.
 
 At powers of two through $2^{20}$, the [independent Gaussian check](../experiments/shore_scalar.py) refines roots with 75-digit arithmetic and stops evaluating the analytic curve once the bound on all remaining weighted contributions is below $10^{-27}$. It also evaluates the new rule on its actual rounded coordinates and weights. The largest observed absolute error with the proposed points was below $3.20\times10^{-13}$ across all 37 laws and sizes. The $2^{50}$ case tests the **scalar expression only**. It is not a quadrillion-entry vector, and one of the rounded coordinates reached one. A software implementation with unequal sites, long products, or steep changes at that endpoint requires separate validation.
+
+## What happens when we actually write every price?
+
+We [computed full vectors](../results/shore_vectors.csv) up to 1,048,576 entries, on one processor thread. The two examples below both have known exact prices from exchangeability. The skewed law uses high-outcome probability 1/64 and prior 1/64. Each table cell gives the sum of absolute errors, then seconds for the entire calculation including sorting.
+
+| Procedure | Depths | Symmetric, allowed 2 × 10⁻¹¹ | Skewed, allowed 1 × 10⁻¹¹ |
+|---|---:|---:|---:|
+| Five ordinary samples | 5 | 1.00 · 0.056 s | 0.984 · 0.055 s |
+| Earlier local rule | 149 | 4.59 × 10⁻⁷ · 0.230 s | 1.41 × 10⁻⁸ · 0.263 s |
+| New original grid | 277 | 1.15 × 10⁻¹¹ · 0.442 s | 1.17 × 10⁻¹¹ · 0.475 s |
+| Compressed, ordinary arithmetic | 99 | 2.98 × 10⁻¹² · 0.137 s | 1.20 × 10⁻¹¹ · 0.176 s |
+| **Compressed, compensated** | **99** | **3.13 × 10⁻¹³ · 0.293 s** | **1.30 × 10⁻¹³ · 0.409 s** |
+
+The ordinary arithmetic missed the skewed target on both new grids. Preserving small product decrements and residuals of the sums fixed the observed miss, costing over twice as much as the fastest compressed path on this input. The compensated implementation passed all twelve known-vector comparisons at the six sizes. In the two other million-row cases its sum agreed with the independently evaluated endpoints to within $5.8\times10^{-14}$. That check alone cannot certify individual prices. The largest calculations have one timing observation per setting.
+
+## Does this matter to a reader?
+
+On the [first question of each of 20 editions](../results/shore_books.csv), all methods made exactly the 772 purchases selected by the 256-point reference. The five-point method took a summed 9.09 ms across the 20 cases, versus 22.01 ms for 49 compressed points, 58.48 ms with compensation and 87.93 ms for the reference. The schedule for preparing the grid was outside these times. No model calls are included. The engineering decision on this workload is to keep a cheap method available and reserve a stronger guarantee for cases that need it.

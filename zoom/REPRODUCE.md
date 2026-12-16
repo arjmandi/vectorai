@@ -3640,6 +3640,288 @@ python -m experiments.shore_vectors test
 shasum -a256 results/shore_{vectors,books}.csv >SHORE-RESULTS.sha256
 ```
 
+## EA. Test the one-price quotation rule
+
+[Plan](LATCH.md) · [Earlier reader](evidence/RATES.md)
+
+Use the main interpreter and existing numerical inputs from the independent quotations comparison. Only the integer decision is timed. The controls receive the same finite entries and charge. Set one numerical thread throughout.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -a256 -c RATES*.sha256 LATCH.sha256
+python -m pytest -q tests/test_latch.py tests/test_rates*.py
+python -m experiments.latch_clock pilot
+python -m experiments.latch_clock test
+shasum -a256 results/latch_{pilot,test}_{blocks,totals,results}.csv >LATCH-RESULTS.sha256
+```
+
+## EB. Vary how many question directions a passage sees
+
+[Field](FANS.md) · [Frozen designs](FANS-MENU.md)
+
+Complete DS and keep both the packed and exact candidate data. The optional Apple ARM CPython 3.12.9 implementation includes the published [maxsim-cpu 0.1.0](https://pypi.org/project/maxsim-cpu/0.1.0/) and ColBandit binaries. The payloads are identified by their hashes. The standard interpreter grades the comparison. The first clock also checks the behavior of padding on deliberately negative scores.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export RAYON_NUM_THREADS=1
+PY=tmp/band-env/bin/python
+uv pip install --no-deps --python tmp/band-env/bin/python 'https://files.pythonhosted.org/packages/05/6e/0bcbb7f3e8ef348a94105c9405004d5e8a28fc5d63542ce2096c9c7b2dbd/maxsim_cpu-0.1.0-cp312-cp312-macosx_11_0_arm64.whl#sha256=8f6860e0f814aa207db202076909409ad2eb73a8de9bf2032ae3335466d2a478'
+shasum -a256 -c FANS-PLAN.sha256 FANS.sha256 FANS-GRADE.sha256
+"$PY" -m pytest -q tests/test_fans*.py
+"$PY" -m experiments.fans_train val
+shasum -a256 results/fans_val_{training,menu}.csv >FANS-MENU.sha256
+"$PY" -m experiments.fans_clock val
+shasum -a256 results/fans_val_{hardware,padding,cost,prepare,records,totals,choices}.csv >FANS-CHOICES.sha256
+"$PY" -m experiments.fans_clock test
+shasum -a256 results/fans_test_{hardware,padding,cost,prepare,records,totals}.csv >FANS-REPLIES.sha256
+"$PY" -m experiments.fans_path test
+python -m experiments.fans_grade test
+shasum -a256 results/fans_test_{outcomes,audit,effects,bounds,curve}.csv >FANS-RESULTS.sha256
+```
+
+## EC. Measure the accuracy of four gradient observations
+
+[Placement and accuracy](PROBES.md) · [Results](evidence/PROBES.md)
+
+The design calculation is independent of every language model. It enumerates distinct sites and checks exact integer ranks and error inequalities. Each representative of an orbit under permutations of the coordinates is weighted by its orbit size. The separate Python code uses rational arithmetic. A C++17 compiler supporting signed 128-bit integers is needed for the exhaustive grid calculation.
+
+```sh
+shasum -a256 -c CUBE-PROTOCOL.sha256 PROBES-CODE.sha256
+python -m pytest -q tests/test_probes.py
+python -m experiments.probes_designs
+shasum -a256 results/probes_{grid,corners,inverse,designs}.csv >PROBES-EXACT.sha256
+```
+
+## ED. Observe every subset of four marked paragraphs
+
+[Question](CUBE.md) · [Learning and acquisition](CUBE-READ.md)
+
+Use the whole-book evidence and alignment files, the four NovelHopQA Parquet inputs and the same Qwen3 4B model, template and Apple Silicon interpreter as in the earlier answer experiments. The isolated Python 3.11 executable below has the packages in `requirements-generation.txt`. The remaining steps use the main environment. The audit reads the exact chat template separately. It checks every input token before generation. The run command is resumable after a complete question. Never pool partial responses from different prompt digests. The inputs intentionally use the marked paragraph locations. No free-address retrieval is being evaluated.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+GEN=tmp/generation/bin/python
+shasum -a256 -c CUBE-MATH.sha256 CUBE-PROTOCOL.sha256 CUBE-CODE.sha256
+python -m pytest -q tests/test_cube*.py tests/test_finish_contract.py
+for phase in pilot test
+do
+  python -m experiments.cube_inputs "$phase"
+  "$GEN" -m experiments.cube_generate audit "$phase"
+done
+shasum -a256 results/cube_{pilot,test}_{panel,inputs}.csv >CUBE-INPUTS.sha256
+for phase in pilot test
+do
+  "$GEN" -m experiments.cube_generate run "$phase"
+  python -m experiments.cube_grade "$phase"
+done
+```
+
+The input, answer and reference strings stay in local work files. The released screen receipts use mask bits in increasing paragraph order. The witness files contain the rational score at each mask from zero through fifteen and the exact coefficients, paths and cuts. A changed neural response can change the rational witnesses. Recompute the witnesses on that same table before comparing procedures.
+
+## EE. Replace both book and question encoders on live requests
+
+[Question](RAPID.md) · [Frozen choices](RAPID-FIT.md)
+
+Prepare the small paired models and their WordPiece conventions in DP, the original question encoder and the two earlier sets of addresses in the comparisons above, including the live direct service. The reference package path is the site-packages directory of the pinned transformer environment described earlier. Run timing calls in the reference environment and grade in the main environment. Only clocks for the final test are intended as performance measurements. Training and validation may run with other processes active. Run the initial fitting in an empty `output/rapid` directory.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+shasum -a256 -c RAPID-{PLAN,FIT,READ,GRADE,BILL}.sha256
+python -m pytest -q tests/test_rapid*.py
+python -m experiments.rapid_training pilot
+python -m experiments.rapid_training train
+shasum -a256 results/rapid_samples.csv >RAPID-SAMPLES.sha256
+python -m experiments.rapid_fit
+shasum -a256 results/rapid_fits.csv output/rapid/*.cbm >RAPID-TREES.sha256
+PYTHONPATH="$REFSITE" python -m experiments.rapid_clock pilot
+PYTHONPATH="$REFSITE" python -m experiments.rapid_clock val
+shasum -a256 results/rapid_{pilot,val}_{calls,hardware,costs}.csv >RAPID-VALID.sha256
+python -m experiments.rapid_grade val
+shasum -a256 results/rapid_{val_quality,choices}.csv >RAPID-CHOICE.sha256
+PYTHONPATH="$REFSITE" python -m experiments.rapid_clock test
+shasum -a256 results/rapid_test_{calls,hardware,costs}.csv >RAPID-TEST.sha256
+python -m experiments.rapid_grade test
+python -m experiments.rapid_cost
+shasum -a256 results/rapid_test_{quality,parity,changes,paired,mixtures,inventory,volume}.csv >RAPID-RESULTS.sha256
+```
+
+The model files and paired question clocks are distinct from the numerical summaries. Check the integrity of the earlier unmodified arrays before reuse. Rebuilding the student book starts with text, checks agreement with the archived integer IDs outside the timed interval, then discards those archived IDs. In the actual service the original encoder and document arrays are available only to the reference arms.
+
+## EF. Choose which word matches could change both views
+
+[Inspection law](RIVER.md) · [Frozen choices](RIVER-MENU.md)
+
+Use EE and the archived development scores from the earlier role experiment. The live test constructs its cheap tables from scratch. It also recomputes deep comparisons on the actual purchased positions. Static models, contextual references and the development choice in EE share the timing schedule. The candidate lists used for training or development must never replace a newly requested test list. The pilot measures compiled models and the separate implementations of the input features on six questions. A shape error on the first rehearsal called the single-question verifier with a batch. We corrected that call and repeated the whole pilot before test timing.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1
+REFSITE="$PWD/tmp/verify-env/lib/python3.13/site-packages"
+shasum -a256 -c RIVER-{PLAN,MATH,SERVICE,GRADE}.sha256
+python -m pytest -q tests/test_river*.py
+python -m experiments.river_val
+shasum -a256 results/river_{sigma,val_law,val_options,decisions}.csv >RIVER-CHOICES.sha256
+PYTHONPATH="$REFSITE" python -m experiments.river_clock pilot
+shasum -a256 results/river_pilot_{parity,hardware,costs,calls}.csv >RIVER-PILOT.sha256
+PYTHONPATH="$REFSITE" python -m experiments.river_clock test
+shasum -a256 results/river_test_{hardware,costs,calls}.csv >RIVER-TEST.sha256
+python -m experiments.river_grade
+python -m experiments.river_cost
+shasum -a256 results/river_test_{parity,law,quality,switches,paired,mixtures,inventory,volume}.csv >RIVER-RESULTS.sha256
+```
+
+## EG. Learn a gradient and decide which screens to pay for
+
+[Training design](CUBE-READ.md) · [Decision rules](CUBE-COST.md) · [Probe designs](PROBES.md)
+
+This follows the construction and sixteen independent calls in ED. It has three routes. Fitting the predictors requires the original work text and the local generated replies. Reconstructing the exact field and repeating the entire probe-precision study uses only the released numerical responses, the public input ledger and the source. The decision analysis also needs the released out-of-fold forecasts, the cheap fixed choices and the first-purchase record. No new model execution is necessary for either replay.
+
+For a fresh experiment run the following in a separate checkout with the same input data. The example uses Bash for brace expansion. It computes a **new** ledger for each run. To analyze the published decisions, keep the existing seals and skip the commands which create them and fit the reader. The commands to replay are `python -m experiments.cube_compare test` and `python -m experiments.probes_read test`. The latter enumerates the sixteen responses at multiple levels of component precision. The bound and exact allocation checks fail if purchases or reconstructions disagree. Replays that measure solver times naturally change those time columns.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -a256 -c CUBE-{MATH,PROTOCOL,CODE,INPUTS,COST,LEARN,COMPARE}.sha256 PROBES-{CODE,READ}.sha256
+python -m pytest -q tests/test_{cube*,probes*}.py
+for phase in pilot test
+do
+  tag=$(echo "$phase" | tr '[:lower:]' '[:upper:]')
+  shasum -a256 results/cube_"$phase"_{responses,questions,witnesses,orders,changes,levels,omissions,precision}.csv >"CUBE-$tag-REPLIES.sha256"
+  python -m experiments.cube_read "$phase"
+  shasum -a256 results/cube_"$phase"_{models,overhead,forecast,follow,fixed}.csv >"CUBE-$tag-LEARNED.sha256"
+  python -m experiments.cube_compare "$phase"
+  shasum -a256 results/cube_"$phase"_{errors,bound,allocations,minimum,paid,plans,mixtures,effects}.csv >"CUBE-$tag-RESULTS.sha256"
+  python -m experiments.probes_read "$phase"
+  shasum -a256 results/probes_"$phase"_{requests,summary,intervals}.csv >"PROBES-$tag-RESULTS.sha256"
+done
+```
+
+The two pilot questions belong to one work. Each trains on the other only to check the code. Their apparent accuracy and intervals are irrelevant. In the test panel one full work is held out each time. The primary masks are the numerical solution from the learned gradient, obtained without the actual empty score. For the probe precision diagnostic the exact anchor and actual gradients are available. The precision result cannot be interpreted as the cost of predicting the gradient.
+
+## EH. Certify the decision from the received bit prefixes
+
+[Prediction precision](CUBE-PRECISION.md) · [Measured predictions and fixed masks](CUBE-COST.md)
+
+Proceed after EG. This replay treats the binary64 component forecasts as exact inputs. The separate integer decision is the one to certify. The calculation reads no extra work text, model, tokenizer or generated strings. At a failed step the record identifies the alternative and bit widths. The corresponding endpoint realization can be regenerated by the verifier using the transmitted prefixes and the signs of the coefficient differences.
+
+```sh
+shasum -a256 -c CUBE-PRECISION-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_cube_precision.py
+for phase in pilot test
+do
+  tag=$(echo "$phase" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.cube_precision "$phase"
+  shasum -a256 results/cube_"$phase"_{rounds,transmitted,transfer}.csv >"CUBE-PRECISION-$tag.sha256"
+done
+```
+
+## EI. Retrieve with local scores and whole-book moments
+
+[Design](SPECTRUM.md) · [Calibration](SPECTRUM-AUDIT.md) · [Cost and comparison plan](SPECTRUM-COST.md) · [Development results](evidence/SPECTRUM-PILOT.md)
+
+Use the CPU environment and the same NovelHopQA edition sources, Shimmer and SSE tables, previously fitted combined pair and direct trees, and verified source identity tables as in the RIVER experiment. Tests of the formulas and acquisition rules need no book downloads. The full archival comparison uses the RIVER service records from that run. Recreate those first when starting without local records. As for earlier runs, keep published seals intact in the reference checkout. In a separate reproduction checkout update the **run-specific** seals after regenerating the corresponding inputs. CatBoost serializations carry metadata, so a new fit can give the same predictions under different file hashes. The local sample and model hashes are in the result tables. Matching hashes are required for later stages of a single run.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+shasum -c SPECTRUM-{PLAN,MODELS,CALIBRATION,SERVICE,GRADE}.sha256
+python -m pytest -q tests/test_spectrum*.py
+python -m experiments.spectrum_fit examples
+shasum -a256 results/spectrum_examples.csv >SPECTRUM-SAMPLES.sha256
+python -m experiments.spectrum_fit fit
+shasum -a256 results/spectrum_fits.csv >SPECTRUM-FITS.sha256
+python -m experiments.spectrum_panel val
+shasum -a256 results/spectrum_{val_files,val_checks,val_ranking,thresholds}.csv >SPECTRUM-THRESHOLDS.sha256
+python -m experiments.spectrum_clock pilot
+shasum -a256 results/spectrum_pilot_{creation,hardware,calls,audit}.csv >SPECTRUM-PILOT.sha256
+python -m experiments.spectrum_grade pilot
+shasum -a256 results/spectrum_pilot_{parity,quality}.csv >SPECTRUM-PILOT-CHECK.sha256
+```
+
+Run competitive timings on an otherwise idle machine. Avoid changing the fitted models or the calibration choices. The first call below uses the questions and the prepared books without the support labels. Only the second call opens the full observation transcripts for independent checking. There are 36 methods and two timing passes.
+
+```sh
+python -m experiments.spectrum_clock test
+shasum -a256 results/spectrum_test_{creation,hardware,calls,audit}.csv >SPECTRUM-SERVICE-RESULTS.sha256
+python -m experiments.spectrum_panel test
+shasum -a256 results/spectrum_test_{files,checks,ranking}.csv >SPECTRUM-REPLAY.sha256
+python -m experiments.spectrum_cost
+shasum -a256 results/spectrum_test_{parity,quality,paired,mixtures,limits,repeats,inventory,volume}.csv >SPECTRUM-RESULTS.sha256
+```
+
+## EJ. Read after three hypothetical judgments
+
+[Question](ROOTED.md) · [Fitting](ROOTED-FIT.md) · [Bounds and costs](ROOTED-COST.md) · [Interpretation](evidence/ROOTED.md)
+
+Use the same CPU environment, edition sources, earlier ROLES observations and four out-of-fold SUBJECTS predictions. Keep the 16 training, eight development and twenty test editions in their assigned groups. The fitting-only audit reads the local NovelHopQA parquet downloads. Running the numerical tests does not require the books. Follow the run-specific seal procedure in EI. The CatBoost binaries in `output/rooted` and all per-request decisions in `tmp/rooted` stay local. The aggregate inventory records their checksums. A new fit writes fresh metadata.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+shasum -c ROOTED-{PLAN,TRAIN,READER,SELECT,POLICY,GRADE}.sha256
+python -m pytest -q tests/test_rooted*.py
+python -m experiments.rooted_train examples
+shasum -a256 results/rooted_{before,terms,examples}.csv >ROOTED-EXAMPLES.sha256
+python -m experiments.rooted_train fit
+shasum -a256 results/rooted_fits.csv >ROOTED-FITS.sha256
+python -m experiments.rooted_read val
+shasum -a256 results/rooted_val_read.csv >ROOTED-VAL.sha256
+python -m experiments.rooted_select
+shasum -a256 results/rooted_{val_likelihood,selected}.csv >ROOTED-SELECTION.sha256
+for phase in val test
+do
+  tag=$(echo "$phase" | tr '[:lower:]' '[:upper:]')
+  if [ "$phase" = test ]
+  then
+    python -m experiments.rooted_read test
+    shasum -a256 results/rooted_test_read.csv >ROOTED-TEST.sha256
+  fi
+  python -m experiments.rooted_policy "$phase"
+  shasum -a256 results/rooted_"$phase"_lists.csv >"ROOTED-$tag-LISTS.sha256"
+  python -m experiments.rooted_grade "$phase"
+  shasum -a256 results/rooted_"$phase"_{quality,works,paired,probabilities,likelihood_paired,capacity,value,calibration,bids,price_paired}.csv >"ROOTED-$tag-RESULTS.sha256"
+done
+```
+
+## EK. Schedule a second reader without losing its passages
+
+[Question](CARRY.md) · [Derivation](THEORY.md#503-necessary-and-sufficient-conditions-for-a-safe-expanding-display) · [Results and price sensitivity](evidence/CARRY.md)
+
+Run on one CPU thread after EJ. Keep the 96 real pair scores and lengths per request in the previous INFLUENCE study. The scheduler reads only the first three prices and their addresses. It gets neither response nor support labels. The grade step recomputes all possible displays and verifies the routes before selecting the transcript of the actual responses. The inspection of development responses in this study preceded finalizing the schedule comparison. Rerunning the numerical tests requires no book data.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c CARRY-{PLAN,SOLVER,GRADE,NET}.sha256
+python -m pytest -q tests/test_carry*.py
+python -m experiments.carry_plan threshold
+shasum -a256 results/carry_{thresholds,threshold}.csv >CARRY-THRESHOLD.sha256
+python -m experiments.carry_plan test
+shasum -a256 results/carry_{compute,policies}.csv >CARRY-ROUTES.sha256
+python -m experiments.carry_grade
+shasum -a256 results/carry_{costs,works,paired,quality,reviews}.csv >CARRY-RESULTS.sha256
+python -m experiments.carry_net
+shasum -a256 results/carry_net.csv >CARRY-BREAKS.sha256
+```
+
+## EL. Price review and extra words together
+
+[Plan](TARIFF.md) · [Limit](TARIFF-LIMIT.md) · [Derivation](THEORY.md#506-how-to-price-extra-context-at-every-exchange-rate) · [Results](evidence/TARIFF.md)
+
+Continue after EK with the same environment. The native implementation needs a C++17 compiler with signed 128-bit integer arithmetic. The independent set check reconstructs the simple rule from the original observations. It uses neither the saved purchase transcripts nor the native schedule planner. Its integer totals are four times the actual expected counts.
+
+```sh
+shasum -c TARIFF-{PLAN,LAW,CODE,CHECK}.sha256
+python -m pytest -q tests/test_tariff*.py
+python -m experiments.tariff_plan
+shasum -a256 results/tariff_routes.csv >TARIFF-ROUTES.sha256
+python -m experiments.tariff_grade
+shasum -a256 results/tariff_{costs,switches,extremes,paired}.csv >TARIFF-RESULTS.sha256
+python -m experiments.tariff_limit
+shasum -a256 results/tariff_{independent,limit}.csv >TARIFF-LIMITS.sha256
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

@@ -7923,3 +7923,434 @@ $$
  na\left[B(m,(n-1)a)+(1-a)^{n-1}B(m,(n-1)a/(1-a))\right].
 $$
 When $2m\ge n$ the true quadrature error is zero by degree. We compare this sufficient bound, the observed error of Gaussian integration and the bound in §§475–477. A sufficient order may substantially overestimate the necessary one. The publication applies to more general product games. Our bound exploits the probability and rank structure, including an integral over height. No comparison to the paper's end-to-end software or hardware is implied.
+
+## 481. What if the AI supplies a field that is not a gradient?
+
+[Predicted reading effects](CUBE-READ.md). Index the vertices by all $N=2^m$ possible screens. Index edges by $e=(S,S+i)$ adding one omitted paragraph. Write $D$ for the incidence matrix with −1 at the tail and +1 at the head, $L=D^\top D$ and $g$ for a learned vector of edge increments. A prerequisite for an actual gradient is zero circulation around every square. This condition is also sufficient here. Two orders of reaching a given screen from the empty screen are related by adjacent swaps. Each swap preserves the total exactly when its square has zero circulation. Thus the sum defines a scalar independent of the order and the difference across each edge is the specified increment. The multilinear extension in §471 realizes those edge differences as directional derivatives along entire edges.
+
+Noisy $g$ may fail this check. Use the zero-mean potential $\hat v=L^+D^\top g$, where $+$ denotes the inverse on mean-zero vectors and zero on constants. This is the unique zero-mean minimizer of $\|Du-g\|_2^2$. The normal equations give the claim because this connected graph has only constants in the kernel of $D$. Hence $D\hat v$ is the orthogonal projection of $g$ on the space of gradients. For every true table $v$,
+
+$$
+ \|g-Dv\|_2^2=\|g-D\hat v\|_2^2+\|D\hat v-Dv\|_2^2 .
+$$
+
+This use of the graph Poisson equation follows [least-squares ranking](https://arxiv.org/abs/0811.1067). See also [the cooperative game application](https://arxiv.org/abs/1709.08318). The identity removes the measured incompatible energy from the error for **every** scalar target at once. A perfectly integrable prediction can still point to entirely the wrong answer.
+
+## 482. An exact continuous resolution control for predicted increments
+
+Consider the forced diffusion
+
+$$
+ \frac{du}{dt}=D^\top(g-Du),\qquad u(0)=0.
+$$
+
+The orthonormal characters $\chi_T/\sqrt N$ of §472 diagonalize $L$. Flipping a bit in $T$ negates the character, contributing twice its value to $Lu$. All other bit flips contribute zero. The eigenvalues are $2|T|$. The time-independent forcing has zero mean. In these coordinates the exact solution for nonempty $T$ is $(1-e^{-2|T|t})\hat v_T$. The limit is §481. If $E(t)=\|Du(t)-g\|^2$, orthogonality also gives
+$E(t)-E(\infty)=\sum_{T\ne\varnothing}2|T| e^{-4|T|t}\hat v_T^2$.
+This decreases to zero. The gap to the true $v$ need not decrease. It can start at zero for a zero truth. Keeping only interactions through order $r$ in the limiting potential is the optimum of the same edge criterion in that restricted subspace. Each newly retained component purchases a known reduction of $2|T|\hat v_T^2$ in squared edge residual. These figures are in the orthonormal coordinates. With the coefficients in §472 multiply by $N$.
+
+Given this potential, expose any subset by the anchored integral in §471. Its additive constant cancels when comparing alternatives for the same question. One can use the solution table itself. For an $m$-bit screen all $m2^{m-1}$ edge observations and all $2^m$ vertices fit a Walsh transform with $O(m2^m)$ arithmetic and $O(2^m)$ additional space. No claim follows for thousands of bits. The experiment has four.
+
+## 483. Error of a decision from the predicted gradient
+
+Let $a,b$ be two screens and $w$ their unit-vector difference. With $e=g-Dv$ the error of their predicted score difference is exactly
+
+$$
+ w^\top(\hat v-v)=\langle D L^+ w,e\rangle,\qquad
+ |w^\top(\hat v-v)|\le \sqrt{w^\top L^+ w}\,\|e\|_2.
+$$
+
+Cauchy–Schwarz gives the bound and alignment with $D L^+w$ attains it for unrestricted errors. Replacing $\|e\|_2$ with $\|D\hat v-Dv\|_2$ also works. This eliminates the portion orthogonal to the predictive gradient. For screens separated by $d$ bit flips the squared prefactor is
+
+$$
+ R_d=\frac{2}{2^m}
+      \sum_{k=1}^m \frac{1}{k}
+      \sum_{j\ {\rm odd}}\binom{d}{j}\binom{m-d}{k-j}.
+$$
+
+Indeed a character differs between the two vertices just when it meets the flipped bits an odd number of times. Each such coefficient has squared difference $4/N$ and the eigenvalue at order $k$ is $2k$. Use zero for binomial coefficients outside range. For four passages the exact values at distances 1 through 4 are $15/32,7/12, 61/96,2/3$ respectively. This bound depends only on the amount of disagreement and the verified error norm. The latter is generally unavailable before paying for the new answers.
+
+For a batch of questions and any joint feasible set, let $a_i$ be the true maximizing selections and $b_i$ those maximizing the predicted sum using the **same constraints**. Adding and subtracting the predicted difference gives
+
+$$
+ 0\le \sum_i (v_i(a_i)-v_i(b_i))
+ \le\sum_i \sqrt{R_{d(a_i,b_i)}}\|D\hat v_i-Dv_i\|_2.
+$$
+
+In particular an unknown common offset per question is harmless. Compressing a field changes the prediction, so its errors must be evaluated after compression. Here we can use the measured table to verify the inequality. We cannot use the right side to select the unobserved answers.
+
+## 484. Exactly what can a second answer buy?
+
+An option $s$ for request $i$ has a nonnegative integer token bill $c_{is}$ and estimated gain $a_{is}$. For a batch define $H_0(0)=0$ and all other initial entries $-\infty$. Use
+$H_i(b)=\max_{s:c_{is}\le b}(H_{i-1}(b-c_{is})+a_{is})$.
+The decomposition by the final action proves optimality for every attainable integer budget by induction. Maximize over $b\le B$ then backtrack. Subtracting the minimum bill per request and reducing $B$ by their sum gives exactly the same choices. An oracle minimum-cost question at a score floor uses the first $b$ with $H_n(b)$ at or above the floor, provided the bills and permitted actions have the declared meaning.
+
+After a paid first call, keeping the response has bill and gain zero. Each upgrade costs **the entire next prompt** and the relevant gain is the conditional expected score of its answer minus that of the first, given observations to date. Conditional linearity of expectation justifies maximizing the sum with the remaining budget. The assertion is conditional on the initial choices and assumes a single common decision round. This does not optimize the initial requests. If the first choice already maximized the true single-call score over every superset, no upgrade to those supersets can have positive realized gain. Otherwise even a clairvoyant second stage can earn only the gain of an allowed replacement. If all final masks are permitted initially at their single-call costs, the oracle optimum of §484 with just one call per request dominates every realized two-call policy at the same cap on the same fixed table. Drop the earlier paid prompt and choose the final prompt directly. This reasoning does not apply when the second prompt includes a generated first answer or uses a changed context cache.
+
+## 485. All resolutions on a line can leave an exact ambiguity
+
+[Placement study](PROBES.md). Let $V$ be the multiaffine extension of a table with $m$ passages. The observation at a point $p$ consists of the $m$ partial derivatives. The scalar at the empty prompt is supplied separately. Expand
+$V(p)=\sum_T b_T\prod_{i\in T}p_i$.
+On the equal-exposure diagonal the coefficient of $t^{k-1}$ in component $i$ is the sum of the $b_T$ for $|T|=k$, $i\in T$. The incidence matrix of the $k$-sets has rank $m$ for $1\le k<m$. Indeed if numbers $u_i$ sum to zero over every $k$-set, exchanging one element proves all numbers equal, hence zero. For $k=m$ the rank is one. Since polynomials are determined by their coefficients and each degree uses disjoint unknowns, all diagonal gradients together have rank $m(m-1)+1$.
+
+At any $h\le m-1$ distinct depths the monomials through degree $m-2$ alone span $h$ freely chosen values per component by polynomial interpolation. The rank is then $mh$. At $h\ge m$ the coefficients are determined and adding further samples cannot increase the rank. Even with the scalar anchor, the dimension left invisible on the four-passage diagonal is $16-1-13=2$. This refers to the **full gradient** along the line. The scalar directional derivative of the diagonal alone contains still less.
+
+## 486. An optimal placement count for the four-passage field
+
+Let $A$ map the $2^m-1$ nonempty vertex differences relative to the anchor into a stack of gradient observations. Each measurement contributes at most $m$ independent linear equations. Even if the next site is chosen using all preceding values, run the policy on the table identically $1/2$. If the final $A$ has a nonzero null vector, extend it by a zero at the anchor and scale it to have maximum absolute component one. The two tables $1/2\pm z/2$ produce exactly the same observations and hence exactly the same choices at every step. They lie in the score range and differ by one on a screen. Uniform worst error strictly below one half requires at least $\lceil(2^m-1)/m\rceil$ observations for a deterministic policy. The claim covers a fixed random seed required to succeed on every table, not a distributional guarantee.
+
+Four suffice when $m=4$. Use the two endpoints, center and $(1,1/2,1/2,1/2)$. In the centered coordinates of §472, take any difference between two solutions. Center derivatives force every singleton coefficient to vanish. The sum of the two opposite corner derivatives in component $i$ then isolates the sum of triple coefficients containing $i$. All triple coefficients vanish by §485. The remaining endpoint equations say that each incident sum of pair coefficients plus the fourth-order coefficient is zero. At the extra point three derivatives isolate the pairs incident to 1. They vanish. Therefore so does the fourth-order coefficient. The last three equations require the three remaining pair coefficients to be zero. The scalar anchor removes the constant difference. Moving that point onto the same diagonal would leave an ambiguity regardless of where it was placed.
+
+## 487. Exact error amplification, including nonlinear decoding
+
+Suppose each component of the observed gradient can have an additive error up to $\epsilon$, with no stochastic assumptions. Assume full column rank. For output $j$ the least attainable linear error factor is
+$K_j=\min\{\|w\|_1:A^\top w=e_j\}$.
+Using these weights independently for every output proves a simultaneous upper bound $K\epsilon$ with $K=\max_j K_j$. The dual linear program maximizes $z_j$ subject to $\|Az\|_\infty\le1$. Both optima are finite and attained. A maximizing perturbation for a worst coordinate has $\|z\|_\infty=K$ by the same upper bound. With anchor $1/2$, the two tables $1/2\pm\epsilon z$ stay in range when $\epsilon K\le1/2$, and their observations can both be moved to the common zero-gradient observation. Thus even a nonlinear decoder cannot improve the factor uniformly. For larger errors the exact worst loss over possible anchors is $1/2$ by scaling this example down and using the constant guess on unobserved values. This minimax result is for a **specified fixed design**. In the rank deficient case §486 applies even without noise.
+
+For four full gradients of rank 15 the constraints leave a one-dimensional family of weights per output. Writing this solution as $w=u+t h$, the continuous convex function $\sum_i|u_i+t h_i|$ has its minimum at one of the breakpoints $-u_i/h_i$ for nonzero $h_i$. Flat intervals have a minimizing endpoint. This permits rational comparisons without solving a floating-point optimization problem. The [independent inverse](src/probes.py) constructs every row. The [integer implementation](native/probes.cpp) checks the bound by fraction-free elimination on $[8A^\top\mid I]$. Each component observation on the ternary grid has positive and negative masses at most one apiece. The first sixteen columns thus have Euclidean norm at most $8\sqrt2$. All minors have absolute value at most $(8\sqrt2)^{15}<2^{53}$ by the product of column norms. The augmented identity columns also obey the bound. Pivot updates use signed 128-bit intermediate products and check exact divisibility and the minor bound on each result.
+
+Coordinates can be permuted without altering the anchor, amplifications, rank or existence of a monotone order. Count each orbit with weight 24 divided by the number of permutations preserving its unordered set. Any ordering compatible with coordinatewise increase must also increase the integer with those base-three digits. For an independent count of strictly increasing chains, the four positions in each coordinate alone have $\binom{6}{2}$ weakly increasing choices with repetition. Subtract the possibilities in which one or more successive points coincide in all coordinates by inclusion and exclusion. The total is $\sum_{j=0}^3(-1)^j\binom3j\binom{6-j}{2}^4$.
+
+## 488. A fifth probe can attain the best possible error factor
+
+At a vertex the gradient gives the oriented differences along every incident cube edge. Consider the graph retaining exactly the edges touching at least one measured vertex. The table is identifiable with its anchor if and only if this graph is connected. Each disconnected component without the anchor allows an undetectable additive shift. Conversely, integrate from the empty vertex in a spanning tree. The best factor at vertex $s$ is precisely its shortest-path distance from the anchor. Summing along that path proves the upper bound. Distance from the anchor itself changes by at most one on every retained edge and is an admissible dual perturbation in §487, proving the lower bound.
+
+There is also a lower bound against **arbitrary interior probes**. Take $z(S)=|S|$, whose independent extension is $\sum_i p_i$. All gradient components are one everywhere. The full vertex has difference $m$, so a factor smaller than $m$ is impossible. The centered indistinguishability argument applies also to adaptive placements with adversarial error by always answering zero. In four dimensions the five masks $0,6,7,8,9$ give distances from the anchor, by increasing mask,
+$(0,1,1,4,1,4,2,3,1,2,2,3,2,3,3,4)$.
+Hence the sharp factor four already holds with five corner probes.
+
+For large $m$ any connected dominating set supplies a connected observed graph because its measured vertices connect to one another and to every other vertex. The converse need not hold since two measured vertices can connect through an unmeasured one. The [asymptotic connected domination theorem](https://arxiv.org/abs/1905.13292) therefore gives an upper bound $(1+o(1))2^m/m$ on how many corner observations suffice for identification. Together with §486 this is asymptotically tight even among interior probes. It is still exponential, and each observation returns $m$ numbers. These counts describe the dimension of the information. They do not price the generation of a gradient or imply any lossless compression of arbitrary tables.
+
+## 489. One reveal and two display boundaries
+
+The [reader](RIVER.md) orders all $n>8$ candidates by score. Let $S_k(v)$ denote the sum of the $k$ largest coordinates of $v$. Define $S(v)=\sum_{k\in K}a_k S_k(v)$ for a fixed set of indices $K$ with $1\le k<n$ and nonnegative weights. The two display sizes here are $K=\{3,8\}$ with $a_k=1/k$. The objective models utility from ranking. It is not the indicator of finding all the right paragraphs.
+
+At the current state the scores are $m$. Inspecting $i$ changes only its own score to $Y_i$, an integrable random variable with conditional mean $m_i$. No independence for the unused future is required here if the other coordinates stay at their means. Write $b_{ik}$ for the kth largest coordinate of $m$ **excluding** $i$. With all the other entries fixed, $S_k$ is a constant plus $(m_i-b_{ik})_+$. Therefore the exact expected improvement of this one inspection is
+
+$$
+G_i=\sum_k a_k h_i(b_{ik}),\qquad h_i(t)=\mathbb E[(Y_i-t)_+]-(m_i-t)_+.
+$$
+
+All $h_i$ are nonnegative by convexity. One sort suffices to determine every $b_{ik}$. For a position in the first $k$ use the $(k+1)$th score, otherwise use the kth score. Any tie order gives the same values. **These single-inspection values can share one purchase.** Adding two separate expected costs would be incorrect. The formula specializes the expected improvement calculation used in [knowledge-gradient methods](https://optimallearning.princeton.edu/Papers/FrazierPowellDayanik_KnowledgeGradientSICON.pdf). It concerns a top sum, with cardinalities fixed simultaneously.
+
+## 490. A heat equation for the value of a closer look
+
+Let $Y=m+\sqrt v Z$ where $Z$ is standard normal and $v\ge 0$. The expected value of a positive part at gap $d=m-t$ is
+
+$$
+C(d,v)=d\Phi(d/\sqrt v)+\sqrt v\,\phi(d/\sqrt v),\qquad C(d,0)=d_+.
+$$
+
+Here $\Phi,\phi$ are the standard normal distribution and density. This follows by integrating the normal density over $Z>-d/\sqrt v$ and using $\phi'(z)=-z\phi(z)$. Direct differentiation gives $\partial_d C=\Phi(d/\sqrt v)$, $\partial_{dd} C=\phi(d/\sqrt v)/\sqrt v$ and $\partial_v C=\partial_{dd} C/2$. Consequently the excess option value itself is the time integral of a positive field
+
+$$
+h(t)=\int_0^v\frac{\exp(-d^2/(2u))}{2\sqrt{2\pi u}}\,du
+=\sqrt v\left[\phi(z)-z\Phi(-z)\right],\qquad z=\frac{|d|}{\sqrt v}.
+$$
+
+Variance is time. A plot of the slope in this heat equation is a legitimate gradient display. More heat here means more uncertainty to resolve. More numerical time steps only increase the potential accuracy of that integral. In particular, high variance recommendations mean that an inspection may change a decision in this model. They provide no automatic guarantee of correct evidence.
+
+There is an integrable singularity at the display boundary. The substitution $u=s^2$ gives $h=\int_0^{\sqrt v}\phi(d/s)\,ds$ with limiting integrand zero for $d\ne0$ and $\phi(0)$ for $d=0$. Each integrand is nondecreasing. Left and right rectangular sums on $N$ equal steps differ by at most $\sqrt{v/(2\pi)}/N$ for **every** $d$. When the upper and lower bounds lie on the same side of a fee, refinement is unnecessary for that purchase decision, absent a binding order cap. At a binding cap divide by costs and compare the intervals of ratios as well. The live reader evaluates the closed form, using the small normal tail directly.
+
+## 491. A stopping bound valid even for adaptive inspections
+
+Fix the information available now. Suppose an item can be inspected once and no observation of another item changes its conditional distribution. Conditional independence is sufficient. Inspection cost $c_i\ge 0$ is known now. Any sequence may stop early. Uninspected items remain selectable at their original means. Let $Y'$ contain each observed value or its original mean otherwise. For any thresholds $t_k$ define
+
+$$
+D(t)=\sum_k a_k\left[k t_k+\sum_i(m_i-t_k)_+\right],\qquad H_i(t)=\sum_k a_k h_i(t_k).
+$$
+
+For every strategy, including ones choosing the next item and stopping after seeing previous results,
+
+$$
+\mathbb E\big[S(Y')-\text{total cost}\big]\ \le\
+D(t)+\sum_i\big(H_i(t)-c_i\big)_+.
+$$
+
+**Proof.** Bound each top sum by $k t_k+\sum_i(Y'_i-t_k)_+$, since for any size-$k$ subset one can subtract the threshold at every selected position and drop all negative terms. The decision to inspect $i$ occurs before seeing $Y_i$. Its conditional expected increment in the bound is $H_i(t)$. Take expectations and denote the probability of reaching that inspection by $p_i$. Subtract $\sum_i p_i c_i$ and bound each remaining term by its positive part using $0\le p_i\le1$. This calculation would fail if observations disclosed the values of other pending items.
+
+A threshold between the kth and $(k+1)$th scores achieves equality at the original scores. If $H_i(t)\le c_i$ for all remaining items at such thresholds, stopping now is optimal even against adaptive continuation. If there is a budget on top of price, replace the positive-part sum by a fractional knapsack bound using the respective costs and allowance, since the inspection probabilities also satisfy the expected budget. More generally the right side is convex in the thresholds. Combine the two item terms as
+$$
+\max\left(\sum_k a_k(m_i-t_k)_+,\,\sum_k a_k\mathbb E[(Y_i-t_k)_+]-c_i\right)
+$$
+and add the linear terms. Any choice gives an upper bound. An optimum of this relaxation need not be the value of an admissible policy.
+
+For a fixed $k$ the gain $h_i$ increases up to $m_i$ and decreases thereafter, by the two representations as expected shortfall and expected excess. Thus $H_i(t)\ge G_i$ for supporting thresholds. It can be a strict overestimate. Charging for **all** individually favorable inspections and updating once is a heuristic. See [multi-selection with optional inspection](https://arxiv.org/abs/2612.07825) for a separate optimization problem with a single cardinality.
+
+## 492. Why a vanishing one-step gain does not certify a stop
+
+Let the higher score be 1 and the lower zero. Pay $1/32$ to reveal either independent score, each taking its mean plus or minus $3/4$ with equal probability. Choose exactly one. Neither candidate can change the order when inspected alone, so both one-step gains vanish. Buying both improves the expected maximum by $1/8$ before costs, since on one of four outcomes the second score wins by $1/2$. The midpoint bound gives a contribution $1/8$ for each inspection. It correctly refuses to certify an immediate stop. Using the outcome of the first observation to avoid the second on the favorable branch is cheaper still.
+
+If the actual conditional distribution differs from the working one, couple the two values at each position. The hinge is 1-Lipschitz. At the same reference $m$, the excess calculation changes by at most $\mathbb E|Y_i-\tilde Y_i|$ per hinge. For a common normal shock this is at most the absolute location error plus $\sqrt{2/\pi}$ times the absolute standard-deviation error. A nonzero mean error means a deeper logit need not be a martingale. Dependence may invalidate the inspection bound even if single-position residual histograms are perfect. Neither satisfying a model stop nor numerically solving the equation can certify deployed semantic quality.
+
+## 493. How much does one imprecise gradient affect two different views?
+
+Take the unweighted $m$-cube from §481 with gradient $D$, Laplacian $L=D^\top D$ and any measurements $g$ on its $m2^{m-1}$ edges. A consistent least-squares potential is $L^+D^\top g$ plus an arbitrary constant. Suppose that **each** component can be wrong by at most $\epsilon$. For two vertices $a,b$ at Hamming distance $d$, the exact worst error of their projected score difference is $\epsilon C_m(d)$, where $C_m(0)=0$ and for $d>0$,
+
+$$
+ C_m(d)=d+(m-d)\left(1-\frac{\binom{2r}{r}}{4^r}\right),
+ \qquad r=\lceil d/2\rceil .
+$$
+
+For four paragraphs the factors are $5/2,3,29/8,4$. A direct route along just one edge would have factor 1 for a neighboring pair. Fitting the nearest gradient removes incompatible error in the square norm and can still amplify bounded component errors. For adjacent vertices the formula agrees with the cut projection norm of [Dilworth, Kutzarova and Ostrovskii, Theorem 45](https://arxiv.org/pdf/2305.12582#page=23). Here we derive the quantity between arbitrary screens for use in deciding whether to refine. We make no priority claim for the formula.
+
+**Proof.** By duality the required factor is $\|D L^+(\delta_a-\delta_b)\|_1$. Taking the sign of each entry gives the attaining perturbation. Since the difference has zero mean, use
+$$
+ L^+(\delta_a-\delta_b)=\int_0^\infty \exp(-tL)(\delta_a-\delta_b)\,dt .
+$$
+The $m$ commuting two-state generators give independent bit flips. At time $t$ the probability of retaining any one source bit is $p=(1+u)/2$, with $u=e^{-2t}$. A single edge difference of the kernel for either source is its sign times $u$ times the product of the other $m-1$ bit probabilities.
+
+On the $d$ coordinates on which the sources disagree, the two kernel differences have opposite signs at every time. Summing absolute differences over all edges parallel to each such coordinate gives $2u$. Its integral is exactly 1. On a shared coordinate the two differences have the same sign before subtraction. After subtraction the sign is determined by which source is closer on the $d$ separating coordinates. This ordering is independent of $t$, including a tie. Hence taking absolute values commutes with the integral on every edge. After summing out shared bits each common coordinate contributes
+$$
+ \int_0^\infty 2u\, T_d(u)\,dt=\int_0^1 T_d(u)\,du ,
+$$
+where $T_d(u)$ is total variation between the products of $d$ Bernoulli laws with success probabilities $p$ and $1-p$.
+
+The optimal test counts which endpoint agrees on more bits, tossing a fair coin at equality. For $2r$ bits it has exactly the same probability of success as discarding a uniformly random bit and voting on the remaining $2r-1$. Indeed the winning side cannot change off a tie and a tied vote becomes a fair one. Hence
+$$
+ T_{2r}(u)=T_{2r-1}(u)=2\Pr\{\operatorname{Bin}(2r-1,p)\ge r\}-1.
+$$
+Differentiating the finite sum telescopes to $T'_d(u)=(2r-1)\binom{2r-2}{r-1}[(1-u^2)/4]^{r-1}$. Integrate by parts using $T_d(1)=1$ and $\int_0^1 u(1-u^2)^{r-1}du=1/(2r)$. This gives the stated factor. For the antipodal pair the coefficient reduces to $m$, which a constant step error already attains.
+
+## 494. When does a low-resolution field force exactly one purchase decision?
+
+Question $i$ has a vector $g_i$ in a known rectangular uncertainty set with center $c_i$ and half widths $w_i$. It predicts relative values using a linear map $P$ whose row for screen $s$ is $P_s$. For an already chosen feasible plan $x$, define
+$$
+ A_i(s\mid x)=(P_s-P_{x_i})c_i+
+      \sum_j |P_{s,j}-P_{x_i,j}|w_{ij}.
+$$
+The greatest loss in predicted objective from using $x$ for every realization is **exactly**
+$$
+ \max_{y\text{ feasible}}\sum_i A_i(y_i\mid x).
+$$
+A single additional budget optimization tests the whole continuum. The value is never negative because keeping $x$ scores zero. No realization can change the selected plan, even at equality, exactly when the optimizer on these modified gains returns $x$, using the identical tie order. This last assertion needs a deterministic, objective-independent preference among equal choices, such as least spent then lexicographic order.
+
+**Proof.** Interchange the two maxima over the finite choice set and the rectangular boxes. For each fixed challenger set every coordinate to the endpoint favoring that challenger's difference. Different questions have independent uncertainty sets. If the returned challenger beats $x$ or is preferred on a tie, this attaining vector witnesses a change. If it does neither, no realization favors any challenger. When all edge widths for one question are equal, the second term is simply $w_i C_m(d)$ by §493. If legal parameters are more constrained than the box, the same test remains sufficient but a failed certificate may be conservative. [Kasperski and Zieliński](https://ki.pwr.edu.pl/zielinski/publications/papers/ejor5.pdf) discuss necessary optimality and interval regret for discrete choices. Here the screen scores share gradient coordinates. Treating them as independent intervals would ignore exact cancellations.
+
+A coarser quantizer defines a larger uncertainty box. If the certificate fails, the optimizer supplies a concrete conflicting alternative. With $x$ fixed, refining only rows where it agrees with that alternative cannot reduce the conflict. At least one of the differing rows with an uncertain contribution must be refined to certify $x$. Refining all differing rows and optimizing again must terminate if each row has a finite ladder ending in exact values. A positive or tie-preferred challenge to a current center optimum uses an uncertain row, since otherwise the center optimizer would have selected a preferable alternative. This guarantees termination. It gives no minimum-bit guarantee, and agreement with the **predicted** optimum says nothing by itself about the reference answer.
+
+## 495. Compare a paragraph with the entire novel without scoring every row
+
+Let $D\in\mathbb R^{m\times d}$ be the nonzero matrix of paragraph vectors, $q$ a fresh query and $s(t)$ the solution of the [whole-book heat equation](#154-a-potential-on-the-entire-edition-without-a-paragraph-by-paragraph-matrix). Write $D^\top D=U\Lambda U^\top$, $\lambda_*=\max_j\Lambda_{jj}$, $r_j=\Lambda_{jj}/\lambda_*$, $B=DU$, $a=U^\top q$ and $b=B^\top{\bf1}/m$. Store $B,U,\Lambda,b$ at write time. For any nonnegative time and derivative order $p$, set
+$$
+ c_j(t,p)=(-r_j)^p e^{-tr_j} a_j,\qquad 0^0=1 .
+$$
+For any collection of $k$ such probes form $C$ by putting their $c$ vectors in columns. For any requested set of addresses $I$, the entire table of responses at those addresses, the book means and the covariance across **all** paragraphs are respectively
+$$
+ B_I C,\qquad \mu=C^\top b,\qquad
+ \Sigma=C^\top(\Lambda/m-bb^\top)C.
+$$
+This follows by differentiating a finite exponential expansion and using $B^\top B=\Lambda$. The formula is exact in real arithmetic. For $k$ probes, means and standard deviations alone cost $O(d^2+kd+|I|kd)$ for a question. Requesting every pairwise covariance adds $O(k^2d)$. The storage includes $md$ paragraph coordinates. The time bound excludes finding $I$, training, the once-only decomposition and reading text. The number of rows needed to estimate these population moments from samples has dropped to zero.
+
+For $s=s(t)$ with variance $\sigma^2>0$, denote averaging over addresses by a bar. The standardized response $z=(s-\bar s)/\sigma$ has derivative
+$$
+ z'=(s'-\overline{s'})/\sigma-z\,\mathrm{Cov}(s,s')/\sigma^2 .
+$$
+Its mean and its inner product with $z$ vanish. Its squared speed per paragraph is $\mathrm{Var}(s')/\sigma^2-\mathrm{Cov}(s,s')^2/\sigma^4$. Thus the reader can tell whether a finer change in time is capable of moving *any* standardized score to first order before selecting an address. This is a geometric measure of change. It says nothing about the usefulness of the direction. At zero variance the unregularized statistic is undefined. In the numerical reader use a fixed denominator floor. Below the floor, hold that denominator constant when differentiating. At a crossing of the floor report a one-sided convention.
+
+### Why these statistics do not give the winners
+
+Suppose $h$ addresses remain unread. Subtract the measured sums and cross-products of the seen addresses from the global totals. Let $\nu$ be the remaining mean vector and $G$ their centered **sum** of cross-products. For any linear combination $w$ of the responses and $h\ge1$, the sharp largest possible score at any particular unread address, given only these statistics, is
+$$
+ \nu^\top w+\sqrt{(1-1/h)w^\top G w}.
+$$
+Indeed, the centered response vector has squared norm $w^\top G w$ and lies in the subspace perpendicular to $\mathbf1$. The projection of a coordinate vector onto that subspace has length $\sqrt{1-1/h}$. A rotation within that subspace aligns them and preserves every centered cross-product. For $h=1$ the mean already gives the value. The lower bound changes the plus to minus. For $h>1$ the same argument applies even to the whole collection of times and derivatives when the unknown rows of $D$ are free to rotate. Extend the rotation by the identity on the seen rows. This preserves $D^\top D$, the means, all seen trajectories and all these moments. Additional restrictions such as unit row norm can exclude the extremizer. Permuting unseen rows is still possible when row norms are identical. Global moments cannot attach a fact to a named location.
+
+For a new observation batch there is no need to subtract two large, nearly equal second moments. With an unread group of size $h>1$, revealing vector $v$ gives the next mean $\nu'=\nu-(v-\nu)/(h-1)$ and centered sum $G'=G-h(v-\nu)(v-\nu)^\top/(h-1)$. Expand the definition about the old mean to verify both. A current kth score strictly above the displayed upper bound certifies that no unseen item in this linear model can beat it. A trained tree that uses other signals requires its own bound.
+
+## 496. What could unlimited sampling of the field reveal?
+
+Fix a query and a reading coordinate. Group equal values of $r$ in §495. Its raw trajectory is $f(t)=\sum_{j=1}^J u_j e^{-t r_j}$ where the distinct rates are known. With any spacing $\Delta>0$ the first $J$ samples determine all coefficients in exact arithmetic. The coefficient matrix is Vandermonde on the distinct numbers $x_j=e^{-\Delta r_j}$. Its determinant is $\prod_{i<j}(x_j-x_i)$. Fewer than $J$ fixed scalar observations of this linear kind leave a nonzero null space when all coefficients are free. The argument measures independent response coordinates, not bits, words or recovered facts. If two rates coincide, only their summed amplitude is identifiable. Near coincidence makes inversion unstable.
+
+For independent queries the same argument applies to the book-wide energy, with nonnegative amplitudes and doubled rates. At one query $\|s(t)\|^2=\sum_j \Lambda_{jj} a_j^2 e^{-2t r_j}$. Even a continuous measurement of this energy cannot recover a phase or the association between an address and its coefficients. In contrast, the cross-product of *two* trajectories at a common time gives the signed products of their projections in each distinct eigenspace. The identity follows by orthogonality. A new direction of observation can add information after the original direction has saturated.
+
+## 497. Calibrate a variable stopping rule by work
+
+Consider a fixed reader making progressively more observations. At each admissible stop $l$ before the full computation, let $d_l$ be a safety score obtained from paid information only. A larger value favors stopping. Define $Z$ on a **completed calibration run** as the maximum of $d_l$ over stopping points that would give a wrong ordered answer, with the maximum of an empty set equal to $-\infty$. Stop online at the first $d_l>\tau$ and fall back to the full answer if none qualifies. Every error implies $Z>\tau$. This implication allows the scores and even the errors to be nonmonotone along the path. For a growing prefix reranked by fixed rich scores, errors occur precisely until the prefix contains every final winner. With increasing $d_l$ the statistic reduces to the last possible error from [§427](#427-the-final-possible-mistake-determines-a-stopping-price). The output being protected is the rich reader's ordered list, including every shorter prefix.
+
+Suppose $n$ calibration works and a future work are exchangeable **as entire clusters**, independent of how the fixed rule was trained. From each work $b$ with $N_b$ questions choose a question uniformly for the prediction target. Questions inside a work can be arbitrarily dependent. For $0<\alpha<1$ set $\tau$ to the lower $(1-\alpha)$ quantile of
+$$
+ \frac1{n+1}\left(\delta_{+\infty}+\sum_{b=1}^{n}\frac1{N_b}\sum_{i=1}^{N_b}\delta_{Z_{bi}}\right).
+$$
+Then the probability of a mismatch on the new work's randomly selected question is at most $\alpha$. To prove it, replace the infinite point by the empirical distribution of that work. The pooled quantile cannot increase. For a work chosen uniformly among all $n+1$, then a question uniformly inside it, the fraction strictly above this smaller quantile is at most $\alpha$. Symmetry makes the held-out work interchangeable with the randomly selected one. Strict comparison preserves this bound with ties. Neither independence of the questions nor equal cluster sizes is needed. This is a direct use of [hierarchical conformal prediction](https://arxiv.org/abs/2306.06342). It is a marginal statement under an assumption. With a fixed selection of novels and previous experiments on them, observed transfer is the relevant check.
+
+Eight calibration works put one ninth of the mass at infinity. With error below one ninth the deterministic rule can never stop early. An independent coin can instead choose the rule calibrated at error $\beta\ge1/9$ with probability $\alpha/\beta$, and the full reader otherwise, when $0<\alpha<\beta$. The error is then at most $\alpha$. It can save at most $\alpha/\beta$ of all work in expectation, even with zero-cost early stops. For a five percent error ceiling and eight works this particular mixture can never halve work. More independent calibration works or a different assumption would be necessary for this argument to support such a saving. This is not a general impossibility result for prediction.
+
+## 498. A finite queue of questions can calibrate itself without answer labels
+
+We can avoid assuming that *any* of the novels or their questions are exchangeable when the deployment workload is a fixed queue. Let $i$ index its records and let $\pi_i$ be their target weights, summing to one. Choose a question by picking a work uniformly and then one of its records uniformly. The weights may also be uniform over all records if that is the declared target. Before seeing any new scores, fix the entire rule in §497, including the trained models, tie ordering and possible stops.
+
+Sample $s$ times independently from $\pi$ **with replacement**. Fully score the distinct sampled records in this run. Reuse an audited record only as its own completed service call. Count multiplicity when forming the ascending order statistic $Z_{(k)}$ of their $s$ values. Set $k$ to the smallest integer from 1 to $s$ satisfying
+$$
+ \sum_{j=k}^s {s\choose j}(1-\epsilon)^j\epsilon^{s-j}\ \le\ \delta .
+$$
+If none exists, use $+\infty$. Read remaining questions with $\tau=Z_{(k)}$ otherwise. With probability at least $1-\delta$ over the audit, **the actual weighted fraction of mismatches in this queue** is at most $\epsilon$. All agreement claims are relative to the full reranker.
+
+**Proof.** Write $u$ for the lower $1-\epsilon$ quantile of $Z$ on the finite queue. The probability of a draw strictly below $u$ is at most $1-\epsilon$. If $\tau<u$, at least $k$ draws were strictly below it. The binomial tail bounds this event. Otherwise $\pi(Z>\tau)\le\epsilon$. Every early error is inside that tail by §497. Serving the audited answers in full can only shrink this error set. This proof includes ties, repeated draws of the same item and arbitrary dependence of any two questions. It uses no source or answer labels and does not permit free access to the full order outside the paid sample. There is no assertion about the next request outside the queue. The classical background is the [order-statistic tolerance bound](https://arxiv.org/abs/2210.14735).
+
+Thus the same 95% agreement objective can be impossible for one type of calibration (§497) and attainable for another with many requests but few independent works. At $\epsilon=\delta=0.05$, at least 59 independent draws are needed even with the sample maximum since $0.95^{58}>0.05\ge0.95^{59}$. The theorem applies separately to a prespecified rule. Choosing a method using its audit results requires a joint bound or a fresh audit.
+
+## 499. A flow for the chance that the current order survives
+
+For a fixed prefix, let $b$ be its eighth highest rich score. Assume for this calculation that each unobserved score $Y_i$ independently has conditional distribution $\Pr(Y_i\le b)=\exp[-\exp((x_i+c-b)/T)]$ given the exposed observations, with $T>0$, cheap logit $x_i$ and a common shift $c$. The survival probability for the current ordered eight is then
+$$
+ P=\exp[-e^{-d/T}],\qquad d=b-c-T\log\sum_{i\text{ unopened}}e^{x_i/T}.
+$$
+Equivalently assign unit time to each unopened address, and while crossing it solve $P'=-\exp((x_i+c-b)/T)P$ starting at one for the empty region. Differentiating $d$ with respect to the unopened logits gives the negative softmax over the remaining list. In the zero-temperature limit the whole tail reduces to its most competitive address. At positive temperature many weaker rivals can matter together. All suffix sums cost one reverse pass. When the observed threshold or shift changes, the full probability can be updated with one scalar expression per stop.
+
+This is a way to construct a stopping score. The Gumbel assumption, the shift estimate and the temperatures need empirical evaluation. Neither the finite queue theorem nor a replay of actual orders assumes this distribution is true. When the shift changes along the path the score can decrease. Taking the maximum over every incorrect stopping point as in §497 is essential.
+
+## 500. A joint law for answering three questions about the initial reading
+
+After displaying three sources $B$, the reader will expand the view using a pool $D$ of $n$ more. Let $\pi_{hk}$ be a probability on the total number $1\le h\le4$ of required paragraphs and the number $0\le k\le h$ inside $B\cup D$. For a set $S$, write $e_t(a_S)$ for the elementary symmetric polynomial of degree $t$ in its positive weights, with $e_0=1$ and impossible degrees zero. With initial logits $s$ and temperature $R>0$ put $a_i=\exp(s_i/R)$. For $M\subseteq B$ set
+$$
+ d_{Mk}=\frac{\big(\prod_{i\in M}a_i\big)e_{k-|M|}(a_D)}{e_k(a_{B\cup D})}.
+$$
+With $n\ge4$, this is a distribution over the eight states for every possible $k$. Expand the denominator by the intersection of each set with $B$. Each state says which of the three paragraphs actually support the answer.
+
+For each state separately fit tail weights $w_{Mi}>0$ without using $h,k$ at prediction. Select a state and the counts with probability $\pi_{hk}d_{Mk}$, and then a set $A$ of $t=k-|M|$ distinct remaining sources with probability
+$$
+ \frac{\prod_{i\in A}w_{Mi}}{e_t(w_{M,D})}.
+$$
+Cases with impossible $t$ do not enter. This defines a normalized conditional experiment, even when some true sources fall outside the initial pool. It does not specify which unseen paragraphs those are. If $w_{Mi}=a_i$ it reproduces the initial weighted selection law for the $k$ visible addresses. The probabilities of all eight responses to the three judgments are independent of how each conditional tail is fitted. This is a modeling restriction, not a consequence of language.
+
+## 501. One expansion field and the eight fully informed solutions
+
+For each feasible $(M,t)$ sum $\pi_{hk}d_{Mk}/e_t(w_{M,D})$ over pairs with $k=t+|M|$. Denote the sum restricted to $h=k$ by $C_{Mt}$ and the sum over all such pairs after dividing each summand by $h$ by $P_{Mt}$. For a displayed tail $S$ define
+$$
+ F_M(S)=\sum_{t=0}^4 C_{Mt} e_t(w_{M,S}),\quad
+ \ell_{Mi}=w_{Mi}\sum_{t=1}^4 P_{Mt}e_{t-1}(w_{M,D\setminus\{i\}}).
+$$
+Then the expected completion probability is $\sum_M F_M(S)$. The expected supported fraction is the constant $\sum_{M,h,k}\pi_{hk}d_{Mk}|M|/h$ plus $\sum_{i\in S}\sum_M\ell_{Mi}$. These formulas include each state's probability. The first follows by summing the products of possible complete sets in view. For the second distinguish one visible source at a time in each possible set and give it $1/h$ credit. This also proves that opening the entire pool gives $\sum_h\pi_{hh}$ completion and $\sum_{hk}\pi_{hk}k/h$ coverage. The calculation is for distinct unambiguous addresses.
+
+For utility equal to completion plus $\alpha\ge0$ times coverage, define $f_M(S)=F_M(S)+\alpha\sum_{i\in S}\ell_{Mi}$. With a known state, sorting by $w_{Mi}$ maximizes $f_M$ at every depth. To see it, exchanging $b$ for $a$ alongside $S$ adds
+$$
+ (w_{Ma}-w_{Mb})\left[
+ \sum_{t\ge1}C_{Mt}e_{t-1}(w_{M,S})+
+ \alpha\sum_{t\ge1}P_{Mt}e_{t-1}(w_{M,D\setminus\{a,b\}})
+ \right].
+$$
+The second term cancels all contributions from sets containing both. The bracket is nonnegative. Repeated exchanges give the result with one common order across utility weights, total counts and budgets. This is ordinal optimality conditional on the fitted law, without seeing the remaining sources' actual membership.
+
+With the state unknown put a separate intensity $x_i$ on each tail paragraph. The coefficients $u_{Mt}$ of $\prod_i(1+z w_{Mi}x_i)$ obey
+$$
+ \frac{du_{Mt}}{dx_i}=w_{Mi}u^{(-i)}_{M,t-1},
+$$
+where the superscript excludes factor $i$. Starting from zero intensities, turn on one new coordinate at a time. Its rate is constant along this step. At the current set $S$ with only its coordinates turned on, the total utility derivative for an unopened $i$ is exactly
+$$
+ \alpha\sum_M\ell_{Mi}+\sum_M w_{Mi}\sum_{t=1}^4 C_{Mt} e_{t-1}(w_{M,S}).
+$$
+The code integrates this field by polynomial updates, each using the old lower degree. This avoids numerical gridding, is exact in real arithmetic and only needs eight varying coefficients to compare new paragraphs. The blind reader takes a largest derivative and keeps its earlier choices. The fixed-state optimality argument does not carry over to that greedy choice.
+
+## 502. A computable lower limit on the value of the judgments
+
+Fix a tail size $1\le r<n$. Let $T_M$ be the best $r$ under state $M$. The most one would rationally pay for perfect judgments in this model is the value of information
+$$
+ V_r=\sum_M f_M(T_M)-\max_{|S|=r}\sum_M f_M(S).
+$$
+The constant initial fraction cancels. Using any actual blind list instead of the maximizer gives an **upper** bound on this value. This upper bound also includes the cost of suboptimal planning. Even without finding the best list one can sometimes certify a strictly positive value of the information.
+
+**One exchange.** For each $M$, let $\delta_M$ be the loss from swapping the last winner with the first excluded item. By §501 this is the smallest loss among all sets different from $T_M$. Indeed an alternative can be improved by replacing all but one mismatch with winners and then taking the best single replacement. Ties give zero when they allow another optimum. Since $S$ equals at most one distinct winning set, group identical sets to get
+$$
+ V_r\ \ge\ \sum_M\delta_M-\max_T\sum_{M:T_M=T}\delta_M .
+$$
+
+**Charge each conflicting slot.** Put $b_M$ equal to the first excluded weight. In the $r$ slots of $T_M$ reduce the weights of items in $U\subseteq T_M$ to $b_M$. Write $G_M(U)$ for the resulting **loss in $F_M$**. For every $S$ of size $r$,
+$$
+ F_M(T_M)-F_M(S)\ \ge\ G_M(T_M\setminus S).
+$$
+Each replacement is at most $b_M$ and the polynomial is nondecreasing and symmetric. The marginal charge when reducing one more $i$ is
+$$
+ (w_{Mi}-b_M)\sum_{t\ge1} C_{Mt} e_{t-1}(\text{other current slots}).
+$$
+It is nonnegative and decreases weakly as other slots are reduced. In any fixed removal order charge each item its marginal at its turn. For any subset of items the charges on that subset sum to at most the loss of reducing those items alone. Restrict the order to this subset to see each marginal only increase. Denote the charges by $g_{Mi}$ with zero outside $T_M$. Their totals equal $G_M(T_M)$. Set $g_i=\sum_M g_{Mi}$ and $\ell_i=\sum_M\ell_{Mi}$.
+
+For any common set, the full loss is now at least the sum of omitted charges plus the exact linear coverage loss. Minimizing this lower bound needs just one sort. In particular
+$$
+ V_r\ \ge\ \sum_i g_i+\alpha\sum_M\sum_{i\in T_M}\ell_{Mi}
+       -\operatorname{topSum}_r(g+\alpha\ell).
+$$
+Taking the best of several orders, or any convex mixture of charge vectors before sorting, preserves validity. With a purely linear objective this last argument without the completion terms gives the **exact** value of information. Neither bound requires an assumed distribution of costs for human judgments. Neither proves that the underlying predicted utilities are accurate.
+
+[Predeclared comparison](ROOTED.md) · [Decision and cost rules](ROOTED-COST.md)
+
+**Keep exact singletons.** In the implementation move $C_{M1}w_{Mi}$ from the polynomial to the linear reward before computing the slot charges. This removes the relaxation for singletons, including for every replacement whose actual weight lies below $b_M$. It cannot make the bound weaker. The completion part containing two or more items still uses the simultaneous charge argument.
+
+## 503. Necessary and sufficient conditions for a safe expanding display
+
+A reader supplies a nested family $T_{m1}\subseteq\cdots\subseteq T_{mL}$ of paragraph sets of sizes $d_t$ for every vector of $b$ binary observations $m$. Let $p_m>0$ sum to one. The distribution is used for scheduling only. There is a hard requirement for every possible $m$. At level $t$ the reader may display $d_t+s_t$ paragraphs for $0\le s_1\le\cdots\le s_L$. They must contain the reference set at that level and everything displayed earlier. The question is whether some observations can be left unread, even if they would have changed the reference set.
+
+After a partial assignment $a$, let $C(a)$ be all full assignments compatible with the observations so far. Define $U_t(a)=\bigcup_{m\in C(a)}T_{mt}$. Write $H$ for the earlier display. Then the **unique smallest safe display** is
+$$
+ D_t(a,H)=H\cup U_t(a).
+$$
+Every member is forced either by retention or by some possible reference set. The union itself suffices. Showing anything else weakly worsens future feasibility without disclosing any bit. Thus a reader minimizing observation cost can restrict attention to this display. If it fits now, asking all remaining questions later always permits completion. For the actual $m$, at most $s_t$ paragraphs of $D_t$ lie outside $T_{mt}$. At any later level its larger reference set can have at most that many outstanding extras. This proves feasibility by monotonicity of the allowances. At zero allowance all compatible reference sets must agree, and set equality is guaranteed. Internal order is unconstrained.
+
+## 504. The cost of the information needed at the next zoom level
+
+Let $q_t$ be the probability of reaching level $t$, independent of the assignment. Let $c_j>0$ be the known price of obtaining observation $j$. For a history of earlier displays and the current partial assignment, calculate the minimum expected remaining bill weighted by the original mass of the node. Set $V_{L+1}=0$. At an earlier level take the minimum of these actions.
+
+* If the display fits, show it now for future cost $V_{t+1}(a,D_t(a,H))$.
+* For every unobserved $j$, pay
+$$
+ q_t c_j\sum_{m\in C(a)}p_m
+ + V_t(a\cup\{j=0\},H)
+ + V_t(a\cup\{j=1\},H).
+$$
+
+**Proof.** Each query partitions the assignments at the node, so the two continuation costs already have the correct mass. Each action either reduces the number of unqueried bits or advances a level. Induction on the remaining levels and bits proves optimality among deterministic strategies. A randomized choice gives a convex combination and cannot improve the minimum under the same constraints. Replacing $H$ by the empty set whenever a level changes gives a lower bound. Restricting the purchase time for each bit to a fixed level or never gives exactly $(L+1)^b$ schedules to check. The fixed comparison can still use every prior, price and hypothetical set, and can display different paragraphs after observing the replies.
+
+**Storage.** A history at level $t$ is specified by the partial assignments at the earlier displays and the present one. Each bit is either unknown throughout or first observed with one of two values at one of $t$ positions. There are at most $(1+2t)^b$ such histories. The carried set is their earlier union, so there is no need to enumerate all subsets of the book. With three bits and three levels there are at most $27+125+343=495$ histories per query for a given probability law. The native implementation reserves a larger sparse index for simple addressing and caches visited histories. This method scales exponentially in the number of optional tests.
+
+## 505. When it pays to ask before any deadline requires it
+
+Consider two fair bits $p,q$ at prices 2 and 12. Seven fixed paragraphs plus $x_p$ form the first reference set of eight. At the second level append seven other fixed paragraphs and $y_q$. At the third level add sixteen fixed paragraphs. The two alternatives for each of $x$ and $y$ are distinct and disjoint from all others. Always allow one extra paragraph. Reach probabilities are 1, 1/2, 1/4.
+
+The first union fits even without opening a bit. Showing both $x$ alternatives uses the one spare slot permanently. The next display can then fit only by asking for $q$. Its expected cost is 6. Asking for $p$ **at the first level** costs 2, leaves the spare slot open and allows both $y$ alternatives thereafter. This is optimal since opening neither bit before displaying eight requires the later expensive test, and opening any bit immediately costs at least 2. A reader allowed to discard earlier extras can wait and buy $p$ at the second step for expected cost 1. An exact computation for each independent display can therefore underestimate the cost of a retained session.
+
+**Adaptivity can matter even at zero allowance.** Use $r$ address bits to select one of $2^r$ further bits. Choose one of two possible final paragraphs according to that selected bit, with every other paragraph fixed. Require exact agreement at the first display. With full support and unit costs a fixed schedule must read every bit. For each data bit one can choose an address that makes that bit decisive. For each address bit there are pairs of addresses differing only there whose data disagree. The adaptive reader can always read the $r$ address bits followed by the single selected data bit. Thus the fixed-to-optimal cost ratio is at least $(r+2^r)/(r+1)$. This construction supplies a possible separation, not a forecast of savings on novels.
+
+[Plan](CARRY.md) · [Native scheduler](native/carry.cpp)
+
+## 506. How to price extra context at every exchange rate
+
+Continue §§503–505. A word in the final display costs $\lambda\ge0$ input-token equivalents of the second reader. Reach probabilities are $1,1/2,1/4$. The corresponding stopping weights $e_t$ are $1/2,1/4,1/4$. Suppose the user pays once for everything displayed by the last visit. Reuse of nested views is necessary for this interpretation. Write $W(S)$ for the sum of paragraph lengths in $S$. At a node with partial assignment $a$, prior display $H$, compatible states $C$ and safe display $D=H\cup U_t(a)$, the incremental context charge for showing it is
+$$
+ \lambda e_t\sum_{m\in C}p_m\{W(D)-W(T_{mt})\}.
+$$
+Each term is nonnegative. Subtracting the reference words removes a policy-independent constant, since every strategy must preserve them. At a purchase node use the same discounted review cost and child subproblems as in §504. At a feasible display node add this new charge to the next level. The proof of optimality is unchanged.
+
+**One computation covers a continuum.** Every complete prescription defines a line $A+\lambda B$ with intercept equal to its expected reviews and slope equal to its expected excess words. There are finitely many reduced prescriptions since no test needs to be repeated. Hence the optimal cost is continuous, nondecreasing, concave and piecewise affine. Keep only the lines that are cheapest somewhere on $[0,\infty)$, preferring less context at a crossing. For each action, merge the breakpoints of its two child value functions and add the active lines. The minimum over independent child policies at a common price is the sum of their independent minima. Thus the Cartesian product of their entire policy sets is unnecessary. Take the lower envelope across the resulting possible actions. A dominated child cannot become useful by adding an independent continuation. Induction therefore gives the exact root curve. Multiple prescriptions with the same bill can be broken deterministically without changing any forecast.
+
+Order lines on an envelope by strictly increasing intercept and decreasing slope. Adjacent lines $i,j$ exchange at $(A_j-A_i)/(B_i-B_j)$. Remove intermediate lines whose entry price is at least their exit price. With ties resolved as above this preserves every chosen cost, including at the crossings. At any smooth price the derivative equals the expected excess words of the chosen policy. Increasing the price cannot increase those **predicted** words. An individual observed branch can go in the opposite direction.
+
+**Integer implementation.** Reserve one count for each of the eight states, distribute the remaining $Q-8$ units proportionally, then allocate leftover counts in decreasing order of fractional parts, with $Q=65{,}536$. Total variation from the input probability vector is at most $12/Q$ in real arithmetic. The uniform mixture moves at most $8/Q$ and rounding moves less than one unit per coordinate, or at most $4/Q$ in total variation. The implementation measures the actual difference. For a fixed policy whose costs lie in an interval of width $D$, the change in expected cost is at most $12D/Q$ by centering at its minimum and summing positive probability changes. Selecting an optimum after rounding instead of before can therefore cost at most $24D/Q$ under the original fitted law.
+
+Multiplying $A,B$ by $4Q$ makes the computed coefficients integers. With three prices bounded by 384, at most 36 paragraphs in a display and lengths bounded by one million, the largest possible coefficients are at most $4Q\cdot1152$ and $4Q\cdot36\cdot10^6$ respectively. Signed 64-bit storage and signed 128-bit cross products suffice. The independent audit applies every retained policy to all eight assignments, checks that purchases depend only on earlier answers, and reconstructs both integer coefficients from the displays. These guarantees concern the supplied integer distribution, the observed responses and this menu.
+
+## 507. How much improvement can *any* safer scheduler still offer?
+
+For a fixed realized reply vector $m$, the path through any deterministic policy gives a date of purchase (including never) for each of three tests. At each level its display must include every reference compatible with those purchases, together with previous displays. Given those dates on this path, the smallest possible retained displays follow by induction using §503. Enumerate the 64 dates, dropping a combination if the smallest feasible display is too large at any time. The cheapest remaining path as a function of $\lambda$ is a lower bound for **every** safe scheduler on that reply. The result holds for randomized policies that honor the contract on every realization. It even allows incompatible dates on different branches, so in general it requires hindsight. Adding these lower bounds across independent requests gives a lower bound on their total bill with positive prescribed prices and no inter-request caching.
+
+**A second limit from mandatory reading.** If the reference set alone costs $W_0$ expected words and all reviews cost $R_0$, every safe policy costs at least $K+\lambda W_0$ with common overhead $K\ge0$. Improving on $K+R_0+\lambda W_0$ by twofold requires $K+\lambda W_0\le R_0$. With a particular review bill $R$ and final context $W$ the exact condition becomes $K+\lambda(2W-W_0)\le R_0-2R$. Either calculation may rule out the goal before pricing implementation overhead.
+
+## 508. A check of all realized prices, including discontinuities
+
+Fix observed replies. The cost of the deployed prescription is affine between its predicted switches. It may jump at a switch, because prescriptions with identical *expected* bills can have different costs on the observed reply. For any requested comparison, pool the realized intercepts and slopes across requests. Merge their rational switch prices and update both sums at every switch. For positive bills the ratio
+$$
+ \frac{a+b\lambda}{c+d\lambda}
+$$
+has derivative $(bc-ad)/(c+d\lambda)^2$. Thus the ratio is monotone or constant between consecutive switches. Check both one-sided bills at each change, zero and the infinite-price limit, which is the slope ratio when both slopes are positive. If comparing to the cheapest of several schedules, their lower envelope may change inside an interval. Within that interval compute its additional exact crossings and check them too. This gives the infimum and supremum for all nonnegative prices on the realized panel. One-sided limits need not be attained.
+
+[Plan](TARIFF.md) · [Path limit](TARIFF-LIMIT.md) · [Price recursion](native/tariff.cpp) · [Independent integer audit](src/tariff.py) · [Sweep](src/tariff_scan.py)
+
+## 509. A rate-independent upper limit from just two prices
+
+Fix any one deployable price-independent baseline with review bill $A$ and context cost $B$ in words. Let $a>0$ be the sum of the least review bills on each realized branch under the date relaxation of §507. Let $b>0$ be the sum of the mandatory final words over the fixed stopping probabilities. These two minima can come from different policies. For every rate $\lambda\ge0$, every legal strategy incurs at least $a+\lambda b$, term by term. With any nonnegative common overhead $K$,
+$$
+ \frac{K+A+\lambda B}{K+\mathrm{bill}(\lambda)}
+ \le\frac{K+A+\lambda B}{K+a+\lambda b}
+ \le\max(1,A/a,B/b).
+$$
+The last expression bounds a weighted average of the three ratios using weights $K,a,\lambda b$. Thus a computation at the two endpoints, even if it ignores tradeoffs between reviews and words, can disprove a proposed factor **at every price simultaneously**. The baseline need only be feasible. There is no assumption that the planner or the probability model is optimal. The result also bounds improvement over the best of any set of baselines that includes this one.
+
+An [independent Python enumeration](experiments/tariff_limit.py) reconstructs the reduction-per-cost reader, the two lower bounds and the lower envelope at unit price with ordinary sets. On the observed assignments, with integer weights four times the stopping probabilities, it gives $(A,a,B,b)=(1301128,1154538,21036649,19472906)$. The value of the upper bound is exactly $650564/577269$. This is an empirical certificate on the measured workload for the contract and prices specified, with no uncertainty claim for other books.
