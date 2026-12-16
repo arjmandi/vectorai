@@ -12,15 +12,43 @@
 2. **An equation with a reading interpretation.** In one version each word and link has a predicted credit rate for the reader's current purpose. Integrate the rates and assign release times under word and dependency constraints. In another version, estimates of which passage could change an answer determine where to spend more computation. We tested [actual attention features](README.md#1--what-is-actually-encoded), learned fields, analytic solutions, and direct controls given the same inputs.
 3. **A way to challenge the output.** Ask what exhaustive scoring would select, what independent references say and what the service actually costs. A proof of agreement with the expensive model covers only the first question. The [audit](WITNESS.md) samples a fixed queue of questions, finishes those sampled and uses their results to decide how far the rest should be read.
 
-## Which earlier generation results need a second check?
+## What did the cache correction change?
 
-The [cache audit](evidence/TRIANGLE.md) identified 253 potentially affected calls in 151 earlier request chains. The issue occurs at particular shapes on the pinned GPU implementation. It can affect a query both directly and when a later request retains an earlier computation. Treat the affected progressive reading, short book description, academic ladder and account generations as provisional. The main all-subset and passage-expansion comparisons had no exposure to this condition. The [correction](CLARIFICATIONS.md#explicit-masks-for-cached-language-model-calls) was applied to the full and compact readers before either complete-story pilot.
+The [cache audit](evidence/TRIANGLE.md) identified 253 potentially affected calls in 151 earlier request chains. We reproduced every one of the 600 archived answers involved in the replay. The correction changed 129 outputs. In a [second set of 228 questions](evidence/TURN-REVISED.md), increasing the evidence for the concise reader from 256 to 1,536 words now passes the original adjusted F1 threshold, with a gain of 3.518 points [0.029, 7.145]. The independent meaning criterion still fails. The correction preceded both complete-story pilots. The main passage-expansion and all-subset tests were outside this condition.
+
+**Can we predict which changes of prompt shape matter?** A [rule using only the preceding prompt](evidence/STABLE-ONLINE.md) matched the minimum number of new prompt positions in all 684 sessions. A charge of 64 positions for each model call put it 0.134% above the relaxed lower bound. Preserving the short final call can help only if the other boundaries are free to change. Reproducing answers and measuring latency require a separate hardware test.
+
+## How much work survives a guarantee in arrival order?
+
+[A reader that verifies some of its early replies](evidence/SENTRY.md) needed 4.72 of eight inspections on 5,527 questions. A fixed threshold used 4.86, and a method allowed to sample the queue in advance used 4.25. We proved an exact worst-case bound on the chance of returning too many different answers even on an unfamiliar stream. On six collections with 30,291 requests in total, expected disagreement was 0.47% overall and 5.85% on the 1,576 where the winner arrived late. These are counts from replaying recorded observations.
+
+[Protecting every prefix of the late group](evidence/SHIELD.md) reduced expected disagreement there to 0.23%. Across those six collections the reader now paid for 7.84 of eight checks on average, up from 5.10. On the first four, the two-discovery policy needed 7.52. Requiring close agreement with the full reader did not improve answer F1 against the independent references.
+
+[Allowing early decisions to resume](evidence/RESUME.md) when the reader had checked enough late cases helped more on large deployments. Keeping both guarantees, it used 7.523 instead of 7.841 reads over all six collections. On the first four it needed more, 7.702 instead of 7.525. A further restriction on the training proposals brought the large-panel figure down to 7.340.
+
+[An unseen final score imposes a limit](evidence/CURTAIN.md). Suppose changing the last score could change the winner without affecting any earlier observation. With both promises, any reader buying a prefix in the same order needs at least 5.970 of eight reads on the first four. On all six the bound is 3.717, rising to 5.445 if the existing earliest offer times are retained. The next design must give the service more verified information, change how it reads, or adopt a different guarantee to cross those limits.
 
 ## Can a short first answer deliver twice the speed?
 
 [Fourteen readers](evidence/COURIER.md) each answered 30,000 questions on three familiar collections. Their combined times include building and reopening the search index for each collection. The reference spent 814.55 seconds checking eight passages on every question. The fastest alternative meeting all four quality screens cost 265.11 seconds. The selected seven-layer opening took 245.63 seconds, for 1.079× [1.076, 1.082] against that competitor. Its F1 losses from eight reads were 1.07 points overall, 1.46 for 1,244 late sources and 3.68 for the 480 hardest placements. No strong twofold claim passed.
 
 Could a faster common reading step make the difference? [An exact calculation](evidence/UNION.md) covers the entire range of common accelerations, while allowing the benchmark to switch. Across the new and previous 47 measurements on the same questions, a router with advance knowledge of every outcome could reach **at most 1.776×** by mixing whole blocks. The corresponding best cost today is 149.32 seconds. Halving the cost of the best qualifying competitor would require 132.56 seconds. A new representation or a different computation inside each block remains possible.
+
+## What happened when we changed all 36 layers?
+
+[Identical stored attention heads](evidence/MATCH-DRIFT.md) gave different scores when padding shifted the question inside the calculation. One grouping changed one of 18 answers. Giving the question fixed physical positions made every score identical across three groupings at both tested precisions on the first diagnostic story. Preserving the calculation across different layouts does not certify the answer.
+
+[Planning cache boundaries before answering](evidence/STABLE.md) reduced processed prompt tokens by 30.29% against a fixed 512-token grid in 684 four-view sessions. Charging 64 token units per block gave an 18.01% saving over a grid tuned independently per session. A scheme allowed to change how it processes shared inputs has a lower bill. This comparison counts work on the original token sequences.
+
+The first [complete-story pilot](evidence/FOLIO.md) made 1,254 calls with 19 methods on four training stories. The full language model answered 44 of 66 questions correctly. A four-bit cache kept all 66 decisions, using an average 290 MB per story versus 1,031 MB. The 32 MB derivative fit got 29 correct and took 27.01 seconds to answer the questions against 40.67 for the native full cache. Writing the two memories took 314.95 and 118.96 seconds, respectively. Their combined times were 341.96 and 159.63. The fitted memory would have needed about 237 similar questions per story just to break even on time.
+
+Increasing the fitted budget from 96 to 192 to 384 internal positions per head produced 28, 29 and 36 correct answers. A simple peak selector got 30, 34 and 37. A lower error on attention derivatives did not reliably improve the chosen letter. The no-story model answered 32 correctly. The pilot informs method choice. It cannot establish an effect on an unseen story.
+
+A [43-reader follow-up](evidence/MATCH.md) used the same 66 questions. Preparing the forecast and allocating space from a single reading reduced the cost of writing four compact memories to 135.46 seconds. They answered 39 correctly with an average of 34.36 MB per story. Including 28.24 seconds for questions, the bill remained above the full cache's 159.59 seconds. Reducing the work on new words doubled ready speed for several alternatives. None in that group got more than 34 right. We have yet to demonstrate that speed at the same accuracy.
+
+## When does a more accurate solve lose a useful statistic?
+
+In the [new moment model](evidence/BARY.md), a single step preserved a weighted sum of attention and content. Over 576 synthetic cases, using 64 smaller steps instead left 36.5% of the original mismatch. A modified update preserved the sums at all tested resolutions. It lowered calibration loss, but error on new random queries increased from 0.412 to 0.425 after sixteen steps with a fixed floor. The distinction between fitting the example queries and anticipating new ones persists even after solving the conservation problem.
 
 ## How faithfully can we transport a memory to new queries?
 
@@ -68,7 +96,11 @@ With [one shared budget](evidence/EXTENT.md), the first match to all four old 51
 
 [A complete small reader followed by a large reader when needed](evidence/GRAFT.md) reached **70.23** at 49.99% of the larger model's arithmetic, versus 61.05 at 49.76% for the depth rule. The best common mixture scored 68.65. The new model missed the one-point retention target, and directly predicting the signed benefit scored 70.49. The 594 purchases bought 84 extra hits net of losses at the central price. Another 81 were still available on skipped requests. Adjusting the value of the second opinion improved its aggregate forecast but did little for ranking.
 
+A [shared calculation for repeated quotations](evidence/RELAY.md) returned all 1,573,376 distinct names in a repeated 2,048-word passage in 3.94 seconds. For the large reader on 1,959 stored requests, deciding three views went from 7.84 to 0.50 seconds when the forecast was fixed. Retaining the full table needed 1.77 seconds. Every displayed address agreed. These times exclude model inference.
+
 [Training a student on unlikely count classes](evidence/PUPIL.md) lowered worst conditional divergence from 4.004 to 2.961 nats and improved agreement with the large teacher on hypothetical displays by 3.22 points [1.89, 4.65]. The protected model reached 67.22 F1 on ordinary questions. In the [live three-view service](evidence/CLERK.md), discounted purchasing at half the arithmetic scored 70.15 in 20.46 seconds, compared with 71.45 in 36.23 seconds. Predicting signed improvement reached 70.4506 in 20.50 seconds. Against the fastest other model within one point on this panel it gained 1.23×. Only running both readers on everything passed the one-point lower-bound test against the large reader. That took 51.73 seconds.
+
+[After speeding up the shared calculation](evidence/RELAY.md#what-happened-when-we-ran-the-full-service), every purchase, quoted name and position agreed with the earlier service on all three repetitions. The full reader improved to 28.69 seconds. The signed rule took 20.45 seconds and its nearest qualifying competitor 24.09, so the advantage shrank to **1.18×**. In each of the three runs the first neural pass plus prioritization already exceeded the 12.05-second target for twofold speed. The initial observation has to get cheaper.
 
 On the [expanded MultiSpanQA validation set](evidence/ENUMERATION.md), 1,959 questions produced 2,102 distinct answers on short screens and 2,340 on long screens, counting separately for each question. **Every earlier name and address stayed fixed.** The 238 additions contained 107 correct names and 131 extras. Computing the probability of a normalized name helped by 0.78 points against using just its strongest interval. Assuming independence across different occurrences still made exactly the same choices as the full recurrence.
 
@@ -249,28 +281,26 @@ At the same 4,096-word limit, **only 12.06%** of four-source questions had compl
 
 ## Does a longer view lead to a better answer?
 
-We gave a Qwen3 4B reader the same 228 questions across 19 novels at four increasing word budgets. The test began with [76 questions](results/turn_test1.csv) and added two panels. All four outputs were actually generated. The [pooled results](results/turn_pool3.csv) include time to reach that point while reusing the input context.
+A Qwen3 4B reader answered the same 228 questions on 19 novels at four increasing word budgets. The test began with [76 questions](results/turn_test1.csv) and added two panels. The [corrected grades](results/triangle_effects.csv) use the paired replay. [Original time](results/turn_pool3.csv) includes earlier replies and reuses the input context. The correction does not give a new service time.
 
-| Words allowed | All marked passages in view | Answer F1 | Total generation time per question |
+| Words allowed | All marked passages in view | Corrected F1 | Original time per question |
 |---:|---:|---:|---:|
 | 256 | 65 / 228 | 23.27 | 2.75 s |
-| 512 | 78 / 228 | 23.23 | 5.37 s |
-| 1,024 | 101 / 228 | 23.03 | 9.47 s |
-| 1,536 | 103 / 228 | 22.84 | 13.85 s |
+| 512 | 78 / 228 | 23.16 | 5.37 s |
+| 1,024 | 101 / 228 | 22.92 | 9.47 s |
+| 1,536 | 103 / 228 | 22.83 | 13.85 s |
 
-Complete evidence increased by [16.67 points](results/turn_pool3_diff.csv) with a 95% interval of +12.72 to +20.61. F1 changed by −0.43 points with a 95% interval of −2.62 to +1.59. Among the 38 questions gaining the last missing source, F1 improved on 13 and fell on 12. Giving the model just the marked sources produced 31.28 F1. Evidence selection and accurate generation both matter.
+Complete evidence increased by [16.67 points](results/turn_pool3_diff.csv) with a 95% interval of +12.72 to +20.61. F1 changed by −0.44 points [−2.64, +1.58] in the regraded title comparison. On 38 questions gaining the last missing source, F1 improved on 13 and fell on 12. Giving just the marked sources produced 31.28 F1. The reader abstained less, from 21 to 4 times. It wrote 39 words on average at the top level, against about 8 in the references. Similarity rose overall but stayed nearly flat on the 206 questions answered at both ends.
 
-The reader abstained less, from 21 to 4 times. It also wrote longer answers, 39 words on average at the top level, against about 8 in the references. [Independent similarity scores](results/turn_vote_diff.csv) rose overall but stayed flat on the 206 questions answered at both ends.
+**A fresh set of 228 questions changed the diagnosis.** We asked the same model for a short phrase that kept all necessary qualifications. At 1,536 words of evidence this change alone raised F1 from 20.79 to **30.52**. Generating all four answers originally took 13.31 and 10.43 seconds per question respectively. More than nine seconds still went to reaching the first token of each response.
 
-**A fresh set of 228 questions changed the diagnosis.** We asked the same model for a short phrase that kept all necessary qualifications. At 1,536 words of evidence this change alone raised F1 from 20.45 to **30.19**. Generating all four answers went from 13.31 to 10.43 seconds per question. More than nine seconds still went to reaching the first token of each response.
-
-| What the concise reader saw | F1 | Gain from the full selection, adjusted interval |
+| What the concise reader saw | Corrected F1 | Gain from the full selection, adjusted interval |
 |---|---:|---:|
-| Initial 256 words | 27.00 | +3.19 [−0.27, +6.87] |
-| Same initial text, then replacement passages from the book | 26.16 | +4.03 [+0.31, +7.42] |
-| Chosen passages up to 1,536 words | 30.19 | Reference |
+| Initial 256 words | 27.00 | +3.518 [+0.029, +7.145] |
+| Same initial text, then replacement passages from the book | 26.16 | +4.357 [+0.458, +7.758] |
+| Chosen passages up to 1,536 words | 30.52 | Reference |
 
-We matched the number of paragraphs in every replacement and fell short by just three words over 684 additions. **Selection helped against this control.** The gain over the actual starting answer remains uncertain. In this second set, 38 questions also gained complete support. Their F1 rose by 10.11 points. The 64 with all the required passages already present lost 1.89. These groups are only known after grading. Can we tell them apart in advance? [Full generation study](evidence/TURN.md) · [Paired uncertainty](results/brief_all_diff.csv).
+The gain over the starting answer now passes the original adjusted word-overlap test. Its lower limit is close to zero. A [calculation over every title resample](results/percentile_checks.csv) brackets the lower endpoint at +0.0745 to +0.0756 points. In this second set, 38 questions also gained complete support. Their F1 rose by 12.71 points. The 64 with all required passages already present lost 2.13. These groups are known only after grading. Can we tell them apart in advance? [Corrected study](evidence/TURN-REVISED.md) · [Paired comparisons](results/triangle_contrasts.csv) · [Original report](evidence/TURN.md).
 
 ## Could a finer field solve the excerpt problem?
 

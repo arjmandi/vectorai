@@ -21,6 +21,18 @@ These are deliberately chosen dimensions in 16- and 32-bit floating point. The p
 
 On all twelve synthetic model checks the maximum discrepancy from a direct prompt fell below 0.00000219. The CPU validation file remained unchanged. In a separate [interface check](../results/folio_interface.csv), two real 432-token prompts had identical candidate scores with and without caching. Those two short prompts alone cannot establish equivalence for longer tasks.
 
+## A wider diagnostic
+
+For each offset within a tile we tried lengths just below, at and above the boundaries. Each count includes a specific width, prefix length, suffix length and arithmetic precision. We included bfloat16 alongside float16 and float32.
+
+| Shapes and device | Trials | Cases with exposure | Positions exposed | Cases after correction |
+|---|---:|---:|---:|---:|
+| [Grid on CPU](../results/triangle_grid_cpu.csv) | 3,870 | 0 | 0 | 0 |
+| [Same grid on GPU](../results/triangle_grid_gpu.csv) | 3,870 | 405 | 10,512 | 0 |
+| [Shapes from actual requests on GPU](../results/triangle_grid_gpu.csv) | 34 | 10 | 315 | 0 |
+
+The model-shaped check used 32 query heads, eight key and value heads and width 128. It took up to two final-chunk dimensions per family in each exposure group, then removed duplicates. The test read the first head of identical synthetic heads and checked every suffix position with independent basis values. The mask formula agreed on both the number and the location of every affected position. The explicit correction also matched the permitted uniform weights to within one percent in relative units.
+
 ## What about earlier experiments?
 
 We inspected every saved call using these two generation programs, including pilots, uncached comparisons and repeated prompts. A request can be affected directly or by keeping an earlier calculation in its prefix. A token position here is inside a fully supplied prompt. The model was never given its withheld reference answer by this condition.
@@ -36,6 +48,31 @@ We inspected every saved call using these two generation programs, including pil
 | Short summaries and questions | 300 | 0 | 0 | 0 |
 | **Total** | **23,691** | **155** | **101** | **253** |
 
-Three calls qualify both ways. These counts describe **possible exposure**, not observed changes in decoded text. They flag 151 chains for a paired replay. Treat the affected historical generation results as provisional pending that check. The [complete inventory](../results/triangle_groups.csv) separates study, role and resolution. A distinct error in any other numerical operation would need a separate investigation.
+Three calls qualify both ways. These counts describe **possible exposure**, not observed changes in decoded text. We subsequently repeated all 151 flagged chains. The corrected results below supersede the affected generation scores. The [complete inventory](../results/triangle_groups.csv) separates study, role and resolution. A distinct error in any other numerical operation would need a separate investigation.
 
 The [rotary projection comparison](../src/orbit_first.py) obtains queries and keys directly from first-layer input embeddings and compares them with explicit masks. The [mixture study](../src/seam_first.py) uses these same projections with a separately constructed mask. Neither uses earlier attention outputs from the affected routine. The 30,000-question [quotation trial](COURIER.md) uses a separate encoder.
+
+## What changed when we repeated the requests?
+
+**129 of 253 flagged answers changed.** The original control reproduced all 600 archived strings and generation lengths in the replay. On the corrected branch only the precise calls predicted to expose a position received an explicit triangle. Earlier computations could still carry a correction into later turns. The 347 additional calls needed to reproduce the histories and intermediate steps all retained their original answers. These are counts of trimmed output strings. They include pilots.
+
+| Study | Replayed calls | Flagged | Changed text | Changed length |
+|---|---:|---:|---:|---:|
+| Progressive novel views, main | 193 | 94 | 48 | 35 |
+| Progressive novel views, pilot | 7 | 3 | 0 | 0 |
+| Additional novel questions and concise replies | 256 | 123 | 52 | 34 |
+| Academic summaries | 126 | 24 | 20 | 17 |
+| Legal accounts | 18 | 9 | 9 | 9 |
+| **Total** | **600** | **253** | **129** | **95** |
+
+[Replay method](../TRIANGLE-REPLAY.md) · [Control and token counts](../results/triangle_replay_all.csv) · [Scoring method](../TRIANGLE-SCORE.md) · [Changes by metric](../results/triangle_effects.csv)
+
+A check with fresh inputs in the first 76-question wave gave four answers per question. Before correction, cached and fresh generations differed on 17 of the 304 answers. After correction, the 16 differences with a predicted exposure disappeared. The one remaining difference was on the 1,024-word view outside the diagnosed cases. The correction does not establish exact equality on every input. [Paired cache comparison](../results/triangle_cache.csv)
+
+## How did the conclusions change?
+
+- **Semantic zoom.** The expansion test with a concise instruction now passes the three adjusted word-F1 comparisons. The original implementation passed two. Across 228 questions the effect of 1,536 versus 256 words rose from 3.189 to **3.518 points**. The first generation panel still showed little average improvement and the independent meaning check still falls short. [Corrected results and full resampling distribution](TURN-REVISED.md)
+- **Academic papers.** On the 96-paper comparison the length-directed generator's three ROUGE-L scores became 28.89, 25.85 and 22.05. Its mean went from 25.56 to 25.60. The selected nested quotations retained an advantage of **7.08 points** [5.07, 9.10] on this sample. The other instruction was unchanged. These are controls for [the larger extraction study](LADDER.md). The extraction results themselves do not use these generations. [Paper comparisons](../results/triangle_papers.csv)
+- **Legal accounts.** On the short view of 96 accounts, unstemmed ROUGE-L went from 25.46 to 25.34. The change was −0.12 [−0.29, +0.04]. The tiny view did not change. The short replies matched 241 of 476 reference number occurrences, up from 232, while the number produced rose from 603 to 616. They matched 145 of 250 years, up from 140. These counts do not verify that a number was attached to the right event. [Aggregate counts](../results/triangle_ratios.csv)
+
+We reproduced the original scores for all 3,848 novel answers and controls in these panels, 576 academic summaries and 192 legal answers. We evaluated 91 changed cases with the original semantic models on both branches. The largest numerical change in any diagnostic on an unchanged control string due to rescoring was below 0.0000006. Other stored values were retained. All output archives and original timers remain unchanged. The two branches share some computation. The replay does not give a new service time.

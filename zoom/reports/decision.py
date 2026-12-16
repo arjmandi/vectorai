@@ -16,7 +16,7 @@ def actions(b):
             "1",
             "SCIENCE",
             "Learn the value of the last missing fact",
-            "On 228 more novel questions, requesting shorter answers raised F1 by 9.74 points at fixed evidence. Adding selected passages beat matched replacements by 4.03. Yet expanding from 256 to 1,536 words improved 78 answers and hurt 58. A useful reader has to anticipate when a new fact will change the conclusion.",
+            "On 228 more novel questions, requesting shorter answers raised F1 by 9.73 points at fixed evidence. Adding selected passages beat matched replacements by 4.36. Yet expanding from 256 to 1,536 words improved 79 answers and hurt 59. A useful reader has to anticipate when a new fact will change the conclusion.",
             "Test on 19 novels",
             "concise",
         ),

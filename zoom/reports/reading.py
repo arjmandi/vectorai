@@ -350,22 +350,30 @@ def turn(b):
         "We asked a Qwen3 4B model the same 228 questions about 19 novels at four depths. Each step appends new evidence to the input. The reader generates a fresh answer every time.",
         0,
     )
-    data = [["Word limit", "All sources", "Abstained", "Answer F1", "Seconds"]]
-    for k in (256, 512, 1024, 1536):
+    data = [["Word limit", "All sources", "Abstained", "Answer F1", "Exact"]]
+    for i, k in enumerate((256, 512, 1024, 1536)):
         t = row("turn_pool3", group="all", method=f"step{k}")
+
+        def revised(metric, level=i):
+            return float(
+                row("triangle_effects", study="turn", role="progress", level=level, metric=metric)[
+                    "revised"
+                ]
+            )
+
         data.append(
             [
                 f"{k:,}",
                 f"{round(228 * float(t['complete']))} / 228",
-                str(round(228 * float(t["abstain"]))),
-                f"{100 * float(t['f1']):.2f}",
-                f"{float(t['seconds']):.2f}",
+                str(round(228 * revised("abstain"))),
+                f"{100 * revised('f1'):.2f}",
+                str(round(228 * revised("em"))),
             ]
         )
     y = b.table(y, [U - 386, 105, 96, 98, 87], data, emph=(4,), height=27)
     y = b.note(
         y + 14,
-        "Cumulative seconds per question reaching this depth while reusing the input context. This includes replies at earlier levels. Giving just the marked paragraphs in a separate run scored 31.28 F1.",
+        "Scores include the cache correction. The first experiment took 13.85 seconds per question through all four levels. The correction reused work, so we retain that historical timing.",
     )
     y = b.heading(y + 16, "What happened on the questions gaining a missing source?")
     for i, (label, n, color) in enumerate(
@@ -378,7 +386,7 @@ def turn(b):
             b.dot(x + 3.4 + 11.7 * j, y + 22, 3.8, color)
     y = b.par(
         y + 55,
-        "Thirty-eight questions gained their last marked source. F1 rose on thirteen and fell on twelve. Across the whole panel, complete evidence improved by 16.67 points [12.72, 20.61]. The change in answer F1 was -0.43 points [-2.62, +1.59].",
+        "Thirty-eight questions gained their last marked source. F1 rose on thirteen and fell on twelve. Across the whole panel, complete evidence improved by 16.67 points [12.72, 20.61]. The change in answer F1 was -0.44 points [-2.63, +1.58].",
     )
     y = b.two(
         y + 16,
@@ -394,7 +402,7 @@ def turn(b):
     y = b.callout(
         y + 7,
         "What happened with a more precise instruction?",
-        "On another 228 questions, asking for concise answers raised F1 by 9.74 points with the same evidence. Selected additions beat matched replacements by 4.03 points. See the follow-up for the paired comparisons.",
+        "On another 228 questions, asking for concise answers raised F1 by 9.73 points with the same evidence. Selected additions beat matched replacements by 4.36 points. See the follow-up for the paired comparisons.",
         warm=True,
     )
     b.label(
@@ -407,7 +415,9 @@ def turn(b):
         link="concise",
     )
     b.stop(y + 20)
-    b.foot("turn_pool3.csv   /   turn_pool3_diff.csv   /   turn_vote_diff.csv   /   TURN-BRIEF.md")
+    b.foot(
+        "turn_pool3.csv   /   triangle_effects.csv   /   triangle_contrasts.csv   /   TURN-REVISED.md"
+    )
 
 
 def motifs(b):

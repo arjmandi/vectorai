@@ -16,6 +16,14 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Can we query a compact record after discarding the book's original vectors? | [What the derivative learns](evidence/RAYS.md), [locating a paragraph](evidence/BEARINGS.md), [the first compact reader](evidence/COMPASS.md), [rare words](evidence/CARRIERS.md) and [matching the available precision](evidence/WIDTHS.md) |
 | Can we anticipate where future queries will look? | [First-layer response errors](evidence/ORBIT.md), [the cost of unequal heads](evidence/GROUPS.md), [a stronger comparison](MATCH.md) and [selective continuation](SPINE.md) |
 | Does the replacement work once new words arrive? | [The best answer across a continuum](evidence/SEAM.md), [testing real continuations](evidence/SEAM-FIRST.md) and [the numerical correction](evidence/ANGLES.md) |
+| Does the answer improve as more evidence appears? | [Corrected novel comparison](evidence/TURN-REVISED.md), [all possible title resamples](PERCENTILE.md) and [the original generation study](evidence/TURN.md) |
+| How will we test these claims on stories held out from fitting? | [The 32-reader experiment](HORIZON.md), [its scoring rules](HORIZON-GRADE.md) and [the new stopping guarantee](VELOCITY-LIVE.md) |
+| Can we shrink the memory and process fewer new words? | [43 readers on four training stories](evidence/MATCH.md) and [the early decision rule](VELOCITY-RULES.md) |
+| Can finer integration lose information? | [An exact counterexample and a conservation rule](evidence/BARY.md) |
+| Does the same memory give the same answer when heads are regrouped? | [Placing the question at fixed positions](evidence/MATCH-DRIFT.md) |
+| Can a reader reuse work without seeing the next view in advance? | [Preserving short final calls](evidence/STABLE-ONLINE.md) |
+| Can four views share exactly the same computation? | [The optimal placement of shared block boundaries](evidence/STABLE.md) |
+| Can a small field serve the actual language model? | [Changing all 36 layers](evidence/FOLIO.md) and [the numerical mask audit](evidence/TRIANGLE.md) |
 | How much work survives even perfect prefix compression? | [Dense arithmetic limits](evidence/PREFIX.md), [the all-layer reader](FOLIO.md) and [the rotary position test](ORBIT.md) |
 | Does it work on larger books? | [Measuring 16 editions of 15 works](evidence/SHELVES.md), [proving when it is safe to skip a passage](evidence/WATER.md) and [starting from a stronger reader](evidence/VERTICES.md) |
 | How much detail must a new question open? | [The last necessary passage](evidence/LAST.md), [opening individual word matches](evidence/NEIGHBORS.md), [measuring whole requests](LAST-CLOCK.md) and [teaching two smaller encoders](evidence/TWINS.md) |
@@ -25,6 +33,7 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Can scale reveal information we missed? | [Searching outside the first 512](evidence/RECIPROCAL.md) and [measuring every width from 1 to 512](evidence/BREADTH.md) |
 | Can we shorten a list of candidates? | [Matching the original 512-place evidence targets at 247 places on average](evidence/EXTENT.md) |
 | Can a history of questions help? | [Testing a 16-number record for each address and protecting the first 96 places](evidence/FLOCK.md) |
+| Can we check early answers in arrival order? | [An equation for the value of future checks and a finite guarantee on errors](evidence/SENTRY.md) and [the price of protecting late answers](evidence/SHIELD.md), with [a way to resume early decisions](evidence/RESUME.md) and [a proof of the minimum cost](evidence/CURTAIN.md) |
 | Can a new opening halve repeated answering time? | [14 readers on 30,000 requests](evidence/COURIER.md) and [the best possible choice at every shared reading speed](evidence/UNION.md) |
 | Can a short read recover context outside its window? | [Training, comparison with averages and an answer ceiling](evidence/OUTSIDE.md) · [Buying the next full inspection](evidence/RECHECK.md) |
 | Can we forecast the effect of one more passage? | [7,424 fresh model responses](evidence/CUBE.md), [interactive comparisons](output/Vectorai-Passages.html) and [why moving a sample can beat a finer grid](evidence/PROBES.md) |
@@ -34,7 +43,8 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | How to zoom on a claim | [Linked excerpts in novels](evidence/SCROLL.md), [sharing a word allowance](evidence/ELASTIC.md) and [preserving the first quotation](evidence/RETAIN.md) |
 | How large can the field get? | [One million positions and half a trillion intervals](evidence/CENSUS.md) · [A local rule](evidence/CHORD.md) · [A general search with a fixed forecast](evidence/CROWN.md) |
 | Can the reader estimate how many quotations to return? | [71.45 exact F1 on expanded public validation](evidence/TALLY.md) and [the price of stopping at an earlier layer](evidence/RUNGS.md) |
-| Can a smaller model retain the answers and halve the time? | [Transferring choices under hypothetical counts](evidence/PUPIL.md) and [three live passes through 18 policies](evidence/CLERK.md) |
+| Can we price repeated quotations without reading every word again? | [An exact quadratic calculation and a cheaper test for three views](evidence/RELAY.md) |
+| Can a smaller model retain the answers and halve the time? | [Transferring choices under hypothetical counts](evidence/PUPIL.md), [three live passes through 18 policies](evidence/CLERK.md) and [the same readers after optimization](evidence/RELAY.md#what-happened-when-we-ran-the-full-service) |
 | Can a complete smaller reader improve the first decision? | [70.23 F1 at half the arithmetic, versus 68.65 for the best fixed mixture](evidence/GRAFT.md) |
 | Who needs a second opinion? | [The easiest list questions and the most valuable ones](evidence/REFERRAL.md) and [the effect of tied priorities](REFERRAL-TIES.md) |
 | Does the second opinion improve the answer? | [Integrating every display price and checking the cost of withdrawing a name](evidence/REVISION.md) |

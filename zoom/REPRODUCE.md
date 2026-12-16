@@ -4509,7 +4509,9 @@ The schedule audit requires no book or model. The numerical tests use synthetic 
 
 [Pilot](MATCH-TRIAL.md) · [Menu](src/match_menu.py) · [Measurements](src/match_local.py)
 
-Use the generation environment and verified inputs from FG and FM. The first step builds a reduced random network with 36 layers, 32 query heads and eight key-value heads. Use a single local CPU thread. Fit every configuration and check both possible grouping extremes plus the last-layer shortcut. Then clear the device of competing workloads before running the timing trials.
+**Stop after the interface seal below to reproduce the current study.** The original full pilot command stopped on its first training story when layouts of the same memory exceeded the drift limit. Its grader requires every pair to pass. Retain the two original commands here to reproduce that behavior. Use §GE for diagnosis and for a repeat that preserves every comparison, including the failures.
+
+Use the generation environment and verified inputs from FG and FM. For a new run use a scratch copy of the project. Set aside the existing `results/folio_mixed_*.csv` tables and the `tmp/folio/runs/mixed*` directories in that copy, including the published short inventory. Keep the original receipts and the rest of the verified inputs intact. The first step builds a reduced random network with 36 layers, 32 query heads and eight key-value heads. Use a single local CPU thread. Fit every configuration and check both possible grouping extremes plus the last-layer shortcut. Then clear the device of competing workloads before running the timing trials.
 
 ```sh
 export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -4518,10 +4520,13 @@ shasum -c MATCH-{TRIAL-PLAN,TRIAL-CODE,SERVICE-CODE,LOCAL-CODE}.sha256
 "$GEN" -m experiments.match_synthetic
 shasum -a256 results/folio_mixed_synthetic.csv >MATCH-SYNTHETIC.sha256
 "$GEN" -m experiments.match_trial interface
-shasum -a256 results/folio_mixed_check_{0,parity,cost}.csv >MATCH-INTERFACE.sha256
+mv -n results/folio_mixed_check_0.csv results/folio_mixed_interface_0.csv
+shasum -a256 results/folio_mixed_interface_0.csv results/folio_mixed_check_{parity,cost}.csv >MATCH-INTERFACE.sha256
 "$GEN" -m experiments.match_trial pilot
 shasum -a256 results/folio_mixed_{0,1,2,3,check_0,check_1,check_2,check_3}.csv >MATCH-PILOT.sha256
 ```
+
+The short inventory and the full pilot's first parity table originally shared an output filename. The move above keeps them separate. When the repeat first wrote its parity table we restored the short inventory from its sealed local trace and recorded startup time. The restored bytes matched the original SHA-256 `3fae0e9f20abd29cdc82a819dbb09caf940ce773401d537a148bead499d3d609` before updating only its path in the interface manifest. The pilot's first parity table keeps its own filename. Use a fresh results directory when repeating the timing.
 
 Leave the local traces in `tmp/folio/runs/mixed_check` and `tmp/folio/runs/mixed`. The pilot measures both a plain prefix run and an instrumented one that collects sampled states. The latter must produce the same keys and values. Each method pays only for the run it actually needs. Timings and corresponding hashes will vary. Rebuilding in a clean directory avoids overwriting existing evidence.
 
@@ -4687,6 +4692,281 @@ shasum -c TRIANGLE-REPLAY-{PLAN,CODE}.sha256
 ```
 
 The replay writes only to `tmp/triangle` and summary tables. It leaves earlier answers alone. The code counts each potentially exposed row and verifies its realized call against the predicted shape. On the corrected branch it supplies a mask only for a call where the original shortcut would have exposed a row. This isolates the diagnosed intervention. For the primary whole-story reader, the more conservative correction applies throughout cached multi-position calls. Record timings for the replay as diagnostic costs. The two branches share some work, so neither aggregate duration is an independently timed service.
+
+## FX. Check whether the corrected words affect the conclusions
+
+Use the original Python environment in `zoom` with the same local checkpoints used for the earlier cosine and entailment tests. [Scoring protocol](TRIANGLE-SCORE.md). Keep the original result tables intact. Seal both files from §FW as `TRIANGLE-REPLAY-PILOT.sha256` and `TRIANGLE-REPLAY-ALL.sha256` respectively after the new generation runs. The first two modes of the scoring script leave the results directory unchanged.
+
+```sh
+shasum -c TRIANGLE-SCORE-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_triangle_effect.py
+python -um experiments.triangle_grade archive
+python -um experiments.triangle_grade pilot
+shasum -c TRIANGLE-REPLAY-ALL.sha256
+python -um experiments.triangle_grade all
+```
+
+The archive control checks 576 paper answers, 192 account summaries and 3,848 novel answers including controls. It reconstructs the adjusted limits for the three primary comparisons on the second novel panel. The paired replay only replaces possibly affected calls. The pilot also tests the semantic models on changed answers. In the complete run, `triangle_effects` gives the score of each method, `triangle_ratios` the number and year totals, `triangle_contrasts` the paired novel comparisons, `triangle_papers` the earlier academic comparisons, and `triangle_cache` the check against uncached generation. The branch labeled `control` includes independently regraded changed cases. Other entries retain archived model diagnostics. `peak_drift` includes the largest item difference between the archived and reproduced score. A positive change in abstention, answer length or contradiction should not be interpreted as a quality gain.
+
+Use 20,000 paired resamples for the effect of the correction, seed 267079, with a title or a source document as a unit. The one-title pilot has no interval. For the original contrasts use the previous title resamples for the concise instruction study (10,000, seed 5531), the progressive meaning study (5,000, seed 4617) and the paper resamples (5,000, seed 182). Adjusted limits only govern the three main F1 comparisons at the longest view on the second novel panel. Other limits are descriptive.
+
+## FY. Repeat the timed quotation service with the stronger screen
+
+Complete §FC and §FR in this checkout, keeping the earlier local per-question receipts. Review the [plan](RELAY-SERVICE.md) and [isolated time comparison](evidence/RELAY.md). Return to the usual Python environment of §FC. On the timed runs keep the GPU free of other requests.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c RELAY-SERVICE-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_relay_service.py
+for mode in small teacher12 teacher8 posterior12 guard6 discount500 signed500 fused; do
+  python -um experiments.relay_worker 0 "$mode" --cpu
+done
+python -um experiments.relay_live --pilot
+shasum -a256 results/relay_live_pilot{,_queues}.csv >RELAY-SERVICE-PILOT.sha256
+python -um experiments.relay_live
+shasum -a256 results/relay_live_time{,_queues}.csv >RELAY-SERVICE-TIME.sha256
+python -um experiments.relay_verify
+shasum -a256 results/relay_live_{scores,effects,changes,zoom,summary}.csv >RELAY-SERVICE-RESULTS.sha256
+```
+
+Each new single-policy process installs the two variants of the decision calculation for its own lifetime. The reference checks keep their original decision code. The worker stores all new addresses separately in `tmp/enumerate/relay-live`. The verifier checks the original and new receipt hashes, reconstructs the operations and payments and compares each answer to its counterpart at the same repetition. This method requires the saved local inputs and the original weights.
+
+## FZ. Decide whether to verify before another request arrives
+
+Prepare the immutable MRQA replies, the feedback models and the earlier survey controls in §BK. Use the original local copies with the same branches, floating-point replies and ranking. Read [the stream protocol](SENTRY-STREAM.md).
+
+```sh
+shasum -c SENTRY-{PLAN,CORE,CHECK,STREAM-PLAN,STREAM-CODE}.sha256
+python -m pytest -q tests/test_sentry*.py
+python -um experiments.sentry_stream --check
+python -um experiments.sentry_stream
+shasum -a256 results/sentry_{stream,rates,check}.csv >SENTRY-STREAM.sha256
+```
+
+The check exercises RACE and writes no result tables. The main run uses all eight deployment streams in order. `sentry_rates` separates each check schedule's planning value from its assigned status. `sentry_check` gives one replay using only the purchased replies on the realized path. Its plan cost includes all control optimizations. `sentry_stream` has one row per deployment and method. Work, tokens, grades, forecast savings and expected losses are **totals** in all new columns. Divide by the request count or appropriate subgroup size. Columns beginning with `survey_` are the earlier means or probabilities. For example, `late_win_n` counts questions whose complete winner was not reached by the fourth check in that method's order, while `late_n` uses a marked location in the original retrieval. The script runs only on existing scores.
+
+The seed sets a separate draw for every request in the replay. Independent private randomness is necessary in a real deployment. For tiny cases the tests enumerate every outcome, including policies that visit several thresholds, and compare the propagated probabilities and paired costs to direct summation. The exact integer certificate does not depend on these numerical recurrences or on the fitted thresholds.
+
+## GA. Protect a group that becomes visible only after a full read
+
+Complete §FZ, then use the same local transcripts for the [hidden group study](SHIELD.md). The native module needs a C++17 compiler and the pybind11 installation from the earlier work.
+
+```sh
+shasum -c SHIELD-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_shield.py
+python -um experiments.shield_stream --check
+python -um experiments.shield_stream
+shasum -a256 results/shield_{stream,draw,rates}.csv >SHIELD-STREAM.sha256
+```
+
+The check exercises RACE. The main rule is `warm_5_2`. The fixed-path calculation in `shield_stream` gives totals over requests, averaged over fresh coins. `shield_draw` uses one draw per request with the seed in the table. The realized columns `over`, `late_over` and `prefix_over` report excess counts above the overall final, late final and maximum late prefix allowances. The original and tight rules have only the overall promise. The known-population rule does not protect earlier prefixes. `shield_rates` gives the rational argument of the exponential and the verified dyadic rates. The tests compare the native propagation to independent enumeration on small inputs.
+
+## GB. Resume checked early answers after further evidence
+
+Complete §GA and keep its controls. Use the same environment and reader replies. The [plan](RESUME.md) covers the time-uniform group check and confidence restrictions.
+
+```sh
+shasum -c RESUME-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_resume.py
+python -um experiments.resume_stream --check
+python -um experiments.resume_stream
+shasum -a256 results/resume_{stream,draw,rates,floors}.csv >RESUME-STREAM.sha256
+```
+
+Read `base_5_4_2` with `floor=none` for the main method. `warm` uses the two-discovery check from §GA. Its unmodified entries must agree with the corresponding expected and realized scores. The training table has one row for each of the additional confidence restrictions. Its cutoff is a lower bound on confidence, and its limit is on the number of incorrect offers to the late training group. In the rates table the limit is instead the greatest number of prior detections at which an offer is still allowed. Negative one requires a completed answer even with no detections. In `resume_stream`, `reopened` counts transitions from paused to eligible. For the constant control, include the first transition to eligibility. The primary method is already eligible at the start.
+
+## GC. Bound any prefix reader with an unrestricted hidden last score
+
+Use the same replies and measured costs as §GB. Read the [assumptions](CURTAIN.md). No training is required beyond reconstruction of the earlier arrival-order proposals.
+
+```sh
+shasum -c CURTAIN-{PLAN,CODE}.sha256
+python -m pytest -q tests/test_curtain.py
+python -um experiments.curtain_stream --check
+python -um experiments.curtain_stream
+shasum -a256 results/curtain_{stream,prices,check}.csv >CURTAIN-STREAM.sha256
+```
+
+The `exact` column of `curtain_stream` is a rational lower bound on **total** paid reads. Numerator and denominator are hexadecimal. In Python use `Fraction(*[int(t, 16) for t in s.split("/")])`. The `mean` field is this value per request. `free` assumes at least one inspection. `menu` assumes at least the first offer across all original stages. `curtain_prices` gives the bounds on early savings at each weight and both error costs. `curtain_check` compares the applicable bounds against the fixed-trajectory expected costs. Its gap is the measured mean less the restricted lower bound. The advance-information control is outside the proof.
+
+## GD. Resolve a close interval and restore the legal summary controls
+
+Complete §FX. Keep the 19 titles, all original questions and the original evaluation software. The [sensitivity plan](PERCENTILE.md) checks the finite simulation against the full distribution. The account comparisons need the corresponding saved `tmp/accounts/accounts_generation.npz` from the original run.
+
+```sh
+shasum -c PERCENTILE-{PLAN,CODE}.sha256 TRIANGLE-ACCOUNTS-CODE.sha256
+python -m pytest -q tests/test_percentile.py
+python -um experiments.percentile --check
+python -um experiments.percentile
+shasum -a256 results/percentile_{checks,groups}.csv >PERCENTILE-RESULTS.sha256
+python -um experiments.triangle_accounts
+shasum -a256 results/triangle_{accounts,account_pairs}.csv >TRIANGLE-ACCOUNTS.sha256
+```
+
+Each row of `percentile_checks` gives one grid and one contrast. A quantile labelled `q1` is at 1/120 and `q119` at 119/120. The `lo` and `hi` suffixes give the rounding bounds on that quantile. Dividing the two integer counts of nonpositive effects by `draws` bounds the probability for an independent resample. `finite_lo` and `finite_hi` bound the probability that a simulation of 10,000 resamples reports a positive adjusted lower limit. Preserve the integer columns when importing the CSV. These probabilities are unrelated to the chance of success on a new title.
+
+The account script uses the same 3,000 whole-case resamples, seed 9071, and verifies all 418 archived contrasts and their uncertainty limits. Read the `revised` rows for the correction. The two cases called `paired` and `all` agree on point estimates here because all 96 examples have both reference levels. Their separate simulation draws can give slightly different limits. Use `paired` for comparison with the original 96-case table.
+
+## GE. Separate a change of memory from a change of arithmetic
+
+Follow §FN through the engineering interface. Use the same generation environment. The [diagnostic plan](MATCH-DRIFT.md) retains the three pairs returned by the first attempt as `results/folio_drift_first.csv`. The original command stops at the first discrepancy above 0.5. We did not retain the 774 individual decisions or use them to change a compression fit.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c MATCH-{INTERFACE,DRIFT-PLAN,DRIFT-CODE,REPEAT-CODE,PICK-CODE}.sha256
+"$GEN" -m pytest -q tests/test_match*.py
+"$GEN" -um experiments.match_drift
+shasum -a256 results/folio_drift_{values,orders,layers}.csv >MATCH-DRIFT.sha256
+```
+
+Read `back` as prefix before suffix, `front` as suffix before prefix. Both use a causal suffix. The 32-bit version upcasts the same rounded operands and rounds the attended value to the model's hidden precision before projecting it. In `drift_orders`, `group` compares with the default grouping of that same reader. The alternative `precision_order` compares with the original 16-bit layout at the same grouping. The maximum in `drift_layers` uses all output coordinates for the comparison across groups, and at most twelve positions per head for the direct float64 check. Reuse no grading information during diagnosis.
+
+After investigating the failure, the new recorder preserves each complete pilot file before the numerical review. It checks the original guard up to and including its first failure and reports each pair separately. It still stops on a failed native versus immutable comparison. Use the original first four training stories, all 43 readers and all 66 questions in the same order. No selection among grouping variants is allowed. Confirm the diagnostics before running the grader.
+
+```sh
+"$GEN" -um experiments.match_repeat pilot
+shasum -a256 results/folio_mixed_{0,1,2,3,check_0,check_1,check_2,check_3}.csv >MATCH-PILOT.sha256
+"$GEN" -um experiments.match_repeat grade
+shasum -a256 results/folio_mixed_{frames,summary,errors,heads}.csv >MATCH-PICK.sha256
+```
+
+The repeat accepts `--resume N` at a completed story boundary with `N` in 1 through 3. It first rechecks every earlier trace. Repeating the shortened warmup and reloading the model could affect later timings. Disclose any restart.
+
+## GF. Choose shared prefill blocks for the four-view sessions
+
+Use the generation environment in §FG and the original six generation waves in §FX. Load the tokenizer locally. The accounting run does not execute the language model. It rebuilds 2,736 prompts, checks every length, and computes all the plans in [the specification](STABLE.md). The reference generation files remain private.
+
+```sh
+shasum -c STABLE-{PLAN,CODE,LIVE-PLAN}.sha256 TRIANGLE-REPLAY-CODE.sha256
+"$GEN" -m pytest -q tests/test_stable.py
+"$GEN" -um experiments.stable_charge
+shasum -a256 results/stable_{costs,uniform}.csv >STABLE-COST.sha256
+```
+
+In `stable_costs` use `cap=512`, `grid=16`, `fee=64` and `pair=0` for the main plan. The `fixed` columns use the full cap as a fixed width. The `grid_best` columns let that control choose its best grid for each session. The `uniform_width` and `uniform_cost` columns keep a single width across a panel. Look up its corresponding token and call counts in `stable_uniform`. Each of the two second-panel roles covers the same questions in a different style. The `unsafe_implicit` column reports positions across planned blocks that would be exposed under the old implicit rule. It has no bearing on the explicit mask's correctness.
+
+## GG. Reproduce the remaining difference and time a fixed prefill schedule
+
+Complete §GF. Use the same Apple Silicon generation environment that produced the original sessions. The [diagnostic dispatch repair](STABLE-CASE-REPAIR.md) preserves the specified cuts when they differ from the generator's default. The diagnostic checks the pinned model and requires the original row's archived responses to reproduce. See [the intervention list](STABLE-LIVE.md). Each stored output buffer is compared through an integer view of the same width. Only the valid prompt keys and values count. The first score vector covers the entire vocabulary. The token comparison includes a stop token when present and counts the final callback at the length limit only once.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c STABLE-{PLAN,CODE,LIVE-PLAN,CASE-CODE,LIVE-CODE}.sha256
+"$GEN" -m pytest -q tests/test_stable*.py
+"$GEN" -um experiments.stable_case
+shasum -a256 results/stable_case{,_shapes,_layers}.csv >STABLE-CASE.sha256
+"$GEN" -um experiments.stable_live
+shasum -a256 results/stable_live_{sessions,timing,summary}.csv >STABLE-LIVE.sha256
+```
+
+Read `case` as the third prompt, once per intervention with the stated comparison. A blank margin means identical answer tokens. A zero margin is a tie. The number of initial identical choices is `common`. The basis check on the actual shapes is separate from the model run.
+
+The second experiment draws from 18 other sessions. The ordered roster of chain names and method orders, passed to `experiments.stable_live.digest` as pairs, has SHA-256 `b44290814adc16ba9a0ae94d7d5824d751a556b684a29819858c2c578f984e1a`. Every method sees 91,159 pretokenized positions before reuse. The four-view total includes planning once per session, reported on the first request. The `first` and `seconds` fields of the summary include this cost. The individual timing rows give the planner cost separately. `changed` compares generated token IDs under the same plan, `words` compares final text and `fresh_new` and `reuse_new` compare generated IDs against the existing fresh reader. Speed ratios take each named comparison's reused time divided by the current method's reused time.
+
+The clock stops before transferring arrays for exact comparison. Cache trims, block dispatch, masking and sampling are timed. Loading, tokenization and score auditing are outside this clock. The diagnostic and service use different processes. After an interruption `--resume N` restarts the live run after N complete sessions and verifies previous receipts in `tmp/stable/live`. Report restarts and rerun for a clean clock.
+
+## GH. Test the gradient equation and the one-step redistribution
+
+Use [the predeclared synthetic cases](BARY-CHECK.md) with the §GG Python 3.11 MLX environment. The independent double-precision tests also run in the ordinary environment. No training or evaluation data are used.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c BARY-{PLAN,CHECK-CODE}.sha256
+python -m pytest -q tests/test_bary_law.py
+"$GEN" -m pytest -q tests/test_bary_fit.py
+"$GEN" -um experiments.bary_check
+shasum -a256 results/bary_{integration,precision}.csv >BARY-NUMBERS.sha256
+```
+
+In `integration` zero steps denotes the eigendecomposition at time one. All other rows are unconstrained explicit steps whose durations sum to one. In `precision` the steps have unit length and include projection, as described in [§625](THEORY.md#625-refinement-within-the-original-coordinate-ranges). Each CSV row summarizes 64 heads. Each maximum uses the same denominator as its corresponding mean. The per-head direct discrepancy takes a maximum over coordinates after dividing by one plus the absolute value of the dense reference. The other relative errors use the metrics of §§623–624.
+
+## GI. Compare value fits at unchanged story positions
+
+Complete §§FM and GH, including the reference allocation check and local input records. See [the training pilot](BARY-TRIAL.md). Use a clean study directory for a fresh clock. The reader freezes its inventory before obtaining the suffixes. The shortened check is in the pilot process. It saves only its grouping comparisons.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c BARY-{PLAN,CHECK-CODE,NUMBERS,TRIAL-PLAN,TRIAL-CODE}.sha256
+"$GEN" -m pytest -q tests/test_bary_{fit,trial}.py
+"$GEN" -um experiments.bary_trial pilot
+shasum -a256 results/folio_bounded_{warm,{0..3},parity_{0..3}}.csv >BARY-PILOT.sha256
+"$GEN" -um experiments.bary_trial grade
+shasum -a256 results/folio_bounded_{frames,summary,errors,heads,bounds}.csv >BARY-PICK.sha256
+```
+
+The regular pilot is 31 readers by 66 questions. An interrupted writer can continue with `pilot --resume N` after N complete story receipts. Save the additional warm parity file and disclose the restart. The underlying per-request scores are in `tmp/folio/runs/bounded`. Verify them through the individual SHA-256 receipts before any grading. The audit operates on the original stored arrays after timing, without re-fitting. The `low` and `high` columns are log masses. The `outside` count excludes the unchanged first and last positions. The three front layouts of each fitted comparison differ only by grouping. The `back` row changes physical order as well.
+
+## GJ. Retain the totals at every step
+
+Use §GH first. The [follow-up](BARY-REFINE.md) uses 192 additional random heads, with one independent test matrix per head generated from the group seed plus one million. The double-precision iteration is implemented in NumPy. The MLX dependency is for the shared synthetic generator.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c BARY-{CHECK-CODE,REFINE-PLAN,REFINE-CODE}.sha256
+python -m pytest -q tests/test_bary_refine.py
+"$GEN" -um experiments.bary_refine
+shasum -a256 results/bary_refine{,_cases}.csv >BARY-REFINE.sha256
+```
+
+The rows with `width=0` summarize the three individual score spreads. In the aggregate file `fraction` is the mean calibration loss ratio and `pooled_rms` is the square root of the total test error per valid query after averaging over message channels. Count `nonpositive` queries separately. The `invalid_mass` column counts illegal coefficient masses even when the new query happened to produce a positive denominator.
+
+## GK. Isolate numerical changes in short blocks and test online reuse
+
+Complete §§GF and GG. The [short-block diagnostic](STABLE-TAIL.md) uses the pinned Apple M1 Pro environment and the same archived prompt. Its CPU tests use small quantized and unquantized synthetic networks. The [online rules](STABLE-ONLINE.md) use the two most recent token sequences, and their planning time is charged to each request.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+shasum -c STABLE-{TAIL-PLAN,TAIL-CODE,ONLINE-PLAN,ONLINE-COST-CODE,ONLINE-CODE}.sha256
+python -m pytest -q tests/test_stable_{tail,online_cost}.py
+"$GEN" -m pytest -q tests/test_stable_{switch,online}.py
+python -um experiments.stable_online_cost
+shasum -a256 results/stable_online_{cost,risk}.csv >STABLE-ONLINE-COST.sha256
+"$GEN" -um experiments.stable_tail
+shasum -a256 results/stable_tail{,_layers,_projection}.csv >STABLE-TAIL.sha256
+"$GEN" -um experiments.stable_online
+shasum -a256 results/stable_online_{sessions,timing,summary}.csv >STABLE-ONLINE.sha256
+```
+
+The CPU replay can be run before the timing phase of §GG. The diagnostic fields ending in `before_six` count coordinate mismatches strictly before the prompt's last six positions. The `shared` flag means the first 1,478 positions were checked bitwise for equality against both reference prompts and a private copy was available for each intervention. The `original` and `rearranged` rows reproduce the reference cases. Compare every `size` and `swap` row with each of these. In the numerical check on synthetic CPU models, changing the number of rows can change the RMS normalization bits even for identical embeddings. The tests verify those counts independently and compare the numerical values as well.
+
+The online timing test compares every method directly with the original fresh schedule. The primary roster has 72 requests in each of four methods. The order seed is 325613. After interruption, use `--resume N` for N fully preserved sessions in `tmp/stable/online`. Compare the summary times within this run. The `planner` time already contributes to both first-output and full times in the summary table and is separate in the per-request rows.
+
+## GL. Calibrate for one-row decisions and test a real early exit
+
+Complete the training and selection steps in [the earlier sections](#fs-observe-and-predict-the-final-four-scores) for [the trajectory model](VELOCITY-RULES.md). Use the same CPU libraries and thread limits for calibration and serving. This [order-sensitive extension](VELOCITY-LIVE.md) needs both original and new accounts.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+shasum -c VELOCITY-{TRAIN,FIT,LIVE-PLAN,LIVE-CODE}.sha256
+"$GEN" -m pytest -q tests/test_velocity*.py
+"$GEN" -um experiments.velocity_one
+shasum -a256 results/velocity_{service,row_check,thresholds}.csv >VELOCITY-ONE.sha256
+"$GEN" -um experiments.velocity_check
+shasum -a256 results/velocity_{on_device,on_tile}.csv >VELOCITY-CHECK.sha256
+```
+
+Keep the archive `tmp/folio/velocity/per_request.npz` private. The service table records its checksum and setup time. For each readout and risk, `any` charges for every request with a possible wrong answer at that score or above, `first` uses all first-crossing answers at a common cutoff and `prefix` also limits the count. The latter two maximize over all higher cutoffs and respect the actual question order. An infinite threshold rules out the requested count. Compare the original and new accounts' counts and thresholds at the same risk. The on-device pilot verifies the first training story with both immediate service and an independent inspection of all proposals. Time on this one training example establishes no speed claim.
+
+## GM. Thirty-two live readers on all 86 development stories
+
+Complete the MLX setup of §FG, the prefix, reference allocation and bounded writer dependencies through §GI, and the forecast training and serving checks of §§FS, FT and GL. The [full comparison](HORIZON.md) uses the original study's story and question boundary. Read [the analysis plan](HORIZON-GRADE.md) before the main run. All calls use the Qwen environment. Tests use synthetic inputs and the CPU. The evaluation uses the same device as the prior studies.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+shasum -c HORIZON-{PLAN,TRIAL-CODE,GRADE-PLAN,GRADE-CODE}.sha256
+"$GEN" -m pytest -q tests/test_horizon*.py
+"$GEN" -um experiments.horizon_trial pilot
+shasum -a256 results/folio_horizon_pilot_{inventory,checks,service}.csv >HORIZON-PILOT.sha256
+"$GEN" -um experiments.horizon_trial dev
+shasum -a256 results/folio_horizon_{inventory,checks,service}.csv >HORIZON-PANEL.sha256
+"$GEN" -um experiments.horizon_trial verify
+"$GEN" -um experiments.horizon_grade
+shasum -a256 results/folio_horizon_{frames,summary,local,heads,bounds,moves,levels,prices,competition,policy,static,caps,shift,readouts,contrasts,mixtures,intervals,shared,archive}.csv results/folio_horizon_replay.csv.gz >HORIZON-RESULTS.sha256
+```
+
+The pilot uses only the first training article at shortened and original sizes. On development, an optional `--until 4` completes the first four articles without publishing summary tables or opening the grades. Resume by rerunning the full command. Private files are stored under `tmp/folio/runs/horizon`. Each receipt is written last. Existing records are checked again on every resumption, including every trajectory and actual decision. To measure a new run, choose a separate work directory and retain the original inventory. Avoid other GPU workloads during all timed sessions.
+
+The five primary intervals are in `folio_horizon_contrasts.csv`. The catalog of reader trials, per-article input checks, numerical diagnostics, decision costs, all static alternatives and auxiliary intervals use the same `folio_horizon_` prefix. `replay.csv.gz` contains one numerical observation per policy per story. No individual trajectory is published there. Reconstruct the fixed alternatives from its `kind=stop` rows. The timing table uses the corresponding actually charged layer totals from `frames.csv`. The `service.csv` table covers four live adaptive readers only. The cost of the general weight inventory is separate in `shared.csv` and excludes allocator and Python object overhead.
 
 ## What counts as a replication?
 

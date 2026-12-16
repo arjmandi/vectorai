@@ -56,7 +56,10 @@ SECTIONS = (
         "prefixes",
         "reader positions angles continuations continuations_real capacity arithmetic groups",
     ),
-    ("endmatter", "topics further evidence services prefixes catalog"),
+    ("arrivals", "arrival hidden unknown"),
+    ("precision", "mask replay interval stories"),
+    ("continuity", "shared price schedule order moment resolution preserve pilot upper single"),
+    ("endmatter", "topics further evidence services prefixes preservation catalog"),
 )
 
 

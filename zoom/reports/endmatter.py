@@ -19,9 +19,9 @@ def concise(b):
         [U - 260, 57, 58, 60, 85],
         [
             ["Answer at 1,536 words vs", "Other", "Short", "Gain", "Interval"],
-            ["Original format, same sources", "20.45", "30.19", "+9.74", "6.36 to 13.77"],
-            ["Short, initial 256 words", "27.00", "30.19", "+3.19", "-0.27 to 6.87"],
-            ["Short, matched replacements", "26.16", "30.19", "+4.03", "0.31 to 7.42"],
+            ["Original format, same sources", "20.79", "30.52", "+9.73", "6.43 to 13.59"],
+            ["Short, initial 256 words", "27.00", "30.52", "+3.52", "0.03 to 7.14"],
+            ["Short, matched replacements", "26.16", "30.52", "+4.36", "0.46 to 7.76"],
         ],
         height=25,
         emph=(1, 3),
@@ -37,21 +37,21 @@ def concise(b):
         [U - 253, 88, 84, 81],
         [
             ["Evidence on the last view", "Questions", "F1 change", "Improved"],
-            ["Newly complete", "38", "+10.11", "18"],
-            ["Complete at both ends", "64", "-1.89", "11"],
-            ["Still incomplete", "126", "+3.68", "49"],
+            ["Newly complete", "38", "+12.71", "19"],
+            ["Complete at both ends", "64", "-2.13", "11"],
+            ["Still incomplete", "126", "+3.61", "49"],
         ],
         height=23,
         emph=(1,),
     )
     y = b.par(
         y + 21,
-        "Across all questions, moving from 256 to 1,536 words improved 78 answers and hurt 58. The rest were unchanged. We know which questions were newly complete only because we can inspect the marked evidence after the fact.",
+        "Across all questions, moving from 256 to 1,536 words improved 79 answers and hurt 59. The rest were unchanged. We know which questions were newly complete only because we can inspect the marked evidence after the fact.",
     )
     y = b.callout(
         y + 10,
         "What did the shorter response save?",
-        "Across four levels the average generated length fell from 173.59 to 45.57 tokens per question. Generation took 10.43 seconds per question instead of 13.31. Including the allocated cost of finding the passages gave 12.09 seconds versus 14.97.",
+        "After correcting the cache, final answers averaged 7.23 words against 38.29. The original timing across four levels was 10.43 seconds instead of 13.31. The correction reused work. It does not supply a new service time.",
     )
     b.label(L, y + 22, "Original 228 questions     >", 9.05, BOLD, TEAL, link="turn")
     b.label(
@@ -63,10 +63,11 @@ def concise(b):
         TEAL,
         link="https://aclanthology.org/2025.emnlp-main.1328/",
     )
-    b.stop(y + 23)
-    b.foot(
-        "evidence/TURN.md   /   brief_all_diff.csv   /   brief_all_titles.csv   /   brief_replacement.csv"
+    b.label(
+        R, y + 22, "Check the interval     >", 9.05, BOLD, TEAL, "right", link="attention_interval"
     )
+    b.stop(y + 23)
+    b.foot("TURN-REVISED.md   /   triangle_contrasts.csv   /   brief_replacement.csv")
 
 
 def topics(b):
@@ -293,6 +294,9 @@ def services(b):
                 ("Did a cheap first read help on 30,000 questions?", "opening_times"),
                 ("How much accuracy did the short reader lose?", "opening_test"),
                 ("Can a faster shared kernel ever double the lead?", "common_gain"),
+                ("How much should we spend on verification?", "arrival_rule"),
+                ("Can we protect the questions where the winner arrives late?", "hidden_group"),
+                ("What do we have to pay when the last candidate could win?", "last_unseen"),
             ),
         ),
     ]
@@ -338,6 +342,15 @@ def prefixes(b):
             (
                 ("Could compressing the story alone halve the work?", "prefix_arithmetic"),
                 ("Can we avoid paying for the longest head everywhere?", "prefix_groups"),
+                ("What did the first four training stories teach us?", "attention_pilot"),
+            ),
+        ),
+        (
+            "When the calculation changes the answer",
+            (
+                ("Which future words could a cached token see?", "attention_mask"),
+                ("How many answers changed on replay?", "attention_replay"),
+                ("How close was the gain from a longer view?", "attention_interval"),
             ),
         ),
     ]
@@ -346,10 +359,57 @@ def prefixes(b):
         y,
         sections,
         "service_index",
-        "catalog0",
-        "Browse every page",
+        "preserve_index",
+        "Next topics in numerical precision",
         "What the early trials can tell us",
         "An error on one layer measures how well we reproduced intermediate vectors. Changing that layer changes the inputs to all the others. We need final answers to measure comprehension.",
+    )
+
+
+def preservation(b):
+    y = b.section(
+        "preserve_index",
+        "Study 03   /   Additional evidence",
+        "What a smaller calculation can preserve",
+        "A model may preserve the words it returns, the numbers it uses or a relationship among those numbers. Each test below checks a different promise.",
+        3,
+    )
+    sections = [
+        (
+            "Repeated quotations and requests",
+            (
+                ("How do we count a name that appears twice?", "retain_shared"),
+                ("Who benefits when everyone gets a faster decision?", "retain_price"),
+                ("Which pieces of four requests should be shared?", "retain_schedule"),
+                ("What changed one answer at the eighth choice?", "retain_case"),
+                ("Why did the answer move after adding padding?", "retain_order"),
+            ),
+        ),
+        (
+            "An equation for what is missing",
+            (
+                ("Which two quantities must a retained word carry?", "retain_moment"),
+                ("Can more accurate integration lose a useful total?", "retain_resolution"),
+                ("Can we keep that total at every resolution?", "retain_totals"),
+            ),
+        ),
+        (
+            "Answering after just one reading",
+            (
+                ("How much did a single pass through the story save?", "retain_result"),
+                ("What happens if we update only the last few words?", "retain_depth"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "prefix_index",
+        "catalog0",
+        "Browse every page",
+        "Why compare the same information twice?",
+        "A calculation can gain by changing which evidence is available or by using the same evidence more effectively. Holding the words and positions fixed isolates the second effect.",
     )
 
 

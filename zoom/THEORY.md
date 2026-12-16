@@ -9380,6 +9380,8 @@ Expand the squares and the cross terms vanish. Assign the largest scores to the 
 
 Actual values can be correlated with each other and the probes. After normalization, even a constant collection of values can have positive omitted energy but **zero** output error with any nonempty retained set. The mass still matters if later words compete with it. For a stricter counterexample to the ranking, take probabilities $(0.45,0.35,0.2)$ and unit scalar values $(1,-1,-1)$. The response is $-0.1$. Keeping only the largest probability gives error $1.1$, whereas keeping the second gives error $0.9$. A subsequent change of values or weights also changes the objective. Always test actual readout.
 
+<a id="577"></a>
+
 ## 577. Optimal execution groups for unequal lengths
 
 In a layer, sort head lengths $m_1\le\cdots\le m_G$ including intact boundaries. A rectangular group pays its size times the largest length, plus $\rho\ge0$ for one call in units of slots. A common suffix adds the same total length to every partition. At fixed group sizes order groups by their maxima. The cumulative number of heads assigned through group $j$ is $u_j$. Its maximum is at least $m_{u_j}$, because the first $j$ groups together contain that many heads no larger than that maximum. Reassigning consecutive blocks in sorted order attains all those lower bounds at once. Thus a contiguous optimum exists. With $F(0)=0$ compute
@@ -9692,3 +9694,565 @@ $$
 The remainder is taken in $0,\ldots,b-1$. At $n=97,t=63,b=16$ we get fourteen affected rows, with fourteen disallowed columns on the first. Its forbidden probability in §594 is $14/112=1/8$. The **last** query may still receive a changed answer because an earlier layer's incorrect rows become its keys and values.
 
 When an input is processed in chunks of 512, every full chunk advances the offset by a multiple of both tile sizes. An aligned offset exposes no such rows. If the starting offset is unaligned the total length at the end of each full chunk is also unaligned. Only the last partial chunk can meet this condition. Retaining cache rows across another request can carry an earlier discrepancy forward. Trimming to a prefix that ends before the first potentially changed row removes it. These tests flag possible dependence. They do not prove a change of decoded answer, nor do they apply to unrelated numerical discrepancies.
+
+## 596. A finite error limit for decisions made in arrival order
+
+An early exit proposes a letter or a passage address. Its correctness here is agreement with the specified complete reader. Capital letters denote counts. Consider $N$ sequential requests. At each one the previous observations and the current paid computation determine whether to propose an answer. We can always run the full reader instead. The proposed answer and what the complete reader would say must be determined without knowing the current private audit coin. Costs can vary. The order and the proposed answers may depend on previous coin flips and their observed outcomes.
+
+Fix $J$ and audit probabilities $p_0,\ldots,p_{J-1}\in(0,1]$ in advance. Start at $j=0$. On a proposal check with probability at least $p_j$, independently of the unobserved correctness given the information fixing this probability. If checked, complete the calculation and return its actual full result. If the check catches a discrepancy, advance to $j+1$. If unchecked, release the proposal. Once $j=J$, always deliver the complete answer.
+
+Let $U$ be the number of discrepancies **delivered**. For independent variables $G_j$ counting failures before the first success in Bernoulli trials of parameter $p_j$, one has the stochastic bound
+
+$$
+ U\ \le_{\rm st}\ \sum_{j=0}^{J-1}G_j,\qquad
+ \Pr(G_j=k)=p_j(1-p_j)^k,\quad k=0,1,\ldots .
+$$
+
+**Proof.** Imagine separate infinite sequences of independent uniforms for each stage's incorrect proposals and for all other requests. Select the sequence using the already determined outcome, before taking its next element. A fresh uniform has the right law regardless of which sequence was chosen. The real service needs only one source of fresh coins and never observes this conceptual choice. While stage $j$ is active, each unchecked wrong answer consumes one uniform on that stage's error sequence. The first draw below $p_j$ must catch an error and end the stage if the stream gets that far. A higher audit probability or an earlier end can only reduce the count. The numbers before those first draws are the independent $G_j$. This couples all stages at once, even if the audit results change the future reading policy. With exactly the specified check probabilities and an incorrect proposal on every request, equality of the tail at $m$ is attained whenever $N\ge m+J$. The competing boundaries are $m+1$ misses and $J$ detections. One must have occurred after $m+J$ such requests. This proves sharpness over unrestricted streams of this length and for this family of counters.
+
+Thus $\Pr(U>m)\le\Pr(\sum G_j>m)$ and $\mathbb E U\le\sum_j(p_j^{-1}-1)$. The tail and the mean are different contracts. For one detection the tail is $(1-p_0)^{m+1}$. Even a model with no predictive power meets the limit if the checking rates meet the inequality. Its cost may approach the full service. Using a different model when verifying, leaking the audit seed into candidate selection, dropping errors caught on difficult cases or resetting the counter on each new story invalidates this argument.
+
+## 597. Certify the checking rates using integers
+
+Set $p_j=k_j/D$ with positive integer numerator at most $D$. Write $c_{j,r}$ for the probability of exactly $r$ unchecked differences before the $j$th caught difference in the unlimited all-wrong comparison. Initialize $c_{0,0}=1$, with all other terms in row zero and all terms of negative index zero. For $r\le m$,
+
+$$
+ c_{j+1,r}=p_j c_{j,r}+(1-p_j)c_{j+1,r-1}.
+$$
+
+Convolving with a geometric distribution gives this recurrence. Multiplication by $D^{j+1+r}$ turns it into an integer recurrence with coefficients $k_j$ and $D-k_j$. The numerator of success is the sum of the scaled final row entries times $D^{m-r}$, with common denominator $D^{J+m}$. No computation in this test requires floating point. The result is a worst-case probability bound, not an estimate from randomized trials.
+
+For constant $p$, the same tail is $\Pr\{\operatorname{Binomial}(m+J,p)<J\}$. As a second family, multiply the initial odds by $b^j$ for $b=2$ and round the individual probabilities upward to a multiple of $1/D$. The rates are monotone in the first numerator, so a binary search with the integer test finds its smallest admissible value in that family. The same uniforms in §596 prove the monotonicity. A smaller rate while the stream looks easy can be paid for by a higher one after discovering a problem. There is no claim of optimality over arbitrary testing strategies.
+
+Changing an answer changes any score in $[0,1]$ by at most one. A simultaneous bound $U\le m$ therefore also bounds the change in mean grade by $m/N$ for any number of such scores on the **same requests**. A difficult subset of $H$ requests only gets $\min(1,m/H)$ without further intervention. Identical address must imply identical rendered answer for this corollary. Similar text alone gives no guarantee about source location.
+
+## 598. A differential equation prices the future value of an early exit
+
+In a forecasting model requests have a common law and arrive independently of past audits. These assumptions affect efficiency only. Before a request choose a rule $a$ from a finite menu of sequential readers. A rule can consult all observations through its current depth before proposing. Let $s_a$ be the mean work saved if **none** of its offers are checked, and $e_a$ the probability of an incorrect offer per arriving request, including requests reaching the end without an offer in the denominator. Full computation has $s_a=e_a=0$. A verification continues the original trajectory and cancels that request's saving. Side calculations are initially free in this model. If a method always incurs extra cost $c_a$ on average, subtract $c_a$ from the immediate reward below. Time and aggregate work must be checked separately.
+
+Write $V_j(n)$ for the largest expected saving over $n$ more requests, starting after $j$ detected errors. The boundary conditions are $V_J=0$ and $V_j(0)=0$. Conditioning on the result of the next audit gives
+
+$$
+ V_j(n+1)-V_j(n)=F_j(V(n)),\qquad
+ F_j(v)=\max_a\{(1-p_j)s_a-p_j e_a(v_j-v_{j+1})\}.
+$$
+
+The immediate saving requires no audit, with probability $1-p_j$. Future opportunities drop to the next stage with probability $p_j e_a$. These disjoint outcomes account for both terms. Induction on the number of remaining requests proves optimality among policies using this menu, information and model. This does not grant knowledge of which current answer is correct. If the work and error estimates are biased it remains a well-defined policy with the same bound in §596.
+
+For a unit-rate Poisson stream with $t$ units of time left, the value instead obeys
+
+$$
+ v'_j(t)=F_j(v(t)),\qquad v(0)=0,\qquad v_J(t)=0 .
+$$
+
+Condition on arrivals in an initial interval of length $h$. Zero, one and several have probabilities $1-h+O(h^2)$, $h+O(h^2)$ and $O(h^2)$. With bounded rewards, conditioning as before gives this derivative. The maximum of finitely many affine functions with absolute row sums at most two is globally Lipschitz. The initial-value problem has a unique solution. Equivalently, integrating over the time to the next arrival yields its integral equation, and choosing a maximizing action at each arrival attains that value. This is a finite example of a [continuous-time Markov decision problem](https://arxiv.org/abs/1408.5497).
+
+The field on the right is generated from estimated rates, not from already known answers to incoming queries. For $p_j<1$, use the price $p_j(v_j-v_{j+1})/(1-p_j)$. A linear support query on the upper hull of $(e_a,s_a)$ gives the optimal action. Discarding points below this edge preserves the maximum at every price. An entropy, temperature or discretization setting for an attention cache cannot supply a missing point on this curve.
+
+## 599. The precise role of the resolution in that equation
+
+The forward step $T_h v=v+h F(v)$ for $0\le h\le1$ has each component equal to a maximum of affine functions whose state coefficients are nonnegative and sum to one, including the absorbing coordinate. It is monotone and nonexpansive in maximum norm. With $0\le s_a\le C$ and an always-complete action, time monotonicity of the optimum gives $0\le v_j(t+h)-v_j(t)\le Ch$. For the upper bound, an extended policy's expected saving up to the shorter horizon is bounded by the optimum at that horizon, and its extra expected saving by $Ch$. Consequently the local integration error is bounded by $\int_0^h 2Cu\,du=Ch^2$. Over a mesh ending at $t$ the global error is at most $Ct\max h$. This bound concerns the continuous arrival model.
+
+At **unit** step the recurrence is the exact finite-request optimum in §598. Refining it converges to the Poisson problem, even when the number of actual requests is known. For a single stage and a single nontrivial action the discrete and continuous values at a positive integer $n$ are respectively
+
+$$
+ (1-p)s\frac{1-(1-pe)^n}{pe}
+ \quad\text{and}\quad
+ (1-p)s\frac{1-\exp(-npe)}{pe},
+$$
+
+using the continuous limit for $pe=0$. For $0<pe<1$ and positive saving the first is strictly greater. Better numerical resolution can make the estimate worse for the specified discrete population. These formulas follow by summing a geometric series and solving a linear differential equation. With several actions the refinement can also change the chosen threshold. A field that was numerically exact for the wrong arrival law would still have this problem.
+
+## 600. Measure cost on an arbitrary fixed stream without simulating the mean
+
+Fix the incoming requests and all potential offers. When a policy depends on the past only through the time and the number $j$ of observed discrepancies, every possible branch has a predetermined proposed answer and saving. Let $d_{ij}$ indicate that the offer at request $i$, stage $j$, would be wrong. Put it at zero if no offer is made. Start with state probabilities $\pi_{0,0}=1$ and all others zero. At each request move mass $\pi_{ij}p_jd_{ij}$ one state to the right, retaining the rest. The last state is absorbing. The probability of a delivered error at that request is $\sum_j\pi_{ij}(1-p_j)d_{ij}$. Replace $d_{ij}$ in this last expression by the potential saving, or the change in any bounded grade relative to the complete answer, for the corresponding expected difference. Sum these terms to get the exact expectation apart from arithmetic rounding. The earlier forecasts and independence model are unnecessary for this calculation.
+
+To compute the exact failure probability as well, keep a second index for delivered errors $0,\ldots,m$. For an incorrect offer move the audited fraction to state $j+1$ and the remaining fraction one step up in delivered errors. All other mass stays put. Discard overflow and count it as failure. Induction on incoming requests proves the distribution. This adds a factor $m+1$ to the work. The probabilities in this diagnostic can be computed numerically. The guarantee still comes from the integer calculation of §597.
+
+## 601. Which confidence thresholds can be removed safely?
+
+Suppose a trajectory offers a score after each of $d$ inspections, with a threshold triggering the first score at least that large. A score that is no larger than an earlier score can never be the first to qualify. Keep the strictly increasing prefix records. When the cutoff falls to one of these records, that request changes from its next later record to the present one, starting from the full result. At equal scores on different requests change all the tied rows together. Sorting the records once and summing differences gives the empirical error and saving at all deterministic thresholds in $O(Nd\log(Nd))$ operations. This procedure never requires the running service to anticipate a later record.
+
+For nondecreasing checking probabilities the exact values $V_j(n)$ decrease weakly as $j$ increases. Suppose this holds at $n$. Following a common decision rule at stages $j$ and $j+1$, the earlier stage has at least as large an immediate saving. Its possible next states are $j,j+1$, both at least as valuable as either $j+1$ or $j+2$ at the later stage. Maximizing over the same menu preserves the ordering. The zero initial condition completes the induction. This proof includes fractional Euler steps up to one and also applies to a fixed action at every stage. A fixed rule with weakly greater savings and weakly smaller error therefore dominates a fixed alternative at every horizon under this model. For the restricted problem of a single threshold throughout, retain every undominated deterministic point. A point below the convex envelope can still be such a point. Where thresholds are chosen separately and then held fixed for several requests, a transient reversal of state values is possible in principle. Query the full upper hull for blocks, including support at negative prices.
+
+## 602. A hidden late mistake can cost almost a full read
+
+Let the working hypothesis be agreement with the best of eight inspection scores, with no side information bounding unobserved values. Consider a subgroup formed **after verification** by all requests where the winner occurs in the last four positions of a fixed inspection order. Suppose we demand that for every stream at most one percent of this subgroup be answered incorrectly with probability at least 95%. A subgroup of one then permits no errors.
+
+Take an ordinary stream whose winners are all first. For any one request and any one late position, construct a second stream identical through every other observation, but with that late score high enough to win. Couple the algorithm's random coins. On paths that skip that position the method cannot distinguish the two streams. If it can return only purchased addresses, it necessarily misses the singleton on the second stream. Thus the original stream must pay for that position with probability at least 95%. This applies separately to every request and every late position. It needs no independence across purchases. It forces at least 3.8 such inspections per request in expectation even on the easy stream. If the reader must buy its first position as well, the minimum is 4.8. For a strict prefix order one can do better as a bound by considering position eight alone. At least 95% of requests must be taken to the end and all others must have at least one, averaging at least 7.65.
+
+This example requires a freely variable hidden score. With valid bounds from a source or a more informative representation the two streams might be distinguishable. A guarantee on the overall error fraction in §596 avoids the lower bound but can concentrate errors on precisely this subgroup. The subgroup in this proof refers to a fixed order. With an adaptive order the same reasoning requires that the changed score cannot change the path before it is read and that the definition of the subgroup stays applicable.
+
+## 603. A finite time-uniform bound when the group is hidden
+
+A request can belong to a protected group even when a short read reveals nothing about membership. In [this example](SHIELD.md), the group consists of questions whose correct teacher address arrives after four paid checks. The group label, proposal and full answer of this request are fixed before its private decision coin, as in §596. They may depend on the entire previous history. Write $H_t$ for the true number of members up to time $t$ and $U_t$ for the number of discrepancies released to them. Both may be invisible to the service.
+
+Maintain $C_t$, the number of members returned correctly **by completing the full computation**, counted exactly once. We need only $C_t+U_t\le H_t$. A correct unverified result need never be recognized. For fraction $\beta\in(0,1)$ put
+$$
+ m(C)=\left\lfloor\frac{\beta C}{1-\beta}\right\rfloor .
+$$
+A breach $U_t>\beta H_t$ implies $U_t>(\beta/(1-\beta))C_t$, so $U_t\ge m(C_t)+1$. This is an observable sufficient allowance. It is conservative when short replies to many group members are correct.
+
+Fix a maximum $J$ of detected group mistakes. Choose $T>0$ with
+$$
+ \exp(-T)\sum_{j=0}^{J-1}T^j/j!\le\delta .
+$$
+For each proposed early answer, choose a group-check rate $p_i$ based on the already observed history such that
+$$
+ h_i=-\log(1-p_i)\ \ge\ \frac{T}{m(C_{i-1})+1}.
+$$
+Rate one is allowed. Check by a fresh coin, complete the answer if selected and advance the counter when this check catches an error on a group member. After $J$ such discoveries always complete. Any extra completion is fine provided a discrepancy is never released when the group check demands completion. We may decide to refrain from making a proposal altogether.
+
+**Claim.** With probability at least $1-\delta$, $U_t\le\beta H_t$ for **every** prefix $t$. No stochastic model of the group, early reader or arrival sequence is needed. The probability concerns the private coins.
+
+**Proof.** Consider only the group members for whom an incorrect answer would be proposed. On this subsequence couple each counter stage to an independent unit exponential waiting time $E_j$. For an offer with hazard $h_i$, trigger the check if the remaining waiting time is at most $h_i$. Otherwise subtract $h_i$ from it. Given survival, the residual time again has the unit exponential law, independent of the past. This implements the required conditional probability. The implementation uses independent uniforms and needs no prior knowledge of errors. To couple other information from the same coin, conditional on the trigger choose a uniform value inside the corresponding portion of the unit interval, independently of the residual exponential. Other kinds of request use their own fresh uniforms. The threshold may depend on anything observed before the new draw.
+
+Within each stage the total hazard of **released** wrong group answers is at most $E_j$. This continues to hold if an extra audit catches an error without advancing this counter. Across all stages and times it is bounded by the same random variable $\sum_{j=1}^J E_j$. At a breach the sum through time $t$ must be at least
+$$
+ U_t T/(m(C_t)+1)\ \ge T,
+$$
+because $C_t$ is nondecreasing. By convolution, the sum of $J$ exponentials has density $x^{J-1}\exp(-x)/(J-1)!$ on the positive half-line. Integrating its tail by parts gives the displayed probability. This proves the claim without a separate allowance for each possible prefix. The rule protects a **specified** hidden group. Defining it after seeing which errors occurred has no such coverage.
+
+For $J=1$, the requirement reduces to $(1-p_i)^{m(C_{i-1})+1}\le\delta$. When $C=0$ and $\delta=0.025$, even this first stage must check at least 97.5% of the offers under this schedule. After 190 verified members, at a five percent objective $m=10$ and the threshold drops to about 28.5%. The rate for more than one detection differs. The proof gives a sufficient bound and makes no optimality claim about the use of previous evidence.
+
+## 604. Combine an overall and a hidden-group promise with one coin
+
+At a proposed answer let $p_a$ be the overall audit rate of §596 and let $p_g$ be the group rate of §603. Draw $u$ uniformly on $[0,1)$ and complete precisely when $u<\max(p_a,p_g)$. Conceptually there are two trigger variables $[u<p_a]$ and $[u<p_g]$. Apply each rule to its own trigger. The overall rule advances only on a disagreement with its own trigger. The group rule also requires group membership. If either account reaches its limit, complete all remaining requests. Update $C$ even when the answer was completed for another reason.
+
+Each rule sees its own conditional probability and always gets the full answer when its trigger fires. The other rule may supply additional correct replies at no extra error risk. The proofs apply to the two margins even though the triggers are dependent. A union bound with $\delta_a=\delta_g=0.025$ proves simultaneous protection at level 0.95 for the overall final cap and the group cap at every prefix. No joint implementation with these two trigger probabilities can complete with a lower probability than their maximum because the union includes each event. Sharing the coin attains this minimum for each current proposal. Other joint trigger choices may have different future costs.
+
+With denominator $D$, sampling one uniform integer $K$ from $0,\ldots,D-1$ and comparing it to both numerators implements the two triggers exactly. In the proof one may add an independent uniform within the selected bin to recover $u$ with no change in either trigger. No seed should be predictable by a reader that is adapting its proposals to observed outcomes.
+
+## 605. Rational certification of the exponential rule
+
+For $0<T<162$ take $S_r=\sum_{i=0}^r T^i/i!$ in rational arithmetic. The exponential obeys
+$$
+ S_{160}<\exp(T)\le B=S_{160}+\frac{T^{161}}{161!}\frac{1}{1-T/162}.
+$$
+The successive ratios of terms in this tail are at most $T/162$. We can choose $T$ on a rational grid such that $S_{J-1}\le\delta S_{160}$, which suffices for §603. To choose a dyadic $p=k/D$ it suffices to check $(D-k)^{m+1}B\le D^{m+1}$. These comparisons use finite integers. Each deployment can retain the grid point and the resulting numerators in place of rounded probabilities. No transcendental library or simulation stands between this check and the probability guarantee.
+
+## 606. A fixed-stream audit can be priced with three counters
+
+On a fixed list of full trajectories keep mass at each reachable triplet $(a,g,c)$ of overall discoveries, group discoveries and verified group members. At each request the observed offer rule is fixed by history through the counters and time. A compulsory completion has one deterministic transition. On a proposal, split mass at the two rates in §604. Above the larger rate return the offer. Below both rates check and apply both counter updates as appropriate. Between the rates check but activate just the rule with larger probability. All completions on a group member increment $c$. The absorbing state always returns full answers and its value is therefore known. Group misses and ordinary discrepancies affect the running reward, not the next counters if unobserved.
+
+Initially all mass is at $(0,0,0)$. Conditional on the fixed potential observations, induction gives exactly the distribution of observable counters. Linearity of expectation gives total work, answer grades, checks and discrepancies without branching on unobserved earlier errors. The service never receives the distribution or the hidden labels used to compute these expectations. This calculation is separate from the model-free tail bound. To check the actual breach event by enumeration on a tiny example, add indices for past released errors and a flag for whether any prefix has breached.
+
+## 607. Resume early decisions as verified cases accumulate
+
+The [two-discovery rule](evidence/SHIELD.md) stopped making offers on large streams after spending its last group check that caught an error. For a late group with a growing verified count $C$, there is another possibility. Keep the assumptions and notation of §603, including the sufficient allowance $m(C)$. Maintain the number $d$ of discovered group mistakes on the group coin. Choose a rational base $b>1$, an integer charge $r>0$ per detection and a failure budget $0<\delta<1$. Before each request put $s=m(C)+1$. Allow an offer only when
+$$
+ rd\le s .
+$$
+Even after crossing this limit, more verified group members can increase $s$ enough to resume. Choose a nonincreasing sequence $z_s\ge b\,\delta^{-1/s}$. When making an offer, require the conditional group checking probability to satisfy
+$$
+ p_s\ge\frac{z_s-1}{z_s-b^{-r}} .
+$$
+
+**Claim.** With probability at least $1-\delta$, all prefixes satisfy $U_t\le\beta H_t$. No horizon or distribution is required by this group rule.
+
+**Proof.** Start a conceptual nonnegative process at one. For each incorrect proposal on a group member, multiply by $b^{-r}$ when its group coin triggers. Multiply by $z_s$ when a wrong answer is actually delivered. Use multiplier one otherwise, including an additional completion without a group trigger. Its conditional mean multiplier is at most $p_s b^{-r}+(1-p_s)z_s\le1$. This conditioning may include the latent true group label and proposed error, which are fixed before the new draw. The process is a supermartingale for the enlarged history. The deployed service does not need to observe it.
+
+A first breach can occur only on a delivered group error. Immediately before delivery we have $rd\le s$. The number of group completions has not changed in that step. By §603 there must now have been at least $s$ delivered group errors. Every one used a multiplier at least $z_s$, since $s$ never decreases. Thus the process is at least $z_s^s b^{-rd}\ge1/\delta$. Stop it on first reaching $1/\delta$ or after $n$ draws. The stopped expectation is at most one by applying the conditional inequality at every step. Nonnegativity bounds the probability of reaching the boundary by $\delta$. Let $n$ increase without bound. This proves the claim.
+
+The argument applies the classical [nonnegative supermartingale bound](https://arxiv.org/abs/1808.03204). As in [betting-based confidence sequences](https://arxiv.org/abs/2010.09686), the unobserved variable enters the proof. Only discoveries and verified counts enter the policy. Unlike an assumption on the mean of a sampled population, the only stochastic premise in the proof is a private fresh draw with the required conditional probability. The exact final limit of §596 can run on the same integer by §604.
+
+## 608. Rational rates and the cost of a new discovery
+
+For denominator $D$, take $z_s=\lceil D b\delta^{-1/s}\rceil/D$. This is nonincreasing. Verify its numerator $a$ by the rational comparisons
+$$
+ \delta a^s\ge(Db)^s>\delta(a-1)^s.
+$$
+Round the probability of §607 upward to a multiple of $1/D$. The denominator $z_s-b^{-r}$ is strictly positive. Cross multiplication verifies the rate. Both rounding operations can be checked using integers only.
+
+The compulsory completion test is before the offer. A detection that makes $rd>s$ is allowed because a checked question cannot cause the first breach. With $r=2$, for example, one such discovery can require 19 verified group members in total before the next offer at a five percent limit. Two discoveries require 57. If the total count is low, the effective value of an early exit can still be small. For a constant multiplier $z>b$, one can instead allow an offer whenever $z^s\delta\ge b^{rd}$. The same proof works with this single substitution, including when that inequality is false on the first request. The check probability then stays constant.
+
+Consider any fixed choice of $s$ and charge $r$. Write $A=\delta^{-1/s}$. Before rounding the odds of checking in the first version are $(A b-1)/(1-b^{-r})$. Differentiation gives a stationary point at
+$$
+ A b^{r+1}-(r+1)A b+r=0 .
+$$
+The left side is negative at 1, strictly increasing above 1 and tends to infinity. The odds diverge at each open end, so the unique root is the global minimizer. This is a local price comparison. Choosing a different base on each request without matching the earlier charges would invalidate the proof.
+
+## 609. An exact work calculation with a renewable group limit
+
+Let $j$ be the original overall discovery count. Use state $(j,d,C)$ as in §606, except that only exhaustion of the overall rule is absorbing. On a pause advance $C$ for verified members, leave $d$ unchanged and test the inequality again on the next request. After a discovery $d$ grows by one and $C$ also grows by one. For a fixed archive with $H$ true members we can never need an index larger than $\lfloor(m(H)+1)/r\rfloor+1$ for $d$ when using §607. This follows from the condition on $d$ just before each further detection. For the constant multiplier use the largest $d$ satisfying the new test at $H$, plus one, or just zero when no proposal can occur.
+
+Propagate the probabilities as in §606, splitting at the two trigger rates. The reachable set can be much smaller than the rectangular array of counters. The marginal mass returned early at each exit depth suffices for all additive benefits and costs. Paused states retain their mass. Reentry counts can be accumulated on a compulsory completion that changes group eligibility from false to true. This records the chance to resume even when a proposal does not follow. Costs on familiar traces are descriptive. No observed cost or efficiency estimate enters the guarantee.
+
+## 610. How many answers can possibly leave before the last check?
+
+Assume a reader buys a prefix of eight scores in a prescribed order, with at least one purchase. The next address may depend on the scores already purchased. The order used to define the late group is fixed by the score trajectory, independent of the verification coins. Require the reader to return an address it has purchased. No results of checks it skipped become available later. A different choice of score at the eighth position can make it win without changing any information prior to that purchase, including cheap features, the first seven scores and their order. Such changes must be admissible jointly on any subset of the stream. This is a hypothesis on the allowed unknown scores. It does not assert that every modified list is the output of a given neural network.
+
+Require that on **every** admissible stream the chance that the final number of wrong addresses exceeds $A$ or that more than 5% of the accumulated late group receive a wrong address at some prefix is at most $\delta$. Let $H_t$ be the true number of late winners through time $t$ on a **fixed** underlying stream. Let $R_i$ indicate an early reply, even one made after seven checks. Define
+$$
+ k_t=1+\min(A,\lfloor H_t/19\rfloor).
+$$
+For any fixed subset of $k_t$ distinct indices through time $t$,
+$$
+ \Pr(\text{all selected requests have }R_i=1)\le\delta .
+$$
+
+**Proof.** Change the last score to a winner on those indices, leaving the rest untouched. Use the same randomness on both streams. On the event in question, none of the changed scores is inspected, so all observations, decisions and released answers up to these releases are identical by induction. All the selected questions are now late and wrong. If $k_t>A$, the overall limit has already failed. Otherwise the modified late population through $t$ is at most $H_t+k_t$, and $20 k_t>H_t+k_t$. The late limit fails at that prefix. Uniform validity on the altered stream proves the assertion on the original. The proof does not require independent stopping decisions. With an entirely late subset, replace 19 by 20 because no new members are added.
+
+This argument strengthens §602 to a count-dependent limit. A guarantee only on a fixed distribution, a reader that returns unobserved addresses, a side channel revealing future results, or a score bound excluding a changed winner need not satisfy this lower bound. Conversely a policy proved for all possible hidden trajectories cannot assume the important last check is impossible just because it has not appeared before.
+
+## 611. A sharp bound from equal-size subsets
+
+In a set of $n$ requests let $R$ be the number of early replies. Assume every subset of $k$ has probability at most $\delta$ of being entirely early. When $1\le k\le n$, summing the probabilities gives
+$$
+ \mathbb{E}\binom{R}{k}\le\delta \binom{n}{k}.
+$$
+The piecewise linear interpolation of $\binom{j}{k}$ on integers $j=0,\ldots,n$ is convex. Its successive differences are $\binom{j}{k-1}$. Let $u$ be the largest integer with $\binom{u}{k}\le\delta\binom{n}{k}$. For $0<\delta<1$ define
+$$
+ F(n,k)=u+\frac{\delta\binom{n}{k}-\binom{u}{k}}{\binom{u}{k-1}} .
+$$
+Then $\mathbb E R\le F(n,k)$ by convexity. For $n<k$ set $F(n,k)=n$. The bound is best possible given only these particular subset constraints. Draw either $u$ or $u+1$ early positions to attain this mean, choosing uniformly without replacement conditional on their number. Each specified $k$-subset is included with probability exactly $\delta$. This construction need not meet other constraints on a reader.
+
+Groups of requests before different prefixes have different values of $k_t$. For any chosen subset of the stream, partition its positions into successive blocks. Ending a block at time $t$ with $n$ members of the chosen subset gives bound $F(n,k_t)$ for that block. Sum over blocks. Take the minimum over partitions of the subset at boundaries where $k_t$ changes and at the end. Specifically, if $y_j$ are the cumulative subset counts at the ends of the constant-$k$ runs, put $B_0=0$ and
+$$
+ B_j=\min_{i<j}\{B_i+F(y_j-y_i,k_{\text{end}(j)})\}.
+$$
+This computes the least of the indicated upper bounds by considering every possible preceding boundary. It is valid without a claim that this family exhausts all constraints. Also bound the late and other positions separately, with divisors 20 and 19 as appropriate. The smaller of the combined and separate bounds is valid. These are simultaneous inequalities on expectations. No union of failure events is being asserted.
+
+## 612. Convert early replies into a lower bound on reads
+
+Write $r_i$ for the position of the full winner, and $d_i$ for a lower bound on the number of inspections before an offer can be released at index $i$. Use $d_i=1$ for an unrestricted prefix reader. With a fixed offer menu, use the earliest offer available among all its states, including unreachable ones. A correct reply with a saving must buy at least $\max(d_i,r_i)$ observations. A wrong reply must buy at least $d_i$. Write $L_i=[r_i>4]$ and $U_i$ for a disagreement. Given nonnegative integer prices $a,b$ with $a+b\le7$, use
+$$
+ w_i=\max(8-\max(d_i,r_i),\;8-d_i-a-bL_i).
+$$
+The saving on request $i$ cannot exceed $w_iR_i+(a+bL_i)U_i$. This remains true if all observations are purchased and nothing is saved. To price the first term, write $w_i$ as the sum of seven indicators $[w_i\ge q]$. Apply §611 to each such subset separately, obtaining bounds $B(q)$. The second term is bounded on the good event by $G=aA+b\min(A,\lfloor H_N/20\rfloor)$ and on any event by $M=aN+bH_N$. Thus
+$$
+ \mathbb{E}[\text{number of paid reads}]
+ \ge 8N-\sum_{q=1}^7 B(q)-(1-\delta)G-\delta M.
+$$
+Take the largest of these bounds over the 36 pairs and the elementary lower bound $\sum_i d_i$. Each inequality holds for the same cost on the same underlying stream. The calculation uses only rational arithmetic. A lower bound above four reads rules out a twofold reduction **within this service contract** on that stream. A bound below four says nothing about achievability.
+
+The direct bound in §611 also applies to the overall error guarantee alone by using $k_t=A+1$ throughout, or to a group guarantee only at the end by using the final group count throughout. In the first case set $b=0$ because group mistakes have no special limit. These changes expose costs arising specifically from the promise at earlier prefixes.
+
+## 613. Remove simulation noise from a paired title interval
+
+Every one of 19 titles contributes 12 questions to each of the [three main comparisons](TURN-BRIEF.md). Let $y_j$ be the exact average difference in word F1 for title $j$. For an answer with $u$ tokens, reference with $v$ tokens and multiset intersection $w$, a nonempty overlap gives $2w/(u+v)$. Cases assigned zero, including abstentions, are handled separately. Thus all $y_j$ are rational. Resampling whole titles with replacement means the overall average in a resample is the mean of 19 equally likely draws of $y_j$. There is no random denominator because every title has the same number of questions.
+
+Here is a version of [discrete convolution for bootstrap distributions](https://arxiv.org/abs/2107.08019) using exact integer coefficients. Let $G$ be a positive integer, $n$ the number of titles, $a_j=\lfloor Gy_j\rfloor$ and $l=\min_j a_j$. Consider
+$$
+ P(z)=\sum_{j=1}^n z^{a_j-l}.
+$$
+The coefficient of $z^s$ in $P(z)^n$ counts all **ordered** resamples with rounded sum $s+nl$. Repeated observations produce repeated terms. Convolving with $P$ one factor at a time gives this count by induction. All coefficients are nonnegative and their sum is $n^n$, so every intermediate partial sum is bounded by $19^{19}<2^{81}$ for $n\le19$. Unsigned 128-bit integers suffice.
+
+For any resample let $x=(s+nl)/(Gn)$. Its true mean lies in $[x,x+1/G)$. Componentwise order preserves every order statistic, including a convex combination of two adjacent ones. Thus both percentiles of the true bootstrap distribution can be bracketed within $1/G$ without drawing random samples. Use the same linear interpolation convention as [the original computation](https://numpy.org/doc/stable/reference/generated/numpy.quantile.html), at zero-based index $p(n^n-1)$ for probability $p$. Compute the index as a rational to avoid rounding an enormous rank. For $G=100000$, interval endpoints are determined within **0.001 F1 point**. The resolution here refers to a statistical calculation. It adds no new evidence from other titles.
+
+## 614. How often would a finite simulation show a positive lower endpoint?
+
+From the counts of §613 let $p_-$ be the fraction with $s+nl\le-n$, and $p_+$ the fraction with $s+nl\le0$. The exact probability $p$ of a nonpositive statistic in an independent resample satisfies $p_-\le p\le p_+$. For $B$ independent resamples the number of nonpositive draws is binomial with parameters $B$ and $p$.
+
+The lower tail in the three-comparison test is $1/120$. For $B=10000$ the zero-based interpolation position is $83.325$. If at most 83 draws are nonpositive then both bordering observations are positive. If at least 85 draws are nonpositive, neither is positive. In between, the outcome depends on their magnitudes. Write $C(j,B,q)$ for the binomial probability of at most $j$ such draws. Coupling Bernoulli draws by common uniforms shows that $C$ decreases in $q$. Hence
+$$
+ C(83,10000,p_+)\ \le\ \Pr(\text{simulated lower endpoint is positive})\
+ \le\ C(84,10000,p_-).
+$$
+For rational $q=u/v$ the numerator is $\sum_{i=0}^j\binom{B}{i}u^i(v-u)^{B-i}$ with denominator $v^B$. Compute the numerator by integer recurrence, handling the extremes separately. The probability refers to fresh ideal resampling with the same inputs and arithmetic conventions. A deterministic seed returns a single fixed outcome. Neither this bound nor eliminating Monte Carlo noise resolves dependence between titles or uncertainty about the question selection mechanism.
+
+## 615. Give each attention summand an address independent of padding
+
+[Diagnostic](MATCH-DRIFT.md). Head $i$ has $m_i$ retained keys. A call has $p$ earlier suffix keys and $a$ active keys. Set $n=p+a$. Position $j$ of the active block uses all retained keys, each with its own log weight, and suffix indices $0$ through $p+j$ inclusive. Keys and queries already carry their original rotary phases. In §577 the suffix starts at the group's maximum width $M$, so its location changes with grouping.
+
+Put the entire suffix at physical slots $0,\ldots,n-1$, followed by the $m_i$ retained entries at $n,\ldots,n+m_i-1$ and the $M-m_i$ inactive entries at the end. On the first $n$ columns put log weight zero if the index is at most $p+j$ and $-\infty$ otherwise. On the next $m_i$ put the original log weights and mask the rest. The multiset of pairs of log score and value on eligible keys is unchanged. The normalized sum is identical over the reals. Each potentially contributing pair now has an index independent of the other heads and the number of groups. A physically triangular mask over the entire array would give the wrong causal relation.
+
+**Conditional finite-precision claim.** Suppose a kernel processes fixed-width tiles beginning at index zero with the same per-lane arithmetic for every grouping. Partial tiles are completed with masked entries. The accumulator is unchanged bit for bit by each subsequent entirely masked tile. Its final normalization, the production of queries and the remaining per-layer computation are deterministic and the same for all groupings. Then each head produces identical bits. The common tiles give the same states by induction and any extra tiles preserve the last one. Undoing the permutation before the linear projection extends the result to all heads and by induction to all layers. This argument requires a fixed reduction rule, including the treatment of empty tiles. A tree with shape-dependent splits or a length-dependent kernel selection falls outside the claim.
+
+## 616. Large fitted values can make a small score error costly
+
+For one query define $P_i=\exp(s_i)/\sum_j\exp(s_j)$ over valid elements, and let $Y=\sum_iP_iv_i$. Let the maximum minus the minimum score perturbation be $\omega$ on those same elements. Put $D=\max_{i,j}\|v_i-v_j\|$ in any fixed norm. If $Q$ uses the perturbed scores, then
+$$
+\left\|\sum_i(Q_i-P_i)v_i\right\|\le D\,\tanh(\omega/4).
+$$
+
+For any event of initial probability $u$ its final probability is at most $e^\omega u/(1-u+e^\omega u)$, by raising every score in the event and lowering every score outside. The largest increase is attained at $u=1/(1+e^{\omega/2})$ and equals $\tanh(\omega/4)$. Apply this to the positive part of $Q-P$. The difference of the two vector averages is that mass times the difference of two convex combinations of values, at distance at most $D$. Two endpoints attain equality. An additional per-value error at most $b$ adds at most $b$. Errors in the final weighted summation require their own term.
+
+With a least-squares fitted bank $V=A^\dagger Y$ a unit left singular vector of $A$ at nonzero singular value $\sigma$ is mapped to a vector of norm $1/\sigma$. Thus small residuals on probes do not ensure small $D$. For a penalty $\lambda\|V-V_0\|_F^2$ with $\lambda>0$, the displacement from $V_0$ is bounded by $\|Y-AV_0\|_F/(2\sqrt\lambda)$. This follows from the maximum of $\sigma/(\sigma^2+\lambda)$. A large observed value is a reason to run a controlled intervention, insufficient by itself to identify the cause of an observed change.
+
+## 617. Which changes in four answer scores can affect a decision?
+
+For two four-vectors $x,y$ write $d=y-x$ and let $g$ be the gap between the largest and second largest component of $x$. A sufficient condition for the winner to stay unchanged is $g>\max d-\min d$. Every pairwise gap decreases by at most this range. The best common translation in maximum norm gives $\min_c\|d-c\mathbf 1\|_\infty=(\max d-\min d)/2$, by centering the two extreme coordinates. Subtracting the arithmetic mean also removes common shifts but can give a larger bound. Use raw drift for the predeclared investigation rule. Separately report centered drift, the actual decision and the divergence between normalized score distributions.
+
+For layer maps $F_i$ and $G_i$ and a common initial state, let the $F$ trajectory be $h_i$. Suppose $G_i$ is Lipschitz with constant $L_i$ between the two states visited at layer $i$. With local discrepancy $\delta_i=\|F_i(h_i)-G_i(h_i)\|$, the final difference is at most $\sum_i\delta_i\prod_{j>i}L_j$. Add and subtract $G_i(h_i)$ and iterate the triangle inequality. If such factors are unavailable, small average attention errors do not establish an end-to-end guarantee. A per-layer check using a few sampled queries is a diagnostic only.
+
+## 618. When can a cached calculation exactly reproduce a fresh one?
+
+[Setting](STABLE.md). Fix a finite list of pretokenized prompts, a model, numerical routines, a greedy sampler with a fixed tie rule, and a partition of each prompt into blocks. At a shared proper prefix make the same choice of reusable block endpoint for all prompts sharing it. Always reserve a last block for the final token and any remaining private input.
+
+Assume the state at a boundary carries all data needed for future blocks, including the logical offset. The state transition and output are deterministic functions of the visible state, the absolute offset and the block contents. Trimming to an earlier boundary must restore that exact state. In particular a difference in allocated but unused space may not affect the result. If a previous prompt shares a boundary, every earlier boundary on that path is also the same. From the empty state, induction on blocks gives identical state up to the shared boundary. Trimming and using that copy gives identical state and final scores for all subsequent blocks. Induct on greedy choices to obtain identical answer tokens. The result extends to repeated reuse since the previous computation is already equivalent to fresh execution. An output-dependent stopping depth, different prompt plan, hidden batch effect or path-dependent sampler would need new assumptions.
+
+For the pinned width-128 mask, choosing all reusable block lengths as multiples of 16 makes the starting offset of every block a multiple of 16. The private block can have any positive permitted length. The factor involving the initial offset in §595 then vanishes for every block. This excludes the particular exposure of §595. It does not imply the remaining determinism conditions.
+
+## 619. Count charges by runs in the request order
+
+Let $B$ be the maximum block length and $h$ a divisor defining eligible endpoint depths. The first position has depth one. Let $C(d)$ be the sum of nonnegative per-position costs through depth $d$, with $C(0)=0$. Charge a nonnegative $f$ for each executed block. In the trial $C(d)=ad+b\,d(d+1)/2$.
+
+Create a token tree on the proper prompts, removing their last token. Keep a separate terminal for each occurrence, even if a prompt is repeated. For node $v$ let $r_v$ count maximal contiguous runs of requests whose proper prompts contain $v$. With only the immediate predecessor available, a reusable endpoint at depth $d$ below previous cut $u$ at depth $s$ costs
+$$
+r_v[C(d)-C(s)+f].
+$$
+The first request in each run must evaluate this block. Each other member can recover it from the previous request, including if that request itself had a cache hit. The common-prefix constraint makes all intervening cuts identical. A private endpoint is charged once. This counts every charged block exactly once. The result makes reuse across several occurrences explicit even when the requests for a prefix are interleaved with unrelated ones.
+
+## 620. Only two possible decisions on a compressed edge are needed
+
+Compress each unary path with no internal terminal into an edge from depth $p$ to depth $d$. Include a root segment of length zero when necessary. Within the edge the set of requests and its run count $r$ are constant. If the last incoming cut is at $s$ then $s\le p$ and $p-s<B$. At least one additional position follows $d$ on every path. Put $q=\lfloor(d-s)/B\rfloor$, $e=s+qB$ and $u=h\lfloor d/h\rfloor$.
+
+1. At least $q$ cuts must occur strictly after $p$ through $d$. Fewer would leave at least $B$ positions since the last cut before any child or terminal could be processed.
+2. With exactly $q$ cuts the furthest reachable last cut is $e$, attained by $q$ complete blocks. The first ends strictly after $p$ whenever $q>0$. With zero cuts $e=s$ is just the incoming cut.
+3. With more than $q$ cuts, if $u>e$ and $u>p$, the largest possible endpoint is $u$. Reach it by the same $q$ full blocks and a final partial block. If $u=e$ the full blocks already reach it. If $u\le p$ there is no eligible new endpoint.
+
+For any of these replacements let the last cut move right from $z$ to $z'$. The cost on the edge increases by at most $r[C(z')-C(z)]$, since the number of cuts has not increased. Keep all descendant cuts and private endpoints fixed. Their first blocks remain legal and get shorter. Their combined multiplicity is at least $r$, because each run containing the edge must enter some descendant or private endpoint and distinct runs are separated. They therefore save at least the increase. This proves that retaining only the two stated alternatives preserves an optimum. The argument uses a common nonnegative cost per position. A nonadditive latency curve can prefer an entirely different partition.
+
+## 621. Exact recurrence for canonical blocks
+
+Write $k$ for the number of private prompts ending just after the edge in §620, and $J$ for its compressed children. Over $(z,m)=(e,q)$ and, if allowed, $(u,q+1)$, compute
+$$
+V(v,s)=\min_{z,m}\left\{
+r[C(z)-C(s)+mf]+k[C(d+1)-C(z)+f]
++\sum_{w\in J} V(w,z)
+\right\}.
+$$
+Every outgoing child now has an incoming cut no more than $B-1$ positions behind the branch. Each of the $k$ private endings fits in one block. The children have disjoint proper prefixes and can be optimized separately conditional on $z$. By induction starting at leaves, §§619–620 prove optimality at the root with $s=0$. Each edge has at most $B/h$ incoming states. Across $E$ compressed edges the optimization after tree construction takes $O(EB/h)$ time and memory, excluding output expansion and the independent replay check. The implementation charges the expanded routes a second time in request order and checks the total.
+
+As a small example take three eight-token prompts differing only at the last token. With $B=8,h=1$ and a fee of two token units, one private block per request costs 30. A common block of seven followed by the three single final tokens costs 18. Even the unrestricted scheme processing ten positions in only three calls at cost 16 cannot implement the same cold and cached boundaries under the private-terminal convention. This is a lower bound for that convention. It makes no claim that an invariant kernel could not avoid the extra call.
+
+## 622. Retain mass and first moment in a single coefficient
+
+[Question](BARY.md). At probe $i$ let $p_{ik}$ be the softmax probabilities over the original interior. The $d$ channels of each value $v_k$ are centered and scaled to $[-1,1]$ using the original coordinate extrema. For constant channels use zero after centering and restore the constant at the end. Write $T_i=(1,\sum_k p_{ik}v_k)$. Retain a common subset $J$ and put $P_{ij}=p_{ij}$ for $j\in J$. Do not renormalize these columns. Put $\rho=P\mathbf1$. Initially $X^0_j=(1,v_j)$. General coefficients $X_j=(w_j,u_j)$ mean log bias $\log w_j$ and normalized value $u_j/w_j$. A fresh score vector needs only these coefficients and the retained keys.
+
+Let $(m_i,b_i)=(PX)_i$. Any live suffix and preserved boundary words can be combined into relative mass $s\ge0$ and normalized mean $z$, with the relative mass measured in units of the original interior partition. The two responses are
+$$
+r=\frac{Y_i+sz}{1+s},\qquad \widehat r=\frac{b_i+sz}{m_i+s},\qquad
+\widehat r-r=\frac{b_i-Y_i-(m_i-1)r}{m_i+s}.
+$$
+In a constant source channel the new words can still change the response because they compete for mass. For that channel one can center at the constant and choose any positive scale for the new words. In general undo the affine change of coordinates on the **combined** response. The extra bias has no effect on a key's rotary phase.
+
+Restrict $X_j-X_j^0=(a_j,z_j)$ to $\mathcal C=\{(a,z):a\ge\|z\|_\infty\}$. This implies $w_j\ge1$ and $u_j/w_j$ lies in the same box as the original values. It follows that $m_i\ge\rho_i$. An external word is not constrained by the interior box. For any continuation whose combined reference has root mean square at most $R_i$, write $\|v\|_*=\|v\|_2/\sqrt d$. Then
+$$
+\|\widehat r-r\|_*^2
+\le\frac{(1+R_i^2)\big[(m_i-1)^2+\|b_i-Y_i\|_*^2\big]}{(\rho_i+s)^2}.
+$$
+This is Cauchy–Schwarz. For $R_i\le1$ and $\rho_i>0$, weighting each squared moment residual by $1/\rho_i^2$ controls the sum of squared response errors up to a factor of two, **simultaneously for all such continuations at those probes**. A floor in the weight weakens this statement for rows below the floor. If external values lie outside the box, use their actual bound. The statement says nothing yet about unseen query vectors.
+
+## 623. The first step is a positive redistribution of what was omitted
+
+Use any positive row weights $W_i$. The coefficient space uses $\|(m,b)\|_\diamond^2=m^2+\|b\|_*^2$. Define $D_j=\sum_i W_i\rho_iP_{ij}$. Keep an unobserved column with $D_j=0$ at its old value. For all other columns put
+$$
+X_j^1=X_j^0+\frac{\sum_i W_iP_{ij}(T_i-P_iX^0)}{D_j}.
+$$
+Here $P_i$ denotes row $i$. The residual $T_i-P_iX^0$ is precisely $\sum_{k\notin J}p_{ik}(1,v_k)$, so the displacement is in $\mathcal C$. In fact, for omitted $k$ define $\alpha_{jk}=\sum_iW_iP_{ij}p_{ik}/D_j$. Then $X_j^1=(1,v_j)+\sum_{k\notin J}\alpha_{jk}(1,v_k)$. This proves that every new message is a **convex combination of source values**, a stronger property than a coordinate bound. The computation can use the residual directly without forming $\alpha$.
+
+Let $\gamma_i=W_i\rho_i$. Summing the changes multiplied by $D_j$ gives
+$$
+\sum_i\gamma_i(P_iX^1-T_i)=0.
+$$
+Thus the average mass and first moment agree simultaneously under this measure. Each probe with positive $\rho_i$ distributes its weighted residual across retained entries in proportion to $P_{ij}/\rho_i$. With $W_i=1/\rho_i$ this preserves the ordinary sum. This is a joint statement about numerators and denominators. Normalized answers are nonlinear ratios and need not agree even in their average.
+
+A single probe gives exactly its original two moments, since the nonzero weighted sum has just one term. For many probes, if every missing residual is $\rho_i c$ for one constant vector $c$, the step adds $c$ to every observed coefficient and is again exact on each probe. More generally the same holds component by component in the bipartite graph linking probes with positive retained probabilities to the corresponding columns. Therefore a nonzero loss after that step diagnoses heterogeneity that one such averaged correction could not capture.
+
+## 624. A gradient equation with an exact one-step interpretation
+
+Let $A=P$, $B=T$ at first. Use the loss
+$$
+L(X)=\tfrac12\sum_iW_i\|A_i X-B_i\|_\diamond^2,\qquad
+\langle H,G\rangle_D=\sum_jD_j\langle H_j,G_j\rangle_\diamond.
+$$
+For signed rows use $D_j=\sum_iW_i |A_{ij}|\sum_\ell|A_{i\ell}|$. This reduces to §623 for nonnegative probabilities. Remove unused columns. The negative gradient in this metric gives the ordinary differential equation
+$$
+\dot X=D^{-1}A^\top W(B-AX).
+$$
+Here $W$ in a product denotes the diagonal matrix of the row weights. A unit forward Euler step at $X^0$ is precisely §623. It is also a direct computation of the missing aggregate. With $W_i=1/\rho_i$ this is the row and column normalization of [simultaneous algebraic reconstruction](https://link.springer.com/article/10.1007/s11075-025-02163-0), applied to all $d+1$ right-hand sides.
+
+For every perturbation $H$,
+$$
+\sum_iW_i\|A_iH\|_\diamond^2\le
+\sum_iW_i\left(\sum_j|A_{ij}|\right)\sum_j|A_{ij}|\|H_j\|_\diamond^2
+=\|H\|_D^2.
+$$
+Hence $S=D^{-1/2}A^\top W A D^{-1/2}$ has eigenvalues in $[0,1]$. On an eigenvector with eigenvalue $\lambda$, displacement from an unconstrained least-squares solution in the scaled coordinates contracts by $e^{-t\lambda}$ in continuous time or $(1-\lambda)^k$ after $k$ unit steps. Zero modes keep their initial coefficients. In particular with nonnegative $P$ the weighted total of §623 is exact after one unit step. At continuous time $t$ its initial error is multiplied by $e^{-t}$, since $\mathbf1^\top D\dot X=\rho^\top W(T-PX)$. A more accurate integration at time one would **lose** the exact conservation of the discrete step. This makes the distinction between integration precision and useful information concrete.
+
+## 625. Refinement within the original coordinate ranges
+
+After a gradient step subtract $X^0$ and project each resulting row $(s,y)$ onto $\mathcal C$ in the metric of §624. Sort $|y|$ in decreasing order $t_1,\ldots,t_d$. The exact new mass increment and message increment are
+$$
+a=\max\left(0,\max_{0\le k\le d}\frac{ds+\sum_{\ell=1}^k t_\ell}{d+k}\right),
+\qquad z_\ell=\operatorname{clip}(y_\ell,-a,a).
+$$
+At a fixed $a$ the formula for $z$ is the closest feasible choice. The derivative of half the remaining squared distance multiplied by $d$ is $d(a-s)-\sum_\ell(t_\ell-a)_+$. The sum equals the maximum over $k$ of $\sum_{\ell\le k}t_\ell-ka$. Its first nonnegative derivative on $a\ge0$ therefore occurs at the displayed maximum. This gives one sort and one scan. When §623 applies, the first step is already feasible.
+
+For any current feasible $X$, let $Z$ be the projected step. The projection property gives $\langle\nabla_D L(X),Z-X\rangle_D\le-\|Z-X\|_D^2$. The quadratic bound of §624 now gives
+$$
+L(Z)\le L(X)-\tfrac12\|Z-X\|_D^2.
+$$
+For any feasible comparator $U$, convexity and the projection inequality with $U$ in place of $X$ also give $2(L(Z)-L(U))\le\|X-U\|_D^2-\|Z-U\|_D^2$. Sum over $k$ steps and use monotonicity to obtain a final excess loss at most $\|X^0-U\|_D^2/(2k)$. These statements hold for a fixed choice of loss and metric. Projection can change the total of §623 after the first step. Later values remain in the box but need not be convex combinations of observed value vectors.
+
+Stacking signed rows $h\,\dot P_i$ and targets $(0,h\,\dot Y_i)$, with the same weights, applies the same argument to angular response along a displacement of scale $h$. Either start at the original coefficients or do one positive step first. An augmented step decreases the **augmented** loss, with no separate monotonicity for each part. Every guarantee here is in exact arithmetic before converting coefficients to the storage type. Check the actual stored values and the actual answers separately.
+
+## 626. Remove the common error before integrating the remaining field
+
+[Question](BARY-REFINE.md). Keep the notation of §§622–625 with nonnegative $P$, positive row weights $W_i$, and only observed columns. Write $Z=X-X^0$, $G=D^{-1}P^\top W(T-PX^0)$, $K=D^{-1}P^\top W P$, $d^\top=\mathbf1^\top D$ and $H=\mathbf1 d^\top/(d^\top\mathbf1)$. The entries of $K$ are nonnegative, $K\mathbf1=\mathbf1$, and $d^\top K=d^\top$. Hence $HK=KH=H$ and $H$ is the orthogonal projection in the $D$ metric onto constant rows. The mismatch in §623 vanishes exactly when $HZ=HG$.
+
+The original flow from zero has $HZ(t)=(1-e^{-t})HG$. This follows by left multiplication of $\dot Z=G-KZ$ by $H$. Compute $G$ directly and **start the new flow at $Z(0)=G$**. It is the same vector field with a different initial condition. From then on
+$$
+Z(t)=HG+U(t),\qquad \dot U=(I-H)G-KU,\qquad U(0)=(I-H)G.
+$$
+Since $HU(0)=0$ and $H\dot U=-HU$, every continuous solution and every explicit step has $HU=0$. Even if a numerical integrator approximates the remaining modes poorly, conservation is exact in real arithmetic for any Runge–Kutta method with stages obtained by combining field evaluations at points of the same affine space. One proves this for explicit stages by induction. The preservation claim for an implicit method requires that its stage equations select a solution there. An approximate field evaluation can be projected through $I-H$ to remove a spurious mean drift before updating.
+
+This decomposition does not charge a separate step for estimating a quantity already supplied by $G$. No new attention state is needed at deployment. An unconstrained trajectory can, however, leave the permitted range. This motivates a different constrained update preserving the same total at every resolution.
+
+## 627. Preserve mass and all message totals by scalar shifts
+
+For each retained position $j$, let $Z_j=(a_j,z_j)$ be a feasible displacement with $d^\top Z=d^\top G$. Choose any $\ell_j$ with $\|z_j\|_\infty\le\ell_j\le a_j$. Define the following subset of the original feasible region, containing $Z$:
+$$
+\mathcal F_\ell=\{B:d^\top B=d^\top G,\ B_{j0}\ge\ell_j,\ -\ell_j\le B_{jc}\le\ell_j\quad(c>0)\}.
+$$
+Every member belongs to the original cone because its mass is at least the largest allowed message magnitude. The box and the equality factor by column. Let $u_j$ be one column of a proposed update, $c$ its required weighted sum, and $l_j,h_j$ the corresponding lower and upper limits. For mass the upper limit may be infinite. Solve
+$$
+b_j=\operatorname{clip}(u_j+\lambda,l_j,h_j),\qquad \sum_j d_j b_j=c.
+$$
+The sum is continuous and nondecreasing. Feasibility brackets $c$ between the limiting totals. Even for a boundary value one can reach it after the last finite breakpoint when the corresponding bound is finite. A more direct finite bracket uses a known feasible column $b^0$. The smallest and largest entries of $b^0-u$ give lower and upper shifts by coordinatewise monotonicity. There can be several shifts but they all give the same clipped column since each $d_j>0$.
+
+For any other feasible column $v$, projection on the interval gives $(u_j+\lambda-b_j)(v_j-b_j)\le0$. Weight by $d_j$ and sum. The term in $\lambda$ vanishes because the totals agree, so the resulting inequality characterizes the metric projection. The common per-column factor from $\|\cdot\|_\diamond$ cancels. A bisection after $r$ rounds leaves a bracket of width $2^{-r}$ times the original width. Since each clipping map is 1-Lipschitz, the total discrepancy of either endpoint is at most that width times $\sum_j d_j$. This argument assumes exact comparisons. Record actual rounding separately.
+
+For a fixed floor and a step $0<\eta\le1$, project $Z+\eta(G-KZ)$ onto $\mathcal F_\ell$. Every iterate preserves the aggregate and the box. Section 625's proof gives a decrease of at least $(1/\eta-1/2)\|\Delta Z\|_D^2$ in the original loss. The excess relative to any member of that fixed set after steps $\eta_1,\ldots,\eta_n$ is bounded above by its initial squared distance divided by $2\sum_i\eta_i$, by summing the weighted comparison inequalities. These guarantees coexist at every finite stopping time.
+
+Choosing $\ell_j=G_{j0}$ freezes every mass. Indeed the mass lower bounds already exhaust the weighted mass total. A midpoint floor allows both mass and message changes. Choosing new feasible floors at each step preserves the separate descent and conservation statements, but the comparison bound applies only to a comparator present in every chosen set. No claim follows that a moving scheme reaches the optimum of the original cone with a total constraint, or that a smaller calibration loss implies better answers to other queries.
+
+## 628. Reuse up to the last change of arithmetic
+
+[Motivation](STABLE-TAIL.md). Set the fresh block cap to $B$ and a long-block minimum to $h$, with $B\ge2h-1$. The canonical fresh schedule cuts after every $B$ positions. Put
+$$
+r(n)=n\bmod B,\quad s(n)=r(n)\mathbf 1\{0<r(n)<h\},\quad m(n)=n-s(n).
+$$
+The last $s(n)$ positions, when present, belong to a short block. The preceding $m(n)$ positions belong to long blocks. In particular $m(n)$ is either zero or at least $h$.
+
+For a **fixed** model, device, numerical precision and masks, suppose these conditions hold.
+
+1. For a position in a long block, given the same preceding tokens and their stored states, its new state and, if requested, its output are independent of all legal choices of long-block boundaries containing it. This includes the effect of physical positions of ignored words. The new state includes this token's cache at every layer.
+2. A short block uses exactly the canonical fresh positions in the same call. Given equal valid preceding states, its result and every next one-token generation step are deterministic and independent of unused cache storage.
+
+Only share a prefix that belongs to long blocks in both canonical prompts. If a previously served request agreed with its canonical fresh execution, every position of the shared prefix has the correct state for the next request. To see this, compare the two canonical schedules one position at a time, using the common inputs through that position and condition one. Now process an arbitrary partition of the remaining long positions into valid long blocks and then any canonical short block. The same induction through the new long positions, followed by condition two for the short block and generation, proves equality with the new prompt's canonical fresh execution. Starting with an empty cache gives induction through a stream of any length. This comparison permits the new partition to be chosen **after** the next prompt arrives. It does not depend on knowing a future set of views.
+
+A causal real-arithmetic model satisfies the first condition if all its positionwise operations are the same and all the correct edges are present. A finite-precision kernel can break it through the shape of the reduction alone. Thresholds for dispatch are necessary evidence about the calculation that is used, not a proof of row-level invariance. Test both conditions on the target implementation.
+
+## 629. The cheapest schedule when only the short tail must be preserved
+
+Short positions are never reused in this class. Require the current prompt's last position to be computed anew and restrict sharing to a prefix of the immediately previous request. For previous length $p$, current length $n$, common prefix $c$ and no retained generated words, put
+$$
+k_0=\min(c,m(p),m(n),n-1),\qquad u_0=m(n)-k_0.
+$$
+For an empty history use $p=c=0$. If $u_0=0$ the prompt ends in a short block and one can reuse $k_0$. Otherwise choose $u=\max(h,u_0)$ and retain $k=m(n)-u$. When $u_0=0$ take $u=0$ and $k=k_0$.
+
+To prove feasibility, if $u_0>0$ then $m(n)\ge h$. Every $u\ge h$ can be split into $\lceil u/B\rceil$ long blocks. If the final remainder lies between one and $h-1$ and there is a preceding complete block, transfer enough positions from that preceding block to bring the last block up to $h$. The preceding block retains at least $B-(h-1)\ge h$ positions. If there is no preceding block the remainder already meets the condition. A positive remainder below $h$ cannot be the entire long computation. Thus $u$ is the smallest feasible number of newly computed long positions. At most $h-1$ otherwise reusable positions were given up to guarantee this condition for the new long region.
+
+The same schedule minimizes the number of blocks since $\lceil u/B\rceil$ is nondecreasing. All kept positions form a prefix, so this also minimizes any nonnegative additive position cost plus a nonnegative block fee. The retained prefix does not affect the canonical state available for the following request under §628. Hence the online decision minimizes total work for every finite arrival stream in this restricted class. Storing separate final logits or allowing reuse of a shared short block changes the problem.
+
+The unrestricted lower bound is $k_*=\min(c,n-1)$. Compared with that reference we can lose some positions from the two short tails as well. Since $c\le p$ and $c\le n$, $k_*-k_0\le \max(s(p),s(n))\le h-1$. Therefore $k_*-k\le2(h-1)$. On a sequence of $N$ prompts, additional processed tokens over unconstrained reuse are at most $2(N-1)(h-1)$, regardless of prompt length. The corresponding position charge is at most that many times the largest individual price. This bound does not count extra block dispatches or changes of generated length under an inconsistent reference.
+
+## 630. A changing acceptance rule can be replayed at a single cutoff
+
+Consider the in-order service of [§590](#590-what-the-held-out-charge-buys-and-why-it-is-necessary) with a fixed set of possible offers in each request. Fix a nonincreasing nonnegative function $C(x)$ of confidence. Initially nobody has been accepted. If $k$ have been accepted and $m$ is their minimum score, take the first proposal of the current request with score $x$ satisfying
+$$
+C(\min(m,x))+\frac{\max(r,k+1)}{N}\le B,
+$$
+where $N$ is the known request count, $r$ the reserved number and $m=+\infty$ initially. Once an offer is accepted, leave that request. A request without an accepted offer goes to the full reader. This policy must take the first feasible proposal. Censoring a feasible offer, changing the order, or resetting the account would need another analysis.
+
+**Claim.** If the whole story has $K>0$ actual early exits with minimum accepted score $d$, their positions and proposals are exactly the **first $K$ successes** obtained by using the fixed test $x\ge d$ throughout the list.
+
+**Proof.** By the last acceptance, $C(d)+\max(r,K)/N\le B$. Before and including this decision every running minimum was at least $d$ and the requested count was at most $K$. Any earlier proposal with $x\ge d$ must therefore have been affordable when it was seen. Every acceptance had score at least $d$. This proves the claim, including ties. No claim is made about proposals after the last acceptance. For example, an account can stop at its cap and refuse equally confident later answers. The argument does not involve the true letters.
+
+This observation constrains the errors we need to insure against. Charging simultaneously for incompatible decisions can force extra expensive reads.
+
+## 631. A sharper charge for decisions made in order
+
+Fix the same setting as [§589](#589-charge-the-held-out-story-for-actual-early-exits), with equal weights within each story. Put $M_a=\min(N_a,\lfloor B N_a\rfloor)$. For a completed story $a$ and cutoff $x$, let $W_a(x)$ count the wrong letters among the first $M_a$ early answers using the fixed test in §630. Count everyone passing if there are fewer. For a finite score $t$, set
+$$
+H_a(t) = \frac{1}{N_a}\max_{x\ge t} W_a(x),\qquad C_b(t)=\sum_{a\ne b} H_a(t).
+$$
+Use $C_b$ in the acceptance rule of §630. The maximum exists because the changes occur only at observed scores. The charge is nonincreasing. It never exceeds the old charge $L_a(t)$ for that story. Every wrong answer counted at one common cutoff has a possible wrong offer with score at least $t$. It may be impossible for all individually possible errors to occur at a common cutoff.
+
+**Guarantee.** For the $n+1$ possible held-out stories considered in turn, let $d_b$ be the lowest final minimum among those with any exits. If no one exits, the error is zero. For any other held-out story $a$ with exits, §630 at its own minimum $d_a\ge d_b$ and $K_a\le M_a$ give
+$$
+\frac{\text{wrong exits on }a}{N_a}\le H_a(d_b).
+$$
+For $b$ itself charge all exits. The sum of the $n+1$ error fractions is at most $C_b(d_b)+K_b/N_b\le B$. Under exchangeability of completed stories conditional on the separate fit, divide by $n+1$ to get the same expected disagreement guarantee $\alpha$. The ordering must be part of the story. The policy sees the number of requests but none of the later states of an incoming story. This does not license a value-maximizing choice of an arbitrary subset of a queue.
+
+**Why it can help.** Consider two requests and an unrestricted cap. The first offers a correct score of 2 before a wrong score of 3. The second offers only a wrong score of 2. At $t=2$, each has some individually achievable wrong answer. At any common cutoff at most one is wrong. The old charge is one, the new one is one half. Neither reduction of the charge nor the inclusion of more feasible offers implies an improvement in actual quality or cost on every list. Spending the budget earlier may preclude a more valuable later exit.
+
+## 632. Compile a whole list into one ordinary calibration tail
+
+Sweep the scores of a completed story from largest to smallest. At each score update each affected request to its earliest passing depth, handling all ties before observing the count. Keep the active requests in original arrival order. Only the first $M_a$ active requests count. A change to an earlier depth can change the label at one position. A newly active request may displace the last counted one. Maintain the number of wrong labels among these first requests. Keep its running maximum. Each time this maximum increases by $j$, record $j$ copies of the current score. At the end append enough $-\infty$ values to reach $N_a$.
+
+For any finite $t$, the number of recorded values at least $t$ is exactly $N_a H_a(t)$. This follows by summing increases through score $t$, with the convention that the count is zero before the first event. This representation uses the same weighted tail lookup and rational arithmetic as [the original account](#589-charge-the-held-out-story-for-actual-early-exits). The cap depends on the specified risk, so construct a separate table if that cap changes.
+
+With $P$ offers, sorting costs $O(P\log(P+1))$. Two Fenwick trees on the request indices, one for activity and one for errors, support replacements and finding the first $M_a$ active positions in $O(\log(N_a+1))$ time per event. The implementation uses this sweep. For comparison, without a cap, counting the wrong positions at all levels together amounts to a running sum of changes as in [§601](#601-which-confidence-thresholds-can-be-removed-safely). The earlier maximum-wrong-offer statistic is still needed for a policy that can deliberately skip feasible proposals. Neither construction guarantees the correctness of the full reader.
+
+## 633. Nested head budgets at four attention resolutions
+
+For each of $H$ heads let its ranked marginal utilities $e_{hi}$ be nonincreasing with $i$. Use a fixed lower bound $m$ and upper bound $M$ in every head at every resolution. Fix all ties by flattened head and rank order. At a total $K\in[Hm,HM]$, first reserve the first $m$ items in each head. Grant the first $K-Hm$ positions in the global order of the remaining eligible increments $m<i\le M$ by decreasing utility with those fixed ties. Within a head the granted increments form a prefix. Because this selection takes the largest feasible individual increments, no feasible allocation has higher total utility. Increasing $K$ simply extends the common sorted list. All selected positions in each head are retained. The value function has nonincreasing discrete increments. The end protections add the same fixed number of positions independently.
+
+The argument applies to the unnormalized squared attention criterion in §576, with the same source probes, ranking and limits, including [mean budgets 96 through 768](HORIZON.md) at $m=48$ and $M=768$. Altering both limits at each resolution would invalidate the prefix argument. For two heads, take all the increments of the first above every increment of the second. With minimum one and cap two, a total of four selects $(2,2)$. With cap four a total of five selects $(4,1)$. The second head loses an item even though the total grew.
+
+The retained keys in the nested version have identical coordinates wherever they are shared. Its solved weights, values and posterior distribution may all change. Its setup prices are individual costs, not the price of reading a finer fit out of the coarse one. Improving a sum of chosen utilities gives no order on correct answers. For any deterministic predictions $p,q$ at two levels and target $y$,
+$$
+\sum_i ({\bf 1}\{q_i=y_i\}-{\bf 1}\{p_i=y_i\}) =
+\#\{p_i\ne y_i,q_i=y_i\}-\#\{p_i=y_i,q_i\ne y_i\}.
+$$
+Report both terms for the human answer and for the original reader. Either can change even when the net effect is zero.
+
+## 634. A competing mixture at the same total number of operations
+
+For a fixed panel of requests, give schedule $j$ its total charged operations $c_j$ and total successes $s_j$. The human and model comparisons use different definitions of success. All costs must be in the same units. A query-independent mixture uses probabilities $p_j$ independent of the question, its length, the story and model observations. Its expected pair is $(\sum p_jc_j,\sum p_js_j)$. Every point of the convex hull can be achieved in expectation. With allowance $A$, remove dominated points and take the upper concave envelope up to $A$. If $A$ lies strictly between adjacent efficient vertices $a,b$, the optimal expected success count is
+$$
+s_a+\frac{A-c_a}{c_b-c_a}(s_b-s_a).
+$$
+Indeed, the line through this edge is an upper support for the convex hull, and mixing the two endpoints achieves its value. For budgets above the most accurate efficient vertex use the latter alone. Below the minimum cost there is no feasible mixture. This includes a degenerate hull with a single vertex. The calculation compares **expected** work, not a hard budget on each realization.
+
+Keep the largest success count at each distinct price. Scan prices from left to right, retaining a vertex only if its success count is larger than the largest retained. Whenever the last two consecutive slopes fail to decrease strictly, discard the middle of the three points. That middle is dominated by interpolation. Induction maintains the upper envelope of all processed points. Integer cross-products avoid slope tolerances. The efficient segment and both its endpoints must be recomputed after resampling. A confidence interval formed with a fixed competitor chosen on the original sample would answer a different question.
+
+An oracle mixture can exploit how a resampled population changes the relative number of successful requests and total costs. It cannot pick a different pair for each individual story. An adaptive gain over this control is strictly a result for the specified menu and task. It cannot prove the best remaining explanation of a score is the differential equation.
+
+## 635. What extra information must a routing signal provide?
+
+Consider [five choices on a finite list](CHANNEL.md). Sample the request index $I$ uniformly. The service may already know a signal $G=g(I)$. Before it spends more, it obtains $Z$ and uses only $(G,Z)$ and private randomness independent of the experiment to choose $A$. An action $a$ on row $i$ has a cost $c_{ia}$ and signed quality losses $\ell_{ia}^j$ relative to a fixed reader. The costs of getting $G$ or $Z$ are outside the additional reads counted here. If $S_j$ is a subset of requests with $N_j$ members and $u$ a score, use
+$$
+\ell_{ia}^j={\bf1}\{i\in S_j\}(u_{i0}-u_{ia}),\qquad b_j=\epsilon_j N_j/N.
+$$
+This avoids dividing by very small probabilities in the loss table. A bound on the overall mean of this signed loss by $b_j$ is exactly the required bound on the difference of the two subgroup averages. The action never receives $S_j$.
+
+Write $p_{ia}=\Pr(A=a\mid I=i)$ and $\bar p_{ga}=E[p_{Ia}\mid G=g]$. The least additional information in bits for a work budget $w$ is bounded below by
+$$
+R_G(w)=\min_{p_i\in\Delta}\frac1N\sum_{ia}p_{ia}\log_2\frac{p_{ia}}{\bar p_{g(i),a}},
+\quad E[c_{IA}]\le w,\quad E[\ell^j_{IA}]\le b_j .
+$$
+Terms of zero mass are zero. Any live router of this form satisfies $I(I;Z\mid G)\ge I(I;A\mid G)\ge R_G(w)$. The first inequality follows by expanding $I(I;Z,A\mid G)$ two ways and using conditional independence of $I$ and $A$ given $(G,Z)$. The lower bound can be achieved by an unrestricted stochastic encoder that gives the reader the action itself as $Z$. Such an encoder is allowed to know the table and row identity. This is a finite decision experiment, not a way of obtaining that signal at negligible computational cost. If the rest of the question is available for free too, it must be included in the conditioning information. Revealing all distinct question identities makes the required conditional rate zero on that finite list.
+
+Conditional mutual information is zero exactly when all the rows in each group use the same lottery. Thus the least work for rate zero is a grouped linear program. The least feasible work at any rate lets each row have its own lottery. With nested free signals the rate cannot increase, because for fixed $p$ revealing more of $I$ reduces $H(A\mid G)$ and does not change $H(A\mid I)$. The rate is nonincreasing and convex in the allowance. To see convexity, time-share two conditional channels using a coin independent of the question. Revealing the coin together with the action gives exactly the weighted average of their rates. Suppressing it cannot increase information. A sufficiently large budget can always buy the complete reader on every question.
+
+## 636. A lower bound at any nonnegative vector of prices
+
+Append $c$ to the loss vector and $w$ to the allowances. Denote the resulting vector by $f_{ia}$ and its limits by $b$. Work in nats temporarily. For any nonnegative prices $\lambda$ and trial action probabilities $r_{ga}$ for each group, set
+$$
+z_i=\sum_a r_{g(i),a}\exp(-\lambda^\top f_{ia}),\qquad
+t_{ga}=E[\exp(-\lambda^\top f_{Ia})/z_I\mid G=g].
+$$
+Assume the table and prices are finite. Because $\sum_a r_{ga}t_{ga}=1$, the largest $t_{ga}$ is at least one. The following bound needs no assumption that a numerical solver has converged.
+$$
+R_G(w)\ln 2\ \ge\
+-E\ln z_I-\lambda^\top b-\sum_g\Pr(G=g)\ln\max_a t_{ga}.
+$$
+
+**Proof.** For any conditional channel the information in nats equals the minimum over probability vectors $s_g$ of $E D(p_I\|s_G)$. Subtracting the value at $\bar p_g$ leaves $E D(\bar p_G\|s_G)\ge0$. Add $\lambda^\top(E f-b)$, which is nonpositive on a feasible channel. At fixed $s$, minimization over each row of the relative entropy plus the price gives $-\ln\sum_a s_{g(i),a}\exp(-\lambda^\top f_{ia})$. The optimizer is proportional to the summands. This follows by subtracting the relative entropy to that normalized vector. Within group $g$, divide that sum by the trial $z_i$. Jensen's inequality for $\ln$ bounds the mean log ratio above by $\ln\sum_a s_{ga} t_{ga}\le\ln\max_a t_{ga}$. This lower bound on the negative log holds for every $s$, giving the result. It also covers zero components of $r$ if the maximum checks **all** actions.
+
+Using $\ln x\le x-1$ gives the weaker supporting tangent correction $\max_a t_{ga}-1$. The prices, trial probabilities and correction can be checked independently. This is the finite conditional form of the minimization underlying [Blahut's method](https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/c/565/files/2017/01/0460blah.pdf?bid=565).
+
+## 637. A feasible upper bound and lossless reduction of the table
+
+For any feasible channel, use its own conditional mean as the reference probabilities to get an upper bound on the required rate. A trial channel $p$ might have a small constraint excess. If another channel $q$ is strictly within the offending limits and satisfies all others, mix in the least common fraction
+$$
+t=\max_{j:E_p f^j>b_j}\frac{E_p f^j-b_j}{E_p f^j-E_q f^j}.
+$$
+With an empty maximum take zero. Each violated constraint is repaired by linearity. The others cannot be violated by a mixture of two feasible values for that coordinate. Compute the rate of the resulting channel or use the convex combination of the individual rates as an upper bound. Every upper witness may depend on all grades. It makes no claim to being learnable from the free features.
+
+Within a group, rows with identical costs and signed loss vectors at every action can be collapsed into one row of their combined weight. Replace the original conditional distributions inside that class by their average. This preserves expected loss, expected cost and marginal action probabilities by group. Concavity of entropy shows that $H(A\mid I)$ cannot go down, so information cannot go up. Conversely a policy on the smaller table lifts by repetition with exactly the same information. Thus only multiplicities and distinct decision outcomes within each group are needed. A table of coarser bins of **outcomes** could change the problem and needs its own error bounds. This is different from coarsening only the side information.

@@ -92,16 +92,16 @@ If we allow the note to interrupt a displayed excerpt, the [upper bound](../resu
 
 ## 7. A common generative control on human-written accounts
 
-Select by hash 96 accounts with both human targets. The [fixed requests](../experiments/accounts_review.py) ask the local four-bit Qwen3-4B-Instruct-2507 for a headline of about 20 words and a summary of about 100. The hard maxima remain 48 and 144. The observed outputs averaged 13.2 and 93.1 words. No output required clipping. The second request shared the account prefix. The two measured phases took 481.23 s and 378.44 s, with 114,843 newly processed input tokens and 16,174 generated tokens in total. This is a separate run from the 128-case CPU comparison below.
+Select by hash 96 accounts with both human targets. The [fixed requests](../experiments/accounts_review.py) ask the local four-bit Qwen3-4B-Instruct-2507 for a headline of about 20 words and a summary of about 100. The hard maxima remain 48 and 144. After the [cache correction](TRIANGLE.md) the outputs averaged 13.2 and 94.7 words. No output required clipping. The second request shared the account prefix. The original two phases took 481.23 s and 378.44 s, with 114,843 newly processed input tokens and 16,174 generated tokens in total. The corrected calls produced 16,394 tokens. They did not repeat the entire timing experiment. This is a separate run from the 128-case CPU comparison below.
 
 | System | Headline ROUGE-L | Short ROUGE-L | Both levels |
 |---|---:|---:|---:|
-| Qwen3 4B | 16.17 | 25.46 | 20.81 |
+| Qwen3 4B, corrected | 16.17 | 25.34 | 20.75 |
 | Source front | 17.48 | 37.42 | 27.45 |
 | Cue-protected step model | 22.59 | 41.94 | 32.27 |
 | Earlier protected graph | 22.33 | 41.98 | 32.15 |
 | Direct protected model | 22.86 | 41.54 | 32.20 |
 
-The step model gained 11.45 points [9.59, 13.33] in mean overlap relative to this generation setting. The two strongest simple alternatives in the table are within 0.12 points of it. The model was asked to write short outputs and human accounts share vocabulary with the longer source. Neither a verbatim excerpt nor this metric establishes that a legal claim has been described fairly. A stronger, task-specific generation test is in [the first-position study](FIRST.md).
+The step model gained 11.51 points [9.65, 13.38] in mean overlap relative to this corrected generation setting. The two strongest simple alternatives in the table are within 0.12 points of it. The model was asked to write short outputs and human accounts share vocabulary with the longer source. Neither a verbatim excerpt nor this metric establishes that a legal claim has been described fairly. A stronger, task-specific generation test is in [the first-position study](FIRST.md).
 
-[Position and number statistics](../results/accounts_generation.csv) · [Paired contrasts](../results/accounts_generation_diff.csv) · [Measured generation](../results/accounts_generation_cost.csv)
+[Corrected metrics](../results/triangle_accounts.csv) · [Paired contrasts](../results/triangle_account_pairs.csv) · [Number and year counts](../results/triangle_ratios.csv) · [Original metrics](../results/accounts_generation.csv) · [Original generation time](../results/accounts_generation_cost.csv)

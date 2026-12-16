@@ -21,6 +21,10 @@ A reader can move from a claim to its supporting passages and then to the origin
 | **Drastically cheaper repeated inference** | [10,000 distinct questions](evidence/SURVEY.md) took 93.21 seconds including index construction versus 283.82 for eight checks each. Answer F1 changed by +0.05 points. | The closest measured alternative took 94.51 seconds and matched the full reader four more times. The goal is **2× against the cheapest competitive alternative**. |
 | **Adaptive computation** | On [12,576 questions](TWOWIKI-FIT.md), the adaptive reader reviewed 23,770 of 152,883 sentences. Exact evidence was 88.64%, versus 87.27% for the [best mixture of static plans](results/twowiki_apr_effects.csv) at equal review volume. | A simpler estimate of error achieved 88.70%. The highest-accuracy primary reader achieved 88.98%, short of the 95% target. |
 
+**The cost of protecting hard questions matters.** Across six familiar collections an [arrival-order reader](evidence/SENTRY.md) had 0.47% expected disagreement with exhaustive reading, but 5.85% on the questions where the winning passage came late. [A rule with an explicit guarantee for that group](evidence/SHIELD.md) reduced the latter to 0.23%. It used 7.84 of eight reads, up from 5.10. [Restarting early answers after further evidence](evidence/RESUME.md) recovered some of the saving on the larger collections, bringing the pooled cost to 7.52. On the four smaller ones it cost more.
+
+**Can we reach four reads by improving the stopping rule?** [A lower bound](evidence/CURTAIN.md) says the first four collections require at least 5.97 on average when the last unchecked score can still win, the order is fixed and both limits must hold. Across all six, keeping the present earliest offers requires at least 5.44. The opportunity is to learn something verifiable about an unread passage more cheaply than scoring it.
+
 ## What should change first?
 
 1. **Science.** Predict whether another passage will complete or contradict an answer. Test against human references. Agreement with a full reader can preserve its errors.
@@ -33,9 +37,17 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 [A memory for new questions](#a-memory-for-new-questions) · [When extra evidence changes the answer](#when-extra-evidence-changes-the-answer) · [Finding several sources](#finding-several-sources) · [The cost of a new request](#the-cost-of-a-new-request) · [Quotations and second opinions](#quotations-and-second-opinions) · [Resolution and missing information](#resolution-and-missing-information) · [Searching a whole book](#searching-a-whole-book) · [What slows the reader down](#what-slows-the-reader-down) · [Which comparisons can we skip](#which-comparisons-can-we-skip) · [Further limits and smaller models](#further-limits-and-smaller-models)
 
-**Numerical correction.** An [audit of cached language-model requests](evidence/TRIANGLE.md) found a GPU mask discrepancy. It could affect 253 of 23,691 earlier generation calls, including some progressive views. Those results are provisional. The main 9,830 passage-expansion calls and 7,424 all-subset calls have no such exposure. We corrected all readers in the new whole-story experiment before evaluating complete stories.
+**Numerical correction.** An [audit of cached language-model requests](evidence/TRIANGLE.md) found a GPU mask discrepancy. It changed 129 of 253 flagged outputs among 23,691 earlier generation calls. The main 9,830 passage-expansion calls and 7,424 all-subset calls have no such exposure. We corrected all readers in the new whole-story experiment before evaluating complete stories.
+
+**Does a longer view help?** On [228 questions about 19 novels](evidence/TURN-REVISED.md), expansion from 256 to 1,536 words under a concise instruction raised F1 from 27.00 to 30.52. The corrected gain of 3.518 points now clears the adjusted threshold [0.029, 7.145]. The gain was larger where the last missing passage entered view. Fifty-nine replies still got worse, and the independent meaning check fell short.
 
 ### A memory for new questions
+
+**Can a fitted field replace the actual story cache?** The [first all-layer pilot](evidence/FOLIO.md) compressed the average reusable memory from 1,031 MB to 32 MB. On 66 questions it got 29 right, against 44 for the full cache. Raising the budget to 61 MB recovered 36 correct answers. Storing all positions at four bits used 290 MB and retained all 66 choices in this pilot. The cost of writing the memory consumed much of the saving.
+
+**How close are we on time and quality together?** In a [43-reader comparison](evidence/MATCH.md) on those four training stories, one pass produced a 34 MB memory and 39 correct answers. Ready reading took 28.24 seconds against 40.75 for the full cache. Including setup that became 163.69 versus 159.59. The most accurate reader exceeding twice the ready speed scored 34. Even the full model missed 22 answers.
+
+**What does finer integration preserve?** In a [controlled numerical example](evidence/BARY.md) a finer solution lost a property that mattered to the memory. A single step preserved the total attention and weighted content. We found a way to retain those totals at every step. Fitting for longer still increased error on new random queries.
 
 **Can we write a better memory before seeing the questions?** In a [GPU test of the first layer](evidence/ORBIT.md), moving a story's internal queries to likely future positions lowered output error from 24.51% to 8.04%. Changing both sides of each dot product removed a separate weight mask at 0.27% additional error. This rerun supersedes the [earlier CPU calculation](evidence/ANGLES.md), which lost positional precision. All 66 questions used four training stories. The test stops before grading any answer.
 
@@ -63,6 +75,8 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 ### The cost of a new request
 
+**How often should we check a short answer?** [A differential equation](evidence/SENTRY.md) gives the future cost of catching an error today. Checking a random fraction of offers can protect the whole stream even if its subject changes. On six collections the reader needed 5.10 of eight checks on average. Expected disagreement with the exhaustive reader was 0.47% overall but 5.85% when the winning passage came after the first four inspections.
+
 **When does reuse pay?** For [25 known kinds of question](evidence/DENSITY.md), storing compact replies beat re-reading the sentence at two different questions per source and was 2.67× faster at three. Across all 245,300 distinct requests, the compact reader took 1.95 seconds versus 34.28 to recompute and 1.70 to store and serve the full replies. All agreed. Only the original 10,000 have independent answer labels.
 
 **When is the field precise enough?** On [10,901 forum searches](evidence/HARMONIC.md), an adaptive calculation took 0.337 seconds versus 0.784 to solve all prices exactly. A separate 7.7-second integer check proved the same passages would be bought in all 223 batches. The proof covers the purchase rule. A much cheaper probability rule still matched retrieval quality.
@@ -75,13 +89,15 @@ These are separate experiments. The hardest comparison is with a well-tuned alte
 
 ### Quotations and second opinions
 
+**Can we share work between repeated mentions?** [Computing the chance that an answer appears at least once](evidence/RELAY.md) took 0.285 instead of 4.102 seconds for all 98,432 names in a repeated 512-word passage. When a large model's forecast is already known, deciding its three views on 1,959 validation questions took 0.50 instead of 7.84 seconds. Every displayed address agreed. The time saved depends on what the rest of the system needs.
+
 **Do earlier quotations survive a closer look?** On [1,959 validation questions](evidence/TALLY.md), the new reader reached 71.45 exact F1, up from 67.21. With the new weights held fixed, estimating counts as well as positions improved F1 by 1.42 points [0.50, 2.40]. Two expansions added 349 names without moving any earlier answer. Only 133 additions were correct. The released specialist still led 74.90 to 70.20 on questions with several answers.
 
 **Can we read less by deciding when to stop?** [Adapting depth](evidence/RUNGS.md) reached 61.05 F1 at half the token-layer work, versus 53.39 for the best fixed mixture and 71.45 at full depth. A simpler policy choosing the largest immediate gains tied. At three quarters of the work we reached 70.70. These are replayed computation counts.
 
 **What if the small reader finishes first?** [Letting it request a second opinion](evidence/GRAFT.md) on 594 of 1,959 questions lifted half-budget F1 to 70.23. This beat the best fixed mix by 1.58 points [0.35, 2.66]. A simpler adaptive rule reached 70.49. The gap to the full 71.45 remains too large to certify a loss of at most one point. These comparisons count multiply-adds.
 
-**Did that save half the time?** [Timing all 1,959 questions end to end](evidence/CLERK.md), the fastest reader within one point took 20.50 seconds. The full model took 36.23 and the next fastest eligible competitor took 25.20. The measured advantage was **1.23×** against the closest competitor. The quality interval still allows a loss of 2.84 points. A [small model taught to protect unlikely answers](evidence/PUPIL.md) reproduced the larger reader's choices more often, yet ordinary F1 was still 4.23 points lower.
+**Did that save half the time?** [Before the optimization](evidence/CLERK.md), the fastest reader within one point on 1,959 questions led the closest eligible competitor by 1.23×. [Giving the improved calculation to all 18 policies](evidence/RELAY.md#what-happened-when-we-ran-the-full-service) reduced the lead to **1.18×**. It took 20.45 seconds versus 24.09. The full model took 28.69. Even the first pass and ranking alone took more than the 12.05-second target. The quality interval still allows a loss of 2.84 points. A [small model taught to protect unlikely answers](evidence/PUPIL.md) reproduced the larger reader's choices more often, yet ordinary F1 was still 4.23 points lower.
 
 **Can we tell who needs a specialist?** [We chose 392 questions](evidence/REFERRAL.md). Most were list questions as intended, but the specialist improved the selected lists by only 1.20 points. On the skipped lists the advantage was 24.18. The primary policy added 0.44 points overall. The interval included zero, and this specialist may have seen the validation questions.
 

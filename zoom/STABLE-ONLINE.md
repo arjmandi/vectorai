@@ -1,0 +1,15 @@
+# Reuse with no advance knowledge of the next view
+
+[Conditions](THEORY.md#628-reuse-up-to-the-last-change-of-arithmetic) · [Hardware hypothesis](STABLE-TAIL.md) · [Earlier panel](evidence/STABLE.md)
+
+## Arithmetic and cost
+
+Before drawing a conclusion about bitwise equivalence, count the cost under that hypothesis. Rebuild the 684 original sessions of four prompts. The online policy sees only the immediately prior and current token sequences. It receives no list of later requests, no answers and no external index. Take 512 as the canonical block size and 10 as the primary minimum size for a long block. Test 1, 6, 9, 12, 16, 32, 64, 128 and 256 as sensitivity checks. The price is one per prompt position plus 64 per call. Also report pairs separately. Count short terminals, occasions when sharing stops at an earlier short terminal, and cases where transferring some work is necessary to make the new first block feasible.
+
+Compare with the preceding [canonical aligned schedule](STABLE.md), a uniform 512-token partition, and the unconstrained lower bound from the same raw sequences. Explicitly repeat the minimum-cost calculation by enumeration on small cases. Record positions that would be exposed by an implicit cache mask, even though we will use a corrected mask. Also count how often ordinary maximal reuse produces a final call that falls in a different one of the classes 1–5, 6–8, 9 and 10 or more, compared with starting that request anew. Distinguish that direct risk from any smaller block on a prior request that could be reused on this one.
+
+## GPU check and scope
+
+First run the [single-prompt intervention](STABLE-TAIL.md) and complete the original [18-session test](STABLE-LIVE.md) without changing its design. Do not select among thresholds based on how many answers agree. Test the primary rule with the same 18 sessions, in their original order, in a new GPU process against fresh reference, corrected ordinary reuse and uniform reuse. Measure each policy within that process. The fresh reference uses the original complete blocks and short tail. All numerical comparisons must use their own copies in this run. Check prompt states, next scores, answer tokens and text for every request as in the earlier design. Treat disagreement with the original fresh request as a failure even if both readers give acceptable answers. The test will report all such cases. Count all scheduling, visibility and generation work, as before. Use the same startup and timing boundaries, with method order shuffled from seed 325613 using one generator. Use prompt blocks with the same automatic repair for unsafe visibility as the corrected original. Never reuse new answer tokens. A fallback to a fixed grid must be reported separately.
+
+If a discrepancy arises, reject the proposed exactness claim on this hardware, investigate which part fails and report it, even if an alternative rule later works. No generative benchmark claim can be based on prompt counts or a shape hypothesis alone.

@@ -1,0 +1,11 @@
+# Does finer integration preserve more information?
+
+[Moment representation](BARY.md) · [Derivation](THEORY.md#622-retain-mass-and-first-moment-in-a-single-coefficient)
+
+Use synthetic arrays with known solutions, separate from the language model. Draw 16 independent groups of four heads each, 64 keys, 128 queries and 16 value channels including one constant. Use independent Gaussian scores at each of three standard deviations, 0.5, 2 and 5, with a Gaussian derivative per score. Choose a uniformly random ordering of each bank and keep the first 4, 12, 24 or 48 positions, one quota per head. The random support is intentional. A good selection could mask poor conditioning.
+
+**Integration and conservation.** Use positive probabilities, weight powers zero, one and two, and a floor of $2^{-20}$ before raising the retained probability to a negative power. Compare one unit step with the explicit retained-by-omitted table. Follow the *unconstrained* equation until time one by 1, 2, 4, 8, 16, 32 and 64 equal steps. Compare with the continuous limit by eigendecomposition. Record errors in the coefficient metric and in the two conserved moments together. Normalize each head's error by the corresponding norm for its unchanged baseline. Report the ratios separately. Check that the discrete conserved residual equals its initial value times $(1-1/n)^n$ before converting to storage precision.
+
+**Implementation.** Compare a separate batched single-precision implementation on the CPU with double-precision constrained steps for every combination of power, 1, 4 or 16 steps, and the presence or absence of angular rows scaled by one half. A step now advances one whole unit of time. Measure errors in the log of the mass and the unscaled values, count out-of-range values and nonfinite entries. Drop a column update in single precision if its metric is smaller than $2^{-96}$. The first positive step clips residual roundoff into the cone without a sort. Check zero-probability rows and inactive columns separately in unit tests.
+
+Report the largest discrepancies even when the average is small. The purpose is to test the mathematics and the implementation. These artificial inputs contain no language task and make no prediction about actual query quality.
