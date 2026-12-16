@@ -5301,6 +5301,344 @@ shasum -a256 results/crossing_{breakdown,shift}.csv output/crossing-fixed.json >
 
 The primary [rule](src/crossing.py) is `source_time_paid_target`. Labels `test` and `adv` denote separate collections throughout. The [grade audit](experiments/crossing_grade.py) compares literal source contexts and question text normalized with Unicode NFKC, case folding and collapsed spaces. Article comparisons use the existing labels in the respective source archives. The later [breakdown](src/crossing_cost.py) contains sums. Within a panel pick one partition, `two` or `five`. Divide `correct_source_f1` by `present` for the conditional value, and divide the two ceilings by `n`. Do not sum across partitions. Work is exactly the total of `before`, `paid_source`, `after` and `unsuccessful`. Each of the 27 entries in the cost proof is independently rebuilt from the released article totals and checked against the exact sums made directly from the scored requests.
 
+## HC. Certify when more reading cannot help under the model
+
+The [small exact calculation](src/ceiling.py) uses the standard Python library. The [full evaluation](CEILING-TEST.md) uses the main environment and the same C++17 extension toolchain as the previous observation experiments. It needs no model weights, downloaded data or grade archives. The [replay](experiments/ceiling_replay.py) recomputes all numerical fields except measurements of time and memory. It checks the integer tables and the full exact case digests. Supply `exact` or `scale` to check just one study.
+
+```sh
+shasum -c CEILING*.sha256
+python -m pytest -q tests/test_ceiling*.py
+python -um experiments.ceiling_replay
+```
+
+For new timings in a separate copy run the following programs with one thread. Use the same Python version as the original for the exact hashes, which also include the representation of the rational objects and the order of tied actions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -um experiments.ceiling_exact
+shasum -a256 results/ceiling_exact.csv results/ceiling_grid.csv.gz >CEILING-EXACT.sha256
+python -um experiments.ceiling_scale
+shasum -a256 results/ceiling_scale.csv >CEILING-SCALE.sha256
+```
+
+In the small problem, `stop` is the value of the best unobserved answer. `optimum` is the expected reward of the best sequential strategy after deducting costs. `charged`, `independent`, `free` and `separate` are upper values for that same task. `bayes` and `proof` are elapsed seconds for the first two groups of checks. `optimal` records zero-based addresses and −1 for stopping. Join the grid table on `row`. The [large experiment](experiments/ceiling_scale.py) measures a different calculation for equal fees only. A zero `quadratic_ns` means skipped. Time columns there are in nanoseconds. Payload counts are for arrays in the two phases, with shared storage included in each. Timing and allocation estimates are machine-dependent. The [proof](CEILING-PROOF.md) is in real arithmetic with separate integer checks of all the prefixes in this experiment.
+
+## HD. Allow the initial answer to lose value
+
+Complete [§HC](#hc-certify-when-more-reading-cannot-help-under-the-model) or use its released results. Use the same main Python environment. The [witness check](experiments/separator_exact.py) rebuilds each problem, uses just the one or two stored supporting lines in each certificate and maximizes over subsets once at the proposed minimum. Each of the 3,072 input rows has two certificates. The default experiment regenerates both tables and the complete proof bundle before replaying them. It does not involve real text, evaluation archives or model calls.
+
+```sh
+shasum -c SEPARATOR*.sha256
+python -m pytest -q tests/test_separator.py
+python -um experiments.separator_exact replay
+```
+
+For an independent rebuild in a working copy use the following commands.
+
+```sh
+python -um experiments.separator_exact
+shasum -a256 results/separator_{exact,location}.csv results/separator_proofs.jsonl.gz >SEPARATOR-RESULTS.sha256
+```
+
+The [exact model](src/separator.py) uses fractions. Each row has the same number as `ceiling_exact.csv`. The test `best <= required` in exact arithmetic yields `stop`. The analogous result for simple fees is `flat`. The column `joint` is the smaller of `previous` and `separator`. Those two upper values use the revised reward logic with the original joint prices and a feasible scaling of the new fees, respectively. Their minimum can still exceed the optimum. The zero criterion and the interval for the maximized normalized score are proved [separately](SEPARATOR-PROOF.md).
+
+## HE. Price the quotation returned to the reader
+
+The [study](evidence/VERDICT.md) combines the VALUE model and earlier BEACON features with the [new price proof](THEORY.md#676-lower-and-upper-break-even-prices-for-the-final-answer). Check the public archive without downloading any texts or training a model.
+
+```sh
+python -m pytest -q tests/test_verdict*.py
+shasum -c VERDICT*.sha256
+python -um experiments.verdict_grade verify
+```
+
+The replay needs the article totals, counts, action receipts, frozen fixed-mixture certificates and previous clock summaries. The optimizer is unnecessary to check the proofs. For a full rebuild from the corresponding private archives, use the same single-thread CPU environment as the earlier studies, the VALUE checkpoints, BEACON panel and fit, CHIME direct classifier, FUSION decisions and CROSSING files. In a separate copy run in this order.
+
+```sh
+python -um experiments.verdict_select
+shasum -a256 results/verdict_{selection,search}.csv output/verdict-settings.json >VERDICT-SELECT.sha256
+python -um experiments.verdict_service
+shasum -a256 results/verdict_{actions,service}.csv >VERDICT-SERVICE.sha256
+python -um experiments.verdict_grade
+shasum -a256 results/verdict_{counts,summary,limits,shares,intervals,envelope,paired,decision,expanded}.csv results/verdict_articles.csv.gz output/verdict-fixed.json >VERDICT-GRADE.sha256
+python -um experiments.verdict_grade verify
+python -um experiments.verdict_audit
+shasum -a256 results/verdict_{numerics,returns}.csv >VERDICT-AUDIT.sha256
+```
+
+The first design run stopped before saving any scores because the two premiums had the same column names as two outcome measures. The saved program names the premiums `u` and `v`. It repeated the entire grid and checked each selected policy with separate callbacks. Each [service record](results/verdict_actions.csv) has an order, set and answer digest. One answer code is twice the zero-based rank plus one for a full answer. A cheap answer can still be returned after payment. The numerical audit uses the complete paths after evaluation, checking codes, orders and paid sets. It treats the old exhaustive fallback separately. In the numerical table depth −1 denotes a sum over all eight possible decision depths, with fully exhausted paths counted once. Timings and their file hashes will vary.
+
+## HF. Separate three decisions about quotations
+
+The [results](evidence/TILT.md) use the acquisition archives and models in §HE. The integer range calculation and the separate callback implementation have direct comparison tests. For public verification from the repository use these commands.
+
+```sh
+python -m pytest -q tests/test_tilt*.py tests/test_verdict*.py
+shasum -c TILT*.sha256
+python -um experiments.tilt_grade verify
+```
+
+This checks the six new exact costs against the columns of the earlier [fixed menu](output/verdict-fixed.json), reconciles the summary and receipt counts, and repeats all draws from the [article totals](results/tilt_articles.csv.gz). To reproduce the earlier 27- and 54-choice minimum costs too, use the verification in §HE.
+
+In a copy with the private records regenerated as far as §HE, use the same numerical CPU environment. The service reuses the first 54 fixed decisions and the previous clock from the sealed VERDICT service, checking their private records and then their grade parity. It executes each new setting once per panel. Identical settings share that record. Every policy still carries its entire receipt.
+
+```sh
+python -um experiments.tilt_select
+shasum -a256 results/tilt_{sweep,partials,selection}.csv output/tilt-settings.json >TILT-SELECT.sha256
+python -um experiments.tilt_service
+shasum -a256 results/tilt_{service,actions}.csv >TILT-SERVICE.sha256
+python -um experiments.tilt_grade
+shasum -a256 results/tilt_{counts,summary,changes,limits,shares,intervals,envelope,paired,decision,expanded}.csv results/tilt_articles.csv.gz output/tilt-fixed.json >TILT-GRADE.sha256
+python -um experiments.tilt_grade verify
+```
+
+In the [settings](output/tilt-settings.json) the designated reader is `old_integral_tilt_guard` and the highlighted secondary is `source_integral_tilt_point`. The latter uses a rank premium of two for late locations and eight for difficult ones. In the action record `obtained` distinguishes direct execution, prior archives, fallback and reuse of identical settings. Times recorded for preparation or replay do not include neural verification.
+
+## HG. Test all opening and continuation prices
+
+Use the [price study](evidence/SWEEP.md) and its public anonymous records. The verifier uses Python integers and fractions. It does not call the optimizer, compile the native extension, run a neural model or need the question archives.
+
+```sh
+python -m pytest -q tests/test_sweep.py
+shasum -c SWEEP*.sha256
+python -um experiments.sweep_verify
+```
+
+The replay checks every entry in the dimension, bound, mixture and inequality tables. The [rank archive](output/sweep-ranks.npz) holds only integer data for the 16 profiles. Within a profile, column zero of the grade array gives the free action. Columns one to eight follow the paid order. The four values are relative F1, relative source hit and relative F1 restricted to the late and hard rows, scaled by 2 to the power 36. A mask's lowest bit identifies the first paid action. Opening ranks start at zero. An opening value of zero skips everyone. At every reached step, the continuation cut is an exclusive upper limit on the index of the fee.
+
+In a separate copy, the following commands reproduce the archive from the private design observations in §HF, then run the native proposer, write out the verification tables and compare them a second time. To reselect prices from the public data alone, start at the third command. A different optimum with the same exact cost can use different actions.
+
+```sh
+python -um experiments.sweep_input
+shasum -a256 results/sweep_inputs.csv output/sweep-ranks.npz >SWEEP-INPUT.sha256
+python -um experiments.sweep_search
+shasum -a256 results/sweep_prices.csv output/sweep-policies.json >SWEEP-SEARCH.sha256
+python -um experiments.sweep_verify export
+python -um experiments.sweep_verify
+```
+
+## HH. Separate the value of two decisions
+
+For the [hindsight comparison](evidence/LEVER.md), use the same public numerical inputs as §HG. The verifier reconstructs each policy's spending, choices and grades and the minimum over each profile at the proposed prices. It also checks nesting against the earlier results.
+
+```sh
+python -m pytest -q tests/test_lever.py tests/test_sweep.py
+shasum -c SWEEP*.sha256 LEVER*.sha256
+python -um experiments.lever
+```
+
+To fit new mixtures on the same recorded inputs, use a separate copy. A proposal requires SciPy. Replay requires neither an optimizer nor a text archive. A value of −1 in a price field indicates that the corresponding decision was given to the oracle or did not apply to the exhaustive action. The two policy arrays are paid depth and final choice, where zero is the locator and a positive integer is a position in the purchase order, starting at one.
+
+```sh
+python -um experiments.lever propose
+python -um experiments.lever export
+python -um experiments.lever
+```
+
+## HI. Estimate what a new quotation could repair
+
+The [word-distance study](evidence/NEARBY.md) uses the SQuAD partitions and the precomputed candidate token streams of the earlier short-reader experiments. The independent tests visit every word for each question token and compare with the fast nearest-distance calculation. The archive replay recomputes 20 forecasts' reported statistics and 108 comparisons from 960 sets of article totals. It requires the numerical packages, including CatBoost for imports. Tests require the C++17 compiler and pybind11.
+
+```sh
+python -m pytest -q tests/test_nearby.py
+shasum -c NEARBY*.sha256
+python -um experiments.nearby_compare
+```
+
+To refit in a separate copy, provide the original tuning and design records for VALUE, the earlier question and document files in `tmp/aperture`, the main tuning anchor file, the tuning retrieval ranks and the SQuAD training release. The first command checks all 3,072 shared feature rows and answer scores against the larger group built from the original records. No extra full replies are computed. Timings and metadata from fresh fits may change.
+
+```sh
+python -um experiments.nearby_data
+python -um experiments.nearby_fit
+shasum -a256 results/nearby_fit.csv >NEARBY-FIT.sha256
+python -um experiments.nearby_compare export
+python -um experiments.nearby_compare
+```
+
+## HJ. Ask if a new reply could win
+
+For the [moving purchase order](evidence/OVERTAKE.md), verify the two public archives. The result check loads the previous 90 fixed methods and four older readers directly from TILT. It verifies all 108 fixed columns, article sums, six exact minima, new depth histograms and 10,000 article resamples.
+
+```sh
+python -m pytest -q tests/test_overtake*.py
+shasum -c OVERTAKE*.sha256 TILT*.sha256 NEARBY*.sha256
+python -um experiments.overtake_grade verify
+```
+
+In a copy with the private observations, use the models from §HI and original services from §HF. Include the SQuAD training and development files, adversarial questions, BGE tokenizer, saved tokens from the three RECOVERY collections, and the original question and document files for SQuAD development and the adversarial set. The displacement probabilities use the empirical distribution recorded in training. Each view shares that fit. The deployment path requests and pays for one reply per active question in a round.
+
+```sh
+python -um experiments.overtake_select
+shasum -a256 results/overtake_{scores,sweep,partials,selection}.csv output/overtake-settings.json >OVERTAKE-SELECT.sha256
+python -um experiments.overtake_service
+shasum -a256 results/overtake_{service,actions}.csv >OVERTAKE-SERVICE.sha256
+python -um experiments.overtake_grade
+shasum -a256 results/overtake_{counts,limits,shares,summary,intervals,envelope,paired,decision,expanded}.csv results/overtake_articles.csv.gz output/overtake-fixed.json >OVERTAKE-GRADE.sha256
+python -um experiments.overtake_grade verify
+```
+
+The first stream dry run used an additional exclusion list. The membership check rejected it before any service decision. The released version uses the original RECOVERY list and verifies all three request hashes, all address lengths and both ends of all proposals. A separate first grade attempt stopped when the verifier assumed that all historical methods returned the original free quotation at zero cost. The previous utility controls legitimately chose a different free quotation. The check now verifies the earlier 90 columns directly against the previous certificate and applies the locator equality to the new zero-cost entries. The grade run was repeated from the unchanged, committed receipts. Service timings in this study are for replay and exclude the paid neural inference.
+
+## HK. Enlarge the fixed comparison
+
+Use the [expanded fixed study](evidence/YARDSTICK.md) with the public archives of §HJ and §HF. The independent replay reconstructs all new exact fixed costs and compares all overlapping columns. It also recomputes 10,000 paired article resamples and optimizes the fixed mixture again within each one.
+
+```sh
+python -m pytest -q tests/test_yardstick*.py
+shasum -c YARDSTICK*.sha256 OVERTAKE*.sha256 TILT*.sha256
+python -um experiments.yardstick_grade verify
+```
+
+In a separate copy with §HJ replicated through the service and grade steps, use the commands below to generate the new paid orders, verify them and compute the article totals.
+
+```sh
+python -um experiments.yardstick_service
+shasum -a256 results/yardstick_service.csv >YARDSTICK-SERVICE.sha256
+python -um experiments.yardstick_grade
+shasum -a256 results/yardstick_{limits,shares,depths,envelope}.csv output/yardstick-totals.npz output/yardstick-fixed.json >YARDSTICK-GRADE.sha256
+python -um experiments.yardstick_grade verify
+```
+
+The public NPZ has two integer arrays per panel, in the same article order as the earlier scores. The four counts are overall twice, late and hard. The final axis of the table has two integers for F1, one for source hits and two each for late and hard F1. For a pair `a,b` the sum is `(a * 2**48 + b) / 2**96`. The [method order](src/yardstick.py) starts at the small original input, zero premiums, no terminal bonus and zero reads. The rightmost index changes fastest. In a name such as `static_field_2_8_1_4`, two and eight are the premiums, one indexes the bonus list starting at zero, and four is the fixed depth. Indices in the saved mixture refer to the original 108 settings followed by this list of 1,800.
+
+## HL. Check uncertainty around the initial quotation
+
+[Opening comparison](HALO.md) · [Follow-up](HALO-ERRORS.md) · [Evidence](evidence/HALO.md). All paths below start in `zoom`. These are CPU checks. Use the same environment as in §HI, including CatBoost. A public replay reads the aggregated article totals. It needs no trained predictor, GPU or source passage.
+
+```sh
+python -m pytest -q tests/test_halo*.py
+shasum -c HALO*.sha256
+python -um experiments.halo_grade
+python -um experiments.halo_error
+```
+
+To regenerate the observations, use the tuning and design inputs from §HI and the archived main, `qlocal` and `qflow` pointer outputs for the same rows. The logit files contain independent start, end and midpoint scores. Only the leading paragraph is required from the primary logit archive, although the stronger second pointers use all eight sets of opening scores. The earlier forecasts must have their fitted weights available locally.
+
+```sh
+python -um experiments.halo_fit
+shasum -a256 results/halo_fit.csv >HALO-FIT.sha256
+python -um experiments.halo_grade export
+shasum -a256 results/halo_{articles,summary,changes,timing,check}.csv >HALO-GRADE.sha256
+python -um experiments.halo_error export
+shasum -a256 results/halo_{decomposition,errors,phrases}.csv >HALO-ERROR.sha256
+python -um experiments.halo_grade
+python -um experiments.halo_error
+```
+
+The maximum legal quotation length is 30. Check the first position and the six archived locator statistics before the measurement. The timing sweep includes a separate synthetic test with longer legal alternatives. Count the largest two times as single measurements only. The first table uses 10,000 article resamples with seed 691406, the second uses 189103. Keep the saved forecasts and all source observations local.
+
+## HM. Check the best possible overlap under the locator
+
+[Scope](DICE.md) · [Integer conventions](DICE-NUMERIC.md) · [Evidence](evidence/DICE.md). From `zoom` the public checks require the numerical environment in §HL, a C++17 compiler with an unsigned 128-bit integer type, and pybind11. They unpack only aggregate article statistics. The original measurements used the default Apple C++ compiler, one low-priority CPU thread, and the same active story comparison as §HL.
+
+```sh
+python -m pytest -q tests/test_dice*.py
+shasum -c DICE*.sha256
+python -um experiments.dice_grade
+python -um experiments.dice_scale
+```
+
+Regenerate the large-scale timings independently with `python -um experiments.dice_scale export`. This creates aggregate timing and integer separation records. Input generation is outside the clocks. For the original paragraph experiment recover the §HL material and fitted weights first. The acquisition script rebuilds the opening decisions from the frozen forecasts without looking at the grading archive. Scoring verifies each receipt against its recorded hash.
+
+```sh
+python -um experiments.dice_trial
+shasum -a256 results/dice_{trial,time,adaptive}.csv >DICE-TRIAL.sha256
+python -um experiments.dice_grade export
+shasum -a256 results/dice_{quality,changes}.csv results/dice_articles.csv.gz >DICE-GRADE.sha256
+python -um experiments.dice_scale export
+shasum -a256 results/dice_{scale,integer}.csv >DICE-SCALE.sha256
+python -um experiments.dice_grade
+python -um experiments.dice_scale
+```
+
+Exactness here starts with the integer masses. Different hardware can round exponential evaluations differently before that point. The article intervals use seed 83591. One row in the compressed archive represents an article at a particular strength, reader and cut. No answer text or question-level identifiers are needed to reproduce the differences.
+
+## HN. Resolve the remaining contenders
+
+[Plan](DUEL.md) · [Result](evidence/DUEL.md) · [Certificate](THEORY.md#692-recovering-a-close-decision-from-small-neighborhoods). Use the same numerical environment as §HM. The public replay verifies arithmetic consistency of the recorded bills and does not rerun any timers.
+
+```sh
+python -m pytest -q tests/test_duel.py tests/test_dice*.py
+shasum -c DUEL*.sha256
+python -um experiments.duel_trial
+```
+
+With the earlier private §HM acquisitions, obtain fresh times with `python -um experiments.duel_trial export`. This also regenerates the two synthetic patterns. Verify the same exact answers against the earlier receipts and compare the methods in deterministic shuffled order. The inputs have no reference answers in this step. Aggregate invoices contain local entries read, including repeat visits, and estimated bytes of prefix tables alone. The rerun checks the analytic answer at every synthetic size.
+
+```sh
+shasum -a256 results/duel_{trial,scale,baseline}.csv >DUEL-RESULTS.sha256
+python -um experiments.duel_trial
+```
+
+## HO. Predict the cost of trimming a passage
+
+[Question](MARGIN.md) · [Evidence](evidence/MARGIN.md) · [Derivation](THEORY.md#693-calculating-support-for-any-cut-with-two-boundary-fields). From `zoom` use the numerical environment in §HI with pybind11 and a C++17 compiler. The public verification reads the anonymous article totals. It does not need the passages or learned weights.
+
+```sh
+python -m pytest -q tests/test_margin.py tests/test_margin_grade.py tests/test_windows.py
+shasum -c MARGIN*.sha256
+python -um experiments.margin_grade verify
+```
+
+For the measurements, retain the earlier `tune` and `check` pointer logits, three short crop archives, query and document token streams and the four paid answers at each address (see §BN and §HI). Restrict numerical libraries to one thread. Use the same version of CatBoost as in §HI. Do this in a copy if keeping the measured timing columns.
+
+```sh
+python -um experiments.margin_fit
+shasum -a256 results/margin_{fit,inputs}.csv output/margin-models.json >MARGIN-FIT.sha256
+python -um experiments.margin_grade
+shasum -a256 results/margin_{check,errors,articles,risks,widths,contrasts}.csv >MARGIN-CHECK.sha256
+python -um experiments.margin_grade verify
+```
+
+The timing covers proposal placements and support probabilities once the scores are in memory. The two anonymous article tables allow verification of all 124 choices, nine forecast risks and 28 comparisons. After producing the tables a corruption test showed that an impossible zero **fixed** bill could itself become the supposed lower limit. The current grade checks the absolute range and matching reference totals as well. The original measurements and summaries passed unchanged. The optimizer uses the unrounded bill per resampled collection.
+
+## HP. Choose one excerpt without an answer key
+
+[Plan](IRIS.md) · [Evidence](evidence/IRIS.md) · [Proof](THEORY.md#695-isolating-the-value-of-resolution-at-one-predicted-source). The CPU setup in §HO also covers this study. Public verification needs neither text nor predictor weights. The paired comparisons use the [integer article totals](output/iris-totals.npz) with the axes and grade units in [the grading module](src/iris_grade.py).
+
+```sh
+python -m pytest -q tests/test_iris.py tests/test_allowance.py
+shasum -c IRIS*.sha256
+python -um experiments.iris_grade verify
+```
+
+To regenerate the decisions, retain the §HI bag-of-words source predictor and the §HO predictors. Use the same input archives for `check`, `test` and `adv`. In a separate copy run the following, sealing the choices before allowing any paid or grade records.
+
+```sh
+python -um experiments.iris_service
+shasum -a256 results/iris_{service,actions}.csv >IRIS-SERVICE.sha256
+python -um experiments.iris_grade
+shasum -a256 results/iris_{summary,frontier,paired}.csv output/iris-totals.npz >IRIS-GRADE.sha256
+python -um experiments.iris_grade verify
+```
+
+For the three sets there are 131 blocks per budget in all. The comparison uses the full dynamic program on all 393 allocations for the uncertain margins. The optional time column is the generation of all policy choices after feature preparation, including optimizer checks. It is not a request latency. The source observations, width choices by question and grade tables stay local. The aggregate draw seed is 961102.
+
+## HQ. Compare the locations of different question words
+
+[Projection training](GATHER.md) · [Position comparison](GATHER-FIELD.md) · [Results](evidence/GATHER.md) · [Gradient](THEORY.md#696-a-gradient-for-evidence-from-other-words). From `zoom` use the environment in §HI with PyTorch, safetensors, pybind11 and a C++17 compiler. The arithmetic tests include a dense comparison, signed maxima with padding, finite differences of energy and the effect of rounding. The public verification reads the anonymous article statistics.
+
+```sh
+python -m pytest -q tests/test_gather*.py tests/test_nearby*.py
+shasum -c GATHER*.sha256
+python -um experiments.gather_grade verify
+```
+
+To regenerate the measurements keep the earlier ninth-layer arrays and candidate rankings from `fit`, `spare`, `extra`, `stress`, `tune`, `check`, `test` and `adv`. The four training sets require the source paragraph labels. The analysis uses the same paid observations and training records as §HI. Use a single CPU thread and the frozen model versions, working in a separate copy for timing. The optional pilot trains only on the first 256 examples, checks the dimensions and does not write the official model.
+
+```sh
+python -um experiments.gather_train pilot
+python -um experiments.gather_train
+shasum -a256 results/gather_{fit,select}.csv output/gather.safetensors >GATHER-FIT.sha256
+python -um experiments.gather_fit
+shasum -a256 results/gather_{prepare,models}.csv >GATHER-MODELS.sha256
+python -um experiments.gather_grade
+shasum -a256 results/gather_{timing,articles,summary,paired}.csv >GATHER-GRADE.sha256
+python -um experiments.gather_grade verify
+```
+
+For the uncalibrated locator order and hard-group definition use prior plus twice the opening signal. The separate vote for the original free quotation also uses the 0.15 peak term. The estimate of when to keep that free quotation is trained conditional on the latter address being the source. Its evaluation is separate from the source-choice measurement. For the article comparisons the seed is 98521. Wordpiece states and document codes stay local. The projection file contains only six small learned arrays.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

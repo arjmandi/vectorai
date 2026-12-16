@@ -1,0 +1,25 @@
+# Can we predict how much context an answer needs?
+
+[Where the existing reader asks for another passage](evidence/OVERTAKE.md) · [Limits of changing the wording alone](evidence/HALO.md) · [The earlier fixed widths](evidence/RECOVERY.md)
+
+## Decision to be made
+
+The original 30,000 questions took 265.11 seconds with the fastest measured comparison meeting the four limits on the observed means. That leaves 132.56 seconds to double its speed. Earlier recordings put the cost of the index and first proposals alone near 59 seconds. Reducing the number of reads to about 1.4 per question might still leave too much text to process. Can we tell which answers would survive a cut?
+
+This is a measurement of one component. The earlier experiments already exposed all the development sets and the earlier fixed-width scores. While designing this test I tried the existing bag-of-words reader with each fixed width on the 3,072 design questions. It lost 5.14, 2.96 and 1.13 points of overall F1 at 64, 96 and 128 positions. The full alternative lost 0.34 points. This motivates predicting the harm of a cut separately for each proposed source. We have no fresh test here.
+
+## The spatial question
+
+For a passage and question, the cheap network predicts a score for every possible start and end. Give every legal interval of up to 30 positions probability proportional to the exponential of its combined score divided by 1.7. Preserve the existing proposed crops at 64, 96 and 128 positions. Charge for the entire question, separators and passage actually supplied, with 384 positions as the input limit. Keep the possibly truncated full reader as an additional action.
+
+Model the context a reader needs beyond a hypothetical answer as two independent random integer distances, clipped at the ends of the passage. The chance a side is sufficient at a gap of $d$ positions from a cut is $1-\exp(-(d+1)/s)$. Use scales $s=4,8,16$. A side at the original boundary is always sufficient. Sum the product of the two chances over possible answers inside the crop. Compute these probabilities by a field built before choosing cuts. Compare with requiring exactly 4, 8 or 16 extra positions on each available side. Test against a direct sum over legal answers and verify all proposed crops against the old records. This is a hypothesis about missing evidence, not an assumption that the language model behaves monotonically.
+
+## Forecast and comparison
+
+On the 3,072 training-side requests use all three cropped replies at the true paragraph when present. Suppress purchases that give the same input as full. The target on these address and width pairs is the **positive part of the F1 decrease** from the full reply. Separately count gains, equality, selection of an identical character range, the signed change and loss of the original interval. No reply or annotation may appear among the prediction features. An annotation is used to establish the training target and to assess conditional accuracy.
+
+Compare nonnegative mixtures of omitted probabilities with total weight at most one. Give the primary field the uncovered answer probability and the three exponential losses. Give its matched competitor the same uncovered answer probability and the three deterministic losses. Also fit using the uncovered answer probability alone, the omitted fraction alone and a constant. For an alternative with fewer structural restrictions fit equal trees for length and visible estimates alone, plus answer coverage, plus the three deterministic columns or plus the three exponential columns. Use the same previously specified 192 trees and seed as the repair model. Training and evaluation cover distinct articles. Give identical inputs a zero forecast. Derive and check the small constrained fits independently of the tree training.
+
+On the 3,072 design requests report mean square error as the main target, frequency, gains and paired differences resampling articles. Give all fitted forecasts a common price per source token. Choose the width with the lowest forecast plus price times wrapped tokens, breaking ties in favor of a full read and then the widest crop. Compare the resulting savings and losses on correctly located passages with each fixed width and the strongest mixture of fixed widths at the same mean work. A separate oracle uses the realized losses. The main operating point uses a price of $1/4096$ per token. Include zero and powers of two from $2^{-16}$ through $2^{-6}$. Estimates from the full reader remain unavailable to the decision at all widths. Exclude source search, changes of ranking and execution fees from this **conditional** test. A subsequent deployment must charge all three.
+
+An improvement on this task would justify trialling the forecast as a way to control spatial resolution during search. It does not show that short calls speed up the complete reader, nor that conditional accuracy protects difficult questions. If the structured field loses, carry a stronger direct forecast as a control.

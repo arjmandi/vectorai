@@ -1,0 +1,5 @@
+# What if the design selects a zero bonus?
+
+The [original design](TILT.md) chose zero terminal bonus for its primary setting on `check`. Removing it in the planned comparison therefore changes nothing. Before acquiring this experiment’s five evaluation panels, add three exploratory comparisons holding the two selected prices fixed and setting the bonus multiplier to 0.5, 1 or 2. At the primary decisions record types of cases where the selected source changes and the number of skipped and purchased answers. The main rule, proof settings and criteria remain unchanged. The main acquisition order also coincides with the earlier source rule by design. Retain the three earlier orders with the new terminal score even when the score is identical.
+
+The design grid found **no individual setting at one read satisfying all four means**. Investigate separately whether a mixture of rules, a pair of prices between grid points, or a more effective terminal function could change this finding. The pricing study is exploratory and will use the design archive alone. It cannot change the actions or reported results on the five previously assessed collections.

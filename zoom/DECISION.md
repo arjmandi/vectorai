@@ -31,6 +31,8 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 **Will that advantage transfer?** The [same reading rule](evidence/CROSSING.md) used 1.87 passages on SQuAD, compared with at least 5.94 for the tested fixed choices at the same four quality limits, a **3.18× reduction in passage evaluations**. On AdversarialQA the ratio fell to **1.11×** and the uncertainty on both difficult groups exceeded the allowed loss. A perfect selector of the current nine answers could reach only 42.69 F1 there. A better answer from the correct paragraph is as important as the stopping decision.
 
+**How robust is that comparison?** We [gave the fixed reader all 1,908 settings](evidence/YARDSTICK.md), including the new word-based rankings. The best fixed mixture at the four sample quality limits now needs 3.811 reads on the original 30,000 questions. An [adaptive lexical reader](evidence/OVERTAKE.md) reached **1.392**. Its 2.74× advantage in paid reads came with a gain of **1.521 F1 points** at equal work. This is a secondary result. The primary field reader needed 1.638 and gained 0.886. At equal work, neither retained a clear advantage on SQuAD development and both lost on AdversarialQA. The earlier 3.18× comparison on development depended on a smaller set of competitors. This is why the timing goal uses the strongest qualifying alternative.
+
 ## What should change first?
 
 1. **Science.** Predict whether another passage will complete or contradict an answer. Test against human references. Agreement with a full reader can preserve its errors.

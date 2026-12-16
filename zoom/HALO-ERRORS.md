@@ -1,0 +1,7 @@
+# What is wrong with the quotations we leave alone?
+
+[Plan for the opening test](HALO.md) · [Existing results](results/halo_summary.csv)
+
+After seeing the cost of leaving a quarter and two fifths of the initial answers unchecked, separate mistakes about location from mistakes about wording. Use the same design questions, the basic risk with absence included and the same frozen forecasts. Count negative and positive F1 changes separately. Split by whether the first paragraph is correct and whether the eight-read reference picks that same paragraph. An incorrect paragraph can still yield a matching phrase.
+
+Before choosing a new action, check how much of the loss on these *same* rows might be removable. Keep the original address. Evaluate a second proposed interval from the local and question-feedback pointers at that address, two direct combinations and an informed upper bound. The direct combinations are the shortest interval covering the first and feedback proposals, and their intersection with the first interval as fallback when disjoint. The upper bound can choose the best normalized answer F1 of all five intervals using the reference. These are diagnostic variants of the cheap answer. They still require the appropriate additional pointers. Return to exhaustive reading only on the remaining questions. Include all rows as an additional diagnostic. Report the sums and paired article intervals needed to tell whether a new method of choosing the words alone has enough potential to warrant a test.
