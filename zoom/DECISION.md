@@ -47,6 +47,16 @@ We found a [lossless way to fetch more precision](evidence/WILLOW.md) only for c
 
 In the [new delivery test](evidence/SPRUCE-LIVE.md), both adaptive and fixed readers gained from faster search. The two-round reader went from **26.48 to 18.70 seconds** with identical text. Fixed three took 20.33 seconds, leaving only a 1.09× adaptive advantage. At 15.97 seconds the network calls alone exceed the 10.17-second target. Among [twelve smaller networks](evidence/BIRCH.md) none cleared the quality floor. The [controlled swap](evidence/BIRCH-CROSS.md) explains why we must keep the strongest earlier reader in these comparisons. Refitting on numerically different versions of the same replies moved hundreds of excerpts.
 
+The [new live test of the smaller networks](evidence/BIRCH-LIVE.md) compared 60 services. At identical purchases the eight-layer reader saved 7.66 seconds and gave up 84 complete quotations. Reducing the number of twelve-layer calls did better on both measures. The earlier two-round service found 2,713 complete quotations in 18.85 seconds against 2,651 in 23.69.
+
+Putting [a value on each possible reply](evidence/CEDAR.md) reduced the earlier two-round neural input by 15.5% for twelve fewer successes. On 5,400 excerpts it found 2,701 complete quotations. Giving the same reading counts to random questions in each book would average 2,629.5. A competing mix of fixed policies on the same memory at the same token cost could reach 2,645.4. The gain against a larger set of fixed readers at the same neural arithmetic was uncertain. Increasing the planner’s resolution from eight bins to 128 added only two successes.
+
+We found [a faster solution for the planner](evidence/ALDER.md). At 128 possible outcomes per reply it made the same 3,600 choices in **6.11 milliseconds** versus 60.14 by an exact merge. At 4,096 it was 228× faster. No additional quotation appeared above 128, even with a continuous model. [Learning directly from the effect of past replies](evidence/LARCH.md) led to seven purchases for every question. That plan recovered 2,746 complete quotations and could be delivered with a fixed reading budget.
+
+**Question depth depends on the material.** In a [transfer test on 31 articles](evidence/ELM.md), the earlier layer-28 vote scored 385 of 509 against 395 for the full model. A single forecast scored 391 in 449 seconds including preparation, versus 580 seconds for the full model. Selecting just twelve positions after layer 24 by their differential effect did worse than attention, 382 versus 387, at about the same cost. The next design needs to save work in the early layers while preserving the information used in difficult questions.
+
+**Adaptive reading improved on the same book memory.** A new [30-service timing trial](evidence/CEDAR-LIVE.md) found 2,701 matches in 16.54 seconds with two reading decisions. Three fixed reads found 2,684 in 20.29 seconds. At the same expected price, the best mixture of fixed reading counts would deliver 49 fewer matches [0.32, 1.42 percentage points]. At 128 bins or continuous resolution the planner delivered the same 2,703 matches. The model calls alone took longer than the 10.14-second target.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

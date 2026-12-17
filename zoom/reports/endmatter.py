@@ -923,10 +923,59 @@ def context_guide(b):
         y,
         sections,
         "cost_index",
-        "catalog0",
-        "Browse every page",
+        "planning_index",
+        "Precision and reading budgets",
         "The user’s view and the model’s view",
         "A more precise field can select the right cell more often. This is only useful for a reader if the cell contains information the answer needs.",
+    )
+
+
+def planning_guide(b):
+    y = b.section(
+        "planning_index",
+        "Study 03   /   Additional evidence",
+        "Which observations are worth buying?",
+        "Follow the cost of precision from individual bits to an entire service. Compare the gain from making each call cheaper with the gain from avoiding a call.",
+        3,
+    )
+    sections = [
+        (
+            "Fetch only the precision required",
+            (
+                ("How can we retain every bit a reader has already used?", "bits_once"),
+                ("When is selective access slower?", "bits_price"),
+                ("How much did faster search save?", "bits_live"),
+                ("What remains after both services improve?", "bits_policy"),
+            ),
+        ),
+        (
+            "Test a smaller neural network",
+            (
+                ("How do we teach the smaller model to follow a change?", "less_training"),
+                ("Did any of twelve readers meet the quality floor?", "less_cost"),
+                ("What changed in fitting the same reader twice?", "less_cross"),
+                ("Can the smaller model win on both time and quality?", "less_live"),
+            ),
+        ),
+        (
+            "Predict the effect of reading again",
+            (
+                ("When does buying a second reply help?", "plan_model"),
+                ("Do the right questions get the extra effort?", "plan_results"),
+                ("Can a large field be quicker to evaluate?", "plan_clock"),
+                ("What if we train directly on gains and losses?", "plan_heat"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "context_index",
+        "catalog0",
+        "Browse every page",
+        "A gain in a calculation can be hard to see in the final answer",
+        "A faster numerical planner saved 54 milliseconds. Getting the actual passages to the reader took seconds.",
     )
 
 

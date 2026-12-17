@@ -54,6 +54,32 @@ For [57,600 region choices](evidence/GROVE.md) a single correction chose the sam
 
 [Smaller answer models](evidence/BIRCH.md) failed to reach the original 2,682 requirement. The strongest setting chosen on validation found 2,651 complete phrases. At equal depth and work it beat the eight-layer student trained only on endpoints by 40 and trailed the twelve-layer teacher by 84. On [repeating the teacher](evidence/BIRCH-CROSS.md), changing only the saved neural replies had zero effect on match labels across all 36 schedules on both splits. Changing the fitted scoring functions alone moved 352 displays for the original adaptive rule and cost eleven matches overall, enough to affect close comparisons.
 
+## Did a smaller neural model or a better decision save more work?
+
+The [comparison of 60 live services](evidence/BIRCH-LIVE.md) timed new requests on the same prepared books. The eight-layer model shortened 9,040 reads from 31.35 to 23.69 seconds. It had 2,651 complete quotations against the matched teacher’s 2,735. The previous two-round service found 2,713 in 18.85 seconds. None of the twelve smaller models reached the quality floor. Three fixed reads reached 2,679 with refitted scoring models. With the earlier fit, the same count had already reached 2,684, enough to qualify. Keep that earlier comparison.
+
+The [new two-round decision](evidence/CEDAR.md) used 613,992 input tokens, 15.5% fewer than the earlier two-round replay, with 2,701 hits instead of 2,713. The value of purposeful allocation was 71.5 extra hits [37.1, 107.1] over an exact within-book permutation expectation. Against a mixture of the same model’s fixed budgets at the same token cost, it gained 1.03 points [0.40, 1.58]. Against 1,418 fixed alternatives priced by neural arithmetic that fell to 0.46 point [−0.60, 0.99]. The planner could skip every read but never chose to under the selected settings.
+
+Resolving more possible observations increased the budget from 1,096 reads at one bin to 3,952 at eight and 3,971 at 128. Hits rose from 2,457 to 2,701 and 2,703. The earlier convergence guarantee cost the main planner more than a full scan. With one-step lookahead it cut events by 19.88× at identical decisions. Neither figure measures the full cost of issuing and serving new requests.
+
+## Did a larger field become cheaper and more useful?
+
+[Integrating the probability that a reply beats a threshold](evidence/ALDER.md) made the 128-bin planner 9.84× faster than an exact merge, saving 54 milliseconds. At 4,096 bins the ratio was 228×. At eight the simpler method won. The four planners agreed with sorted enumeration on all 51,402 finite decisions after 97 exact fallbacks. For the main two-round reader, increasing from eight to 128 bins added two complete phrases. Neither 4,096 bins nor a continuous observation model changed the purchases again.
+
+We separately [estimated the value of a read from its observed effects](evidence/LARCH.md). Only 258 of 5,760 training transitions changed the complete-phrase count. Balancing the heat kernel corrected drift in mean predicted reward to within $10^{-13}$ for forced continuation on the training records. The chosen policy gave every question seven reads. On the 60 books it found 2,746 complete phrases, 45 more than the earlier score planner, with 3.21 times as many joint input tokens. A fixed seven-read service could buy the same information in one round.
+
+## Did the cheap article reader transfer to a different source?
+
+On [31 other articles](evidence/ELM.md) we kept the complete article available and asked which positions of a new question still needed to change after layer 24. Attention over four layers selected twelve positions and got **387 of 509** decisions right. The corresponding differential score got **382**. It fixed five and spoiled ten relative to attention. Its net effect was −0.98 points [−2.40, +0.40]. An earlier vote that beat the full model on a different group lost ten answers here.
+
+The full model got 395 correct in 580.32 seconds including preparation. A forecast of the change to the answer at layer 28 got 391 in 449.05 seconds. Both got 130 of 190 difficult questions right. The forecast met the observed targets, but uncertainty allows a loss greater than one point. The differential selector took 433.24 seconds and missed the thresholds by eight answers overall and three difficult answers. Even ignoring quality, unlimited reuse at these rates would improve its ratio against the full model only to 1.43×.
+
+## What did the reading plan save on the clock?
+
+The [30-service test](evidence/CEDAR-LIVE.md) measured **2,701 complete quotations in 16.54 seconds** for the selected two-round planner, versus 2,684 in 20.29 seconds for the fastest qualifying fixed count. That is a 1.23× speedup. At an equal expected cost, the best fixed mixture would give 2,652 matches. The planner’s gain was +0.91 points [0.32, 1.42]. It met the original quality floor on these books but only in 7,115 of 10,000 resamples. The corresponding 2× challenge remains open.
+
+Changing the numerical resolution from eight bins to 128 bought eighteen more observations, moved seven excerpts and gained two complete quotations. Further changes to 4,096 or a continuous calculation preserved every answer. The neural calls took 13.80 seconds, above the 10.14 seconds available to the whole service for a twofold gain against three fixed reads.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

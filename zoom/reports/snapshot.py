@@ -108,14 +108,14 @@ def progress(b):
     y = group(b, y + 15, "03", "Adaptive computation", "THE SAME 60 BOOKS")
     y = b.par(
         y,
-        "Encoding each passage once cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds, with 11 fewer hits. On prepared books the adaptive reader found 2,717 quotations in 27.73 seconds versus 2,684 in 28.33 seconds for three fixed reads. That leaves a 1.02× speed advantage.",
+        "Encoding each passage once cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds, with 11 fewer hits. In a later trial on prepared books, the reader deciding twice found 2,713 quotations in 18.70 seconds. Three fixed reads gave 2,684 in 20.33 seconds. The adaptive gain was 1.09×.",
         pt=10.05,
         leading=14.85,
     )
     y = b.callout(
         y + 8,
-        "An earlier vote improved accuracy on 29 new articles",
-        "A vote at layer 28 answered 446 of 534 questions correctly, versus 431 for the full 36 layers. The gain was 2.81 points [0.56, 5.09]. Preparing and reading the articles took 459 seconds versus 592. A raw forecast at layer 28 took 458 seconds and got 431 right.",
+        "The earlier answer won on one collection and lost on another",
+        "The vote at layer 28 beat the full model by 15 answers on 29 articles. It lost by ten on 31 others. A single forecast on those 31 got 391 of 509 right in 449 seconds including preparation. The full model got 395 in 580 seconds.",
     )
     b.stop(y)
     end(
@@ -181,8 +181,8 @@ def design(b):
         ),
         (
             "Engineering",
-            "Pay for writing, ranking, checking and generating each answer. "
-            "Benchmark new questions separately from revisiting a saved view.",
+            "Reading 31.3% of the cell data preserved every choice. "
+            "At memory speeds the selective scan took 11.74× as long.",
         ),
     ]:
         b.label(L, y, title, 10.0, BOLD, RUST)

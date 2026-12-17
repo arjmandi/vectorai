@@ -83,8 +83,8 @@ def index(b):
             "03",
             "Adaptive computation",
             "A measured gain with limits",
-            "Preparing a book and answering 30 questions took a quarter of the time with one-pass encoding compared with our earlier two-round service. On prepared books we found 33 more quotations than three fixed reads and saved only 0.60 seconds across 1,800 requests.",
-            "once_live",
+            "One-pass encoding cut the cost of the first 30 questions per book fourfold against the earlier service. In a second trial on prepared books, the two-round reader took 18.70 seconds and found 29 more quotations than three fixed reads in 20.33 seconds.",
+            "bits_policy",
         ),
     ]:
         b.label(L, y + 3, num, 14, MONO, TEAL)

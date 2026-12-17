@@ -7168,6 +7168,129 @@ refresh_vectorai_receipt BIRCH-CROSS-REPORT
 python -um experiments.birch_cross_report verify
 ```
 
+## JP. Estimate the value of buying more evidence
+
+[Planning model](CEDAR.md) · [Accuracy of the planner](CEDAR-PRECISION.md) · [Choice code](experiments/cedar_select.py)
+
+Use the stored 32-region forecasts, actual replies, fixed-prefix outcomes and word prices from §§JH and JL. Use the same single-thread host and C++ extension configuration as §JM. The timing study is independent. This experiment needs the saved arrays and earlier scoring digests. The selection command sees only the 16 validation books. It saves the selected policy in each family before evaluating the 60 books. The fixed frontier includes all eligible original, refitted and student schedules. The report compares simulated shuffles with the analytic expectation and covariance. It charges every level tried by the adaptive planner and separately evaluates the joint reader.
+
+```sh
+python -m pytest -q tests/test_cedar*.py
+python -um experiments.cedar_fixed export
+refresh_vectorai_receipt CEDAR-FIXED
+python -um experiments.cedar_fixed verify
+python -um experiments.cedar_select select
+refresh_vectorai_receipt CEDAR-CHOICE
+python -um experiments.cedar_select verify
+python -um experiments.cedar_report export
+refresh_vectorai_receipt CEDAR-REPORT
+python -um experiments.cedar_report verify
+```
+
+## JQ. Stop updating some question positions on a complete article
+
+[Scientific question and controls](ELM.md) · [Position selection](src/elm.py) · [Timed inference](experiments/elm_trial.py)
+
+Start from §IX, keeping the previous local article, suffix and graded development records. Use the previous MLX environment and set `GEN` as in that section. Keep one numerical host thread and the GPU free of other workloads. In a separate clean copy omit previous generated ELM results, retaining the source and design receipts. Use `refresh_vectorai_receipt` as defined in §IU. The first training article is for the pilot only. Two development cohorts choose the policies. Freeze both choices before running the live comparison on the remaining training articles. No article text or per-request outputs are needed for the final paired comparison of the public measurements.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+"$GEN" -m pytest -q tests/test_elm*.py
+"$GEN" -um experiments.elm_trial pilot run
+refresh_vectorai_receipt ELM-PILOT
+"$GEN" -um experiments.elm_trial pilot verify
+"$GEN" -um experiments.elm_trial screen run
+refresh_vectorai_receipt ELM-SCREEN
+"$GEN" -um experiments.elm_trial screen verify
+"$GEN" -um experiments.elm_grade screen grade
+refresh_vectorai_receipt ELM-SCREEN-CHOICES
+"$GEN" -um experiments.elm_grade screen verify
+"$GEN" -um experiments.elm_trial confirm run
+refresh_vectorai_receipt ELM-CONFIRM
+"$GEN" -um experiments.elm_trial confirm verify
+"$GEN" -um experiments.elm_grade confirm grade
+refresh_vectorai_receipt ELM-CONFIRM-CHOICES
+"$GEN" -um experiments.elm_grade confirm verify
+"$GEN" -um experiments.elm_trial transfer run
+refresh_vectorai_receipt ELM-TRANSFER
+"$GEN" -um experiments.elm_trial transfer verify
+"$GEN" -um experiments.elm_grade transfer grade
+refresh_vectorai_receipt ELM-TRANSFER-GRADES
+"$GEN" -um experiments.elm_grade transfer verify
+"$GEN" -um experiments.elm_report export
+refresh_vectorai_receipt ELM-REPORT
+"$GEN" -um experiments.elm_report verify
+```
+
+## JR. Solve for a reading budget from the probability of a higher score
+
+[Comparison](ALDER.md) · [Integral and error bound](THEORY.md#851-integrate-over-possible-winning-scores) · [C++ solvers](native/alder.cpp)
+
+Continue from §JP in the host environment, with one thread and a C++17 compiler. Set the thread limits before starting Python. Keep other work off the machine for the timed run. Use a fresh copy without the three new output receipts and their generated files, with the helper in §IU. The first call compiles the numerical code. It takes place outside the measured sections. Time again to obtain your own results, or run the last verification alone to recompute the cost table from the saved measurements.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m pytest -q tests/test_alder*.py
+python -um experiments.alder_check export
+refresh_vectorai_receipt ALDER-CHECK
+python -um experiments.alder_check verify
+python -um experiments.alder_time run
+refresh_vectorai_receipt ALDER-TIMING
+python -um experiments.alder_time export
+refresh_vectorai_receipt ALDER-COST
+python -um experiments.alder_time verify
+```
+
+## JS. Estimate the training effect of fitting and marking the same books
+
+[Book splits](LARCH.md) · [Training and grading](experiments/larch_data.py)
+
+Use the host environment and existing training records from the one-pass reader in §JP. Keep the 24 books in catalog order. Run LightGBM on one thread. In a clean copy omit the previous fold receipt and its associated outputs. The replacements include a local numerical archive and two public tables. Durations are machine specific.
+
+```sh
+python -m pytest -q tests/test_larch_data.py
+python -um experiments.larch_data run
+refresh_vectorai_receipt LARCH-FOLDS
+python -um experiments.larch_data verify
+```
+
+## JT. Predict the signed gain in the next view using diffusion
+
+[Model and controls](LARCH-VIEWS.md) · [Heat equation](THEORY.md#855-what-diffuses-between-two-requests) · [Results](evidence/LARCH.md)
+
+After §JS and §JP keep the same host environment, with one thread. Use a clean copy without LARCH-CHOICE or LARCH-REPORT and their generated outputs. Preserve the validation choice before evaluating the 60 books. On the second pass the code re-fits the fields, checks the chosen actions through the causal callback and replaces the unused observations with missing values to confirm that they cannot affect a choice.
+
+```sh
+python -m pytest -q tests/test_larch*.py
+python -um experiments.larch_select select
+refresh_vectorai_receipt LARCH-CHOICE
+python -um experiments.larch_select verify
+python -um experiments.larch_report export
+refresh_vectorai_receipt LARCH-REPORT
+python -um experiments.larch_report verify
+```
+
+## JU. Measure two-stage planners on prepared books
+
+[Timing decision](CEDAR-LIVE.md) · [Reader](src/cedar_service.py) · [Time and quality analysis](experiments/cedar_live_report.py)
+
+Continue with the original prepared indices of §§JK and JN, the selected settings of §JP and the numerical work in §§JR–JT. Use the same host environment with MLX and LightGBM. Avoid other device activity during timing. Start with a clean copy of the output locations for this stage. As in §IU, regenerate your own receipts after each acquisition. The small pilot fixes the requested services before the main run. Rebuild the strings from the original sources and stored locations for grading. Preserve the private per-book files if you want to resume an interrupted measurement. The report can be rechecked from the published numerical tables.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cedar_{schedule,live}.py
+python -um experiments.cedar_live pilot
+refresh_vectorai_receipt CEDAR-LIVE-PILOT
+refresh_vectorai_receipt CEDAR-LIVE-BOARD
+python -um experiments.cedar_live run
+refresh_vectorai_receipt CEDAR-LIVE-DELIVERIES
+python -um experiments.cedar_live_grade
+refresh_vectorai_receipt CEDAR-LIVE-GRADES
+python -um experiments.cedar_live_report export
+refresh_vectorai_receipt CEDAR-LIVE-REPORT
+python -um experiments.cedar_live_report verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

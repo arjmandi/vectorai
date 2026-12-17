@@ -1,0 +1,21 @@
+# Can an estimate of the next passage pay for itself?
+
+[Reading policy](CEDAR.md) · [Bounded area integration](ALDER.md) · [Predicting actual changes](LARCH-VIEWS.md) · [Previous optimized reader](SPRUCE-LIVE.md)
+
+## Primary comparison
+
+Use the original one-pass Bekko book memory and its **original** fitted scoring models. Preserve all word positions and measure the same 30 questions per prepared book across 60 books. Each answer includes the texts of three nested excerpts at 48, 112 and 224 words. Keep the 12-layer joint reader for all comparisons. Run the chosen two-round, eight-bin normal observation planner with sorted finite integration as the primary. Do not select its price or the service from the timed results. We want a time saving compared with the cheapest qualifying fixed choice and the earlier two-round reader. The earlier refit moved the quality of three fixed reads across a decision boundary, so all schedules use the same fit here.
+
+Run 30 services. In each of two blocks of 30 books assign every service once to each ordinal slot by the previous seeded balanced schedule.
+
+1. Four previously chosen planners with eight bins and direct sorted integration. Also time the identical primary with a sorted-list merge and bounded area integration. At 128 time all three solvers on that primary. At 4,096 time the merge and bounded integral. Finally remove the bins on the primary and use continuous integration. Count any fallback to 4,096 on that last method.
+2. The two previous adaptive gap policies, stopping after any purchase or deciding twice. Ten fixed controls with zero through nine reads per question, including three, the previous lowest qualifying fixed count on live data, and nine, the peak on the preceding fixed-count replay.
+3. All six held-out balanced heat estimators selected on validation, retaining even the policies that failed there. The primary of this family chose seven reads for every question on replay. A batched seven-read control exposes any cost of deciding seven times.
+
+## Checks and prices
+
+Make independent fresh calls for every method, with no reuse of questions or neural answers across methods. Measure initial loading of shared networks, compilation, fitting the new request planners, warming on one training book, and opening each index separately. Start the service timer before encoding question text and stop after delivery of all three strings. Include sorting, planning, projection and integer optimization. Check rankings, extent, work, returned words and the ledger of paid actions after delivery. Use an independent sorted pass for the finite planners and check the recorded decisions of each other schedule by replaying only purchased responses. Compare numerical methods with the same law, including a direct comparison of all ordered replies and text. Disclosure of a numerical difference in the output is required even if the purchase count is unchanged.
+
+Grade the final stories only after delivery. Count complete supporting phrases, charging all 5,400 excerpts. A qualifying service loses at most 54 successes against **each** of the two earlier dense exhaustive references. For the strict comparison impose the same limit against the highest hit count among the ten fixed settings. Recompute floors, first eligible fixed service and the frontier of expected mixtures in 10,000 paired whole-book resamples with seed 201279. Report uncertainty against the selected fixed policy and against all distinct competing policies. A twofold improvement requires a lower endpoint above two on the time ratio, lower bound at least minus one point on quality, no missing comparisons and a positive lower endpoint for quality advantage at the same time against fixed mixtures. Report total delivery and the size of the remaining shortfall. Comparing a finite planner against its slower implementations at deliberately high resolution is a separate numerical comparison.
+
+These are repeatedly studied questions. The trial measures the implementation on a fixed workload. A faster prepared service need not halve the price of an unprepared book, and the complete quotation test cannot detect loss of a qualification outside the marked phrase.

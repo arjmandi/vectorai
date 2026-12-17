@@ -84,9 +84,12 @@ SECTIONS = (
     ("position_field", "cuts kernels projection first costs"),
     ("book_context", "primitive memories paired adaptive charged reuse stage"),
     ("book_detail", "precision layers text_gain prices speed"),
+    ("book_precision", "code levels latency end_to_end new_price"),
+    ("book_smaller", "training smaller_cost repeated_fit delivery"),
+    ("book_planner", "model allocate comparisons resolution integral timing diffusion learned"),
     (
         "endmatter",
-        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide cost_guide context_guide catalog",
+        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide cost_guide context_guide planning_guide catalog",
     ),
 )
 

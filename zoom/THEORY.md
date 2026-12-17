@@ -13046,3 +13046,273 @@ At each precision let $I_i=[L_i,U_i]$ be the running intersection of verified in
 A strong access bound is not a time bound. Suppose the direct and selective local kernels take $t_d,t_p$ seconds and logically inspect $b_d,b_p$ bytes. If a separate serial medium charges one second per $B$ bytes, selection is faster precisely when
 $(t_p-t_d)B < b_d-b_p$.
 When the selective kernel costs more arithmetic time but fewer bytes, this is a finite upper limit on the bandwidth at which the saving can matter. A doubling instead requires $(2t_p-t_d)B < b_d-2b_p$. There is no positive solution in this case unless the payload itself more than halves. Cache lines, fixed latency, speculative fetches, parallel transfers and common query preparation change the model. The inequality is conditional on the given serial cost law.
+
+## 842. Measuring the value of an unseen answer
+
+Consider a finite list of locations. Exactly one, $H$, is useful in this model. Write $p_i=\Pr(H=i)$ conditional on everything known now. A decision selects one location. It earns one for identifying the useful location after hearing its reply, a fraction $\rho\in[0,1]$ for identifying it without that reply, and zero otherwise. The distinction between locating and reading is important. A reader can value an observation even when the location is certain, by the amount $1-\rho$.
+
+The following experiment is a model of *future* observations. Conditional on $H$, give each still unread location $i$ an independent Brownian motion $W_i$. For a signal separation $\eta>0$, set
+
+$$
+dZ_i(t)=\eta(\mathbf 1_{\{H=i\}}-\tfrac12)\,dt+dW_i(t),\qquad Z_i(0)=0.
+$$
+
+At time one the null density $f_0$ is standard normal shifted by $-\eta/2$ and the alternative $f_1$ is shifted by $\eta/2$. This follows by integration. Dividing the two densities gives the likelihood ratio $L(z)=\exp(\eta z)$. For a read that reveals only the interval $B$ containing $Z_i(1)$, replace $L$ by $L_B=P_1(B)/P_0(B)=E_0[L\mid B]$. We restrict to bins of positive null probability. Their likelihood ratios are nondecreasing from left to right. Reflection in zero exchanges the two densities. With a symmetric partition, it exchanges the two histograms and sends each ratio to its reciprocal. The actual field reader receives neural scores. It does not simulate Brownian motion or claim the scores obey this law.
+
+Let $T$ contain the locations already read. Fix a subset $S$ of the remaining ones to observe without further decisions. Let $R_S$ be the larger of the best $p_i$ in $T$ and the best $\rho p_i$ outside $T\cup S$. Empty maxima are zero. Conditional on the bin outcomes, unnormalized posterior masses are $p_i L_i$ for $i\in S$, and $p_i$ otherwise. The normalizer is exactly the joint density of the observations relative to the product null law. It cancels when taking the expectation of the largest conditional reward. The optimal expected reward, before paying for the new observations, is therefore
+
+$$
+ V(S)=E_0\max\{R_S,\max_{i\in S}p_i L_i\}.
+$$
+
+In this expression alone the $L_i$ are independent under the product null law. This identity allows a decision based on an entire field of possible observations without enumerating the latent truth or making any actual call. More observations never decrease the expected reward. The new action may ignore information, and identifying an additional read location earns at least the previous credit. More costly observations can still reduce net reward.
+
+## 843. When the best batch is a prefix
+
+Assume common $\rho$, the same experiment for every new location and equal prices. Let $G(x,y)=E_0\max(xL,y)$, for $x,y\ge0$. This function is coordinatewise nondecreasing and convex. It is also symmetric. Indeed tilting by $L$ gives $G(x,y)=E_1\max(x,y/L)$ and reflection gives $G(y,x)$. These statements hold for a continuous observation and for symmetric bins. The experiment must have the reflection property. An arbitrary positive random multiplier of mean one need not have it.
+
+Consider an unread pair with masses $x\ge y$ when just one is to be measured. Hold all other outcomes fixed, with best remaining value $b$. Measuring the larger gives $G(x,\max(b,\rho y))$, measuring the smaller $G(y,\max(b,\rho x))$. If $b\ge\rho x$, monotonicity suffices. For $b<\rho x$ it is enough to prove
+
+$$
+ G(x,\rho y)\ \ge\ G(y,\rho x).
+$$
+
+The first pair has largest component $x$ and sum $x+\rho y\ge y+\rho x$. For an elementary proof, the coordinates of $(y,\rho x)$ are at most $x$. Raise them, without passing $x$, until their sum is $x+\rho y$. This is feasible because $x+\rho y\le2x$. The resulting pair lies on the segment from $(x,\rho y)$ to $(\rho y,x)$. Monotonicity, convexity and symmetry give the inequality. The other outcomes are independent of these two under the null. Integrate and repeat the exchange to prove that a batch of any fixed size can be chosen in descending order of the current unread masses. Stable original order resolves equal masses.
+
+The best single batch with price $\lambda$ per read maximizes $V(S_k)-k\lambda$ over prefixes including the empty one. We use the shortest maximizer. This is optimal for the stated static problem. Recomputing a best batch after every reply is a policy for a different sequential problem and need not be optimal there. When costs vary by region, an expensive leading location can lose even to a weaker, cheaper one. Results at real token lengths must be measured independently.
+
+## 844. Integrating a finite field of future scores
+
+Write $b_k=R_{S_k}$ and $F_i$ for the null distribution function of $p_i L_i$. Integrating the probability that a nonnegative random variable exceeds a level gives
+
+$$
+ V(S_k)=b_k+\int_{b_k}^\infty \left(1-\prod_{i=1}^{k}F_i(t)\right)\,dt.
+$$
+
+The integrand is a decreasing step function for a discrete experiment. There is also a direct event sum. For each of $n$ locations and $m$ bins, form an event with value $s=p_i L_B$ and probability $q=P_0(B)$. Process the $nm$ events in descending value with a fixed order on ties. Maintain $h_j$, the probability that location $j$ has produced no event earlier in the order. Initially all equal one. This event is the first among a prefix of $k\ge i$ exactly when its bin is drawn and every other location in the prefix has no earlier event. Add
+
+$$
+ (s-b_k)_+\,q\prod_{j\le k,\,j\ne i} h_j
+$$
+
+to the accumulator initialized at $b_k$. Then decrease $h_i$ by $q$. Distinct bins for the same location are mutually exclusive. In the implementation a stored cumulative probability replaces subtraction, and prefix products excluding $i$ avoid division by zero. Every realized maximum has a unique first event, including ties. Summing recovers the integral. The cost for all prefix lengths is $O(nm\log(nm)+n^2m)$ with $O(nm+n)$ storage. Direct enumeration can require $m^n$ joint outcomes.
+
+For a single continuous observation with $x,b>0$, split the integral at $z=\log(b/x)/\eta$. The exact value is
+
+$$
+ G(x,b)=x\Phi\!\left(\tfrac{\eta}{2}+\tfrac{\log(x/b)}{\eta}\right)
+       +b\Phi\!\left(\tfrac{\eta}{2}-\tfrac{\log(x/b)}{\eta}\right).
+$$
+
+The derivative with respect to $\eta$ is $x\phi(\eta/2+\log(x/b)/\eta)$. To see this, the two normal densities in the chain rule, multiplied by $x$ and $b$, agree. Thus the terms involving $\log(x/b)/\eta^2$ cancel. Greater assumed separation increases the expected gain, but changing an assumption does not improve the actual reader.
+
+## 845. A bound for deciding at lower resolution
+
+Suppose a partition is refined without changing the observation law. Under the null the coarse likelihood ratio is the conditional mean of the finer one. For every fixed batch the maximum of the linear payoffs is convex. Conditional Jensen gives $V_{\rm coarse}\le V_{\rm fine}\le V_{\rm continuous}$. The optimized net reward has the same ordering since each batch pays the same at every resolution. The identity of the best batch and the number of real answers it recovers have no such ordering guarantee.
+
+A uniform bound can be much smaller than the sum of the reconstruction errors of the bins. Fix every rival and divide the winning threshold by the positive mass of the location being refined. Write this ratio as $c$. The incremental reward per unit mass is a difference of expected positive parts,
+
+$$
+ E_0[(L-c)_+] - E_0[(L_B-c)_+].
+$$
+
+Only the bin whose range of likelihood ratios straddles $c$ can have a nonzero contribution. In that bin the difference is nondecreasing up to $c=L_B$, because before that point it equals the integral of $(c-L)_+$ in the bin. From $L_B$ onward it equals the integral of $(L-c)_+$ and is nonincreasing. The worst loss is therefore
+
+$$
+ \epsilon=\max_B\left\{P_1(B\cap\{Z>\log(L_B)/\eta\})
+        - L_B P_0(B\cap\{Z>\log(L_B)/\eta\})\right\}.
+$$
+
+This uses just the two Gaussian tail probabilities inside each bin. Refining one coordinate at a time and conditioning on the others gives
+
+$$
+ 0\le V_{\rm fine}(S)-V_{\rm coarse}(S)
+       \le\epsilon\sum_{i\in S}p_i.
+$$
+
+A zero mass contributes zero. The bound also holds when one bin is the whole real line. For the dyadic standard-normal quantiles, $\epsilon$ tends to zero since it is at most the largest alternative bin probability. The alternative distribution function in standard-normal probability coordinates is continuous on the compact unit interval when extended by its endpoint limits, hence uniformly continuous.
+
+Price every lower and upper value by subtracting the same prefix cost. If the best lower value exceeds all rival upper values, the decision is identical at every finer nested resolution, including continuous observation. Apply this at each decision starting from the same history. Exact agreement of the chosen actions and actual replies gives equality of the next history by induction. A forced decision at a finite cap is guaranteed only relative to the reference at that cap. Floating-point comparisons use a buffer and empirical checks. The proof does not provide an implementation-specific rounding bound.
+
+## 846. What is the value of assigning a given budget to this question?
+
+Fix one book with $n>1$ questions and a multiset of observed purchase counts $k_1,\ldots,k_n$. For question $i$, let $A_{ij}$ be the success count if given budget $k_j$, and $B_{ij}$ the tokens it would spend. These matrices come from evaluated prefixes of the *same* order. They are defined even when no causal policy predicts the redistributed counts. Repeated counts are separate columns. For a uniform permutation $\pi$, write $S_A=\sum_i A_{i,\pi(i)}$. Its expectation is the sum of all matrix entries divided by $n$.
+
+Let $\tilde A$ subtract each row and column mean and add back the grand mean. Define $\tilde B$ similarly. Each resulting row and column sums to zero, and $S_{\tilde A}=S_A-E S_A$. In the product of the two centered sums, terms from the same row have expectation $\sum_{ij}\tilde A_{ij}\tilde B_{ij}/n$ in total. For two distinct rows, the assigned columns form a uniform ordered pair of distinct indices. The zero row sums allow replacing the sum over distinct columns by minus the sum over equal columns. The zero column sums similarly eliminate the sum over distinct rows, yielding a second sign change. Adding both contributions gives
+
+$$
+ \operatorname{Cov}(S_A,S_B)=\frac{1}{n-1}\sum_{ij}\tilde A_{ij}\tilde B_{ij}.
+$$
+
+Apply this within each book and add the moments for independent permutations across books. Taking $B=A$ gives the variance. The same number of paid locations is used for every permutation. Their token lengths need not be the same. A positive gain over this control measures the association between where a policy spends and where its own prefix is valuable. It cannot certify improvement over the best fixed mix at the same actual token cost.
+
+## 847. Which word can move an attention answer?
+
+For one fixed head and query, let $s_i$ be a visible logit, $v_i$ its value, $p_i=\exp(s_i)/\sum_j\exp(s_j)$ and $o=\sum_i p_i v_i$. The article contributes to both sums. Consider the field obtained by attenuating selected visible sources. Put $s_i(t)=s_i-t b_i$, including $b_i=0$ for the protected prefix and all unmodified sources. Then
+
+$$
+ \dot p_i=p_i(\bar b-b_i),\quad \bar b=\sum_jp_j b_j,
+ \qquad \dot o=\sum_i b_i p_i(o-v_i).
+$$
+
+Differentiate the normalized weights. The derivatives sum to zero. The first equation therefore preserves probability, with positivity for finite times given by the explicit solution. These equations also follow by taking two derivatives of the scalar potential $\log\sum_i\exp(s_i-tb_i+u^\top v_i)$, first in $u$ at zero and then in $t$. There is no need to render a two-dimensional array of arrows. The response is a field in the dimension of the values. With multiple heads and layers we stack selected observations, without assuming that a linear combination of them is itself an actual network state.
+
+Let $B$ be the set to remove and $b_i=1$ there and zero elsewhere. Write $a=\sum_{i\in B}p_i$ and $D_B=\sum_{i\in B}p_i(o-v_i)$. A protected visible key ensures $a<1$. Subtract the original output after solving the field above. This gives
+
+$$
+ o(t)-o=\frac{1-e^{-t}}{1-a(1-e^{-t})}D_B,\qquad
+ o(\infty)-o=\frac{D_B}{1-a}.
+$$
+
+Thus local direction is exact along this intervention only for this fixed set at a fixed query with unchanged keys and values. The finite cost can be amplified by a small remaining mass. For a queried value equal to $o$ the derivative with respect to its own weight vanishes even at high attention. If the entire suffix is removed and the prefix has tiny weight, the denominator can overwhelm a small initial derivative. Recomputing queries in the next block introduces another source of change.
+
+## 848. What a squared derivative can optimize
+
+Let $g_{ui}=p_{ui}(o_u-v_{ui})$ for each of the observed block, head and query triples $u$, extending by zero outside its visibility mask. Consider a random log-mass error $b_i$ at each unprotected position, shared across the triples. Suppose those errors have zero mean, variance one and are uncorrelated between different positions. Using §847,
+
+$$
+ E\sum_u \left\|\dot o_u\right\|^2
+  =\sum_{i\ {\rm unprotected}}\ \sum_u\|g_{ui}\|^2 .
+$$
+
+Indeed every cross-term contains $E b_i b_j=0$ when $i\ne j$. With a fixed budget and a mandatory last position, exchanging a protected low-score position with any higher unprotected position can only improve this objective. Hence the optimal additional positions in this model are those with the largest squared derivative sums. Unequal variances require the corresponding multipliers. With correlated errors the same exchange argument fails.
+
+A stronger universal interpretation is false. Three sources of equal logit with scalar values $-1,0,1$ have output zero. Protecting only the middle source preserves that output on complete deletion of the others. Both extreme sources have larger individual derivative scores. If a separate mandatory source is needed, add another source of value zero with the same logit and protect it in every case. The conclusion persists. The observed energy solves the infinitesimal random problem and the finite deletion experiment can still favor a different subset.
+
+## 849. What a stopped token contributes in the next layer
+
+Fix a causal decoder whose non-attention operations act separately at each position. Suppose every request position has its exact hidden state after block $d$. Choose any ordered nonempty subset of positions to update. At block $d+1$, compute queries only at these positions and compute keys and values at **all** positions, using the original normalizations, rotary coordinates, weights and visibility masks. Every active query sees exactly its previous key-value list. Its output and subsequent residual and feed-forward update therefore coincide with the complete calculation in real arithmetic. This does not depend on how the subset was selected. In contrast, the rule that immediately omits inactive positions already incurs the finite change of §847 at this block.
+
+At block $d+2$ the frozen states at inactive positions are missing a complete update. Fix an active query that is still exact and write $\delta s_i,\delta v_i$ for the errors of the scores and values at inactive positions. Interpolate linearly between the complete and stale keys and values, with the query held fixed. Along this path let $A(t)$ be the attention mass on stale sources, $L=\max_i|\delta s_i|$, $E=\max_i\|\delta v_i\|$, and let $D$ bound the diameter of all visible values along the path. Since $\|v_i-o\|\le D$ by convexity, differentiation as in §847 and the triangle inequality give
+
+$$
+ \|o_{\rm stale}-o_{\rm exact}\|\le (E+LD)\int_0^1 A(t)\,dt .
+$$
+
+In fact $A(t)\le A(0)e^{tL}/(1-A(0)+A(0)e^{tL})$. Bound the numerator of stale mass by its maximal growth and leave all other weights unchanged. For $L>0$ the integral is at most $\log(1-A(0)+A(0)e^L)/L$ and for $L=0$ it equals $A(0)$. This identifies why a low-attention location can remain safe for one further layer only when its score drift is also limited. Neither this calculation nor an unchanged winning letter in a sample provides an unconditional error guarantee for later queries.
+
+## 850. The cost of returning to a few positions
+
+Take a group of $g$ fresh questions with $n$ total suffix tokens and an article of $p$ tokens. Retain $m$ active positions in total after block $d$, finishing at $D=28$. Put $k=m$ when omitting other positions and $k=n$ when continuing their key and value projections. Let $B$ be the number of dense multiply-accumulates per fully updated position, $K$ the key and value projections alone, and $P$ the cost per attention pair for the score and value products over all heads. The main products in the rectangular implementation cost
+
+$$
+ B(dn+(D-d)m) + (D-d)(k-m)K
+ +P\{dn(p+n)+(D-d)m(p+k)\}.
+$$
+
+The first term includes projections for active positions. The second charges only the extra projections. The last includes the rectangle covering masked neighboring questions even though they have no semantic effect. It describes the dense work allowance. An optimized causal or tiled kernel need not execute every masked product.
+
+For $c$ tapped layers, eight probe positions per question, $H$ query heads and head width $w$, add $8cgHw(p+n)$ for recomputing the probe logits. The differential version also forms the average value and the cross-products with the suffix, at $8cgHw(p+2n)$ additional products. Norms use pointwise squares and reductions. Add the paid terminal projections and readout multiplications. Softmax, normalization, movement, sorting, decision logic, allocations and quantization costs do not appear in these counts. Measure time separately. When $d\ge D/2$, the shared dense part alone costs at least half the dense block work of the complete fixed voter. The extra projections and attention on retained positions leave strictly less room for a twofold gain in these components. Elapsed time can depart from this ratio.
+
+## 851. Integrate over possible winning scores
+
+Consider the single useful region model in §842. Independent under the null, let $X_i=p_i L_i$ denote the prior probability of candidate $i$ times its prospective likelihood ratio. The outside option for buying the first $k$ is $b_k=\max(a,\rho p_{k+1})$, where $a$ is the greatest paid probability and $\rho$ the unread credit. Write $S_i(t)=P_0(X_i>t)$, $C_i(t)=E_0[(X_i-t)_+]$. For every $k$,
+
+$$
+ J_k = E_0 \max(b_k,X_1,\ldots,X_k)
+     = b_k+\int_{b_k}^\infty \left[1-\prod_{i=1}^k(1-S_i(t))\right]dt .
+$$
+
+Indeed the excess above $b_k$ is the integral of the indicator of at least one exceedance. Exchange the nonnegative integral and expectation. Independence gives the product. For an empty prefix the product equals one. The net objective is $J_k-\lambda k$. A **single threshold axis** now serves the entire batch. $C_i(l)-C_i(u)$ gives the exact integral of $S_i$ on any interval $[l,u]$. Neither the distribution of every maximum nor a list of possible response sequences needs to be stored.
+
+For a histogram with sorted likelihoods, one binary search identifies all atoms strictly above $t$. If their probability under the null is $q$ and under the useful-region hypothesis is $q'$, then $S_i(t)=q$ and $C_i(t)=p_i q'-tq$. Precompute the two cumulative arrays once per law. For the unbinned normal model, $L=\exp(\eta Z)$ with $Z$ of mean $-\eta/2$ and variance one under the null. The alternative mean is $\eta/2$. For positive $p_i$ and $t$, set $z=\log(t/p_i)/\eta$. The same formulas hold with $q=\Phi(-z-\eta/2)$ and $q'=\Phi(-z+\eta/2)$. Use $S_i(0)=1,C_i(0)=p_i$ for a positive prior and zero throughout for an impossible region.
+
+## 852. Tight integration bounds from two endpoints and an area
+
+On one interval of length $d$, translate the variable to $t\in[0,d]$. Let $w_i\ge S_i(t)\ge v_i$ be the left and right endpoint bounds, and $c_i$ the integral of this decreasing curve. For the right endpoint, a jump to a smaller value is harmless. Define $H(s)=1-\prod_i(1-s_i)$. A sharp upper bound using these summaries is
+
+$$
+ \int_0^d H(S(t))\,dt \le d\left[1-\prod_i(1-c_i/d)\right].
+$$
+
+For two increasing functions the covariance under uniform measure is nonnegative. It equals half the expected product of their differences at two independent points. The factors $1-S_i(t)$ are increasing and nonnegative. So is every product of a subset. Induction gives the product inequality and hence the upper bound. Constant interior survival curves attain this bound subject to the given endpoint inequalities.
+
+For the other direction, a sharp lower bound is the integral of $H$ after replacing each survival by
+
+$$
+ S_i^*(t)=v_i+(w_i-v_i)\mathbf{1}_{t<\tau_i},
+ \qquad \tau_i=(c_i-dv_i)/(w_i-v_i).
+$$
+
+A zero denominator means a constant. To prove this result, fix all curves except $i$. The variable part of the integrand is $S_i(t)B_i(t)$ with $B_i=\prod_{j\ne i}(1-S_j)$ increasing. The difference $S_i-S_i^*$ is nonpositive to the left of $\tau_i$ and nonnegative to the right, with integral zero. Thus $\int(S_i-S_i^*)B_i=\int(S_i-S_i^*)(B_i-B_i(\tau_i))\ge0$. Replace the curves in any order. Each replacement preserves monotonicity and the endpoint and integral constraints. The final curves attain the lower bound. If a prescribed endpoint value rules out an immediate jump, use a limiting interval of arbitrarily small measure there. Sharpness concerns this class of summaries. A known distribution can impose extra constraints.
+
+The proof also works on the unbounded tail. Integrable survival forces $v_i=0$. Use $\tau_i=c_i/w_i$ for positive $w_i$, zero if both vanish. The finite upper bound is replaced by $\sum_i c_i$ from the union bound. There is no need to truncate at a guessed largest likely response. With one candidate the lower and upper integrals both equal $c_i$.
+
+## 853. Efficient evaluation of the lower integral
+
+Order the indices within a prefix so that $\tau_1\ge\cdots\ge\tau_k$. First set the survival values to $v_i$, then add the high parts one by one. When adding the high part of $i$, every preceding high part is present throughout the affected interval. The later parts are all at baseline. This gives
+
+$$
+ d H(v)+\sum_i(c_i-dv_i)
+     \prod_{j<i}(1-w_j)\prod_{j>i}(1-v_j).
+$$
+
+On an infinite interval omit $dH(v)$ and each $dv_i$. The forward and backward products evaluate this sum in linear time after ordering, without division by a probability that might vanish. Include all distinct $b_k$ for nonempty prefixes as initial boundaries. Each prefix therefore needs only whole intervals. Reuse an endpoint evaluation after a split and charge the newly computed endpoint. Ordering a new interval and evaluating all prefixes can be done in $O(n^2)$ elementary operations for $n$ pending candidates, in addition to $n$ marginal queries. These take $O(\log m)$ each after setup for a finite law with $m$ bins, or a constant number of normal tail calculations in the continuous model. Accounting for the search over intervals is separate.
+
+Refinement cannot worsen either bound in real arithmetic. Each refined set of constraints implies the earlier interval constraint by addition. The bounds in §852 are extremal over the original set, and the refined endpoint inequalities ensure the piecewise monotone minimizing or maximizing curves can be joined in order. Thus the new sum is at least as large on the lower side and at most as large on the upper side. Intervals with constant survival for all but one candidate are already exact.
+
+## 854. Certifying a complete batch decision
+
+For each prefix subtract the same price from both bounds on its expected reward. Choose the largest lower value and compare it with the largest upper value of a different prefix. Strict separation proves the exact optimum including the count, independently of any refinements that might have been performed elsewhere. Otherwise split a panel contributing the greatest combined bound width to the two competing prefixes. This priority is a heuristic. The correctness proof uses separation alone. Stopping at a computational cap without separation requires an explicit fallback. For a finite law an exact merge of sorted atom lists is sufficient. The running probability that other candidates remain below the event is the product of their remaining CDFs, with a consistent priority to break ties. Once no remaining atom exceeds the smallest outside option, no excess remains to integrate.
+
+The continuous fallback to a finite law is a reported approximation. Even if every finite choice is recovered, this does not prove that the continuous optimum is the same. In the numerical implementation the guard on separation is larger than the tie tolerance. The mathematical guarantee assumes exact probabilities and arithmetic. Comparisons with the complete finite solver, quadrature and the direct one-observation formula check numerical behavior separately. A certified choice under this model provides no guarantee about whether its hypothetical distributions describe the actual reader. Verifying a budget is a different task from verifying a quotation.
+
+## 855. What diffuses between two requests?
+
+The [learning study](LARCH-VIEWS.md) uses the heat equation on a space of observed histories. A coordinate consists of initial scores and summaries of all replies acquired so far. The score for the next unread location is public. Its revised score is private until purchased. Let $x_i\in\mathbb R^d$ denote the coordinates at one particular decision depth on one training question. Let $a_i$ be a vector of responses, including signed changes in the number of views containing a complete reference phrase. With fixed positive masses $b_i$, define
+
+$$
+G_t(x)=(4\pi t)^{-d/2}\exp(-\|x\|^2/(4t)),\quad
+\rho_t(x)=\sum_i b_i G_t(x-x_i),\quad
+S_t(x)=\sum_i b_i a_i G_t(x-x_i),\quad f_t=S_t/\rho_t .
+$$
+
+Both sums solve the heat equation coordinatewise for $t>0$. Their initial measures record the weighted examples and their responses. Differentiating $S_t=\rho_t f_t$ and using $\partial_t\rho_t=\Delta \rho_t$ gives
+
+$$
+\partial_t f_t=\Delta f_t + 2\nabla \log\rho_t\cdot\nabla f_t.
+$$
+
+This is an advection and diffusion equation, with a gradient in the drift. Its solution at a request is a convex combination of training responses. The code evaluates the solution directly at $t=d\sigma^2/2$, using standardized, clipped coordinates. There is no need to draw a mesh in $d$ dimensions. With fixed masses, $t$ approaching zero selects the nearest training locations with relative weights proportional to their masses. Large $t$ gives the weighted global mean. These are limits of prediction, not statements about the words of the book.
+
+The balanced experiment recalculates $b$ separately at each tested width. Thus the four endpoints are **different initial measures**. They need not be samples of one heat equation with fixed initial data. The question also enters different spaces as its prefix grows. Neither kind of refinement warrants a monotonicity claim about the meaning of the excerpts.
+
+## 856. Keeping an extra read from changing the training population
+
+Let $K$ be the symmetric Gaussian matrix at the training centers with diagonal one. Use $P_{ij}=K_{ij}b_j/\sum_\ell K_{i\ell}b_\ell$. This has unit row sums. It need not preserve equal mass on the training points. For a function $a$, the change in mean under $P$ is
+
+$$
+\overline{Pa}-\overline a=\frac1n\sum_j \left(\sum_iP_{ij}-1\right)a_j.
+$$
+
+The supremum of its magnitude over $a\in[L,U]^n$ is $(U-L)\|P^\top {\bf1}-{\bf1}\|_1/(2n)$, since the signed coefficients sum to zero. Assigning the two endpoints by sign attains the bound. A constant signal survives any row normalization. A signed signal can drift even when its true mean is zero.
+
+To keep the mass, solve for $b_i(Kb)_i=1$. The row-normalized matrix on the training points then equals $\operatorname{diag}(b)K\operatorname{diag}(b)$, which is symmetric with both row and column sums one. To see existence and uniqueness, minimize
+
+$$
+F(y)=\tfrac12\sum_{ij} K_{ij}\exp(y_i+y_j)-\sum_i y_i .
+$$
+
+The positive diagonal terms alone give a coercive lower bound and strict convexity. Every other exponential is convex. The unique minimum has $b_i=\exp(y_i)$ and the required gradient equations. We use simultaneous rescaling $b_i\gets b_i/\sqrt{b_i(Kb)_i}$ with a residual check and fail on nonconvergence. This argument proves uniqueness of the target. It does not depend on unconditional convergence of an iterative algorithm. The uniform kernel has $b_i=1/\sqrt n$. The normalized weights are exactly $1/n$.
+
+Doubly stochastic normalization is established work. See [Marshall and Coifman](https://arxiv.org/abs/1711.06711), [Cheng and Landa](https://arxiv.org/abs/2206.11386) and [Sinkhorn Normalization of Diffusion Kernels](https://proceedings.mlr.press/v306/kessler26a.html). Our use concerns finite changes of reward in a reader. No manifold sampling assumption is needed for this identity.
+
+## 857. What value is conserved over repeated decisions?
+
+Write $y_k$ for the column of observed rewards after $k$ purchases and $d_k=y_{k+1}-y_k$. Let $P_k$ be the transition at depth $k$ on the same $n$ training identities. For forced completion to depth $m$, the predicted changes satisfy $u_m=0$ and $u_k=P_k(d_k+u_{k+1})$. When each $P_k$ has unit column sums,
+
+$$
+\overline{u_k}=\overline{d_k}+\overline{u_{k+1}}=\overline{y_m}-\overline{y_k}.
+$$
+
+With imperfect column sums the error is the sum of the signed errors in §856 applied at each depth to $d_j+u_{j+1}$. This calculation tests whether the forecast creates improvement solely by visiting a different population when **all** observations are bought. The guarantee does not apply to a subset selected by a stopping rule, to individual queries, or to an unfamiliar collection of books.
+
+With a price $p$ and a choice to stop, set $V_m=0$ and
+
+$$
+V_k(p)=[P_k(d_k+V_{k+1}(p))-p]_+.
+$$
+
+At an unseen history, the first row is the normalized kernel from that history to the training records. The next state is the corresponding training record after its next purchase. Backward substitution proves the optimality of the rule in this finite decision model. Nonnegative matrix entries and the positive part preserve monotonic decrease and convexity in price. For each fixed realized sequence of paid scores, continuing at one price therefore implies continuing at every lower price, modulo the explicit tolerance. On the uniform kernel all queries share a decision at each step. The optimal number from the start is the shortest maximizer of the mean reward after a fixed prefix, less its price. This provides a control that can be delivered in one batch.
+
+The positive part breaks the preceding conservation identity. A path in the decision model can change training identity every round. A sequence of gains from different questions may be impossible for any single question. For example, take two records with rewards $(0,3,3)$ and $(0,0,3)$. A transition that first selects the first record and then selects the second pays six at zero price, although the maximum physical improvement is three. Even symmetric, doubly stochastic matrices can assign positive probability to that path. Balancing the mean does not make the entire history consistent. If a sequence of fitted continuation operators has uniform one-step value errors $\epsilon_k$ on the actual histories for the true future value, the backward error in the value is at most $\sum_k\epsilon_k$ by nonexpansion of averaging and the positive part. A large empirical drift identifies a problem, while a small drift cannot upper-bound these errors.
