@@ -87,9 +87,21 @@ SECTIONS = (
     ("book_precision", "code levels latency end_to_end new_price"),
     ("book_smaller", "training smaller_cost repeated_fit delivery"),
     ("book_planner", "model allocate comparisons resolution integral timing diffusion learned"),
+    ("article_budget", "effect freeze finalists transfer difference reuse"),
+    ("book_delivery", "readers price threshold resolution remaining"),
+    ("zoom_paths", "path design accuracy intervals deep replay"),
+    ("context_effect", "context retain distance prices limits"),
+    ("predict_context", "forecast copies allocate answers isolate"),
+    ("passage_queue", "prepare charges complete choice"),
+    ("word_law", "apple equation precision support utility"),
+    ("score_words", "peak rival records time"),
+    ("send_context", "context trade expense risk"),
+    ("last_message", "start effect selector training"),
+    ("widths", "sorting sizes packing proof"),
+    ("width_clock", "trial budget changed"),
     (
         "endmatter",
-        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide cost_guide context_guide planning_guide catalog",
+        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide cost_guide context_guide planning_guide field_guide reply_guide budget_guide catalog",
     ),
 )
 

@@ -108,7 +108,7 @@ def progress(b):
     y = group(b, y + 15, "03", "Adaptive computation", "THE SAME 60 BOOKS")
     y = b.par(
         y,
-        "Encoding each passage once cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds, with 11 fewer hits. In a later trial on prepared books, the reader deciding twice found 2,713 quotations in 18.70 seconds. Three fixed reads gave 2,684 in 20.33 seconds. The adaptive gain was 1.09×.",
+        "Encoding each passage once cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds, with 11 fewer hits. In a later trial on prepared books, the planner found 2,701 quotations in 16.54 seconds. Three fixed reads gave 2,684 in 20.29 seconds. The adaptive gain was 1.23×.",
         pt=10.05,
         leading=14.85,
     )

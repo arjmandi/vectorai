@@ -13316,3 +13316,929 @@ $$
 At an unseen history, the first row is the normalized kernel from that history to the training records. The next state is the corresponding training record after its next purchase. Backward substitution proves the optimality of the rule in this finite decision model. Nonnegative matrix entries and the positive part preserve monotonic decrease and convexity in price. For each fixed realized sequence of paid scores, continuing at one price therefore implies continuing at every lower price, modulo the explicit tolerance. On the uniform kernel all queries share a decision at each step. The optimal number from the start is the shortest maximizer of the mean reward after a fixed prefix, less its price. This provides a control that can be delivered in one batch.
 
 The positive part breaks the preceding conservation identity. A path in the decision model can change training identity every round. A sequence of gains from different questions may be impossible for any single question. For example, take two records with rewards $(0,3,3)$ and $(0,0,3)$. A transition that first selects the first record and then selects the second pays six at zero price, although the maximum physical improvement is three. Even symmetric, doubly stochastic matrices can assign positive probability to that path. Balancing the mean does not make the entire history consistent. If a sequence of fitted continuation operators has uniform one-step value errors $\epsilon_k$ on the actual histories for the true future value, the backward error in the value is at most $\sum_k\epsilon_k$ by nonexpansion of averaging and the positive part. A large empirical drift identifies a problem, while a small drift cannot upper-bound these errors.
+
+## 858. An error that cannot change a choice of excerpts
+
+A path visits one vertex at each of $m\ge2$ levels. The only restrictions are the links between consecutive levels. Remove any vertex or edge on no complete path. Write $\mathcal Z$ for the concatenated indicator vectors of all legal paths. A score $s$ adds along the path. Conditional on the manuscript let $P$ assign positive mass to every such path, independently of any remaining reference uncertainty. Its mean is $p$ and its covariance is $C$.
+
+Define $F(u)=\log \sum_z P(z)\exp(z^\top u)$. Differentiation gives the marginal probabilities under the tilted law and Hessian equal to their indicator covariance. The loss of forecast $s$ against reference scores $y$ is
+
+$$
+L(s,y)=\tfrac12(s-y)^\top C(s-y)
+=\tfrac14 E_{z,w\ \mathrm{iid}\sim P}\left[\big((z-w)^\top(s-y)\big)^2\right],
+$$
+
+where the two paths are independent draws. The gradient is $C(s-y)$, the directional derivative of $\nabla F$ at zero along $s-y$. Equivalently, if $v=z^\top(s-y)$ then coordinate $i$ has gradient $p_i(E[v\mid z_i=1]-E[v])$. Uniform addition at one level is invisible. The identity also removes any error cancelling between linked levels on every path. An independent sum of level variances keeps the same diagonal blocks of $C$ and discards these cancellations. For three levels $C\preceq3\,\mathrm{diag}(p)$ by Cauchy–Schwarz on the three selected terms and the inequality between variance and second moment.
+
+For $\mu=E[y\mid\text{manuscript}]$, the excess conditional loss over $s=\mu$ equals $\frac12(s-\mu)^\top C(s-\mu)$. Its null space consists precisely of the perturbations with a constant total on $\mathcal Z$. All population minimizers therefore have the same ordering as $\mu$, including ties. This conclusion requires that the inputs determine $P$ and that the conditional mean is available to the predictor class. Fitting a finite ensemble to partial descriptors need not attain it.
+
+Let $M=E[zz^\top]$ on the span of $\mathcal Z$, $d$ its rank and $\ell(z)=z^\top M^+ z$. Working on the span is equivalent to choosing any fixed independent columns of the path design matrix, since leverage is invariant under invertible column transformations. The constant function is present. Evaluation of a centered path score is a linear functional with squared norm $\ell(z)-1$ under the mean square norm of the score. To see this, project its evaluation vector in an orthonormal function basis onto the complement of the unit constant. If $\hat z$ maximizes $z^\top s$ and $z^*$ maximizes $z^\top y$, then
+
+$$
+0\le(z^*-\hat z)^\top y
+\le \left(\sqrt{\ell(z^*)-1}+\sqrt{\ell(\hat z)-1}\right)\sqrt{2L(s,y)}.
+$$
+
+Indeed the predicted difference is nonpositive and the centering constant cancels. An analogous bound holds for decision regret with $\mu$ and excess risk. For a single legal path the right hand side is zero. Large leverage makes a small average error a weak guarantee. All these conclusions concern the chosen score on the proposed menu. The accuracy or meaning of the underlying references is a distinct question.
+
+## 859. A maximum determinant completion that is a distribution over legal paths
+
+Write $J_t(i,j)$ for the joint probability of consecutive vertices $X_t=i,X_{t+1}=j$, with consistent single-level marginals $p_t$. Their Markov completion starts at $p_1$ and moves from $i$ to $j$ with probability $J_t(i,j)/p_t(i)$. It is a legal law with exactly the specified pairs. We claim its information determinant on the identifiable space is **at least** that of any path distribution with those same pairs.
+
+Consider the linear space of additive path scores. Start with functions of $X_1$. For each next level append functions of the form
+
+$$
+h(X_{t+1})-E[h(X_{t+1})\mid X_t].
+$$
+
+Their definition uses only $J_t$. They span the required space by moving each subtracted term into the previous level. In the Markov completion each increment is orthogonal to every function of the past. Choose a basis in each increment space. Together with the first level these form a basis, because the Markov law has full support when each active edge is positive. Each diagonal Gram block is the same under any law with those pairs. The determinant of the full Gram matrix cannot exceed the product of the diagonal block determinants by successive Schur complements. The Markov completion achieves that product. For laws missing some edges one can first mix with a positive law and take the limit, ignoring transitions out of zero-probability vertices. Thus a determinant maximizer may always be chosen Markov. This statement can fail for a menu with restrictions beyond consecutive pairs. A history needed to enforce a restriction must be represented in the state.
+
+For pair $t$ form the bipartite graph with edge conductances $J_t$. Let $r_t$ be its number of vertices minus its number of connected components. Both endpoint indicator families, with opposite signs, give precisely the edge incidence matrix. The kernel consists of constants on components, so the pair space has dimension $r_t$. The space conditioned on $X_t$ has dimension $n_t$, the number of active vertices at that level. Appending the increment contributes $r_t-n_t$. The total rank therefore equals
+
+$$
+d=\sum_{t=1}^{m-1} r_t-\sum_{t=2}^{m-1} n_t .
+$$
+
+## 860. Computing complete-path leverage from adjacent electrical resistances
+
+Let $R_t(i,j)$ be the effective resistance between the endpoints of the indicated edge. It is the squared evaluation norm of the pair score, since the Gram matrix of the signed indicators is the weighted graph Laplacian and the evaluation vector is the incidence vector of that edge. One can ground one vertex per component before solving. Grounding also removes any isolated vertex. Evaluation in the source-level subspace has squared norm $1/p_t(i)$. Orthogonality in §859 gives the increment leverage by subtraction. Adding all the increments to the first level cancels the first reciprocal. It follows that
+
+$$
+\ell(x_1,\ldots,x_m)=
+\sum_{t=1}^{m-1}R_t(x_t,x_{t+1})-
+\sum_{t=2}^{m-1}\frac{1}{p_t(x_t)}.
+$$
+
+The formula uses **resistance**, without an extra edge-probability multiplier. The average of the result is $d$ by taking a trace. A maximum can be found by a longest-path calculation on consecutive levels. If $B_t$ is the grounded weighted Laplacian, then, up to a constant independent of the positive probabilities,
+
+$$
+\log\det M=\sum_{t=1}^{m-1}\log\det B_t-
+\sum_{t=2}^{m-1}\sum_i\log p_t(i) .
+$$
+
+For the determinant formula choose the same independent child indicators for every positive law by omitting one child per connected component. Indeed a function of the child also expressible as a function of the parent is constant on each component. The subtraction defining the increments is a triangular change of basis with unit determinant, both within the pair and in the full path space. The change to grounded indicators is fixed. Dividing the pair determinant by the parent determinant gives its increment determinant up to that fixed multiplier. Products telescope as claimed. This proves a formula for **differences** in the computed log determinants without a choice of gauge across different graphs.
+
+Dense local solves require $O(\sum_t (n_t+n_{t+1})^3)$ arithmetic per iteration. The implementation uses rectangular tables of adjacent probabilities, plus local square workspaces. For bounded width the storage and the arithmetic per iteration are linear in the number of levels. The number of paths can grow exponentially. These bounds do not include making the candidate menus or measuring their textual quality.
+
+## 861. A differential equation on the distribution of readings
+
+Write $J(P)=\log\det M(P)$ on a fixed independent basis. The derivative of $J$ in direction $Q-P$ is $E_Q[\ell_P]-d$. This follows by differentiating the determinant. Concavity gives the usual optimal-design test. The optimum is attained precisely when maximum leverage equals $d$ because arbitrary point masses are allowed. The arithmetic-geometric mean inequality applied to the eigenvalues of $M(P)^{-1/2}M(Q)M(P)^{-1/2}$ gives
+
+$$
+\left(\frac{\det M(P)}{\det M(Q)}\right)^{1/d}
+\ge\frac{d}{\max_z\ell_P(z)}
+$$
+
+for any nonsingular competitor $Q$. This is a lower bound on D-efficiency, including against a law with no Markov restriction.
+
+Consider the equation
+
+$$
+\dot P(z)=P(z)\big(\ell_P(z)/d-1\big).
+$$
+
+It conserves total probability and $dJ/dt=\operatorname{Var}_P(\ell_P)/d$. In the interior this is the gradient of $J/d$ for the probability metric $\sum_z u_z v_z/P(z)$ on directions with zero sum. A positive initial law stays positive for all finite time since $\dot P\ge-P$ componentwise. On any finite time interval the bound also preserves invertibility on the fixed span, so the smooth solution continues uniquely. Starting at a Markov law, §860 makes the right hand side of $d\log P/dt$ additive in adjacent pairs. Exponential tilting by pair potentials preserves the Markov class on a chain. Equivalently these additive log derivatives are tangent to the positive Markov family, so uniqueness preserves that family. The pair equations are
+
+$$
+\dot J_t(i,j)=J_t(i,j)\left(E[\ell_P\mid X_t=i,X_{t+1}=j]/d-1\right).
+$$
+
+The earlier terms conditional on the edge depend only on $i$ and the later terms only on $j$. Two passes therefore evaluate all rates. For an optimal $P^*$, differentiation of relative entropy yields
+
+$$
+-\frac{d}{dt}\operatorname{KL}(P^*\Vert P_t)
+=\frac{E_{P^*}\ell_{P_t}-d}{d}
+\ge\frac{J(P^*)-J(P_t)}{d}.
+$$
+
+Integrate and use monotonicity of $J(P_t)$ to bound the normalized determinant gap at $t>0$ by $\operatorname{KL}(P^*\Vert P_0)/t$, at most $\log|\mathcal Z|/t$ from a uniform law. This bound is for continuous time. It does not assert an identical rate for a finite update.
+
+## 862. A full numerical step preserves determinant improvement
+
+Take one unit step on the pair probabilities in §861 and then form their Markov completion. These pairs are exactly the marginals of $Q(z)=P(z)\ell_P(z)/d$. To verify the step, write a path design matrix $X$ in independent columns. Expanding $\det(X^\top\operatorname{diag}(P)X)$ by Cauchy–Binet gives a polynomial with nonnegative terms indexed by $d$ distinct paths. Divide each term by the determinant to form a distribution over these sets. The probability of inclusion of $z$ is $P(z)\ell_P(z)$ by logarithmic differentiation. Jensen's inequality for the log of the ratio of determinants now gives
+
+$$
+J(Q)-J(P)\ge \sum_z P(z)\ell_P(z)\log\frac{Q(z)}{P(z)}
+=d\operatorname{KL}(Q\Vert P)\ge0.
+$$
+
+The completion can only increase the determinant further by §859. Strict progress holds at any positive law with unequal leverages. This establishes monotonicity in exact arithmetic. We measure the finite-step certificate of §861 at every tested resolution and check numerical drift. No finite iteration count is claimed to attain the optimum on every graph.
+
+The [experiment plan](HICKORY.md) identifies relevant work on optimal design and matrix completion. The [small-graph check](experiments/hickory_check.py) constructs all paths and chooses a separate independent basis. The [solver](src/hickory.py) uses only adjacent marginal probabilities.
+
+## 863. The influence of context through the rest of the model
+
+Let $Q,K,V$ denote one head, with incoming inputs fixed at layer $\ell$. Add a scalar $u_{\ell i}$ to the attention logits of key $i$ for all heads and queries at that layer. With $p_{hji}$ the probability of key $i$ at head $h$, query $j$, the direct change of that head's output $o_{hj}$ is
+
+$$
+\partial_{u_{\ell i}} o_{hj}=p_{hji}(v_{hi}-o_{hj}).
+$$
+
+For the scalar evidence $A$ in the [whole-reader experiment](ROWAN.md), denote by $a_{hj}$ its total derivative with respect to the head output, including every later layer. Reverse differentiation gives
+
+$$
+g_{\ell i}=\partial_{u_{\ell i}} A
+=\sum_{h,j}p_{hji}\langle a_{hj}, v_{hi}-o_{hj}\rangle.
+$$
+
+At the final layer the derivatives with respect to the passage start and end logits are their separate softmax probabilities at temperature 0.8. The derivatives for the two no-answer logits are both $-1/2$. Subsequent changes to queries, residuals, nonlinearities and the normalizations are part of the backward pass. This is different from measuring the length of a local change at the head itself. Summing $g_{\ell i}$ over **all** enabled keys, including the question, yields zero. The probabilities sum to one and $o_{hj}$ is their weighted mean. The individual keys need not have zero derivative.
+
+For a set $B$ of passage positions, let $u(t)_{\ell i}=-t\,1_{i\in B}$, the same at every layer. The exact differential equation for this diagnostic is
+
+$$
+\frac{dA(u(t))}{dt}=-\sum_{\ell,i\in B}g_{\ell i}(u(t)).
+$$
+
+A one-step forecast from zero holds the gradient fixed. The remainder is the integral from zero to $t$ of the directional second derivative weighted by $t-s$ at integration point $s$. Thus even a correct derivative cannot protect a large removal when curvature is high. Interactions between two tokens can cancel or reinforce one another.
+
+## 864. Which positions should survive a small noisy perturbation?
+
+For each omitted token $i$ perturb its log weight at selected layers $S$ by $\epsilon(\xi_i+\eta_{\ell i})$. Suppose the variables $\xi_i,\eta_{\ell i}$ are mutually independent, centered and have unit variance. The same $\xi_i$ appears in every layer in $S$. The variance of the first-order evidence change is
+
+$$
+\epsilon^2\sum_{i\in B}\left[
+\left(\sum_{\ell\in S}g_{\ell i}\right)^2+
+\sum_{\ell\in S}g_{\ell i}^2\right].
+$$
+
+The first term includes cancellation between layers. The second counts independent changes. At fixed cardinality the omitted positions should have the smallest terms, by exchanging any inverted pair. Ranking by the square root gives the same order. Normalizing those square roots and averaging with endpoint probabilities is a separate empirical policy. Nor does this selection proof apply to deterministic deletion. For example, gradients $(1,-1,0.1)$ at one layer make removing the first two jointly invisible to first order. Omitting either of them with the last position has a nonzero first-order effect despite a smaller sum of squares.
+
+## 865. Lost context versus unavailable answer words
+
+Compare suppressing a set of keys in **every** layer, by attention weight zero, with physically retaining only the complementary positions. Keep the original absolute positions, token types, remaining masks and weights. Suppose all other operations are applied independently to each position. The surviving input rows are then identical. At each layer their queries, every accessible key and value, and the attention denominators coincide. Attention outputs, residuals and subsequent row-wise operations therefore coincide by induction. Discarded positions can remain as probes in the suppressed-key calculation without affecting a surviving position. This result is in exact arithmetic. It need not survive renumbering, cross-token normalization, different floating point reduction orders or replacement of a deleted key by a vector of zeroes with positive attention probability.
+
+Use the actual reader to maximize start plus end over legal original positions with a 30-token width limit. For a retained subset the endpoints must survive but the interior is quoted from the original contiguous source. A pair whose original length exceeded 30 cannot become legal by closing a gap in the input. If the original maximizing pair survives, merely restricting the offers with all scores fixed preserves that winner under the same tie rule. If either endpoint is absent the pair is impossible. The measured disagreement with the original reader consequently splits exactly into **missing endpoints** plus **different winner given available endpoints**. This bookkeeping identity concerns agreement with the original reader. Either kind of change may improve an answer against its human reference.
+
+## 866. One price field and a finite choice at every word
+
+Take the [reading problem](OAK.md). At word $i$ we may pay for the first $j$ blocks at utility $U_i(j)$, including $U_i(0)=0$. Heights are arbitrary, independent of choices elsewhere. A different scale per word is allowed in the utilities but **one** common unit of cost is required for every block at every word. Let $n$ be the number of words, $b$ the maximum depth, fixed for now. Take the upper concave envelope of each row. Traverse each edge from left to right, so a change from $a$ to $c$ adds $c-a$ units at slope $p=(U_i(c)-U_i(a))/(c-a)$. Merge all edges by decreasing slope, breaking ties in row order and keeping each individual row ordered. The order can include negative slopes.
+
+Let $P(x)$ be the slope of the active edge at cumulative work $x$. This gives the absolutely continuous solution $F(0)=0,\ F'(x)=P(x)$ almost everywhere. At slope jumps the left and right derivatives need not agree. Linear interpolation along these merged edges gives the optimum when randomizing within each row and requiring the requested work only **in expectation**. Indeed, at current price $p$ each row maximizes $U_i(j)-pj$, and the active row can mix its two tied maximizers. Summing these individual inequalities gives an upper bound on every other allocation with that expected cost, with equality for the construction. Consequently $F(k)\ge V(k)$ at integer work $k$. At a merged endpoint the bound is attained by integer choices. A point on an edge of horizontal length greater than one can have a strict gap. Increasing the numerical resolution of that differential equation will not close it.
+
+## 867. An exact integer correction using one more or one fewer unit
+
+For $b=2$ let the gains be $e_i$ and $d_i$ in that order. If $e_i\ge d_i$, expose two single increments of those sizes. Otherwise expose a pair with price $(e_i+d_i)/2$. Use the price order in §866. At a budget inside a pair let $x$ and $y$ be the allocations just before and just after the pair, of sizes $k-1$ and $k+1$. Then
+$$
+V(k)=\max\left\{
+  U(x)+\max_{i:x_i<2}[U_i(x_i+1)-U_i(x_i)],\
+  U(y)-\min_{i:y_i>0}[U_i(y_i)-U_i(y_i-1)]
+\right\},
+\qquad U(x)=\sum_i U_i(x_i).
+$$
+Both choices are feasible. To prove sufficiency fix the price $p$ of the cut pair. The loss of any allocation relative to $F(k)$ is the sum, over words, of their losses in $U_i(j)-pj$ relative to a maximum. These losses are nonnegative. For a row with decreasing gains, if an allocation changes its depth from $x_i=y_i$, its first changed unit incurs a loss no smaller than the best of the two proposed repairs. For an increasing row all the price endpoints have depth zero or two. If the allocation uses one unit there, its price loss equals the cost of the corresponding one-unit repair, including the case of the cut pair. If neither event occurs, all decreasing rows are unchanged and every increasing row uses an even number of units. Their combined work has the parity of $k-1$, a contradiction.
+
+For a decreasing row the first remaining increment dominates any later one. For an increasing row with no work yet purchased, its first increment is available. The maximum in the first repair is therefore a suffix maximum over the **first** gains of remaining edges. The minimum in the second repair is a prefix minimum over the **last** gains of purchased edges. Two scans after sorting give all $2n+1$ exact answers. The chosen heights at any allowance can be materialized from a prefix and one adjustment. The endpoint prefixes themselves are nested. The best exact allowances in between need not be.
+
+## 868. How much exactness can cost in stability
+
+Consider two rows with gains $(3,0)$ and $(1,6)$. One unit uniquely goes to the first row. Both units at the next allowance uniquely go to the second row. The coarse choice **must disappear** for the fine one to maximize value. A nested reading order that always buys the first unit of a cut pair would choose the second row even at one unit. It loses two units of value there. The fractional price bound gives $3.5$ at the same allowance and overstates the achievable maximum by $0.5$.
+
+For any cut pair $i$ this simple nested order is at most $(d_i-e_i)/2$ below the exact optimum since that is its shortfall from $F(k)$. This bound is sharp. A second row with first gain $(d_i+e_i)/2$ and a strictly smaller second gain attains the upper bound if it follows the pair in a tie. Nested evidence for a human is a separate constraint from nested allocation of computation. Revisiting an earlier calculation can be acceptable even when removing earlier quoted evidence is forbidden.
+
+## 869. A bounded repair for any fixed number of blocks
+
+Fix an integer budget inside a merged edge and take its left endpoint $x$. The required increment $r$ satisfies $1\le r<b$. Among optimal integral replies take one differing from $x$ at the fewest sites. Its nonzero signed shifts $h_i$ have absolute values at most $b$ and sum to $r$. No nonempty subset of these shifts sums to zero. Otherwise reverting that subset to $x$ preserves work and weakly improves utility by the price inequalities. A strict improvement contradicts optimality. Equality contradicts the smallest number of changed sites.
+
+Reorder the shifts starting at partial sum zero. While both signs are available choose a positive shift when the running sum is nonpositive and a negative one otherwise. Every partial sum remains between $1-b$ and $b$, inclusive. When only one sign remains, the sum changes monotonically to $r$ in that interval. No two visited integers can coincide by the zero-sum property. Counting the starting zero leaves at most $m=2b-1$ changes. This argument uses the one-dimensional price and the bounded **differences** in work. It does not bound the number of changed sites when the accounting also requires an arbitrary independent memory quota.
+
+## 870. All integer budgets in sorting time at fixed depth
+
+For each signed nonzero shift $h$ in $[-b,b]$ maintain the best $m$ eligible sites ordered by
+$$
+\Delta_i(h)=U_i(x_i+h)-U_i(x_i).
+$$
+Ranking by the price-adjusted change gives the same order within a shift because $ph$ is common. An optimal solution with at most $m$ changes can be chosen entirely from these short lists. If it uses an entry outside a list, one of the first $m$ sites in that list is unused. Substitute that site and undo the old change. This has the same total work and weakly improves the value. Repeating removes all such entries. Ties are harmless. The same site can appear in several lists, so group choices by site and permit **only one** shift per site.
+
+Use a dynamic program for changes of net work between $-mb$ and $mb$, initialized at zero and taking the maximum over the old value and one shifted old value for each allowed change at a site. Every partial sum of the guaranteed sparse optimum lies in this interval in any order. Additional solutions found there are valid, so truncation preserves the answer. This single calculation yields the necessary corrections for every budget strictly inside the edge. For each of the $2b$ shifts keep a balanced tree of all eligible entries to expose the short list. When one row crosses an edge, update only that row in each tree. The concave envelopes cost $O(nb)$ by a stack. Merging at most $nb$ edges costs $O(nb\log(nb))$. A loose bound is $O(nb^2\log(n+1)+nb^5)$ further work, since each correction uses $O(b^2)$ listed options across $O(b^2)$ signed sums and there are at most $nb$ edges. Trees and outputs occupy $O(nb)$ space, with $O(b^2)$ additional working storage after indexing the short lists by site. Sorting these short lists by site stays within the stated time bound.
+
+For fixed depth the complete exact curve thus takes $O(n\log(n+1))$ time. In the comparison model that order is necessary for arbitrary real inputs. Give each row an arbitrary positive first gain and zeros thereafter. Differencing the first $n$ outputs gives the original gains in sorted order. This lower bound does not apply to a single allowance, or to all machine models for bounded integers. See [Pawlewicz on bounded multiple-choice knapsack](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/html/LIPIcs.ESA.2026.29/LIPIcs.ESA.2026.29.html) for the broader proximity method and a stronger single-capacity complexity bound than sorting when the weight range is small. The derivations above specialize to an entire curve of consecutive allowances.
+
+If each marginal gain is rounded to the nearest multiple of $1/s$, a fixed depth allocation of cost $k$ changes utility by at most $k/(2s)$. The regret from optimizing those rounded scores in place of the underlying supplied scores is at most $k/s$ by applying this inequality to both optima. Forecast error, interactions, and differences between an allowance and the runtime of a padded neural batch are outside this bound.
+
+## 871. Diffusing a context forecast on a passage
+
+Let $D$ be the first-difference operator on the actual passage, without padding. The [six-layer decision](PINE.md) uses the heat equation $\dot v=-D^\top Dv$ on a finite path. There is no outgoing edge at an endpoint. Its solution is $e^{-tD^\top D}v(0)$ since differentiation gives the equation and the initial value, and the difference of two solutions has nonincreasing squared norm with initial value zero. Mass is conserved because $D\mathbf1=0$. Along the solution the spatial variation measured by $\|Dv\|^2$ decreases at rate $-2\|D^\top Dv\|^2$.
+
+Each Euler step $S=I-D^\top D/4$ puts one quarter of the mass on each existing neighbor and keeps the remainder. It is symmetric, nonnegative and doubly stochastic, also on a one-position passage. The implemented operator $H=(I+S^4)/2$ conserves mass and cannot amplify an eigenmode. Indeed $\sum_i(v_i-v_{i+1})^2\le4\sum_i v_i^2$ puts the eigenvalues $\lambda$ of $D^\top D$ in $[0,4]$. Each multiplier is $(1+(1-\lambda/4)^4)/2$ in $[1/2,1]$. This is a fixed smoothing policy. It differs from computing the exact solution and from changing the total mass of a forecast. Padding must receive zero flux and zero weight.
+
+## 872. First-stage context versus eligibility at the end
+
+Write $g,l$ for the smoothed full and late forecasts and $p$ for the unchanged answer distribution. Relative to complete access, assign cost $.55p_i+.45g_i$ to deleting a position and $.55p_i+.45 l_i/4$ to removing it halfway. Subtract the remaining cost from the deletion cost to get the cumulative utilities in the design. This explicitly prices **loss of the final endpoint** even after the position has already influenced the question. It is an additive proxy. In particular $g_i$ can be smaller than $l_i/4$ because of normalization and cancellation. The first six layers then have negative predicted gain on their own. A simple largest-first policy can skip the best final word.
+
+Fix the most probable endpoint at depth two. Remove it and deduct two units before applying §867. Every remaining feasible choice corresponds bijectively to a complete allocation satisfying the reservation and the original budget. For $n$ passage words, $q$ request words, rate $f$ and three special positions the exact logical bill in token-layers is
+$$
+12(q+3)+6\cdot 2\lceil f n\rceil.
+$$
+This bill can exceed $f$ times the original work substantially. If early and late joint widths are $a$ and $b$, the corresponding logical number of query-key pairs is $6(a^2+b^2)=3[(a+b)^2+(a-b)^2]$ per head. At fixed work an unequal split increases the number of such pairs. The matched attention control uses both counts separately. Different padding or batches could still change latency.
+
+As in §865, retain original positions. In layers one through six let only the early set serve as keys, then let only the final subset serve as keys. Computing all rows under these two masks and gathering only the final rows gives the same real-arithmetic results as physically dropping rows at both transitions. Use induction on the early set until the cut. The surviving rows are a subset, so their states agree at that point. A second induction applies to the final set. A row selected only late and missing early would break this proof.
+
+## 873. Distillation when some answer positions are inaccessible
+
+For one endpoint let $p_i$ be the full teacher probabilities at temperature $T=1.35$, with the no-answer position included. Let $S$ contain that position and all retained document positions, $m=\sum_{i\in S}p_i$ and $q_i$ be the student's softmax on $S$. Use the loss
+$$
+T^2m\,D_{\rm KL}((p_i/m)_{i\in S}\Vert q)=
+T^2\sum_{i\in S}p_i\log\frac{p_i}{m q_i}.
+$$
+Its student-logit gradient on $S$ is $T(mq_i-p_i)$ by differentiating log softmax. Thus a removed correct word does not automatically transfer its probability to the no-answer position. For positive softmax probabilities $m>0$. The continuous extension at zero is zero for fixed positive $q$. The conditional divergence alone could give high weight to a rare alternative when nearly all the original mass was removed.
+
+Also charge 0.2 times the ordinary cross-entropy against the first annotated span when both its endpoints survive. Otherwise skip that positive hard term. Use the no-answer label for a different source. Charge 0.05 times the sum of mean Huber error on $S$ and Huber error at the no-answer position with unit transition, using unscaled logits. Average across examples and endpoints. The last term supplies absolute score information that conditional probabilities alone cannot identify. It cannot certify the relative strength of two passages on a future request.
+
+## 874. Complete an endpoint distribution without another joint read
+
+Fix one [short verification](ASH.md), one paragraph and either start or end. Let $S$ contain the positions reaching the last layer, and $M$ its complement. Drop the null solely for this conditional distribution. Let $r_i>0$ sum to one on the passage and $w=r(S)>0$. Among distributions assigning mass $w$ to $S$ and conditional probabilities $\operatorname{softmax}_S(a/T)$ there, choose one minimizing $D_{\rm KL}(p\Vert r)$. If $M$ is nonempty the divergence separates as
+$$
+w D_{\rm KL}(p(\cdot\mid S)\Vert r(\cdot\mid S))+
+(1-w) D_{\rm KL}(p(\cdot\mid M)\Vert r(\cdot\mid M)).
+$$
+The second term is uniquely minimized by $p(\cdot\mid M)=r(\cdot\mid M)$, since divergence is nonnegative with equality precisely for equality of these finite distributions. Thus all missing positions retain their probabilities. To preserve the *observed logits* $a_i$, the partition sum must be $Z=\sum_{i\in S}\exp(a_i/T)/w$. Set missing logits to $T\log r_i+T\log Z$. This is the unique extension with those probabilities and pinned observed scores. If $S$ is the whole passage use the observed logits unchanged. A change to the overall score gauge matters when comparing answers from different passages.
+
+This construction identifies what is assumed. The equality of observed-set mass is a modeling decision, not a consequence of invoking a softmax. If the true observed mass is $v$, even an exact conditional predictor on both sets incurs a total variation distance $|v-w|$ from using $w$ instead. Independent conditional estimates cannot identify that scalar.
+
+## 875. Reconstruction inside runs of missing positions
+
+With $c=T\log Z$ and $b_i=T\log r_i$, clamp $u_i=a_i-b_i-c$ on $S$. On the other vertices use the negative gradient of
+$$
+E(u)=\tfrac12\sum_{i=1}^{n-1}(u_{i+1}-u_i)^2+\tfrac{\lambda}{2}\sum_{i\in M}u_i^2.
+$$
+For $\lambda\ge0$ the Hessian on $M$ is positive definite. Extend a perturbation by zero on $S$. Its quadratic form can vanish only for a constant on the connected path and that constant must vanish since $S$ is nonempty. The flow has a unique equilibrium. Its error decays in norm at least as fast as the exponential with rate the smallest eigenvalue of this Hessian, by differentiation of the squared norm. There is no inference about the teacher in this convergence bound.
+
+When $\lambda>0$, set $\theta=\operatorname{arcosh}(1+\lambda/2)$. Between two clamped positions $j$ and $j+m$, the solution at distance $k$ from $j$ is
+$$
+u_{j+k}=\frac{\sinh((m-k)\theta)}{\sinh(m\theta)}u_j+
+\frac{\sinh(k\theta)}{\sinh(m\theta)}u_{j+m}.
+$$
+With zero-based positions before the first clamp $j$ it is $u_i=u_j\cosh((i+1/2)\theta)/\cosh((j+1/2)\theta)$. Reverse this formula after the last clamp. The internal recurrence is $u_{i-1}+u_{i+1}=2\cosh(\theta)u_i$. The half position enforces a reflected ghost value $u_{-1}=u_0$ at the left endpoint. Substitution verifies all equations. For $\lambda=0$ the limits are affine interpolation and constant continuation, respectively. All coefficients are nonnegative and their sum is at most one by the addition identity for hyperbolic sine. Thus no solution exceeds the largest absolute observed residual. Filling all intervals takes linear work. Large implementations can reuse the same table of hyperbolic functions for every row of a given maximum width.
+
+## 876. Preserving mass after a spatial correction
+
+If $M$ is nonempty put
+$$
+d=T\log\frac{\sum_{i\in M}r_i e^{u_i/T}}{\sum_{i\in M} r_i}.
+$$
+Use $b_i+c+u_i-d$ only on $M$. The total exponential weight on $M$ returns to $Z\sum_{i\in M}r_i$. This keeps the old probability of every observed endpoint and changes only the conditional distribution of missing ones. The offset lies between the smallest and largest $u_i$ on $M$ by bounding each exponential. Each change of a missing score is therefore no greater in absolute value than their range. The adjusted scores solve a different problem from the unshifted equilibrium.
+
+For a fixed span width rule, if the best observed start–end pair strictly beats each legal pair touching $M$ using these upper bounds on missing scores, every allowed adjustment leaves it first. The conclusion extends to the original full reader only with a valid bound on that reader's score discrepancies, which the learned forecast does not supply. Opening every position in this way expands the list of offers. It can repair a missing answer or displace a correct one.
+
+## 877. Why a global step can be slow even on independent levels
+
+Take the additive path design of §§858–862 on a complete binary chain with $m$ levels. Start at an independent distribution with mass $p>1/2$ on the first choice at each level. The score space is the span of the unit constant and one centered standardized binary contrast at each level. Its dimension is $d=m+1$. Independence makes these functions orthonormal. Summing their squared values gives
+$$
+\ell(x)=1+\sum_{i=1}^m(1/p_i(x_i)-1).
+$$
+The worst ratio to $d$ at $p=3/4$ is $(1+3m)/(1+m)$. Making every choice fair gives constant leverage and the global optimum. At the initial product law the additive multiplicative step in §862 changes each marginal to $(1+(m-1)p)/(m+1)$. The subsequent completion keeps these marginals. Thus that single step shrinks the marginal bias by only $(m-1)/(m+1)$. Completion need not give a product law, so this one-step calculation cannot be iterated as if later decisions were independent.
+
+Instead let the new law be proportional to $P(x)\exp(h\ell_P(x))$. Its marginals are independent in this example. The log odds of the first choice decrease by $h(1/(1-p)-1/p)$. Choosing
+$$
+h=\frac{\log(p/(1-p))}{1/(1-p)-1/p}
+$$
+reaches the exact optimum in one proposal at **all** depths. At $p=3/4$ the log determinant gain is $m\log(4/3)$ in an indicator basis, from the product of the centered Bernoulli variances. The old-to-new divergence is $m(3\log(3/2)-\log 2)/4$. It is smaller than twice the gain times $3\log(3)/8$, so this step passes the test below. The example uses its known optimum to choose the step. The general algorithm starts with a width-based step independent of that optimum. The extrapolated additive control can also correct the marginal bias in one move if given a suitable step. The test on irregular graphs is essential.
+
+## 878. An exact finite tilt with adjacent data
+
+Return to arbitrary compatible paths. Let $s_i(u,v)$ be the adjacent contributions to leverage in §860, subtracting the reciprocal at the left vertex of each pair except the first. Let $T_i$ be the current forward transitions. To compute the proposal $Q$ above, put $b_m(v)=1$ and run
+$$
+b_i(u)=\sum_v T_i(u,v)e^{h s_i(u,v)}b_{i+1}(v).
+$$
+Normalize the initial probabilities proportional to $p_1(u)b_1(u)$ and take the new transition on each live edge proportional to $T_i(u,v)e^{h s_i(u,v)}b_{i+1}(v)$ within its row. The backward factors cancel in the full path product. This yields exactly $Q$, with the same support, even though its normalizer may include exponentially many terms. A common rescaling at a level has no effect. Evaluating with a rowwise maximum in log space avoids large exponential arguments. A single forward pass recovers every new joint probability.
+
+The reverse divergence $D(P\Vert Q)$ is the initial marginal divergence plus the sum of forward transition divergences averaged over the old parent masses. This follows by adding the logarithms along a path. Thus evaluation takes two passes over the stored tables plus the local solves of §860 for measuring a new determinant. At $h=0$ the derivative of the proposal is $P(\ell_P-d)$. It is the field of §861 in a different time unit. A finite proposal solves the equation *with the leverage scores held fixed for that step*. The slope changes when the new design is measured.
+
+## 879. A finite-step convergence guarantee without enumerating paths
+
+Use $J(P)=\log\det M(P)$ in one fixed basis and $D$ for relative entropy. Accept a trial $Q$ of length $0<h\le1$ if
+$$
+D(P\Vert Q)\le 2h\{J(Q)-J(P)\}.
+$$
+If $P$ is positive, the exponential formula gives the identity, for every competitor $A$,
+$$
+D(A\Vert P)-D(A\Vert Q)=h(E_A\ell_P-d)-D(P\Vert Q).
+$$
+In particular, for a global optimum $P^*$, concavity yields
+$$
+h\{J(P^*)-J(Q)\}\le
+D(P^*\Vert P)-D(P^*\Vert Q)+h\{J(Q)-J(P)\}.
+$$
+The determinant is nondecreasing. After $k$ accepted proposals the last gap is at most
+$$
+\frac{D(P^*\Vert P_0)+h_{\max}\{J(P^*)-J(P_0)\}}{\sum_{i=1}^k h_i},
+$$
+where $h_{\max}\le1$ bounds all the steps. This allows different step sizes and any number of rejected trials. For an initial uniform path law the entropy term is at most the logarithm of the number of paths. The initial determinant gap is at most $d\log(\max\ell_{P_0}/d)$ by §861.
+
+**Why backtracking terminates.** Let $B=\max_x\ell_P(x)$. Along any positive mixture $R$ the negative determinant curvature in a signed direction $v$ is
+$$
+-J''(R)[v,v]=\left\|\sum_x v_x w_x w_x^\top\right\|_F^2,\qquad
+w_x=M(R)^{-1/2} x
+$$
+in independent coordinates. The matrix with columns $\sqrt{R_x}w_x$ has orthonormal rows. Factoring it out on the left bounds the squared Frobenius norm by $\sum_x v_x^2\ell_R(x)/R_x$. This is at most the peak leverage times the curvature of negative entropy.
+
+Every exponential trial with $hB\le1/2$ has $Q_x/P_x\ge e^{-1/2}$. The segment between $P$ and $Q$ has moment matrix at least $e^{-1/2}M(P)$ in the positive semidefinite order. Its peak leverage is at most $e^{1/2}B\le1/h$. Integrating the two curvature bounds along this segment gives
+$$
+E_Q\ell_P-d-\{J(Q)-J(P)\}\le D(Q\Vert P)/h.
+$$
+But $h(E_Q\ell_P-d)=D(Q\Vert P)+D(P\Vert Q)$. Thus the gain times $h$ is at least $D(P\Vert Q)$, stronger than the test.
+
+For completeness there is a uniform finite bound on $B$ throughout this ascent. Whiten by the optimal moment matrix. The eigenvalues of the whitened current moment sum to at most $d$ by the optimal leverage test. Their product is at least $\exp(-\Delta_0)$ where $\Delta_0=J(P^*)-J(P_0)$. For $d>1$ the product of all except the smallest is at most $(d/(d-1))^{d-1}\le e$. Thus the smallest is at least $\exp(-1-\Delta_0)$, and $B\le d\exp(1+\Delta_0)$. A one-dimensional design is already optimal. If accepted steps are doubled up to one and rejected trials halved, accepted lengths are bounded away from zero by the smaller of the initial step and $1/(4d\exp(1+\Delta_0))$. This proves an $O(1/k)$ gap bound in exact arithmetic for each fixed problem. The displayed constant may be very poor. The measured maximum leverage gives the useful certificate. Finite-precision checks permit small deviations and can reject trials on overflow or underflow.
+
+## 880. An extrapolation control with the same infinitesimal field
+
+For adjacent edge $e$ let $v_e=E_P[\ell_P\mid e]-d$. Move each edge probability by the multiplier $1+h v_e$. The induced changes to incoming and outgoing probabilities agree at each shared vertex by iterated expectation. Their total is zero, so any step satisfying $h\max_e(-v_e)<1$ preserves the positive support and consistency. Form the unique Markov law with these probabilities. The derivative of the *log* path probability at zero is the sum of the $v_e$ along the path less the conditional slopes at the interior vertices. It equals $\ell_P-d$. One proof is that the infinitesimal exponential update of §878 has precisely the same edge derivatives and the same differentiable Markov reconstruction. Thus the log determinant directional derivative is $\operatorname{Var}_P\ell_P$, computable as $\sum_e J_e s_e v_e$. Here the sum includes all edges at every step. This makes a direct extrapolation with an ordinary sufficient increase test a meaningful comparison.
+
+The [trial](JUNIPER.md) includes the general references for these algorithms and the exact fixed comparisons. The mathematics concerns a distribution for measuring error in additive forecasts. A strong design can still be paired with an inaccurate reader.
+
+## 881. Centering the adjacent velocity before taking conditional expectations
+
+Let the leverage be $\ell=\sum_t s_t(E_t)$, where $E_t$ is the random edge on the $t$th transition and $J_t$ is its table of joint probabilities. Write $\mu_t=\langle J_t,s_t\rangle$. Since $\sum_t\mu_t=d$, for every live edge
+$$
+v_t(e)=E[\ell\mid E_t=e]-d
+=E\left[\sum_k(s_k(E_k)-\mu_k)\mid E_t=e\right].
+$$
+The second calculation never needs to subtract the rank from a conditional total. In floating point one can additionally subtract the residual mean of the sum of centered scores. In exact arithmetic that mean is zero. In either expression the signed edge velocities $J_t(e)v_t(e)$ sum to zero. Moreover
+$$
+\operatorname{Var}(\ell)=\sum_t\sum_e J_t(e)v_t(e)\{s_t(e)-\mu_t\}
+$$
+by expanding one factor of the variance and conditioning each term on its edge.
+
+A trial of length $h$ up to $0.9/\max(-v_t(e))$, with no such cap if the denominator is zero, leaves every formerly positive probability at least a tenth as large. Its updated edge tables have unit mass and consistent margins in exact arithmetic. Normalize the initial marginal and push it forward through the row-normalized trial edges. The reconstructed tables are identical to the proposed ones, by induction over levels. In the [numerical test](REDWOOD.md), we reject a correction above $2\times10^{-10}$ absolute or $2\times10^{-9}$ relative on **any** live entry. This avoids treating a material change to the update as a rounding fix.
+
+A subtlety concerns the exhaustive check. The signed path weights $P(x)(1+h(\ell(x)-d))$ can be negative even though all their adjacent sums are positive. Take three or more independent binary levels biased to one side. A path choosing the common outcome at every level can have more negative excess leverage than conditioning on any one edge. The calculation uses the signed weights only for their pair sums. The next design is the positive Markov law reconstructed from these sums. Testing the path weights as though they themselves had to be probabilities would give a different step cap.
+
+## 882. The probability of keeping a legal answer
+
+Fix a question and a passage. The second model has assigned five discrete probability vectors to its words. Write $r,s$ for the marginal forecasts of the first and last word, $g,l$ for the two influences, and $a_0$ for received attention. We want an operational meaning for a local answer forecast when selecting a **whole set** of positions. [The study](PEAR.md) uses this deliberately restrictive probability model.
+
+Draw the two endpoints independently and condition on $0\le j-i<w$, with $w=30$. Let $B(u,v)=\sum_i u_i\sum_{j=i}^{i+w-1}v_j$, extending $v$ by zero. For any proposed final set $S$, the probability of retaining both endpoints, given legality, is $B(r1_S,s1_S)/B(r,s)$ when the denominator is positive. No claim follows for a zero denominator. We reserve the complete layout in this case and assign zero to the shortened ones. The comparison without conditioning gives $r(S)s(S)$.
+
+The numerator takes linear time even if the width grows with the passage. Partition the zero-extended vector into blocks of width $w$. For a start at offset $h$ in one block, the window is exactly the suffix beginning at $h$ and the prefix of length $h$ of the next block. The two parts are disjoint and nonnegative. One reverse scan within each block and one forward scan suffice, with no subtraction of almost equal partial sums. If $w$ exceeds the passage length take a single suffix scan or clamp the width to the length. The [implementation](src/pear.py) pads to whole blocks and uses at most $O(n+w)$ arithmetic operations. A small end probability can survive even after the cumulative probability rounds to one.
+
+Let $E\supseteq S$ be the earlier set. Conditional on $N=m$ extra positions drawn independently from $g$, the probability of keeping them all in $E$ is $g(E)^m$. Repeated positions are allowed. Averaging over a Poisson count of mean $a$ gives
+$$
+\sum_{m\ge0}e^{-a}a^m g(E)^m/m!=\exp[-a(1-g(E))].
+$$
+An independent draw with intensity $a/4$ and law $l$ must lie in $S$. Multiplying both probabilities by the endpoint probability gives the proposed score. Substituting $a_0$ for both $g$ and $l$ defines the attention comparison. This model does not require the intervening words of the returned span to survive. The original source supplies those characters. Actual contexts can interact, and small effects need not be essential. Both limitations are measurable in the [answer evaluation](experiments/pear_grade.py).
+
+## 883. Price monotonicity on one passage
+
+Let $U_i$ be the predicted survival of layout $i$ and $c_i$ its cost in token-layers relative to reading every position for all twelve layers. If the question has $q$ wordpieces and the passage has $n$, include three special positions in each block. Then
+$$
+c_i=\frac{2(q+3)+|E_i|+|S_i|}{2(q+3+n)}.
+$$
+Write $i$ for a maximizer of $U_k-pc_k$ and $j$ for one at a higher price $r$. Adding the two optimality inequalities gives $(r-p)(c_i-c_j)\ge0$. At an exact equality of utilities net of price choose the cheaper layout, and then the earlier index. This implements the right limit. The resulting cost function is nonincreasing with price on a fixed pair. The survival score is nonincreasing as well when the prices are nonnegative. One cannot infer monotonicity of the **observed** F1. The proof does not order two different address sequences generated in response to different readings. We therefore charge the actual ordered purchases of each procedure, including repairs.
+
+## 884. How cheap could fixed substitutions have been?
+
+Let $Q_i$ have the four measured quality scores of an entire policy on a queue, let $c_i$ be its measured joint token-layer count divided by that of the original queue reader, and let $t$ be the four reference scores minus $0.01$. The group memberships and their denominators stay fixed. A lottery over **complete policies** with probabilities $w_i$ has expected scores $w^T Q$ and expected cost $w^T c$. No independence across answers within a queue is needed. A rule which chooses a policy based on the question can exceed this frontier.
+
+If $w^T Q\ge t$, for any $\lambda\ge0$,
+$$
+w^Tc=\sum_i w_i(c_i-Q_i\lambda)+w^T Q\lambda
+\ \ge\ \min_i(c_i-Q_i\lambda)+t^T\lambda.
+$$
+Any feasible lottery gives the other bound. An optimum of the finite feasible linear program has equal primal and dual values. The test publishes both the lottery and the nonnegative multipliers. The lower bound can be rechecked by a minimum over the recorded policies.
+
+If no feasible lottery exists, minimize the largest common shortfall $\max_j(t_j-(w^TQ)_j)$. For any probability vector $\lambda$ on the four scores, the shortfall is at least $t^T\lambda-\max_iQ_i\lambda$, by averaging the coordinates before minimizing over the lottery. A positive value proves infeasibility in exact arithmetic. [The numerical checks](src/pear_budget.py) verify the mass, the signs, feasibility to $10^{-9}$ and the gap to $2\times10^{-8}$ for either calculation. They certify the optimization at the reported precision. They give no guarantee of quality for future requests or for every sampled lottery outcome.
+
+Adding the exhaustive reader always restores feasibility. For this enlarged menu even a residual violation $\epsilon>0$ can be removed by mixing in the exhaustive reader with weight $\epsilon/(0.01+\epsilon)$. Its margin is exactly $0.01$ on each coordinate. The extra cost is at most that fraction times the exhaustive reader's relative cost.
+
+## 885. A field that answers every expected word-overlap query
+
+[Scope](WALNUT.md). A record here is a **distribution over nonempty answers to a given question**. Fix a vocabulary with $V\ge1$ distinct entries. Let $X$ be the vector of counts of the words in an uncertain answer, $1\le |X|\le K$, where bars denote the total number of occurrences. A query supplies another such vector $y$, possibly a combination the model never suggested. We seek the expected score $E[F(y,X)]$. Treat an empty normalized answer of score zero as a separate outcome if needed. The rank calculation below uses nonempty answers.
+
+For a word $v$ and a positive integer $j$, write $z_{vj}(x)=1\{x_v\ge j\}$. This distinguishes the first and second occurrence without relying on their positions. Then $z(x)^Tz(y)=\sum_v\min(x_v,y_v)=c(x,y)$. For $b=|x|, a=|y|$ the word F1 score is $F(y,x)=2c(x,y)/(a+b)$. The following stored coefficients are enough,
+$$
+M_{b,v,j}=\Pr\{|X|=b,\ X_v\ge j\},\qquad 1\le j\le b\le K .
+$$
+Indeed, the expected answer score is
+$$
+S(y)=2\sum_{b=1}^K\frac{1}{a+b}\sum_v\sum_{j=1}^{\min(y_v,b)}M_{b,v,j}.
+$$
+Each length mass is $\sum_{v,j}M_{b,v,j}/b$. This is a version of the [expected F-measure decomposition](https://www.jmlr.org/papers/v15/waegeman14a.html) that allows repetitions. For a fixed $F_\beta$ criterion replace the coefficient $2/(a+b)$ by $(1+\beta^2)/(a+\beta^2 b)$, with the random answer the reference. All positive choices of $\beta$ use the same record.
+
+**Differential representation.** Start $H_{b,v,j}(0)=M_{b,v,j}$ and evolve $\dot H_{b,v,j}=-bH_{b,v,j}$. This is the negative gradient of $\tfrac12\sum b H_{b,v,j}^2$. The query supplies the field $e^{-at}z(y)$. Integrate twice the dot product of this query with $\sum_b H_b(t)$ from zero to infinity, padding missing coordinates with zeros. Each integrand decays as $e^{-(a+b)t}$, giving exactly the formula above. Truncating at time $T$ omits a nonnegative amount at most $e^{-(a+1)T} S(y)$. The unsampled direct formula is available and avoids this error.
+
+For a **single** answer the normalized function $\Phi(x)(t)=\sqrt2 e^{-|x|t}z(x)$ has squared integral norm one. The score is its Hilbert space inner product with $\Phi(y)$. The record is the mean of this function with the distinct decay rates separated out. It averages evidence across possible answers, whereas the field of a single answer records all counts. Word order and the actual reference passage require other information.
+
+## 886. How many coefficients can be eliminated?
+
+Let $G$ be the score matrix on all nonempty count vectors of size at most $K$. Write $R(V,K)$ for its real rank. Then
+$$
+R(V,K)=
+\begin{cases}
+ K&V=1,\\
+ K(K+3)/2&V=2,\\
+ VK(K+1)/2&V\ge3.
+\end{cases}
+$$
+This is also the minimum dimension of a linear factorization of $G$. On the simplex of probability laws the exact dimension of an **affine memory** supporting all expected scores is $R(V,K)-1$, even with a nonlinear query procedure. The comparison is with $\binom{K+V}{V}-1$ hypotheses or one fewer free probabilities. It bounds coordinates with fixed algebraic structure. It does not bound bits or the cost of returning the maximizer alone.
+
+**Proof.** From §885, $u^TGu=\|\sum_x u_x\Phi(x)\|^2$. Distinct exponential rates are linearly independent. For instance, multiply by the slowest inverse decay, let $t\to\infty$ and repeat. Vanishing in squared integral norm implies vanishing everywhere by continuity. Thus the nullspace consists exactly of $u$ whose incidence sums $\sum_{|x|=b}u_x z(x)$ vanish separately at every length $b$. The rank is the sum of the ranks of the separate incidence matrices. This argument also applies to an arbitrary subset of hypotheses if one restricts the rows and columns to that subset.
+
+For $V=1$ there is one row per length. For $V=2$ there are $b+1$ rows. The occurrence indicators of the first word are the $b$ distinct nonconstant steps on counts $0,\ldots,b$. The constant vector lies in the column span by summing all indicators and dividing by $b$. Hence the row rank is $b+1$.
+
+For $V\ge3$, suppose a combination of the columns vanishes, so $\sum_v f_v(x_v)=0$ whenever $\sum_vx_v=b$, with $f_v(0)=0$ and increments equal to the column coefficients. Fix two distinct words $v,w$. Compare a bag with $i$ occurrences of $v$, none of $w$ and the remaining $b-i$ copies of a third word to one moving a single copy from $v$ to $w$. For every $1\le i\le b$ this forces $f_v(i)-f_v(i-1)=f_w(1)$. All increments are therefore the same. Their sum over a bag is $b$ times this common value, so each must vanish. All $Vb$ columns at this length are independent. Summing proves the formula.
+
+Finally, any null vector of $G$ has zero total by summing its incidence constraints separately over length. The image of the mass-zero subspace under $G$ therefore has dimension $R-1$. If an affine memory had smaller dimension it would identify some two laws with distinct images. Use a sufficiently small positive and negative perturbation of a strictly positive probability vector in a lost direction to obtain them. Conversely, store coordinates in a basis of the translated score image. This proves sharpness. With an arbitrary empty outcome of score zero, the mass normalization no longer saves that last coordinate.
+
+The [binary-label result](https://arxiv.org/abs/2608.08399) uses set incidence and a positive-definite Cauchy matrix. Here we restrict the domain to prefix indicators of repeated words and count the independence relations on each slice. The conclusion concerns exact expectation queries. It is not a bound on all trained surrogates.
+
+## 887. A change of question can destroy exact compression
+
+Let $J(y,x)=c/(a+b-c)$ be multiset intersection over union. For any **distinct finite collection** of nonempty multisets, the matrix of $J$ is strictly positive definite. The same holds for $(1-\eta)F+\eta J$ for every $0<\eta\le1$.
+
+To see this, $J=F/(2-F)=\sum_{k\ge1}2^{-k}F^k$, with the power taken separately in each entry. Each power is a Gram matrix of tensor powers of $\Phi$. Off the diagonal $F<1$, since equal lengths and full overlap would force equal multisets. A sufficiently high power has unit diagonal and off-diagonal row sums below one. It is strictly positive definite, as follows also by bounding each cross term by the sum of its diagonal squares. Its coefficient in the series is positive. This proves the assertion, including for any subset of the full domain. For distinct word orders that give exactly the same bag the assumption fails. See also the [Jaccard result on sets](https://arxiv.org/abs/2608.13549).
+
+Even a tiny positive fraction of $J$ demands one free probability per hypothesis except for normalization if all expected scores must be recovered exactly by affine memory. Yet $0\le F-J\le3-2\sqrt2$ by maximizing $d-d/(2-d)$ on $0\le d\le1$. Returning the F1 score without correction incurs error at most $\eta(3-2\sqrt2)$. Adding a constant correction of $-\eta(3-2\sqrt2)/2$ halves the bound. A change of the optimal *exact* dimension can have negligible impact at the tolerance a reader needs.
+
+In the red-apple example of [the study](WALNUT.md), the two laws have identical $M$ at every length and occurrence. The expected F1 for “red apple” is $1/2$ under both. The expected intersection over union is $1/2$ under one law and $1/3$ under the other. The difference is $\eta/6$ in the mixed score. No additional numerical refinement of the first record can identify which law was compressed.
+
+## 888. What does one extra order of interaction buy?
+
+Let $M_h$ record the probability of each length and, at that length, each conjunction of at most $h$ occurrence indicators from §885. A conjunction with the same word twice reduces to its highest threshold. A conjunction with total threshold above the length has zero probability. The resulting dense list **including** length probabilities has
+$$
+B(V,K,h)=\sum_{b=1}^K\sum_{j=0}^{\min(h,b,V)}\binom Vj\binom bj
+$$
+entries. Choose the words and then their positive thresholds summing to at most $b$ by partial sums. This counts a convenient representation and includes linear redundancies. At full resolution a conjunction specifying exactly $b$ occurrences at length $b$ gives the probability of the entire bag. We can always switch to storing the full law if it is cheaper.
+
+Define the uniform decoding error as the infimum over all functions of the stored record and query of the worst absolute error in $E[J(y,X)]$, over all queries and all laws. For integers $1\le m\le K$ put
+$$
+e_h(m)=\min_{\deg p\le h}\max_{k=0,\ldots,m}\left|\frac{k}{2m-k}-p(k)\right|.
+$$
+
+**Claim.** If $V\ge2K$, the error is exactly $\max_{m\le K} e_h(m)$, even for nonlinear decoders. This remains an upper bound at smaller vocabularies. For $h\ge1$ the corresponding mixed-score error is exactly $\eta$ times this value under the same vocabulary condition.
+
+**Upper bound.** At fixed lengths $a,b$, the overlap $C=\sum_{v,j\le y_v}z_{vj}(X)$ takes integer values from zero to $m=\min(a,b)$. The record determines the expectations of $1_{\{|X|=b\}}\binom{C}{u}$ through $u=h$. Expand the binomial into products of distinct active indicators. Consequently the expected value of any polynomial of degree at most $h$ in $C$ is available with its length weight. Choose separately at each length the best polynomial for $k/(a+b-k)$ on this grid. The length masses sum to one. The largest error for a given $m$ occurs at $a+b=2m$, as proved in §889. If $h\ge m$ use exact interpolation.
+
+**Lower bound.** Fix $m$ and the query consisting of $m$ distinct words in a set $A$. Take $m$ other distinct words in $B$. Draw $k$ first. Draw a uniformly random $k$-subset of $A$ and an independent uniform $(m-k)$-subset of $B$. Their union is the possible answer. Conditional on $k$, the probability of containing a specified collection of $i$ elements of $A$ and $j$ of $B$ is
+$$
+\frac{\binom{k}{i}\binom{m-k}{j}}{\binom{m}{i}\binom{m}{j}} .
+$$
+This polynomial in $k$ has degree at most $i+j$. Higher thresholds and requests for words outside the two sets give zero. Thus two distributions of $k$ with equal moments through $h$ agree on **every** stored entry. Their expected Jaccard scores may differ. Section 889 constructs such laws with difference $2e_h(m)$. No answer from a shared record can be closer than half the difference to both. Taking the largest such radius proves the claim. With the mixed score, order one already supplies F1 exactly.
+
+This argument specializes the relation between [polynomial approximation and probability laws with equal low moments](https://arxiv.org/abs/1504.01227) to a record containing *all* low-order word events. Matching the moments of overlap alone would be insufficient without the construction using the two groups of words.
+
+## 889. Exact finite certificates and an error bound independent of length
+
+Let $s=a+b$, $m=\min(a,b)$ and $f_s(k)=k/(s-k)$ for $0\le k\le m$. When $h<m$, for each choice of $h+2$ distinct grid points $x_i$, set
+$$
+w_i=\left(\prod_{j\ne i}(x_i-x_j)\right)^{-1},\qquad
+E(x;s)=\frac{s}{\prod_i(s-x_i)\sum_i|w_i|}.
+$$
+The minimum uniform polynomial error is **the largest** $E(x;s)$ among these choices.
+
+**Lower certificate.** The coefficients $w_i$ annihilate all polynomials of degree at most $h$, by inspecting the leading coefficient in Lagrange interpolation through the $h+2$ points. Also $\sum_i w_i/(s-x_i)=1/\prod_i(s-x_i)$, as seen by clearing denominators and evaluating at all $x_i$. Hence $\sum_i w_i f_s(x_i)=s/\prod_i(s-x_i)$. Normalization by $\sum_i|w_i|$ gives the lower bound. Twice the normalized positive and negative parts separately give probability laws with equal moments through order $h$ and with expectations differing by $2E(x;s)$.
+
+**Matching upper certificate.** Interpolate $p(x_i)=f_s(x_i)-\operatorname{sign}(w_i)E(x;s)$. Its top coefficient cancels, leaving degree at most $h$. If all grid errors have magnitude at most $E$, this is a matching polynomial. Otherwise add a most-violated grid point. Between two existing points remove the endpoint with the same error sign as the inserted point. Outside the existing points replace the nearest point if its sign agrees. If its sign differs remove the farthest point. In every case the errors at the new ordered points alternate and have magnitude at least $E$, with one strictly larger. Their signs must agree with the new weights, since the weighted sum is strictly positive. Thus the new lower certificate is strictly larger. A finite grid has finitely many possible supports. Repeating terminates at a matching upper bound. This is a discrete exchange procedure using only rational numbers. The proof covers $h=0$ too.
+
+For fixed support, $\partial_s\log E=1/s-\sum_i1/(s-x_i)<0$. The grid is unchanged as $s$ grows with $m$ fixed. The maximum over supports is therefore largest at $s=2m$. This justifies reducing §888 to equal lengths. At order one, the largest chord gap on each equal-length grid gives the simpler expression
+$$
+e_1(m)=\tfrac12\max_{0\le k\le m}\left(\frac{k}{m}-\frac{k}{2m-k}\right).
+$$
+A downward shift of that chord by $e_1(m)$ attains it. The two endpoints with the maximizing interior point give the dual certificate. For $m=1$ the gap is zero.
+
+**Uniform bound.** On the continuous interval put $x=1-2k/m$. Then $f_{2m}(k)=4/(3+x)-1$. By [Kraus, Vassilevski and Zikatanov, Theorem 2.1](https://arxiv.org/pdf/1002.1859#page=3), the degree-$h$ uniform error of the reciprocal $1/(3+x)$ on $[-1,1]$ is $(3-\sqrt8)^h/8$. The constant case follows by averaging the endpoint extremes. Therefore
+$$
+\max_{m\le K}e_h(m)\ \le\ \tfrac12(3-\sqrt8)^h .
+$$
+The bound is asymptotically tight for fixed $h$ as both vocabulary and length limits grow. Round the $h+2$ continuous alternating extrema to distinct grid points in the scaled interval for large enough $m$. The lower certificate on those points converges to the continuous error by continuity of all finite products. This gives a resolution guarantee independent of $K$, although the **number of stored interactions** can still grow very rapidly. A uniform score error $\epsilon$ bounds regret for the maximizing choice on any fixed finite menu by $2\epsilon$ by applying the error once to each of two choices. That guarantee is relative to the encoded probability law.
+
+## 890. Measure only distinctions that exist in the source
+
+In a real passage the admissible outcomes are the nonempty normalized bags obtained from original intervals. Repeated intervals with the same bag have identical score columns. Let $A_b$ contain one occurrence row $z(x)$ for each **distinct** legal bag with $b$ words. Restricting the argument of §886 to this list gives rank $\sum_b\operatorname{rank}(A_b)$, even if the only permitted queries are the same legal bags. This rank suffices for arbitrary bag queries too. Agreement on the restricted queries makes the difference of the mean fields orthogonal to its own span, so it vanishes. A normalized law saves one dimension if the nonempty list is nonempty. For any positive Jaccard component, §887 gives the number of distinct bags as the rank.
+
+The [integer calculation](src/acorn.py) keeps a separate basis at each resulting length. A sequence of rows $r_1,\ldots,r_n$ has the same span at every prefix as $r_1,r_2-r_1,\ldots,r_n-r_{n-1}$ by telescoping. Consecutive overlapping quotations often give sparse differences. Eliminate the largest remaining column with a previous pivot of that column. If its entry is $a$ and the earlier pivot entry is $b>0$, set $g=\gcd(a,b)$ and replace the new row by $b/g$ times itself minus $a/g$ times the pivot. This preserves the span with the earlier rows and eliminates the column. Store an independent row with positive leading entry after dividing by its signed common factor. All operations use arbitrary precision integers. The number of independent rows remains valid as the list grows. The modular calculation uses the original incidence rows and is independent of these sparse differences.
+
+There is a useful limiting case. If we keep positions distinct, all contiguous intervals of the same length are independent. In order of increasing start, each row has a leading one at a new position, and later rows cannot contain that position. The triangular argument and §886 give **full rank** over starts and lengths together. Thus changing the query from a word anywhere to a word at a specified position can eliminate most of the savings. A model constrained to use one start and one end logit per position is a smaller family of laws. The unrestricted rank calculation cannot imply a lower bound against that parametric family.
+
+## 891. The exact peak needed to stop, given the answer length
+
+[Study](OLIVE.md). Is the proposed multiset $A$ already best under the uncertain reference distribution? Let $a=|A|\in[1,K]$ and $p=\Pr(X=A)$ after merging identical bags. Let $u_r=\Pr(X\ne A,\ |X|=r)$ for $1\le r\le K$. Empty references contribute zero to all choices under this convention and are set aside. Write $q=\sum_r u_r$. Work with raw masses or probabilities. For a competitor $B\ne A$ of length $b$ write $d=1-F(A,B)>0$. Holding only $p,a,K,q$ fixed, a unique winner is forced if
+$$
+p>C(a,K)q,\qquad
+C(a,K)=
+\begin{cases}
+ 2(2a+1)/(a+2), & a<K,\\
+ 2a/(a+1),& a=K.
+\end{cases}
+$$
+With equality the proposed bag is still a maximizer but uniqueness is no longer guaranteed. Below the threshold there is a compatible distribution for which the proposal loses. The converse considers unrestricted bags with at least two fresh vocabulary entries outside $A$. Sufficiency holds on any menu containing $A$.
+
+**Proof.** View the occurrence vectors of §885 as sets. Let $R$ be a nonempty reference of length $r$. If $b\le a$, put the two F1 scores over the larger denominator $a+r$. Then
+$$
+F(B,R)-F(A,R)\le\frac{2|B\setminus A|+(a-b)F(B,R)}{a+r}
+\le\frac{|A\triangle B|}{a+r}\le d\frac{2a}{a+r}.
+$$
+When $b>a$, let $s=|B\setminus A|$. Now
+$$
+F(B,R)-F(A,R)\le \frac{2\min(s,r)}{b+r},
+\qquad d=\frac{a-b+2s}{a+b}.
+$$
+For $s\ge b-a$, the ratio $\min(s,r)/(a-b+2s)$ is nonincreasing by considering the two sides of $s=r$. Thus the worst bound for this $b$ is at $s=b-a$. With $h=b-a>0$ the gain divided by $d$ is at most
+$$
+G_h(a,r)=\frac{2(2a+h)}{a+h+r}\min(1,r/h).
+$$
+The largest such bound over $r$ occurs at $r=h$. For $r\le h$ the function is increasing and for $r\ge h$ it is decreasing. Equivalently, maximizing over both $b$ and $r$ can use the looser bound $2(a+b)/(b+1)$ for $b>a$, with equality at $b=a+1,r=1$. The last expression decreases with $b$ and is larger at $a+1$ than $2a/(a+1)$. If $a=K$ the larger length is unavailable. These are precisely the coefficients displayed above.
+
+The mass at $A$ opposes every rival by $pd$. The rest can favor that rival by at most $qCd$. To attain the bound at $a<K$, add one fresh word and let all remaining mass be on the single new word. At $a=K$ replace one occurrence by a new word and use the same singleton reference. These rivals attain equality and win below the stated limit. If all masses vanish, the scores all tie.
+
+If we keep just $K$ and the two masses, maximize $C(a,K)$ over $a$. The worst factor is $1$ at $K=1$ and $2(2K-1)/(K+1)$ at $K\ge2$. The sharp threshold conditional on a nonempty answer is therefore $1/2$ at $K=1$ and $(4K-2)/(5K-1)$ otherwise. For $K=30$ this is $118/149$. For a singleton proposal with any longer alternative allowed the threshold falls to $2/3$. These bounds sharpen the length-independent [80 percent condition](#691-when-a-single-posterior-peak-is-sufficient).
+
+## 892. An optimal test with only the length law of the remaining answers
+
+Define $G_0(a,r)=2a/(a+r)$. The sharp condition for a unique maximizing bag using only $A,p$ and $(u_r)$ is
+$$
+p>\max_{0\le h\le K-a}\sum_{r=1}^K u_r G_h(a,r).
+$$
+For a non-strict optimum replace $>$ by $\ge$. This test accounts for the fact that **one rival must beat the proposal under the whole distribution**. Maximizing over a different rival for each possible reference length can be wasteful.
+
+**Sufficiency.** Section 891 bounds the relative gain for every competitor at every length $r$ by the $h=0$ expression for $b\le a$ or the $h=b-a$ expression for $b>a$. Multiply by the length masses, subtract $p$, and use $d>0$.
+
+**Sharpness.** Choose a maximizing $h$. For $h=0$ replace any one occurrence of $A$ by a fresh word. For positive $h$ append $h$ copies of that word. At every remaining length $r$ put all its mass on $r$ repetitions of the fresh word. The overlap with $A$ is zero and that with the rival is one in the first case or $\min(h,r)$ in the second. These achieve the displayed gain for **every** $r$ at once. Thus a single fresh word suffices for the unrestricted converse, also with repeated words in $A$. The equality case has a tie. Particular source quotations may make this adversarial construction impossible, so the certificate is deliberately conservative there.
+
+The sharper test needs $O(K^2)$ rational operations per proposal, or a matrix of precomputed coefficients for each possible $a$. It looks only at the probabilities of lengths and the mass on one bag. If the inequality fails, compute the full word field, or acquire enough additional information to separate the remaining candidates. This is adaptive computational resolution. It does not change the stored distribution or the original reader's predictions.
+
+## 893. Decisions from the same uncertain quotation
+
+Fix a paragraph and the set of endpoints that were actually paid for. Let $I$ be all intervals of at most 30 original wordpieces beginning and ending in this set. Interior words may have received fewer layers. An interval is still read back as the complete original substring between its endpoints. Write $s_i$ for the sum of the two predicted endpoint logits of interval $i$ and $t>0$ for a temperature. The explicit distribution is
+$$
+p_i=\frac{\exp((s_i-\max s)/t)}
+{\sum_{j\in I}\exp((s_j-\max s)/t)}.
+$$
+This operation uses a product of the endpoint scores restricted to legal pairs. It need not be the conditional law of the human answer. Even the sum of the original endpoint logits depends on model choice and rounding.
+
+Each $i$ contains a bag of normalized words $B_i$ and a set of actual positions $Q_i$. The two define different decisions. For either representation $R$ use
+$$
+U_R(i)=\sum_{j\in I}p_j \frac{2|R_i\cap R_j|}{|R_i|+|R_j|}.
+$$
+For words, take multiset intersection and set the quotient to zero if both bags are empty. Grouping by equal $R_i$ adds the probabilities without altering any $U_R$. A maximizing interval for expected overlap must use the maximum over the **entire** action set, even groups assigned zero reference mass by a discretization. For example, two singleton references with equal probability give an available two-word answer containing both score $2/3$, greater than the $1/2$ of either singleton. A zero-mass action can win outright.
+
+The expected word field of §885 answers the $U_B$ queries. For a finite distribution with masses $w_j/M$, use an array $H_{u,b}=\sum_{j:|B_j|=b}w_j{\bf 1}\{u\in B_j\}$ on occurrence identifiers $u$. Let $D$ be the least common multiple of $1,\ldots,2K$, for $K$ the maximum nonempty bag size or one if all are empty. Then
+$$
+MD U_B(i)=\sum_{u\in B_i}\sum_{b=1}^{K} 2H_{u,b}\frac{D}{|B_i|+b}
+$$
+is an integer. Replace word occurrences by position identifiers to obtain $U_Q$. No floating comparison between two utilities is needed. Break ties by descending original score and then ascending pair of endpoint addresses. In each group only its best representative under these tie rules can win. The strict tests of §§891–892 decide when the highest-mass nonempty bag must be the unique best group. Otherwise the implementation considers every feasible group, including those with no reference mass. If all reference mass is on the empty bag, choose the original endpoint mode.
+
+Here $K\le30$, $D\le9\,690\,712\,164\,777\,231\,700\,912\,800$ and $M\le2^{25}$. $MD$ bounds every score numerator by nonnegativity and $U_B\le1$. In the histogram proof comparisons the additional positive factors needed to clear denominators are bounded by $2(2a+h)\min(h,r)\le3600$ for $a+h\le30$ and $r\le30$. Hence every sum is bounded by $3600MD<2^{128}$. The decoder [uses 128-bit unsigned accumulation](native/plum.cpp) for these comparisons and stores the mass in 64 bits. The selected score is converted to floating point only for diagnostics.
+
+## 894. What changing the number of probability units can guarantee
+
+Order the $m$ legal intervals by start and then end. Define the cumulative law $C_j=\sum_{i\le j}p_i$, $C_0=0$ and $C_m=1$. Take the nearest integer to $M C_j$ with any consistent monotone convention at a half. Adjacent differences give nonnegative integer masses adding to $M$. This also works when omitted positions are interspersed with zero weight. Define $\tilde p$ by dividing those masses by $M$. If $e_j=\mathrm{round}(M C_j)/M-C_j$, then $e_0=e_m=0$ and
+$$
+\mathrm{TV}(\tilde p,p)=\tfrac12\sum_{j=1}^m|e_j-e_{j-1}|
+\le\sum_{j=1}^{m-1}|e_j|\le\frac{m-1}{2M}.
+$$
+This is a bound for exact cumulative sums. Binary64 normalization and exponentiation are numerical operations. The experiment also measures the realized variation against the unrounded numerical law and checks the formula allowing $10^{-10}$ in the variation comparison. Only decisions **after** integer rounding are claimed exact.
+
+For any action with utility in $[0,1]$ the change in expected utility is at most total variation by the positive and negative parts of the signed mass error. The regret under $p$ of choosing the maximizer under $\tilde p$ is at most twice that amount by applying the bound once to each action. If the best distinct bag under either distribution has a gap exceeding twice the variation, the other distribution has the same winning bag. Conversely, on opposite sides of a tie the winning words can differ even under arbitrarily small perturbations. No statement about changing a human answer follows from this bound.
+
+A smaller $M$ can change which quotation is returned or leave every address unchanged. It leaves the source, neural computation, semantic coverage and set of admissible answers unchanged. This control isolates one numerical resolution from the separate questions of how many positions are available to the model and how much of a text a reader may request.
+
+## 895. How much evidence is enough to prove the best phrase?
+
+Take any nonempty proposed word bag $A$ of length $a\le K$. A random reference $R$ has length $r\le K$ and overlap $t=|A\cap R|$, with all repetitions counted. We allow arbitrarily many copies of each vocabulary word. Use a vocabulary containing a word not in $A$ for the sharp converses below. Empty references contribute zero to every nonempty action and can be dropped without rescaling.
+
+Let $m_r=\Pr(|R|=r)$ and $s_r=E[t\,{\bf1}\{|R|=r\}]$. These two sequences alone determine the proposal's expected score
+$$
+S(A)=\sum_{r=1}^K\frac{2s_r}{a+r}.
+$$
+For each proposed record of information define $W$ as the greatest expected score that **any distinct bag** can have for **any law consistent with that record**. Then $S(A)>W$ is necessary and sufficient for all compatible laws to give a unique winning bag $A$ among nonempty answers. With $\ge$ it forces optimality, allowing ties. A restricted menu containing $A$ may justify even more stops. Two source locations with identical bags always have the same utility and need a separate address tie rule.
+
+A first compression keeps only $m_r,s_r$. A rival $B$ of size $b$ shares $c$ occurrences with $A$. Take $1\le b\le K$, $0\le c\le\min(a,b)$, excluding $a=b=c$. Every occurrence is an identifier consisting of a word and its copy number. Separate the identifiers in $A$ from those outside $A$. Then
+$$
+|B\cap R|\le \min(c,t)+\min(b-c,r-t).
+$$
+Averaging conditional on $r$ and using concavity gives the sharp bound
+$$
+W_1=\max_{b,c}\sum_{r=1}^K\frac{2}{b+r}
+\left[\min(c m_r,s_r)+\min((b-c)m_r,r m_r-s_r)\right].
+$$
+**Attainment.** Order the occurrences of $A$ so that smaller copy numbers always come first for a given word. A prefix is then a bag. Take a single fresh word $z$. At each positive length mass mix the floor and ceiling of $s_r/m_r$ so the conditional mean of $t$ is exactly $s_r/m_r$. For each realized $t$ let the reference be the first $t$ occurrences of $A$ together with $r-t$ copies of $z$. For every $(b,c)$ use the first $c$ occurrences and $b-c$ copies of $z$ as the rival. The overlap inequality is an equality. Since both kinks of its right hand side are at integers, interpolation between neighboring integers also attains the concavity bound. One completed law works at once for every size and overlap of the rival.
+
+## 896. From shared counts to the identity of each shared word
+
+Suppose we know the entire joint distribution $p_{rt}$ of reference length and overlap count. Keep the same set of rivals. Apply the previous argument directly to each cell to get
+$$
+W_2=\max_{b,c}\sum_{r,t}\frac{2p_{rt}}{b+r}
+\left[\min(c,t)+\min(b-c,r-t)\right].
+$$
+The same prefix construction with the **actual** distribution of $t$ attains this bound. This record includes the mass of the proposed bag as $p_{aa}$. It also contains every statistic used by §892. Therefore the exact test using $W_2$ must accept every strict success of the length law test. $W_1$ alone need not contain that mass.
+
+Next record also $q_{ur}=\Pr(u\in R,|R|=r)$ for each occurrence $u$ belonging to $A$. For each rival length $b$ define
+$$
+d_{ub}=\sum_r\frac{2q_{ur}}{b+r},\qquad
+T_b(c)=\text{sum of the largest }c\text{ values of }d_{ub}\text{ among }u\in A.
+$$
+Within a single word these values are nonincreasing with copy number. Sorting ties by earlier copy number selects a legitimate bag. The sharp answer is
+$$
+W_3=\max_{b,c}\left[T_b(c)+
+\sum_{r,t}\frac{2p_{rt}}{b+r}\min(b-c,r-t)\right].
+$$
+Indeed, the contribution of the covered occurrences is at most $T_b(c)$. For the converse take **any** compatible law. Keep $A\cap R$ unchanged in every realization and replace the $r-t$ remaining occurrences by copies of a fresh word. Every observed statistic survives. The rival takes the best $c$ occurrences and uses that fresh word for all its remaining positions. The bound is attained for every $(b,c)$ under this one law. A rival extending a word already in $A$ cannot give a larger bound.
+
+## 897. All word probabilities and the nearest distinct answer
+
+If $q_{ur}$ is known for **all** occurrences then the expected score of any bag $B$ of size $b$ is simply $\sum_{u\in B}d_{ub}$. To maximize it at a given size take the largest $b$ contributions, respecting copy order at ties. Zero-score copies may be supplied by an unused word. If the result differs from $A$, this is also the best distinct bag at size $b$. Only one case remains, when $b=a$ and the sorted answer is exactly $A$.
+
+At this size delete the last copy of any word present and add the next copy of a **different** word. Among all such valid exchanges the best is a highest-scoring distinct competitor. To see why, every exchange from $A$ has nonpositive score change by optimality. A rival of the same size must drop some copies and add equally many from disjoint word types. Match those deletions to the additions in any order. Each lost contribution is at least that of the last available copy of the deleted type. Each gained contribution is at most that of the first new copy of the added type. Every pair thus contributes at most the best legal exchange, itself nonpositive. Their sum cannot do better. The argument handles tied optima as well. If the only goal is to preserve the original endpoint mode and it already wins the address tie, it is enough to show that no unrestricted bag has a strictly larger expected score.
+
+Maximize the best different score over the possible sizes to obtain $W_4$. By inclusion of compatible laws,
+$$
+W_1\ge W_2\ge W_3\ge W_4.
+$$
+The last comparison uses the full occurrence information in addition to the earlier statistics, though only its occurrence marginals are needed for computing $W_4$. If all the inequalities fail, the proposed interval can still be the best allowable source quotation. An unrestricted word bag may be absent from the source. These tests avoid work only to the extent that the cost of constructing the observations is lower than the cost of the decisions they replace.
+
+## 898. Storing only word cuts within a block
+
+For normalized quotations let $T(s)$ be the ordered sequence of words returned by [the exact scorer](experiments/common.py). It first lowercases the quoted string, deletes ASCII punctuation, replaces separate occurrences of “a”, “an” and “the” with spaces, and splits on whitespace. A separator consisting of an ASCII space satisfies
+$$
+T(u\,\text{space}\,v)=T(u)\mathbin\Vert T(v)
+$$
+where $\Vert$ is sequence concatenation. The separator prevents context-sensitive case conversion across the cut, is not deleted, provides a word boundary next to a word character and is then removed by splitting. Using the space only at the end of the pipeline would be unsafe. For example, normalizing a string that includes a hyphen can concatenate two wordpieces. For another language, tokenizer or normalization function, either establish the separation identity on the chosen cuts or verify it on the requested phrases.
+
+Choose one such space in every gap that has one between two consecutive wordpieces. The pieces on each side must not touch the removed space. Keep the whole intervening characters. The resulting blocks have lengths $n_1,\ldots,n_g$ measured in wordpieces. For each block retain its normalized words, its normalized suffixes from all possible starts and its normalized prefixes to all possible ends. Also record the words of each interval with both cuts inside the block, up to the cap of $L$ wordpieces. For an interval crossing one or more block boundaries, concatenate the suffix of its first block, the uncut interior and the prefix of its final block. Repeated application of the identity proves this gives the exact ordered words of the original slice. Occurrence counts must be **restarted** on that reconstructed sequence if repeated words are to be counted correctly.
+
+For a block of length $n$ write $d(n,L)=mn-m(m-1)/2$ where $m=\min(n,L)$. The number of within-block interval references is $\sum_i d(n_i,L)$ versus $d(\sum_i n_i,L)$ before any separation. Add at most two side references per position and one full reference per block. This counts references, not the varying lengths of the word sequences they address. The [compact implementation](src/beech.py) reuses equal substrings within a passage. The extreme of one block pays for every internal interval. With a space between every pair of pieces the internal count drops to the number of pieces. In the numerical experiment decoding is checked against the direct scorer on every interval, including cuts inside individual words.
+
+## 899. A test before coalescing any equal answers
+
+Choose the single maximum-scoring interval, using the earliest start and end on a tie. Suppose its normalized bag $A$ is nonempty and its integer mass is $v$ out of $M$. The total mass of its bag can only be larger and the total mass of nonempty alternatives can only be smaller than $M-v$. Thus
+$$
+v\ge C(a,K)(M-v)
+$$
+with $C$ from §891 is sufficient to stop immediately. There is no need to identify the other bags. With cumulative rounding as in §894, only two rounded cumulative values are needed after summing the exponential weights, one at the end of this interval's slot and one before it. This still pays for the scan that calculates the sum. A **non-strict** test is safe here. The proposal is the original mode, which has priority in any expected-score tie.
+
+If this test fails we need only positive integer masses to form the length, overlap and occurrence records of §§892 and 895–897. A remaining uncertainty about the optimum requires scoring *every feasible action* unless another bound intervenes. This distinction between possible observations and possible returns is essential for preserving zero-mass winners. A direct scan in increasing order with an update on a better score or on the same score and a better endpoint sum yields the same tie rule as grouping by normalized bags. With zero mass on all nonempty answers the initial mode is returned unchanged. All integer comparisons use the bounds in §893. The extra bounds from §§895–897 are sums of expected overlap terms, each nonnegative, with total numerator at most $MD$ for each feasible competitor.
+
+## 900. Treat an inactive word as a boundary condition on a trajectory
+
+Consider a deterministic bidirectional transformer. Keep the token identities, positions, types, attention scale and set of visible keys at each original position fixed. Let $S_\ell$ be the active positions in block $\ell$, with $S_{\ell+1}\subseteq S_\ell$. Every active position still has its own live query vector. Attention receives fresh keys and values at $S_\ell$ and a supplied pair $(k_{i\ell},v_{i\ell})$ for each missing position. Only rows in $S_\ell$ receive a residual, normalization and feedforward update. Apart from attention assume that each block acts separately on positions and all stochastic training effects are off.
+
+**Exact replay.** If the supplied pairs are the original joint model's pairs on those positions, every surviving row has exactly its original state and answer scores in real arithmetic. The input embeddings agree by construction. Assuming agreement at entry to a block, every fresh projection on a live row agrees. The supplied projections equal the remaining keys and values. The same attention function therefore returns the same weighted sum at every live row. The subsequent row operations preserve agreement. The nesting assumption ensures that only surviving rows start the next block. Induction proves the claim. It does not imply the same winning answer when one of the original endpoints is forbidden.
+
+A passage-only trajectory sets these boundary data by solving the original recurrence without the question. This is feasible at writing time and can be expensive in storage. There is no exact-replay theorem for a state that never saw the question. The [controlled replacement](ASPEN.md) uses three comparisons. True joint boundary values isolate the damage from restricting the output. A length-aligned passage fixes the offset without seeing the question words. One fixed offset permits reuse for different questions. Partial replay on selected blocks does not inherit the induction on subsequent blocks after any missing messages.
+
+## 901. The potential at a live query and the real price of stored context
+
+For one query vector $q$ of head width $d$ split the original positions into live and stored groups $L,C$. Fix the keys and values of the chosen intervention. Define
+$$
+\Phi(\eta,\lambda)=\log\left[
+\sum_{i\in L}e^{q^Tk_i/\sqrt d+\eta^Tv_i}
++e^\lambda\sum_{i\in C}e^{q^Tk_i/\sqrt d+\eta^Tv_i}\right].
+$$
+Then $h(\lambda)=\nabla_\eta\Phi(0,\lambda)$ is the reply, and $u(\lambda)=\partial_\lambda\Phi(0,\lambda)$ the fraction of total attention assigned to the stored positions. With both groups nonempty let $h_L,h_C$ be the two conditional means. Then
+$$
+h=(1-u)h_L+u h_C,\quad
+\dot u=u(1-u),\qquad \dot h=u(1-u)(h_C-h_L).
+$$
+A dot denotes change with log weight $\lambda$. With equal group multipliers the ordinary normalized sum gives the initial condition at zero. The exact solution for an extra multiplier $\rho\ge0$ is $u_\rho=\rho u/(1-u+\rho u)$. This controls how much context a head receives without changing the order of its words. At zero weight the stored positions can be dropped entirely. The equations fix the incoming query. A live row in a later layer has a new query that can depend on all prior choices.
+
+For hidden width $D$, feedforward width $F$, active counts $s_\ell$ and visible key counts $m_\ell$, the live dense multiply-add estimate through the two-output head is
+$$
+(4D^2+2DF)\sum_\ell s_\ell
++2D\sum_\ell s_\ell m_\ell+2D s_{\rm last}.
+$$
+The first term includes three live projections and the attention output map. The two attention products involve every visible key, so restoring missing context increases the second term even with no increase in $s_\ell$. Each restored key and value pair uses $4D$ bytes at two bytes per scalar. Keeping both across twelve layers at $D=384$ costs 18,432 bytes per source position, before source strings, offsets, models, headers or retrieval data. This separates three prices, writing, moving stored numbers and doing new arithmetic. A reduction in one cannot by itself establish faster service.
+
+## 902. The exact cost of trusting stale context
+
+Keep a single incoming attention query fixed. Normalize the observed unnormalized attention factors to sum to one. The live group has observed mass $L=1-u$ and the cached group has mass $u$. Let $0<u<1$. Choosing the weight $w\in[0,1]$ returns $(1-w)h_L+w h_C$ for the two observed conditional means of §901. The weight must depend only on $u$ and the error limits below. We seek a minimax rule for this family when the number of keys and the proportions within each group can be arbitrary.
+
+The live factors and values are exact. Each cached factor needs an unknown positive multiplier $r_i\in[a,b]$ with $0<a\le b<\infty$ to equal the true one. All **observed** values together have diameter at most $D>0$ in a norm. A true cached value can depart from its observation by at most $E$. Use units of $D$ and put $e=E/D$. Write
+$$
+A=ua,\quad B=ub,\quad \delta=B-A,\quad
+z_0=L+A,\quad z_1=L+B,\quad Z(x)=z_0+\delta x,\quad s(x)=1-L/Z(x).
+$$
+The greatest possible error divided by $D$ is
+$$
+R(w)=\max\{G(w),H(w),w+(e-1)s(1)\},
+$$
+where
+$$
+G(w)=\max_{0\le x\le1}\{Bx/Z(x)-wx+e\,s(x)\},
+\qquad H(w)=\max_{0\le x\le1}\{(1-x)(w-A/Z(x))+e\,s(x)\}.
+$$
+
+**Proof.** Denote the true probability vector by $P$ and the vector reweighted to stored share $w$ by $Q_w$. For fixed multipliers the error is bounded by the diameter times $\mathrm{TV}(P,Q_w)$ plus $E$ times the true cached share. This follows by assigning the positive and negative parts of the signed mass difference to two convex averages. The bound is attainable on a line. Give the observed values with positive signed mass one common endpoint and the others the opposite endpoint, at distance $D$. Move each true cached value by $E$ in the direction of the resulting difference.
+
+For a fixed mean multiplier in the cached group the denominator is fixed. Each absolute difference in its contribution to total variation is a convex function of its multiplier. Split a cached observation into two at the endpoints $a,b$ with the same weighted mean. This preserves $u$ and the true cached mass, and can only increase the worst error. Thus it suffices to keep one live position, and two cached positions with observed fractions $x,1-x$ of the cached group. Give them multipliers $b,a$. The total true normalizer is $Z(x)$ and the true cached share is $s(x)$. Divide each cached signed difference by its observed mass. The high group now has the larger difference. When the two signs differ the maximizing positive event therefore takes the high group and may add the live group. Its two possible values, including the additive value error, are the expressions in $G$ and $H$. When both cached differences are positive the event takes both, giving $s(x)-w+e\,s(x)$, maximized at $x=1$ and already in $G$. When both are negative the event takes only the live group, giving $w+(e-1)s(x)$. Its maximum at $x=0$ is in $H$ if $e\le1$. For $e>1$ its maximum is instead at $x=1$, giving the third expression. Zero-mass groups can be dropped. Each candidate event is realized by a specific choice of $x$ and scalar values. This proves equality over the declared information class. With a fixed collection of indivisible real tokens the result is in general an upper bound.
+
+## 903. The unique weight minimizing the worst error
+
+If $a=b$, the true stored share is $s_0=A/z_0$, the conditional proportions do not change and $R(w)=|s_0-w|+e s_0$. Set $w=s_0$. If only a live group exists, take $w=0$ with zero error. With only a stored group take $w=1$. The maximum change in that group's distribution is $(\sqrt b-\sqrt a)/(\sqrt b+\sqrt a)$ by maximizing $bx/(a+(b-a)x)-x$, so add $e$ to that number. The remaining case has $0<u<1$ and $\delta>0$.
+
+For $w>0$ the two maximizing values of $x$ in §902 are
+$$
+x_J=\mathrm{clip}_{[0,1]}\frac{\sqrt{T_J/w}-z_0}{\delta},
+\qquad T_G=B z_0+eL\delta,\qquad T_H=A z_1+eL\delta.
+$$
+Indeed, the derivative of each objective is $T_J/Z(x)^2-w$, strictly decreasing in $x$. At $w=0$ take both maximizers equal to one. Since $T_G-T_H=L\delta>0$, $x_G\ge x_H$. The envelopes $G,H$ are respectively nonincreasing and nondecreasing. Their difference has derivative $-x_G-(1-x_H)$ between $-2$ and $-1$, by substituting the maximizing $x$ and differentiating. This also holds at the clipping boundaries by continuity.
+
+For fixed $x$, the first objective minus the second is $s(x)-w$. Thus $G-H$ is nonnegative at $s(0)$ and nonpositive at $s(1)$. There is exactly one crossing $w_*$ in that bracket. Up to $s(1)$ the third expression in §902 is bounded above by the value of the first objective at $x=1$. Consequently the crossing minimizes the maximum of all three terms. It is the only minimizer. To its left the first objective decreases strictly up to the crossing, because $x_G$ cannot be zero there. If both maximizers were zero at the crossing then $w_*=s(0)$, but the derivative of the first objective at $x=0,w=s(0)$ is strictly positive. To the right $H$ increases strictly if $x_H<1$ at the crossing. If $x_H=1$ there, both maximizers equal one and $w_*=s(1)$. The third term increases strictly from that common value. These arguments also explain why the live-only event must be retained for general $e$ and $w$.
+
+The optimizer can use bisection. After $j$ halvings returning the bracket midpoint costs at most $D[s(1)-s(0)]/2^{j+1}$ in excess worst-case error. This follows because every candidate risk has slope at most one in magnitude in units of $D$. There is also a finite solution. Write
+$$
+M(T,w)=\min_{z_0\le z\le z_1}(w z+T/z),\qquad
+G-H=1-w-\frac{M(T_G,w)-M(T_H,w)}{\delta}.
+$$
+The minimum is the endpoint expression or $2\sqrt{wT}$. The four switch values $T_J/z_i^2$ divide the bracket into at most five parts. On each, setting the difference to zero is a quadratic or a linear equation in $\sqrt w$. Retain the root in the appropriate part. This eliminates the need for a dense grid of weights. The envelope form and interval solver avoid subtraction of large nearly equal terms when $a$ and $b$ are close.
+
+For one fixed head, a desired $0<w_*<1$ can be obtained from §901 by multiplying the supplied cached factors by $w_* (1-u)/(u(1-w_*))$. It also requires knowing $u$, a quantity that many fast attention implementations do not return. Estimating interval endpoints and a diameter from the same model adds work and uncertainty. This local calculation does not assume the same error model will hold in a later block, or that its minimax decision improves real answer accuracy.
+
+## 904. What changes if the cached words cannot split?
+
+Assume the conditional cached weights are known and fixed at $\pi_1,\ldots,\pi_m>0$ with sum one. The error sets for the individual multipliers and values remain those in §902. The exact risk $R_\pi$ follows the **same formula** with $x$ restricted to the subset sums of the $\pi_i$. To see why, express total variation as the maximum signed difference over all subsets of the live and cached positions. For a fixed subset, adding $e$ times the true cached share gives a linear fractional function of the multipliers with positive denominator, plus a constant. With all but one multiplier held fixed this is monotone or constant. Maximizing one coordinate at a time therefore gives a corner of the entire box for this subset. Interchange the two finite maxima. The indices at the upper corner value have total conditional weight $x$. The maximizing event argument and the scalar value construction of §902 apply without splitting any word. The values zero and one are always possible subset sums so the end cases still apply.
+
+Let $d_\pi$ be the largest gap between consecutive distinct attainable sums. It is at most $\max_i\pi_i$, because taking cumulative sums in **any** order gives an increasing path with each step at most that large. With the notation of §903,
+$$
+0\le R(w)-R_\pi(w)
+\le \frac{T_G\delta}{4z_0^3}d_\pi^2.
+$$
+Indeed, an endpoint optimum is attainable. For an interior optimum of either objective the first derivative vanishes. The magnitude of the second derivative is at most $2T_G\delta/z_0^3$. Use the nearest attainable sum at distance at most $d_\pi/2$ and Taylor's bound. The third term has no gap. In particular the weight minimizing $R$ incurs at most this much excess worst-case error **on the fixed weights** too, since the inequality holds at their own optimum. These comparisons use diameter units. The constant may be large if the two endpoint multipliers have very different magnitudes.
+
+If $\pi_i=c_i/M$ for positive integers summing to $M$, start with bit zero set. For each $c_i$ take the union of the current bit set and a copy shifted left by $c_i$. Induction on the number of items proves that the final bits represent exactly the attainable numerators. This takes $O(m\lceil(M+1)/W\rceil)$ word operations on a machine with $W$-bit words, plus the cost of extracting bits. Store the sorted sums once. For each of the two objectives only the attainable sums immediately bracketing its continuous maximizer need evaluation, because it increases before that maximizer and decreases afterwards. This gives an exact risk query in $O(\log(M+1))$ comparisons. Rounding measured softmax weights to that denominator changes the problem. The arithmetic ceiling and the risk gap must be reported separately.
+
+## 905. Why a larger value error can call for more stored context
+
+Keep $0<u<1$ and $0<a<b$. Under §902 the optimal weight is **nondecreasing** in $e$. At the crossing, let $x_G,x_H$ be the two maximizing fractions in §903. Differentiating the equality $G=H$ with respect to the value uncertainty gives
+$$
+\frac{d w_*}{de}=\frac{s(x_G)-s(x_H)}{1+x_G-x_H}\ge0 .
+$$
+Each maximum is attained at a unique fraction. The envelope derivatives are continuous even where the maximizing fraction reaches an endpoint. This proves the formula including a right derivative at zero. In particular the response to a larger $e$ cannot have slope greater than $s(1)-s(0)$. The adversarial cost of a value perturbation scales with the **true** probability carried by the cached group. Omitting that group still pays that cost in the comparison to the true reply. An adversary can place the largest true mass on a group whose true values have shifted further away, making underweighting especially costly. A probabilistic model of typical perturbations could lead to a different rule.
+
+The monotonicity also holds with the fixed masses of §904. Take the maxima in $G$ and $H$ over the attainable sums. For fixed $w,e$ the two objectives differ by $s(x)-w$, strictly increasing in $x$. Consequently every maximizing $x_G$ is at least every maximizing $x_H$. On any open linear piece the slope of their envelope difference in $w$ is at most $-1$ and its slope in $e$ is nonnegative. By continuity the difference crosses zero once and the crossing is nondecreasing in $e$. It minimizes the worst error for the same reason as in §903. A maximizing $x_G=0$ at the crossing would force $x_H=0$ and $w=s(0)$, contradicted by the first objective at one. If $x_H=1$ the third term ensures strict increase beyond the crossing.
+
+**Saturation.** The optimum equals $s(1)$ exactly when
+$$
+e\ \ge\ 1+\frac{B}{L}\sup\{x:x<1\text{ is attainable}\}.
+$$
+At $w=s(1)$ the first objective cannot exceed the second, and they agree only at $x=1$. Equality of the maxima thus requires the second objective to be maximal at one. For each $x<1$ subtract its value at one and multiply by $Z(x)z_1/(1-x)>0$ to obtain $\delta(L+Bx-eL)$. This establishes the threshold. In the continuous class it is $1/(1-s(1))$. With indivisible observations replace the supremum by $1-\min_i\pi_i$. With just one cached site the crossing has the explicit value
+$$
+\min\left\{s(1),\frac{s(0)+s(1)+e[s(1)-s(0)]}{2}\right\}.
+$$
+These are statements about the best robust **approximation to a fixed target**. They do not direct a reader to trust misleading text more as it becomes less reliable.
+
+## 906. One final message at the boundary of a layer
+
+Let $S_0$ contain all the original positions and let $S_j\subseteq S_{j-1}$ be the positions retained for an update at layer $j$. Inputs have their original positions. At a transition the ordinary shortened layer forms its queries, keys and values only from $S_j$. A second implementation forms queries on $S_j$ and keys and values on $S_{j-1}$. In both cases only $S_j$ receives the attention output map, residual update, normalization and feedforward update. Which original computation is reproduced?
+
+**Exact local identity.** Hold the arriving states on $S_{j-1}$ fixed. Computing the second implementation equals applying the complete block to $S_{j-1}$ and then selecting the rows of $S_j$. Each retained query, visible key and visible value agrees. Attention normalizes over the same list. All remaining operations act independently on rows. This proves equality in real arithmetic. It also means $S_j$ can be chosen from the arriving states or a cheap forecast. Selecting it from states obtained *after* the full update would require paying for the update first.
+
+With only one transition and all earlier states exact, every row leaving this layer is exact. Starting with the following layer, dropped positions no longer send anything. Even one head with equal weights on a surviving value zero and a departing value one illustrates the difference at the attention output. Removing that last message changes the mean from one half to zero. A per-row update producing distinguishable vectors on these inputs preserves the difference. A last message across a transition is weaker than the entire trajectory of §900.
+
+Let $n_j=|S_j|$. Use $m_j=n_{j-1}$ at a transmission and $m_j=n_j$ otherwise. In the accounting of §901 the live cost changes by exactly
+$$
+\sum_j 2D(D+n_j)(m_j-n_j)
+$$
+multiply-adds. The two projections add $2D^2$ per newly included position and the two attention products add $2Dn_j$. There is no new query on these extra rows. If every transition transmits, the total number of extra key and value pairs telescopes to $n_0-n_{\rm last}$, independent of how many layers were chosen. Each departing position therefore sends a final message *once*. When a batch pads the same position set to a common size before making each transition, the same telescoping identity holds with those widths. Actual time also depends on projection fusion, temporary arrays and the cost of compacting positions.
+
+## 907. Which errors survive a final message?
+
+Consider one layer of a pruned trajectory compared with the original joint read. For one retained query and one head let $T$ be the available keys. Let $\tau$ be the probability outside $T$ under the original full logits. For the keys in $T$ let $r$ be the largest minus smallest change in a logit, $\epsilon_V$ the largest value error, and $D_V$ the diameter of all original values at that head. All quantities may depend on the head, query and layer. Then
+$$
+\|\widehat h-h\|\le \epsilon_V+D_V\left[\tau+(1-\tau)\tanh(r/4)\right].
+$$
+Assume at least one key is retained with positive initial mass. The original conditional probabilities on $T$ are reweighted by multipliers whose maximum to minimum ratio is $e^r$. Their greatest possible total variation change is $\tanh(r/4)$ by the single-group case of §903. The common probability of the original and new distributions is at least $(1-\tau)$ times the common probability conditional on $T$, by $\min\{(1-\tau)p,q\}\ge(1-\tau)\min\{p,q\}$. Subtract that overlap from one. Apply the diameter inequality from §902 and then the largest value error. This gives the bound. There is no restriction here to common logit shifts. A shift applied equally to the retained keys cancels.
+
+For example, use the Euclidean norm per row. Write $e_{j-1}$ for the largest incoming row error on $S_{j-1}$. With linear projection norms $L_Q,L_K,L_V$, original query norm at most $Q$, original key norm at most $K$ and head width $d$, we can use
+$$
+\epsilon_V\le L_V e_{j-1},\qquad
+r\le\frac{2}{\sqrt d}\{(Q L_K+K L_Q)e_{j-1}+L_K L_Q e_{j-1}^2\}.
+$$
+Expand each perturbed dot product and use the triangle inequality. If $b_h$ bounds each head error uniformly across retained queries, $L_O$ bounds the output map, $L_1,L_2$ bound the two row normalizations and $L_F$ the feedforward map, the post-normalized block satisfies
+$$
+e_j\le L_2(1+L_F)L_1\left(e_{j-1}+L_O\sqrt{\sum_h b_h^2}\right).
+$$
+Follow the first residual, normalization, second residual and final normalization in order. With exact inputs and a transmission from all previous positions in the first restricted block, $\tau=r=\epsilon_V=0$ there. Later transmissions can reduce $\tau$ at their own layer for the fixed reference. They need not reduce actual error, since inherited discrepancies can also change the attention scores. These bounds require information about the full model or conservative estimates and may grow quickly. We do not assume they are cheap decision rules.
+
+If the final endpoint head changes each start and end score by at most $\epsilon$, a score gap exceeding $4\epsilon$ between the winning interval and every other admissible interval preserves that winner, provided it is still offered. Each sum uses two endpoints. This explains why even small finite-precision changes can change a decision near a tie and why making a missing endpoint selectable is a different intervention.
+
+## 908. Learning from all admissible quotations
+
+For a question with a specified passage, let $\mathcal A$ contain the null answer and every contiguous interval in the original passage of length one through $K$. A retained start and end are sufficient to offer the entire intervening text. The smaller action set $\mathcal B\subseteq\mathcal A$ contains exactly these intervals and the null. Let $v_{ij}$ be the original start score at $i$ plus the end score at $j$, using the two null scores for the null. The full model supplies
+$$
+m_{ij}=\frac{\exp(v_{ij}/T)}{\sum_{a\in\mathcal A}\exp(v_a/T)}
+\quad ((i,j)\in\mathcal B).
+$$
+The sum $M$ of these masses over $\mathcal B$ may be strictly below one. The learner supplies a probability $p$ by the same construction but using its own scores and the denominator on $\mathcal B$. As before, the null competes during learning even though a paid passage also returns its best nonempty extract.
+
+For each eligible output give a utility $u_i\in[0,1]$. On a known negative passage only the null has utility one. On an annotated visible passage use F1 between the two intervals in original **position units** and give the null zero. With no available annotation the utility term can be omitted. This keeps the numerical objective distinct from the final evaluation on normalized human words. In particular a repeated word can match by identity despite appearing elsewhere.
+
+Consider the auxiliary loss up to an additive constant,
+$$
+\mathcal L(p)=-\sum_{i\in\mathcal B}m_i\log p_i-\beta\sum_{i\in\mathcal B}p_i u_i
+\quad (\beta\ge0).
+$$
+The first term includes $M$ times the divergence from the teacher conditional on a feasible answer when $M>0$. We use the original mass, so the imitation term weakens when a strong teacher answer becomes impossible. With logits $z_i$ **after** temperature scaling, differentiation through softmax gives
+$$
+\frac{\partial \mathcal L}{\partial z_i}=M p_i-m_i-\beta p_i(u_i-\mathbb E_p u).
+$$
+The derivative for an unscaled start score sums these terms for every compatible end and divides by $T$. The same identity with exchanged roles gives the end derivative. The [gradient check](tests/test_laurel.py) evaluates every eligible pair, including examples with gaps in the score table.
+
+There are at most $K$ feasible ends for each retained start. Sort the available **positions** in original order first. For each start inspect that position and its next $K-1$ neighbors in this ordered list, and test the actual original length. Any later neighbor lies at least $K$ positions away. An ordinal difference in a padded array with holes need not equal a difference in this list. This is why the implementation uses an explicit rank map. The original teacher denominator can be calculated in $O(nK)$ time without storing a dense all-pairs matrix. The restricted cost is $O(|S|K)$ given the sorted surviving positions $S$. No such loss computation is required when serving an answer.
+
+## 909. A zero-mass action can acquire positive weight during training
+
+On a finite nonempty action set the minimizer of §908 over *all* probability vectors can be obtained from a single scalar. Let
+$$
+d_i=\beta(\max_j u_j-u_i),\qquad
+F(s)=\sum_{i:m_i>0}\frac{m_i}{s+d_i}.
+$$
+At zero take a positive numerator over zero as infinity. If $F(0)>1$, there is a unique $s>0$ with $F(s)=1$. Set $p_i=m_i/(s+d_i)$ for all positive masses and set the rest to zero. If $F(0)\le1$, use $s=0$ on all positive masses and assign the residual $1-F(0)$ arbitrarily across the zero-mass actions having $d_i=0$. Such an action exists in that case, since a minimum $d_i=0$ is attained and cannot carry positive teacher mass. This covers $M=0$ and constant utility as well.
+
+To prove optimality add a constant to write the loss as $-\sum m_i\log p_i+\sum d_i p_i$. It is convex on the simplex. At every coordinate assigned positive mass the derivative equals $-s$. At every unused zero-teacher coordinate it is $d_i\ge -s$. Hence the first-order change toward any feasible vector is nonnegative. Strict convexity on positive-teacher coordinates fixes their values. Remaining mass can only be shared among minimizers of $d_i$. Continuity, strict decrease of $F$ for positive total mass and $F(M)\le1$ give the claimed root and a bisection bracket.
+
+For example, take two offered answers with teacher masses $(0.4,0)$ and utilities $(0,1)$. The rest of the teacher law lies outside the selectable positions. Until $\beta=0.4$ the first answer gets probability one. At $\beta=0.5$ its probability is $0.4/0.5=0.8$, and the better alternative receives 0.2. With strictly positive teacher mass on every action a positive root always exists. The boundary case makes clear why smoothing or numerical truncation of very small probabilities can matter. A neural reader with shared endpoint scores is constrained to a smaller family, and [the measured fit](LAUREL.md) also has a separate endpoint loss. This calculation characterizes the auxiliary target, without claiming the network attains it.
+
+## 910. Paying for two widths at a time
+
+Consider the two transmissions of §906. Each item starts with $n$ positions, updates $h$ in the first six layers and $k$ in the last six. Each triple satisfies $n\ge h\ge k>0$. At an intermediate stage use $x$ for the incoming width and $y$ for the retained width. Let $D$ be hidden dimension, $F$ the inner width and $C=4D^2+2DF$. Put $t=0$ on the first stage and $t=1$ on the last. For a single item the stage cost is
+$$
+c_t(x,y)=2D^2x+(6C-2D^2+2tD)y+2Dxy+10Dy^2 .
+$$
+Indeed, the six updates cost $6Cy$. Extra projections for departing keys and values cost $2D^2(x-y)$. The transition attention has $xy$ pairs, the five subsequent layers each have $y^2$. The final layer's two outputs require another $2Dy$ in the second stage only.
+
+In rectangular groups of size $b$, round both widths up to the alignment, then use the maximum in each coordinate of the group. The resulting total charge for one group is $b c_t(X,Y)$. The two maxima may describe different requests. A schedule using compact arrays for the dense maps instead pays the sum of the **original** first two terms over the individual rows plus $b(2DXY+10DY^2)$ for the padded attention. Keeping only the original positions after each rowwise computation is exact in real arithmetic. Before each attention gather the true positions and add masked placeholders for keys and unused queries. Afterwards discard padded queries and scatter actual rows by their original identifiers. No padded key contributes and all unmasked products are unchanged. The padding arithmetic of the attention products still counts.
+
+The orders at the two stages can be independent. The state between stages is just the $h$ retained vectors per request. A permutation of complete requests commutes with independent attention, residual and feedforward operations, provided masks, positions and physical addresses move with their requests. Restoring the inverse permutation returns the original order. Thus minimizing the sum with an intermediate regrouping separates into two grouping problems. The extra memory traffic and dispatches do not disappear. Finite-precision matrix shape effects can also differ from this argument.
+
+## 911. Certify the quality of a rectangular grouping without finding its optimum
+
+Write each rounded item's shape-dependent charge as a nonnegative vector $v_i$ of terms, so its sum is the per-item matrix work. For a rectangular stage these terms are the four monomials of §910. For dense operations on compact rows first set aside the constant part of the total and work only with the two attention terms. Let $N$ be divisible by $b$ and for a nonnegative vector $r$ define
+$$
+F_b(r)=b\sum_{j=1}^{N/b}(r^Tv)_{(jb)}
+$$
+where the scalar projections are sorted in increasing order and indices start at one. Then $F_b(r)$ is a lower bound on the grouped charge measured just in direction $r$. Each coordinate is nondecreasing in both widths. The vector evaluated at the two group maxima therefore dominates each member's vector. The resulting scalar maximum has the sorted-groups lower bound of §577. This argument works even if no member attains both maxima.
+
+A family of directions $r_j\ge0$ and shares $\lambda_j\ge0$ satisfying $\sum_j\lambda_j r_j\le\mathbf1$ gives the simultaneous lower bound
+$$
+B=\sum_j\lambda_j F_b(r_j).
+$$
+It holds for every partition since we have not spent more than each term's coefficient. Unit vectors give the sum of separate lower bounds. The all-ones vector gives a single joint bound. Neither choice need be strongest. One may maximize $B$ by a small linear program, paying for every projection's share of each term. Unit vectors are particularly useful when the two width orderings disagree. If all items have a common order in both coordinates, sorting by it attains the separate lower bounds, hence is optimal.
+
+**Refining the projection directions.** Choose the nonnegative integer vectors with sum $q$ and divide by $q$. There are $\binom{q+d-1}{d-1}$ of them in $d$ dimensions. Doubling $q$ preserves the old directions and can only increase the best lower bound. Let $W_l=\max_i v_{il}-\min_i v_{il}$. The improvement still possible by allowing all directions of this type is at most
+$$
+\frac{dN}{2q}\sum_l W_l.
+$$
+To prove it, any direction of unit sum is a convex combination of grid vectors that differ from it in every coordinate by at most $1/q$. Multiply by $q$, take integer floors and split the fractional part inside the cube with fixed integer coordinate sum. Its vertices are zero-one because any two fractional coordinates can be perturbed oppositely and one fractional coordinate cannot give the required integer sum. One can thus round without changing the mean direction. Subtract the midpoint of each coordinate's observed range first. This translates $F_b$ by a linear expression which cancels on averaging. Each scalar projection then changes by at most $\sum_l W_l/(2q)$, so every order statistic changes by at most that amount. Each projection contributes at most $N$ times this error and the total shares of unit directions cannot exceed $d$. This proves the claimed bound. It concerns a family of relaxations. A gap to a real grouping may remain at infinite resolution.
+
+**Checking a computed bound.** For integer rays $r_j$ summing to $q$ use $F_b(r_j)$ with no normalization, by positive homogeneity. Floor numerical shares to a common denominator and verify all nonnegative inequalities again in integers. With this fixed integer representation each remaining resource can always be assigned to a coordinate direction, because $q$ times its unit vector is among the rays. A nonnegative dual price vector $\mu$ with $r_j^T\mu\ge F_b(r_j)$ for every included ray proves that the finite maximization is worth at most $\mathbf1^T\mu$. Rounding dual prices up and adding the same amount to each covers any maximum residual violation divided by $q$. Only the lower bound on required work is needed to certify a particular grouping's approximation factor. A dual bound on this relaxation is not an achievable grouping cost.
+
+## 912. An exact exchange of two arbitrary groups
+
+Take two groups with $b$ requests apiece, and any common charge $c(x,y)$ nondecreasing in both rectangle widths. The $2b$ requests carry ordered pairs $(x_i,y_i)$ of rounded widths. Rearranging these two groups optimally can be done in $O(b\log b)$ time. This allows a local improvement with an exact answer even if many requests move in each direction.
+
+Let $X,Y$ be the two overall maxima. First suppose both can be placed in one group. Upper-bound that group's cost by $c(X,Y)$ and find a cheapest box covering any $b$ requests for the other. Sort by $x$ and scan every prefix of at least $b$ items. Keep the $b$ smallest $y$ values of the prefix in a max heap. The last $x$ of the prefix and the largest $y$ in the heap give the cheapest height at that width. Every possible box covering $b$ items appears or is dominated at the prefix ending at its largest allowed $x$. Assign the $b$ chosen items to the second group. The first group's actual maxima may be smaller than the upper bound. This only helps.
+
+Now suppose the two maxima are in separate groups, the first charged for $X$ and the second for $Y$. Fix a bound $v$ on the first group's height. At most $b$ items can have $y_i>v$ and they are forced into the second group. The smallest possible upper width for the latter is
+$$
+u(v)=\max\{x_{(b)},\max_{i:y_i>v}x_i\}.
+$$
+The empty maximum is taken as zero. Each term is necessary, and completing the forced set with the smallest available widths proves sufficiency. Consequently $c(X,v)+c(u(v),Y)$ is an attainable upper bound on the cost after the two groups are reconstructed. Scan the sorted distinct heights starting at the $b$-th smallest. Suffix maxima in height order give the forced width in constant time at each step. For tied heights include only the strictly higher points in the forced set.
+
+At a globally optimal two-group partition, either the first case applies or the second applies, after possibly interchanging the groups. One of the scanned upper bounds cannot exceed that optimum. Since each bound comes with a feasible assignment whose cost is no larger, the minimum is exact. The sorting and heap give the stated complexity. For many groups, repeated two-group repairs can only improve the recorded cost if ties are left alone. There is no global optimality claim for such a sequence. The gap to §911 remains a useful certificate.
+
+## 913. Which full rectangles can serve the entire set of requests?
+
+At one stage of §910 align every pair of required widths, with coordinates the distinct increasing values in that dimension. Denote by $d_s$ the number of items at site $s$ of the resulting grid and by $y_z$ the integer number of groups with top corner $z$. One rectangle has $b$ interchangeable slots for items $s\le z$ in both coordinates. Require $y_z\ge0$ and $\sum_z y_z=M=\sum_s d_s/b$. Call a subset $U$ upward closed if it contains every site above each one of its members in the coordinatewise order.
+
+**Capacity criterion.** A packing with these upper limits exists exactly when every upward closed $U$ satisfies
+
+\[
+ \sum_{z\in U}y_z\ \ge\ R_U=\left\lceil\frac{\sum_{s\in U}d_s}{b}\right\rceil .
+\]
+
+An item in $U$ requires a slot in $U$, proving necessity. For sufficiency, any subset of individual items can collectively reach exactly the slots at sites in its upward closure. The number of all items there is at least the size of the subset. The inequality therefore gives the matching condition of Hall for every subset, and total capacity is exact. The letters $y_z$ count groups, independent of the width $y$ used in §910.
+
+The assignment can also be constructed directly. Process required first coordinates in decreasing order. Among available slots with both coordinates large enough, give each item the smallest feasible second coordinate. In any feasible completion, if the next item received a different slot, swap it with whoever received this one. The later item needs no larger first coordinate than the item being placed, and the original slot of the current item has no smaller second coordinate than the chosen one. Both items still fit. Induction proves the greedy procedure succeeds whenever possible.
+
+A true maximum of a group must dominate at least $b$ items. Some dominated item must witness each coordinate equality, possibly different items. These tests remove impossible corners before optimization. A solution in the reduced grid can assign items to slots with headroom. Shrinking each corner to its actual maxima preserves feasibility and weakly lowers the price. Conversely a true optimum with its tight corners is still in the grid. The minimum over feasible integer counts thus has the exact optimal partition price.
+
+## 914. Find a most violated rounded capacity in one pass over the grid
+
+A nonempty row of an upward closed set is a suffix. Use a threshold $j$ in $0,\ldots,m$ where $m$ is the number of columns and $m$ denotes the empty suffix. As the row number increases thresholds are nonincreasing. Given arbitrary fractional rectangle counts, let $d_{ij}$ and $q_{ij}$ here be the suffix sums of item demand and rectangle count in row $i$ starting at $j$.
+
+Keep at each threshold and residue $r$ the maximum of the floor of cumulative demand divided by $b$ minus cumulative rectangle count, conditional on cumulative demand modulo $b$ being $r$. Initialize only threshold $m$ and residue zero with value zero. All other states are impossible. With $h=(r-d_{ij})\bmod b$, the next value is
+
+\[
+ V_i(j,r)=\max_{k\ge j}V_{i-1}(k,h)
+       +\left\lfloor\frac{h+d_{ij}}{b}\right\rfloor-q_{ij}.
+\]
+
+The recurrence follows by splitting off the final row, with the extra integer counting carries. Add one for any nonzero residue after the last row, then maximize over thresholds and residues. This gives exactly the largest rounded shortfall. The empty set gives zero, so a strictly positive value identifies a cut. Column suffix maxima give $O(nmb)$ work for $n$ rows and $O(mb)$ working memory apart from the input. Retaining back pointers for a witness costs $O(nmb)$ space. The same calculation with transposed axes can propose additional cuts. In floating point this is a search strategy. Every returned set is subsequently checked on integers, and an apparent lack of violations is never a certificate of optimality.
+
+## 915. An integer proof from arbitrary capacity prices
+
+Subtract the minimum corner price $a$ and divide by a common positive integer unit $g$ so that every retained price is $a+gc_z$ with integer $c_z$. Choose any finite collection of upward sets and nonnegative integer multipliers $w_U$, with fixed common denominator $D>0$. Define
+
+\[
+ \alpha=\min_z\left(Dc_z-\sum_{U\ni z}w_U\right).
+\]
+
+Every grouping then has shape-dependent cost at least
+
+\[
+ Ma+g\left\lceil\frac{M\alpha+\sum_U w_U R_U}{D}\right\rceil .
+\]
+
+Multiply the inequalities defining $\alpha$ by the actual counts, sum over corners, and apply §913 with nonnegative multipliers. Rounding up is valid because $\sum_z c_z y_z$ is integral. A negative $\alpha$ is allowed. Add the common charge for compact dense rows separately. Stages can be priced independently because reordering between them is free in the arithmetic model, and either stage order can be combined with any other via the intermediate permutation. The bound also holds when orders are constrained, although an upper bound must then respect those constraints.
+
+The [verification procedure](experiments/teak_check.py) checks the suffix thresholds, demands, prices and integer sums independently of a solver. A second witness is the complete list of group members. Check that the members form a permutation, take the actual maxima and sum the prices. Together the witnesses give an interval. A lower endpoint above half rules the target out and an upper endpoint below half proves feasibility, regardless of whether the two endpoints agree. Neither a favorable partition nor the proof includes its search time in the matrix operation count.

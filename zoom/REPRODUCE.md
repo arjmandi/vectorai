@@ -7291,6 +7291,547 @@ refresh_vectorai_receipt CEDAR-LIVE-REPORT
 python -um experiments.cedar_live_report verify
 ```
 
+## JV. Choose a distribution on paths of expanding views
+
+[Design and proof target](HICKORY.md) · [Fitting and testing](HICKORY-FIT.md) · [Derivation](THEORY.md#858-an-error-that-cannot-change-a-choice-of-excerpts)
+
+Use the original SciZoom views and their links from §§S and BD. Rebuild the scaling and exhaustive checks independently of the language task. Use the host environment with LightGBM for fitting. The independent cosine measurement uses the frozen sentence encoder of §S. Use the same local encoder and reference dependencies. Do not mix the library paths for the numerical fitting and the separate sentence model. Keep private checkpoints and source extracts in the study cache. Use the receipt helper from §IU in a clean copy.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_hickory*.py
+python -um experiments.hickory_check
+refresh_vectorai_receipt HICKORY-CHECK
+python -um experiments.hickory_design scale
+refresh_vectorai_receipt HICKORY-SCALE
+python -um experiments.hickory_design menus
+refresh_vectorai_receipt HICKORY-DESIGN
+python -um experiments.hickory_fit pilot
+refresh_vectorai_receipt HICKORY-PILOT
+python -um experiments.hickory_fit fit
+refresh_vectorai_receipt HICKORY-FIT
+python -um experiments.hickory_select select
+refresh_vectorai_receipt HICKORY-SELECTION
+python -um experiments.hickory_select serve
+refresh_vectorai_receipt HICKORY-PLANS
+python -um experiments.hickory_select verify
+python -um experiments.hickory_grade export
+refresh_vectorai_receipt HICKORY-GRADES
+python -um experiments.hickory_grade verify
+python -um experiments.hickory_report score export
+refresh_vectorai_receipt HICKORY-REPORT
+python -um experiments.hickory_report score verify
+python -um experiments.hickory_cosine
+refresh_vectorai_receipt HICKORY-COSINE
+python -um experiments.hickory_report cosine export
+refresh_vectorai_receipt HICKORY-SEMANTIC
+python -um experiments.hickory_report cosine verify
+```
+
+## JW. Calculate how much each passage word affects a full answer
+
+[Teacher and experiment](ROWAN.md) · [Teacher code](src/rowan_field.py) · [Derivative](THEORY.md#863-the-influence-of-context-through-the-rest-of-the-model)
+
+Restore the SQuAD partitions, document states, requests, stored rank arrays and joint teacher from §§C–D, including the four groups of fitting pairs from `experiments.distill_source`. Use the original local MiniLM, the host environment with MLX and the helper from §IU. Use a fresh cache for the new measurements. Audit CPU numerics first and then the GPU. The pilot and the one-thousand-question diagnostic draw from the tuning titles. The larger captures generate local supervision, never inputs for a new question. Preserve the local arrays under `tmp/rowan` if continuing to the next studies.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_rowan*.py
+python -um experiments.rowan_audit cpu
+refresh_vectorai_receipt ROWAN-AUDIT-CPU
+python -um experiments.rowan_audit gpu
+refresh_vectorai_receipt ROWAN-AUDIT-GPU
+python -um experiments.rowan_limits pilot
+refresh_vectorai_receipt ROWAN-PILOT
+python -um experiments.rowan_capture pilot
+refresh_vectorai_receipt ROWAN-FIELD-PILOT
+python -um experiments.rowan_limits tune
+refresh_vectorai_receipt ROWAN-LIMITS
+python -um experiments.rowan_report export
+refresh_vectorai_receipt ROWAN-REPORT
+python -um experiments.rowan_report verify
+python -um experiments.rowan_capture tune
+refresh_vectorai_receipt ROWAN-FIELD-TUNE
+python -um experiments.rowan_capture fit
+refresh_vectorai_receipt ROWAN-FIELD-FIT
+python -um experiments.rowan_capture spare
+refresh_vectorai_receipt ROWAN-FIELD-SPARE
+python -um experiments.rowan_capture extra
+refresh_vectorai_receipt ROWAN-FIELD-EXTRA
+python -um experiments.rowan_capture stress
+refresh_vectorai_receipt ROWAN-FIELD-STRESS
+```
+
+## JX. Predict context influence before a joint read
+
+[Predictor design](MAPLE.md) · [Model](src/maple.py) · [Inputs](src/maple_data.py)
+
+Continue with all the teacher captures in §JW. Restore the original fitted locator from §D and word projection from §HQ. A pilot needs both the tiny tuning sample and the fitting capture. Train the shared network in the host MLX environment. Save the predicted distributions on `check` before invoking the full reader for the comparison. Retain the local checkpoint and forecast file for the next experiment. Do not resume a run with stale local weights. Use §IU for the sequence of receipt updates. A first attempt stopped during the first training pass under host memory pressure. The sustained training and larger assessments use `experiments.maple_cache` to cap idle MLX buffers at 192 MiB. The input data, model, seed and optimizer are unchanged.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_maple.py
+python -um experiments.maple_fit pilot
+refresh_vectorai_receipt MAPLE-PILOT
+python -um experiments.maple_check pilot
+refresh_vectorai_receipt MAPLE-DRY
+python -um experiments.maple_cache maple_fit fit
+refresh_vectorai_receipt MAPLE-FIT
+python -um experiments.maple_cache maple_check plan
+refresh_vectorai_receipt MAPLE-OFFERS
+python -um experiments.maple_cache maple_check grade
+refresh_vectorai_receipt MAPLE-GRADES
+python -um experiments.maple_report export
+refresh_vectorai_receipt MAPLE-REPORT
+python -um experiments.maple_report verify
+```
+
+## JY. Compute the optimum for every integer allowance
+
+[Problem](OAK.md) · [Price field and proof](THEORY.md#866-one-price-field-and-a-finite-choice-at-every-word) · [General solver](native/oak_more.cpp)
+
+Use a C++17 compiler and the host numerical environment. No corpus, stored predictions or accelerator is required. The initial comparison builds two extensions under `tmp`. Keep the CPU free of competing work for the timing run. The last check recomputes the outputs including the largest instance and compares all fields except time. Use the helper from §IU and a new location for fresh results.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_oak.py
+python -um experiments.oak_check
+refresh_vectorai_receipt OAK-AGREEMENT
+python -um experiments.oak_time export
+refresh_vectorai_receipt OAK-TIME
+python -um experiments.oak_time verify
+```
+
+## JZ. Choose word depth before reading the passage
+
+[Model and decision](PINE.md) · [Training](experiments/pine_fit.py) · [Heat equation](THEORY.md#871-diffusing-a-context-forecast-on-a-passage)
+
+Build the forecasts and teacher captures in §§JW–JX and complete the exact checks in §JY. Use the original training labels of §D. The reader always uses the same stored vocabulary and absolute positions. Train one copy across all eight selectors and three rates in the host MLX environment. Save the original and adapted reader responses before scoring. The pilot uses `tune`. The larger comparison uses only `check` and remains a development diagnostic. Preserve `tmp/pine` in a clean working copy for verification and use the helper from §IU.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_pine*.py
+python -um experiments.maple_cache pine_index tune
+refresh_vectorai_receipt PINE-INDEX-TUNE
+python -um experiments.maple_cache pine_index fit
+refresh_vectorai_receipt PINE-INDEX-FIT
+python -um experiments.maple_cache pine_fit pilot
+refresh_vectorai_receipt PINE-PILOT
+python -um experiments.maple_cache pine_read pilot
+refresh_vectorai_receipt PINE-TINY
+python -um experiments.pine_grade pilot
+python -um experiments.maple_cache pine_index spare
+refresh_vectorai_receipt PINE-INDEX-SPARE
+python -um experiments.maple_cache pine_index extra
+refresh_vectorai_receipt PINE-INDEX-EXTRA
+python -um experiments.maple_cache pine_index stress
+refresh_vectorai_receipt PINE-INDEX-STRESS
+python -um experiments.maple_cache pine_fit fit
+refresh_vectorai_receipt PINE-FIT
+python -um experiments.maple_cache pine_read export
+refresh_vectorai_receipt PINE-READ
+python -um experiments.pine_grade export
+refresh_vectorai_receipt PINE-REPORT
+python -um experiments.pine_grade verify
+```
+
+## KA. Overlap independent stages in the retrieval pipeline
+
+[Trial design](FIR.md) · [Independent jobs](src/fir.py) · [Device schedule](src/fir_device.py)
+
+Use the prepared original models from §§HQ and IV. Run in the host environment, with one thread inside the numerical libraries and no competing device workload. The schedule itself uses several host workers. The pilot includes a partial batch. Use the §IU receipt helper. The larger comparison chooses the writer and the reader independently on tuning questions. A timing result on another computer can select a different schedule.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_fir.py
+python -um experiments.fir_time pilot
+refresh_vectorai_receipt FIR-PILOT
+python -um experiments.fir_time export
+refresh_vectorai_receipt FIR-TIME
+```
+
+## KB. Record all open-collection candidate replies for development
+
+[Development sample](YEW.md) · [Device code](src/yew_reader.py) · [Auditor](src/yew_record.py)
+
+Continue with the forecast, adapted reader and schedule of §§JX, JZ and KA. The original weights, paragraph texts and both development splits must be local and unchanged. This stage writes confidential arrays under `tmp/yew` including model states, answer locations and scores at paid words. Keep them out of source control. The public tables are counts and fingerprints only. Allow space for both completed queues. Start in an empty location and use the §IU receipt helper. The pilot has an incomplete last batch.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_yew.py
+python -um experiments.maple_cache yew_capture pilot
+refresh_vectorai_receipt YEW-PILOT
+python -um experiments.maple_cache yew_capture tune
+refresh_vectorai_receipt YEW-TUNE
+python -um experiments.maple_cache yew_capture check
+refresh_vectorai_receipt YEW-CHECK
+```
+
+## KC. Recover missing answer positions from a shortened read
+
+[Restoration](ASH.md) · [Equilibrium and proof](THEORY.md) · [Scoring](src/ash_score.py)
+
+Use both local deliveries and the pilot in §KB. The heat extension, ordinary controls and evaluation use the host numerical environment. Compare paid endpoints in original coordinates. Grade only after all restored scores have been used to select the outputs. The two winning settings must be recorded before using the second queue. Keep the saved arrays under `tmp/ash` private. Use the receipt helper from §IU. The final report can be rechecked from the released aggregates.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_ash*.py
+python -um experiments.ash_read pilot read
+refresh_vectorai_receipt ASH-PILOT
+python -um experiments.ash_read pilot verify && python -um experiments.ash_grade pilot grade
+refresh_vectorai_receipt ASH-AUDIT
+python -um experiments.ash_read tune read
+refresh_vectorai_receipt ASH-TUNE
+python -um experiments.ash_grade tune grade
+refresh_vectorai_receipt ASH-CHOICE
+python -um experiments.ash_read check read
+refresh_vectorai_receipt ASH-CHECK
+python -um experiments.ash_grade check grade
+refresh_vectorai_receipt ASH-EVIDENCE
+python -um experiments.ash_report export
+refresh_vectorai_receipt ASH-REPORT
+python -um experiments.ash_grade tune verify && python -um experiments.ash_grade check verify && python -um experiments.ash_report verify
+python -um experiments.ash_read check verify && python -um experiments.ash_read tune verify
+```
+
+## KD. Take larger steps on legal reading paths
+
+[Trial](JUNIPER.md) · [Proof and numerical resolution](THEORY.md#877-why-a-global-step-can-be-slow-even-on-independent-levels) · [Local computation](src/juniper.py)
+
+Continue with the numerical observations in §JV, including the scale and menu tables from the unmodified multiplicative method. Use the same host environment and keep the CPU free of competing work during timings. Each method proposes 16 moves. Rejections count against that allowance. The report uses only the aggregate observations. Use the helper from §IU.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_juniper*.py
+python -um experiments.juniper_check
+refresh_vectorai_receipt JUNIPER-CHECK
+python -um experiments.juniper_run scale
+refresh_vectorai_receipt JUNIPER-SCALE
+python -um experiments.juniper_run menus
+refresh_vectorai_receipt JUNIPER-MENUS
+python -um experiments.juniper_report export
+refresh_vectorai_receipt JUNIPER-REPORT
+python -um experiments.juniper_report verify
+```
+
+## KE. Recheck the comparison on deep graphs
+
+[Why replay the earlier result](REDWOOD.md) · [Centering](THEORY.md#881-centering-the-adjacent-velocity-before-taking-conditional-expectations) · [Trial code](src/redwood.py)
+
+Use the §KD observations and the helper from §IU. The replay compares 252 saved checkpoints directly. Use a single host thread and keep other workloads stopped for the scale comparison. A new host or a change to the linear algebra libraries can change the rejection history of a floating-point boundary test.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_redwood*.py
+python -um experiments.redwood_check
+refresh_vectorai_receipt REDWOOD-CHECK
+python -um experiments.redwood_replay
+refresh_vectorai_receipt REDWOOD-REPLAY
+python -um experiments.redwood_scale
+refresh_vectorai_receipt REDWOOD-SCALE
+python -um experiments.redwood_report export
+refresh_vectorai_receipt REDWOOD-REPORT
+python -um experiments.redwood_report verify
+```
+
+## KF. Restore the original groups of wordpieces inside the faster pipeline
+
+[Recorded choice](CYPRESS.md) · [Projection queue](src/cypress.py) · [Execution](src/cypress_device.py)
+
+Use the original numerical receipts and models from §KA. The synthetic calculation uses the real projection with random states. The three timed calls need the host MLX environment including the SQuAD partitions and the C++17 extensions. Avoid other device activity and refresh receipts as in §IU. Use the same input arrays and grouping as §KA including the vocabulary and source strings.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cypress.py
+python -um experiments.cypress_check
+refresh_vectorai_receipt CYPRESS-CHECK
+python -um experiments.cypress_time pilot
+refresh_vectorai_receipt CYPRESS-PILOT
+python -um experiments.cypress_time tune
+refresh_vectorai_receipt CYPRESS-TUNE
+python -um experiments.cypress_time check
+refresh_vectorai_receipt CYPRESS-CHECK-TIME
+```
+
+## KG. Select the depth of a paid passage from its predicted context
+
+[Design](PEAR.md) · [Retention and cost bounds](THEORY.md#882-the-probability-of-keeping-a-legal-answer) · [Metered replay](src/pear_read.py)
+
+Restore the original controls from §IV, both development captures of §KB and the assessment code in §KC. Keep the private reader responses and layouts intact. Use the same host environment, with MLX and SciPy. Leave the discovery queue and the evaluation queue in their original order. Finish the tuning receipts before serving the second queue. Use §IU for the sequence of receipt updates. The final report can be rechecked from the published summaries alone.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_pear.py
+python -um experiments.pear_read pilot
+refresh_vectorai_receipt PEAR-PILOT
+python -um experiments.pear_grade pilot grade
+refresh_vectorai_receipt PEAR-DRY
+python -um experiments.pear_read tune
+refresh_vectorai_receipt PEAR-TUNE
+python -um experiments.pear_grade tune grade
+refresh_vectorai_receipt PEAR-CHOICE
+python -um experiments.pear_read check
+refresh_vectorai_receipt PEAR-CHECK
+python -um experiments.pear_grade check grade
+refresh_vectorai_receipt PEAR-SCORES
+python -um experiments.pear_report report
+refresh_vectorai_receipt PEAR-REPORT
+python -um experiments.pear_grade tune verify && python -um experiments.pear_grade check verify && python -um experiments.pear_report verify
+```
+
+## KH. Prove and check what a record of word occurrences preserves
+
+[Question](WALNUT.md) · [Derivation](THEORY.md#885-a-field-that-answers-every-expected-word-overlap-query) · [Exact certificates](src/walnut_risk.py)
+
+These checks require the numerical host environment, with no neural checkpoint or article corpus. The small-rank calculation tests a linear lower bound and compares direct and analytic expectations. The second stage uses rational arithmetic to construct both a best possible approximation and two probability laws limiting all decoders. Use the helper from §IU. The final script recomputes every coefficient and probability.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_walnut.py
+python -um experiments.walnut_check rank
+refresh_vectorai_receipt WALNUT-RANK
+python -um experiments.walnut_check risk
+refresh_vectorai_receipt WALNUT-RISK
+python -um experiments.walnut_check verify
+```
+
+## KI. Count independent word-overlap queries on real source passages
+
+[Design](ACORN.md) · [Elimination](src/acorn.py) · [Independent count report](experiments/acorn_report.py)
+
+Restore the original SQuAD training data and published wordpiece conventions. Use the local `check` document offsets of §JW. No predictor weights, GPU or answer key are required for counting. The pilot repeats the first eight passages of the full count. See §IU to update receipts after each stage. The last two calls can be run on the public counts alone.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_acorn.py
+python -um experiments.acorn_read pilot
+refresh_vectorai_receipt ACORN-PILOT
+python -um experiments.acorn_read all
+refresh_vectorai_receipt ACORN-ALL
+python -um experiments.acorn_report report
+refresh_vectorai_receipt ACORN-REPORT
+python -um experiments.acorn_report verify
+```
+
+## KJ. Determine when a high posterior peak forces the best words
+
+[Study](OLIVE.md) · [Thresholds](THEORY.md#891-the-exact-peak-needed-to-stop-given-the-answer-length) · [Exact calculation](src/olive.py)
+
+Reuse the occurrence routines in §KH. All distributions are synthetic. The test starts with exhaustive triples and then compares the reduced formula with an independent maximization over all possible overlap counts and lengths. Use one numerical thread and the helper from §IU.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_olive.py
+python -um experiments.olive_check export
+refresh_vectorai_receipt OLIVE-EXACT
+python -um experiments.olive_check verify
+```
+
+## KK. Choose the best words for a given answer distribution
+
+[Choices and controls](PLUM.md) · [Measured decoding](PLUM-TIME.md) · [Equations](THEORY.md#893-decisions-from-the-same-uncertain-quotation)
+
+Restore the source probability model and the developer archives of §KB. Use the fixed holdings of §KC, the word calculation in §KH, the thresholds from §KJ, the host environment, CatBoost and a C++17 compiler with unsigned 128-bit support. Use an empty local output folder and the receipt helper from §IU. The short pilot exercises all readers. Grade the first queue and record its selected temperatures before reading the other queue. The final timing runs start from fixed scores and use one numerical thread. Keep other compute workloads idle. The report and timing summary can be rechecked from the published tables alone.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_plum*.py
+python -um experiments.plum_read pilot
+refresh_vectorai_receipt PLUM-PILOT
+python -um experiments.plum_read tune
+refresh_vectorai_receipt PLUM-TUNE
+python -um experiments.plum_grade pilot grade
+refresh_vectorai_receipt PLUM-AUDIT
+python -um experiments.plum_grade tune grade
+refresh_vectorai_receipt PLUM-CHOICE
+python -um experiments.plum_read check
+refresh_vectorai_receipt PLUM-CHECK
+python -um experiments.plum_grade check grade
+refresh_vectorai_receipt PLUM-SCORES
+python -um experiments.plum_report report
+refresh_vectorai_receipt PLUM-REPORT
+python -um experiments.plum_grade check verify && python -um experiments.plum_grade tune verify && python -um experiments.plum_report verify
+python -um experiments.plum_time pilot
+refresh_vectorai_receipt PLUM-TIME-PILOT
+python -um experiments.plum_time check
+refresh_vectorai_receipt PLUM-TIME-CHECK
+python -um experiments.plum_time summarize
+refresh_vectorai_receipt PLUM-TIME-REPORT
+python -um experiments.plum_time verify
+```
+
+## KL. Certify a proposal using its overlaps with possible answers
+
+[Recorded question](LIME.md) · [Proof and sharp examples](THEORY.md#895-how-much-evidence-is-enough-to-prove-the-best-phrase) · [Exact check](experiments/lime_check.py)
+
+Use the rational tests from §KJ and one numerical thread. The tests need no language model or article data. All larger comparisons use the seeds in the calculation. Update the receipt with the helper from §IU. The verification recomputes every integer, including all witness distributions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lime.py
+python -um experiments.lime_check export
+refresh_vectorai_receipt LIME-COUNTS
+python -um experiments.lime_check verify
+```
+
+## KM. Avoid storing all candidate quotations and certify the original mode
+
+[Design](BEECH.md) · [Block representation](THEORY.md#898-storing-only-word-cuts-within-a-block) · [Decision](native/beech_solve.h)
+
+Reuse the selected readers and timing fixtures from §KK and the sharper tests of §KL. Retain the C++17 and CatBoost environment. First verify the compact representation on the pilot and every allowable interval of the second collection. The auditor compares the integer allocations against the earlier implementation. A platform with different rounded outcomes should report them before comparing times. Run the timing steps with one numerical thread and no other device activity. Use the §IU helper to update receipts in a clean working copy.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_beech.py
+python -um experiments.beech_check pilot
+refresh_vectorai_receipt BEECH-PILOT
+python -um experiments.beech_check check
+refresh_vectorai_receipt BEECH-TEST
+python -um experiments.beech_time pilot
+refresh_vectorai_receipt BEECH-TIME-PILOT
+python -um experiments.beech_time check
+refresh_vectorai_receipt BEECH-TIME
+python -um experiments.beech_report export
+refresh_vectorai_receipt BEECH-REPORT
+python -um experiments.beech_report verify
+```
+
+## KN. Keep skipped words available through their keys and values
+
+[Study](ASPEN.md) · [Proof](THEORY.md#900-treat-an-inactive-word-as-a-boundary-condition-on-a-trajectory) · [Joint attention](src/aspen_device.py)
+
+Reuse the original and adapted reader, input forecasts and earlier checks from [PINE](PINE.md) in the same MLX environment. Keep the two readers and five position layouts fixed. Recreate passage-only states batch by batch. The simulation requires neither a full passage cache on disk nor a new model. The output sizes include both controls with access to the true joint reader and options that could work from a cache. Seal predictions before scoring. The verifier regenerates the source restrictions and all article comparisons from the recorded predictions. Use the helper in §IU for local receipts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_aspen.py
+python -um experiments.aspen_read pilot
+refresh_vectorai_receipt ASPEN-PILOT
+python -um experiments.aspen_read tune
+refresh_vectorai_receipt ASPEN-TUNE
+python -um experiments.aspen_read check
+refresh_vectorai_receipt ASPEN-CHECK
+python -um experiments.aspen_grade export
+refresh_vectorai_receipt ASPEN-SCORES
+python -um experiments.aspen_report export
+refresh_vectorai_receipt ASPEN-REPORT
+python -um experiments.aspen_grade verify && python -um experiments.aspen_report verify
+```
+
+## KO. Determine the best worst-case influence of stored context
+
+[Error model](CHESTNUT.md) · [Proof](THEORY.md#902-the-exact-cost-of-trusting-stale-context) · [Finite optimization](src/chestnut.py)
+
+The isolated attention problem needs NumPy and SciPy in the project environment. It uses no source text or model activations. Recompute the fixed controls and the 1,200 seeded cases with one numerical thread. The tests include the indivisible-site version and the derivative of the optimal weight. The verifier repeats the reference optimizations and the explicit corner search. Use the §IU helper to update local receipts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_chestnut*.py
+python -um experiments.chestnut_check export
+refresh_vectorai_receipt CHESTNUT-COUNTS
+python -um experiments.chestnut_check verify
+```
+
+## KP. Let departing words send a last message at the next layer
+
+[Study](POPLAR.md) · [Local identity](THEORY.md#906-one-final-message-at-the-boundary-of-a-layer) · [Reader](src/poplar_device.py)
+
+Reuse both readers and the earlier ASPEN receipts from §KN. The frozen GPU inference is in the project MLX environment. The two groups each require 2,048 passage inputs across all 37 configurations. Existing controls must match exactly. Recreate signatures with the §IU helper before grading, then independently repeat the address, work and paired article checks.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_poplar.py
+python -um experiments.poplar_read pilot
+refresh_vectorai_receipt POPLAR-PILOT
+python -um experiments.poplar_read tune
+refresh_vectorai_receipt POPLAR-TUNE
+python -um experiments.poplar_read check
+refresh_vectorai_receipt POPLAR-CHECK
+python -um experiments.poplar_grade export
+refresh_vectorai_receipt POPLAR-SCORES
+python -um experiments.poplar_grade verify
+```
+
+## KQ. Distill on feasible answer intervals with overlap credit
+
+[Study](LAUREL.md) · [Unrestricted optimum](THEORY.md#908-learning-from-all-admissible-quotations) · [Objective](src/laurel_device.py)
+
+Use the reader, forecasts and original training labels from PINE and the new cost ledger in §KP. Start from the previously adapted checkpoint for each run, using the same MLX version and a clean local training destination. Compare both pilots before fitting. The two fitting commands use an identical order and the same retained positions. Each writes one local model whose fingerprint enters a public log. Use the §IU helper on recomputation and keep weights and source material local. Verify training counts and both earlier controls before comparing scored answers.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_laurel.py
+python -um experiments.laurel_fit further pilot
+refresh_vectorai_receipt LAUREL-FURTHER-PILOT
+python -um experiments.laurel_fit legal pilot
+refresh_vectorai_receipt LAUREL-LEGAL-PILOT
+python -um experiments.laurel_fit further fit
+refresh_vectorai_receipt LAUREL-FURTHER-FIT
+python -um experiments.laurel_fit legal fit
+refresh_vectorai_receipt LAUREL-LEGAL-FIT
+python -um experiments.laurel_read pilot
+refresh_vectorai_receipt LAUREL-PILOT
+python -um experiments.laurel_read tune
+refresh_vectorai_receipt LAUREL-TUNE
+python -um experiments.laurel_read check
+refresh_vectorai_receipt LAUREL-CHECK
+python -um experiments.laurel_grade export
+refresh_vectorai_receipt LAUREL-SCORES
+python -um experiments.laurel_grade verify
+```
+
+## KR. Recover arithmetic lost to rounding and padding
+
+[Design](SEQUOIA.md) · [Proof](THEORY.md#910-paying-for-two-widths-at-a-time) · [Bounds and exchange](src/sequoia.py)
+
+Reuse the MAPLE forecasts, PINE inputs and POPLAR arithmetic on both groups. No trained reader is executed here. The project environment needs NumPy and SciPy. Recompute the position fingerprints and schedules, check the POPLAR totals, then verify all three tables after using the §IU helper. The verification includes the tightest bounds at group size 32 with width alignment eight.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sequoia.py
+python -um experiments.sequoia_cost export
+refresh_vectorai_receipt SEQUOIA-COUNTS
+python -um experiments.sequoia_cost verify
+```
+
+## KS. Decide the rectangular half-work question by integer certificates
+
+[Design](TEAK.md) · [Proof](THEORY.md#913-which-full-rectangles-can-serve-the-entire-set-of-requests) · [Verification](experiments/teak_check.py)
+
+With the repository's published files and ordinary project environment, run `python -m experiments.teak_check public` first. The proof uses the public width triples, cuts and partitions. It does not import the optional solver. To search again, use the same local setup as §KR and install `highspy==1.16.1` under `tmp/teak_env`. Candidate partitions and multipliers can change with solver versions. Validate the new upper and lower bounds as integers and record fresh §IU receipts. The last command also reconstructs positions from the actual forecasts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+uv pip install --no-deps --target tmp/teak_env highspy==1.16.1
+PYTHONPATH=tmp/teak_env python -m pytest -q tests/test_teak*.py
+PYTHONPATH=tmp/teak_env python -um experiments.teak_check export
+refresh_vectorai_receipt TEAK-COUNTS
+python -um experiments.teak_check public
+python -um experiments.teak_check verify
+```
+
+## KT. Time compact rows and two different width orders
+
+[Design](HEMLOCK.md) · [Row maps](src/hemlock.py) · [Device code](src/hemlock_device.py)
+
+Reuse resident tokens, the input representations of the MAPLE selector, the MAPLE predictor and PINE adapted reader. Recompute all the forecasts on every timed attempt. Use the same MLX device on an otherwise idle machine. Use the §IU helper to record new receipts. Selection after the first group depends on actual timing, so the chosen configuration can change across machines. The grades verify the second group's address changes against POPLAR and all schedules against SEQUOIA.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_hemlock.py
+python -um experiments.hemlock_run pilot
+refresh_vectorai_receipt HEMLOCK-PILOT
+python -um experiments.hemlock_run tune
+refresh_vectorai_receipt HEMLOCK-TUNE
+python -um experiments.hemlock_grade choose
+refresh_vectorai_receipt HEMLOCK-CHOICE
+python -um experiments.hemlock_run check
+refresh_vectorai_receipt HEMLOCK-CHECK
+python -um experiments.hemlock_grade export
+refresh_vectorai_receipt HEMLOCK-SCORES
+python -um experiments.hemlock_grade verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

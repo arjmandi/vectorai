@@ -18,13 +18,16 @@ The [third study](zoom/README.md) tests these goals separately. The [evaluation 
 
 ## What works today
 
-Four comparisons illustrate the current limits.
+These comparisons show where the approach helps and where it falls short.
 
 | Test | Result | What remains open |
 |---|---|---|
 | [Supporting phrases on 60 books](zoom/evidence/GUTEN.md) | Expanding a 48-word view to 224 words raised complete matches from 675 to 1,126 of 1,800. Every earlier word stayed visible. | Keeping a qualification or a contradiction in a generated summary requires separate evaluation. |
-| [Deciding how many passages to read](zoom/evidence/SPRUCE-LIVE.md) | On 60 prepared books, two rounds recovered 2,713 complete phrases in 18.70 seconds. Three fixed reads got 2,684 in 20.33 seconds. | At this quality threshold the gain was 1.09×. Neural calls alone took 15.97 seconds, above the 10.17-second target. |
+| [Deciding how many passages to read](zoom/evidence/CEDAR-LIVE.md) | On 60 prepared books, the planner recovered 2,701 complete phrases in 16.54 seconds. Three fixed reads got 2,684 in 20.29 seconds. | The gain was 1.23×. Neural calls alone took 13.80 seconds, above the 10.14-second target. Higher precision beyond 128 bins gave no further matches. |
+| [Training on complete expansion paths](zoom/evidence/HICKORY.md) | On 1,044 papers, preserving every earlier word gave 32.63 mean ROUGE-L. Independent training with the same requirement gave 32.71. | Changing the words at each width raised the joint model to 33.08 but removed earlier words on 979 papers. |
 | [29 articles](zoom/evidence/VANTAGE.md) and [31 other articles](zoom/evidence/ELM.md) | The vote at layer 28 beat the full model by 15 answers on the first group and lost by ten on the second. A single forecast on the second group got 391 of 509 in 449 seconds including preparation. The full model got 395 in 580 seconds. | Keeping twelve positions active according to their differential effects got 382. Attention at the same width got 387. Both missed the quality target. |
+| [Predicting which context to keep](zoom/evidence/MAPLE.md) | Keeping half of each passage preserved the full reader's answer in 1,544 of 2,048 cases using predicted influence, versus 1,482 with predicted attention. | This compares two choices with the passage supplied. The reader still changed 474 answers when both endpoints were present. |
+| [Timing the reader with both passages supplied](zoom/evidence/HEMLOCK.md) | The learned field and reader took 4.16 seconds versus 6.95 for full reading, including position selection. Answer F1 was 88.42 versus 89.20. | The 1.67× gain assumes prepared features. The full adapted reader scored 89.85. Open retrieval and original encoding add costs. |
 | [Serving 30,000 questions](zoom/evidence/QUEUE-LIVE.md) | A common reading budget took 166.98 seconds versus 769.87 for eight full reads per question. | The fastest qualifying alternative took 166.80 seconds. Large gains over the exhaustive reader do not imply twofold savings over a competitive one. |
 
 [One pass per passage](zoom/evidence/POOL-LIVE.md) cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds across 60 books versus the previous two-round service. That fourfold gain cost 11 complete quotations out of 5,400. [Recording breaks between words](zoom/evidence/PUNCT.md) reduced the earlier full index from 583 to 271 MB with exactly the same candidate quotations. [Fetching extra precision only when needed](zoom/evidence/WILLOW.md) reproduced every one of 57,600 fine-grained choices while inspecting 31.3% of the values by size. On this machine a direct scan in memory was 11.74× faster.

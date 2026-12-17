@@ -972,10 +972,156 @@ def planning_guide(b):
         y,
         sections,
         "context_index",
-        "catalog0",
-        "Browse every page",
+        "field_index",
+        "Choosing words and depth",
         "A gain in a calculation can be hard to see in the final answer",
         "A faster numerical planner saved 54 milliseconds. Getting the actual passages to the reader took seconds.",
+    )
+
+
+def field_guide(b):
+    y = b.section(
+        "field_index",
+        "Study 03   /   Additional evidence",
+        "Can the field choose the right words?",
+        "Trace a decision from a partial answer to a complete service. See what changes when the planner must protect existing words or decide what to omit.",
+        3,
+    )
+    sections = [
+        (
+            "Change the question or the number of reads",
+            (
+                ("Can we keep the context of a frozen word?", "suffix_freeze"),
+                ("Did a cheaper layer transfer to another set of articles?", "suffix_transfer"),
+                ("What did two decisions buy on 60 prepared books?", "service_twice"),
+                ("What if we hold time constant or change precision?", "service_price"),
+            ),
+        ),
+        (
+            "Train the reader on complete paths",
+            (
+                ("What makes one opening sentence look important?", "expand_path"),
+                ("Can we protect the less common paths?", "expand_design"),
+                ("How much overlap does preserving earlier words cost?", "expand_text"),
+                ("Which update won when we retested 2,048 levels?", "expand_replay"),
+            ),
+        ),
+        (
+            "Decide how long to process each word",
+            (
+                ("Which words can change another word’s score?", "passage_terms"),
+                ("Is the derivative a better guide than attention?", "passage_agree"),
+                ("How far can we trust a local change?", "passage_change"),
+                ("Can we plan for 16.8 million budgets?", "passage_scale"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "planning_index",
+        "reply_index",
+        "Follow the answer from word to passage",
+        "A better choice must earn back its cost",
+        "A derivative calculated after a complete answer can help train another model. To save time that second model must choose what to read beforehand.",
+    )
+
+
+def reply_guide(b):
+    y = b.section(
+        "reply_index",
+        "Study 03   /   Additional evidence",
+        "How much can we keep in a word?",
+        "Follow an answer from the first cheap forecast to the final quotation. See what information must be stored, what can be recovered and when additional work changes the answer.",
+        3,
+    )
+    sections = [
+        (
+            "Choose the words before reading",
+            (
+                ("How well did the small network forecast influence?", "prior_copies"),
+                ("Which tokens need all twelve layers?", "prior_depth"),
+                ("Did heat diffusion help the human score?", "prior_isolate"),
+                ("Can the queue spend less on the next passage?", "input_select"),
+            ),
+        ),
+        (
+            "Say what the equation must preserve",
+            (
+                ("Can two records share the same field?", "joint_apple"),
+                ("Which questions does a single gradient field answer exactly?", "joint_law"),
+                ("How much does one extra order of relations buy?", "joint_pairs"),
+                ("Why was the saving modest on real quotations?", "joint_support"),
+            ),
+        ),
+        (
+            "Return words and verify the cost",
+            (
+                ("Can a phrase with no probability still win?", "return_rival"),
+                ("Which early tests save actual time?", "return_times"),
+                ("What would a 5.60 GB cache buy?", "leave_scores"),
+                ("When can a head use uncertain information?", "leave_risk"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "field_index",
+        "width_index",
+        "What the device actually paid",
+        "An exact response has a scope",
+        "A model can preserve a score exactly and still miss who did what. Test both the information that the writer preserves and the answer a person receives.",
+    )
+
+
+def budget_guide(b):
+    y = b.section(
+        "width_index",
+        "Study 03   /   Additional evidence",
+        "From a word to a device measurement",
+        "What can a word still say on its way out? Follow one idea through its effect on the answer, its cost in arithmetic and a timing test on the device.",
+        3,
+    )
+    sections = [
+        (
+            "The last message",
+            (
+                ("Which updates can still be reproduced exactly?", "once_more"),
+                ("How much did the two messages improve real answers?", "once_effect"),
+                ("Which gain belongs to diffusion?", "once_selector"),
+                ("Would training on whole phrases do better?", "once_training"),
+            ),
+        ),
+        (
+            "Make the same choices less expensive",
+            (
+                ("Why do we pay for two widths at once?", "paid_widths"),
+                ("How much can we gain from sorting twice?", "paid_sort"),
+                ("Which batches can hold every request?", "paid_grid"),
+                ("Is half the arithmetic actually possible?", "width_proof"),
+            ),
+        ),
+        (
+            "Check the time and the words",
+            (
+                ("Which implementation ran fastest?", "paid_trial"),
+                ("Where did the rest of the time go?", "paid_timed"),
+                ("Which reader gives the stronger quality control?", "paid_replies"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "reply_index",
+        "catalog0",
+        "Browse every page",
+        "Measure each part at the same boundary",
+        "The cost of choosing words, moving states and finding passages determines which arithmetic savings survive in a complete service.",
     )
 
 

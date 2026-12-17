@@ -57,6 +57,50 @@ We found [a faster solution for the planner](evidence/ALDER.md). At 128 possible
 
 **Adaptive reading improved on the same book memory.** A new [30-service timing trial](evidence/CEDAR-LIVE.md) found 2,701 matches in 16.54 seconds with two reading decisions. Three fixed reads found 2,684 in 20.29 seconds. At the same expected price, the best mixture of fixed reading counts would deliver 49 fewer matches [0.32, 1.42 percentage points]. At 128 bins or continuous resolution the planner delivered the same 2,703 matches. The model calls alone took longer than the 10.14-second target.
 
+[On 1,044 scientific papers](evidence/HICKORY.md), training the model to score complete expansion paths preserved all prior words. It scored 32.63 versus 32.71 for separate losses, with no reliable benefit. The best compatible choice given the references scored 36.73. There is still room to improve what the reader predicts.
+
+[Planning the work at each word](evidence/OAK.md) can be very cheap once we know what the word is worth. We proved an efficient calculation of the optimum at every budget for fixed depth and additive scores. Sometimes the best use of twice as much work starts over. We can keep the earlier quotation visible even when the internal plan changes.
+
+[Parallel work on the same passages](evidence/FIR.md) reproduced every recorded value and took 2.54 seconds versus 3.19 for 2,048 questions. This speeds up the common preparation step. Competing readers can use it too.
+
+The [whole-reader derivative](evidence/ROWAN.md) helped identify context words. Keeping half the passage reproduced 1,639 of 2,048 full-reader answers versus 1,505 for matched attention. A window using the teacher's answer reproduced 1,709. The teacher had to run first. This result gives a training signal but no serving gain.
+
+[Testing 2,048 levels](evidence/REDWOOD.md) showed why we recheck controls. The original comparison lost 45 of 64 attempts on deep graphs to floating-point errors. A more stable calculation reversed the finding on all four graphs. Both methods covered many possible paths without listing them.
+
+[Keeping the original groups of 4,096 wordpieces](evidence/CYPRESS.md) restored every value while overlapping the other jobs. A second collection of 2,053 requests took 2.01 seconds to prepare versus 3.33. Both comparisons still have to pay for deciding and reading.
+
+[The smaller predictor](evidence/MAPLE.md) retained the original answer 62 more times than predicted attention when keeping half the paragraph on 2,048 controlled pairs. The 3.03-point difference [1.44, 4.76] came from retaining useful context. Using influence alone did as well. This still leaves passage search and comparison with human answers open.
+
+[Two records](evidence/WALNUT.md) can agree on the frequency of every individual word and disagree on whether an apple is red. At up to 30 words, storing all pair relations reduces the best worst-case error for expected intersection over union from 8.58 points to 1.47. For triples the error falls to 0.253. These are sharp bounds when at least 60 vocabulary words are available. They apply to one predicted distribution, and the number of possible stored interactions grows quickly.
+
+[On actual quotations](evidence/ACORN.md), the exact reduction in independent coordinates was just 1.20× against already merged word bags. A pair of endpoint scores at every position is much smaller but cannot express arbitrary joint distributions. A universal word field is expensive for a problem that may only require a few particular queries.
+
+[Testing against human answers](evidence/PINE.md) confirmed a gain at one quarter of passage work. The influence method scored 85.52 F1, versus 81.82 for attention with the same layer counts and 80.91 for a contiguous window. The full model's 89.20 remains out of reach at this cost. The added benefit of the heat equation was uncertain.
+
+[The stopping rule](evidence/OLIVE.md) proves which answer maximizes expected word overlap from its probability and the lengths of its rivals alone in some cases. At length cap 30 the 79.19% general cutoff can fall to 50.82% for a single word against 30-word alternatives. Apply it only when the test succeeds, and score the full distribution otherwise.
+
+[Shortening each purchased verification](evidence/PEAR.md) saved 34.6% of layer work in a development replay, at 83.90 F1 against an 85.15 floor. [The endpoint diagnostic](evidence/ASH.md) shows that in four out of five disagreements both original endpoints remained available. The context changed around them.
+
+[Expected word overlap](evidence/PLUM.md) gave no reliable answer gain. The sharper proof skipped 88.8% of final maximizations while preserving all 10,240 decisions. The prepared decoder still needed 700 milliseconds versus 215 for the ordinary endpoint rule. Getting rid of the all-interval tables would matter more than a finer set of probabilities.
+
+[A sharper proof](evidence/LIME.md) considers how many of the proposed words occur in the alternatives. In 1,024 constructed examples this settled 618 decisions versus 385 using only the proposal probability and lengths. It remains a statement about the given model.
+
+[The compact index](evidence/BEECH.md) reduced preparation by 81.6× and the exact expected word decision by 4.65× at identical addresses. The sharper stop avoided 9,904 of 10,240 full searches, leaving 151 milliseconds versus 28 for the ordinary endpoint rule. It has no effect on the preceding neural work.
+
+[A single attention head](evidence/CHESTNUT.md) has a computable best worst-case rule for mixing live and stored context. Its weight can go **up** when the allowed value error grows. This requires a credible range for the errors and the original attention share for that group. It supplies no end-to-end guarantee by itself.
+
+[Using stored passage context](evidence/ASPEN.md) gained 2.24 points over dropping words with the unmodified reader. The adapted reader beat the stored version by 3.57 points without storing those 5.60 GB. The time to compute the stored messages still matters.
+
+[A word can send a final message before leaving](evidence/POPLAR.md) without a stored passage cache. This improved the quarter reader by 1.39 answer points. One wider option met the observed accuracy and unpadded work thresholds. Padding, transfer and timing remain open.
+
+[Training on valid intervals](evidence/LAUREL.md) had no reliable advantage over the original objective or stopping earlier. Keep the starting weights for timing.
+
+[Grouping the same positions](evidence/SEQUOIA.md) saves most of the excess arithmetic. Compact dense rows at seven sixteenths reach 48.62% of a similarly optimized full reader. Measure the cost of the transfers next.
+
+[The capacity proof](evidence/TEAK.md) settles the half-work question for groups of 32. The rectangular schedule passes by only 0.0155 percentage points, before charging for planning and moving states.
+
+[Timing the actual word selector and reader](evidence/HEMLOCK.md) yielded 1.67× with prepared codes against full reading. The 4.16 seconds include 3.76 for executing and moving reader states, already above the 3.47-second total target. It costs another 1.59 seconds to prepare selector inputs from stored features on that split.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

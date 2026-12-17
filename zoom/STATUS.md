@@ -80,6 +80,82 @@ The [30-service test](evidence/CEDAR-LIVE.md) measured **2,701 complete quotatio
 
 Changing the numerical resolution from eight bins to 128 bought eighteen more observations, moved seven excerpts and gained two complete quotations. Further changes to 4,096 or a continuous calculation preserved every answer. The neural calls took 13.80 seconds, above the 10.14 seconds available to the whole service for a twofold gain against three fixed reads.
 
+## Does a better distribution of zoom paths improve the summary?
+
+[Across 1,647 papers](evidence/HICKORY.md), the design reduced the worst leverage divided by rank to at most 1.030. The training law can be computed without enumerating every compatible sequence of excerpts. This gives a certificate for how well the training distribution covers **possible** score errors. It gives no guarantee of better language.
+
+On 1,044 evaluation papers, the joint model scored 32.63 mean ROUGE-L compared with 32.71 for an independent loss and 32.72 for the previous projection. All five simultaneous intervals contained zero. Replacing the design with uniform probabilities at fixed settings changed the output on 611 papers and moved the mean by only 0.0008. The primary preserved all prior words. Allowing it to replace words improved the mean by 0.45 points but caused 979 papers to lose earlier evidence. The best feasible answer with the reference key scored 36.73. Most of the remaining gap is in predicting good excerpts.
+
+## Can we plan every work allowance at once?
+
+For known additive word scores and a fixed number of layer groups, [the exact planner](evidence/OAK.md) computed the optimum for all integer allowances in sorting time. On 4,096 positions with two groups the calculation was 172× as fast as dynamic programming. It matched an independent calculation on all 148,230 tested allowances. On 8,388,608 artificial positions it produced 16,777,217 optimum values in 1.10 seconds. This timing excludes estimating a word's value, recovering individual schedules and doing the chosen work. Requiring every schedule to include the previous one can make exact optimization impossible.
+
+## Can retrieval and local scoring run faster?
+
+[Across 2,048 tuning questions](evidence/FIR.md), distributing independent neighborhood calculations cut preparation from 3.19 to 2.54 seconds. All 13,641,213 values agreed with serial preparation on all three runs. An overlapping alternative took only 1.89 seconds but changed 1,365 gates, making it ineligible. This cost ends before the reader chooses and verifies passages.
+
+## When is a derivative a better guide than attention?
+
+[The whole-reader derivative](evidence/ROWAN.md) kept the same span for 1,639 of 2,048 pairs at half passage length. The matched attention mixture kept 1,505. The paired gain was 6.54 points [4.47, 8.76]. Both included the original answer endpoints every time. The difference came entirely from context. A simple window around the teacher's answer was stronger at 1,709. All three saw the full prediction first. The derivative was accurate at a small suppression of 0.02 log units but worse than predicting zero change at 8. We used 74,546 additional pairs to provide supervision for predicting the fields without the complete teacher at decision time.
+
+## Can we improve coverage on increasingly deep graphs?
+
+[At 2,048 levels](evidence/JUNIPER.md) and 16 attempts, the ordinary method achieved a worst leverage of 3.329 times rank. Exponential updating reached 1.011. The [corrected extrapolation](evidence/REDWOOD.md) did better at 1.007, reversing the earlier result on all four deep cases. Shifting each transition by its own mean eliminated 69 numerical rejections across the fourteen test graphs. This calculation covers possible paths. It does not improve the words by itself.
+
+## Did restoring the original numerical grouping fix the problem?
+
+[The second implementation](evidence/CYPRESS.md) waits for exactly 4,096 question wordpieces before projecting each full block, even while the search processes whole questions. All 18 output arrays matched across 41 runs. On a second collection of 2,053 requests the median preparation time was 2.006 seconds, versus 3.329 serial and 2.672 for the previously accepted parallel schedule. The gain applies to every reader using the same front end.
+
+## Can the reader anticipate the context of a new question?
+
+[A small second model](evidence/MAPLE.md) used the question and a prepared index to predict where the full reader would be sensitive. At half length, blending this estimate with likely answer locations reproduced 1,544 of 2,048 original answer spans. Blending attention with the same locations reproduced 1,482, a difference of 3.03 points [1.44, 4.76]. Influence alone reproduced 1,557. This is a controlled comparison with the paragraph supplied in advance. Of the 504 disagreements for the proposed mixture, 474 occurred with both original endpoints still present.
+
+## What exactly changes when we store an extra relation?
+
+[The word-count calculation](evidence/WALNUT.md) distinguishes a probability law over answers to one question from the original book. A field recording individual occurrences by length answers every expected word F1 request exactly. It can forget which nouns go with which adjectives. For intersection over union, at up to 30 words and a vocabulary of at least 60, the best possible worst-case error was 8.579 points at order one, 1.472 with pairs and 0.253 with triples. The proof constructs two indistinguishable records that limit every decoder at each order. All 305 equal-length and 1,206 unequal-length certificates were checked with rational numbers.
+
+## Does the compression survive when answers must be quotations?
+
+[The real passage calculation](evidence/ACORN.md) counted 8,233,356 intervals. At 30 wordpieces, allowing only nonempty normalized answers left 5,036,219 free probabilities after merging identical word bags. An exact record for every expected F1 request needed 4,212,074, a factor of 1.20. One of 2,020 passages reached 2×. Two endpoint scores per position used 607,470 numbers but cover a smaller family of distributions.
+
+## Does preserving context help against human answers?
+
+[The quarter-budget reader](evidence/PINE.md) reached 85.52 answer F1 on 1,024 questions with two possible passages. It beat matched attention by 3.70 points [2.44, 5.09] and the best contiguous window by 4.61 [2.74, 6.41]. Taking out the heat step changed F1 by −0.38 points with an interval spanning zero. At 42.26% of full padded position–layers the primary reader still lost 3.68 points to full access. At half budget the observed loss was just 0.53, but padded work rose to 68.85% and the one-point loss limit remained uncertain.
+
+## When can the best quotation be certified early?
+
+[The stopping theorem](evidence/OLIVE.md) uses the probability of one answer and the length distribution of its competitors. For a one-word proposal with only 30-word alternatives, more than 50.82% is enough for the best expected word F1. With only the maximum length 30, the sharp common cutoff is 79.19%. Exact enumeration agreed on 6,524 synthetic laws. This certifies a decision under the model, with the time and accuracy on real questions still to be measured.
+
+## Does predicting the missing words rescue a cheaper verification?
+
+[The recorded replies](evidence/YEW.md) let us test 795 policies on one development queue and compare the selected ones on another. [An adaptive purchase](evidence/PEAR.md) used 65.37% of the original neural work. Answer F1 was 83.90, below the 85.15 floor. The paragraph and both difficult-group targets passed. With a quarter of passage work and all eight candidate passages read, [extending the scores](evidence/ASH.md) by heat flow improved answer F1 by 0.011 points [−0.081, 0.098]. Most differences from the original reader occurred even with both endpoints available.
+
+## Does a more accurate probability field improve quotation choice?
+
+[The word rule](evidence/PLUM.md) improved answer F1 by 0.21 points on the short reader [−0.05, 0.45]. At the chosen temperatures all 10,240 decisions were identical at 4,096 and 33.6 million probability units. The length proof avoided 9,098 final maximizations. Decoding took 700 milliseconds versus 875 prepared. Computing the occurrence tables took another 41.8 seconds and the original endpoint maximum needed just 215 milliseconds.
+
+## Is the highest probability enough?
+
+[The overlap proof](evidence/LIME.md) explains why simply choosing the most probable words can fail. The best expected word F1 bag had zero probability in 63 of 13,063 small constructed cases. A record of how many proposed words occur at each possible length can establish the winner without storing the others. All four worst-case constructions attained their predicted bounds.
+
+## What did a sharper proof and a smaller word index buy?
+
+[The compact calculation](evidence/BEECH.md) recovered all 8,233,356 normalized source phrases. Preparing the additional index took 0.512 seconds versus 41.81 previously. Exact selection took 151 milliseconds versus 700 for the previous method and 770 for full enumeration with the new index. The extension using overlap counts avoided another 808 complete decisions over using lengths alone. The simpler compiled endpoint method took 28 milliseconds. These comparisons begin with the neural scores available.
+
+[The best local weight for stored context](evidence/CHESTNUT.md) depends on how much the scores and values might move. In 881 of 1,200 simulated cases the worst-case rule put more weight on the stored group. With both groups initially receiving half the weight and stored scores moving by factors of ¼ to four, the robust weight rises from 0.556 to 0.8 as the possible value error grows. The error model applies to one fixed query and layer. We have yet to show a gain in human answer quality from those weights.
+
+[Restoring the context of skipped words](evidence/ASPEN.md) with a 5.60 GB passage cache lifted the original quarter reader from 79.71 to 81.95 F1. The adapted reader reached 85.52 with no such cache. Using the true joint model's messages instead reproduced 20,473 of 20,480 restricted endpoint choices across two readers and five layouts. It needed the original full pass. No reusable candidate met both the quality and arithmetic conditions.
+
+[Letting a word send one last key and value](evidence/POPLAR.md) raised the adapted quarter reader from 85.52 to 86.91, +1.39 points [0.51, 2.32], on 1,024 questions with a source and rival supplied. The seven-sixteenths variant scored 88.44 against the original full reader's 89.20 and used 48.53% of its estimated arithmetic. Padding raised that fraction to 61.72%. The F1 interval against full reading was [−2.03, +0.68], too wide for a one-point assurance.
+
+[Training on complete legal phrases](evidence/LAUREL.md) got 86.56 F1 at a quarter of passage work against 86.44 for equally long training and 86.91 for the starting model. Neither difference passed the test. The additional epoch cost about eight minutes for each approach.
+
+[Sorting by the surviving widths and exchanging rows](evidence/SEQUOIA.md) took the same seven-sixteenths reader from 61.72% to 50.11% of matching full arithmetic. Using compact dense rows brought the fraction to 48.62%, or 48.86% against an ideal full reader. This adds an intermediate permutation that has to move data.
+
+[The optimal rectangular grouping](evidence/TEAK.md) for the second development group lies between 49.9720% and 49.9845% of full reading for groups of 32 at width alignment eight. All 512 groups and 1,749 multipliers passed independent checks. The saving relative to simple grouping is too small to pay for a costly online search.
+
+[The measured reader](evidence/HEMLOCK.md) delivered addresses for 1,024 questions in 4.16 seconds, 1.67× faster than the original full reader at 6.95 seconds. F1 was 88.42 against 89.20, or 89.85 with the full adapted reader. It needs two supplied passages and precomputed features for the selector. Regrouping changed one returned answer.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.
