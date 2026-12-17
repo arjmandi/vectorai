@@ -827,10 +827,106 @@ def vote_guide(b):
         y,
         sections,
         "jump_index",
-        "catalog0",
-        "Browse every page",
+        "cost_index",
+        "Preparing the book",
         "Measure what reaches the reader",
         "A smaller memory can answer better without winning on time. An exact computation can return the wrong evidence. Each claim needs both a meaningful output and a relevant competitor.",
+    )
+
+
+def cost_guide(b):
+    y = b.section(
+        "cost_index",
+        "Study 03   /   Additional evidence",
+        "What must we store?",
+        "Lookup tables, word addresses and contextual vectors keep different information. The tests below measure what we can leave out and what a new question will cost to answer.",
+        3,
+    )
+    sections = [
+        (
+            "Before paying for a neural book model",
+            (
+                ("Do more interacting words help?", "close_together"),
+                ("Can we locate the optimum without a full scan?", "skip_scan"),
+                ("What evidence survives without book vectors?", "position_only"),
+            ),
+        ),
+        (
+            "Make the existing service cheaper",
+            (
+                ("How quickly can we prepare the contextual vectors?", "faster_writer"),
+                ("What changed in live delivery?", "fresh_books"),
+                ("Can two bits per word replace every candidate pair?", "two_bits"),
+            ),
+        ),
+        (
+            "The equation of a local word field",
+            (
+                ("What is the fair comparison for a smooth field?", "static_shape"),
+                ("Why do projections commute with an integral?", "project_first"),
+                ("Which representation retrieves the most evidence?", "static_clues"),
+                ("Can more reading compensate for missing context?", "static_evidence"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "vote_index",
+        "context_index",
+        "More on field resolution",
+        "Separate the data from the question",
+        "We can reproduce possible locations exactly from the pattern of punctuation in a book. What a new reader will ask and which detail will settle that question are harder to predict.",
+    )
+
+
+def context_guide(b):
+    y = b.section(
+        "context_index",
+        "Study 03   /   Additional evidence",
+        "What did the extra detail buy?",
+        "Read one passage and keep many views of it. Follow the effect of this change from the first retrieval to the price and quality of each new answer.",
+        3,
+    )
+    sections = [
+        (
+            "One pass for two scales",
+            (
+                ("How do contextual slopes retain a phrase?", "once_word"),
+                ("Which memory retrieves the most complete phrases?", "once_rank"),
+                ("What did the extra position field contribute?", "once_position"),
+                ("Did the adaptive estimate beat a mixture of fixed plans?", "once_views"),
+            ),
+        ),
+        (
+            "Measure the full cost",
+            (
+                ("How quickly did thirty services deliver the words?", "once_live"),
+                ("Can the saving grow with more questions?", "once_reuse"),
+                ("Which calls changed between live service and replay?", "once_wait"),
+                ("How fast is the rest of the reader?", "detail_host"),
+            ),
+        ),
+        (
+            "Test resolution and meaning separately",
+            (
+                ("What is a finer field?", "detail_read"),
+                ("Why is precision cheaper than proof?", "detail_bits"),
+                ("Did finer cells give us better quotations?", "detail_words"),
+                ("What does a fixed reader pay for the same quality?", "detail_price"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "cost_index",
+        "catalog0",
+        "Browse every page",
+        "The user’s view and the model’s view",
+        "A more precise field can select the right cell more often. This is only useful for a reader if the cell contains information the answer needs.",
     )
 
 

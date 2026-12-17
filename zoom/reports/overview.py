@@ -83,8 +83,8 @@ def index(b):
             "03",
             "Adaptive computation",
             "A measured gain with limits",
-            "On 1,800 book questions, two rounds delivered more complete evidence in 27.82 seconds than the fastest qualifying fixed reader in 35.15. The 1.26× advantage fell to 1.002× when preparing the books was included.",
-            "paid_live",
+            "Preparing a book and answering 30 questions took a quarter of the time with one-pass encoding compared with our earlier two-round service. On prepared books we found 33 more quotations than three fixed reads and saved only 0.60 seconds across 1,800 requests.",
+            "once_live",
         ),
     ]:
         b.label(L, y + 3, num, 14, MONO, TEAL)

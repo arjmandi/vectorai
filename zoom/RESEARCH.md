@@ -121,3 +121,55 @@ Public preprints are cited as descriptions of competing approaches. The local me
 **Architecture.** Treat neural inspection and locating the most likely exact quotation as separate decisions. Defer the location forecast using an upper bound until it can affect the best view. At a fixed three reads, this change alone [cut the live cost from 63.37 to 29.69 seconds](evidence/DEFER-LIVE.md) without moving a single excerpt. A faster control also benefits. The proposed adaptive system must beat that improved control.
 
 **Engineering.** Joint calls and their preparation took 15.58 of 27.82 seconds in two rounds. The next design must save 10.25 seconds against a fixed reader whose total was 35.15. A smaller common index can change the cost of the first batch. Reducing the number or size of the joint calls while maintaining the evidence is necessary to improve the repeated workload when the other costs stay fixed.
+
+## Why a cheaper field can cost more to read
+
+**Science.** [The product and box test](evidence/SPARSE.md) separates knowing which query terms occur near one another from the particular law for their interaction. Counting near terms had nearly the same first-hit rate as solving for every product of distinct clues. A richer shape cannot distinguish stories with exactly the same measured clues. The next comparison needs a second source of information about nonidentical words, plus the same direct control at matched resolution.
+
+**Architecture.** [All 195 policies without book embeddings](evidence/SPARSE-VIEWS.md) failed the quotation floor. With the previous position law alone, 133 of 1,501 literal matches had their midpoint outside the selected regions. A writer could project a shared model's vocabulary before integrating each local field. For a linear spatial law that is exactly equivalent to integrating the full-dimensional vectors and projecting afterward, if we retain the correct norms. The representation still needs an address stream. It discards distinctions between equivalent inputs to the readout.
+
+**Engineering.** [Moving the contextual encoder to the GPU](evidence/SPARSE-WRITE.md) saved over 3,250 seconds of preparation on one device. The [new search for exact peaks](evidence/SPARSE.md) saved about eleven seconds across 100 books. Comparing those numbers without accounting for the different tasks and sizes would give no estimate of the actual benefit. The relevant comparison charges the stronger writer and all processing of fresh questions at the same evidence target. See [the break-even condition](THEORY.md#815-how-to-charge-a-common-writer).
+
+## Retain the rule for producing a view
+
+The [equivalent representation of possible quotations](evidence/PUNCT.md) is a useful test of the original idea. The output is much larger than the rule that determines it. An explicit list of all permissible pairs was unnecessary. Punctuation categories, two counts per block and a midpoint inequality exactly reproduce the ordered list. The [proof](THEORY.md#824-what-two-bits-preserve) also identifies the limit. The codes contain neither the words nor the question that will determine which pair deserves attention. With all existing content still charged, storage is 2.15 times smaller. Whether another structured part of the book memory admits an equally useful reduction is an open question.
+
+## What is the correct order of projection and integration?
+
+**Science.** A question can turn a high-dimensional source field into a scalar field before solving an equation with fixed linear coefficients. If the denominator of the cosine has already been computed, [the same scores follow](THEORY.md#820-project-before-solving). An input-dependent nonlinear transformation of the field can prevent this exchange. With a fixed source, [reversing a passage](THEORY.md#822-what-extra-positions-can-reveal) can leave all symmetric maxima unchanged. Querying the maxima alone cannot recover all relationships.
+
+**Architecture.** The [new local field](evidence/RADIAL.md) beats averaging across the entire passage when used alone. Adding three such scores to a good combined rank made the first result worse. Learning how to use these scores for a final excerpt recovered some evidence. [The remaining gap](evidence/RADIAL-VIEWS.md) was greatest in the longest view. The experiment isolates positional variation of static word vectors. It does not show that learning each word's sense from its surrounding text is dispensable.
+
+**Engineering.** Keeping norms for every location can exceed the direct vector memory saved by the projection. The comparison needs to include vector precision, how many scales will be queried and how much work is spent writing those norms. Preparing a single contextual state for each token, then integrating at multiple scales, is a different way of sharing a book calculation.
+
+## Context before or after cutting the passage?
+
+**Science.** When every word already has a contextual representation, the fundamental theorem of calculus allows two samples of [one primitive](THEORY.md#825-a-primitive-for-the-contextualized-book) to specify any interval sum. A missing endpoint admits an explicit perturbation that the other samples cannot reveal. Normalization introduces a second difficulty when a phrase contains opposing directions. The missing endpoint and the instability from a small norm have different remedies.
+
+**Architecture.** The [one-pass study](evidence/POOL.md) compared the same two scales using independent passes, [late chunking](https://arxiv.org/abs/2409.04701) with overlaps and integration of smaller directions. The benefit depended on the encoder. On Bekko the first two methods differed by only one hit in 1,800 questions at rank one, with 69 changes of outcome. BGE micro lost 39 successes with the same change. A one-pass construction can be suitable for one representation and destructive for another.
+
+**Engineering.** [The rarest validation errors](evidence/POOL-VIEWS.md) determine which fixed counts and policies clear a threshold. Increasing the number of fixed alternatives lowered the price of reaching a given quality, even though no adaptive choice changed. A warm speed comparison must include that new competition. The [reuse interval](THEORY.md#828-all-possible-reuse-counts-in-a-single-interval) handles changing comparators across every reuse count under constant processing prices.
+
+## Who benefits from a faster implementation?
+
+**Science.** A compact preparation can reduce cost most when a book is used least. Under shared constant prices, [the interval proof](THEORY.md#828-all-possible-reuse-counts-in-a-single-interval) checks every possible reuse count. The one-pass reader doubles speed against the older two-round service for the first ten 30-question batches under the fitted model. The same test against the fastest fixed choice fails at every reuse count.
+
+**Architecture.** Separating scoring from deciding makes the cost of each explicit. In the [30-service test](evidence/POOL-LIVE.md) evaluating fewer regions one at a time could still cause more batches. An adaptive reader has to choose both how much information to acquire and how to ask for it. Even eliminating every operation outside the neural calls has a [finite ceiling](THEORY.md#836-when-can-optimizing-the-host-alone-double-service-speed).
+
+**Engineering.** Reuse the query’s posting lists within a call. Compute tied ranks once. Evaluate the original numerical trees in blocks, preserving the input conversion, comparisons, leaf scores and summation order. [V-QuickScorer](https://pages.di.unipi.it/rossano/assets/pdf/papers/SIGIR16A.pdf) already studies vectorization over documents. The [measured savings](evidence/SPRUCE.md) refer to one host implementation and to this LightGBM baseline. Access to the same acceleration is essential for every fixed competitor.
+
+## What is the semantic unit of a finer field?
+
+**Science.** A stable ordering can survive errors in a score. A different ordering can still select the same visible words. The [controlled comparison](evidence/GROVE-VIEWS.md) varied the resolution of the same encoded passage while freezing its decoder. More cells and a more accurate approximation did not consistently improve the count of complete quotations. In future comparisons the target at a finer scale should say which detail is missing and how it can be verified.
+
+**Architecture.** Score both individual question tokens and the pooled question against a small array of local directions. Combine a distribution per token with the pooled distribution and integrate it over each phrase. This use of fine-grained comparisons relates to [ColBERT](https://arxiv.org/abs/2004.12832) and [dense phrase retrieval](https://arxiv.org/abs/2012.12624). It does not duplicate their training or their answer targets. Keep the existing ranker as a control with no additional cells.
+
+**Engineering.** Uncertain comparisons are costly when the decoding procedure has to fetch entire vectors after buying most of a compressed estimate. The [one-to-four correction experiment](evidence/GROVE.md) increased accuracy but paid 9% extra for exact agreement. A useful next test is a sequence of nested encodings that only pays for additional bits and can certify a choice before reaching the finest level.
+
+## Can we choose the right resolution cheaply enough?
+
+**Science.** A useful stopping rule identifies the decision that matters and excludes all rivals that can no longer change it. The [exact local comparison](evidence/WILLOW.md) reuses the known leading bits of each direction. The [projection bound](THEORY.md#840-a-tighter-interval-from-the-length-of-a-direction) reduces unresolved rivals yet raises the total cost of the proof. A successful answer task requires a stopping rule for the excerpt and an independent score against the source.
+
+**Architecture.** Lower numerical precision, fewer directions, fewer jointly read regions and fewer layers buy different things. In the [thirteen-network study](evidence/BIRCH.md) training a shallower reader on intermediate changes helped at eight layers and hurt at six. The [crossed comparison](evidence/BIRCH-CROSS.md) attributed a change in the teacher's hit labels to the fitted scoring rules. Keeping original and repeated teacher controls helps separate fitting sensitivity from changes to the neural model.
+
+**Engineering.** The [two-round reader](evidence/SPRUCE-LIVE.md) took 18.70 seconds, including 15.97 seconds for neural calls. Hitting a 10.17-second target at the same host cost would leave only 7.44 seconds for those calls. A weaker early read must therefore be inexpensive and selective, or reuse its work in the final model. The same constraint applies to precision. In memory, one vectorized scan beat the exact progressive calculation by 11.74×. A measured slow transfer path or a much cheaper selective execution would change that comparison.

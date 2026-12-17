@@ -1,0 +1,9 @@
+# Can we afford to prepare a book for 30 questions?
+
+[Earlier time comparison](evidence/DEFER-LIVE.md) · [Data and task](GUTEN.md)
+
+The earlier writer used a single CPU thread to embed both the existing passages and their smaller neighborhoods. It cost 3,720.75 seconds on 60 evaluation books. That measurement cannot represent what an accelerated dense writer would cost. Before comparing a system with no book embeddings against that reader, run the **same frozen BGE weights** with MLX half precision. Keep normalization, phrase splitting, 384 coordinates and the two sets of regions unchanged. Retain the 32-bit MLX question encoder from the timing study. No questions or answer keys enter the new book encoder.
+
+Use the first training book to check the number of passages, blocks, tokens and calls, compare vectors with prior outputs and warm the model. Rebuild all 60 evaluation books, passing each unmarked book once through the writer. Record time through materializing both sets of vectors, separate loading and saving costs, shape, coordinate changes and cosine distances to the previous vectors. Check that the input bills match exactly and that every vector is finite and normalized. Keep all vectors local. Check positions and evidence again with this new memory before applying the measured preparation time to a service comparison. A timing improvement on the writer can have a cost in answers.
+
+The downstream requirement remains at least 2,682 complete matches over 5,400 expandable quotations from 1,800 requests, with all earlier words still visible. These books have already been evaluated. Any improvement needs independent testing on future books. We count costs after receiving the shared upstream segmentation, including sparse feature construction or dense embedding as appropriate. We will also report the result with a prepared index.

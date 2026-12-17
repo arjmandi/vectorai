@@ -1,0 +1,50 @@
+{
+  "reference": 707,
+  "goal": 700,
+  "choices": {
+    "micro_separate": [
+      "fixed8",
+      "initial_1_16_11",
+      "second_2_16_13",
+      "next_1_16_13"
+    ],
+    "micro_late": [
+      "fixed10",
+      "initial_2_16_13",
+      "second_2_16_10",
+      "next_2_16_10"
+    ],
+    "micro_local": [
+      "fixed11",
+      "initial_1_16_11",
+      "second_2_16_14",
+      "next_1_16_14"
+    ],
+    "bekko_separate": [
+      "fixed7",
+      "initial_1_16_10",
+      "second_1_16_5",
+      "next_1_16_9"
+    ],
+    "bekko_late": [
+      "fixed7",
+      "initial_1_8_12",
+      "second_2_8_13",
+      "next_1_8_6"
+    ],
+    "bekko_local": [
+      "fixed6",
+      "initial_1_16_7",
+      "second_1_8_8",
+      "next_1_8_8"
+    ]
+  },
+  "primary": [
+    "bekko_late",
+    "next_1_8_6"
+  ],
+  "unrestricted": [
+    "bekko_late",
+    "next_1_8_6"
+  ]
+}

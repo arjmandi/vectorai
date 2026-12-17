@@ -108,7 +108,7 @@ def progress(b):
     y = group(b, y + 15, "03", "Adaptive computation", "THE SAME 60 BOOKS")
     y = b.par(
         y,
-        "A two-round reader used the first model response to decide which passages to read next. It found 2,725 complete phrases across 5,400 views in 27.82 seconds. The fastest qualifying fixed reader found 2,684 in 35.15 seconds. The exhaustive model took 221.43. The 1.26× lead over the fixed method fell to 1.002× after including book preparation.",
+        "Encoding each passage once cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds, with 11 fewer hits. On prepared books the adaptive reader found 2,717 quotations in 27.73 seconds versus 2,684 in 28.33 seconds for three fixed reads. That leaves a 1.02× speed advantage.",
         pt=10.05,
         leading=14.85,
     )
@@ -165,7 +165,7 @@ def design(b):
     y = b.callout(
         y + 6,
         "How much can a finer field tell us?",
-        "On the 60 books, allowing starts at every word instead of every sixteenth recovered 146 phrases but lost 43. The predicted score could only improve. The truth can lie elsewhere. Checking just the change points gave the exact numerical result 40.85× faster than scanning.",
+        "Four corrections restored the winning cell in 96.01% of 57,600 comparisons. Holding the decoder fixed and splitting each region into 1, 2, 4 and 8 cells gave 2,343, 2,356, 2,370 and 2,368 complete quotations without extra neural reads. Finer detail did not guarantee better evidence.",
     )
     y = group(b, y + 25, "03", "What still blocks the three goals?", "RESEARCH PRIORITIES")
     for title, text in [
@@ -176,8 +176,8 @@ def design(b):
         ),
         (
             "Architecture",
-            "Keep source positions and links. When all the evidence was already "
-            "visible, F1 fell 3.60 points with extra text. These are averages.",
+            "Rebuild candidate locations from punctuation. This reduced the full "
+            "index from 583 to 271 MB. Exact wording still needs the source.",
         ),
         (
             "Engineering",

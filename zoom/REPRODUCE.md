@@ -6819,6 +6819,355 @@ python -m pytest -q tests/test_defer*.py
 python -m experiments.defer_live_report verify
 ```
 
+## JD. Search a book without contextual embeddings
+
+[Field and direct control](SPARSE.md) · [Local budgets](evidence/SPARSE-PATHS.md) · [Selection](SPARSE-VIEWS.md) · [Paired view prices](evidence/SPARSE-VIEWS.md)
+
+Use the main environment and preceding measurements through §§IW and JC. The public checks require the numerical files and their receipts. No copies of the original books, encoder weights or model replies are needed to check the stored searches, policy decisions and price comparisons.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m pytest -q tests/test_sparse*.py
+python -m experiments.sparse_lists verify
+python -m experiments.sparse_retrieve verify
+python -m experiments.sparse_select verify
+python -m experiments.sparse_report verify
+```
+
+Regeneration uses the unmarked passages and questions, the three reader directories even for the common model identity and the fitting labels created in §IW. The optional localized path comparison requires the earlier detailed local forecasts as well. In a clean copy without the old output files for these steps or `tmp/sparse`, retain the receipt templates and use the helper in §IU. The two neural experiments on the same device must run separately for timing. The new lists and validation choices have to be written before the steps that depend on them.
+
+```sh
+python -um experiments.sparse_lists pilot
+python -um experiments.sparse_lists run
+refresh_vectorai_receipt SPARSE-LISTS
+python -um experiments.sparse_lists verify
+python -um experiments.sparse_capture pilot
+refresh_vectorai_receipt SPARSE-CAPTURE-PILOT
+python -um experiments.sparse_capture run
+refresh_vectorai_receipt SPARSE-OBSERVATIONS
+python -um experiments.sparse_fit
+refresh_vectorai_receipt SPARSE-FIT
+python -um experiments.sparse_paths run
+refresh_vectorai_receipt SPARSE-PATHS
+python -um experiments.sparse_views pilot
+python -um experiments.sparse_views val
+refresh_vectorai_receipt SPARSE-VAL-VIEWS
+python -um experiments.sparse_grade val
+refresh_vectorai_receipt SPARSE-VAL-HITS
+python -um experiments.sparse_select select
+refresh_vectorai_receipt SPARSE-CHOICE
+python -um experiments.sparse_select verify
+python -um experiments.sparse_views test
+refresh_vectorai_receipt SPARSE-TEST-VIEWS
+python -um experiments.sparse_grade test
+refresh_vectorai_receipt SPARSE-TEST-HITS
+python -um experiments.sparse_retrieve grade
+refresh_vectorai_receipt SPARSE-RANKS-HITS
+python -um experiments.sparse_retrieve export
+refresh_vectorai_receipt SPARSE-RETRIEVAL
+python -um experiments.sparse_retrieve verify
+python -um experiments.sparse_report export
+refresh_vectorai_receipt SPARSE-REPORT
+python -um experiments.sparse_report verify
+```
+
+## JE. Rebuild dense memory on the device and deliver fresh quotations
+
+[Accelerated writer](SPARSE-WRITE.md) · [Live comparison](SPARSE-LIVE.md)
+
+Use the same book inputs, original BGE arrays, earlier time records and device configuration as §JC. The writer may also run before §JD. The live calls need the fitted heads from §JD and should have their own uninterrupted use of the accelerator. Keep `tmp/sparse` from the fitting and writer steps for all dependent calls. Use a fresh directory without previous live receipts to remeasure every call. The numerical replay compares each decision, price and graded outcome, whereas text and token identity checks require a complete local regeneration.
+
+```sh
+python -um experiments.sparse_write pilot
+refresh_vectorai_receipt SPARSE-WRITE-PILOT
+python -um experiments.sparse_write run
+refresh_vectorai_receipt SPARSE-WRITE
+python -um experiments.sparse_live pilot
+refresh_vectorai_receipt SPARSE-LIVE-PILOT
+python -um experiments.sparse_live run
+refresh_vectorai_receipt SPARSE-LIVE-DELIVERIES
+python -um experiments.sparse_live_grade
+refresh_vectorai_receipt SPARSE-LIVE-GRADES
+python -um experiments.sparse_live_report export
+refresh_vectorai_receipt SPARSE-LIVE-REPORT
+python -um experiments.sparse_live_report verify
+```
+
+With published files, run only the final verification command in §JE. Replaying all generated positions from the test split without a device is also possible by preparing the same source books and running the independent grading step in a clean destination.
+
+## JF. Rebuild the quotation index from punctuation
+
+[Design](PUNCT.md) · [Verification](evidence/PUNCT.md)
+
+The full run uses the unmarked book inputs, the saved word-product observations from §JD and the measured request sequence from §JE. Rebuild the native extension with the standard environment and keep one numerical thread. The final verification can run on published files alone. It uses an independent enumeration from the released codes and checks all earlier digests. The original text is needed to verify the extraction of the codes and to compare the inputs to the phrase model.
+
+```sh
+python -um experiments.punct pilot
+python -um experiments.punct run
+refresh_vectorai_receipt PUNCT-CODES
+python -um experiments.punct_report export
+refresh_vectorai_receipt PUNCT-REPORT
+python -um experiments.punct_report verify
+```
+
+## JG. Solve the position field from a learned vocabulary
+
+[Design](RADIAL.md) · [Held choices](RADIAL-VIEWS.md) · [Rank verification](evidence/RADIAL.md) · [Prices and changes](evidence/RADIAL-VIEWS.md)
+
+Use the original inputs and model environment from §§JD–JE. The first call downloads the pinned Lattice tokenizer and weights, verifying both hashes. Book construction and projections use one numerical thread. The capture step uses the accelerator. Keep `tmp/radial` and `tmp/lattice` for all later calls. Fit requires the original training targets from the GutenQA workflow. All new predictions, including the complete evaluation views, precede their respective grades. The extra paired changes break down the results by width.
+
+```sh
+python -um experiments.radial_data
+python -um experiments.radial_lists pilot
+python -um experiments.radial_lists run
+refresh_vectorai_receipt RADIAL-LISTS
+python -um experiments.radial_lists verify
+python -um experiments.radial_capture pilot
+refresh_vectorai_receipt RADIAL-CAPTURE-PILOT
+python -um experiments.radial_capture run
+refresh_vectorai_receipt RADIAL-OBSERVATIONS
+python -um experiments.radial_retrieve grade
+refresh_vectorai_receipt RADIAL-RANKS-HITS
+python -um experiments.radial_retrieve export
+refresh_vectorai_receipt RADIAL-RETRIEVAL
+python -um experiments.radial_retrieve verify
+python -um experiments.radial_fit
+refresh_vectorai_receipt RADIAL-FIT
+python -um experiments.radial_views pilot
+python -um experiments.radial_views val
+refresh_vectorai_receipt RADIAL-VAL-VIEWS
+python -um experiments.radial_grade val
+refresh_vectorai_receipt RADIAL-VAL-HITS
+python -um experiments.radial_select select
+refresh_vectorai_receipt RADIAL-CHOICE
+python -um experiments.radial_select verify
+python -um experiments.radial_views test
+refresh_vectorai_receipt RADIAL-TEST-VIEWS
+python -um experiments.radial_grade test
+refresh_vectorai_receipt RADIAL-TEST-HITS
+python -um experiments.radial_report export
+refresh_vectorai_receipt RADIAL-REPORT
+python -um experiments.radial_report verify
+python -um experiments.radial_changes export
+refresh_vectorai_receipt RADIAL-CHANGES
+python -um experiments.radial_changes verify
+```
+
+On published files, run the five `verify` commands only. They check the shortlist and parent geometry, retrieval reports, validation choices, full price comparisons and breakdown by width. New text extraction, independent neural recomputation and the static-vector parity checks require the book and model files.
+
+## JH. Read either the whole passage or just the regions
+
+[Representation](POOL.md) · [Selection](POOL-VIEWS.md) · [Quality of retrieval](evidence/POOL.md)
+
+Use the original inputs, fitting targets and model environment from §§JD–JG. The first call downloads the pinned encoders with verified digests. The parity comparison needs CPU PyTorch, Transformers and MLX. Use a single numerical thread and the same Metal device for both models. Retain the new files under `tmp/pool` and `tmp/small_writers` for subsequent calls. The ranking and final price verifications can be run with the released numerical files. The collection, training and grading commands need the original inputs.
+
+```sh
+python -um experiments.pool_data
+python -um experiments.pool_parity run
+refresh_vectorai_receipt POOL-PARITY
+python -um experiments.pool_write pilot
+refresh_vectorai_receipt POOL-WRITE-PILOT
+python -um experiments.pool_write run
+refresh_vectorai_receipt POOL-WRITE
+python -um experiments.pool_write verify
+python -um experiments.pool_lists pilot
+python -um experiments.pool_lists run
+refresh_vectorai_receipt POOL-LISTS
+python -um experiments.pool_lists verify
+python -um experiments.pool_retrieve grade
+refresh_vectorai_receipt POOL-RANKS-HITS
+python -um experiments.pool_retrieve export
+refresh_vectorai_receipt POOL-RETRIEVAL
+python -um experiments.pool_retrieve verify
+python -um experiments.pool_capture pilot
+refresh_vectorai_receipt POOL-CAPTURE-PILOT
+python -um experiments.pool_capture run
+refresh_vectorai_receipt POOL-OBSERVATIONS
+python -um experiments.pool_fit
+refresh_vectorai_receipt POOL-FIT
+python -um experiments.pool_views pilot
+python -um experiments.pool_views val
+refresh_vectorai_receipt POOL-VAL-VIEWS
+python -um experiments.pool_grade val
+refresh_vectorai_receipt POOL-VAL-HITS
+python -um experiments.pool_select select
+refresh_vectorai_receipt POOL-CHOICE
+python -um experiments.pool_select verify
+python -um experiments.pool_views test
+refresh_vectorai_receipt POOL-TEST-VIEWS
+python -um experiments.pool_grade test
+refresh_vectorai_receipt POOL-TEST-HITS
+python -um experiments.pool_report export
+refresh_vectorai_receipt POOL-REPORT
+python -um experiments.pool_report verify
+```
+
+## JI. Time five new memories and thirty book readers
+
+[Plan](POOL-LIVE.md) · [Measured times](evidence/POOL-LIVE.md) · [Reuse criterion](THEORY.md#828-all-possible-reuse-counts-in-a-single-interval)
+
+Retain the training models, original context vectors and book inputs from §§JD–JH. The device arm writes a fresh memory from each unmarked book and serves raw questions independently. The grading arm retrieves the previous vectors from local archives only after the new predictions have been committed. It checks each new digest and the actual strings separately. There is one accelerator, with warm-up on a training book. The final report is a CPU replay of the released numeric files. No weights or question texts are needed to reproduce its arithmetic.
+
+```sh
+python -um experiments.pool_live pilot
+refresh_vectorai_receipt POOL-LIVE-PILOT
+python -um experiments.pool_live run
+refresh_vectorai_receipt POOL-LIVE-DELIVERIES
+python -um experiments.pool_live_grade
+refresh_vectorai_receipt POOL-LIVE-GRADES
+python -um experiments.pool_live_report export
+refresh_vectorai_receipt POOL-LIVE-REPORT
+python -um experiments.pool_live_report verify
+```
+
+## JJ. Measure progressive directions on the same unmarked text
+
+[Writer and errors](GROVE.md) · [Reader choices](GROVE-VIEWS.md) · [Proofs](THEORY.md#829-a-directional-field-at-a-fractional-word-resolution)
+
+Keep the word layout, text and receipts from §§JD–JH. Retain the frozen Bekko writer, lists, captured question-region replies and trained models. Use the same one-thread settings. The precision, selection and final report verification steps can run from the published tables and arrays. The fit, live writer, decoding and grading steps also need the local materials. The writer needs the Apple device. The other steps use CPU inference.
+
+```sh
+python -um experiments.grove_capture pilot
+refresh_vectorai_receipt GROVE-PILOT
+python -um experiments.grove_capture run
+refresh_vectorai_receipt GROVE-CAPTURE
+python -um experiments.grove_precision export
+refresh_vectorai_receipt GROVE-PRECISION
+python -um experiments.grove_precision verify
+python -um experiments.grove_fit
+refresh_vectorai_receipt GROVE-FIT
+python -um experiments.grove_views pilot
+python -um experiments.grove_views val
+refresh_vectorai_receipt GROVE-VAL-VIEWS
+python -um experiments.grove_grade val
+refresh_vectorai_receipt GROVE-VAL-HITS
+python -um experiments.grove_select select
+refresh_vectorai_receipt GROVE-CHOICE
+python -um experiments.grove_select verify
+python -um experiments.grove_views test
+refresh_vectorai_receipt GROVE-TEST-VIEWS
+python -um experiments.grove_grade test
+refresh_vectorai_receipt GROVE-TEST-HITS
+python -um experiments.grove_report export
+refresh_vectorai_receipt GROVE-REPORT
+python -um experiments.grove_report verify
+```
+
+## JK. Check tree scoring, rank fusion and within-phrase counts
+
+[Host protocol](SPRUCE.md) · [Numerical audit](evidence/SPRUCE.md) · [Live protocol](SPRUCE-LIVE.md) · [Finite thresholds](THEORY.md#834-preserve-the-threshold-function-the-reader-actually-sees)
+
+The host test requires the local arrays and frozen weights from §JH. The service test also requires §JI and the reader and writer on the device. Run the numerical libraries and LightGBM with one thread. Use the previous explicit environment for the OpenMP library on macOS. The numerical modules build on the first invocation. The host command reads only the paid cells from the saved responses for the timed calculation, then checks the inputs outside the timer. The service uses fresh calls throughout. The two report verification commands run on the published receipts without weights or book text. The 60 evaluation books are paired in both.
+
+```sh
+python -um experiments.spruce_host pilot
+refresh_vectorai_receipt SPRUCE-HOST-PILOT
+python -um experiments.spruce_host run
+refresh_vectorai_receipt SPRUCE-HOST
+python -um experiments.spruce_report export
+refresh_vectorai_receipt SPRUCE-HOST-REPORT
+python -um experiments.spruce_report verify
+python -um experiments.spruce_live pilot
+refresh_vectorai_receipt SPRUCE-LIVE-PILOT
+python -um experiments.spruce_live run
+refresh_vectorai_receipt SPRUCE-LIVE-DELIVERIES
+python -um experiments.spruce_live_grade
+refresh_vectorai_receipt SPRUCE-LIVE-GRADES
+python -um experiments.spruce_live_report export
+refresh_vectorai_receipt SPRUCE-LIVE-REPORT
+python -um experiments.spruce_live_report verify
+```
+
+## JL. Compare thirteen neural readers on the same passages
+
+[Design](BIRCH.md) · [Decision rule](BIRCH-VIEWS.md) · [Cost derivation](THEORY.md#837-what-a-prefix-tells-us-about-changing-neural-costs)
+
+Retain the complete §JH records and all §JJ comparisons. Rebuild the six student checkpoints from [the trajectory experiment](SHORTCUT-FIT.md), restore the six [released readers](SLIM.md) and check the tokenizer. Use the same device as for the original reader with the OpenMP library available, and one numerical thread. The capture saves each book independently. A completed book can be loaded on resumption only if all hashes, ordering and model identities still match. The verification of capture summaries uses only the published tables, as do choice and report verification given their required position files. Run the entire sequence in a clean replication directory.
+
+```sh
+python -um experiments.birch_capture pilot
+refresh_vectorai_receipt BIRCH-PILOT
+python -um experiments.birch_capture run
+refresh_vectorai_receipt BIRCH-CAPTURE
+python -um experiments.birch_capture verify
+python -um experiments.birch_fit
+refresh_vectorai_receipt BIRCH-FIT
+python -um experiments.birch_views pilot
+python -um experiments.birch_views val
+refresh_vectorai_receipt BIRCH-VAL-VIEWS
+python -um experiments.birch_grade val
+refresh_vectorai_receipt BIRCH-VAL-HITS
+python -um experiments.birch_select select
+refresh_vectorai_receipt BIRCH-CHOICE
+python -um experiments.birch_select verify
+python -um experiments.birch_views test
+refresh_vectorai_receipt BIRCH-TEST-VIEWS
+python -um experiments.birch_grade test
+refresh_vectorai_receipt BIRCH-TEST-HITS
+python -um experiments.birch_report export
+refresh_vectorai_receipt BIRCH-REPORT
+python -um experiments.birch_report verify
+```
+
+## JM. Verify an exact choice from a variable number of bits
+
+[Goal and controls](WILLOW.md) · [Packed test](WILLOW-TEST.md) · [Proof and numerical allowances](THEORY.md#838-a-lossless-direction-whose-first-bits-give-an-approximation)
+
+Use the original numerical environment of §JJ to rebuild the directions. The direct and selective scans use the local numerical extension compiler and one CPU thread. Fit on 24 books only. The measured retrieval is a separate calculation after the restored fields pass their original numerical checks. Reserve about a gigabyte for the private arrays containing the full directions. The verification commands for capture, fitting and report can be run on the published receipts independently of that cache. The fast direct scan uses ARM vector instructions on arm64 and a scalar multi-accumulator fallback elsewhere.
+
+```sh
+python -um experiments.willow_capture pilot
+refresh_vectorai_receipt WILLOW-PILOT
+python -um experiments.willow_capture run
+refresh_vectorai_receipt WILLOW-CAPTURE
+python -um experiments.willow_capture verify
+python -um experiments.willow_fit fit
+refresh_vectorai_receipt WILLOW-FIT
+python -um experiments.willow_fit verify
+python -um experiments.willow_test pilot
+refresh_vectorai_receipt WILLOW-TEST-PILOT
+python -um experiments.willow_test run
+refresh_vectorai_receipt WILLOW-TEST
+python -um experiments.willow_report export
+refresh_vectorai_receipt WILLOW-REPORT
+python -um experiments.willow_report verify
+```
+
+## JN. Measure the smaller networks in a prepared service
+
+[Timed controls and selection](BIRCH-LIVE.md) · [Purchase replay](experiments/birch_live_report.py)
+
+Begin with the §JL book results and the §JK service report. The timing board is reconstructed from the validation choices and the disclosed supplemental fixed policies. Verify the 60 services before any new timed calls. Keep the question encoder, teacher, twelve alternatives, calibrated trees and the shared prepared book in memory. Load the text and the two stored sets of directions, leaving the query archive closed. For timing, avoid other active work on the device. Run with the same single-thread host settings. Verify the purchase order, token count at every paid site, padded dimensions, nesting, output hashes and grades on the released numerical inputs. Grading needs the private text and marks, report verification uses published files.
+
+```sh
+python -um experiments.birch_board select
+refresh_vectorai_receipt BIRCH-BOARD
+python -um experiments.birch_board verify
+python -um experiments.birch_live pilot
+refresh_vectorai_receipt BIRCH-LIVE-PILOT
+python -um experiments.birch_live run
+refresh_vectorai_receipt BIRCH-LIVE-DELIVERIES
+python -um experiments.birch_live_grade
+refresh_vectorai_receipt BIRCH-LIVE-GRADES
+python -um experiments.birch_live_report export
+refresh_vectorai_receipt BIRCH-LIVE-REPORT
+python -um experiments.birch_live_report verify
+```
+
+## JO. Separate numerical changes in replies from the effect of fitting on them
+
+[Crossed comparison](BIRCH-CROSS.md) · [Paired report](experiments/birch_cross_report.py)
+
+Use the original and new 12-layer replies saved locally in the POOL and BIRCH trials together with the corresponding fitted heads. The two original combinations must be reproduced before the other two can be exported. The public verification step uses only the saved numerical comparisons and their two original diagonals. It checks all four choices across the same three schedules and 33 fixed counts.
+
+```sh
+python -um experiments.birch_cross
+refresh_vectorai_receipt BIRCH-CROSS-VIEWS
+python -um experiments.birch_cross_report export
+refresh_vectorai_receipt BIRCH-CROSS-REPORT
+python -um experiments.birch_cross_report verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

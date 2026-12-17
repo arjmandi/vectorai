@@ -80,9 +80,13 @@ SECTIONS = (
     ("early_vote", "accuracy timing packing"),
     ("exact_words", "settled payment approximate"),
     ("later_terms", "two_prices cost_frontier randomize delivery"),
+    ("book_cost", "near_words scan position_only writer measured"),
+    ("position_field", "cuts kernels projection first costs"),
+    ("book_context", "primitive memories paired adaptive charged reuse stage"),
+    ("book_detail", "precision layers text_gain prices speed"),
     (
         "endmatter",
-        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide catalog",
+        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide cost_guide context_guide catalog",
     ),
 )
 

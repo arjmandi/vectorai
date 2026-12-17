@@ -12700,3 +12700,349 @@ $$
  D_k(h)=\min_{0\le j\le 3}\{D_{k-1}(h-j)+p_k(j)\}.
 $$
 Every possible prescription decomposes into its last choice and a prefix of exactly the remaining quality. Concatenating two minimizing assignments is feasible. This proves equality by induction. A suffix minimum in $h$ gives the minimum cost for **at least** each target. Maximum attainable coverage is the sum of individual maxima. The calculation uses linear storage and quadratic work after obtaining the cost tables. A deterministic selector based on the observed question cannot do better when restricted to the same output menu and paying every required input token. The extreme computation can use hidden labels and even choose the cost-free estimate precisely on the requests where it is best. No deployable reader has that information.
+
+## 813. Products of distinct clues have sparse maxima
+
+Fix a passage, one positive scale $t$ and one core within the passage. Write $P_i$ for the positions of matching stem $i$ inside the passage. For a single source term the equation and its solution are
+$$
+u_i'(d)=-\frac{2u_i(d)}{t+d},\qquad u_i(0)=a_i>0,\qquad
+u_i(d)=a_i\left(\frac{t}{t+d}\right)^2.
+$$
+Multiplying the differential equation by $(t+d)^2$ gives a derivative of zero for $(t+d)^2u_i(d)$. This proves uniqueness for $d\ge0$. At position $x$ put $v_i(x)=\max_{p\in P_i}u_i(|x-p|)$ with an empty maximum defined to be zero. Form
+$$
+F_t(x)=\sum_i\log(1+v_i(x)).
+$$
+The nearest source is sufficient by monotonicity. The exact expansion
+$$
+\exp F_t(x)=\prod_i(1+v_i(x))=\sum_{S\subseteq I}\prod_{i\in S}v_i(x)
+$$
+contains all distinct-stem subsets, with the empty subset worth one. Choosing one addend from each factor gives exactly one subset and proves the identity. It takes only $|I|$ terms to compute the logarithm at any site after the nearest distances are known. This result uses a structured product, without storing one free coefficient for every subset. For instance, for two terms the coefficient of their interaction in the expansion has to be the product of their individual coefficients in the chosen distance basis. The formula does not encode arbitrary attention among all words.
+
+Consider a gap in a core bounded by consecutive entries of the sorted set containing the first and last word and all source positions there. For each fixed source $p$, the distance $|x-p|$ is affine throughout the closed gap. Define $g_p(x)=\log a_i+2\log t-2\log(t+|x-p|)$. Its second derivative in the open gap is $2/(t+|x-p|)^2>0$. Hence $g_p$ and the increasing convex composition $\log(1+\exp(g_p))$ are convex there and by continuity on its closure. Maximization over the sources of a given stem preserves convexity and so does summation. A point between endpoints can be worth no more than the larger endpoint by the defining chord inequality. The earliest maximizing word is therefore an endpoint. This includes ties, since an interior word at the maximum would force the left endpoint to have the same value. With no source in the passage every word ties and we use the explicitly defined midpoint fallback. Passage boundaries impose resets and need not be continuous.
+
+For $C$ cores and $H$ matching posts in a book, at most $2C+H$ sites suffice for every scale together. Each posting list advances in address order. If there are $s$ scales and $k$ distinct stems, the simultaneous implementation takes $O(sk(C+H)+H)$ time and $O(k)$ auxiliary state beyond inputs and outputs, for $s,k>0$. No posts give constant scores. The earlier quadratic combination in §760, the new product, and a neural reader are three different functions. This proof asserts nothing about which is better at choosing evidence.
+
+## 814. An exact flat-window competitor
+
+For the same lists and $a_i$, use a direct coverage score $B_t(x)=\sum_i \log(1+a_i)\,\mathbf{1}\{\min_{p\in P_i}|x-p|\le t\}$ at integer words and integer $t\ge0$. A matching post $p$ covers $[p-t,p+t+1)$ intersected with its passage. For a given term, take the union of the intervals. The score is constant on every run between consecutive left or past-right boundaries. Within each core initialize at its left boundary and inspect the other interval events inside it. Each post supplies at most two new boundaries, so $C+2H$ observations suffice per scale. Several postings of the same term must never accumulate extra weight. In the implementation a cursor tests whether any posting is still in range, which computes exactly that union.
+
+Retain the first run at the highest value. Extend the run through adjacent cells tied at that value, ignoring later disjoint ties. The resulting integer midpoint rounded down equals the middle of the first consecutive set of maximizing words obtained by an exhaustive sweep. Testing both this step function and the smooth product under equal access to positions helps distinguish a benefit from the shape of the field from a benefit of modeling proximity at all.
+
+## 815. How to charge a common writer
+
+For setup cost $b_m\ge0$ and positive cost $c_m$ per group for method $m$, total time after $n$ groups is $b_m+n c_m$. Here $n$ describes demand with a stationary mix of new questions. A factor $\rho$ over competitor $d$ requires
+$$
+ n(\rho c_m-c_d)\le b_d-\rho b_m.
+$$
+If the coefficient on the left is zero the sign on the right decides all groups. If positive, round the upper bound down. If negative reverse the inequality and round the lower bound up. Intersect with positive integers, or intersect the separate ranges for every eligible rival when the rival can change with use. A good first batch and an advantage at high reuse can therefore come from different systems. Repeated work includes the cost of the new question, even for an open book. This arithmetic does not supply unmeasured latency, amortize training automatically or justify multiplying an observed service time by an unrelated compression ratio.
+
+## 816. A local calculation for every reading budget
+
+Let $n$ be the number of words, $W$ the largest display width, $L$ the number of widths and $[a_j,b_j)$ a region of possible phrase midpoints. Suppose all phrase weights are nonnegative and total at most $M_j$. A phrase with midpoint in this region can earn positive credit only if the widest display touches the region. All smaller displays must be inside it. Consequently the start of the widest display belongs to the integer interval
+$$
+ I_j=[\max(0,a_j-W+1),\min(n-W,b_j-1)].
+$$
+This remains necessary for fractional midpoints. It need not suffice for the phrase to fit. Build the inclusion-maximal sets of regions whose intervals share a start. They can be found by testing each right endpoint, since any nonempty set sharing a point also shares its smallest right endpoint. Remove duplicates and strict subsets. There are at most as many maximal sets as regions.
+
+**Claim.** Solve for the best nested windows separately on each such set, dropping all other weights and allowing unrestricted legal display positions. Take the plan of highest total over these local answers, preferring the earliest starts from largest width to smallest in ties. The resulting addresses and all $L$ individual credits equal the global optimum with the same tie rule.
+
+Every local value is bounded by the global optimum. Restoring omitted weights for the same feasible plan can only increase its value. Conversely the global winner's positive terms must lie in some one maximal set, because the start of its longest display belongs to their common intersection. Restricting to that set leaves the winner's value unchanged, so the upper bound is attained there. If all terms have zero credit the same argument applies with any nonempty set of regions. The global plan is a local optimal candidate on the witnessing set. A strictly earlier tied local winner would be a strictly earlier global winner since restoring the remaining nonnegative weights cannot exceed the global maximum. Choosing the earliest local tie therefore recovers the global plan. Its individual width scores cannot increase when the omitted weights are restored because every difference is nonnegative and the total is already maximal.
+
+This result fails without the common outer window. For example, two widely separated required quotations may be recoverable by two disjoint excerpts even though no contiguous view of the same total length can see both.
+
+## 817. One change per local observation
+
+Sort $K$ candidates once by their initial predictions, with fixed tie order. At count $k$ use the revised distribution for the first $k$ candidates and the estimated one for the others. Each site therefore has two possible local states. For a maximal set $C$ in §816 with $r$ sites, the ordered path visits exactly $r+1$ **masks** of observed members. Two masks may have the same values. A purchase outside the set cannot alter its optimum. Thus the number of local subproblems over the entire path is $\sum_C(1+|C|)$, irrespective of how many purchases occur elsewhere. Each subproblem supplies a constant lower bound on its entire range of counts. In the worst case the sum can be quadratic. With short displays and separated sources it is often much smaller.
+
+Before expanding individual phrase locations the total on a given mask is at most $L\sum_{j\in C}M_j$, using the appropriate estimated or revised mass at each site. At each count maintain the best solved plan and the largest bound on any unresolved mask. When the bound is **strictly** below the best score it cannot improve even the tie order. Otherwise solve a maximal-bound mask and reuse its answer on all counts for which it has identical inputs. Every iteration resolves at least one subproblem. The procedure terminates at the exact answer for every budget by §816. A distribution need be expanded at most once for each region and state, at most $2K$ in all.
+
+This is an offline calculation of the entire comparison curve. It has access to the completed observations for larger counts. For a given count $k$, replacing any reply after $k$ has no effect on the mathematical output at $k$. A deployed reader must still choose $k$ causally, using only observations that have arrived, and pay for those observations. No reuse across hypothetical futures is credited to the live reader.
+
+## 818. Which purchases can a score threshold induce?
+
+Order candidates by decreasing initial score $s_j$ and let $z_j=\min(t_j,s_j+2)$ be the capped reply. Suppose $m$ purchases are compulsory, at most $M$ are allowed and the user supplies a gap $g$. For $m<j\le M$ define $h_j=s_1$ for an initial decision, $h_j=\max_{i\le m}z_i$ for a two-round purchase and $h_j=\max_{i<j}z_i$ when reconsidering after every observation. Candidate $j$ is retained exactly when
+$$
+ s_j\ge h_j-g.
+$$
+The left side cannot increase and the right side cannot decrease along the ordered list. After the first rejection, all following candidates fail, whatever their replies. Thus the count is $m+\sum_{j=m+1}^M\mathbf{1}[s_j\ge h_j-g]$. Computing the formula on a stored table gives exactly the same count as requesting a batch, stopping and seeing no further evidence. For an initial decision the first $m$ entries are retained even if they fail the threshold. In exact arithmetic a candidate beyond the minimum first enters at $h_j-s_j$. All attainable counts over a continuum of gaps are determined by these ordered breakpoints. Equal breakpoints can make an intermediate count inaccessible. In code compare the original difference on the right, since subtracting rounded scores on the other side can change ties.
+
+## 819. A position field with a frozen vocabulary
+
+Fix the shared embedding table $E\in\mathbb R^{V\times d}$, a tokenizer, an ordered list of integer word addresses and a partition into passages. Let $c_{ij}$ count instances of token type $j$ assigned to word $i$ and $v_i=\sum_j c_{ij}E_j$. For one passage set all other $v_i$ to zero. At spatial scale $t>0$ define
+$$
+ H_t(x)=\sum_i v_i e^{-|x-i|/t}.
+$$
+This is the unique continuous, piecewise twice differentiable function decaying at both ends of the line with
+$$
+ (1-t^2\partial_x^2)H_t=2t\sum_i v_i\delta_i
+$$
+in the distributional sense. Away from the sources each exponential solves the homogeneous equation. Its derivative has jump $-2/t$ at the source, giving the required coefficient. The difference of any two solutions has no jumps in either value or derivative. It solves the homogeneous equation on the whole line and hence is $A e^{x/t}+B e^{-x/t}$. The two decay conditions force $A=B=0$. On a finite passage the equivalent endpoint conditions use inward and outward exponential tails just outside its first and last sources. Resetting at a passage boundary matters.
+
+For a normalized new query $q$, read the score $q^\top H_t/\|H_t\|$, assigned zero if the vector vanishes. It is the derivative with respect to a scalar probe $a$ of $\|H_t+a q\|$ at zero whenever the field is nonzero. The field itself is also the negative gradient of the strictly convex scalar energy $y\mapsto\|y\|^2/2-y^\top H_t(x)$ at $y=0$. These representations are identities. Calling the score a gradient does not imply a retrieval advantage.
+
+## 820. Project before solving
+
+Write $\rho=e^{-1/t}$ and consider integer sites. For a finite passage $[a,b]$ with zero inputs outside, set $L_{a-1}=R_{b+1}=0$ and use
+$$
+ L_i=v_i+\rho L_{i-1},\qquad R_i=v_i+\rho R_{i+1},\qquad
+ H_t(i)=L_i+\rho R_{i+1}.
+$$
+Expanding the two recurrences gives §819 without double counting $v_i$. Every operation before normalization is linear. Precompute $r_i=\|H_t(i)\|$ once. For a new query replace the $d$-vectors at input with $b_i=\sum_j c_{ij}(E_j^\top q)$. The two scalar recurrences produce $H_t(i)^\top q$ exactly in real arithmetic. Dividing by the stored norms gives precisely the same cosine scores at all sites. The identical argument works for any prescribed linear mixing of positions, including a flat sliding window updated by adding its entering words and subtracting the leaving ones. A single derivative field of vocabulary impulses can therefore be queried at several scales without retaining a vector per word and scale.
+
+For $n$ words, $p$ pieces, $u$ vocabulary types present and $s$ scales, the work after the query embedding is $O(ud+p+sn)$ with a shared table and reusable projected input. Materialized book state is $O(p+n+u+sn)$ numeric entries, apart from the shared model, the stored source and addressing indexes. The first construction still visits high-dimensional responses to obtain the norms, at cost $O((p+sn)d)$ for these recurrences. This trade can be unattractive if the number of regions is far smaller than $u$ or only a few scales are used. A dense matrix multiply over already prepared regions can be faster. Floating operations need not commute bit for bit. Check rankings, plateaus and final words separately.
+
+A direct static vector for a span $I$ is $\sum_{i\in I}v_i$ divided by its norm. Dividing the sum by the number of pieces before normalizing has no effect unless the sum is zero, where we use the declared zero convention. The identity requires the same token IDs. Tokenizing a whole passage with boundary tokens or cutting through a piece can break it. The verification checks every separate child tokenization against the corresponding part of the parent.
+
+## 821. Matching the amount of averaging
+
+Consider independent scalar noise of common variance $\sigma^2$ added to the words. A weighted average with weights $w_i$ has variance $\sigma^2\sum_i w_i^2/(\sum_i w_i)^2$. Define $n_{\rm eff}$ as the size of an equally weighted sample with that variance. For the exponential centered on the infinite line, the two sums are $(1+\rho)/(1-\rho)$ and $(1+\rho^2)/(1-\rho^2)$. Hence
+$$
+ n_{\rm eff}=\frac{(1+\rho)^3}{(1-\rho)(1+\rho^2)}.
+$$
+It increases continuously from one to infinity. Its logarithmic derivative is $3/(1+\rho)+1/(1-\rho)-2\rho/(1+\rho^2)>0$ for $0<\rho<1$. Given an integer box radius $r>0$, there is exactly one $\rho$ matching the box's $2r+1$. Bisection computes it with no queries or labels. Equal effective sample size controls this noise calculation. Words in books are correlated, the passage can end inside the window and cosine normalization is nonlinear. The two rankings may differ substantially.
+
+## 822. What extra positions can reveal
+
+Consider letters whose shared vectors are $e_1$ and $e_2$, two orthogonal unit vectors. In one core of three words compare $AAB$ with $ABA$. Their whole-region cosine to the query $e_1$ equals $2/\sqrt{5}$ in either order. The score from §819 at the leftmost word of $AAB$ is $(1+\rho)/\sqrt{(1+\rho)^2+\rho^4}$. At the same address for $ABA$ it is $(1+\rho^2)/\sqrt{(1+\rho^2)^2+\rho^2}$. The former is larger for every $0<\rho<1$, since $\rho^2/(1+\rho)<\rho/(1+\rho^2)$. A position-sensitive response can separate messages that whole-region averaging merges.
+
+In contrast, reversing all the words in an isolated passage reflects every response under either symmetric kernel. Taking just the global maximum discards that reflection. Even a continuum of widths and every query cannot distinguish a passage from its reversal through those maxima alone. Recording addresses breaks some such ties. No claim follows that any finite collection of scores encodes a reversible text, determines the order of every event or identifies the correct summary. The information retained depends on the allowed readout.
+
+## 823. Enumerating all quotations belonging to one region
+
+Word addresses start at zero. Within a passage $[a,b)$ let the current region be $[l,r)\subseteq[a,b)$ with $0<r-l\le W$. Every pair of allowed cuts $i<j$ in this passage gives a candidate $[i,j)$ if $j-i\le W$ and $l\le\lfloor(i+j-1)/2\rfloor<r$. Add the region itself even if one of its boundaries is missing. To find the list, visit allowed starts and ends in the following closed integer ranges.
+$$
+\begin{aligned}
+ \max(a,l-\lfloor(W-1)/2\rfloor)&\le i\le r-1,\\
+ \max(i+1,2l+1-i)&\le j\le\min(b,i+W,2r-i).
+\end{aligned}
+$$
+Indeed, the midpoint is at least $i$ and at most $i+\lfloor(W-1)/2\rfloor$. This proves both start bounds. At a fixed start the midpoint constraint is exactly $2l\le i+j-1<2r$. Intersecting with the passage and width constraints gives the two end bounds. Conversely every result of this procedure meets all the constraints. As the cuts are strictly increasing, the nested loops recover the lexicographic order without sorting. Merge the single extra region at its insertion point, suppressing the insertion when the pair already exists. This also covers a passage with no internal breaks. For example, with $W=6$ and a region starting at 7, a phrase starting at 4 has midpoint at most 6 and can never belong. A phrase starting at 5 and ending at 11 has midpoint 7 and does belong if its cuts are allowed and the passage includes it.
+
+Using masks of $w$ bits, a range spanning at most $W$ consecutive coordinates needs at most $1+\lceil W/w\rceil$ masks. The starting range has length at most $W+\lfloor(W-1)/2\rfloor$. With $h$ feasible start cuts visited and $k$ returned pairs, total work is $O((1+h)(1+\lceil W/w\rceil)+k)$ word operations when finding the lowest set bit is a primitive. This excludes validation of the shared passage offsets once per call. Storage for the output and running state is $O(1+k)$ per region. If many successive words have marks, the output can still grow quadratically in $W$. The construction eliminates the need to keep those pairs when the region is idle.
+
+## 824. What two bits preserve
+
+Let the code at each of the $n+1$ coordinates be 0 for no break, 1 for a comma, 2 for an intermediate break and 3 for a sentence ending. At the passage boundaries write 3 regardless of the character and consult the supplied offsets to restore the prior reader's distinct boundary class 4. This is reversible for that reader's effective labels. The original punctuation character, word content and pre-override label cannot in general be deduced from this code.
+
+Store the low bits and high bits separately. Their union marks all cuts, and their intersection marks just classes 3 and 4. For each mask store the count preceding each 256-position block. The inclusive count at position $i$ is the sum of that count and the population counts through $i$ in the block. Each requires at most four 64-bit counts. Subtraction at $j-1$ and $i$ yields the number strictly inside a phrase $[i,j)$. Thus both the features derived from internal counts and those derived from endpoint classes are unchanged. By §823 the ordered positions also agree. With identical other inputs a deterministic prediction function of these features receives the same inputs.
+
+At the tested integer widths, including padding and excluding the separately counted passage offsets, an array for one book occupies
+$$
+ 16\left\lceil\frac{n+1}{64}\right\rceil
+ +8\left\lceil\frac{n+1}{256}\right\rceil\quad\text{bytes}.
+$$
+This approaches 2.25 bits per coordinate. It is an upper bound from a construction, with no claim of optimal coding. Even the complete ordered list of cuts cannot identify the original sentence. Replacing a noun by another noun with the same boundary pattern preserves all these data.
+
+## 825. A primitive for the contextualized book
+
+A contextual encoder has produced vectors $u_i\in\mathbb R^d$ at its content tokens. Assign token $i$ to an integer word $a(i)$, keeping all tokens, with a convention for intervening spaces. In one passage of $n$ words set
+$$
+ v_j=\sum_{i:a(i)=j}u_i,\qquad
+ F(0)=0,\qquad
+ F'(x)=v_{\lfloor x\rfloor}\quad(0<x<n)
+$$
+almost everywhere. The unique absolutely continuous solution is piecewise linear. Integration and the fundamental theorem of calculus give $F(r)-F(l)=\sum_{l\le a(i)<r}u_i$ for every word interval $[l,r)$. Another solution would have an absolutely continuous difference with derivative zero almost everywhere and initial value zero. That difference vanishes. The slope can equally be written as the gradient of $v_{\lfloor x\rfloor}^{\top}z$ with respect to the vector $z$. The learned neural states, including the surrounding language they have already seen, determine its coefficients.
+
+For a nonzero difference vector $D$, normalized mean pooling reads $D/\|D\|$. If $p$ is the normalized question and $D$ is fixed, its cosine is
+$$
+ \left.\frac{d}{d\alpha}\|D+\alpha p\|\right|_{\alpha=0}.
+$$
+Each new question needs a scalar potential $p^\top F$ and the precomputed interval norms. The same sums can be computed without materializing $F$, by directly adding every requested block of contextual states. This implements the [late chunking principle](https://arxiv.org/abs/2409.04701) with exactly specified interval boundaries. Neither the equation nor the readout requires a query at writing time.
+
+One qualification is important for reproducing the computation. A passage may exceed an encoder's chosen length. The writer partitions its tokens into consecutive blocks and runs the encoder on them separately, appending boundary tokens to each. In the late calculation the content states in each requested interval are added across blocks **before** normalization. The ordinary passage direction is computed separately, including boundary tokens, with unit block directions weighted by content-token count. Generally these two recipes cannot be interchanged. With no splitting they can still differ by the contribution from boundary tokens. Context across a block split is absent.
+
+## 826. Which scales can a sampled primitive support?
+
+Let $0=x_0<\cdots<x_m=n$ be the only locations where values of $F$ are kept, all at word boundaries. All intervals with both endpoints on this grid are answered exactly. If $l$ lies strictly inside a gap, add a triangular pulse to $F$ with value $w$ at $l$ and value zero at all grid points. The perturbation is affine on every word cell. For an integer $r\ne l$ choose the pulse supported on $[l-1,l+1]$. It changes the interval vector for $[l,r)$ by $-w$ when $l<r$. The symmetric construction applies to a missing right endpoint. Thus for arbitrary word slopes, exact answers about arbitrary subintervals cannot be obtained by interpolating a grid of coarser addresses. For unit directions choose a transverse $w$ in dimension at least two. This establishes a limitation on these sampled states, independent of the decoder. Additional information learned or preserved elsewhere can change the conclusion.
+
+There is a quantitative counterpart for a piecewise linear surrogate $\widetilde F$ with $\|F(x)-\widetilde F(x)\|\le\epsilon$ at the two requested addresses. Put $\widetilde D=\widetilde F(r)-\widetilde F(l)$. Then $\|D-\widetilde D\|\le 2\epsilon$ and for nonzero directions
+$$
+ \left|p^\top\!\left(\frac D{\|D\|}-\frac{\widetilde D}{\|\widetilde D\|}\right)\right|
+ \le\min\left(2,\frac{4\epsilon}{\|D\|}\right).
+$$
+Insert and subtract $\widetilde D/\|D\|$ and apply the reverse triangle inequality to the norms. If $\|D\|>2\epsilon$ then the approximate direction is guaranteed to exist. An ordering is certified when its computed gap exceeds the sum of the two error bounds. Near cancellation even a small integration error can make an uncertain direction. This gives a reason to refine selectively at uncertain endpoints.
+
+## 827. Constructing the larger direction from the smaller ones
+
+Suppose each disjoint core $I_j$ supplies a unit direction $c_j$ computed from that core and its context. Define a step function $V(x)=c_j$ on $I_j$. For one passage the local writer stores the direction of $\int V=\sum_j |I_j|c_j$. This is the unique maximizer over unit $z$ of
+$$
+ \sum_j |I_j|\,z^\top c_j
+$$
+when the sum vector is nonzero, by equality in the Cauchy–Schwarz inequality. Equivalently it minimizes $\sum_j |I_j|\,\|z-c_j\|^2$. The disjoint core lengths count each address exactly once. They do not prevent surrounding words from influencing several neural calls. The sum vector can be reconstructed from the region codes and lengths. Our experiment retains both scales and charges both.
+
+Even with ideal additive content, two equal-length cores with unit directions $e_1$ and $e_2$ can have unnormalized vectors $(e_1,e_2)$ or $(100e_1,e_2)$. The local summaries coincide. Their true pooled directions differ. Retaining the two missing norms would restore the additive sum for disjoint contents. Once interactions change the token vectors themselves under a larger context, even those two norms need not suffice. Computing the larger representation from the smaller ones is therefore a testable model of what the question needs.
+
+## 828. All possible reuse counts in a single interval
+
+Assume every new batch costs $w_j>0$ seconds with a ready book and every new book costs $p_j\ge0$ to prepare for method $j$. For $b\ge1$ independent batches on this book, the total is $p_j+bw_j$. Equal prices across batches are an assumption. Repeating an earlier question with its answer cached, changes in arrival patterns and saturation can all invalidate it. Let $J$ be the nonempty set of qualifying fixed comparators and let $a$ be a candidate already meeting the same quality requirements. To be at least $r$ times faster than the cheapest permitted fixed method at the same reuse count we require
+$$
+     (w_j-rw_a)+x(p_j-rp_a)\ge0 \quad (j\in J),\qquad x=1/b\in(0,1].
+$$
+This follows by dividing the original inequality for each total by $b$. Each positive coefficient of $x$ gives a lower bound, each negative coefficient an upper bound. A zero coefficient with a negative constant makes the goal impossible. Otherwise intersect all lower and upper bounds with $(0,1]$. For endpoints $L,U$ the intersection is nonempty exactly if $L\le U$ and $U>0$. The permitted reuse counts then run from $1/U$ to $1/L$, with no upper bound when $L=0$. If only whole batches are possible, take the ceiling of the smaller number and the floor of a finite larger number and test the order again.
+
+A test at the first batch and another at an already prepared book can both fail even though an intermediate reuse count succeeds. For instance take the candidate with $(p_a,w_a)=(2,2)$, one control $(8,3)$ and another $(1,5)$. Doubling requires $x\ge1/4$ and $x\le1/3$. Three and four batches work. Treating the comparator as fixed to the winner at either endpoint gives a different answer. [The live report](experiments/pool_live_report.py) uses the entire interval with $r=2$, and separately prices selected integer batch counts and the warm limit. The calculation proves feasibility given the measured lines. It cannot certify unobserved timing behavior.
+
+## 829. A directional field at a fractional word resolution
+
+The learned source has a fixed order. Word $i$ receives a vector $h_i$ from a contextual encoder. Let $F(0)=0$ and $F'=h_i$ between words $i$ and $i+1$. The endpoints of a partition may lie inside a word. A cell of resolution $r$ in $[a,b)$ starts at $s_j=a+j(b-a)/r$ and ends at $s_{j+1}$. Its unnormalized integral is
+$$
+ D_j=F(s_{j+1})-F(s_j)
+ =\sum_{i=a}^{b-1}\big[\min(i+1,s_{j+1})-\max(i,s_j)\big]_+h_i.
+$$
+For each word the coefficients over $j$ sum to one. To verify the numerical implementation at $r=8$, multiply every address by eight. The overlap lengths in the new coordinates are integers, including for a one-word core. Division by eight is exact in binary arithmetic. Each word's subword pieces receive the same fractional weights. A token can contribute to several cells. This duplicates no mass. The construction preserves all passage splits and handles a core with fewer than eight words without pretending to know their internal semantics.
+
+When $r$ doubles, the two fine $D$ values sum to the coarse $D$. This statement refers to integration before normalization and rounding. The readout $v_j=D_j/\|D_j\|$ is nonlinear. The last part of §827 shows why the equality for integrals cannot be used unchanged for directions. A question can exploit the new positions, but the maximum directional similarity need not increase. For example, take $D_1=(1,1)$, $D_2=(1,-1)$ and $q=(1,0)$. The coarse score is one and both fine scores are $1/\sqrt 2$. With $q=(0,1)$ the coarse score is zero and one fine score is positive. Both examples concern the same underlying field.
+
+## 830. Why one correction plane is optimal for its immediate error
+
+Let $v\in\mathbb R^d$ be a fine cell target and $c$ a vector already known at both ends of a communication channel. A correction plane consists of a sign vector $s\in\{-1,1\}^d$ and a nonnegative scale $\alpha$. The loss after appending it is
+$$
+ \|v-c-\alpha s\|^2
+ =\|e\|^2-2\alpha\langle e,s\rangle+d\alpha^2,\qquad e=v-c.
+$$
+For any positive scale maximize the middle inner product by taking the sign of each residual coordinate. Take positive sign on zero. The remaining quadratic is minimized at $\alpha_*=\|e\|_1/d$. If scales belong to a finite nonnegative set containing zero, choose the representable scale nearest to $\alpha_*$. This cannot increase loss, since zero is available. The improvement is exactly
+$$
+  \|e\|_1^2/d-d(\alpha-\alpha_*)^2 .
+$$
+For an unrestricted scale, $\|e\|_1\ge\|e\|_2$ proves at least a $1/d$ fractional reduction unless $e=0$. Repeating this calculation on each updated residual gives convergence to zero in exact arithmetic. A fixed scale alphabet can stall. A residual in one coordinate equal to the smallest positive binary16 number has mean magnitude smaller than half that number for $d>2$. Its best stored correction is zero.
+
+In [the implementation](src/grove_code.py) $d=384$. Each cell and plane costs 48 bytes of signs and two of scale, relative to a region direction already stored. Starting at zero has exactly the same plane price. Each of four optional corrections operates on the residual left after **stored** corrections, including rounding. Local optimality says nothing about jointly optimal choices for multiple planes or whether a different codebook could give better fidelity at this rate.
+
+## 831. What refining the direction guarantees to a question
+
+Suppose a new random unit question is independent of the stored residual and has second moment $I/d$. Conditional on any fixed residual the mean squared scalar error is $\|e\|^2/d$, by expanding $\mathbb E[e^\top qq^\top e]$. In this precise circumstance the previous calculation also optimizes the question's expected immediate squared error. The second moment for real questions within a retrieved region need not be isotropic. Retrieval itself selects questions. Without that assumption, use $e^\top \mathbb E[qq^\top\mid e]e$ and test it.
+
+Even an exact sign correction can spoil a particular answer. Take $e=(3,0)$ and use the specified positive sign at zero. The residual after one step is $(1.5,-1.5)$. For $q=(0,1)$ the absolute scalar error rises from zero to 1.5 although the squared vector error halves. Scaling the example down preserves this property. In fact for a fixed question the best scalar error at the new point can reverse the order of two nearby scores. There is no general implication from resolution or smaller average vector error to more correct quotations.
+
+## 832. A certificate for the best cell under a question
+
+For any cell keep a rounded upper bound $R_j$ on the norm of the remaining error after its stored prefix of corrections. If $s_j$ is the current dot product, its final score lies in
+$$
+  [s_j-\|q\|R_j,\ s_j+\|q\|R_j].
+$$
+Discard a cell only when its upper endpoint is strictly below the largest lower endpoint of a surviving cell. The true first maximizer cannot be discarded, including under ties. With one survivor that cell is certified. Otherwise append the next correction to each survivor. After exhausting the available planes, evaluate the remaining exact vectors and take the first maximizing cell. Induction proves equality with the full scan. This rule protects only this pooled dot-product maximum. A model that also needs all token scores or densities cannot discard those inputs on the strength of the certificate.
+
+The numerical check uses binary16 target coordinates, signs and at most four binary16 scales accumulated in binary64. Each residual coordinate is a multiple of $2^{-24}$. The sum of squares is a multiple of $2^{-48}$ and is checked below 16 in value, so the positive summands and their partial sums fit exactly in binary64. The code rounds its square root up by one binary16 step and checks the squared bound again. It expands each dot-product interval by $10^{-10}$. To see why this is conservative, for binary64 round-to-nearest arithmetic put $u=2^{-53}$ and $\gamma_m=mu/(1-mu)$. A sum of 384 products has absolute error at most $\gamma_{768}\|q\|\|z\|$ by the product of successive relative error factors and Cauchy–Schwarz, in the absence of overflow or underflow. The stored question is treated as exact, has norm below 1.001, and $\|z\|\le 1.001+4$. The same bound on the squared question norm, followed by square root, multiplication and comparison, is much smaller than the guard. The checker verifies actual containment at every stage independently.
+
+For a workload with $N$ cells, let $A_j$ be the number of cells remaining in undecided cores after plane $j$, using $A_{-1}=N$ and the region anchor at $j=0$. With $m$ planes the number of cell payload bytes requested in this policy including its final reference is
+$$
+    2N+52\sum_{j=1}^m A_{j-1}+768 A_m.
+$$
+The charge includes one bound per access. A direct scan of all half-precision cells needs $768N$ bytes. If $m=1$ and the first common anchor allows no rejection, the rule must eliminate over $54/768=7.03125\%$ of cells to save any traffic. Permanent storage is larger if it must also retain every exact fallback vector. The benchmark counts requested addresses even when numerical checks also inspect unpurchased entries for validation.
+
+## 833. Integrating relevance for a displayed phrase
+
+For each of $r$ equal cells take two distributions over its index. The first is a softmax of the pooled question's projected field. For the second, compute a separate softmax for each of the $L$ question pieces and average the distributions. With unit directions $q,p_\ell$ and common temperature $\tau$, the resulting mass is
+$$
+ w_j=\tfrac12\,[\operatorname{softmax}_j(q^\top v_j/\tau)]
+     +\tfrac1{2L}\sum_{\ell=1}^L [\operatorname{softmax}_j(p_\ell^\top v_j/\tau)].
+$$
+Thus $w_j\ge0$ and $\sum_jw_j=1$. Spread each mass uniformly inside its own cell on $[a,b)$. The cumulative field has derivative $rw_j/(b-a)$ in cell $j$ and derivative zero outside the core. For an address $x$, let $t=r\,\mathrm{clip}((x-a)/(b-a),0,1)$ and $j=\min(\lfloor t\rfloor,r-1)$. The primitive is $\sum_{u<j} w_u+(t-j)w_j$. Subtracting primitive values at the two endpoints of any quotation gives its probability mass inside this core with constant work after a prefix sum over the cells. This is a feature supplied to the learned reader. It is not a calibrated probability that the complete correct answer appears in the quotation.
+
+For any common permutation of the cells, the two softmax distributions permute in exactly the same way. All maxima, averages and sums across cells are unchanged. The integrated mass of a fixed phrase can change. Holding the words and other evidence fixed and varying the order therefore isolates accessible positional information. A matched refit and a fixed decoder test answer different questions. One measures how well the model can adapt to a given representation. The other measures the effect of replacing its input alone.
+
+## 834. Preserve the threshold function the reader actually sees
+
+Take a finite binary32 feature $x$ and a finite binary64 threshold $t$ in binary32 range. The numerical trees here split on $x\le t$. Let $f$ be the greatest binary32 value no larger than $t$. Round $t$ to nearest and, only if the result exceeds $t$, decrease it by one representable step. This produces $f$, so $x\le t\iff x\le f$.
+
+There is a second map in this inference path. With $u$ equal to the binary32 rounding of $10^{-35}$, the [dense matrix converter](https://github.com/microsoft/LightGBM/blob/v4.7.0/src/c_api.cpp#L1291) and its [definition of zero](https://github.com/microsoft/LightGBM/blob/v4.7.0/include/LightGBM/meta.h#L53) omit entries of magnitude at most $u$. For the numerical trees we use, a finite omitted input is read as zero. Write $h(x)=0$ on $[-u,u]$ and $h(x)=x$ elsewhere. For every finite input,
+$$
+ h(x)\le t\quad\Longleftrightarrow\quad x\le
+ \begin{cases}
+  \operatorname{prev}(-u)& -u\le f<0,\\
+  u&0\le f\le u,\\
+  f&\text{otherwise.}
+ \end{cases}
+$$
+In the negative middle range all of $[-u,u]$ fails, including its left endpoint. In the nonnegative range the entire interval passes. Outside those ranges replacing a value by zero changes no decision. Negative zero belongs to the nonnegative case. A direct cast, or even a correctly rounded-down threshold without the omission step, can disagree.
+
+For each tree give its leaves distinct byte labels. Visit the internal nodes in postorder. On a given row the value at a node is the left child label if its predicate holds, the right child label otherwise. By induction on subtree height this is exactly the selected leaf within the subtree. A machine can evaluate the predicates on 64 rows at once and reuse each predicate on the same feature. The result at the root then selects the stored binary64 leaf value. Sum trees in their original order with the same rounding and no reassociation. This handles the finite inputs and scalar raw scores of the [six ensembles](src/spruce.py), with no missing, categorical, linear-leaf or averaged-output semantics required. The claim concerns the same serialized thresholds and leaf scores on the same arithmetic path. It gives no speed bound. Evaluating a deep or very large tree at all nodes may cost more than traversing just one path.
+
+## 835. Preserve the ranks and within-phrase counts
+
+For finite IEEE binary numbers let $B$ be the unsigned bit pattern with both zeros mapped to positive zero and $S$ the sign bit. Sort the following keys as ascending unsigned integers,
+$$
+  K(B)=
+  \begin{cases}
+    B & B\mathbin{\&}S\ne0,\\
+    \operatorname{complement}(B\mathbin{\mathrm{xor}}S) & \text{otherwise}.
+  \end{cases}
+$$
+The positive half is reversed and below $S$. The negative half already orders larger numbers first because larger negative magnitudes have larger unsigned bit patterns. A stable least-significant-byte sort gives exactly descending order with original indices breaking ties. For a tied run at zero-based indices $j,\ldots,k-1$ the mean one-based rank is $(j+k+1)/2$. The [rank calculation](src/spruce_rank.py) casts this rank to the reference dtype **before** computing each reciprocal. A different rounding of the reciprocal can break later ties even when the average ranks agree.
+
+Both endpoints of the sequence of whole passages are nondecreasing. So are the endpoints of the sequence of overlapping local regions. A pointer to the first posting not less than either endpoint can therefore be advanced without ever retreating. Subtract the pointers to recover the exact frequency, with repetitions, for the two BM25 scores. For the position field remove repeated occurrences of one stem at the same word. A single word may still match more than one stem. Count the number of disjoint cores touched by that sorted list to recover the same weight. Keep the order of summation, the penalty normalization and the original distance solver.
+
+The candidate phrases within one core can have nonmonotone endpoints. Use a local primitive $C(t)=\#\{i:\ell\le i<t\}$ of the deduplicated occurrences of one query term, where $\ell$ is the smallest left endpoint. Then $C(b)-C(a)$ is the number of occurrences in $[a,b)$. This equals the difference of the two lower bounds in the global posting list even when the phrase crosses a core boundary. The prefix values are integers. Evaluate the five functions of these counts in query-term order. No occurrence estimate or learned replacement for a phrase feature is needed.
+
+## 836. When can optimizing the host alone double service speed?
+
+For one fixed set of paid calls split wall time into $W=N+H$, where $N>0$ is question encoding plus issuing joint reader requests, including their preparation, and $H$ covers the rest through delivery. If optimizing $H$ leaves $N$ unchanged, the speed against a control of cost $C$ is at most $C/N$. A doubling then requires $N\le C/2$, and the remaining host allowance is at most $C/2-N$. When $C=W$ and the host becomes $k$ times faster this ratio equals
+$$
+ \frac{1}{N/W+(1-N/W)/k}.
+$$
+If the control can use the same faster implementation, its own price must be changed as well. If the measured neural time changes, use the new measured decomposition. The ceiling applies to serial execution and the fixed paid requests. It does not rule out overlapping operations or changing the paid requests.
+
+For fixed-count competitors a random mixture is taken over whole batches independently of their contents. Its expected time and hits are convex combinations of the measured totals under the specified workload. An extreme point of the simplex cut by one time constraint uses one or two active methods. Equivalently, if three or more weights are positive, there is a nonzero perturbation keeping both their sum and the time unchanged. Choose the sign that preserves or increases hits and continue until a weight vanishes. This proves the two-endpoint comparison for [the live reader](experiments/spruce_live_report.py). It does not assume that one can linearly interpolate the time of a single partially filled device batch.
+
+## 837. What a prefix tells us about changing neural costs
+
+For a fixed ranking with one call per region let $n_i$ be the unpadded joint length of call $i$, and $T_j$ the sum of those lengths for the first $j$ calls. Then $T_0=0$ and $n_j=T_j-T_{j-1}$. These identities hold separately for each question. They permit a new charge
+$$
+ C_j=\sum_{i=1}^{j}\left(a n_i+b n_i^2\right).
+$$
+A transformer with $L$ dense layers of width $d$ and inner width $f$ uses three maps for the attention input and one for the output. Its feed-forward map goes from $d$ to $f$ and back. The two attention products over all heads each use $n_i^2d$ multiply-accumulates. In a reader with two linear position logits and, if needed, a projection from embedding dimension $e$, this gives
+$$
+ a=L(4d^2+2df)+2d+\mathbf{1}_{\mathrm{projection}}ed,\qquad b=2Ld.
+$$
+This charge describes the specified dense products. It omits indexing, normalization, activation, softmax, memory traffic, synchronization, non-matrix work and query and book encoding. Actual padded products use the executed batch dimensions. Other implementations may avoid or add products.
+
+The square must be applied at the site of each call. If all we know is a total $T$ for $j>0$ positive lengths, even knowing that all sites used the same reader only gives the bounds $T^2/j\le\sum_i n_i^2\le n_{\max}T$. The lower bound is Cauchy–Schwarz. The upper bound follows from $n_i^2\le n_{\max} n_i$. For example, $(1,3)$ and $(2,2)$ have equal totals but squared sums 10 and 8. Therefore comparing totals without the individual sites or valid prefix differences would give the wrong price. A split call within one site has the same ambiguity. A changing ordering can make differences invalid even when they are positive. [The reconstruction](src/birch_price.py) uses the known nested prefixes of a single fixed order, checks the per-site size, and the [evaluation](experiments/birch_report.py) verifies the one-call condition.
+
+At any equal fixed count the new readers have identical observations by address and input length. A pair with the same $a,b$ coefficients therefore has the same charge. This remains true for an adaptive rule only if its realized purchases match or its cost totals happen to agree. Training a predictor for changes across layers may affect stop decisions even if it leaves the price of an individual call fixed.
+
+## 838. A lossless direction whose first bits give an approximation
+
+Every finite binary16 coordinate in $[-1,1]$ has a sign $s$ and a magnitude rank $i\in\{0,\ldots,15360\}$. This includes both signs of zero. For positive magnitudes the raw bit pattern increases with the value. Denote the value at rank $i$ by $v_i$. Let $B(i)$ be any nondecreasing assignment of those ranks to integers $0,\ldots,1023$. For label $b$, let $L_b$ be its first rank and $m_b$ its number of ranks. A nonempty bin is a consecutive interval. Put $w_b=\lceil\log_2 m_b\rceil$, with zero width for a singleton. An empty bin never needs to be written.
+
+Transmit the sign and 10 bits for $B(i)$, then $w_b$ bits giving $i-L_b$. The suffix is valid since $i-L_b<m_b\le 2^{w_b}$. Thus the decoder recovers the raw bits **including negative zero**. At a given prefix length shorter than eleven, all candidate ranks for either sign are again a consecutive interval, possibly empty. Each additional bit can only narrow it. No previously purchased bit must be purchased again. A fixed suffix width is valid whenever it is at least the maximum $w_b$.
+
+A vector of 384 numbers has a first block of 192 bytes (four bits per number) and seven further 48-byte layers. Pack its suffix in coordinate order, using $\lceil\sum_i w_{b_i}/8\rceil$ bytes. The last byte can have unused bits. The prefix already specifies how many suffix bits each coordinate needs, so a four-byte address of the start of a vector's suffix suffices in the variable-width case, provided the suffix store fits the address space. The writer explicitly checks the offset. The fixed-width cases need no address. [The implementation](native/willow.cpp) also stores up to eight two-byte radii per vector and, for the projection bound, four bytes for the squared norm. These charges are separate from the reversible code.
+
+The controls use the same structure. Ordinary half precision sends the high ten magnitude bits then the remaining five. Compact ranks use the fact that $15360<2^{14}$ and send the high ten of fourteen, then four. A strictly increasing remapping into $0,\ldots,32767$ can put at most 32 original ranks in any given ten-bit block. It can therefore also use five suffix bits. Here we map to $i+\lfloor(32767-15360)F(i)\rfloor$ with $F$ nondecreasing in $[0,1]$, then send the high bits and the offset within the original rank interval. The other controls use equal physical widths and a fitted mass distribution.
+
+## 839. Allocating resolution to frequently used numbers
+
+Consider the continuous approximation in which a magnitude has density $p$ and a unit interval is assigned $M$ bins by a density $\lambda$ with $\int\lambda=1$. Suppose a small bin near $x$ has width $1/(M\lambda(x))$, nearly constant $p$, and is represented by its midpoint. Integrating squared error over that bin gives $p(x)/(12M^3\lambda(x)^3)$. Multiplying by the local number of bins gives the approximation
+$$
+ D \simeq \frac{1}{12M^2}\int \frac{p(x)}{\lambda(x)^2}\,dx .
+$$
+Hölder's inequality applied to $(p/\lambda^2)^{1/3}\lambda^{2/3}$ gives
+$\left(\int p^{1/3}\right)^3\le\int p/\lambda^2$.
+Equality holds when $\lambda$ is proportional to $p^{1/3}$. This optimizes the **surrogate integral** only. The actual discrete code includes a suffix, errors near bin edges and variable request costs.
+
+Treat a positive half-precision rank with count $n_i$ as spread over its rounding interval of width $\Delta_i$ clipped to $[0,1]$. Add half a count to every symbol so unseen magnitudes get a positive interval. Integrating $\lambda$ over that interval gives a weight proportional to $((n_i+1/2)\Delta_i^2)^{1/3}$. The fitted $F(i)$ is the normalized cumulative weight up to the middle of rank $i$'s interval. [The fitting procedure](src/willow.py) sends $\lfloor1024F(i)\rfloor$ and uses the observed conditional mean at each prefix, with a midpoint for unused prefixes. For a fixed bin, expanding $\sum_j(x_j-a)^2$ around the sample mean leaves a constant and $n(a-\bar x)^2$. Hence the nearest binary16 number to the mean minimizes the measured squared error for that bin. Neither this calculation nor the continuous approximation promises the best retrieval policy.
+
+## 840. A tighter interval from the length of a direction
+
+Let $x$ be the exact vector, $a$ the reconstructed center, $e=x-a$ the remaining error, and $q$ the query. Suppose $l\le\|e\|\le u$ and $|\|x\|^2-z|\le\delta$. The plain estimate $q^\top a$ has radius $u\|q\|$. We can also choose any scalar $t$ and decompose
+$$
+ q^\top x=q^\top a+\frac{t}{2}(\|x\|^2-\|a\|^2-\|e\|^2)+(q-ta)^\top e.
+$$
+This follows by expanding $\|a+e\|^2$. The new center and radius may be taken as
+$$
+ c=q^\top a+\tfrac12t\{z-\|a\|^2-(l^2+u^2)/2\},\qquad
+ r=u\|q-ta\|+\tfrac12|t|\{\delta+(u^2-l^2)/2\}.
+$$
+For nonzero $a$, projecting $q$ onto $a$ minimizes $\|q-ta\|$. It need not minimize the full radius. Use $t=\operatorname{clip}((q^\top a)/\|a\|^2,-2,2)$, with zero at $a=0$. Intersect the interval with the plain interval and all earlier ones. This never increases uncertainty. It can increase the actual price because reading $z$ costs four bytes.
+
+For the specified implementation, $x,a$ have half-precision coordinates and $\|x\|^2,\|q\|^2\le1.01$. The raw binary16 values are multiples of $2^{-24}$. The nonnegative sum of squared residuals is a multiple of $2^{-48}$ and is checked not to exceed 16, so it and all its partial sums are exact in binary64. The same holds for the sum of squares of $x$. We store $z$ rounded to binary32 with conservative allowance $\delta=2\cdot10^{-7}$. For the residual, choose the smallest nonnegative half value whose **square** exceeds or equals the true squared error. The previous nonnegative half, zero if already zero, is a valid lower radius. Both square comparisons are exact. Tests explicitly include the gaps at subnormal numbers.
+
+For round-to-nearest IEEE binary64 without reassociation, let $\gamma_j=ju/(1-ju)$ for unit roundoff $u=2^{-53}$. A 384-term dot product with separate multiplication and addition has error at most $\gamma_{768}\|q\|\|a\|$ plus negligible subnormal terms. The measured $a$ has $\|a\|\le\|x\|+\|e\|<5.01$. Thus the absolute error here is below $5\cdot10^{-13}$. Even a conservative bound of 26 on $\|a\|^2$ gives error below $2.3\cdot10^{-12}$ for that sum. The scalar $t$ actually used is bounded by two and the identity holds for that scalar, so solving for $t$ need not be exact. Propagating the three dot-product errors through $\|q\|^2-2tq^\top a+t^2\|a\|^2$ costs below $1.3\cdot10^{-11}$ including scalar rounding. The native code clamps the computed square below by zero and adds $10^{-10}$ **before** its square root. A further $10^{-10}$ on the final radius covers center arithmetic, the residual square root and multiplication, the rounding of both interval endpoints, and the error of the reference dot product itself. The plain bound uses the same final allowance. These statements refer to the bounded inputs, reduction and arithmetic specified here.
+
+## 841. Stop after the last possible rival
+
+At each precision let $I_i=[L_i,U_i]$ be the running intersection of verified intervals for rival $i$. Drop a rival only if $U_i<\max_j L_j$ among the active candidates. A true winner cannot be dropped. A strict comparison preserves tied winners and stopping with one survivor determines the answer uniquely. At the final precision reconstruct the surviving candidates directly from the prefix and its suffix, then evaluate their dot products in the same binary64 order as the direct scalar scan, preserving original order within ties. By induction on the stages this returns exactly the same first maximum. A different parallel reduction requires an empirical comparison near ties.
+
+A strong access bound is not a time bound. Suppose the direct and selective local kernels take $t_d,t_p$ seconds and logically inspect $b_d,b_p$ bytes. If a separate serial medium charges one second per $B$ bytes, selection is faster precisely when
+$(t_p-t_d)B < b_d-b_p$.
+When the selective kernel costs more arithmetic time but fewer bytes, this is a finite upper limit on the bandwidth at which the saving can matter. A doubling instead requires $(2t_p-t_d)B < b_d-2b_p$. There is no positive solution in this case unless the payload itself more than halves. Cache lines, fixed latency, speculative fetches, parallel transfers and common query preparation change the model. The inequality is conditional on the given serial cost law.

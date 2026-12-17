@@ -1,0 +1,15 @@
+# Can a coarse answer guide the right excerpt?
+
+[Same 32 locations](BIRCH.md) · [Reader policy](POOL-VIEWS.md) · [Complete text scoring](evidence/GUTEN.md)
+
+Freeze the unobserved forecasts and the prior on phrase lengths and positions from passage-first Bekko for all thirteen readers. On each reader’s own observations from the 24 fitting books train only the two post-read location heads and the conditional phrase head. Where several marked quotations share a region use the occurrence nearest that reader’s predicted midpoint for the paid phrase target. No new label enters the writer. Compare probabilities and displays at every possible stop. At zero reads, require all thirteen answers to agree exactly.
+
+## Selection
+
+On the 16 validation books apply the same 339 schedules per reader, including all fixed counts from zero through 32. Require 700 complete matches, otherwise fall back to the highest achieved count. Prefer fewer dense multiply-accumulates from the [specified cost](BIRCH.md#what-counts-as-a-gain) of the actual unpadded observation. Then prefer more hits, fewer rounds, and the same bounds, gap and list order. Retain one per family and reader. The primary method is the best among the twelve alternatives to the teacher, including fixed policies. Also retain the best overall, the best trajectory-trained reader, the best endpoint-only student and the best released network. Freeze before processing the test views. These estimates do not decide wall time.
+
+## Controls
+
+1. On the 60 evaluation books score all selected policies, the previous adaptive rules (check after each, two rounds) and fixed counts zero through 32. Compare the total arithmetic with a matched teacher schedule, the earlier one-pass teacher and all thirteen families of fixed readers. Give an oracle mixture access to all these fixed settings. Add all earlier fixed book readers for which exact joint call lengths are available as a separate sensitivity comparison. The mixture may know the aggregate evaluation distribution but cannot inspect individual questions.
+2. At every depth compare the two students at equal fixed counts of 1, 3, 7 and 32. This matches the actual observations by address and input. For adaptive schedules report both inputs and quality. A fixed rule for requesting updates can produce different bills for different students. Count all changed outcomes. Include all questions, even when no exact phrase occurs in any passage.
+3. Resample whole books jointly (seed 201243, 10,000 draws) to price the primary rule at the original threshold, the stricter reference including the best fixed score and the achieved primary score. For a reliable doubling require the quality lower bound against the original reference to reach −1 point and the lower speed bound against the best fixed mixture reaching the original target to reach two, without missing controls. Even a doubling applies to theoretical arithmetic only. Use separate service timings and a second comparison to controls with the same faster host before claiming actual savings. Label the results exploratory on a repeatedly used collection.

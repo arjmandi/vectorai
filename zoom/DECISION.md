@@ -29,6 +29,24 @@ The [new mixed forecast](evidence/DEFER.md) cut joint input from 1,609,839 to 69
 
 In [live delivery](evidence/DEFER-LIVE.md) the two-round alternative handled 1,800 questions in **27.82 seconds**. It returned 2,725 complete phrases, 41 more than the fastest qualifying fixed reader in 35.15 seconds. That is a 1.26× advantage, falling to 1.002× after common book preparation. Reading one passage at a time used fewer tokens but took 229 extra batches. No amount of reuse alone gets this design to 2×.
 
+Can we avoid the initial book model? [Faster word-based search](evidence/SPARSE.md) alone left too little evidence. The [chosen system](evidence/SPARSE-VIEWS.md) obtained 2,552 of the 2,682 required complete phrases. Even selecting the best of 195 policies with hindsight left 69 missing. Running the [existing contextual writer on the GPU](evidence/SPARSE-WRITE.md) reduced its 60-book encoding time from 3,721 seconds to 464, strengthening the comparison every replacement must beat.
+
+[Repeating the deliveries with that faster writer](evidence/SPARSE-LIVE.md) retained the quality gain. Two rounds found 2,728 complete matches in 28.08 seconds, 43 more than four reads in 34.99 seconds. The estimated time advantage was **1.25×** [1.06, 1.61] on prepared books and **1.014×** including preparation. At that quality, another 10.59 seconds must come out of the prepared service. The index of possible phrases occupied 314 MB across the 60 books, over three times the size of the vectors.
+
+[Two bits at each word boundary](evidence/PUNCT.md), plus a few counts, proved sufficient to reconstruct every candidate interval. This reduced the entire index from **583 to 271 MB** on 60 books without changing any of the 93.88 million checked entries in the phrase model’s inputs. It preserves where a quotation may start and stop. We still keep the actual words.
+
+We also [projected the question before solving the field](evidence/RADIAL.md). This exactly preserved the static model’s rankings. The resulting [reader](evidence/RADIAL-VIEWS.md) obtained 2,661 of the 2,682 required complete quotations while spending over twice the joint model input of the earlier contextual two-round reader. The largest shortfall was at the broadest view.
+
+[Encoding one passage at a time](evidence/POOL.md) gave us directions at two scales from the same model call. The [chosen adaptive reader](evidence/POOL-VIEWS.md) used 679,227 input tokens for 2,717 complete matches. At three reads per question this memory cost 839,384 tokens and gave 2,683 matches. A fixed mixture could meet the earlier quality requirement with only 4.8% more input than the adaptive reader. The gap between these comparisons is why we measure preparation and repeat requests separately.
+
+In the [live 30-service comparison](evidence/POOL-LIVE.md) the one-pass reader cut total time from **501.88 to 125.47 seconds** for the first 30 questions per book versus the previous two-round service. It gave up 11 complete matches. On prepared books it used 27.73 seconds versus 28.33 with three fixed reads using the same new memory. A [faster implementation](evidence/SPRUCE.md) cut the time outside the neural models by 4.03× in replay with the same words. Whether that changes the cost of adaptive reading depends on how much the fixed alternatives save too.
+
+We tested [spatial resolution separately from numerical precision](evidence/GROVE-VIEWS.md). Without extra neural reads, splitting each region into eight cells instead of one corrected 89 excerpts and spoiled 64. With every neural read it corrected 53 and spoiled 59. [Four correction layers](evidence/GROVE.md) recovered the same best cell as half precision on 96.01% of requests. The older reader could omit these extra cells and still match the best fitted version within one success when all 32 regions were read.
+
+We found a [lossless way to fetch more precision](evidence/WILLOW.md) only for cells still capable of winning. All 57,600 choices agreed with a direct scan while inspecting 31.3% of the data. The selective calculation was 11.74× slower than a vectorized scan in memory. This is useful only when the cost of moving the values outweighs the extra calculation.
+
+In the [new delivery test](evidence/SPRUCE-LIVE.md), both adaptive and fixed readers gained from faster search. The two-round reader went from **26.48 to 18.70 seconds** with identical text. Fixed three took 20.33 seconds, leaving only a 1.09× adaptive advantage. At 15.97 seconds the network calls alone exceed the 10.17-second target. Among [twelve smaller networks](evidence/BIRCH.md) none cleared the quality floor. The [controlled swap](evidence/BIRCH-CROSS.md) explains why we must keep the strongest earlier reader in these comparisons. Refitting on numerically different versions of the same replies moved hundreds of excerpts.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

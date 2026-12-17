@@ -1,0 +1,19 @@
+# Can a reader with no book embeddings meet the evidence floor?
+
+[Search and position laws](SPARSE.md) · [Earlier selection](DEFER.md) · [Timing and eligible controls](DEFER-LIVE.md)
+
+Every one of the five retrieval systems receives its own six heads fit on exactly the original 24 training books. Reuse the initial and joint midpoint predictors with their earlier binary and within-list losses, average those two raw scores, and use the same two independent extent heads for unobserved and observed regions. This preserves the two-unit cap, 32 plausible spans per candidate, integer weights and the nested view solver. All six heads receive only the retrieval features allowed in the system or public geometry, and the second-stage heads may also use that one region's purchased reply. There is no embedding of the book or of a standalone question in this calculation.
+
+## Selection
+
+Save all 33 prefix lengths including zero on validation for each ranking. Grades require a complete match on the delivered words. Score at 48, 112 and 224 words and keep all questions. Establish once that the exact delayed computation agrees with the full one in the later service checks. Fixed counts retain all non-neural forecasts. Use the same 306 variable rules as in the earlier selection, including the previous choices for a direct transfer check.
+
+Using 16 validation books, 480 questions and 1,440 views, the earlier dense bounded model found 707 complete phrases. Set the same numerical selection floor at **700** for every sparse model. Within each retrieval system and family, select by least neural input, then most hits, then fewest total rounds, then smaller minimum, maximum and gap. With no passing choice prefer highest evidence followed by lowest input and the preceding order. Include all fixed counts as a separate family. Combine the results across systems by the same criterion, breaking any remaining ties first by system order bag, box, product, both and pair, then fixed, one round, two rounds and after each reply. A faster estimate by input is not a service timing claim. Publish the choice before computing the new test displays.
+
+## Evaluation
+
+For each system retain all fixed counts and the chosen rules, plus unchanged transfer of the earlier variable choices. Include every validation setting in the report. Compare with the earlier dense model, the cheapest qualifying fixed prefix across **all** systems and an arbitrary independent mixture of these fixed prefixes at equal neural input. Report any difference between optimizing for the one-point criterion and matching a better observed evidence count. Perform a separate time comparison after fixing a reproducible timing protocol.
+
+The unchanged sample floor is 2,682 of 5,400 complete phrases on the 60 evaluation books. Report the difference against 2,736 for the earlier exhaustive bounded system and against the strongest tested **fixed** prefix. The stricter comparison requires never more than a one-point total loss against either reference. Delay grading until all starts are sealed. Validate those starts against the actual words. Share no target labels with the reader. Check that the selected rule uses only purchased scores. Charge all requests for their full observed token inputs including the question, even where an identical passage appears in another ranking.
+
+Use 10,000 paired book resamples with seed 201233 and nominal 95% percentile intervals. Repeat the choice of eligible fixed costs and the strongest fixed quality inside each sample. Require a lower quality bound of at least −1 point and a lower speed bound of at least 2 for a reliable twofold result against a comparator. Preserve exact unrounded results on disk. A fixed retrieval family with poor results stays in the table. The metrics concern evidence, separately from truth of answers and summary quality.
