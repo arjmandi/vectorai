@@ -11201,3 +11201,442 @@ $$
 \left\|\frac{c}{\|c\|}-v\right\|\le\frac{\sqrt d}{127}.
 $$
 For any unit query vector the cosine change is at most this error. The difference of two maxima over the **same** positions cannot exceed the largest absolute difference of corresponding values. A passage score with positive question coefficients therefore changes by at most $7\sum_j\lambda_j\,\max_t\|v_t-\widehat v_t\|$. If the leading passage beats every competitor by more than their combined bounds, it remains the winner for the rounded code. This is sufficient, not necessary. It provides no guarantee about the separately trained source probability tree. The checks use observed maximum reconstruction errors and an additional $10^{-4}$ absolute slack for floating-point arithmetic.
+
+## 698. When additional features strengthen the fixed comparison
+
+Let $q_\ell\in\mathbb R^4$ be the vector of sample average differences of policy $\ell$ against eight reads in the four fixed groups. Let $c_\ell$ be its number of full evaluations. A mixture independent of the question produces a convex combination of the $(c_\ell,q_\ell)$. This uses common group denominators, including for groups where the cost is different. Adding rankings and keeping all previously available entries can only lower the minimum of the first coordinate subject to $q\ge -0.01$ and can only raise the maximum of the second coordinate subject to a work budget. Either comparison may change by a different amount. Even the **sign** of an equal-work advantage can change.
+
+[SCOUT](evidence/SCOUT.md) retains the full 1,908-entry menu from §685. At depth $k$ each new independent order is committed before the first purchase and the highest paid score over its first $k$ items is the only eligible output for that rule. Its prefix is checked by computing the inverse permutation and masking every ineligible answer. At depth zero all entries retain the original free response. At depth eight with no bonus all have the same maximum. We require exact agreement on both endpoints for every article shared with the earlier menu. This permits combining two sets of 1,800 exact article totals and the 108 older columns without access to any article text. [Code](src/scout_bench.py) rechecks both the prior and the extended primal and dual solutions.
+
+For the second comparison, first maximize F1 independently among the rules at each integer depth $k$ to get $f_k$. Any lottery can only improve by replacing every rule at that depth with one attaining $f_k$. Its best value is on the upper boundary of the convex hull of these nine points for some cost no greater than the allowance. A supporting segment uses at most two depths, with a single vertex sufficient when the work constraint is loose. The envelope is recomputed for the new article weights and the observed adaptive mean cost on each paired draw. For a fixed policy the minimum work among eligible mixtures and the upper envelope are exact mathematical targets on the specified sample. Only the work certificates use exact rational arithmetic. The envelope and resampling use floating point. Neither comparison has a universal coverage guarantee on new questions.
+
+## 699. How to turn off the first locator's influence
+
+Let $r,p\in(0,1)$ estimate the probability that a given address is correct without and with the initial locator. They need no independence assumption. Define $\ell(x)=\log(x/(1-x))$, $h=\ell(p)-\ell(r)$ and $q(0)=r$. Then
+$$
+q'=h q(1-q),\qquad q(t)=\frac{1}{1+\exp(-\ell(r)-th)}.
+$$
+Indeed $\ell'(q)=1/(q(1-q))$, so in log odds the derivative is the constant $h$. This gives the unique interior solution, also the gradient flow in the increasing direction of $h(q^2/2-q^3/3)$. It is monotone and has speed at most $|h|/4$. The direction is specific to the address and question. With no change of opinion the derivative vanishes. The [computed value](src/rescue.py) uses the exact expression, returning the literal input arrays at either endpoint to preserve ties. The eight Bernoulli estimates need not sum to one. The subsequent search normalizes exactly as in §683.
+
+One can also derive $q(t)$ as the unique minimizer over Bernoulli laws $z$ of
+$$
+(1-t)D_{\rm KL}(z\|r)+tD_{\rm KL}(z\|p).
+$$
+Differentiation gives $\ell(z)-(1-t)\ell(r)-t\ell(p)$. Its derivative is positive. This property gives no guarantee that a log-odds blend improves the true predictions or preserves calibration on a shifted collection.
+
+## 700. How to separate buying a reply from keeping it
+
+The [reader](src/rescue_policy.py) takes an ordered stream of paid replies. The terminal vote adds $1.5\ell(q_j^{\rm reduced})$ to the ordinary purchased score for address $j$ **only** after all purchases have been decided. Couple two readings at identical observations and prices. Their pre-purchase states agree. By induction the choice to stop or request another reply is identical, and a purchase yields the same new state. Their traces and bills agree path by path. A change in quality in this comparison is due solely to the final score. This claim would fail if the modified score also determined the threshold for new offers. At zero or one purchase both choices necessarily agree.
+
+For a designated source let $U$ indicate that it was among the paid paragraphs and $V$ that the final answer came from it. Let $D$ be the signed F1 difference from the original full reader. Then
+$$
+D=(1-U)D+U(1-V)D+UVD.
+$$
+The three sums describe missing the source, rejecting it and keeping it. Each can include positive and negative contributions. For example, an unpurchased location can still be the source of a correct free response. The decomposition is an accounting identity. It makes no claim that buying a missing answer would have recovered all its lost score.
+
+The expanded fixed comparison permits the same terminal update at each prefix. All unmodified full readers still agree when their premium multiplier is zero. So do all modified full readers with that multiplier, since they use the same second opinion and inspect all addresses. The two sets may disagree with each other. [The validator](src/rescue_bench.py) tests agreement separately and retains the **unmodified** all-address reference in every quality constraint. Section 698 then applies unchanged.
+
+## 701. What the local evidence equation represents
+
+In [the trained reader](FEATHER.md) the token index is a spatial coordinate. The extra variable $t$ in the differential equation measures relaxation time, independent of the reading order. Hold the question, passage and learned coefficients fixed during this relaxation. For one group of features put $M=\operatorname{diag}(m)$ with $m_i>0$, let $Bz$ contain the differences $z_{i+1}-z_i$ and put $L=B^\top\operatorname{diag}(c)B$ with $c_i\ge0$. At an endpoint omit the absent edge. The rows of $U$ are vectors. With the Euclidean inner product the energy and its negative gradient are
+$$
+E(Z)=\tfrac12\sum_i m_i\|Z_i-U_i\|^2+\tfrac12\sum_i c_i\|Z_{i+1}-Z_i\|^2,\qquad
+\dot Z=MU-(M+L)Z.
+$$
+Write $A=M+L$. Every eigenvalue of $A$ is at least $\min_i m_i$ by its quadratic form. The unique equilibrium is $Z_*=A^{-1}MU$, and $Z(t)-Z_*=\exp(-tA)(Z(0)-Z_*)$. Its Frobenius norm is at most $\exp(-t\min_i m_i)$ times the initial error. Along a trajectory $\dot E=-\|\dot Z\|_F^2$. The [single update](src/feather_torch.py) is $U-\operatorname{diag}(A)^{-1}LU$ with the diagonal interpreted as a matrix. It can communicate directly only from immediate neighbors in this operation. Both trained readers also communicate through the question and convolutions.
+
+**Interpretation as retrieval.** If the minimum entry of a solution to $Az=b$ were negative and $b\ge0$, at that index the mass term is strictly negative and the graph term nonpositive. This is impossible. Thus $H=A^{-1}M$ is entrywise nonnegative and $H\mathbf1=\mathbf1$ because $L\mathbf1=0$. Each answer vector is a convex combination of input anchors. It follows that bounded anchors give bounded solutions and that $H$ is nonexpanding in the maximum norm. Also $MH=MA^{-1}M$ is symmetric. Hence $m_iH_{ij}=m_jH_{ji}$, and the sum weighted by $m$ is unchanged. For any proposed answer $v$ and residual $r=Av-Mu$ we have
+$$
+\|v-z_*\|_\infty=\|HM^{-1}r\|_\infty\le\max_i |r_i|/m_i.
+$$
+This is a numerical accuracy statement for each fixed input. It cannot say which sentence a human regards as important.
+
+**Expressiveness limit.** Partition the path across one edge into $I,J$ with $I$ to the left. From $AH=M$,
+$H_{IJ}=-A_{II}^{-1}A_{IJ}H_{JJ}$. The connecting block $A_{IJ}$ has at most one nonzero entry. Therefore the weight block for any such cut has rank at most one, regardless of spatial resolution. For example, two left positions cannot independently copy two different right positions with this one scalar group. Even approximating their two chosen columns by a rank-one matrix incurs spectral norm error at least one relative to the two-by-two identity, by testing a unit vector in the null space. A directed or multiway relation may require independent groups, new edges or input-dependent processing. The limit concerns the fixed linear response. The whole learned network is nonlinear and uses more inputs.
+
+## 702. What changes when the equation is solved coarsely
+
+There are three different operations here. First one may change the equation by multiplying every edge by a scalar $s\ge0$. In the coordinates $M^{1/2}Z$ the resulting response multiplies each eigenmode of $M^{-1/2}LM^{-1/2}$ by $1/(1+s\lambda)$. Higher frequencies shrink more. In the limit each connected component keeps its weighted average. A low-frequency average of contradictory statements need not be a valid summary.
+
+Second one may solve the **same equation** on fewer sites. For an interior site with incident edges $l,r$, mass $m$, load $q=m u$ and neighboring values $x,y$, its optimal value is
+$$
+v=(q+lx+ry)/(m+l+r).
+$$
+Substituting it into the two neighboring equations gives a new connecting edge $lr/(m+l+r)$, extra masses $lm/(m+l+r),rm/(m+l+r)$ and extra loads $lq/(m+l+r),rq/(m+l+r)$. The same substitution works when one edge is absent, by setting it to zero. Forcing and mass on **both** neighbors are necessary. Elimination of all odd positions is independent within a level. The remaining matrix is positive definite as the Schur complement of a positive definite block. Induction proves that each retained value agrees with the fine equilibrium in exact arithmetic. Storing the constant term and two weights in the expression for $v$ reconstructs removed positions in reverse order. For $k$ signal channels the [implementation](src/feather.py) stores $k+2$ scalars per eliminated position and the same number per retained position at the last level. The sum equals the original number of scalars. A hierarchy alone has not compressed these coefficients. Both elimination and complete expansion take linear work for fixed group sizes.
+
+Third one may drop the fine-scale information after reduction. For two unit masses with one edge of weight one the first equilibrium value is $(2u_0+u_1)/3$. Both $(0,0)$ and $(1/2,-1)$ yield zero there, while the other value is zero or $-1/2$. Even knowing the coarse mass and its load cannot distinguish these inputs. Sampling the resulting field more densely cannot recover that bit. Conversely, if $M,L$ and **every** equilibrium value are preserved exactly, $U=Z_*+M^{-1}LZ_*$. This inverse amplifies high-frequency errors by $1+s\lambda$ in the scaled coordinates above. Neither direction establishes an inverse to the token encoder.
+
+## 703. Fitting the field through its equilibrium
+
+Let $G$ be the derivative of the final loss with respect to the equilibrium and solve $AV=G$. Differentiating $AZ_*=MU$ gives $A\,dZ_*=M\,dU+dM(U-Z_*)-dL\,Z_*$. Pairing with $V$ and using symmetry yields
+$$
+\nabla_{U_i}=m_i V_i,\qquad
+\partial_{m_i}=\langle V_i,U_i-Z_{*i}\rangle,\qquad
+\partial_{c_i}=-\langle V_{i+1}-V_i,Z_{*,i+1}-Z_{*,i}\rangle .
+$$
+Each derivative is of the same scalar loss. The terminal zero edge is absent. Thus training requires a second solve with the unweighted right-hand side. [The backward pass](src/feather_torch.py) implements first derivatives only. [The tests](tests/test_feather.py) check these against automatic differentiation of an independent dense solve.
+
+With a prefix eliminated the mass at the next site is its own mass plus a nonnegative amount. In a one-sided elimination write $d_i$ for this new mass. Then $d_0=m_0$, $p_i=c_i/(d_i+c_i)$ and $d_{i+1}=m_{i+1}+d_i p_i$. For right-hand sides $b_i$ the forward values are $f_i=(b_i+c_{i-1}f_{i-1})/(d_i+c_i)$, omitting the incoming term at the first site. Substitution gives $z_i=f_i+p_i z_{i+1}$ in reverse, with $p_{n-1}=0$. This computation avoids subtracting two large nearly equal diagonal terms. [The native solve](native/feather.cpp) shares the factorization across a group's channels. It needs linear time, the output array and one multiplier per site per group. These identities hold over the reals. The fitted networks use finite precision.
+
+## 704. How much of a path certifies one value?
+
+Fix one scalar channel with $|u_i|\le1$. Use $v_i=z_i+1$ to make all loads nonnegative. By §701 each $v_i$ is in $[0,2]$. Suppose only the requested site and a connected neighborhood are visible. Eliminate all observed sites except the requested one by §702. At that site let the remaining mass be $M$, shifted load $Q$, and couplings to the first unread values be $g_l,g_r$. A missing neighbor has coupling zero. With $G=g_l+g_r$,
+$$
+\frac{Q}{M+G}-1 \ \le\ z_j\ \le\ \frac{Q+2G}{M+G}-1.
+$$
+This interval covers every completion, even one in which the conductances and anchor masses outside the window vary, provided the incident edge is known and the sign and range constraints hold. The unread values need not be independent.
+
+For each side retain the mass $a_0$ and shifted load $q_0$ already transferred to the first unseen site, initially zero. To include that site let $a=m+a_0$, $q=m(1+u)+q_0$, let $b$ be its outer edge and $D=g+a+b$. Add $ga/D,gq/D$ to $M,Q$ and set $(g,a_0,q_0)$ to $(gb/D,ba/D,bq/D)$. These are exactly the two contributions of §702. Omitting the last two values would change the next equation. Inductively each expansion preserves the formula. Intersect all enclosures so far. The [local solver](native/stride.cpp) needs constant working storage apart from input and output. It expands one site on each available side per round. The number of distinct anchor values can differ from the number of coefficient evaluations. Validating a supplied array also takes linear time. Only the indexed generator avoids this full input check.
+
+**Floating-point guard.** For the tested inputs, binary64 operates in round-to-nearest mode with subnormals, separate operations and no overflow. On nonnegative intervals the lower endpoint of a product or sum uses both lower endpoints. For division the lower endpoint uses the numerator lower and denominator upper. Reverse these choices for the upper bound. After each primitive step move one representable number outward, clamping a nonnegative lower bound at zero. The exact rounded inputs and the shifted anchor are thereby enclosed. Apply the same outward rule to the final quotient and subtraction, then intersect with previous bounds. A reported error rounds up the larger of the two rounded distances from the returned representable midpoint. Induction proves containment even when the bounds are too wide to stop. A cap failure proves only that this calculation did not certify the requested accuracy. No assumption about independently distributed rounding errors enters the argument.
+
+## 705. Checking a path larger than memory
+
+Keep sites $0,s,2s,\ldots,n-1$, with the final endpoint stored once. Eliminate each intervening block independently, retaining the two masses, loads and coupling from §702. Masses and loads on common endpoints add. Solve the resulting path by §703. Within a block the two endpoints are now Dirichlet conditions. Regenerate the data, solve for the interior and pass the final edge flux to the next block. This yields exactly the original solution in real arithmetic by uniqueness. The [implementation](native/stride.cpp) visits every site in the residual pass, including the last. With $b=1+\lceil(n-1)/s\rceil$ endpoints and $q$ requested outputs its vector payload on the tested platform is
+$$
+8[4b+5(s+1)+q]\ \text{bytes}.
+$$
+The three values in a cell use 24 bytes. This counts neither input indices, cross-checks, allocator or runtime nor an array of all outputs. It requires the ability to regenerate each block. With $s$ near $\sqrt n$ the internal payload grows as $\sqrt n$ and complete time still grows as $n$. An application that needs every solution value stored must pay that cost too.
+
+**Conservative rounding bound for this benchmark.** The checker uses two heterogeneous regimes, $m_i\ge1/8$, $m_i<2.12$, $c_i<384$, $|u_i|\le1$. Each coefficient is exactly representable. It verifies $\max_i|y_i|\le1$ for the computed values. At shared endpoints the adjacent blocks use the very same stored number. Consider the exact residual of these binary numbers. The absolute sum of its three terms divided by $m_i$ is at most $2+4\cdot384/(1/8)=12290$. For normal arithmetic the computed residual uses a subtraction, multiplication and at most two additions along a term. The relative multiplier of each term differs from one by at most $\gamma_4=4u/(1-4u)$ for $u=2^{-53}$. This follows by expanding the product of at most four factors in $[1-u,1+u]$. Roundoff in the division by mass adds one more factor. Underflow contributes an absolute error less than $10^{-300}$ even after the bounded scalings. For example, each of at most nine operations contributes at most $2^{-1074}$ beyond the relative model and can be amplified by less than $10^5$ here. Hence for a reported maximum below $10^{-8}$ the true maximum is at most
+$$
+\frac{\widehat r_{\max}}{1-u}+12290\,\gamma_4+10^{-300}
+<\widehat r_{\max}+10^{-11}.
+$$
+The [driver](experiments/stride_full.py) checks these conditions and rounds the last sum up. By §701 this is a bound for error at **every** visited coordinate relative to the exact solution for those inputs. The loose allowance applies to the two specified modes. It does not cover the two additional high-conductance regimes or replace their integer checks.
+
+## 706. The precise price of unexplored positions
+
+Assume a [homogeneous path](STRIDE-TEST.md) with $m_i=1$ and the same $c>0$ on every present edge. Take the smaller root $\rho$ of $c(1-\rho)^2=\rho$. It lies strictly between zero and one. Put $D=(1-\rho)/(1+\rho)$. On the infinite line the response to a single unit anchor at zero is $D\rho^{|k|}$. Substitution gives zero off the origin and one at the origin. Its coefficients sum to one. Reflect the finite input about $-1/2$ and $n-1/2$ with period $2n$. The absolutely convergent sum
+$$
+z_j=D\sum_{k\in\mathbb Z}\rho^{|k|}u_{\operatorname{reflect}(j+k)}
+$$
+is the finite solution. Reflection gives $z_{-1}=z_0$ and $z_n=z_{n-1}$, exactly the two missing-edge conditions. Uniqueness follows from §701.
+
+**Tight uncertainty.** Let $S$ be the set of observed anchors. The weighted sum of their known contributions is a valid answer. Its worst possible absolute error over the independent unseen values in $[-1,1]$ is $W=\sum_{i\notin S}H_{ji}$. No answer can have smaller worst-case error. Two completions assigning all missing values $+1$ and $-1$ yield identical observations and answers separated by $2W$ in the ground truth. The same two completions keep a deterministic adaptive reader on its observed trace. This is a minimax statement for unknown bounded anchors. Knowledge of a generator or a summary of the missing terms changes what is observed. The minimum radius reported here is over symmetric windows. Other observation patterns require their own cost comparison.
+
+Here is an efficient exact formula for $W$ outside a window $[a,b]$ containing $j$. For each of the at most two omitted intervals $[l,h]$ include its direct image $[l,h]$ and mirror $[2n-1-h,2n-1-l]$. For each image use the positive residues $p,\ldots,q$ of its indices minus $j$ modulo $T=2n$. No image contains $j$ modulo $T$. The weight of an offset $x$ is $D(\rho^x+\rho^{T-x})/(1-\rho^T)$ by summing both rays. Thus that image contributes
+$$
+\frac{\rho^p-\rho^{q+1}+\rho^{T-q}-\rho^{T-p+1}}{(1+\rho)(1-\rho^T)}.
+$$
+Summing gives the desired mass, including all endpoint effects. Expanding the window can only decrease it. The [checker](src/strand.py) brackets the root by integer square root and checks both signs, brackets powers by repeated squaring with integer floors and ceilings, and separates the two adjacent radii at the target by bisection. It increases precision if needed and rejects an ambiguous comparison. Powers of exponent $k\ge d(\sqrt c+1)$ for the squared conductances here can be enclosed by $[0,2^{-d}]$, since $1-\rho=2/(1+\sqrt{1+4c})\ge1/(\sqrt c+1)$ and $(1-x)^k\le e^{-kx}$. This makes the check inexpensive even for very distant endpoints.
+
+## 707. Avoiding loss of precision in the long-range case
+
+For homogeneous coefficients the reflected formula permits a [second implementation](native/strand.cpp). Let $P=2^{64}$, $Q=2^{41}$ and choose $a,b=a+1$ such that $a/P<\rho<b/P$. For a chosen radius $R$, the unknown shifted sum on the two rays starting at $R+1$ is between zero and $4/(1-\rho)$. Initialize its scaled upper endpoint as $V=\lceil4QP/(P-b)\rceil$. Traverse offsets $R,\ldots,1$ backwards and add the two scaled shifted anchors at each offset. They are exact integers because the generated anchors use only 15 fractional bits. If their sum is $X$, update the endpoints as
+$$
+l\gets X+\lfloor la/P\rfloor,\qquad h\gets X+\lceil hb/P\rceil .
+$$
+Then do the same once with just the center anchor. The induction is monotone, so the exact shifted sum is enclosed. Also $X\le4Q$ and $4Q+\lceil Vb/P\rceil\le V$. In both modes $V<P$. Hence all endpoints fit in 64 unsigned bits and the full products fit in 128. To finish, $D$ decreases in $\rho$. The exact unshifted answer belongs to
+$$
+\left[\frac{l(P-b)}{Q(P+b)}-1,\frac{h(P-a)}{Q(P+a)}-1\right].
+$$
+Compute those bounds as rational numbers, clip to $[-1,1]$, and round the larger exact distance to the returned midpoint outwards. Inspecting $2R+1$ terms includes repeated anchors at the reflected ends. It is possible to reach the roundoff floor in this format too. Extra bits reduce the error of the arithmetic. They cannot reduce the unknown mass in §706 without new information. [Exact tests](tests/test_strand.py) compare the omitted-mass formula and values with small finite rational systems, including paths shorter than the chosen radius.
+
+## 708. The least possible number of observations
+
+For the setting of §706 fix a site $j$. Denote the finite response weight at $i$ by $w_i$. Direct and mirror images give, with $d=|i-j|$ and $C=(1-\rho)/[(1+\rho)(1-\rho^{2n})]$,
+$$
+w_i=C\left(\rho^d+\rho^{i+j+1}+\rho^{2n-1-i-j}+\rho^{2n-d}\right).
+$$
+The same expression includes $i=j$, since one image then gives weight $(1+\rho^{2n})/(1-\rho^{2n})$ before multiplying by $D$ in §706. For $i\le j$ factor this as
+$$
+w_i=C(1+\rho^{2n-1-2j})(\rho^{j-i}+\rho^{j+i+1}).
+$$
+On this side the weight increases strictly towards the center. For $i<j$ the change in the last factor is $(1-\rho)(\rho^{j-i-1}-\rho^{j+i+1})>0$. Reflection gives strict decrease to the right of $j$. Equal distances on opposite sides have equal direct terms. The difference of their reflected terms, left minus right, has the sign of $n-1-2j$, since it is proportional to $(\rho^{2j+1-d}-\rho^{2n-1-2j-d})(1-\rho^{2d})$ for $d>0$.
+
+For $k$ observations, §706 requires minimizing the mass of all unobserved values. Exchange a retained weight with a larger omitted one until the $k$ largest remain. Unimodality implies a contiguous optimal window containing $j$ for $k\ge1$. With left end $a$, moving right by one changes included mass by $w_{a+k}-w_a$. This is decreasing over feasible moves. The first nonpositive change gives a maximum, or the last feasible start if every change is positive. Each candidate passes two exchange checks. Its left weight is at least the first excluded on the right, and its right weight at least the first excluded on the left, omitting comparisons across the path ends. Same-side comparisons already follow by monotonicity.
+
+The [planner](src/strata.py) uses the sign identity for equal distances and otherwise compares interval enclosures. Let $W_k$ be the outside mass of this optimal window and $W_0=1$. The first $k$ with $W_k\le\varepsilon$ is optimal even among **noncontiguous and adaptive** inspections. Indeed, the known weighted sum uses just these $k$ anchors with worst error $W_k$. Every trace reading at most $k-1$ distinct anchors leaves at least $W_{k-1}>\varepsilon$ unknown. Complete its unseen anchors in the two opposite ways of §706. At least one completion must violate the tolerance if the reader stops. This lower bound does not charge for accessing geometry or planning. It relies on arbitrary unseen anchors and a worst-case guarantee. A probabilistic reader with a permitted failure rate, an analytic prior on the signal, or a cached aggregate is solving another problem.
+
+## 709. A single pass at the information limit
+
+Take the window $[a,b]$ of §708 and put $x_i=1+u_i$. On the left define
+$$
+F_l=\sum_{i=a}^j\rho^{j-i}x_i,\qquad
+G_l=\sum_{i=a}^j\rho^{i-a}x_i .
+$$
+On the right use $F_r=\sum_{i=j+1}^b\rho^{i-j-1}x_i$ and $G_r=\sum_{i=j+1}^b\rho^{b-i}x_i$. An empty sum is zero. The known part of the shifted answer is
+$$
+S=C(1+\rho^{2n-1-2j})(F_l+\rho^{j+1+a}G_l)
+  +C(1+\rho^{2j+1})(\rho F_r+\rho^{2n-1-j-b}G_r).
+$$
+This follows by expanding the two factorizations in §708. Walking from each outer endpoint towards $j$ makes the first sum a Horner recurrence and the second a forward geometric series. Both can consume the same sample once. When the reverse series multiplier is at most $2^{-96}$ we may enclose that series by its full range and omit its computation. The known terms and the outside mass give the full interval $[S-1,S-1+2W_k]$.
+
+**Fixed-point errors.** Use $P=2^{96}$, $h=1/P$, lower root approximation $r=\lfloor P\rho\rfloor/P$ and $K=1/(1-r-h)$. For the two tested coefficients $K<2^{21}$. The shifted samples are exact at this scale. All recurrences round down, so every retained sum is a lower bound. Exact series of samples are at most $2K$. The direct series error grows from zero by at most $\rho$ times the previous error plus $(1+2K)h$. Its final error is at most $K(1+2K)h$. In the reverse series the current power has error at most $2Kh$ by the same reasoning with unit samples and one multiplication. Each scaled addition contributes at most $(1+4K)h$ of error, so multiply that allowance by the number of terms. Geometric factors in the outer expression are enclosed separately by integer exponentiation. [The Python step](src/strata.py) combines these nonnegative enclosures as rationals. It checks both the exact midpoint and the rounded binary64 output, measuring the farther of the two exact endpoint distances.
+
+**Arithmetic range.** A direct sum scaled by $P$ is below $2^{119}$. A multiplicative coefficient is at most $2^{96}$. For a product of $x=A2^{64}+B$ and $y=C2^{64}+D$ with low limbs below $2^{64}$,
+$$
+\left\lfloor xy/2^{96}\right\rfloor
+=AC2^{32}+
+\left\lfloor(AD+BC+\lfloor BD/2^{64}\rfloor)/2^{32}\right\rfloor.
+$$
+This follows by discarding 64 bits and then another 32. The intermediate sum fits in 128 unsigned bits since $A<2^{55}$ and $C\le2^{32}$. The reverse power times a 16-bit input also fits. Thus [the native reader](native/strata.cpp) needs no floating-point operations on the path or buffer of samples. [Independent tests](tests/test_strata.py) check every subset through nine sites, exact integer products, finite-path reference weights and all endpoint comparisons on those small systems. The certified intervals are relative to the generated binary fractions used as exact input values. There is no guarantee for replacing continuous anchors by quantized approximations without charging their errors too.
+
+## 710. Using fewer wide multiplications
+
+The [one-pass calculation](STRIDE-BLOCKS.md) can share the same 256 powers across every request with the same decay. Put $B=256$, $P=2^{96}$, $h=1/P$ and $t=\rho^B$. Factor each power as $\rho^{jB+i}=t^j\rho^i$. First compute a table of exact floors $\lfloor P\rho^i\rfloor$ for $0\le i\le B$ by checking both endpoints of higher precision enclosures. The [inner loop](native/strata_block.cpp) uses $\lfloor2^{63}\rho^i\rfloor$ for offsets $i<B$, obtained by shifting. Each product of a shifted 16-bit anchor integer and a weight is exact in an unsigned 128-bit register. A paired sum uses at most 17 bits times 64 bits, with eight bits of accumulation. Shifting that sum left by $96-63-15=18$ expresses the result in units of $h$. The complete value fits. With the tested coefficients the true direct sums are less than $4K$ where $K=1/(1-\bar\rho)<2^{21}$ and $\bar\rho$ is an upper enclosure.
+
+Write $w=\lfloor2^{63}\rho^{255}\rfloor>0$ and $\delta=1/w$. The loss in each inner weight relative to its exact value is at most $\delta$. Hence the contribution to a single direct sum from all inner truncations is at most $2K\delta$. Now combine blocks in reverse order, using a downward multiplication by $t$ at scale $P$. For $\kappa=1/(1-\bar t)$ with $\bar t=(\lfloor Pt\rfloor+1)/P<1$, the previous Horner argument adds at most $(1+2K)\kappa h$. These two bounds can be added by comparing first to exact outer multiplication on the truncated terms. To accumulate the reverse series in the same pass, the first partial block uses its actual length for the transition. A product representing the offset of a block has error at most $2b h$ over $b$ blocks by induction. This contributes at most $4K b h$ to the sum. Rounding each product contributes another $b h$. The total reverse allowance is $2K\delta+(1+4K)b h$.
+
+When the two radii are equal or differ by one, and all four image factors are at most $h$, the [reader](src/strata_block.py) may add anchors at matching distances before multiplying. The common sum starts at distance one. Include the extra transition by $\rho$, the exact center and at most one separately weighted endpoint. Their allowance is
+$$
+4K\delta+(1+4K)(\kappa+1)h+3h.
+$$
+For the separate endpoint, the weight loses at most $h$ with a sample no larger than two, and its product loses at most another $h$. Denote the factors from §709 by $d_0=\rho^{2n-1-2j}$, $d_1=\rho^{2j+1}$, $h_0=\rho^{j+1+a}$ and $h_1=\rho^{2n-1-j-b}$. The omitted image contribution inside the numerator is between zero and $2K[d_0+d_1+(1+d_0)h_0+(1+d_1)h_1]$. Charge it before multiplying by the enclosed value of $C$. All operating modes enclose the shifted known sum from below and then bound the unknown values exactly as in §709. Discounting additional reads does not change $W_k$.
+
+## 711. Distinguishing two chapters by exposed terms
+
+[The chapter experiment](PORTRAIT.md) uses a separate model of information. Fix a chapter $i$ and a rival $j$. For a term $v$ let $p_v$ and $q_v$ be their probabilities of being mentioned in an imagined outside description. Treat the observed presence indicators in that description as conditionally independent given a chapter, and use equal priors for this pair. For a set of terms $T$, the probability of error of the best likelihood classifier is
+$$
+\tfrac12\sum_x\min(P_i(x),P_j(x))
+\le\tfrac12\sum_x\sqrt{P_i(x)P_j(x)}
+=\tfrac12\prod_{v\in T}\left(\sqrt{p_vq_v}+\sqrt{(1-p_v)(1-q_v)}\right).
+$$
+The inequality holds for each binary pattern $x$. The product follows by independence. Every factor is at most one by Cauchy–Schwarz. Dropping terms by replacing their factors with one only increases this upper bound. In particular we drop terms with $p_v\le q_v$ or forms marked entirely as stop words in the focal chapter. The [code](src/portrait.py) estimates the two probabilities from a frozen predictor. If $p_{iv}$ is its estimate for chapter $i$ and $r_{iv}$ its estimate for a uniformly chosen other chapter, then $p_{iv}+(n-1)r_{iv}$ estimates the total occurrence probability summed over $n$ chapters. Average those totals over postings of the term, subtract predicted probabilities at present locations and divide the rest among absent chapters. Clip to the allowed range. This imputation is a heuristic.
+
+The hypothetical classifier would receive indicators for the selected terms. The evaluation matcher receives the text of the selected excerpts and the complete external description. The bound is for the former statistical model. It is not a guarantee of matching accuracy, natural-language entailment or what a human learns. In particular repeated references to one event can violate the independence model.
+
+## 712. How semantic exposure changes a field
+
+Let $d_{vj}$ be minus the logarithm of the retained factor from §711. It is nonnegative. Let $T(S)$ be the set of terms in displayed reading units $S$. The remaining pairwise overlap is $z_j(S)=\exp(-\sum_{v\in T(S)}d_{vj})$. For one additional unit $s$ put $h_j=\sum_{v\in T(\{s\})\setminus T(S)}d_{vj}$. During a unit of exposure the field is the negative gradient of $\sum_j h_j z_j^2/2$. Integrating gives $z_j(S\cup\{s\})=e^{-h_j}z_j(S)$. The final value for a given set is independent of order, since each factor is charged once. This gives two direct checks, the product over all visible terms and the integrated sequence.
+
+The mean gain $F(S)=1-\operatorname{mean}_j z_j(S)$ is monotone submodular. If $S\subseteq S'$, each $z_j(S')\le z_j(S)$, and each $h_j$ for the added unit is no larger from $S'$ than from $S$. Thus the marginal gain $\operatorname{mean}_j z_j(S)(1-e^{-h_j})$ cannot grow. A repeated-mention variant assigns a weight of $\eta^r$ instead of zero or one, where $r$ counts previously displayed units with that term and $0<\eta<1$. Total exposure after $r$ mentions is $(1-\eta^r)/(1-\eta)$. Both monotonicity arguments still apply. The repeated weights cannot inherit the independence interpretation for a single Bernoulli event.
+
+The [writer](experiments/portrait_write.py) chooses a feasible unit by a cost-adjusted marginal value. Positive integer costs, a finite chapter and exclusion of already chosen indices give termination. Every saved prefix is feasible. Carrying previous indices into the next cap preserves them even if a different plan would be better there. The marginal rule gives no general optimum for these hard caps or for the external matcher. Finer numerical stepping would only approximate a known exponential. Here the new information at higher resolution is supplied by **opening more of the recorded text**.
+
+## 713. The cost of keeping a word in view
+
+The [retention study](EMPHASIS.md) distinguishes three counts. A unit $i$ has a cost $c_i$ in whitespace words, a number $a_i$ of lexical tokens used for word overlap, and a set of stems used to forecast distinctiveness. A glossary entry can have many occurrences. Protecting a token here means retaining that particular occurrence, at its original address. Let $B_s$ denote a nested baseline at level $s$ and $H_s$ the requested fraction of its lexical mass. Starting from the previous required units $C_{s-1}$, the remaining need is
+$$
+q_s=\max\{0,\lceil H_s\sum_{i\in B_s}a_i\rceil-\sum_{i\in C_{s-1}}a_i\}.
+$$
+The only candidates are in $B_s\setminus C_{s-1}$. These always suffice because $B_{s-1}\subseteq B_s$ and $0\le H_s\le 1$.
+
+For a prefix of $k$ candidates let $D_k(w)$ be the largest additional lexical mass with exactly $w$ new whitespace words. Start with $D_0(0)=0$ and all other entries $-\infty$. The recurrence is
+$$
+D_k(w)=\max\{D_{k-1}(w), D_{k-1}(w-c_k)+a_k\}.
+$$
+In the second alternative the new unit must be present. The two alternatives partition the feasible subsets, proving the recurrence by induction. Ignore the second for a negative index. The first $w$ with $D_k(w)\ge q_s$ after the last candidate is the minimum possible added cost. Its maximizing trace breaks cost ties by lexical mass. The [implementation](src/emphasis.py) uses a sentinel of −1 for impossibility and checks reachability before addition. Time and reconstruction storage are $O(|B_s|L_s)$ for a word limit $L_s$. This optimum is conditional on previous commitments. Minimizing at every level does not solve a joint minimum over all possible future cores.
+
+## 714. When is a present opening safe for all future levels?
+
+Suppose $U$ is the current selection, $C_s\subseteq U$, and the required sets $C_t$ for all future levels are fixed and nested. Let $c(A)$ be the sum of costs at the distinct addresses in $A$. An unused item $i$ can be displayed now and retained through every future level exactly when
+$$
+c(U\cup\{i\}\cup C_t)\le L_t\quad\text{for every }t\ge s.
+$$
+Necessity follows because the union must appear in any such display. For sufficiency, take those unions themselves as the remaining displays. They are nested and meet the obligations. This also proves that the greedy policy can never force a future deletion. An early opening of a later required unit spends no additional capacity at that later level. Counting it twice can incorrectly reject it.
+
+For example, the budgets 8, 9 and 13 allow a required unit of three words now, a second unit of five words by the middle view and another five by the final view. Showing the middle unit already is feasible. A two-word optional item would fit the first view but makes completion impossible. The [unit test](tests/test_emphasis.py) verifies both decisions. This is a feasibility certificate for fixed obligations. It cannot certify which available excerpt carries more meaning.
+
+## 715. What a retention promise implies about word overlap
+
+Let $B$ and $U$ be the baseline and proposed displays in source order. The protected occurrences form a common subsequence of the lexical strings. Let $d$ be the number of unshared baseline occurrences. For any third string $Y$, take one longest common subsequence of $B$ and $Y$, then drop the occurrences absent from $U$. At most $d$ are lost. Thus the ordered overlap score obeys
+$$
+R_L(U,Y)\ \ge\
+\frac{2\max\{0,\operatorname{LCS}(B,Y)-d\}}{\max\{1,|U|+|Y|\}}.
+$$
+This bound can be zero even at very high retention. Let only the discarded occurrences appear in $Y$ and give them unique words. The new view may share no words at all with $Y$. Even perfect retention can reduce the score by enlarging the denominator. The [evaluation](experiments/emphasis_judge.py) checks this inequality on every individual description before taking a mean. Matching an entire description against competing chapters has no comparable guarantee from retention alone.
+
+## 716. A field for repeated mentions and a separate measure of salience
+
+Let $k_v(S)$ count displayed units mentioning $v$ and $r\in[0,1]$ be the retained fraction after each mention. The total effective exposure is $g_r(k)=\sum_{a=0}^{k-1}r^a$. At $r=1$ the result is $k$. At $r=0$ it is the indicator of at least one mention. For fixed nonnegative distances $d_{vj}$ set
+$$
+Z_j(S)=\exp\left(-\sum_v d_{vj} g_r(k_v(S))\right).
+$$
+Adding one unit multiplies $Z_j$ by $\exp(-\sum_{v\in i}d_{vj}r^{k_v(S)})$, reproducing the exact gradient solution for a unit of time. The value depends only on the displayed set. Multiple mentions of a word in correlated passages do not constitute independent observations. This model discounts repetition as a utility choice. The probability bound for observing one Bernoulli variable per term in §711 does not extend to counting it several times.
+
+Let $F=1-\operatorname{mean}_j Z_j$, $w_i=(4+c_i)^{0.75}$ and $b_i$ the earlier specialist's nonnegative salience. Use $A=\max_i F(\{i\})/w_i$ and $B=\max_i b_i$ over eligible items. With any all-zero component omitted, the joint comparison is the marginal gain per $w_i$ for
+$$
+J(S)=F(S)/A+\sum_{i\in S}w_i b_i/B.
+$$
+Both the remaining $Z_j$ and each next exposure are nonincreasing under set inclusion. Their marginal product as in §712 therefore has diminishing returns. Adding the modular salience term preserves this property. The simpler sum replaces $F$ by $\operatorname{mean}_j\sum_v d_{vj}g_r(k_v(S))$ with its own initial normalization. These choices separate the effect of repetition from the extra change in weight on the rivals. Actual capacity is still measured in $c_i$. No greedy approximation guarantee under this different denominator and multiple obligations is assumed.
+
+## 717. Three different values of replacing a quotation
+
+In the [conditional opening study](DIVIDEND-FIT.md), let $J$ be the true paragraph or a missing value, $j$ the current proposal, and $X$ the observations available before any full evaluation. Let $A,B\in[0,1]$ be the word F1 of the inexpensive and full quotations at $j$. Conditional on $X,J=j$, put
+$$
+s=E(1-A),\qquad g=E(B-A)_+,\qquad h=E(A-B)_+,
+$$
+where the positive parts are taken before expectation. Pointwise $B-A=(B-A)_+-(A-B)_+$, $(B-A)_+\le1-A$ and $(A-B)_+\le A$. Consequently $0\le(g-h)_+\le g\le s$ and $0\le h\le1-s$. A referee allowed to compare both against the reference before deciding can earn $g$ on average. A reader who must decide between retaining this quotation and replacing it before seeing $B$ can earn $(g-h)_+$ in expectation under this model. A reader observing a paid signal before making that same binary choice falls between these limits. For example, when $A$ is always one half and $B$ equally often zero or one, the three values $s,g,(g-h)_+$ are $1/2,1/4,0$.
+
+For a reward of $w_J$ times F1 when the answer comes from the true paragraph, zero otherwise, let $p_i=P(J=i\mid X)$. Relative to returning $A$ now, the maximum expected gain of any reader restricted to those eight addresses is at most
+$$
+\sum_{i\ne j}p_i w_i+p_j w_j s.
+$$
+This follows by conditioning on each true location. If $J=j$ the largest possible improvement is $1-A$. If a different paragraph is correct it is at most one before weighting. If none is correct both rewards are zero. With the new quotation at $j$ restricted to the fixed full-reader output or the current one, we can further replace $s$ by $g$. If the signed decision to accept or reject an unconditional **same-address** replacement must be made before buying, the budget for that binary choice is $(g-h)_+$. The actual policy sometimes moves to a different paragraph and sometimes returns a wrong address. Observed F1 can include credit at wrong locations, and the estimates need not be true conditionals. None of these inequalities offers a guarantee on the ordinary F1 of such a policy.
+
+## 718. Exactly when a quotation may be skipped
+
+Fix an address $j$ and a nonnegative estimate $r$ for the local opportunity. The [opening score](src/dividend.py) is $a+b r$, where $a=\sum_{i\ne j} p_i w_i$ and $b=p_jw_j$. The rule starts full evaluation when the score is strictly above $\lambda$. All later acquisitions and answers after buying use only previously available evidence and the paid replies. If $a>\lambda$, the new inexpensive quotation can therefore be omitted. This cannot alter a later request, by induction over the replies. On $a\le\lambda$ obtain the quote and use exactly the original score, including on ties. A large upper bound on the risk alone would not justify skipping the cheap observation. If $a+b\le\lambda$, we already know no full request is necessary but we still need the text of the inexpensive answer.
+
+The [implementation](src/dividend_policy.py) evaluates $a$ separately by zeroing the selected column and summing the other columns in the same order in both policies. It avoids subtracting two almost equal totals. The [tests](tests/test_dividend.py) include prices equal to observed floating-point scores. The [design replay](experiments/dividend_select.py) compared all selected masks, ordered purchases and return codes with those from the eager calculation. This identity assumes the selected position can be predicted separately. Numerical differences caused by changing a batch shape in a live neural kernel require a separate check.
+
+## 719. How cheap must the new model be?
+
+Suppose a matched earlier reader takes $M$ full reads while a replacement takes $N$ plus $L$ cheap proposals. Let the marginal costs be $c>0$ per full read and $d$ per new proposal. Let $B$ denote other extra costs of the replacement over the same workload. The new reader is faster in this additive model exactly when
+$$
+Ld+B<(M-N)c.
+$$
+For the [paired decision prices](DIVIDEND.md), $M-N=1426$ and $L=19542$. At equal overhead this requires $d/c<0.0729711$. Changing the solver instead of removing the entire new model saved 258 full reads with the same number of proposals. If every other cost is equal, its extra marginal cost must be below $258/19542$ of a full read.
+
+If the competitor uses $m$ full reads per question, the new reader $n$ plus $\ell$ additional proposals, and both share a common cost $b$ per question, a twofold improvement instead requires
+$$
+b/c+2\ell\,d/c\ \le\ m-2n.
+$$
+For $m=2.27035117$, $n=1.04243333$ and $\ell=0.6514$ the right side is about 0.18548. This is the entire allowance for the common cost and twice the extra proposal work under the assumptions. Even perfect execution of the new proposals cannot meet this speed target with larger common costs. Different question encoders, per-passage lengths, batching, memory traffic and shared preparation can invalidate the additive assumptions. A live timing comparison remains necessary.
+
+## 720. A question and passage as one energy
+
+The [reader](JUNCTION.md) fixes a query and a passage. For one group of features put $D_m=\operatorname{diag}(m)$ and $D_n=\operatorname{diag}(n)$. Let $L_c$ be the Laplacian of the passage path. Each query position is linked to passage positions by the corresponding column of $H$. For one scalar channel the equilibrium satisfies
+$$
+K\binom{z}{s}=
+\begin{pmatrix}T&-H\\-H^\top&R\end{pmatrix}\binom{z}{s}
+=\binom{D_m u}{D_n v},\qquad
+T=D_m+\operatorname{diag}(H\mathbf1)+L_c,\quad
+R=D_n+\operatorname{diag}(H^\top\mathbf1).
+$$
+The quadratic form of $K$ is a sum of the squares of all coordinates weighted by positive anchors and the squares of linked differences weighted by nonnegative edges. It is at least $\delta$ times the squared Euclidean norm for $\delta=\min(\min_i m_i,\min_j n_j)>0$. Thus the equilibrium exists and is unique. The negative gradient dynamics from any initial condition approach it in Euclidean norm at least as fast as $e^{-\delta t}$ times the initial distance. A maximum above all the anchor values would have strictly positive residual at that site. A minimum below them would have negative residual. Therefore every channel stays within the initial anchor range at equilibrium. The same reasoning with nonnegative loads gives $K^{-1}\ge0$ entrywise.
+
+Why use a geometric mean of attentions? For row distributions $A$ and column distributions $B$ on real sites, put $P_{ij}=\sqrt{A_{ij}B_{ij}}$. For any vectors $x,y$,
+$$
+|x^\top P y|\le \sqrt{\sum_{ij}A_{ij}x_i^2}\sqrt{\sum_{ij}B_{ij}y_j^2}=\|x\|_2\|y\|_2 .
+$$
+Each valid distribution sums to one. Zeroed padding obeys the same inequality. Multiplying row $i$ by $a_i$ gives $\|H\|_2\le\max_i a_i$. This bound concerns one linear operation with fixed attention. The learned score generator can be sensitive to its inputs even then.
+
+## 721. Solving the joint field and training its coefficients
+
+Compute $x=T^{-1}D_m u$ and $W=T^{-1}H$ together using [path elimination](native/feather.cpp). Set $S=R-H^\top W$. Substitution gives
+$$
+s=S^{-1}(D_n v+H^\top x),\qquad z=x+Ws.
+$$
+For each $y$, $y^\top S y$ equals the minimum of $(p,y)^\top K(p,y)$ over $p$, attained at $p=Wy$. This proves $S\succeq\delta I$ and justifies Cholesky factorization. For $N$ passage words, $Q$ question words and $D$ channels sharing one set of coefficients, the solve costs $O(N(D+Q)+NQ(D+Q)+Q^3+Q^2D)$. Storage excluding the neural model is $O(N(D+Q)+Q^2+QD)$. This can be much more expensive than the earlier path solve. It avoids a dense passage-by-passage system. A long question can itself make this approach too costly.
+
+Given downstream derivatives $g_z,g_s$, solve $K(a,b)^\top=(g_z,g_s)^\top$ using the same reduced factor and $W$. Specifically set $x'=T^{-1}g_z$, $b=S^{-1}(g_s+H^\top x')$ and $a=x'+Wb$. Differentiate the original linear equations and take the inner product with these adjoints. As in §703, this gives the input derivatives $m_i a_i,n_j b_j$ and anchor derivatives $\langle u_i-z_i,a_i\rangle,\langle v_j-s_j,b_j\rangle$. Each path edge derivative is the negative inner product of the state and adjoint differences. For an attention edge,
+$$
+\partial_{H_{ij}}\ell=-\langle z_i-s_j,a_i-b_j\rangle.
+$$
+The [implementation](src/junction.py) expands this into two ordinary matrix products and two sets of row sums. It need not store the vector difference for every link. These derivatives apply to the actual solution with exact arithmetic. Dense automatic differentiation and finite differences give independent numerical checks.
+
+## 722. How much independent information can pass a cut?
+
+Fix the coefficients and one scalar channel. Perturb only the passage anchors strictly to the left of a cut between consecutive passage positions. With a pure path, the right equations have no changed loads and only the single changed value at the last left position as a boundary input. Their positive definite principal submatrix determines the whole response from this scalar. The left-to-right derivative has rank at most one. With $Q$ question positions, the response is determined by the same boundary value and the $Q$ changed question potentials. Its rank is at most $\min(N_\mathrm{left},N_\mathrm{right},Q+1)$.
+
+This larger rank is attainable in the stated class of nonnegative links. Put $Q+1$ passage positions on either side. Give all sites unit anchors and connect only the two positions at the cut by a unit path edge. For each of the $Q$ other left positions, give it and a distinct remaining right position unit edges to a separate question position. Every pair belongs to its own connected component. A unit perturbation of one left anchor produces a strictly positive change at its paired right position and zero elsewhere. After a permutation the cross response is diagonal of full rank. Small positive changes in the zero weights preserve the nonzero determinant by continuity. The [test](tests/test_junction.py) checks examples through 17 question nodes.
+
+This is a property of the frozen linear solution with varying loads. Coupling strengths and anchors are functions of the same input in the reader, and direct attention in the earlier reader already passed information across cuts. A single exchange through question nodes can also transmit several independent signals. The algebra alone cannot say whether repeated feedback will improve answer spans.
+
+## 723. How many exchanges suffice for a fixed equation?
+
+Alternate $s^{k+1}=R^{-1}(D_n v+H^\top z^k)$ and $z^{k+1}=T^{-1}(D_m u+Hs^{k+1})$ from $z^0=u$. The propagation of the error in $z$ is exactly $T^{-1}HR^{-1}H^\top$. Each factor has nonnegative entries. Writing $d_i=\sum_jH_{ij}$ and $e_j=\sum_iH_{ij}$, a positive maximum of $T^{-1}H\mathbf1$ at $i$ cannot exceed $d_i/(m_i+d_i)$ by the sign of the Laplacian at a maximum. The corresponding bound on $R^{-1}H^\top$ is exact. Consequently the passage error in maximum norm contracts by at most
+$$
+\rho=\max_i\frac{d_i}{m_i+d_i}\ \max_j\frac{e_j}{n_j+e_j}<1 .
+$$
+The remaining error is at most $\rho/(1-\rho)$ times the most recent passage change, by summing the geometric series. Strong edges and weak anchors can make this bound large.
+
+For arbitrary approximate values form residuals $r_z,r_s$ in §720. Since $K\mathbf1=(m,n)^\top$ and $K^{-1}$ is entrywise nonnegative, the error in either state of this channel is at most
+$$
+\max\left(\max_i |r_{z,i}|/m_i,\ \max_j |r_{s,j}|/n_j\right).
+$$
+For any positive tolerance this supplies a stopping test in exact arithmetic. Floating-point residuals require their own error allowance to certify a real solution. Tiny errors can still change a comparison between almost equal candidate words.
+
+## 724. How valuable can one preliminary answer be?
+
+Fix the previous [opening rule](DIVIDEND.md) and its continuation. On eligible requests let $X$ denote what is known before running the new quotation network and $Y$ the output of that network. Let $R=a+br$ be the original decision score, $\lambda>0$ its price, $T=\mathbf1\{R\le\lambda\}$ and $D\in\{1,\ldots,8\}$ the number of paid reads if the paid search begins. The [selective policy](PLEDGE.md) may skip $Y$ and buy directly. A request observing $Y$ must use the previous rule. Within this class, skipping can only change a previously unpaid reply. This follows from the independence of the post-purchase decision code from $Y$. Even the order stays identical whenever both policies buy.
+
+For an indicator $I$ of requesting $Y$ and a price $d$ per such request in units of one paid read, the exact cost is
+$$
+C = I d+(1-I T)D.
+$$
+Its conditional expectation is minimized by issuing the proposal if $E[TD\mid X]>d$. If a batch has a fixed number of proposal slots, the best selection under additive expectation uses the greatest values of $E[TD\mid X]$. Moving a slot from a smaller to a larger value decreases the objective by their difference. This calculation is about work and can sacrifice the quality of previously unpaid replies. If $D=1$ whenever $T=1$, the relevant expectation reduces to $P(T=1\mid X)$. In general the latter is a lower bound. Article dependence does not change the linearity of the summed expectation.
+
+A different objective treats the prior decision score $R$ as the exact relative value of a full read after observing $Y$. Then the surplus from stopping at that moment is $(\lambda-R)_+$. The best price decision for the proposal compares $E[(1-R/\lambda)_+\mid X]$ with $d$ when $\lambda$ corresponds to one paid unit. This is the model behind the primary rule. The score need not actually equal the improvement, and some searches make several purchases. The two ranking quantities can disagree. A request certain to stop with $R=0.99\lambda$ has greater stop probability but smaller expected surplus than one with a 10% chance of $R=0$ and 90% chance of $R=2\lambda$.
+
+## 725. Exact lower work for policies that may skip a proposal
+
+Even foreknowledge of every $T,D$ cannot decrease the sum of costs below $\sum_i\min\{D_i,d+(1-T_i)D_i\}$. This is attained by choosing a cheaper action for each question. For $0\le d\le 1$, it reduces to
+$$
+\sum_{T_i=0}D_i+d\sum_i T_i.
+$$
+The first sum is exactly the total full work of the original policy. The second counts just the proposals it actually used as answers. Thus the original full work itself lower-bounds the full work in this entire class. Cost minimization by skipping proposals can never rescue an earlier violation of a full-read limit. Reaching that target requires a different way of accepting, returning or verifying an answer.
+
+Suppose a selective reader makes $N$ additional full reads, saves $S$ proposals and still needs $L$ proposals. Suppose the earlier adaptive method without these proposals needs $M$ more full reads than the selective one. At equal other costs it strictly beats both references exactly when $N<Sd$ and $Ld<M$. These inequalities require no division and work also when $S=0$ or $L=0$. If all the savings depend on a narrow interval of prices, actual overhead or timing variation can remove the advantage.
+
+## 726. Certifying the purchase before running the quotation network
+
+For each symmetric tree in the previous forecast, a vector of split results selects a leaf. Partition splits into those determined by visible features and the rest. Evaluate the tree on an arbitrary placeholder for the hidden features to obtain the visible bits. Drop the hidden bits, then take the smallest and largest leaves with the same visible bits. Every valid proposal falls in the resulting interval. The extremes need not be jointly attainable across the trees, or even within a tree that splits a hidden feature more than once. Summing the resulting bounds and applying the increasing scaled sigmoid bounds each forecast separately.
+
+Let $g_L$ lower-bound the expected positive gain forecast and $h_U$ upper-bound the harm forecast. The compromise is nondecreasing in gain and nonincreasing in harm. For $b\ge0$ an admissible lower score is
+$$
+a+\tfrac12 b\left(g_L+\max(0,g_L-h_U)\right).
+$$
+If this is strictly above the price, the proposal will be thrown away regardless of its output. The [implementation](src/pledge.py) uses a margin of $10^{-10}$ in the last comparison. The proof is over exact real-valued tree sums on a fixed set of split decisions. The margin is a numerical precaution. In the [separate replay](experiments/pledge_service.py), all realized scores are checked against both bounds and all subsequent purchases against the same paid search. A check on this finite sample is weaker than an interval proof of the particular floating-point library.
+
+## 727. Where the error in a question can reach the passage
+
+A passage position with a large local anchor may barely move even when the question is unresolved. The [stopping experiment](JUNCTION-READ.md) uses one auxiliary path solve to measure this. In the notation of §720 let $b=T^{-1}m$. Then $b>0$ and $b+T^{-1}H\mathbf1=\mathbf1$. Thus every $b_i$ is at most one. The second term is the response to a unit question with passage anchors held at zero.
+
+For a proposed state let $r_z,r_s$ be the two blocks of the residual. Define, separately for each channel,
+$$
+a=\max_i |r_{z,i}|/m_i,\qquad
+u=H^\top b,\qquad
+d=\max_j\frac{|r_{s,j}|+u_j a}{n_j+u_j}.
+$$
+Then the error at each passage position $i$ is at most $b_i a+(1-b_i)d$, and the question error is at most $d$. To see this, multiply the proposed vector of bounds by $K$. Its upper block is $ma$. Its lower block is $(n+u)d-ua$. These dominate the absolute residuals by definition. Multiply by the nonnegative inverse. This also handles an imperfect passage solve. When the passage equations are settled, $a=0$ and the remaining uncertainty shrinks at the sites with higher $b_i$.
+
+The bound at each site is never wider than the uniform bound of §723. Each expression in the maximum defining $d$ is a convex combination of $a$ and $|r_{s,j}|/n_j$. The new passage radius is again a convex combination. The word weights are reusable across signal channels of the same group and across iterations at fixed coefficients.
+
+## 728. Which word pair is certified?
+
+Use $x$ for all frozen local features at one site, $z$ for the current transported values and $r$ for their componentwise error radii. The first affine map after transport acts on $(x,z,z\odot x)$ with block weights $(A,B,C)$. Bias and fixed terms cancel. The input errors to its activation are at most $|B|r+|C|(|x|\odot r)$. For the exact Gaussian error linear unit $g(t)=t\Phi(t)$, the derivative is $\Phi(t)+t\phi(t)$, whose extrema occur at $\pm\sqrt2$ or at the limits. The absolute derivative is below 1.13. For example, integrate the alternating exponential series for $\Phi(\sqrt2)$ on $[0,\sqrt2]$ through the term $(t^2/2)^8/8!$ for an upper bound. Using the same upper polynomial at $\sqrt2$ for the density gives a derivative below 1.13. The other extremum follows from $g'(-t)=1-g'(t)$.
+
+Let $E=1.13(|B|r+|C|(|x|\odot r))$. The next activation is a convolution with kernel $W$ on the unpadded sites. An error radius after the shortcut is $E+1.13|W|*(M E)$ where $M$ masks the padding. Let $F$ be the final refinement map and $O$ the first two rows of the output map. The intervening addition of local features is fixed, so the two endpoint radii are bounded by applying $|OF|$ to this last vector. Taking the absolute value after composition preserves linear cancellations. The [implementation](src/junction_bound.py) adds $10^{-10}$ at the input and output of this calculation as a numerical allowance. The algebraic proof uses exact intermediate values.
+
+Each candidate uses a start position and an end no more than 29 tokens later. Round both limits for both logits by the monotone final conversion to binary16, then add the two converted values in binary32 exactly as for the original decoder. This gives bounds for each candidate score under that comparison. Pick the first largest **lower** score. It wins if no competing upper score exceeds it and no earlier competitor ties it. Removing the selected candidate before testing this condition is essential. The rule is sufficient. It can miss a certain winner because scores sharing an endpoint are correlated. It certifies the displayed positions in this arithmetic model. It does not certify the other confidence scores, an arbitrary subsequent decision using those scores, or the truth of the words.
+
+## 729. What can change when the final vote is separate?
+
+Fix the observable request and all potential paid replies. Suppose that a proposal is used only in the opening decision and in the zero-purchase answer. A paid search, once started, sees the same initial state every time. Its next choice has a deterministic tie convention and may depend on all prior purchases. Let $J$ be the set it would buy, $K=|J|$ and $H_t$ the quality of returning the paid answer chosen by terminal rule $t$. Write $F$ for the proposal quality and $D$ for the indicator of opening paid search.
+
+Induction on each step gives the same ordered purchase path whenever $D=1$. The [two scores in this experiment](src/accord.py) use identical available replies but can choose different winners. Work is $DK$ and quality is $F+D(H_t-F)$. Compare the earlier pair $(D,t)$ with $(D',t')$. Then
+$$
+\Delta W=(D'-D)K,\qquad
+\Delta Q=(D'-D)(H_t-F)+D'(H_{t'}-H_t).
+$$
+The second term can be measured by holding the new purchase path fixed and applying both votes. The first is zero where openings agree. No estimate of the quality of an unseen answer is needed for either term when the appropriate paired decisions were logged. These are accounting identities. Introducing a signal into acquisition as well as voting breaks the common-path hypothesis.
+
+## 730. The exchange rate for changing an opening decision
+
+Use $a=\sum_{i\ne j}p_iw_i$, $b=p_jw_j$ and observed proposal score $g$. If $a>0$, opening occurs for $\eta>(f-bg)/a$. If $a=0$, changing $\eta$ has no effect. Raising $\eta$ at fixed $f$ can therefore only increase full purchases, by exactly $K$ when a request crosses its threshold. Lowering $f$ has the same one-way effect. Moving the two parameters in opposite directions of influence can produce **both** new purchases and new stops. The [stage comparison](results/accord_moves.csv) records both.
+
+For two policies with average numbers of full reads $r,r'$ and additional proposal calls $q,q'$, an extra proposal price $h$ in full-read units gives saving $(r-r')-h(q'-q)$ before differences in other work. Divide by $q'-q$ only when nonzero, reversing the price inequality if it is negative. At equal price and work there is no guarantee of identical elapsed time. Different response lengths, device occupancy and model invocations can change cost. In particular a vote based on a second classifier has a cost even when a proposal is never requested.
+
+## 731. A single price that enforces a queue budget
+
+In [the queue experiment](CAPACITY.md) each question has up to eight paid actions. The next one is determined by that question's observed history. Think of its deterministic potential path as fixed for analysis. The deployed algorithm does not have the replies on that path. Denote the question by $i$ and use a one-based action number $k$. Give the first action priority $r_{i1}=R_i>0$. After the first $k$ replies the reader knows its next raw bid $b_{i,k+1}$. Update
+$$
+r_{i,k+1}=\min(r_{ik},\lambda b_{i,k+1}),\qquad \lambda>0.
+$$
+This operation is the greatest coordinatewise nonincreasing minorant of the raw priority sequence with the given first entry. Indeed every such minorant must be below the smallest preceding raw value. A high future bid cannot justify skipping an earlier cost.
+
+Sort all potential actions by decreasing $r$, then increasing question index, then increasing $k$. Each path is a chain in this order. The highest remaining action is always the head of some remaining chain. Repeatedly serving the current highest visible head therefore returns the first $B$ actions of that order. This proves that the decision needs only released observations. Any $B$ no larger than the queue length can be filled at positive priority since there are at least that many positive first actions. Stopping at $B$ enforces the budget for every set of replies. Selection at a common threshold with the stated tie ordering is equivalent. The threshold is discovered from the queue.
+
+The sum of selected capped priorities is maximal among feasible sets of $B$ actions, because the unconstrained maximum consists of these same $B$ actions and it already respects every prefix. This does **not** make the actual answer scores optimal. The capped priorities are forecasts, and future gains can be complementary. With raw rewards $(1,10)$ and $(2)$ and two calls available, the capped rule takes 2 and 1 while the first chain alone would pay 11. The theorem concerns the declared priorities.
+
+## 732. Which calls can run together?
+
+Sort the currently visible heads in one queue by the rule of §731. Let $L_i$ be the remaining length of the chain at head $i$, including the head. Here $L_i=8-k_i$ after $k_i$ replies. With $B'$ calls left, release the first action of each chain $t$ satisfying
+$$
+\sum_{i<t}L_i < B'.
+$$
+Only chains ahead of $t$ can have an action ahead of that head, including equal-priority ties. Even giving them every remaining position cannot displace the indicated action. The released set is a subset of the desired prefix and includes only available heads. Its size cannot exceed $B'$ since each length is at least one. After the parallel releases, deleting these actions preserves the order among all unissued actions. Repeat to obtain exactly the same ordered purchases **within each question** as the serial policy. The order of responses across questions can change.
+
+With maximum length $L$, at least $\lceil B'/L\rceil$ heads can always be released when sufficient actions remain. The next outstanding budget is at most $(1-1/L)B'$. For $L>1$ and initial $B>0$, any integer $t>\log(B)/[-\log(1-1/L)]$ rounds suffice, since then fewer than one action remains. These are synchronization bounds. Sorting every visible head in each round is still work. The [implementation](src/capacity.py) charges real observations and uses one disjoint queue for each group. This argument assumes that releasing replies in a different batch does not change their contents.
+
+## 733. Reallocate inside an article bootstrap
+
+If we duplicate an article, every question in it occurs with the article's multiplicity. Fix the original question ordering. At identical priorities, place question index first, then action depth, then copy number. Identical copies of the same question start from the same observations and deterministic responses. This order respects every chain. Deleting articles of zero weight and repeating each **event** with the corresponding multiplicity implements the same allocation as a fresh run on these chains. Ties among copied questions need this convention.
+
+Let $F_i(k)$ be the score after $k$ purchases and $F_i(0)$ the grade of the proposal. Each ordered action contributes $F_i(k)-F_i(k-1)$. These increments telescope exactly in real arithmetic for any selected prefix. Use separate increments for word F1, source hit and both group-restricted scores. Let $w$ be the integer multiplicities, $B(w)$ the budget after replication and $K(w)$ the weighted number of originally selected actions. The weighted original article totals already include the first $K(w)$ replicated events. If $B(w)>K(w)$, add the next $B(w)-K(w)$ increments. Otherwise remove the last $K(w)-B(w)$ increments. A partial set of copies at the cutoff contributes its exact multiplicity. This gives the [short adjustment algorithm](native/capacity.cpp). Verification on synthetic examples compares against full expansion, including ties, missing articles and fractional budgets rounded down.
+
+Compute this correction **separately** for each original queue. For a quantity whose per-action change is bounded by one, the absolute pooled adjustment is bounded by $\sum_s|B_s(w)-K_s(w)|$, where $s$ indexes queues. The absolute value of the sum is insufficient. One queue might add a useful reply and another remove a harmful one. The total cost can be unchanged while both qualities improve. A [regression test](tests/test_capacity_bench.py) enforces this distinction. Public results include the signed net work change and the four aggregate score changes for each draw. Regenerating the changes requires the private paths. Recomputing the intervals from the published changes does not.

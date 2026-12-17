@@ -1,0 +1,19 @@
+# Can we tell when the word-level solution is precise enough?
+
+[Equation and paired comparison](JUNCTION.md) · [Convergence](THEORY.md#723-how-many-exchanges-suffice-for-a-fixed-equation) · [Span decoder](src/pointer.py)
+
+## How we read the fitted answers
+
+Freeze both new fits before reading any assessment row. Use the same one-address opening, archived examples, 384-coordinate question representation and both sets of passage features used in the previous [frozen assessment](FEATHER-QUOTE.md). Recompute the three original blocks from their saved token streams and check both projections. Use all 43,570 earlier assessment questions for the word-level comparison. Retain the separate breakdown by block and collection. One quote per method and question, using the earlier first maximum of the pair of endpoint logits under the length constraint. Quantize logits to binary16 before the existing decoder. Repeat with the two operators swapped in the trained readers. Add a diagnostic setting all new attention edges to zero at deployment while keeping the other coefficients and attention features. Only the two original paired fits test a difference of solver with matched training. Compare their earlier path and one-step counterparts at the same address. Use the same article bootstrap as in the earlier quotation study.
+
+## Numerical experiment independent of the labels
+
+A reader might avoid most interactions with question positions when the answer is already determined. Starting from the anchors, alternate the two exact conditional solves. After each of 1, 2, 4, 8, 16 and 32 exchanges, try to prove which **pair of positions** will win under the exact equation. The displayed source words depend on those positions. Other output scores can be different even when the words match.
+
+Use the first 512 requests in the preexisting order of each of the five assessment panels, all at the old selected address. Use only the fully coupled fit. Freeze the coefficients, local states and skip connection as computed in the ordinary network. Reevaluate the numerical layer and subsequent decoder in binary64, then use the same binary16 endpoint rounding. Compare with the coupled solution on this numerical path. Also record any disagreement with the ordinary lower-precision reader from the main comparison.
+
+* For each problem, compare a uniform residual bound with a bound using the fraction of total response that comes from the question at every passage word. Both bounds propagate through the **actual** final nonlinear layers with their fitted weights. Test all legal pairs including those close to ties. Count how often the exact word pair can be certified at each budget. Verify every positive claim and include the remaining unresolved rate. Record changes when the result appears stable but is still incorrect. Check numerically on the tested inputs that the intermediate and final component bounds contain the target.
+* The mathematical proof covers fixed real coefficients, operations on real numbers and monotone rounding at the specified final comparisons. Intermediate library arithmetic has rounding errors. Track violations, add a small outward numerical allowance, and keep the distinction between an exact real-arithmetic guarantee and a numerical check on these samples.
+* Trace the costs of computing the coefficients, solving directly, updating, deriving bounds and comparing spans. A certificate may cost more than a direct solve. Processing all exchanges for diagnostics is a measurement of potential early termination. Do not count it as a live accelerated implementation.
+
+These tasks test the relationship between the equation and its own readout. A numerical certificate says nothing about whether an author asserted a claim or a correct answer was inferred. The earlier collections have been used before.

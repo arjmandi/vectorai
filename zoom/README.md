@@ -1,6 +1,6 @@
 # Can one book support many levels of reading?
 
-**Vectorai · Third study · 16 December 2026**
+**Vectorai · Third study · 17 December 2026**
 
 [Five design questions](DESIGN.md) · [Research checkpoint](DECISION.md) · [Detailed results](STATUS.md) · [Open the four-book reader](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf)
 
@@ -40,6 +40,17 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Can a new opening halve repeated answering time? | [14 readers on 30,000 requests](evidence/COURIER.md) and [the best possible choice at every shared reading speed](evidence/UNION.md) |
 | How much must a routing signal tell us? | [Five actions on 30,000 questions](evidence/CHANNEL.md) and [the limits of a single message](evidence/SIGNAL.md) |
 | Can we choose a useful set of passages first? | [The 30,000-question comparison](evidence/BEACON.md), [the expected value of a set](evidence/BEACON-DESIGN.md) and [what the reader can see](BEACON.md) |
+| Can we enforce one full read per question on average? | [Who gets the reads](evidence/CAPACITY.md), [design](CAPACITY.md) and [proof for every queue](THEORY.md#731-a-single-price-that-enforces-a-queue-budget). On 30,000 questions all four quality means passed. Reallocating on each resample left the overall F1 bound 0.064 points short. |
+| Can we average less than one full read without giving up difficult answers? | [Results and a diagnosis](evidence/ACCORD.md), [fixed design](ACCORD.md) and [proof of the decomposition](THEORY.md#729-what-can-change-when-the-final-vote-is-separate) |
+| Can we link distant words through the question itself? | [Measured effect](evidence/JUNCTION.md), [coupled equation](JUNCTION.md), [solving it](THEORY.md#721-solving-the-joint-field-and-training-its-coefficients) and [the role of distance](THEORY.md#722-how-much-independent-information-can-pass-a-cut) |
+| Could we skip the quotations we throw away? | [A rule with a guarantee and two forecasts](evidence/PLEDGE.md), [design](PLEDGE.md) and [a cost limit](THEORY.md#725-exact-lower-work-for-policies-that-may-skip-a-proposal) |
+| What changes if we solve the equation during training? | [Extracting answer words](evidence/FEATHER.md), [training through the solution](THEORY.md#703-fitting-the-field-through-its-equilibrium) and [the paired comparison](FEATHER-QUOTE.md) |
+| How much can one better quotation save? | [Pricing the first answer](evidence/DIVIDEND.md), [the price test](THEORY.md#719-how-cheap-must-the-new-model-be) and [design](DIVIDEND.md) |
+| Can a summary keep its central account and distinctive clues? | [What survived in 467 chapters](evidence/EMPHASIS.md), [proof of retention](THEORY.md#715-what-a-retention-promise-implies-about-word-overlap) and [design](EMPHASIS.md) |
+| Which clues help a reader tell two chapters apart? | [467 chapters and 949 descriptions](evidence/PORTRAIT.md), [plan](PORTRAIT.md), [pairwise overlap](THEORY.md#711-distinguishing-two-chapters-by-exposed-terms) |
+| How much of a very large field must we evaluate? | [68.7 billion sites checked](evidence/STRIDE.md), [solving at the minimum input count](THEORY.md#708-the-least-possible-number-of-observations), [the path energy](FEATHER.md) |
+| When does the first guess get in the way? | [Second opinion](evidence/RESCUE.md), [plan](RESCUE.md), [changing beliefs](THEORY.md#699-how-to-turn-off-the-first-locators-influence) |
+| Can learned ranks buy fewer reads? | [One-read results](evidence/SCOUT.md), [plan](SCOUT.md), [3,708 choices](THEORY.md#698-when-additional-features-strengthen-the-fixed-comparison) |
 | Can different words point to the same part of a paragraph? | [Matching the words of a question](evidence/GATHER.md), [training](GATHER.md), [field](GATHER-FIELD.md), [gradient](THEORY.md#696-a-gradient-for-evidence-from-other-words) |
 | Does the benefit of a shorter excerpt survive searching for the answer first? | [One read, 225 fixed alternatives and eight adaptive comparisons](evidence/IRIS.md), [plan](IRIS.md), [accounting](THEORY.md#695-isolating-the-value-of-resolution-at-one-predicted-source) |
 | How much context can we take away from an answer? | [The cost of cutting a paragraph](evidence/MARGIN.md), [plan](MARGIN.md), [solution](THEORY.md#693-calculating-support-for-any-cut-with-two-boundary-fields) |

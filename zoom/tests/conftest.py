@@ -10,6 +10,8 @@ TORCH_AT_IMPORT = frozenset(
         "density",
         "enumeration_model",
         "intent_grade",
+        "junction",
+        "junction_bound",
         "lead",
         "occlusion",
         "occlusion_field",

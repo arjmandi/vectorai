@@ -1,6 +1,6 @@
 # What Vectorai can do today
 
-**16 December 2026 · Research checkpoint**  
+**17 December 2026 · Research checkpoint**  
 [Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
 
 A reader can move from a claim to its supporting passages and then to the original pages without running the original model again. We have demonstrated this on complete books. **We have yet to demonstrate that one AI-generated field replaces the book or that a higher numerical resolution reliably gives a better answer.**
@@ -66,6 +66,18 @@ A reader can move from a claim to its supporting passages and then to the origin
 **Can we predict when the model has seen enough?** At layer 28 of 36, a [forecast from consecutive observations](evidence/VELOCITY.md) agreed with the final model 980 times in 1,006 calibration questions. A fit using just the current state also achieved 980. Both missed more than the 1% target. Selectively accepting only some answers could still save work.
 
 ### When extra evidence changes the answer
+
+**Does solving an equation improve an answer?** In a [paired experiment](evidence/FEATHER.md), learning to solve a field over the words raised answer F1 from 66.22 to 67.13 with the same paragraph already chosen. It did not improve every collection. [Using one new quotation to decide when to read fully](evidence/DIVIDEND.md) brought the mean to 1.042 full reads versus the fixed minimum of 2.270 on the original questions. Against the previous adaptive result, it must issue the added proposals for less than **5.13% of a full read each** to save time at equal overhead.
+
+**Can the question become part of the equation?** [A reader with question and passage words in one equation](evidence/JUNCTION.md) gained 1.08 points over the previous path reader at fixed paragraph. It performed best with one exchange. A model trained for joint equilibrium lost 0.38 points to it. Solving an equation more precisely can tell us when its answer is stable, while the better trained answer can come from an earlier stopping point.
+
+**Can we guarantee the budget?** [A shared queue](evidence/CAPACITY.md) enforces one full call on average, with an extra small proposal per question. A fixed mixture needed 2.22 times as many full calls to meet the four observed targets on 30,000 questions. Changing the mix of articles changes who gets the final calls. Reallocating them each time missed the overall F1 lower limit by 0.064 points. The policy also lost to fixed reading on adversarial questions. A quality guarantee remains open.
+
+**Can we get below one full read?** [The revised opening and final choice](evidence/ACCORD.md) took 0.938 full reads per question, beating even the upper work check. It won by 1.49 F1 points over fixed mixtures at equal work on the original questions. Two quality checks against full reading failed. On the 480 difficult questions it had the correct passage in hand 326 times but kept it just 258 times. A different final vote at identical work kept it 295 times while lowering overall accuracy.
+
+**Can a view keep the central account too?** [Protecting half the earlier specialist’s words](evidence/EMPHASIS.md) kept ordered overlap within 0.09 points of that specialist. Identification rose by 2.49 points. We had asked for four. Fifty of 467 chapters became harder to identify at 256 words than at 64 even when every earlier excerpt remained visible.
+
+**Can we make a short view distinctive?** Across [467 chapters](evidence/PORTRAIT.md) the main writer scored 47.29% on matching outside descriptions, 0.70 points above the best earlier rule with a wide interval. Allowing repeated clues partial credit scored **51.55%**. The earlier specialist still scored higher at 256 words and on ordered word overlap. A view can be useful for recognizing a chapter while leaving out much of its story.
 
 **Can we trust an answer to improve as we zoom?** [All 16 views](output/Vectorai-Passages.html) on 464 questions showed that adding a marked source sometimes lowered F1 on **408** of them. At a 60% token budget, deciding from a [learned gradient](evidence/CUBE.md) scored 26.84, direct prediction scored 28.30 and the unrestricted full view scored 30.16. A finer numerical grid cannot repair a predicted change with the wrong sign.
 

@@ -595,7 +595,7 @@ python -m experiments.accounts_review compare
 
 ### I · Finding the evidence for a question about a novel
 
-This study uses only the question at inference with a known book, never the number of supporting passages. The same 44 title groups appear in the [pool study](NOVELHOP.md) and the [whole-book study](VOLUME_TEST.md). Finish the chapter term model in A first, or keep the supplied `output/chapter_terms.cbm`. Reuse the pinned encoders from C. Start this panel with an empty `tmp/hop` if changing the edition or the digest of any model. Some commands skip the encoder if its output exists.
+This study uses only the question at inference with a known book, never the number of supporting passages. The same 44 title groups appear in the [pool study](NOVELHOP.md) and the [whole-book study](VOLUME_TEST.md). Use section A to train the chapter term model and retain `output/chapter_terms.cbm` with its corresponding scales in `output/chapter_terms.npy`. Reuse the pinned encoders from C. Start this panel with an empty `tmp/hop` if changing the edition or the digest of any model. Some commands skip the encoder if its output exists.
 
 ```sh
 python -m experiments.fetch bge colbert ettin ettin400
@@ -5638,6 +5638,281 @@ python -um experiments.gather_grade verify
 ```
 
 For the uncalibrated locator order and hard-group definition use prior plus twice the opening signal. The separate vote for the original free quotation also uses the 0.15 peak term. The estimate of when to keep that free quotation is trained conditional on the latter address being the source. Its evaluation is separate from the source-choice measurement. For the article comparisons the seed is 98521. Wordpiece states and document codes stay local. The projection file contains only six small learned arrays.
+
+## HR. Compare stronger ranking at fixed and adaptive depths
+
+[Design](SCOUT.md) · [Results](evidence/SCOUT.md) · [Nested comparisons](THEORY.md#698-when-additional-features-strengthen-the-fixed-comparison)
+
+```sh
+python -m pytest -q tests/test_scout*.py tests/test_overtake*.py tests/test_yardstick*.py
+shasum -c SCOUT-*.sha256
+python -um experiments.scout_grade verify
+```
+
+The public check reconstructs all 14,900 rows of the eight comparison tables using the earlier fixed totals, new fixed totals and anonymous adaptive article sums. It requires the public files for TILT, OVERTAKE and YARDSTICK. A fresh acquisition additionally requires the original eight-answer receipts, CPU encoder, the learned models and word features from §HQ, and the token banks in [the preparation plan](SCOUT-PREP.md). The four stages run in order.
+
+```sh
+python -um experiments.scout_prepare
+python -um experiments.scout_select
+python -um experiments.scout_service
+python -um experiments.scout_grade
+```
+
+Use the published seals as historical receipts. Time fields vary on regeneration. In a separate reproduction checkout update the run-specific input, selection and service seals for the new outputs after checking their structure and deterministic values. The test for changed prices and controls uses the distributed settings. All new fixed prefixes are checked against direct maxima. Only the final command opens the new grade files for this comparison.
+
+## HS. Remove the initial locator from a second estimate
+
+[Fit](RESCUE-FIT.md) · [Plan](RESCUE.md) · [Results](evidence/RESCUE.md) · [Derivation](THEORY.md#699-how-to-turn-off-the-first-locators-influence)
+
+```sh
+python -m pytest -q tests/test_rescue*.py tests/test_scout*.py tests/test_gather*.py
+shasum -c RESCUE-*.sha256
+python -um experiments.rescue_grade verify
+```
+
+The replay uses the public SCOUT comparison and its predecessors, sums and receipts. Check the 30,322 derived rows against the released records. The following sequence also needs the full inputs for §HR, including the private word and response banks. Keep new training metadata, elapsed times and action hashes separate and reseal each new output set after checking it before the next stage.
+
+```sh
+python -um experiments.rescue_fit
+python -um experiments.rescue_select
+python -um experiments.rescue_service
+python -um experiments.rescue_grade
+```
+
+Four classifiers are trained on the original fitting sample. The selection step checks all 144 design outcomes against a sequential reader. Fixed acquisition and charged reading use recorded answers. The all-reply comparison of the probability estimates takes place in grading. Each record in the public stage totals refers to a group of questions.
+
+## HT. Check field precision and the minimum number of observations
+
+[Original question](STRIDE.md) · [Test settings](STRIDE-TEST.md) · [Minimax check](STRIDE-OPTIMAL.md) · [Faster arithmetic](STRIDE-BLOCKS.md) · [Evidence](evidence/STRIDE.md)
+
+Use the ordinary numerical environment and a C++17 compiler with an unsigned 128-bit integer type. The build [disables multiply-add contraction](src/native.py). Keep nearest rounding, subnormals and standard floating-point behavior. The full experiment needs no language model, network connection or corpus. Keep all result changes in a fresh copy for replication. The manageable public replay uses the small direct cases, all recorded probe sequences of the whole traversals, the minimum window sizes and the timing identities.
+
+```sh
+shasum -c STRIDE-*.sha256
+python -m pytest -q tests/test_strand.py tests/test_strata*.py tests/test_stride*.py
+python -um experiments.stride_verify
+```
+
+This does not rerun 68.7 billion residuals. The following independent experiment explicitly visits all the positions, including that largest path. Use one numerical CPU thread. Progress appears at the start and end of each path, with a long interval for the last one. Per-size checkpoints go to `tmp/stride`. Larger implicit domains are used only by the local experiment.
+
+```sh
+python -um experiments.stride_full
+python -um experiments.stride_local
+python -um experiments.stride_optimal
+python -um experiments.stride_blocks
+```
+
+The last two commands check the preceding numerical records by digest before comparing methods. The final script runs all six permutations of the three implementations. Compare answers, counts and coverage. Timing, pressure on shared hardware and the resulting hashes of files containing times can differ. The exact proofs cover the represented inputs under the specified arithmetic. A system with stored word features must pay its own acquisition and memory costs.
+
+## HU. Compare three views of each chapter
+
+[Design](PORTRAIT.md) · [Overlap model](THEORY.md#711-distinguishing-two-chapters-by-exposed-terms) · [Reading process](THEORY.md#712-how-semantic-exposure-changes-a-field) · [Findings](evidence/PORTRAIT.md)
+
+Reuse the previously frozen BookSum assignments and the earlier automatic chapter-matching protocol. No books, synopses or evaluation model are needed for the numerical comparisons.
+
+```sh
+python -m pytest -q tests/test_portrait*.py
+python -um experiments.portrait_report verify
+```
+
+For the full local run, use the book steps above including `python -m experiments.address_data train` to generate the private inputs `output/chapter_terms.cbm` and `output/chapter_terms.npy` on the training volumes. Rebuild the previous chapter evaluation if needed. The public writer manifest records the hashes of these local prerequisites. For a fresh fit with different hashes check what changed before regenerating local manifests. Keep the public originals for comparison.
+
+Use the CPU environment with CatBoost, PyTorch, Transformers and the frozen MiniLM model. Start in an independent copy without the earlier `output/portrait-positions.npz`. The writer refuses to replace an archive. It completes both sets without reading their descriptions. Preserve the staged summaries before proceeding.
+
+```sh
+python -um experiments.portrait_write
+shasum -a256 output/portrait-positions.npz results/portrait_cost.csv results/portrait_views.csv >PORTRAIT-POSITIONS.sha256
+python -um experiments.portrait_judge
+shasum -a256 results/portrait_chapters.csv.gz results/portrait_judge.csv >PORTRAIT-GRADES.sha256
+python -um experiments.portrait_report
+```
+
+The result archive has one set of bit masks per book for every rule and width. Its units are identified by their ordinal in the exact source edition. A separate copy of the source and its unit boundaries is required to recover text. Compare matches, words, coverage, grouping, paired differences and the full-source control. Times can change without altering a selection.
+
+### HV · Protecting part of the earlier account
+
+The [retention test](EMPHASIS.md) compares 21 nested writers at three widths. The public audit requires the earlier PORTRAIT report tables, the two position archives, and the EMPHASIS public code and numeric tables. It does not import fitted estimators or text. The cost and retention totals use the literal word occurrences in the two matching source editions.
+
+```sh
+python -m pytest -q tests/test_emphasis*.py
+python -um experiments.emphasis_report verify
+```
+
+For new predictions, complete A and HU first including the validation **and** test displays from `story_extension`. Check the original chapter alignments and budget configurations. Work in a separate copy with no existing EMPHASIS output archive, contracts or chapter grades. The writer compares every specialist excerpt with its earlier display and compares five other methods with the earlier position archive. It requires the chapter predictors and the private inputs named in `EMPHASIS-LOCAL.sha256`. A separately trained model may have a different file identity. Preserve the original receipts and record the new inputs in the copy before rerunning all dependent stages.
+
+```sh
+python -um experiments.emphasis_write
+shasum -a256 output/emphasis-positions.npz results/emphasis_contract.csv.gz results/emphasis_{cost,times}.csv >EMPHASIS-MASKS.sha256
+python -um experiments.emphasis_judge
+shasum -a256 results/emphasis_chapters.csv.gz results/emphasis_judge.csv >EMPHASIS-GRADES.sha256
+python -um experiments.emphasis_report
+```
+
+The second stage requires the independent MiniLM model. The lexical control counts each unique query stem once and uses $\log((N+1)/(df+0.5))$ on just the displayed text. The chapter file contains numerical scores. The matching contract file records integers for the two different length measures and the future budget checks. The public replay checks the numerical implications of retention. Verifying the addresses against the words requires the source editions.
+
+## HW. Solve a learned equation for answer words
+
+[Plan](FEATHER.md) · [Paired fit](FEATHER-FIT.md) · [Scoring](FEATHER-QUOTE.md) · [Findings](evidence/FEATHER.md)
+
+The public comparison uses article totals for the two solvers and their controls. Use the numerical CPU environment from the retrieval experiments, a C++17 compiler and PyTorch. The native solver is built on demand. No model download is needed for the score replay.
+
+```sh
+python -m pytest -q tests/test_feather*.py
+python -um experiments.feather_grade verify
+```
+
+For the complete experiment first reproduce C, D, HQ and HR, including the original six additional controls and their stored projections. The local base weights are `output/aperture-main.safetensors`. The six projection weights come from the earlier q and d comparisons with flow, local and once variants. Private identifiers, passage arrays and user-supplied editions remain local. Begin with a fresh copy. Keep the public weights and receipts for comparison. Regenerate local input digests if a different fit changes them and record the divergence.
+
+Set one CPU thread as in HQ. Train the two operators separately in the listed order. Every training batch size, seed and optimizer step follows the same schedule. The quote stage needs the earlier article splits and saved pairs from the open-collection experiments, including the first three 10,000-request panels. It rebuilds their nine-layer projections before selecting quotations. Allow working space for seven local forecast archives in `tmp/feather`. The last two stages compare each receipt with its earlier predictions before scoring.
+
+```sh
+python -um experiments.feather_train equilibrium
+python -um experiments.feather_train step
+shasum -a256 results/feather_{equilibrium,step}.csv output/feather-{equilibrium,step}.safetensors >FEATHER-FIT.sha256
+python -um experiments.feather_quotes
+shasum -a256 results/feather_{openings,compute}.csv >FEATHER-QUOTE.sha256
+python -um experiments.feather_grade
+shasum -a256 results/feather_{answers,differences}.csv results/feather_articles.csv.gz >FEATHER-RESULTS.sha256
+python -um experiments.feather_grade verify
+```
+
+Compare numerical checks, fitted parameter counts, source positions and paired differences. Independent training can yield different weights, times and final spans. The panel names `test` and `adv` designate SQuAD development and AdversarialQA.
+
+## HX. Pay for at most one new proposal before buying
+
+[Fit design](DIVIDEND-FIT.md) · [Evaluation design](DIVIDEND.md) · [Findings](evidence/DIVIDEND.md)
+
+For a public replay keep the older fixed-study tables, settings, article totals and certificates through HS. The replay verifies all panel comparisons and the exact fixed-work minima without the source text or per-query model outputs.
+
+```sh
+python -m pytest -q tests/test_dividend*.py
+python -um experiments.dividend_report verify
+```
+
+For the original experiment complete HR, HS and HW including the private quotation archives, training histories, word-match arrays and paid responses. Preserve the assessment action archives before opening the assessment answer keys. Run in an independent copy. Use the CatBoost environment with one CPU thread. Changing upstream fits can change the input digests and requires corresponding new receipts throughout. The design and assessment sets have separate roles.
+
+```sh
+python -um experiments.dividend_fit
+shasum -a256 results/dividend_fit.csv >DIVIDEND-FIT.sha256
+python -um experiments.dividend_select
+shasum -a256 output/dividend-settings.json results/dividend_{selection,sweep,calibration,design}.csv >DIVIDEND-SELECT.sha256
+python -um experiments.dividend_service
+shasum -a256 results/dividend_{actions,service}.csv >DIVIDEND-SERVICE.sha256
+python -um experiments.dividend_grade
+shasum -a256 results/dividend_{counts,exact}.csv results/dividend_articles.csv.gz >DIVIDEND-GRADES.sha256
+python -um experiments.dividend_report
+shasum -a256 output/dividend-fixed.json results/dividend_{summary,limits,shares,depths,envelope,intervals,paired,decision}.csv >DIVIDEND-REPORT.sha256
+python -um experiments.dividend_report verify
+```
+
+The local service experiment reissues decisions against stored replies. Stored elapsed times include replaying many policies and omit the time for the original models to produce their inputs. Repeating this stage cannot measure live speed.
+
+## HY. Ask whether to skip the new quotation
+
+[Design](PLEDGE.md) · [Proof of the limit](THEORY.md#725-exact-lower-work-for-policies-that-may-skip-a-proposal) · [Results](evidence/PLEDGE.md)
+
+Use the CatBoost environment. For the report, keep all public article totals, comparison tables and proofs up to HX. Numeric checks of the earlier paid traces use the public receipts. Full verification at the individual question level requires the earlier private response archives.
+
+```sh
+python -m pytest -q tests/test_pledge*.py
+python -um experiments.pledge_report verify
+```
+
+For the complete experiment, finish HX first. Reuse its exact settings and prepare an independent working copy without earlier model or service files in `tmp/pledge`. The forecast training uses only observed inputs and the preceding model's predicted scores. The service records prices and acquisition logs. The next step checks every saved choice before using the assessment grades.
+
+```sh
+python -um experiments.pledge_fit
+shasum -a256 results/pledge_fit.csv >PLEDGE-FIT.sha256
+python -um experiments.pledge_service
+shasum -a256 results/pledge_{service,actions,calibration,bounds}.csv >PLEDGE-SERVICE.sha256
+python -um experiments.pledge_grade
+shasum -a256 results/pledge_{counts,design}.csv results/pledge_articles.csv.gz >PLEDGE-GRADES.sha256
+python -um experiments.pledge_report
+shasum -a256 results/pledge_{summary,envelope,intervals,paired,decision,costs,effects}.csv >PLEDGE-REPORT.sha256
+python -um experiments.pledge_report verify
+```
+
+Check the price units carefully. An entry such as `surplus_50` uses a threshold of 50 thousandths of the opening price. The proposal cost column in the evaluation is a separate assumption. The matched-count alternatives may see a whole batch of predictions before routing. The other rules require no future questions.
+
+## HZ. Connect question and passage in one equation
+
+[Design](JUNCTION.md) · [Numerical test](JUNCTION-READ.md) · [Evidence](evidence/JUNCTION.md)
+
+Use the same CPU environment with Torch, safetensors, pybind11 and the compiler used for the previous path model. Run from `zoom`. These checks do not require individual assessment material.
+
+```sh
+python -m pytest -q tests/test_junction*.py
+python -um experiments.junction_grade verify
+python -um experiments.junction_audit verify
+python -um experiments.junction_compare verify
+```
+
+For the full paired run finish FEATHER, GATHER and the SCOUT inputs. Use the same one-thread settings, earlier warm start, word arrays, local model caches, native solver and training order. Begin with no target predictions in `tmp/junction` or existing generated model destinations in the new working copy. Grade only after both fits and the entire set of responses are fixed.
+
+```sh
+python -um experiments.junction_train coupled
+python -um experiments.junction_train exchange
+shasum -a256 results/junction_{coupled,exchange}.csv output/junction-{coupled,exchange}.safetensors >JUNCTION-FIT.sha256
+python -um experiments.junction_read
+shasum -a256 results/junction_{compute,preparation,bounds,batches,first}.csv >JUNCTION-READ.sha256
+python -um experiments.junction_grade
+shasum -a256 results/junction_{answers,differences}.csv results/junction_articles.csv.gz >JUNCTION-GRADES.sha256
+python -um experiments.junction_audit
+shasum -a256 results/junction_{numerical,stopping,levels}.csv >JUNCTION-BOUNDS.sha256
+python -um experiments.junction_compare
+shasum -a256 results/junction_contrasts.csv >JUNCTION-COMPARE.sha256
+```
+
+The final comparison adds the one-exchange reader against the original path after inspecting the primary paired comparison. The uncertainty calculation resamples articles, keeping the model weights fixed. Both end-to-end fits would need repetition to measure sensitivity to training seed.
+
+## IA. Separate opening, search and answer choice
+
+[Design](ACCORD.md) · [Results and diagnosis](evidence/ACCORD.md) · [Proof](THEORY.md#729-what-can-change-when-the-final-vote-is-separate)
+
+Use the CatBoost environment. Public verification needs the comparison files through HY and the new receipts, compressed article totals and certificates. The fixed archive has two shared columns followed by 448 alternatives. It retains each word score at its original binary precision.
+
+```sh
+python -m pytest -q tests/test_accord*.py
+python -um experiments.accord_report verify
+python -um experiments.accord_paths verify
+```
+
+For the full private run complete HX and HY and start in a working copy with no previous `tmp/accord` decisions. Save the action receipt before opening grades. The path diagnosis was added after the primary comparison. It cannot change any purchase.
+
+```sh
+python -um experiments.accord_service
+shasum -a256 results/accord_{actions,service}.csv >ACCORD-SERVICE.sha256
+python -um experiments.accord_grade
+shasum -a256 results/accord_{counts.csv,articles.csv.gz} output/accord-totals.npz >ACCORD-GRADES.sha256
+python -um experiments.accord_report
+shasum -a256 results/accord_{summary,limits,shares,depths,envelope,costs,intervals,paired,decision}.csv output/accord-fixed.json >ACCORD-REPORT.sha256
+python -um experiments.accord_paths
+shasum -a256 results/accord_{paths,changes,stages,moves}.csv >ACCORD-PATHS.sha256
+```
+
+## IB. Allocate a hard limit on full reads
+
+[Design](CAPACITY.md) · [Results and sample size effects](evidence/CAPACITY.md) · [Proof and resampling](THEORY.md#731-a-single-price-that-enforces-a-queue-budget)
+
+Use the CatBoost environment and a C++17 compiler. The public verification uses the preceding fixed comparison archives, aggregate article data, signed corrections for reallocating the queue on each draw and the new exact certificates. The 27 tests include full expansion of repeated articles on small synthetic queues.
+
+```sh
+python -m pytest -q tests/test_capacity*.py
+python -um experiments.capacity_report verify
+```
+
+For the private run complete IA and start without existing decisions under `tmp/capacity`. Seal the receipts before auditing against the full counterfactual paths. Seal the audit before grading. Reallocation is separate for each original panel even when computing a pooled result. Regenerating the signed corrections needs the full paths.
+
+```sh
+python -um experiments.capacity_service
+shasum -a256 results/capacity_{actions,rounds,batches,service,fixed}.csv >CAPACITY-SERVICE.sha256
+python -um experiments.capacity_validate
+shasum -a256 results/capacity_audit.csv >CAPACITY-AUDIT.sha256
+python -um experiments.capacity_grade
+shasum -a256 results/capacity_{counts.csv,paths.csv,articles.csv.gz} output/capacity-{totals,shifts}.npz >CAPACITY-GRADES.sha256
+python -um experiments.capacity_report
+shasum -a256 results/capacity_{summary,limits,shares,depths,intervals,decision,paired,envelope,frozen,stages}.csv output/capacity-fixed.json >CAPACITY-REPORT.sha256
+```
 
 ## What counts as a replication?
 
