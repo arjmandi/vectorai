@@ -5914,6 +5914,240 @@ python -um experiments.capacity_report
 shasum -a256 results/capacity_{summary,limits,shares,depths,intervals,decision,paired,envelope,frozen,stages}.csv output/capacity-fixed.json >CAPACITY-REPORT.sha256
 ```
 
+## IC. Replace the first reader and its uncertainty estimate
+
+[Design](CONDUIT.md) · [Study](evidence/CONDUIT.md) · [Proof](THEORY.md#734-using-a-distribution-of-answer-spans-as-an-uncertainty-measurement)
+
+Use IB for the previous fixed menu and queue comparison. The public check needs article totals, collapsed queue adjustments and exact certificates. The 35 tests include exhaustive normalized span probabilities, integrity checks, enforcing the one-address observation limit, explicit replication of queue copies and the two orders of changing reader components.
+
+```sh
+python -m pytest -q tests/test_conduit*.py
+python -um experiments.conduit_report verify
+```
+
+Complete the one-exchange reader in HZ and prepare the earlier queues through IB. The full run uses the PyTorch and CatBoost environment on one CPU thread. Start without earlier responses under `tmp/conduit`. The service uses the known proposal at each requested location. The complete paid paths are opened only after the new decisions are sealed. The two diagnostic substitutions are charged for the second proposal wherever they stop.
+
+```sh
+python -um experiments.conduit_read
+shasum -a256 results/conduit_openings.csv >CONDUIT-READ.sha256
+python -um experiments.conduit_fit
+shasum -a256 results/conduit_fit.csv >CONDUIT-FIT.sha256
+python -um experiments.conduit_service
+shasum -a256 results/conduit_{service,actions,batches,rounds}.csv >CONDUIT-SERVICE.sha256
+python -um experiments.conduit_validate
+shasum -a256 results/conduit_audit.csv >CONDUIT-AUDIT.sha256
+python -um experiments.conduit_grade
+shasum -a256 results/conduit_{counts.csv,paths.csv,calibration.csv,exact.csv,moves.csv,articles.csv.gz} output/conduit-shifts.npz >CONDUIT-GRADES.sha256
+python -um experiments.conduit_report
+shasum -a256 results/conduit_{summary,limits,shares,free,decision,intervals,paired,envelope,effects,transitions,stages}.csv output/conduit-fixed.json >CONDUIT-REPORT.sha256
+```
+
+## ID. Reduce synchronization and check speculative purchases
+
+Read the [concurrency plan](RELEASE.md), [two proofs](THEORY.md#736-what-can-still-be-spent-on-one-question) and [outcome](evidence/RELEASE.md). The public comparison uses only manifests, the original decisions and round totals. It recomputes the counts, budget, correction limits, retained fingerprints and totals. No question text or individual model output is needed.
+
+```sh
+shasum -c RELEASE*.sha256
+python -m experiments.release_replay
+python -m pytest -q tests/test_release.py
+```
+
+For the causal experiment, complete IC and keep the original private caches. In a separate checkout after verifying the released files, run the design panel, the five comparison queues and the report. The resulting CSVs include measured seconds and will have different hashes. Use a fresh manifest for replay after any regeneration. The recorded full-output checks and ordered masks use the exact same fixed-response archive, which is essential to the statement proved here.
+
+```sh
+python -m experiments.release_service pilot
+python -m experiments.release_service
+shasum -a 256 results/release_{bounds,waves,schedule,repair}.csv > RELEASE-RESULTS.sha256
+python -m experiments.release_replay export
+```
+
+## IE. Compute proposal statistics from moving sums
+
+[Plan](FAST-QUOTE.md) · [Measurements](evidence/FAST-QUOTE.md) · [Derivation](THEORY.md#738-uncertainty-around-the-best-span-without-the-full-table)
+
+The tests use synthetic paths, changing window lengths, ties and independent dense solves. The one-exchange factorization test requires MLX. The compiled statistics use the same local build mechanism as the path solver.
+
+```sh
+shasum -c FAST-QUOTE*.sha256
+python -m pytest -q tests/test_quote_stats.py tests/test_fast_quote.py
+```
+
+To regenerate the timing data, retain the models and private design inputs through IC. Use one numerical thread for the host comparison. As in earlier timing tests, verify the released hashes before writing new times in a separate checkout. The first command checks the regenerated scores and stores the corresponding input rows and logits under `tmp/fast_quote`. Renew the local timing receipt before the network comparison.
+
+```sh
+python -m experiments.fast_quote_data
+shasum -a 256 results/fast_quote_{source,time,statistics}.csv > FAST-QUOTE-STATS.sha256
+python -m experiments.fast_quote_device cpu
+```
+
+## IF. Time a complete allocation and its strongest competitors
+
+[Plan](QUEUE-LIVE.md) · [Component limits](THEORY.md#740-a-necessary-improvement-for-an-end-to-end-target) · [Nine decision checks](results/queue_live_parity.csv)
+
+Verify the available releases first. The unit tests generate independent inputs. The interface rehearsal runs with three freshly built indexes on the host. It requires the private models and earlier observations through IC, plus the 432-question design decisions in the [transfer study](SQUADSHIFTS.md). It checks all fourteen deliveries and their bills without treating its times as results. The older service in `experiments.queue_live` is separate. Its result files remain unchanged.
+
+```sh
+shasum -c QUEUE-LIVE*.sha256
+python -m pytest -q tests/test_queue_budget.py tests/test_queue_receipts.py
+python -m experiments.queue_live_parity
+python -m experiments.queue_live_run cpu
+python -m experiments.queue_live_grade cpu
+```
+
+## IG. Score insertions and distinguish chapters
+
+[Study question](DISTINCTION.md) · [Selection before scoring](DISTINCTION-MENU.md) · [Word gains](THEORY.md#742-joining-two-ordered-matches-with-a-short-table) · [Competition](THEORY.md#743-the-cost-of-attracting-another-chapters-reader)
+
+Run the public checks from the study directory. These read numeric scores and position receipts for chapters, including the comparison to the earlier EMPHASIS grades. They require neither the books nor fitting a new network.
+
+```sh
+shasum -c DISTINCTION*.sha256 SPLICE*.sha256
+python -m pytest -q tests/test_distinction*.py tests/test_splice.py
+python -m experiments.distinction_report val
+python -m experiments.distinction_report test
+python -m experiments.splice
+```
+
+For new measurements prepare the sources, book splits, fitted teachers and masks through HU and HV first. Check the local model hashes. Keep the published files separately. The writer and judge require unused paths for their respective position archives and compressed grades. Regenerate the local receipts in the same order as the measurements. The three fitted students and example tables stay in `tmp/distinction`. Code compilation, the [comparison of marginal scores](SPLICE.md) and evaluation use the study Python environment with one numerical thread. The MiniLM weights are required only for the judge.
+
+```sh
+python -m experiments.distinction_fit data
+shasum -a 256 results/distinction_{training,chapters_fit,margins}.csv >DISTINCTION-DATA.sha256
+python -m experiments.distinction_fit fit
+shasum -a 256 results/distinction_fit.csv >DISTINCTION-FIT.sha256
+python -m experiments.splice run
+shasum -a 256 results/splice_{cases,times,summary}.csv >SPLICE-RESULTS.sha256
+python -m experiments.splice
+```
+
+Use validation before test. The loop below freezes the entire 19-book choice and the direct comparator before producing any new test display. It uses Bash or Zsh brace expansion. Earlier experiments had already studied these same books.
+
+```sh
+set -e
+for part in val test
+do
+  tag=$(printf '%s' "$part" | tr '[:lower:]' '[:upper:]')
+  p="results/distinction_${part}_"
+  python -m experiments.distinction_write "$part"
+  shasum -a 256 "output/distinction-$part.npz" "$p"{cost,times,potential}.csv "$p"contract.csv.gz >"DISTINCTION-$tag-POSITIONS.sha256"
+  python -m experiments.distinction_judge "$part"
+  shasum -a 256 "$p"grades.csv.gz "$p"judge.csv >"DISTINCTION-$tag-GRADES.sha256"
+  python -m experiments.distinction_report "$part" export
+  if [ "$part" = val ]
+  then
+    shasum -a 256 output/distinction-choice.json >DISTINCTION-CHOICE.sha256
+  fi
+  shasum -a 256 "$p"{books,audit,summary,contrasts,goals,changes}.csv >"DISTINCTION-$tag-REPORT.sha256"
+  python -m experiments.distinction_report "$part"
+done
+```
+
+## IH. Predict chapter descriptions and choose an order of budgets
+
+[Question](VOICE.md) · [Fitting](VOICE-FIT.md) · [Choice rule](VOICE-MENU.md) · [Derivative](THEORY.md#745-how-a-change-in-attention-moves-a-chapters-direction) · [Balanced probabilities](THEORY.md#746-which-changes-in-a-books-retrieval-scores-should-cost-nothing)
+
+Inspect available receipts and run the numerical, stopping and reporting tests. The fitting tests require CPU PyTorch. The test collector skips these when that optional dependency is absent. The balance tests compare finite differences, changes of row and column origin, the two log score bounds and the tangent field on the constrained set.
+
+```sh
+shasum -c VOICE*.sha256
+python -m pytest -q tests/test_voice*.py
+```
+
+For new runs complete IG including its independent grades, the frozen teachers, the private editions and both local encoders. Use a separate working copy for new receipts. Retain the same BGE model and tokenizer through both stages. Use one numerical thread. The encoding script can resume its own content-checked partial arrays in `tmp/voice`. The forecast network and all vectors stay local. The displayed positions can be checked against the exact source addresses from IG.
+
+```sh
+python -m experiments.voice_encode pilot
+python -m experiments.voice_encode run
+shasum -a 256 results/voice_{weights,encoding}.csv >VOICE-ARRAYS.sha256
+python -m experiments.voice_fit pilot
+python -m experiments.voice_write pilot
+python -m experiments.voice_fit run
+shasum -a 256 results/voice_{features,fit,model}.csv >VOICE-FIT.sha256
+```
+
+Write one panel, seal the positions, then open its descriptions. The writer and judge expect unused output paths. Freeze the choices on validation before writing the test panel. For a replay of published grades and the book resampling calculations alone, run the two `voice_report` commands without `export` after both sets of receipts are available. Model weights and the source text are unnecessary for that replay.
+
+```sh
+set -e
+for part in val test
+do
+  tag=$(printf '%s' "$part" | tr '[:lower:]' '[:upper:]')
+  p="results/voice_${part}_"
+  python -m experiments.voice_write "$part"
+  shasum -a 256 "output/voice-$part.npz" "$p"{cost,rounds}.csv "$p"contract.csv.gz >"VOICE-$tag-POSITIONS.sha256"
+  python -m experiments.voice_judge "$part"
+  shasum -a 256 "$p"grades.csv.gz "$p"judge.csv >"VOICE-$tag-GRADES.sha256"
+  python -m experiments.voice_report "$part" export
+  if [ "$part" = val ]
+  then
+    shasum -a 256 output/voice-choice.json >VOICE-CHOICE.sha256
+  fi
+  shasum -a 256 "$p"{books,audit,retention,summary,contrasts,goals,changes,direct}.csv >"VOICE-$tag-REPORT.sha256"
+  python -m experiments.voice_report "$part"
+done
+```
+
+## II. Query a continuous change of attention
+
+[Plan](ORIENT.md) · [Moment equation](THEORY.md#749-what-a-finite-set-of-directions-says-about-a-continuum-of-requests) · [Unseen directions](THEORY.md#750-how-much-can-an-unseen-direction-change-the-winning-chapter) · [Direct comparison](THEORY.md#751-what-can-a-direct-interpolation-guarantee)
+
+```sh
+shasum -c ORIENT*.sha256
+python -m pytest -q tests/test_orient*.py
+```
+
+Use IH for the fixed source units, writer and forecasts. For a rehearsal use `python -m experiments.orient_read pilot` after both fitting and writing pilots in IH. It uses two training volumes only. For each panel build the private memories from its source and forecasts first. Only the next command introduces the queries. The compact binary records are separate from the complete memory used by the verifier. Their published sizes and checksums identify the actual numerical payloads.
+
+```sh
+set -e
+for part in val test
+do
+  tag=$(printf '%s' "$part" | tr '[:lower:]' '[:upper:]')
+  p="results/orient_${part}_"
+  python -m experiments.orient_build "$part"
+  shasum -a 256 "$p"records.csv >"ORIENT-$tag-RECORDS.sha256"
+  python -m experiments.orient_read "$part"
+  shasum -a 256 "$p"{answers,profiles,prefix}.csv.gz "$p"{questions,times}.csv >"ORIENT-$tag-REQUESTS.sha256"
+  python -m experiments.orient_report "$part" export
+  shasum -a 256 "$p"{summary,limits,books,depth,settings,frontier,clock}.csv >"ORIENT-$tag-REPORT.sha256"
+  python -m experiments.orient_report "$part"
+done
+```
+
+The last command per split also runs from the public numeric tables when available. It checks every request setting, charge for each new projection, early exit and fallback count. A new measurement of the actual timing requires the local arrays, C++ extension and the same machine conditions.
+
+## IJ. Certify the chapter throughout an interval
+
+[Question](BEND.md) · [Methods and controls](BEND-TEST.md) · [Enclosure](THEORY.md#755-a-certificate-for-every-setting-of-one-control)
+
+Use the same CPU environment and one numerical thread as IH and II. The [binary record](src/bend.py) contains no identifier for a question. The [native reader](native/bend.cpp) receives the basis and the scalar curves. The independent [checks](src/bend_reader.py) also need the unit vectors of the source. These remain local. Test the procedure on generated data first. The training rehearsal additionally needs the two training books and the fitting rehearsal of IH.
+
+```sh
+shasum -c BEND*.sha256
+python -m pytest -q tests/test_bend*.py
+python -m experiments.bend_read pilot
+```
+
+Complete IH and II first. Each request uses its original description vector and the same setting as II. The direct interpolation controls receive the same held-out requests. In a separate working copy for a fresh numerical run, update the local measurement checksums when timings change.
+
+```sh
+set -e
+for part in val test
+do
+  tag=$(printf '%s' "$part" | tr '[:lower:]' '[:upper:]')
+  p="results/bend_${part}_"
+  python -m experiments.bend_build "$part"
+  shasum -a 256 "$p"records.csv >"BEND-$tag-RECORDS.sha256"
+  python -m experiments.bend_read "$part"
+  shasum -a 256 "$p"{points,paths,leaves,rasters,levels,uniform}.csv.gz "$p"times.csv >"BEND-$tag-REQUESTS.sha256"
+  python -m experiments.bend_report "$part" export
+  shasum -a 256 "$p"{points_summary,limits,books,paths_summary,levels_summary,uniform_summary,raster_summary,settings,clock,prices,repeat}.csv >"BEND-$tag-REPORT.sha256"
+  python -m experiments.bend_report "$part"
+done
+```
+
+The last command per split also checks the released numerical tables alone. The leaves use integer endpoints from 0 to 32,768. Divide by 8,192 to recover the attention setting. Chapters start at one. Winner zero means the interval is unresolved. When looking up a setting at a shared endpoint, prefer the interval to the right except at the upper limit. The verification probes test both adjacent closed intervals.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

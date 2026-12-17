@@ -11640,3 +11640,388 @@ If we duplicate an article, every question in it occurs with the article's multi
 Let $F_i(k)$ be the score after $k$ purchases and $F_i(0)$ the grade of the proposal. Each ordered action contributes $F_i(k)-F_i(k-1)$. These increments telescope exactly in real arithmetic for any selected prefix. Use separate increments for word F1, source hit and both group-restricted scores. Let $w$ be the integer multiplicities, $B(w)$ the budget after replication and $K(w)$ the weighted number of originally selected actions. The weighted original article totals already include the first $K(w)$ replicated events. If $B(w)>K(w)$, add the next $B(w)-K(w)$ increments. Otherwise remove the last $K(w)-B(w)$ increments. A partial set of copies at the cutoff contributes its exact multiplicity. This gives the [short adjustment algorithm](native/capacity.cpp). Verification on synthetic examples compares against full expansion, including ties, missing articles and fractional budgets rounded down.
 
 Compute this correction **separately** for each original queue. For a quantity whose per-action change is bounded by one, the absolute pooled adjustment is bounded by $\sum_s|B_s(w)-K_s(w)|$, where $s$ indexes queues. The absolute value of the sum is insufficient. One queue might add a useful reply and another remove a harmful one. The total cost can be unchanged while both qualities improve. A [regression test](tests/test_capacity_bench.py) enforces this distinction. Public results include the signed net work change and the four aggregate score changes for each draw. Regenerating the changes requires the private paths. Recomputing the intervals from the published changes does not.
+
+## 734. Using a distribution of answer spans as an uncertainty measurement
+
+[The opening distribution](CONDUIT-READ.md) has support on pairs of token positions $(a,b)$ with $0\le a<b\le m$ and $b-a\le 30$. For a positive temperature $T$ assign score $s_{ab}=u_a+v_{b-1}$, the sum of the two predicted endpoint logits. With $s_*=\max s$,
+$$
+Z(T)=\sum_{ab}\exp((s_{ab}-s_*)/T),\qquad \pi_{ab}=\exp((s_{ab}-s_*)/T)/Z(T).
+$$
+The chosen pair has probability $1/Z$, including when several pairs tie. Its mass is nonincreasing with $T$ because every summand of $Z$ is nondecreasing. All legal pairs appear only once. An answer of length one is permitted. Padding cannot be an endpoint. There are $d(m+1)-d(d+1)/2$ scores with $d=\min(30,m)$. There is no need to evaluate the full square.
+
+Set $\beta=1/T$. Entropy in nats is $H=\log Z-\beta E_\pi[s-s_*]$. Differentiation of this finite sum gives $\partial_\beta E_\pi[s]=\mathrm{Var}_\pi(s)$ and $\partial_T H=\mathrm{Var}_\pi(s)/T^3\ge0$. This gives two consistency checks on the features at $T=1,2$. When all valid scores tie, both distributions are uniform. With a single token, entropy is zero.
+
+Let $I$ be the selected interval. The feature $E_\pi[2|I\cap J|/(|I|+|J|)]$ is the expected positional overlap for a random legal $J$. It lies between the probability of choosing $I$ and one minus the probability of disjointness. Two copies of the same words at different positions can have zero positional overlap. The normalized word score used for evaluation need not be zero. Entropy is an observable property of this reader. The unobserved shortfall against human annotations requires an additional statistical model.
+
+## 735. Distinguish an improved quotation from an improved decision to read
+
+Use $V_{ij}$ for the outcome of an entire queue. Index $i\in\{0,1\}$ chooses which proposal to use for pricing. Index $j$ selects which proposal to return after zero full calls. Hold the location fixed. For questions that receive full calls, both prices lead to the same possible path at a given depth and the return choice has no influence. [All four schedules and results](evidence/CONDUIT.md) are therefore identifiable by substitution. For the two crossed choices, count a second proposal on each zero-depth question. A consumer of just one proposal per request cannot implement these hybrids in general.
+
+The two possible orders of changing reader components give the symmetric contributions
+$$
+Q=\tfrac12[(V_{01}-V_{00})+(V_{11}-V_{10})],\quad
+A=\tfrac12[(V_{10}-V_{00})+(V_{11}-V_{01})].
+$$
+Expanding shows that $Q+A=V_{11}-V_{00}$. The change in either effect when applied second is the same interaction $V_{11}-V_{10}-V_{01}+V_{00}$. For the source hit rate $Q=0$ identically since only the returned words inside one paragraph can differ. This is a useful implementation check even on an article resample. For word F1 the sign of either term is unrestricted.
+
+Perform the two reallocations separately on every draw as in §733. Apply these identities before taking an interval. Limits for a sum cannot in general be obtained by adding marginal interval endpoints. The accounting is specific to the interventions in the comparison. A field that also changed the search path or the final vote would require additional substitutions to distinguish those effects.
+
+## 736. What can still be spent on one question?
+
+Consider the [queue](RELEASE.md) and §732. A head is the next purchase a question would make. For this section each continuation uses the unscaled trade bid. The question's realized priorities are capped by the previous price, so the sequence is nonincreasing. The active head, its address and its priority are known. The other addresses remain unobserved.
+
+Write $p_j>0$ for the initial source mass, $w_j>0$ for the priority weight, $m$ for the missing mass and $P$ for the sum of paid masses already observed. The incumbent is the largest paid comparison score, with ties going to the smaller address. For an unseen address $j$, let $c_j$ be the fraction of the frozen positive score sample that beats this incumbent at that address. Use one before any response. As more addresses return, the best score can only rise. At equal score the winning address can only become smaller. Thus each surviving $c_j$ can only fall. This property concerns a finite list of model scores. It does not assume the scores are calibrated probabilities.
+
+Optimistically remove the known head and charge zero change to $P$. At any later step with remaining set $S$, the next true trade bid at $j\in S$ is bounded above by
+$$
+b_j(S)=\frac{a_j}{m+P+\sum_{s\in S}p_s},\qquad a_j=p_jw_j c_j.
+$$
+Indeed, the numerator omits a nonnegative harm term and allows the initial chance of winning. The denominator drops only nonnegative new masses. To bound a negative realized bid, the nonnegativity of the expression already suffices. Apply the same cap by the preceding priority.
+
+**For every prefix length, removing addresses by decreasing $a_j$ gives the maximum attainable minimum of these relaxed bids.** To see this, fix a positive threshold. If any ordered prefix can meet it, the largest remaining numerator can go first. If that address appears later, move it forward, preserving the order of the others. If it does not appear, prepend it and drop the last address. Each displaced choice now faces a subset of its original remaining set. Its denominator cannot increase. Repeat on the shortened sequence. Since this works at every threshold, the running minima of the greedy sequence dominate every possible true capped prefix. This reasoning requires positive base masses and a fixed numerator bound. Sorting by an arbitrary model prediction would not give the result.
+
+The implementation takes cumulative sums in the original address order with removed terms replaced by zero. Addition of fixed, finite nonnegative numbers is monotone under the same rounding operation. The numerator uses the same product order as the live bid and the same tie test on the empirical scores. This avoids dependence on cancellation from subtracting nearly equal totals. The [checks](results/release_bounds.csv) also compare every prefix against the independently reconstructed realized suffix.
+
+Merge the optimistic positions of all remaining chains. Use descending priority, then question index, then within-question depth. Release **only the currently visible heads** among the first $B$ positions for the remaining budget $B$. Each of these heads has its true rank. No competitor can move earlier than its optimistic position relative to that head. All released heads therefore belong to the requested set. Every member allowed by the old length bound is still allowed. Removing the released heads and repeating proves equality at termination. This bound says nothing about whether the resulting words are correct.
+
+## 737. Certifying and correcting a speculative schedule
+
+Let a schedule always take a prefix of visible heads, at most one per question per round, until it has paid for $B$ calls. The target is the first $B$ events of the complete ordered merge. Take the union of the $B$ purchased events and one currently visible head of every unfinished chain. Define $\ell$ as the number of unpurchased events among this union's best $B$. Then:
+
+* $\ell=0$ is necessary and sufficient for exactness. Every unseen suffix follows its head. If some heads occur in the union's first $B$, adding unseen positions can displace paid events but can never restore any already displaced paid event.
+* For an upper bound $u$, repeat the head priority at every remaining depth and count the unpurchased events in this optimistic top $B$. Actual priorities are no larger. Hence $\ell\le D\le u$, where $D$ is the number of purchases missing from the correct set. At most $2D$ chains can change length. A score in $[0,1]$ averaged over $n$ questions can change by at most $\min(1,2u/n)$. This bound may be uninformative for a small subgroup.
+* To correct, buy the heads in the current top $B$, then update the union. Only these chains can require another purchase. The cutoff cannot get worse when new events are inserted, so the set of chains still requiring work can only shrink. On a previously untouched chain the opening was visible during every earlier round. Every purchase outranked that opening, so no such chain requires correction. At most seven more rounds suffice for chains of length eight. If the first $\ell$ chains needing work have depths $d_i$, at most $\sum_i(8-d_i)\le7\ell$ extra calls are charged. The retained prefix on each chain is then derived from the exact final union. Correction may observe replies that are subsequently discarded, so its physical cost can exceed $B+D$.
+
+The geometric policy issues $\lceil 2B'/5\rceil$ heads when $B'$ calls remain. This gives $B'_{\rm next}=\lfloor3B'/5\rfloor$. Any number of rounds strictly greater than $\log(B)/\log(5/3)$ suffices before checking. There is no distribution-free guarantee of exactness at this point. For example, with $B=4$ and four chains, two visible openings are bought immediately. If the first chain contains four events all ahead of every other opening, at least one of the first purchases must be discarded. The post-service certificate detects this. These arguments assume a fixed response for each requested address. A different floating-point batch shape can change a live model's response, so comparing answers across schedules on a device requires a second test.
+
+## 738. Uncertainty around the best span without the full table
+
+For the [proposal](FAST-QUOTE.md) use zero-based start $i$ and inclusive last token $j$. They satisfy $0\le i\le j<L$ and $j-i+1\le W$. The endpoints have separate logits $s_i,e_j$. In real arithmetic the largest pair score starting at $i$ is $s_i+\max_{j\in[i,i+W)}e_j$ with the window truncated at $L$. Keep the best two last-token values, counting ties. The global maximum and runner-up follow by a second merge because a third value at any fixed start has two values that already dominate it. Keep the first winning start and find its first winning end by scanning its window. Even in binary32 addition is monotone. If two unequal last-token scores round to the same pair score, the scan still returns the earlier one.
+
+Partition the line into blocks of $W$. Every such rightward window is a block suffix and possibly a prefix of the next block. Likewise a leftward window is a block prefix and possibly the preceding suffix. Precompute the two maxima of each suffix and prefix in two passes. The same construction sums positive weights without subtracting nearly equal cumulative totals. Use $W\gets\min(W,L)$ for the following cost.
+
+Set $\alpha_i=\exp((s_i-\max s)/T)$ and $\beta_j=\exp((e_j-\max e)/T)$. The interval weights factor **on their allowed support**. The unnormalized distribution of starts and ends is
+$$
+r_i=\alpha_i\sum_{j=i}^{\min(L-1,i+W-1)}\beta_j,\qquad
+c_j=\beta_j\sum_{i=\max(0,j-W+1)}^j\alpha_i.
+$$
+Write $Z=\sum_i r_i=\sum_j c_j$. The marginal weights suffice for both endpoint probabilities, mean absolute endpoint shifts and the mean length $1+(\sum_j j c_j-\sum_i i r_i)/Z$. Entropy is
+$$
+\log Z-\left(\sum_i r_i\log\alpha_i+\sum_j c_j\log\beta_j\right)/Z.
+$$
+For winning span $[a,b)$ the probability of missing it entirely is $(\sum_{j<a}c_j+\sum_{i\ge b}r_i)/Z$. Equal-length probability uses one diagonal $j=i+b-a-1$. The winning mass is $\alpha_a\beta_{b-1}/Z$.
+
+Only intervals meeting the winner can contribute nonzero overlap or either containment statistic. For each width $k$ at most $b-a+k-1$ intervals meet it. Thus the remaining sum needs at most $W(b-a-1)+W(W+1)/2$ visits. All twelve statistics at one temperature, including the distributional F1 in §734, require $O(L+W^2)$ operations and $O(L)$ workspace. Full enumeration needs $O(LW)$ operations. At fixed $W$ both have linear dependence on $L$, so measured constants matter. This derivation does not assume that high probability makes a phrase factually correct. It depends on additive endpoint scores. An arbitrary learned score on each pair would generally destroy the factorization.
+
+The floating-point implementation rounds the original pair comparisons to binary32, uses binary64 for the distribution and returns the features in binary32. Factoring the weight of an already rounded sum is not an algebraic identity. The [test](results/fast_quote_statistics.csv) therefore checks both the feature errors and the actual decision of the trained model.
+
+## 739. Sharing the question table and solving the path in parallel
+
+For the one-exchange reader let $A_{ij}$ be the geometric mean of the attention in the two directions and let $d_{ig}$ be the group-specific passage factor. The learned edge is $H_{igj}=d_{ig} A_{ij}$. No edge needs its own table. For each signal coordinate $k$ in group $g$,
+$$
+\sum_i H_{igj}u_{igk}=[A^\top(d_g\odot u_{gk})]_j,
+\qquad \sum_j H_{igj}s_{jgk}=d_{ig}[As_{gk}]_i.
+$$
+The question degrees use $A^\top d$ and the passage degrees use $d_{ig}\sum_j A_{ij}$. All groups share two dense multiplications with the concatenated signals, one in each direction. This removes a replicated attention tensor and changes the arithmetic order. It does not change the exchange count.
+
+On a passage path let $m_i>0$ denote the mass after the exchange, $l_i,r_i\ge0$ the two incident conductances and $f_i$ the right-hand side. Write $D_i=m_i+l_i+r_i$. The equation is $D_i z_i=f_i+l_i z_{i-1}+r_i z_{i+1}$. On an odd site save $f_i/D_i,l_i/D_i,r_i/D_i$. On each even site, substitution of the two neighboring odd equations gives
+$$
+\begin{aligned}
+m'_i&=m_i+l_i m_{i-1}/D_{i-1}+r_i m_{i+1}/D_{i+1},\\
+l'_i&=l_i l_{i-1}/D_{i-1},\qquad r'_i=r_i r_{i+1}/D_{i+1},\\
+f'_i&=f_i+l_i f_{i-1}/D_{i-1}+r_i f_{i+1}/D_{i+1}.
+\end{aligned}
+$$
+Omit absent terms. Expanding $m'_i+l'_i+r'_i$ recovers the reduced diagonal exactly. Each new mass is positive and each new conductance is nonnegative. The reduced system thus remains a positive path. Reconstruct in reverse using the saved odd equations. Isolated extra sites have no effect on existing solutions, allowing a power-of-two width. Summing the active sites across stages gives linear arithmetic work per channel and logarithmic dependency depth. Inactive device threads may still wait at every barrier.
+
+For a proposed solution $\hat z$, choose the largest absolute component of the error $h=\hat z-z$. At that position $|(Dh-Lh-Rh)_i|\ge m_i|h_i|$ by the triangle inequality. Hence $\|h\|_\infty\le\max_i|\mathrm{residual}_i|/m_i$. Use the actual equations and binary64 diagnostics when comparing floating-point solvers. A small error on the continuous state is compatible with a changed discrete answer when two spans have nearly equal scores.
+
+## 740. A necessary improvement for an end-to-end target
+
+Suppose services have a common workload and a fixed quality test. Let $B$ be the total measured time of the fastest qualifying competitor and $T$ our measured time. For a target speed ratio $g>0$, divide our time into the component $C>0$ to be improved and all remaining work $A=T-C$. Assume those remaining costs and $B$ stay fixed and the two components occur consecutively. If a replacement cuts $C$ by a factor $s>0$, the target is equivalent to
+$$
+ A+C/s\le B/g .
+$$
+If $B/g\le A$, no finite $s$ suffices. Otherwise the least such $s$ is $C/(B/g-A)$. A value below one means this component can become slower with room left. This is a feasibility test for an isolated change. Moving work into collection preparation, batching it with another operation or changing the answer policy requires measuring the resulting $A$ again.
+
+A direct consequence applies to adaptive reading. Write $q$ for the number of questions, $M$ for the total reads, and $c$ for the observed average cost per read including packing. Then $T=A+Mc$ exactly by definition of $c$. If only the count changes and $c$ stays fixed, the largest affordable integer count is $\lfloor(B/g-A)/c\rfloor$ when $c>0$ and $A\le B/g$. An extra forecast taking time $P$ reduces the allowance to $\lfloor(B/g-A-P)/c\rfloor$. On a matched workload, changing from $m$ to $m'$ reads per question at unchanged cost per read is beneficial only when $P<q(m-m')c$. Batch shape, passage length and launch overhead can all change $c$. This is why [the device comparison](QUEUE-LIVE.md) records real waves, padded tokens and time.
+
+Repeated timings use the mean per service within a panel. For any one observed run per panel, the sum is between the sum of panel minima and the sum of panel maxima. Dividing the rival's first sum by the subject's second and conversely bounds all cross-pairings of these runs for a fixed rival. These are sensitivity ranges over the observed repetitions. They make no sampling statement about time on a future machine. The separate article resampling holds the actual delivered decisions fixed and answers a different question about variation in quality.
+
+## 741. Measuring the effect of a whole passage in context
+
+Let $S$ be a set of source units, always displayed in their original order. Let $L(S)$ denote the length of the longest common subsequence of their concatenation and a reference of length $m$. Let $n(S)$ count displayed lexical tokens. For independent inclusion probabilities $p$, the multilinear extension is $G(p)=\mathbb E_p[L(S)]$. Conditioning on unit $i$ gives
+$$
+ \partial_i G(p)=\mathbb E_{S\setminus i}\,[L(S\cup i)-L(S\setminus i)].
+$$
+This remains true on the boundary of the cube. It does not require the other units' contributions to be independent. Sample $S$ and compute every coordinate by replacing its own state with each of the two possibilities. The resulting coordinates can be dependent estimates, but each has the required expectation.
+
+For rates $r_i>0$ the exposure dynamics $\dot p_i=r_i(1-p_i)$ with $p_i(0)=0$ give $p_i(t)=1-e^{-r_i t}$. The expected number of whitespace words $B(t)=\sum_i c_i p_i(t)$ increases strictly up to the total word count for $c_i>0$. Thus for an interior target $B$ the time is unique. The derivative of the expected match count with respect to expected whitespace exposure is
+$$
+\frac{dG}{dB}=\frac{\sum_i r_i(1-p_i)\partial_i G}{\sum_i c_i r_i(1-p_i)} .
+$$
+We [sample separate levels](src/distinction_labels.py) and share the uniform thresholds across levels. At each level the six draws stratify the interval from half to one and a half times the target, clipping above the chapter's length. This estimates a local average of the partial derivatives. It does not enforce a fixed total on each training draw. The writer enforces hard limits when presenting an actual book.
+
+For a fixed context excluding $i$, put $a=L(S\setminus i)$, $d=L(S\cup i)-a$, $b=m+n(S\setminus i)$ and let $w$ be the lexical length of $i$. The exact change in F1 is
+$$
+ 2\left(\frac{a+d}{b+w}-\frac a b\right)
+ =\frac{2}{b+w}\left(d-\frac{a w}{b}\right).
+$$
+Use zero for an undefined score with both lengths zero. Insertion never decreases $L$, yet it decreases F1 precisely when $db<aw$ for positive $b$. The adjusted forecast learns the bracket divided by a smoothed whitespace cost. A mean of scaled differences need not have the sign of a mean of raw differences. We count negative changes using the latter.
+
+## 742. Joining two ordered matches with a short table
+
+For a fixed visibility mask and a proposed insertion site let $A$ be the selected prefix, $U$ the proposed unit, and $B$ the selected suffix. Split the target $Y$ after position $k$. Every ordered match between $AUB$ and $Y$ admits a split between the matches assigned to $AU$ and those assigned to $B$. Conversely a match in the prefix and a match in the corresponding suffix concatenate without conflict. Hence
+$$
+ L(AUB,Y)=\max_{0\le k\le m}\{L(AU,Y_{1:k})+L(B,Y_{k+1:m})\}.
+$$
+Use $A$ instead of $AU$ when deleting the unit. One of the two values is the score of the unchanged display. The other requires a single join.
+
+A prefix row is nondecreasing in $k$ with differences zero or one. The suffix row is nonincreasing with differences zero or minus one. Encode both rows using one bit at each reference position, reversing the suffix word order in storage. Padding bits match nothing. At $k=0$ the sum is the suffix's total. Moving the split one step adds the prefix bit and subtracts the corresponding suffix bit. A table with $256^2$ entries supplies the total change and greatest partial change for every possible pair of eight-bit chunks. If one machine word is zero the sum is monotone across that word and only the endpoints matter. This computes the maximum exactly, including the empty split.
+
+The [implementation](native/ordered_margins.cpp) keeps the prefix bit rows at unit boundaries. In a reverse pass it advances one suffix row after pricing each unit. For a visible unit the alternative uses the stored prefix directly. For a hidden one it advances a copy over the extra words. With $n$ units and $W=\max(1,\lceil m/64\rceil)$ words per row, the prefix allocation is $8(n+1)W$ bytes. The two sets of term masks, lookup table, output and scratch rows cost extra. This is a working-memory comparison for the score calculation, unrelated to how many bits are needed to preserve the original chapter.
+
+## 743. The cost of attracting another chapter's reader
+
+Suppose there are $K$ predicted descriptions with unit vectors $q_i$ and $K$ displays. A display has a weighted count vector $v_j$. Set $N(v)=\sqrt{16+v^\top v}$ and $z_{ij}=16q_i^\top v_j/N(v_j)$. Use $P_{ij}=e^{z_{ij}}/\sum_k e^{z_{ik}}$. The mean log score relative to a uniform guess, expressed in bits, is $\log_2 K+(\sum_i\log P_{ii})/(K\log 2)$. This is a model score on predicted descriptions. It is not a measurement of mutual information with the original text.
+
+For a proposed addition $x$ to column $j$, the path $v_j(t)=v_j+tx$ has
+$$
+ \frac{d}{dt}\frac{v_j(t)}{N(v_j(t))}
+ =\frac{x}{N(v_j(t))}-\frac{v_j(t)\,v_j(t)^\top x}{N(v_j(t))^3}.
+$$
+Alternatively interpolate the resulting *logits* linearly, with increment $h_i=z'_{ij}-z_{ij}$. The normalized probabilities then satisfy
+$$
+ \dot P_{ij}=h_iP_{ij}(1-P_{ij}),\qquad
+ \dot P_{ik}=-h_iP_{ij}P_{ik}\quad (k\ne j).
+$$
+Either interpolation has the same endpoints. For the linear logit path, integrating $\sum_i d\log P_{ii}/dt$ gives the exact log score gain
+$$
+ \Delta=h_j-\sum_i\log(1+P_{ij}(e^{h_i}-1)).
+$$
+The second term charges the effect on every other possible reader as well as the new normalizer of the correct one. A first-order estimate $D=h_j-\sum_iP_{ij}h_i$ always overestimates this gain. Along the logit path the second derivative of the log score is $-\sum_i h_i^2 P_{ij}(1-P_{ij})$, bounded between $-\|h\|^2/4$ and zero. Integrating with the triangular remainder gives $0\le D-\Delta\le\|h\|^2/8$. Thus for a common fixed cost and scale the best derivative is also the best exact move if its lower bound exceeds every other derivative. Recomputing a separate standard deviation for each rule can change that comparison.
+
+The [writer](src/distinction.py) evaluates every finite change directly, then mixes the standardized gain with the ordered-match forecast. Individual log score changes can be negative. Their sum must still reproduce the log score of the final views minus its initial value. The equality checks the implementation. It gives no guarantee that the surrogate forecasts what people wrote or that greedy insertion is globally optimal.
+
+## 744. When does it pay to keep both sides of an ordered reading?
+
+Use the problem and single-unit comparison from [§742](#742-joining-two-ordered-matches-with-a-short-table). For a reference of length $m$, let $W=\max(1,\lceil m/64\rceil)$. Among the source words let $L$ be the number of occurrences whose token appears anywhere in the reference. For each of $n$ units write $\ell_i$ for its share of $L$, and $b_i$ for its visibility. Denote the number of relevant visible words by $D=\sum_i b_i\ell_i$.
+
+[Allison and Dix](https://www.cantab.net/users/mmlist/ll/Publications/1986IPL/) give a bit-parallel recurrence for advancing one row. We use the same recurrence for a reversed suffix, padding the reference on the appropriate end. In the [two-sided method](native/ordered_margins.cpp) each included word advances a prefix and a suffix, and each excluded word advances one temporary prefix. Irrelevant words are skipped by the update. That gives $L+D$ row advances and $n$ joins per visibility mask. The joins, row copies and counts are each $O(W)$. For $s$ original source words this costs $O(s+(n+L+D)W)$ per mask after encoding. Two sets of masks for $u$ distinct reference terms take $16uW$ payload bytes. The two-byte join entries occupy 131,072 bytes on this build. At short lengths these fixed expenses can outweigh savings in a prefix table.
+
+The [one-direction method](native/ordered_alternatives.cpp) maintains the unchanged prefix. At site $i$ it computes the new row after the extra unit. If this row equals the previous one, no common continuation can change the equality. Otherwise it advances just the alternative row over the remaining visible words. Let $a_i$ indicate a changed row. The total number of advances is
+$$
+ L+D+\sum_{i=1}^{n} a_i\sum_{j>i} b_j\ell_j .
+$$
+Here $D$ includes a first pass to obtain the score of the unchanged view. There is no prefix table. On an empty view the double sum vanishes. It can also be small when very few words match. On a long, highly visible description it can grow quadratically. For instance, take $n$ identical one-word units and a reference with $n$ copies of this word. All $a_i=b_i=1$ and the extra work is $n(n-1)/2$ advances. Neither method uniformly dominates in memory or time.
+
+These counts concern updates of the match scores. The [timing comparison](SPLICE.md) includes allocations, Python calls into the compiled functions and a separate measurement with vocabulary conversion. All advances and joins use integer operations. Agreement of the arrays does not establish that the human account is a sufficient description of the source.
+
+## 745. How a change in attention moves a chapter's direction
+
+Take a source chapter with fixed unit vectors $u_i$ and positive costs $c_i$. A small network predicts a bounded log change $\ell_i\in[-3,3]$ from source features. Over the interval $0\le t\le 1$ set
+$$
+p_i(t)=\frac{c_i e^{t\ell_i}}{\sum_j c_j e^{t\ell_j}}, \qquad
+v(t)=\sum_i p_i(t)u_i,\qquad q(t)=v(t)/\|v(t)\|.
+$$
+At zero the writer gives each word the same weight. At one it uses the learned rule. For $\bar\ell=\sum_i p_i\ell_i$ the field is
+$$
+\dot p_i=p_i(\ell_i-\bar\ell),\qquad
+\dot q=\frac{(I-qq^\top)\sum_i p_i(\ell_i-\bar\ell)u_i}{\|v\|}.
+$$
+Differentiate the normalization in each equation. The first field sums to zero and the second is orthogonal to $q$. Both apply when $v$ is nonzero. A positive lower bound $\gamma$ on the dot products of all units with a common unit vector implies $\|v\|\ge\gamma$ for the entire path. This condition is sufficient. It can fail for arbitrary collections of vectors.
+
+Writing $\pi_i=p_i(0)$ and $Z(t)=\sum_i \pi_i e^{t\ell_i}$, the divergence of $p(t)$ from its initial distribution is $t\bar\ell-\log Z(t)$. Its derivative is $t\operatorname{Var}_{p(t)}(\ell)$. Thus it is nondecreasing. Individual angular scores need not be monotone. For instance, take two orthogonal unit vectors with equal costs and unequal logits. For a reader direction equal to $q(1/2)$ the cosine is strictly best halfway. Exact integration to $t=1$ maximizes no general recognition criterion.
+
+For fitting the [writer](src/voice_fit.py), let $z_r$ be the vector of a human account assigned to chapter $a(r)$. Use weight $w_r=1/(K n_{a(r)})$ in a book with $K$ chapters and $n_j$ accounts for chapter $j$. For $P_{rj}$ the softmax across chapters of $48 z_r^\top q_j$, the training loss is
+$$
+\sum_r w_r[-\log P_{r,a(r)}+2(1-z_r^\top q_{a(r)})]
++\frac{0.03}{K}\sum_j \operatorname{KL}(p^j(1)\,\|\,\pi^j).
+$$
+A chapter's direction has gradient
+$$
+g_j=\sum_r w_r[48(P_{rj}-\mathbf1_{a(r)=j})-2\mathbf1_{a(r)=j}]z_r .
+$$
+For a unit of that chapter the corresponding derivative with respect to the log change at time one is
+$$
+p_i\left[\frac{u_i^\top (I-q_jq_j^\top)g_j}{\|v_j\|}
++\frac{0.03}{K}(\ell_i-\bar\ell_j)\right].
+$$
+The gradient through each normalized attention average subtracts its mean. Projection removes the component parallel to $v_j$. Differentiating the divergence contributes the second term. These formulas supply an independent check on the gradients used to train the writer. Deployment only needs the direction or the resulting source positions. It does not require the human account that supplied a label during training.
+
+## 746. Which changes in a book's retrieval scores should cost nothing?
+
+A reference from each chapter should find its own display. Suppose the $K$ predicted reference types have equal weight and each chapter is the correct destination for one type. If every possible reference likes a new display equally, the writer has learned nothing about which chapter to show. Ordinary row-wise softmax still rewards or penalizes this universal change in popularity. We can choose a writing score that removes it. The external test continues to score independent descriptions, with no balancing or access to the other questions.
+
+Write $\mathcal B$ for the square nonnegative matrices with each row sum and each column sum one. For a finite score matrix $Z$ define
+$$
+ A(Z)=\max_{P\in\mathcal B}\left\{\langle P,Z\rangle-\sum_{ij}P_{ij}\log P_{ij}\right\},
+ \qquad F(Z)=\operatorname{tr}Z-A(Z).
+$$
+Use $0\log 0=0$. This is an application of [entropy-regularized transport](https://arxiv.org/abs/1306.0895) and the negative of a [Fenchel–Young loss](https://www.jmlr.org/papers/v21/19-021.html) at the identity assignment. It is not the marginal probability law of a random permutation. We use row and column totals of one, so total mass is $K$.
+
+An optimum exists by compactness, is unique by strict concavity and has no zeros. If a zero were present, mixing in an amount $\epsilon$ of the uniform matrix would improve its entropy by a positive term of order $\epsilon\log(1/\epsilon)$ while the other effects are $O(\epsilon)$. Enforcing the row constraints with a vector $u$ and normalizing each column explicitly gives
+$$
+ D_Z(u)=\sum_j \log \sum_i e^{Z_{ij}+u_i}-\sum_i u_i,\qquad
+ P_{ij}(u)=\frac{e^{Z_{ij}+u_i}}{\sum_r e^{Z_{rj}+u_r}} .
+$$
+For any $R\in\mathcal B$, **the dual value minus the objective at $R$ is exactly** $\sum_{ij}R_{ij}\log(R_{ij}/P_{ij}(u))$. This follows by expanding the logarithm and using both marginals of $R$. At the positive optimum the Lagrange equations give this form of $P$ for some $u^\star$. Consequently $A=\min D$ and $F=\sum_j\log P_{jj}(u^\star)$. The row multipliers are unique up to a common constant. The gradient of $D$ is the row mass error $r=P(u)\mathbf1-\mathbf1$. Its Hessian is $\operatorname{diag}(P(u)\mathbf1)-P(u)P(u)^\top$. Each column contributes a categorical variance, strictly positive on any nonconstant direction. We use zero-mean multipliers to remove the null space.
+
+Adding an arbitrary row bias and an arbitrary column bias leaves $F$ and $P^\star$ unchanged. Indeed all feasible matrices, including the identity, gain the same amount. Under independent row softmax a column bias usually changes the choice. This modeling decision is plausible for equally weighted presumed destinations. It can be wrong when some topics genuinely attract more requests. Neither surrogate changes the actual scoring of a human description.
+
+## 747. What a round of simultaneous changes guarantees
+
+Let $P$ and $P'$ be the optimal matrices at $Z$ and $Z+H$. Write $D(R\|S)=\sum_{ij} R_{ij}\log(R_{ij}/S_{ij})$ for equal mass. For any change $H$, including an addition to *every* display at once, define
+$$
+ L=\operatorname{tr}H-\sum_j\log\sum_i P_{ij}e^{H_{ij}},
+ \qquad U=\operatorname{tr}H-\langle P,H\rangle .
+$$
+Let $Q$ be $P_{ij}e^{H_{ij}}$ normalized by column. Then
+$$
+ F(Z+H)-F(Z)-L=D(P'\|Q),\qquad
+ U-[F(Z+H)-F(Z)]=D(P\|P').
+$$
+For the first identity keep the previous dual vector at the new scores and use the exact gap in [§746](#746-which-changes-in-a-books-retrieval-scores-should-cost-nothing). For the second, compare the new optimum with the previous feasible $P$. Both gaps are nonnegative. The lower estimate is *separable by column*, even when the new optimum couples all chapters. Each chapter can therefore price candidates with a local log sum. The bounds apply to the sum of those log changes before any weighting, cost normalization or standardization by the writer.
+
+To see the field, put $Z(t)=Z+tH$. Smoothness follows by the implicit function theorem applied to the strictly positive Hessian on the zero-mean subspace. This is a special case of [implicit Sinkhorn differentiation](https://arxiv.org/abs/2205.06688). Differentiating the normalized probabilities gives
+$$
+ \dot P_{ij}=P_{ij}(H_{ij}+a_i+b_j),\qquad
+ \dot P\mathbf1=\dot P^\top\mathbf1=0 .
+$$
+Here $a$ is the derivative of the row multiplier and $b_j$ subtracts the mean of $H_{ij}+a_i$ under column $j$. For $M=P\odot H$, eliminating $b$ gives
+$$
+ (I-PP^\top)a=P M^\top\mathbf1-M\mathbf1 .
+$$
+This specifies a unique zero-mean $a$. The change in $F$ is the integral of $\operatorname{tr}H-\langle P(t),H\rangle$. Its second derivative is
+$$
+ -\sum_{ij}\dot P_{ij}^2/P_{ij}
+ =-\min_{a,b}\sum_{ij}P_{ij}(H_{ij}+a_i+b_j)^2 .
+$$
+The two vanishing marginals give the normal equations of this weighted projection. Taking $a=0$ and subtracting the midpoint of each column's range gives curvature magnitude at most $\tfrac14\sum_j \operatorname{osc}(H_{\cdot j})^2$, where oscillation means maximum minus minimum. Integrating once with a triangular weight gives a bound of one eighth of that sum on the error of $U$. The same bound applies to the whole interval $U-L$ by applying the curvature argument separately to each column's log moment. A constant change to a column has zero interval width.
+
+## 748. When is a partly balanced solution sufficient?
+
+At finite $u$, compute $P(u)$, $r$ and the scalar
+$$
+ E_Z(u)=\tfrac12\|r\|_1
+ \left(\operatorname{osc}(u)+\max_j \operatorname{osc}(Z_{\cdot j})\right) .
+$$
+Then $0\le D_Z(u)-A(Z)\le E_Z(u)$. At the optimum, for any two rows $i,k$, their multipliers satisfy $u_i^\star-u_k^\star\le\max_j(Z_{kj}-Z_{ij})$. Otherwise row $i$ has larger mass in every column, a contradiction. Interchange the two rows for the reverse bound. Convexity now bounds the dual gap by $r^\top(u-u^\star)$. Since $r$ sums to zero, subtracting the midpoint of the range in the inner product gives the displayed formula.
+
+Let $L(u),U(u)$ be the two estimates from [§747](#747-what-a-round-of-simultaneous-changes-guarantees) using $P(u)$. With $S=\sum_j\operatorname{osc}(H_{\cdot j})^2$, valid limits are
+$$
+ L(u)-E_Z(u)\ \le\ F(Z+H)-F(Z)\
+ \le\ U(u)+\sqrt{E_Z(u) S/2}.
+$$
+For the lower bound evaluate both dual objectives at the old multiplier and allow for the old gap. For the upper bound apply the total variation bound $\mathrm{TV}^2\le D/2$ to each pair of old optimal and approximate columns, then Cauchy–Schwarz. To recover the total variation bound directly, group outcomes by which distribution is larger. Convexity of $x\log x$ makes the divergence after grouping no larger. Binary divergence has zero minimum at equality and second derivative $1/[p(1-p)]\ge4$ with respect to the first probability. Taylor's inequality proves the claim. The sum of the column divergences is the exact old gap. For evaluating a single score at $Z$ use $\operatorname{tr}Z-D_Z(u)$ and that value plus $E_Z(u)$.
+
+These statements are for real arithmetic. The numerical tests measure slack and residuals using ordinary double precision. They do not prove outward rounding of the computed numbers. Even a positive guaranteed improvement concerns predicted descriptions and a specified utility, not factual accuracy.
+
+## 749. What a finite set of directions says about a continuum of requests
+
+Use the [attention of one chapter](#745-how-a-change-in-attention-moves-a-chapters-direction). Write the log adjustment as $\ell_i=b+r y_i$, where $b$ is the midpoint of the extreme logits, $r$ the half-range and $|y_i|\le1$. When $r=0$ set $y_i=0$. Define $\alpha_i=c_i e^{2\ell_i}/\sum_j c_j e^{2\ell_j}$ and $x=r(t-2)$. The entire directional response for $0\le t\le4$ is given by the direction of
+$$
+ f(x)=\sum_i \alpha_i e^{xy_i} u_i .
+$$
+We removed only a positive common factor. Define $T_k(\cos\theta)=\cos(k\theta)$ and $V_k(x)=\sum_i\alpha_i e^{xy_i} T_k(y_i)u_i$. Then
+$$
+ V_0'=V_1,\qquad V_k'=(V_{k-1}+V_{k+1})/2\quad(k\ge1)
+$$
+by the product formula for cosine. The initial data are $M_k=V_k(0)$. A writer can emit the coefficients of this vector equation without keeping every word vector as a separate degree of freedom. The solution for $V_0$ is especially simple. The [Jacobi–Anger expansion](https://dlmf.nist.gov/10.35#E2) gives
+$$
+ e^{-|x|} V_0(x)=\sum_{k\ge0} \beta_k(x)M_k,\qquad
+ \beta_k(x)=e^{-|x|}(2-\mathbf1_{k=0}) I_k(x).
+$$
+The [power series](https://dlmf.nist.gov/10.25#E2) shows $I_k(-x)=(-1)^k I_k(x)$ and nonnegativity on the positive half-line. Substituting $y=1$ at $|x|$ gives $\sum_k|\beta_k|=1$. Each moment has norm at most one, so truncating to $d$ terms gives a vector $v$ within
+$$
+ \eta_d(x)=1-\sum_{k=0}^{d-1}|\beta_k(x)|
+$$
+of the positive rescaling of the true solution. This is a series truncation of the exact solution, not an assumption that the first omitted state vanishes throughout the trajectory. The unscaled derivative identity holds with respect to $x$. To obtain a derivative in $t$, multiply by $r$. At zero range the trajectory is constant.
+
+## 750. How much can an unseen direction change the winning chapter?
+
+Let $M$ have columns $M_0,\ldots,M_{d-1}$. Choose any orthonormal $B$ of $h$ columns, for example the leading right singular directions of a matrix of normalized responses written as rows. Store $B$, the small projection $C=B^\top M$ and the upper triangle of the residual inner products
+$$
+ G=(M-BC)^\top(M-BC).
+$$
+Use the retained coefficients $\beta$ at the requested setting. Put $a=C\beta$ and $N=\sqrt{\|a\|^2+\beta^\top G\beta}$. Then $N$ is exactly the length of $v=M\beta$. The identity follows by orthogonality. After computing only $k$ of the query projections, $z_i=B_i^\top z$ on a unit query $z$, define
+$$
+ A_k=\sum_{i\le k} z_i a_i,\qquad
+ R_k^2=\sum_{i>k}a_i^2+\beta^\top G\beta,\qquad
+ S_k^2=1-\sum_{i\le k}z_i^2 .
+$$
+The true cosine is within $(R_k S_k+2\eta_d)/N$ of $A_k/N$, clipped to $[-1,1]$, provided $N>\eta_d$. Otherwise use the whole interval. Cauchy–Schwarz bounds the unseen inner product by $R_k S_k$. Normalizing a perturbed vector with error at most $\eta_d$ changes direction in Euclidean norm by at most $2\eta_d/N$ by two triangle inequalities. If $G$ is omitted we still have $R_k^2\le\sum_{i>k}a_i^2+(\sum_j|\beta_j|\sqrt{G_{jj}})^2$ from just the residual lengths. In that case normalize the visible component and use the simpler two-triangle bound including that whole unseen radius.
+
+A chapter can be discarded if its upper score is strictly below the best lower score. This elimination preserves every possible maximizer. A final unique survivor therefore wins the full comparison whenever the intervals hold. An unresolved tie must remain unresolved or require additional work. The intervals hold for *any* unit query. A writer can construct the representation before seeing queries. They say nothing about whether the description actually belongs to the winning chapter. The [test](ORIENT.md) checks both questions separately.
+
+For $d=24$, $h=6$ and 384-dimensional source vectors, the numerical payload is $384h+hd+d(d+1)/2+1=2,749$ binary64 numbers, or 21,992 bytes per chapter. The last number is $r$. This excludes shared routines, source text, the vocabulary and the ordinal-to-address directory. Neither the individual vectors nor the midpoint $b$ are needed to open the record. A fixed operating point needs just one direction, 3,072 bytes at this precision.
+
+## 751. What can a direct interpolation guarantee?
+
+For the [control](ORIENT.md) set $s=(t-2)/2$ on $[-1,1]$ and sample $g(s)=f(2rs)$ at the $m$ roots of $T_m$. The derivative of order $m$ has length at most $(2r)^m e^{2r}$ everywhere on this interval. Project the vector error at the requested point onto its own unit direction and apply the [scalar interpolation remainder](https://dlmf.nist.gov/3.3). The monic polynomial vanishing at these nodes is $2^{1-m}T_m(s)$. Thus
+$$
+ \|g(s)-p_{m-1}(s)\|\le \frac{2^{1-m}|T_m(s)|(2r)^m e^{2r}}{m!}.
+$$
+The argument also works at zero error. Normalize using the same two-triangle bound as in [§750](#750-how-much-can-an-unseen-direction-change-the-winning-chapter). The bound does not transfer directly to interpolating normalized vectors. That alternative can be an excellent numerical prediction and is evaluated separately. Storage of the radius in the bounded control costs one additional scalar. At the eight-vector ceiling the comparison uses seven raw samples with a radius or eight unit samples without it. A further control spends one additional scalar on eight raw samples.
+
+## 752. How many operations are hidden behind one projection?
+
+The [compiled reader](native/orient.cpp) first computes the 24 coefficients of [§749](#749-what-a-finite-set-of-directions-says-about-a-continuum-of-requests) and all small products for the bounds in [§750](#750-how-much-can-an-unseen-direction-change-the-winning-chapter). For any $|x|\le6$, the factor after removing $(x/2)^k/k!$ from $I_k(x)$ is
+$$
+ \sum_{j=0}^\infty \frac{k!}{j!(k+j)!}(x^2/4)^j.
+$$
+After $j=19$ its omitted terms have sum bounded by
+$$
+ \frac{9^{20}}{(20!)^2}\frac{1}{1-9/21^2}<2.1\times10^{-18}.
+$$
+For each $j$ the term is largest at $k=0$. The ratio of successive terms is at most $9/21^2$ from the first omitted one. Restore the common scale and double the nonzero orders. The sum of the absolute prefactors is bounded by $2e^{-|x|/2}\le2$. Thus the total contribution of truncating these scalar series to the absolute coefficient error is below $4.2\times10^{-18}$ in exact arithmetic. We use a separate numerical allowance of $2\times10^{-11}$ in both the compiled and independent routines. For the interpolation control use the same allowance in its own formula.
+
+A query can retire the entire chapter after the first projection. It still paid for the scalar series, 144 coefficient multiplications, an upper-triangular table with 300 elements, dot products already taken and the endpoint comparisons. Several of these products can be evaluated concurrently. The number of projections is therefore one measured resource among several. An unverified direct evaluator can skip the uncertainty calculation. The clock experiment charges the actual calls including allocations. It compares with that case too.
+
+## 753. An inexpensive polynomial with a uniform error for the whole interval
+
+The [continuous chapter score](BEND.md) need only preserve the *direction* of a vector. We can choose a different positive scale for each interval, even when the scaled functions disagree across a knot. Divide $[0,4]$ into $J$ equal parts. In a part with midpoint $m$ and half-width $a=2/J$, use $s=(t-m)/a$ in $[-1,1]$. For the logit midpoint $b$ and half-range $r$ in [§749](#749-what-a-finite-set-of-directions-says-about-a-continuum-of-requests), define
+$$
+ \gamma_i=\frac{c_i e^{m\ell_i}}{\sum_j c_j e^{m\ell_j}},\qquad
+ g(s)=\sum_i \gamma_i e^{as(\ell_i-b)}u_i.
+$$
+This has precisely the desired direction. The $d$th derivative in $s$ has norm at most $(ar)^d e^{ar}$, since the $\gamma_i$ form a probability vector, the $u_i$ have norm one and $|\ell_i-b|\le r$. Interpolate the **unnormalized** response at the $d$ zeros of $T_d$. As in [§751](#751-what-can-a-direct-interpolation-guarantee), the polynomial $P$ of degree at most $d-1$ obeys
+$$
+ \sup_{s\in[-1,1]}\|g(s)-P(s)\|\le \eta=2^{1-d}(ar)^d e^{ar}/d! .
+$$
+At $J=d=8$ and $r\le3$ this is less than $4.11\times10^{-8}$. This estimate is for a locally rescaled vector, before normalization. If the vector could approach zero, the direction might still be indeterminate.
+
+Put $x=(s+1)/2$. Express $P$ in the Bernstein basis $w_l(x)={d-1\choose l}x^l(1-x)^{d-1-l}$, so $P=\sum_l w_l p_l$. The representation exists because the $d$ polynomials have distinct lowest powers and hence are independent. At the $d$ nodes evaluation is invertible since a degree $d-1$ polynomial vanishing there is zero. The weights are nonnegative and sum to one throughout the interval. Use a single orthonormal basis $B$ of $h$ columns per chapter. Let $a_l=B^\top p_l$. The per-vertex error in reconstructing the curve is bounded by
+$$
+ e_l=\|p_l-Ba_l\|+\eta.
+$$
+For each setting, $g$ can be written as $\sum_l w_l(Ba_l+r_l)$ with $\|r_l\|\le e_l$. Indeed add the same remainder $g-P$ to every residual. A small remainder for all settings follows from bounding the approximation on the entire segment before projecting. Measuring it at just the interpolation points would miss departures between them.
+
+## 754. A query can open directions in order, even after rounding the basis
+
+Let $\widetilde B$ be the stored version of $B$ and $E=\|\widetilde B-B\|_F$. At any prefix of $k$ columns, the error of using these stored columns on $a_{l,1:k}$ has norm at most $E\|a_l\|$. Store
+$$
+ \delta_l=e_l+E\|a_l\|.
+$$
+Allow an extra numerical margin when writing these numbers. With $h=d=J=8$, a binary32 basis and binary64 coefficients and radii, the payload is $4\cdot384h+8Jd(h+1)=16,896$ bytes per chapter before shared instructions and addresses. Columns can be opened in an order fixed by the writer. Rounding the basis does not require the reader to assume the rounded columns are orthonormal.
+
+At a requested point let $a=\sum_l w_l a_l$, $\delta=\sum_l w_l\delta_l$ and $N=\|a\|$. On a unit query $z$, after $k$ projections let $n_k=z^\top\widetilde B_{1:k} a_{1:k}$. If $N>\delta$, then
+$$
+ \left|\frac{z^\top g}{\|g\|}-\frac{n_k}{N}\right|
+ \le \frac{\|a_{k+1:h}\|+2\delta}{N}.
+$$
+To prove it, replace $g/\|g\|$ by $Ba/N$ at cost at most $2\sum_l w_l e_l/N$. Omitting the suffix then costs at most its length divided by $N$. The remaining error from the visible columns is at most $E\sum_l w_l\|a_l\|/N$. The stated bound covers the sum. When the denominator may vanish, return the whole cosine interval. Intersect successive bounds, retiring an address only if another has a strictly higher lower bound. If a direction is undefined, the corresponding full comparison needs its own abstention rule.
+
+## 755. A certificate for every setting of one control
+
+To label the whole segment at once, use the same vertices and radii. Let $w$ be any unit vector in the coefficient space, for example the normalized mean of its vertices. For a queried prefix define
+$$
+ n_l=z^\top\widetilde B_{1:k}a_{l,1:k},\quad
+ h_l=\delta_l+\|a_{l,k+1:h}\|,\quad
+ L_l=w^\top a_l-\delta_l,\quad U_l=\|a_l\|+\delta_l .
+$$
+The true numerator lies between the Bernstein averages of $n_l-h_l$ and $n_l+h_l$. The norm lies between the corresponding averages of $L_l$ and $U_l$, using the unit test vector $Bw$ and the triangle inequality. If every $L_l$ is positive, a lower bound is the smallest of $(n_l-h_l)/L_l$ and $(n_l-h_l)/U_l$ over all $l$. An upper bound is the largest of the analogous ratios with the plus sign. Using both denominators covers negative as well as positive numerators. The ratio of any two Bernstein averages with positive denominator entries is a convex combination of the individual ratios, with weights proportional to the original weights times the denominator entries. Clip to the cosine range. If a lower denominator fails the test, allow the full range.
+
+The same bounds apply separately on each side of a split. To see this, treat a Bernstein combination of degree $D=d-1$ as the expectation of the vertex at the count of successes in $D$ independent trials of probability $x$. For $x=y/2$, first count successes with probability $y$, then independently keep each success with probability $1/2$. Conditional on $j$ initial successes the final vertex is a binomial average of the first $j+1$ vertices. This gives every left control point. Exchanging successes and failures gives the right ones. These are precisely the two halves of [de Casteljau subdivision](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/bezier-sub.html). Apply the same nonnegative combinations to the error radii. The transformed residuals still obey them, even though the residuals themselves may depend on the setting.
+
+An address eliminated on a closed interval cannot win in either child. Retain the winning proof on a resolved interval, and bisect only unresolved intervals. A finite stop is always possible by leaving ties explicitly unresolved. Shrinking the intervals cannot remove uncertainty due to missing vector directions. If the total length of unlabelled intervals divided by four is $u$, the fraction of settings that select the correct chapter is between the known correct fraction and that fraction plus $u$, for a uniformly selected setting. This is a deterministic statement about a given request. It gives no assurance that any winning chapter is the one the user meant.

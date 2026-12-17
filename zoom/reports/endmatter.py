@@ -406,10 +406,144 @@ def preservation(b):
         y,
         sections,
         "prefix_index",
-        "catalog0",
-        "Browse every page",
+        "deciding_index",
+        "Paying for evidence",
         "Why compare the same information twice?",
         "A calculation can gain by changing which evidence is available or by using the same evidence more effectively. Holding the words and positions fixed isolates the second effect.",
+    )
+
+
+def deciding(b):
+    y = b.section(
+        "deciding_index",
+        "Study 03   /   Additional evidence",
+        "Who should receive another read?",
+        "Follow the cost of each observation. A useful answer can save a later purchase even when that first answer never reaches the user.",
+        3,
+    )
+    sections = [
+        (
+            "What is worth knowing?",
+            (
+                ("How much information would a perfect messenger need?", "paid_signal"),
+                ("Can the first passage tell us whether to continue?", "paid_first"),
+                ("Should we predict the source or the winning answer?", "paid_source"),
+                ("What can a finer decision grid tell us?", "paid_resolution"),
+            ),
+        ),
+        (
+            "What can a mathematical model guarantee?",
+            (
+                ("How much did the exact continuous solution save?", "paid_clock"),
+                ("How many stopping decisions can we prove?", "paid_proof"),
+                ("Should we improve opening or stopping first?", "paid_open"),
+                ("What changed when the comparison got stronger?", "paid_menu"),
+            ),
+        ),
+        (
+            "Where can we afford to look?",
+            (
+                ("Do two competing quotations mean the same thing?", "phrase_words"),
+                ("How many coordinates settle a quotation?", "phrase_exact"),
+                ("How much do we lose by showing a shorter excerpt?", "phrase_width"),
+                ("Can a second reader help by ignoring the first?", "phrase_blind"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "preserve_index",
+        "quoting_index",
+        "A field over the words",
+        "The most informative comparison",
+        "Give the rival the same ranking, training observations and access to the first proposal. Then compare what it costs to protect difficult requests, as well as which reader gives the best answers at equal cost.",
+    )
+
+
+def quoting(b):
+    y = b.section(
+        "quoting_index",
+        "Study 03   /   Additional evidence",
+        "A field over the words",
+        "The learned field, the numerical solver and the reading queue each play a different role. A gain in one can disappear when we pay for all three.",
+        3,
+    )
+    sections = [
+        (
+            "From an equation to a quotation",
+            (
+                ("What does a second model actually draw?", "phrase_ode"),
+                ("How did we solve a field with 68.7 billion positions?", "phrase_extent"),
+                ("What is the smallest set of anchors a solver must see?", "phrase_need"),
+                ("Can attention link distant words through a question?", "phrase_links"),
+            ),
+        ),
+        (
+            "From a quotation to a decision",
+            (
+                ("What is the break-even price of a small proposal?", "phrase_bill"),
+                ("Can a batch of questions share a fixed budget?", "phrase_capacity"),
+                (
+                    "Did a reader using one full pass per question meet the goals?",
+                    "phrase_uncertainty",
+                ),
+                ("How many times must a queue wait for replies?", "phrase_release"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "deciding_index",
+        "expanding_index",
+        "Reading at several levels",
+        "Where to start with the original hypothesis",
+        "The first four topics separate the contribution of the learned links from that of solving more accurately. They also show a case where increasing the numerical resolution requires observing new information.",
+    )
+
+
+def expanding(b):
+    y = b.section(
+        "expanding_index",
+        "Study 03   /   Additional evidence",
+        "Reading at several levels",
+        "An author prepares the chapter views before seeing the questions. A reader can later ask for another view. What should the author preserve, and which work can the reader reuse?",
+        3,
+    )
+    sections = [
+        (
+            "Building the views",
+            (
+                (
+                    "Is a chapter easy to find for the same reasons it is easy to describe?",
+                    "chapter_purpose",
+                ),
+                ("Does keeping every word preserve its effect?", "chapter_retain"),
+                ("How do we measure what each passage adds?", "chapter_context"),
+                ("Why did the gain reverse on test books?", "chapter_rivals"),
+            ),
+        ),
+        (
+            "Responding as each request arrives",
+            (
+                ("How much time did we save against ordinary reuse?", "request_blocks"),
+                ("Can we avoid changing arithmetic at the last block?", "request_arrival"),
+                ("What do the first layers reveal about the final answer?", "request_early"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "quoting_index",
+        "catalog0",
+        "Browse every page",
+        "How to read these tests",
+        "Identifying a chapter, matching a person's account, agreeing with the full model and answering a question correctly are different outcomes. Every experiment makes its own comparison at its own budget.",
     )
 
 

@@ -1,0 +1,21 @@
+# Can we certify a chapter throughout an interval of attention settings?
+
+[The equation](ORIENT.md) · [Reader descriptions](VOICE.md) · [When a new observation is necessary](evidence/STRIDE.md)
+
+## A reader wants to turn a control
+
+A reader describes a scene once. At the left end every word has the same initial attention. Moving right concentrates the writer's attention on important passages. Does the same chapter win throughout? If it changes, where is the ambiguity? We want to see the entire response, including changes between convenient sample points. A finite list of correct answers cannot in general establish that the winner stayed the same between two requests.
+
+Keep exactly the attention, chapter vectors, query vectors, settings from 0 to 4 and score of [the point experiment](ORIENT.md). Do not use any reference accounts at compilation. Use the same 19 validation books, 15 test books and every available account for each. The two questions are about agreement with a full-vector computation and about whether the resulting address is the actual chapter. An interval proof addresses the first question.
+
+## What will be measured?
+
+1. **One request.** Before test scores, specify a reader and an allocation of persistent space within the earlier 21,992 bytes per chapter. Compare average projections, bytes, full-vector agreement, unresolved requests and actual time to the same reader at fixed depth, the earlier analytic reader and a strong direct interpolation of unit directions. Include direct alternatives that can spend the same budget on more vectors. Use the same pseudorandom setting for each description as before. Require at least 99% certified, no observed incorrect proof and less than half of all eight directions per chapter. Test the separate hypothesis of at least twice the speed of the earlier analytic reader. Also compare with the fastest unverified method that reaches the primary agreement rate.
+2. **All intermediate settings.** Return a partition of the whole interval. Label a subinterval only when one chapter provably wins throughout. Leave the rest visibly unresolved. Intersect bounds across refinements. With at most twelve bisections of each initial piece, target over 99% of the domain length certified on average and zero false assertions in all external checks. Report how many descriptions ever provably change winner and how often the two endpoint winners conceal a change. Quantify the unresolved set, including its effect on all accuracy claims. A failure to prove a change is not a proof of constancy.
+3. **The price of precision.** Compare a uniform and adaptive subdivision with the same representation, and a direct computer following precomputed score curves. Count interval checks, projections, queries per second, the offline write and number of reuses required. Report separately the price to create the question vector, to request an address and to reopen the words. An interactive path answers a different request from thousands of independent questions.
+
+## Why this design?
+
+[Certified reduced bases](https://dspace.mit.edu/entities/publication/192ff8ee-3a87-4d3e-a36c-7a88f0c90cee) already separate preparation from inexpensive output bounds. [Parameter subdivision with local approximation](https://www.dam.brown.edu/AFOSR_MURI_pub/ekp_MCMDS_revised_10Jan2011_Patera_hpCetifiedReduced.pdf) and [subdivision of Bézier curves](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/bezier-sub.html) provide direct alternatives to repeated integration. For ordinary fixed vectors, [FEXIPRO](https://edisonchan-szu.github.io/publication/FEXIPRO.pdf) and [Panorama](https://arxiv.org/abs/2510.00566) use partial work to avoid full comparisons. [Learning to Select](https://aclanthology.org/2026.acl-long.849/) learns which dimensions help a query.
+
+Our question concerns *one changing direction per chapter*. We will account for the remainder of an entire curve and the directions a particular query has yet to open. Compare local values across all chapters. The reader can stop for one part of the interval and spend additional effort elsewhere. No assertion about global state of the art follows from measurements of this narrower task.

@@ -59,7 +59,17 @@ SECTIONS = (
     ("arrivals", "arrival hidden unknown"),
     ("precision", "mask replay interval stories"),
     ("continuity", "shared price schedule order moment resolution preserve pilot upper single"),
-    ("endmatter", "topics further evidence services prefixes preservation catalog"),
+    ("decisions", "signal first forecast resolution clock proof cheaper competitors"),
+    (
+        "phrases",
+        "wording scores width locator field extent missing exchange proposals capacity uncertainty release",
+    ),
+    ("chapter_views", "purpose retain context competition"),
+    ("request_time", "blocks arriving early"),
+    (
+        "endmatter",
+        "topics further evidence services prefixes preservation deciding quoting expanding catalog",
+    ),
 )
 
 

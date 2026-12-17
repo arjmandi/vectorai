@@ -28,6 +28,7 @@ TORCH_AT_IMPORT = frozenset(
         "second",
         "twins_fit",
         "twins_read",
+        "voice_fit",
     )
 )
 
