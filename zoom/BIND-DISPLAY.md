@@ -1,0 +1,23 @@
+# Freeze the comparison of one and several quotations
+
+[Question](BIND.md) · [Reading charge](THEORY.md#798-paying-for-an-address-by-extending-each-interval) · [Hard limits](THEORY.md#802-exact-hard-limits-by-keeping-the-address-minus-the-budget-fixed)
+
+Use the original 1,800 questions on the 60 GutenQA evaluation books and the selected `plan_mix_wide` evidence distribution. All outcomes from the single-window study are known. This follow-up compares mechanisms on common forecasts. There is no model training, no adaptive acquisition of neural observations and no fresh evidence for generalization. Commit the plans before joining any of the new views with marks.
+
+## What counts as a word
+
+Use the same book order, zero-based whitespace word coordinates, 48, 112 and 224 word-equivalent limits and lowercase substring criterion. Charge four word equivalents per maximal run, **including the first**. Charge no extra cost for two adjacent words that happen to be in consecutive source passages. Keep the original breaks in the excerpts. Every match must occur inside a single returned segment of a single original passage. Do not combine parts of an answer across either a jump or a passage break. Score every request, including missing targets. Repeat with zero and sixteen units per run as sensitivity analyses. This price is a reading convention. It does not specify a real tokenizer or human latency.
+
+## Comparisons
+
+1. **One interval.** Run the original exact nested solver at widths 48, 112, 224 less one opening for each view. At zero charge require exact agreement with every original primary choice. This reader gets the full width, including any surrounding context outside the predicted phrases.
+2. **Price with completion, primary.** Solve once for the price at which each extended cell enters. At each budget keep the affordable higher-price groups. Inside the interrupted group solve for the best complete reward that fits, making all earlier purchases compulsory. Choose the least cost at a tie, then the diagonal solver's deterministic traceback. Do not spend spare change on context.
+3. **Price in address order.** Take a simple prefix by decreasing price and increasing start, including any fractional part of the last cell in whole word equivalents. Remove the extension to get actual quotations. Do not spend any savings a second time.
+4. **Forward, backward and independent.** For the forward calculation maximize predicted complete credit at each limit subject only to retaining the previous view. For the backward calculation start with the largest and then restrict to its contents. Also solve the three hard budgets freely. Test exactness on the integer input and measure the words that disappear under independent choice. Only this last policy can lose earlier words.
+5. **Simple ranking.** Combine weights of identical predictions. Sort by descending mass, or by mass divided by length including one opening. Break ties by earlier start then earlier end. At each budget go through the list once. Admit every phrase whose union with the current purchase fits. In all plans, a gap at most as short as the fee can be filled without paying more. Never shuffle equal scores to improve grades.
+
+The primary comparison is the mean complete recovery of rule 2 versus rule 1 over the three sizes with fee four. Report the two-sided percentile interval in 10,000 paired resamples of the 60 books using seed 88144. Ask for a positive lower endpoint plus no lost words. Publish per-width changes, per-book results, results at the other prices, area under the **predicted** curve, real costs, number of components, empty views and unspent allowances. Include the fixed original one-window plan without an opening charge as an additional direct comparison. Record the strongest alternative and the loss to the independent upper bound on the predicted reward. The latter is not an upper bound on realized recovery. In particular distributing attention across too many excerpts may reduce the probability of finding one contiguous phrase.
+
+## Checks
+
+Recompute every price vector and audit it independently. Require exact agreement of the two integer price solvers, every tested upper bound to cover the hard optimum, and exact agreement of the hard solver with the direct diagonal scan on at least the first request of every book for every fee. Check charge and inclusion on the decoded words. Grade every unique interval against the returned text and separately from the marked addresses. Use the same input for each whole-book pair. Separate a warm service benchmark from this diagnostic computation.

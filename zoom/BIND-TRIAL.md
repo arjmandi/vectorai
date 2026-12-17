@@ -1,0 +1,15 @@
+# Scaling a field of possible phrases
+
+[Design](BIND.md) · [Price law](THEORY.md#798-paying-for-an-address-by-extending-each-interval) · [Integer bound](THEORY.md#799-a-bound-on-the-depth-of-the-exact-price-decomposition)
+
+Take positive weights independently and uniformly from integers 1 to 10,000 inclusive, with the same weights between patterns at each scale. In a source of length $2m$ choose one interval starting at each location from zero through $m-1$. The short condition has random lengths 1 through 16 truncated at the last position. The crossing condition places the right endpoints at a permutation of $m+1$ through $2m$. In both cases charge seven positions per run. Use the same seed 48121 plus $m$. Use $m=384,1536,6144,24576,98304,393216,1000000$. Scale both the costs and opening charge by an additional factor of 1,000,000 at 1,536 and one million. Verify the resulting change in all prices. This construction creates *coordinates*, without generating a trillion words or scoring them with an AI.
+
+Compare the following after endpoint validation and dilation. Measure the public call from the same weighted intervals, including endpoint compression where needed.
+
+1. Exact elimination of dominated starts.
+2. Direct updates and maximization over all starts at every right endpoint and every separation.
+3. The compiled moving-window price solver from the earlier work, using double precision, the same compressed endpoints and tolerance $10^{-13}$. Divide integer weights by their sum before this calculation and rescale the output. Check relative and absolute discrepancies. Report any changed level order separately from rounding, since rounding at an exact tie can split the display. This implementation can exploit short intervals.
+
+Use independent exact verification by a feasible allocation of all work, distinct from the recursion. At small sizes require agreement with the separate price solve, including orientation and ties. Check visits, number of deleted candidates, depth, positive atom count and all grandparent inequalities. A single failure invalidates the affected run. Record the time of the verification separately.
+
+For up to 6,144 intervals time five runs per method interleaved by cyclic rotations after a small warmup. At larger sizes time three applications through 98,304 then one at each of the two largest sizes. Omit the fully quadratic direct implementation above 6,144. Apply the earlier moving-window solver to crossing instances through 6,144 and to short intervals through 98,304. This avoids quadratic work at one million. For the two rescaled cases verify exact homogeneity once and record time only for the new method. The median of repeated times gives a descriptive engineering comparison on this machine. A single large run is a capacity test. The theoretical statement concerns arithmetic and visits. Do not extrapolate speed ratios to skipped cells. Never count source ranking, embeddings or answer generation as free in a service comparison.

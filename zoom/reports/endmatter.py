@@ -633,10 +633,204 @@ def story_guide(b):
         y,
         sections,
         "finding_index",
-        "catalog0",
-        "Browse every page",
+        "fast_index",
+        "Time and accuracy together",
         "Where the evidence changes",
         "The first five pages report the planned device experiment. The ideal bounds and learned votes use those recorded observations again. A new comparison on other stories is the next test of the fixed reader.",
+    )
+
+
+def fast_guide(b):
+    y = b.section(
+        "fast_index",
+        "Study 03   /   Additional evidence",
+        "Time and accuracy together",
+        "Check the cost of recognizing a description, continuing a conversation and choosing a phrase. Compare the same decision rule across four different collections.",
+        3,
+    )
+    sections = [
+        (
+            "Change what is read and reused",
+            (
+                ("When can common words wait until later?", "provisional"),
+                ("Which comparison shows a twofold speedup?", "faster_open"),
+                ("Does reusing a prefix ever change the generated answer?", "short_tail"),
+            ),
+        ),
+        (
+            "Propose a quotation before buying a full read",
+            (
+                (
+                    "How can we measure uncertainty without listing every phrase?",
+                    "moving_statistics",
+                ),
+                ("How fast is a parallel solution on a passage?", "halve_path"),
+            ),
+        ),
+        (
+            "Test the same policy on different writing",
+            (
+                ("What happened on 36,419 new questions?", "foreign_articles"),
+                ("Why did the hardest requests lose so much?", "foreign_fail"),
+            ),
+        ),
+        (
+            "Measure the cost of 30,000 real answers",
+            (
+                ("What do we charge for an answer?", "service_queue"),
+                ("Did the shared queue beat the fastest reader?", "service_clock"),
+                ("Which expense must fall to reach the target?", "service_limit"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "long_index",
+        "seek_index",
+        "Finding a quotation",
+        "How to read these numbers",
+        "A change in the cost of one stage can leave total time almost untouched. Compare the system with other readers that meet the same quality requirements, then check whether the advantage travels.",
+    )
+
+
+def seek_guide(b):
+    y = b.section(
+        "seek_index",
+        "Study 03   /   Additional evidence",
+        "Finding a quotation",
+        "Compare a moving view with a fixed focus. Distinguish the resolution of the score from the amount of visible text and from the cost of obtaining new information.",
+        3,
+    )
+    sections = [
+        (
+            "Rank the book",
+            (
+                ("How can two clues contribute at a single word?", "seek_words"),
+                ("How often did the original passage contain the evidence?", "seek_rank"),
+            ),
+        ),
+        (
+            "Make the view grow",
+            (
+                ("When does a phrase enter or leave?", "seek_windows"),
+                ("Does a moving focus improve actual recovery?", "seek_outcome"),
+                ("What changes at four words or one?", "seek_grid"),
+                ("Is a million-fold search necessary?", "seek_clock"),
+            ),
+        ),
+        (
+            "Pay only for what might matter",
+            (
+                ("Can we tell when the display is settled?", "seek_possible"),
+                ("What can perfect foreknowledge save?", "seek_bound"),
+                ("Does it help to adapt at equal input?", "seek_budget"),
+                ("How long did ten actual readers take?", "seek_live"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "fast_index",
+        "jump_index",
+        "Several quotations",
+        "Two choices that matter",
+        "If the reader must keep the original words, the score and the positions must remain separate. If the reader needs only a good excerpt, proving the exact score can cost more than necessary.",
+    )
+
+
+def jump_guide(b):
+    y = b.section(
+        "jump_index",
+        "Study 03   /   Additional evidence",
+        "Several quotations",
+        "Would it help to jump between excerpts? Check how much the answer depends on the price of an address and the kind of supporting phrase the reader expects to find.",
+        3,
+    )
+    sections = [
+        (
+            "From a jump to the gradient",
+            (
+                ("Why might adding words save money?", "jump_charge"),
+                ("What can one number per location tell us?", "jump_field"),
+            ),
+        ),
+        (
+            "Evidence at three prices",
+            (
+                ("Did multiple excerpts improve recovery?", "jump_cost"),
+                ("Where did a higher score lose the evidence?", "jump_loss"),
+                ("What happened at one million possible phrases?", "jump_scale"),
+            ),
+        ),
+        (
+            "Related calculations",
+            (
+                ("What was the original comparison on 60 books?", "seek_outcome"),
+                ("Which part actually got faster?", "seek_clock"),
+                ("How cheap can the decision become?", "seek_bound"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "seek_index",
+        "vote_index",
+        "Shorter memories and forecasts",
+        "Scale and prediction",
+        "The largest test measures what happens when predictions are already in memory. Long books require the reader to produce good predictions economically for a question it has never seen.",
+    )
+
+
+def vote_guide(b):
+    y = b.section(
+        "vote_index",
+        "Study 03   /   Additional evidence",
+        "Choosing which work to skip",
+        "A model can stop at an earlier layer, avoid a costly observation or delay the construction of a forecast. These tests distinguish the price of an exact answer from the price of a useful one.",
+        3,
+    )
+    sections = [
+        (
+            "Transfer to new articles",
+            (
+                ("Can an earlier vote be more accurate?", "vote_transfer"),
+                ("Which reader needs the full article cache?", "vote_clock"),
+                ("Can we answer eight requests together?", "vote_queue"),
+            ),
+        ),
+        (
+            "An exact answer with less information",
+            (
+                ("When can a score stay unknown?", "settled"),
+                ("How much work could perfect knowledge avoid?", "settled_cost"),
+                ("Can an almost perfect score miss the evidence?", "settled_fraction"),
+            ),
+        ),
+        (
+            "Paying for a different estimate",
+            (
+                ("Which locations deserve a detailed forecast?", "paid_amount"),
+                ("Can adaptive reading halve the input?", "paid_frontier"),
+                ("What happens at equal evidence and equal cost?", "paid_mix"),
+                ("How long did all fifteen live services take?", "paid_live"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "jump_index",
+        "catalog0",
+        "Browse every page",
+        "Measure what reaches the reader",
+        "A smaller memory can answer better without winning on time. An exact computation can return the wrong evidence. Each claim needs both a meaningful output and a relevant competitor.",
     )
 
 

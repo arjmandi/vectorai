@@ -12366,3 +12366,337 @@ For $Q$ requests, $B$ books and fixed coefficient and cost channels, [the range 
 ## 784. When a ratio can pay back the second reader
 
 Suppose fixed setup is $a$ for a reference service and $c$ for its replacement. Mean service costs at a fixed mix are $b$ and $d$ per request. A ratio of at least $r$ on $n$ requests requires $n(b-rd)\ge rc-a$. This follows by multiplying the time ratio by its positive denominator. In the case $rc>a$, even a positive advantage at warm service can never achieve the required total ratio unless $b>rd$. For $b>rd$ we can read off the break-even count by rounding $(rc-a)/(b-rd)$ up to an integer, bounded below by the first real request. At $b=rd$ only the setup comparison matters. If $b<rd$, a sufficient setup advantage can permit only a bounded initial range. Matching the input distribution, memory regime, concurrency and hardware behind those rates is an assumption. A projected crossover is not a measured trial.
+
+## 785. What a family of view widths must remember
+
+Consider a finite distribution over integer evidence intervals $[A,B)$ with $A<B$. An index may specify the book location or an offset relative to an answer predicted later. The allowed widths are fixed integers $0=w_0<w_1<\cdots<w_L$. Split the distribution into length classes
+$$
+ C_j=\{w_{j-1}<B-A\le w_j\}.
+$$
+Intervals longer than $w_L$ can never earn credit. Within a class, replace each of the two endpoint distributions by its weighted marginal. **The pairing of starts and ends inside one class is unnecessary for any decision about complete containment at the specified widths.**
+
+For width $w_\ell$ the classes $j>\ell$ earn zero. In any other class the two ways to fail, $A<x$ and $B>x+w_\ell$, are disjoint. Their intersection would imply $B-A>w_\ell$. Consequently
+$$
+ P(C_j,\ x\le A,\ B\le x+w_\ell)
+ =P(C_j,\ B\le x+w_\ell)-P(C_j,\ A<x).
+$$
+This holds with ties, incomplete total mass and any common integer translation. It remains valid for views limited to a physical book, even when some translated intervals extend past the book. Such an interval has no legal containing view. Give it zero and keep the original normalization. Renormalizing after deletion or conditioning again on *both* endpoints could change the result. The identity also holds for nonnegative weights. It determines the full score at every legal start at every specified width, hence all decisions of [the nested solver](#764-why-planning-further-levels-creates-no-new-jump-locations). Other widths, partial overlap scores and the conditional length given a start generally require more information.
+
+**Why keep the length class?** Equal masses on $[0,2)$ and $[1,3)$ have the same endpoints as equal masses on $[0,3)$ and $[1,2)$. At width one the first distribution has no hit at start 1. The second has a half. At all widths at least three these distributions give identical hit probabilities everywhere. Thus ordinary marginals can be inadequate when the smallest display is short.
+
+## 786. Rebuilding an equivalent equation with fewer possible phrases
+
+In a nonempty class take the two conditional quantile functions $a(u),b(u)$ with $0<u\le1$ and the usual first cumulative mass at least $u$. They still satisfy
+$$
+ a(u)+w_{j-1}+1\le b(u)\le a(u)+w_j.
+$$
+Indeed $A+w_{j-1}+1\le B\le A+w_j$ almost surely in this class. For ordered variables the corresponding cumulative probabilities have the reverse order at every threshold, so their quantiles have the original order. Integer translation commutes with quantiles. This proves the two inequalities. For real coordinates use closed lower and upper length bounds or keep track of strictness separately.
+
+Pair $a(u)$ with $b(u)$ as $u$ runs from zero to one. The pair is constant between consecutive cumulative masses of either marginal. Weight each such pair by the width of that region in probability and by the original class mass. This preserves both marginals, stays inside the same length class and needs at most $d_a+d_b-1$ nonzero intervals when the two marginals have $d_a,d_b$ distinct coordinates. One can retain the original table if smaller. For integer masses, sort each endpoint list once and repeatedly match the smaller remaining mass. Every step exhausts at least one endpoint. All matched weights remain integers. The reconstructed pairs can join endpoints that never occurred together. They preserve the entire specified family of **queries**, with no claim to recover the original pairs or text. This distinction is directly relevant to the [book experiment](GUTEN-FORECAST.md).
+
+## 787. A resolution setting with a uniform error bound
+
+Use $K\ge1$ equal-weight midpoints $u_i=(i+1/2)/K$ in each nonempty conditional distribution in §786. For any threshold the mass below it is now an approximation to the length of an initial interval of the probability axis. The midpoint count divided by $K$ differs by at most $1/(2K)$, regardless of ties. Both endpoint errors add. For any start and specified width the **absolute** credit error is at most the sum of contributing class masses divided by $K$. With total mass at most one this is at most $1/K$. The same bound holds for every nonnegative combination of translated records with combined mass at most one. A convex average across any number of levels preserves the bound. Comparing the exact optimizer with the rounded optimizer twice gives forecast regret at most $2/K$. Integer rounding of $m$ final weights to mesh $1/Q$ adds at most $m/Q$ to this regret by [§766](#766-the-effect-of-changing-the-grid-and-the-precision-of-the-weights).
+
+Thus one can store at most $LK$ hypotheses per profile and answer a new question by translating or mixing profiles. A tighter score certificate comes from measuring the two actual marginal errors once. Take their sum in each class, weighted by its mass. It applies to *all* legal displays for that record, including ones selected adaptively. Under a fixed forecast the resulting bound concerns changes to the numerical decision. It cannot certify that the true author-supplied supporting words were well predicted.
+
+## 788. Multiple acceptable occurrences and the cost of choosing one
+
+For a fixed display $D$, let $h(D)$ be the indicator that at least one of a set of acceptable intervals is contained. Average the individual containment indicators over any probability distribution on these intervals to obtain $g(D)$, taking zero on an empty set. Then $0\le h-g\le{\bf1}\{\text{more than one occurrence}\}$. Both sides are identical for zero or one occurrence. Taking expectations gives the same bound uniformly over all displays. A decision maximizing this surrogate can therefore lose at most the probability of multiple occurrences against the optimum of the exact coverage objective, before any estimation error. Indeed $H(D^*)\le G(D^*)+\epsilon\le G(\widehat D)+\epsilon\le H(\widehat D)+\epsilon$. The same argument applies to averages over nested displays. A model fitted on candidate hits with no correction for repeated phrases instead estimates a count or utility and need not satisfy this probability guarantee.
+
+There is also an exact extension of the event method when the alternatives are known jointly. At a fixed width take the union of their acceptable start intervals from [§763](#763-the-derivative-of-evidence-visible-through-a-sliding-window). Scan the sorted events, adding a set's weight only when its active count rises from zero and subtracting when it returns to zero. A net rise still needs an entering event and a net fall a leaving event. The induction in §764 therefore holds, retaining all original events including those cancelled by the union. More generally the same sign argument works for any nondecreasing function of the individual visibility indicators within each level, with the additional cost of evaluating its changes. This is a separate assumption from knowing only the marginal probabilities of each candidate.
+
+## 789. Comparing the plan with every way to center it
+
+Choose any integer focus $c$ in the book. As a direct control center every view on that same word, shifting at the book edges to keep the view full. With $d_w=\lfloor(w-1)/2\rfloor$ the first word is $x_w(c)=\operatorname{clip}(c-d_w,0,N-w)$. This agrees with the [word convention](src/guten.py) for integer focus. Every such plan is nested. Its left endpoint cannot increase with the width, and its right endpoint is the clipped version of $c+(w-d_w)$ between $w$ and $N$, which cannot decrease.
+
+For any phrase $[a,b)$ of length at most $w$, successful left endpoints range from $\max(0,b-w)$ through $\min(a,N-w)$. Pull these limits back through $x_w$. The result is a run on the **focus** axis with inclusive lower limit zero if $b\le w$ and $b-w+d_w$ otherwise. Its exclusive upper limit is $N$ if $a\ge N-w$ and $a+1+d_w$ otherwise. Assign mass at the entrance and its negative at the exit for every width and phrase. Integrating this single list gives the exact cumulative credit at every focus in the book. Choose the earliest maximum. For $m$ phrases, $L$ levels this costs $O(mL\log(mL+1))$ by sorting, with no factor for the number of source words. The resulting direct method optimizes the **same forecast** over every shared center, including locations the model never suggested. Its score can never exceed the optimal nested plan's score.
+
+Example with $N=200$ and widths 10 and 40. Two possible single-word targets have indices 60 and 95 and weights two and one. A nested reader can keep word 60 in both views and include 95 in the second, for total five. A shared focus earning two at the first width lies between 55 and 64 inclusive. The widest such view ends at exclusive position 85 or earlier. It misses 95. Starting with the lighter word can earn at most four, and recovering only at the larger width earns at most three. Four is attainable by focusing on 60. Thus optimizing the common center is a substantive restriction even without model error.
+
+[Direct implementation](src/guten_direct.py) · [Enumeration and edge checks](tests/test_guten_direct.py)
+
+## 790. How valuable can a single unread neighborhood be?
+
+A book has integer words $0,\ldots,N-1$. The reader will return nested windows $X_1\subseteq\cdots\subseteq X_L$ of fixed widths. The credit of a phrase is its mass times the number of views containing it completely. For neighborhood $j$ the current information is an interval of possible midpoints $[l_j,r_j)$ and an integer upper bound $B_j$ on total nonnegative mass. A complete answer to this local computation reveals the intervals, each with midpoint $(a+b-1)/2$ for the phrase $[a,b)$ in that neighborhood, and their masses. Treat this as a query to a function. Do not assume the computation is free. Future responses must be independent of which other responses have been requested. We allow any admissible response in this class, including zero and all the mass on one word. An actual model can have a narrower set of possible responses.
+
+Fix a plan and define $c_j(X)$ to be the number of its views with nonempty intersection with $[l_j,r_j)$. No completed response can contribute more than $B_jc_j(X)$. A containing view includes the midpoint and hence an integer word of the neighborhood, even if the midpoint is a half integer. Conversely the narrowest intersecting view contains a word of the neighborhood, and all later views contain that same word. Put mass $B_j$ there. When $c_j=0$ any response works. **This bound is attained at every fixed plan** and by all unresolved neighborhoods at once. The maximizing responses can differ with the plan. Nesting matters. Two disjoint views might intersect opposite ends of one neighborhood and ask the same mass to be in two places.
+
+Let $F_S(X)$ be the sum of the actual contributions revealed on set $S$. The minimum and maximum possible *optimal scores* given this information are exactly
+$$
+ V^-(S)=\max_X F_S(X),\qquad V^+(S)=\max_X U_S(X),\quad
+ U_S(X)=F_S(X)+\sum_{j\notin S} B_j c_j(X).
+$$
+Zero unread contributions attain the first endpoint. For the other endpoint choose the responses above at one maximizing plan. This exchanges two maximizations over a finite set and bounded integer responses, with no exchange of expectation and maximum. The proof does not require independent probabilities or a ranking of the locations. It requires the uncertainty class to permit these simultaneous choices. For dependent responses the interval remains safe, though possibly wider than necessary.
+
+## 791. Turning an overlap condition into a containment condition
+
+Choose $D\ge \max_j (r_j-l_j)$. In the optimization of $U_S$, add $D$ to book length and every display width. Keep every start and replace an observed interval $[a,b)$ by $[a,b+D)$. Replace each unread neighborhood by **one** artificial interval $[r_j-1,l_j+1+D)$ of mass $B_j$. All these intervals have positive length and are inside the enlarged numerical domain. No text is appended.
+
+The ordinary containment test on the last interval reduces to $x<r_j$ and $l_j<x+w$, exactly the desired overlap. The original containment test is unchanged on known intervals. Feasible start ranges and differences between adjacent widths are also unchanged. Hence every feasible plan, its optimistic value and its tie order are preserved. Apply [the event recurrence](#764-why-planning-further-levels-creates-no-new-jump-locations) without modifying it. In particular a 96-word unread region can be worth a full hit in a 48-word view. Treating the region as an ordinary unmodified 96-word phrase would silently underestimate its potential.
+
+## 792. A necessary and sufficient stopping rule
+
+Resolve exact ties by the earliest largest display, then the earliest next smaller display, and so on. Let $Y$ be the first maximizing plan of $U_S$. Call each still unread $j$ with $B_jc_j(Y)>0$ active. The target of this certificate is **both** the earliest optimal plan and its numerical scores. For the uncertainty class of §790 we can stop if and only if there are no active neighborhoods.
+
+If none is active, $Y$ attains its full upper bound using only known mass. Nothing can improve it or produce an earlier tie. Every one of its displayed scores is fixed. Conversely suppose at least one is active. The completion attaining $U_S(Y)$ makes $Y$ the earliest maximizer, since every earlier plan has strictly smaller upper bound. In the zero completion the same plan has strictly smaller score. The optimal plan or its score must differ between the two completions. No single certified answer works in both. This necessity need not hold for identifying only a plan, or for a smaller uncertainty class. In particular it says nothing about the correctness of a marked answer.
+
+The computation can therefore proceed by resolving any active neighborhood, then integrating again. At most one read per neighborhood and one final integration suffice. There is a stronger statement for a prescribed sequence of allowable prefixes. No extension avoiding all currently active neighborhoods can certify the answer. In such an extension $Y$ retains its exact upper bound and earliest position, because no other bound can increase. Jump directly to the first allowable prefix containing **any** active neighborhood. Repeat. This reaches the shortest certifying allowed prefix and charges for every intervening observation, including those outside the winning view. With positive charges it is also the least expensive allowed prefix. An arbitrary order with individual access to the neighborhoods can do better.
+
+## 793. What even a perfect inspection order would have to pay
+
+Fix an entire realization of the answers and compute its earliest optimum $X^*$ and total integer score $v$. A certificate for this realization must reveal every positive-cap neighborhood intersecting $X^*_L$. Otherwise the same plan could have different scores at the two extreme settings of an unread neighbor. It also must reveal every $j$ with $LB_j>v$, since the allowed one-word response could beat $v$ all by itself. Under the assumed widths every word can belong to all $L$ views. These two rules alone can miss joint competitors.
+
+Write $d_j(X)= B_jc_j(X)-F_{\{j\}}(X)\ge 0$. For a subset indicated by binary variables $z_j$, the upper bound at $X$ is $U_\varnothing(X)-\sum_j z_j d_j(X)$. The exact constraints in addition to the compulsory observations are
+$$
+ \sum_j z_j d_j(X)\ \ge\ U_\varnothing(X)-v + {\bf1}\{X\text{ is earlier than }X^*\}
+ \quad\text{for every feasible }X.
+$$
+This is necessary because the right hand side excludes every better choice and every earlier tie under the most favorable allowed response for that plan. It is sufficient because $X^*$ is fully resolved and meets these comparisons. The unit on ties uses integer scores. An implementation can avoid enumerating all the plans. Solve the optimistic problem once for a proposed subset. If the certificate fails, at least one remaining positive $d_j(Y)$ on the first optimistic winner must be obtained. Branch only on those $j$. Eliminate duplicated subsets and branches whose positive cost already reaches a known valid answer. Induction on the number of unresolved sites proves that the least surviving cost is the exact minimum. Worst-case search is exponential. An observation order cannot use this lower bound as its decision rule because computing it needs the hidden observations. The bound is specific to the uncertainty class, input order restrictions, answer required and prices.
+
+## 794. The price of imposing a cap on a neural prediction
+
+The location weights of a full computation can exceed what a preliminary calculation suggests. A smaller cap is then a change to the forecast. Hold each location's conditional distribution fixed, and let $e_j$ be the total positive mass removed at that location. For any plan, the reduction in credit is at most $\sum_j c_j(X)e_j$. Thus if $X_c$ maximizes capped credit and $X_u$ original credit, the loss in original credit is bounded by
+$$
+ F_u(X_u)-F_u(X_c) \ \le\ \max_X\sum_j c_j(X)e_j\ \le\ L\sum_j e_j.
+$$
+The first bound uses $F_u(X_c)\ge F_c(X_c)\ge F_c(X_u)$. It can be evaluated by the same shifted problem as §791. An integer implementation that rounds the two conditional distributions separately should compute $e_j$ from the positive part of atom-wise differences, and add an analogous bound on the positive part in the reverse direction if it is nonzero. Alternatively round a full atom table first and shrink the entries proportionally, rounding *down*. The clipped table then never gains at an individual atom. This numerical result does not impose a corresponding bound on changes to the hit rate. An arbitrarily small shift can break a tie in favor of a passage that lacks the required words. A reader must track those changes directly.
+
+## 795. An exact inspection bound that depends on local crowding
+
+The branch search in [§793](#793-what-even-a-perfect-inspection-order-would-have-to-pay) can slow down even on a short synthetic example. Many equally convincing rivals in unrelated places can each offer several ways of excluding them. Trying all combinations across places is unnecessary. The following method computes the same minimum without branching over the entire history. It assumes positive costs, additive weights and the same independent uncertainty sets.
+
+Order the cores by nondecreasing left endpoint. Put $W=w_L$ and define
+$$
+ A_j=\{i\le j : r_i-1 \ge l_j-W+1\}.
+$$
+Include $j$ itself. Any maximal display of length $W$ that intersects core $j$ can meet only cores in $A_j$ among those processed so far. Indeed two integer positions in one such display differ by at most $W-1$. A phrase with a half-integer midpoint can contribute only where the corresponding core is intersected. The statement covers arbitrarily long phrases and irregular core lengths. No term in a smaller view can contribute outside the largest one.
+
+Use the compulsory observations, true optimum $v$ and tie convention from §793. Start with one empty assignment costing zero. In step $j$ append to each assignment the two possible decisions for $j$, requiring inspection when compulsory. Keep only the least cost of the same pattern on $A_j$. Compare the optimistic score **on this active subset alone** against $v$, rejecting scores above $v$ and earlier plans tied at $v$. Ignore unprocessed and forgotten cores entirely in that optimization. A previous violation cannot disappear when more cores are included, since a contribution after either assignment is nonnegative. Every newly created violation must have positive contribution from the latest core. All other contributing processed cores then lie in $A_j$. Thus this local check rejects precisely the new violations, by induction. A removed bit can never be needed again because later left endpoints cannot decrease. Keeping just the cheapest history for a pattern is therefore exact. At the end take the least cost among surviving assignments. The compulsory observations ensure that the target value and the target plan's individual scores are known. Check that plan again against the full optimistic equation.
+
+If $b=\max_j |A_j|$, there are at most $2^b$ patterns at any stage, and at most twice that many extension attempts. With $K$ cores this uses $O(K2^b)$ calls to the event solver on at most $b$ cores, plus initial and final full solves. Hashing and keeping one predecessor per state suffice. The implementation uses full witness masks and positive prices to discard extensions already more expensive than a known certificate. For disjoint cores of length at least $h$, $b\le 1+\lceil (W-1)/h\rceil$ since each earlier core reaching the last $W-1$ words has an end there, and these ends are at least $h$ apart. With many tiny cores, the worst case can still be exponential. The online reader is unchanged. This improves the *cost of checking a lower bound* and identifies when one could hope for cheaper inspection. It does not disclose those choices in advance.
+
+## 796. The last layer a reusable memory must reach
+
+Fix a causal transformer with independent normalizations at each token and layer, position assignments independent of later tokens and no training-time randomness. An invocation may commit in advance to a finite set of possible exit layers. Let $D$ be its maximum, and suppose every readout uses residual states through its chosen exit. The output is a single decision without any following generation. The prefix writer can terminate immediately after storing the keys and values of layer $D$ at every prefix token.
+
+Indeed, the input to layer $j$ depends only on layers strictly below $j$. For any prefix token that input does not depend on a later token. The needed keys and values are functions of this input, its position and the parameters of layer $j$. They never require the output of layer $j$ at that token. Thus computing the preceding $D-1$ prefix blocks and the final two projections suffices. Induction at each new token and through the layers proves that the decision is unchanged in real arithmetic. Key normalization, rotary positions and the mask must also be preserved. In particular, the decision rule can use every earlier four-letter readout in the [trajectory equation](#780-learning-a-causal-path-of-opinions).
+
+For $n$ prefix tokens, dense work $C$ per token per layer, attention work $A$ per visible pair and $K$ per key-value projection pair, the idealized multiply-add cost becomes
+$$
+ P_D=(D-1)\left[nC+A\,n(n+1)/2\right]+nK.
+$$
+This charge omits normalizations, data movement and any padded arithmetic. For constant-size caches at all layers the stored size scales exactly as $D$. An exit at 28 rather than 36 saves $8/36$ of those bytes. The arithmetic reduction can be different. With a possible fallback at 36, a ready cache capable of serving every request immediately by ordinary attention still needs the later entries. The average depth on incoming questions alone does not give the prefix cost. A separate scheme could delay, compress or reconstruct that work, with corresponding costs.
+
+## 797. A single attention field for independent suffixes
+
+Given a fixed written prefix and $b$ independent suffixes, concatenate the suffixes and retain the prefix only once. Number suffix tokens by $i=(g,t)$, meaning the $t$-th word piece of suffix $g$, starting at zero. Give it absolute position $n+t$. The visible set $M_i$ contains every prefix position and just those suffix positions $(g,u)$ with $u\le t$. At one head write, for the current scaled query $q_i$,
+$$
+ F_i(s)=\log\sum_{j\in M_i}\exp(q_i^\top k_j+s^\top v_j).
+$$
+The attention contribution is $\nabla_s F_i(0)$. Every term has the same position and visibility it had when processing request $g$ on its own. Hence the potentials are identical to the separate ones at every $s$, and so are all derivatives. Other operations of a transformer block act separately per token. Induction proves equality of all suffix states. Each head may have its own weights. A shared key-value head causes no change to the proof. Neither moving a suffix's rotary positions to its concatenated indices nor relying on a conventional causal mask alone gives this result. A mask alone leaves the changed rotation relative to the prefix. A position reset alone allows another request to change the denominator.
+
+For lengths $l_g$ and $l=\sum_g l_g$, useful pairs per layer total $nl+\sum_g l_g(l_g+1)/2$. A rectangular implementation can visit as many as $l(n+l)$, up to $l^2-\sum_g l_g(l_g+1)/2$ extra pairs. Measured speed depends on utilization and memory traffic. In particular the packed foreground can reuse one prefix without the output decisions being statistically independent, since they concern one article. Resample articles. Rounding can move a close score across a decision boundary. A paired test comparing each packed result with its separate calculation measures this drift. Changing sibling token values at fixed shapes tests a different property, independence of **content** from other requests in the same batch. Neither finite check establishes accuracy on a new collection.
+
+## 798. Paying for an address by extending each interval
+
+Work on a line of $n$ elementary source units of cost one. Pick an integer $h\ge0$. Every nonempty contiguous excerpt incurs an additional cost $h$. A display $X$ is a subset of the source. Its cost $c(X)$ is its cardinality plus $h$ times its number of maximal runs. It can be cheaper to add a missing word than to start a second quotation. The reward $F(X)$ is a sum of nonnegative integer weights $w_e$ for all phrases $e=[a_e,b_e)$ wholly in $X$. All coordinates are integers. Use separate lines when joining across a source boundary is forbidden.
+
+Give word $i$ the requirement $[i,i+1+h)$ on a longer line of $n+h$ unit sites. Then a phrase must obtain $e^+=[a_e,b_e+h)$. Write $D(X)$ for the union of word requirements and $R(Y)$ for the words whose full requirements lie in $Y$. Let $G$ count the extended phrases covered in $Y$. These maps preserve inclusion and satisfy
+$$
+ G(Y)=F(R(Y)),\quad |D(X)|\le c(X),\quad c(R(Y))\le |Y|,\quad X\subseteq R(D(X)).
+$$
+The first equality follows by taking a union of overlapping or touching word requirements within one phrase. For the second, each run extends by $h$, then overlaps reduce the count. For the third, each run of length $l>h$ in $Y$ yields exactly one run of length $l-h$, and shorter runs yield none. Hence at every budget the maximum reward is identical on the two lines. At every price $\lambda\ge0$ the maxima of $F(X)-\lambda c(X)$ and $G(Y)-\lambda |Y|$ also coincide, by applying the inequalities in opposite directions. A display extended and then read back fills precisely the internal gaps of length at most $h$. In fact $|D(X)|$ is the **minimum** price in words of any superset of $X$. Indeed $c(T)\ge |D(T)|\ge|D(X)|$ for any superset $T$, and $R(D(X))$ attains this bound.
+
+Apply [§39](#39-one-equation-for-all-prices-of-complete-evidence) to the extended line. Its unique price field $u$ solves the same strongly convex energy problem. The original field at $i$ is the sliding minimum of $u$ on its requirement. At each price the weak upper level gives the largest optimal display on the original line. To prove maximality take any optimal $X$. Its extension must be optimal, so it is included in the largest extended optimizer. Reading that one back includes $X$. This also works at zero. At a positive price the extended optimum has no unproductive run of length at most $h$. Optimizing the extended problem and projecting back can only discard charge at a partially filled budget. See [§278](#278-eliminate-the-gaps-before-pricing-reading-time) for the faster special case of gains on individual paragraphs.
+
+Interior sites between successive extended endpoints always occur together in phrases. At any positive price a maximizer pays either the entire cell or none of it. At zero the largest one takes the entire line. We can replace the cell by one weighted site with cost its length. Ignore uncovered cells at positive prices. There are at most twice as many such sites as positive-weight phrases, independent of the total length of the source. At a budget splitting a cell the price bound of [§40](#40-how-to-compute-the-field-on-intervals) still applies to every partial selection on the original unit line.
+
+## 799. A bound on the depth of the exact price decomposition
+
+Here is a useful safeguard for an integer implementation of [§40](#40-how-to-compute-the-field-on-intervals). This bound applies to any nondecreasing supermodular reward normalized at the empty set, with integer values and positive integer modular costs. The reward need not be a sum of intervals. For one recursive subproblem let $C,W$ be its total cost and reward, $g=W/C$ and $H=\max_A [F(A)-gC(A)]$. Write $P=CH$. This is an integer in $[0,CW]$. A node splits only if $P\ge1$. **Each grandchild's potential is at most one quarter of $P$.** This controls depth even if a split peels away only a single word.
+
+A split at an optimizer partitions into an upper child on the selected sites and a lower child on the remaining sites after contracting the selected sites. Let $c$ be the cost of the child we follow. Its slope is $g'=g+H/c$ for the upper child and $g'=g-H/c$ for the lower. In the upper child every loss on deleting sites is at least $g$ times their cost, by optimality of the parent's selected set. In the lower child every gain on adding sites is at most $g$ times their cost. If the child's own split has upper cost $a$ and lower cost $b$, its height $H'$ therefore satisfies
+$$
+ H'\le (H/c)b\quad\text{in the upper child},\qquad
+ H'\le (H/c)a\quad\text{in the lower child}.
+$$
+In particular heights never increase. If the next step takes the same direction, its potential is at most $abH/c\le cH/4$. For a change of direction take, for example, upper then lower. The new problem has cost $b$. On any selected part of cost $x$, gain is at most $g'x$ by the second split, and loss from deleting the complement is at least $g(b-x)$ by the first split. With the new slope $s$ the excess is at most
+$$
+ \min\{(g'-s)x,(s-g)(b-x)\}\le (g'-g)\,b/4.
+$$
+The slope $s$ lies in $[g,g']$ by the two inequalities at the endpoints. Intersect the two affine bounds in $x$ and use that the product of two nonnegative numbers of fixed sum is at most one quarter its square. Thus the new potential is at most $b^2H/(4c)\le CH/4$. The other change of direction follows by interchanging upper and lower. This completes the proof.
+
+Along any path the number of price solves, including the terminating one, is at most $2\lfloor\log_4(CW)\rfloor+3$ for $CW\ge1$. A zero-reward root needs no split. This is a bound in terms of **input precision**. It is not a bound in terms of the number of distinct switches alone. The decomposition is a form of farthest-point subdivision of a planar concave envelope. The argument uses supporting lines and integer areas. It makes no claim to a new general convex hull algorithm. See [Goodrich (2025)](https://doi.org/10.1016/j.ipl.2025.106558) for a limitation on a stronger claim about Quickhull.
+
+## 800. One price in almost linear work, even for long overlapping phrases
+
+Let $0,\ldots,n-1$ now index charged cells, $c_j$ their positive lengths, $x_i=\sum_{j<i}c_j$ and $Z_i$ the best price-adjusted value on cells before $i$, multiplied by $C=x_n$. Use price $W/C$ from [§799](#799-a-bound-on-the-depth-of-the-exact-price-decomposition). Give atom $e=[a,b)$ the scaled weight $Cw_e$. For a possible last run starting at $l$, store the intercept
+$$
+ I_l(r)=Z_l+Wx_l+C\sum_{a\ge l,\ b\le r} w_{[a,b)}.
+$$
+The recurrence is $Z_r=\max(Z_{r-1},\max_{l<r} I_l(r)-Wx_r)$. An optimizer omitting the last cell is covered by the first option. Otherwise split at the beginning of its last run. No earned interval crosses a missing cell. Conversely, joining the chosen run to a preceding optimum might pick up a crossing phrase but can never *lose* credit. Hence the recurrence is exact, including when a site represents a large interval of identical requirements.
+
+When the endpoint advances to $r$, first insert start $r-1$ with intercept $Z_{r-1}+Wx_{r-1}$, at least the previous maximum by the recurrence. Then for each interval closing now, add its scaled weight to every intercept with $l\le a$. For two starts $i<j$, the difference $I_i-I_j$ never decreases once both starts are present. Discard $j$ permanently as soon as the difference is nonnegative. Keep just the strictly increasing sequence of records and the difference between each pair of successive records. Adding $v$ to the prefix can affect only the first gap immediately *after* that prefix. Subtract $v$ from the gap. If the result is positive, finish. Otherwise delete its right record, subtract the unspent part of $v$ from the next gap and continue. Upon exhausting the list add the residual to the maximum. Store the earlier predecessor on ties in intercept, preferring to omit the last cell on a tie with $Z_{r-1}$. These conventions pick one optimizer at a separation step. All threshold prices are independent of that choice.
+
+A disjoint-set data structure with union by size and path compression stores each group of deleted starts followed by its one live successor. Keep the two outside indices at the root. The group of $a+1$ gives the next live record after $a$. The smallest member of the sentinel's group, minus one, is the last live record. Each deletion joins neighboring groups. Thus closing $m$ intervals visits at most $m+n$ gaps or sentinels. The [implementation](native/bind.cpp) spends $O((m+n)\alpha(n+1))$ amortized time and $O(m+n)$ space for a single price, including traceback. A simple scan of every intercept after each insertion is an independent implementation of the same recurrence. Exhaustive tests separately solve the original problem without extending the intervals.
+
+At a split, each interval travels to just one child, as do the cells. The undecided portion is still an interval in the compacted order. Add the event lists for each depth. With $m$ input intervals of positive mass, after sorting the initial endpoints, $n\le2m$. In exact unit-cost arithmetic the total is
+$$
+ O\big(m\log(m+1)+m\,\alpha(2m+1)\min\{m,\ 1+\log(CW)\}\big)
+$$
+for $m>0$. A stack of unresolved disjoint problems takes linear space. Coordinates and total weights are limited to $2^{60}$ each. Prefix lengths and weights fit signed 64-bit integers. All totals, differences, comparisons of fractions and products by four fit signed 128-bit temporaries, since the nonnegative intercepts are at most $3CW$. This concerns the discrete inputs. Replacing a continuous prediction by fixed-point weights can change which phrases should appear.
+
+**Related formulations.** The dual mass allocation of [§41](#41-audit-stored-scores-without-the-original-solver) gives an alternative reading. A job of volume $w_e$ can be served over its interval $e$, and a cell of length $c_i$ has a constant processing rate. Minimizing integrated squared rate gives exactly these entry prices. At the optimum, each job can put volume only on its lowest-rate cells, which is the supporting-vector condition in §41. This relates the problem to [Yao, Demers and Shenker's minimum-energy schedule](https://graal.ens-lyon.fr/~lmarchal/scheduling/Yao-FOCS95-Energy.pdf) and the [survey of deadlines and energy](https://link.springer.com/article/10.1007/s10951-015-0463-8). Here the specific issue is opening quotations, preserving addresses and certifying the loss at a hard limit. No priority claim about speed scaling is needed.
+
+## 801. Checking all prices without the pricing algorithm
+
+For every covered cell $i$ of length $c_i$ with candidate rate $u_i$, request exactly the load $c_i u_i$. Each positive phrase supplies its mass to cells within its extended interval. The test is to allocate this work, **using only cells that attain the minimum rate in that interval**. Such an allocation certifies the entire price field. Indeed, for any $z$ the credits $\sum_e w_e\min_{i\in e} z_i$ are bounded above by $\sum_i c_i u_i z_i$, with equality at $z=u$. Substituting into the energy in §39 proves optimality and uniqueness. Conversely at an optimum the subgradient condition for each minimum supplies such an allocation by convex combination.
+
+The [independent audit](native/bind_audit.cpp) sweeps in increasing address order. Fill each cell from available work with the earliest ending address first, resuming any uncompleted job later. If an allocation to these loads exists, this greedy one also exists. In a feasible schedule consider the first differing assignment. The desired job is available and must run later. Exchange its later work with the later-deadline job that ran here instead. Both windows allow the exchange. Repeating the exchange within this cell fills the greedy choice. This exchange proof initially ignores the requirement of minimum rates. For a correct field **every** feasible allocation attaining the given loads automatically meets it. The sum of the costs of assigning the jobs at prices $u$ equals $\sum_i c_i u_i^2$ for all such allocations. One minimizing allocation exists by the subgradient condition. A positive assignment away from an individual minimum would make this same sum strictly larger.
+
+Verify that every positive job has a complete sequence of cells from release through deadline. Two monotone stacks give the nearest strictly smaller rate on either side of every cell. Each piece of assigned work can then be checked with two integer comparisons. A job that is interrupted must resume on the same rational rate. With rates in lowest terms, one denominator suffices for its whole lifetime. Each allocation completes a job or fills a cell, so there are at most $m+n$ of them. The deadline heap and endpoint lookup give $O((m+n)\log(m+n+1))$ time. The verifier takes no split history, price probe or prediction weights learned from text other than the declared interval masses.
+
+## 802. Exact hard limits by keeping the address minus the budget fixed
+
+A hard limit can fall between price levels. Take the extended line of [§798](#798-paying-for-an-address-by-extending-each-interval), compressed at its phrase endpoints. There is a least-cost maximizer for every hard limit using only whole cells. A partial cell completes no phrase at that cell and can be dropped. Write $T(r,b)$ for the best value before cell $r$ under budget $b$. With $B$ the largest budget, reward each phrase by $(B+1)w$ and subtract the actual cost. This tie rule preserves all comparisons of different integer rewards. The empty display gives value zero. Let $x_r$ be the cumulative cost. The recurrence for a nonempty last run is
+$$
+ T(r,b)=\max\left(T(r-1,b),\
+ \max_{\substack{l<r\\x_r-x_l\le b}}
+ \left\{T(l,b-x_r+x_l)+x_l-x_r+(B+1)
+        \sum_{a\ge l,\ d\le r}w_{[a,d)}\right\}\right).
+$$
+The argument for [§800](#800-one-price-in-almost-linear-work-even-for-long-overlapping-phrases) applies unchanged. An adjacency can only improve the displayed value and every optimum has a last run or omits the last cell.
+
+For $u=x_r-b$ compute all states on this same diagonal in increasing $r$. The outer loop takes $u$ in increasing order. The skip term has diagonal $x_{r-1}-b<u$ and is known. Every possible opening uses budget $x_l-u$, hence the *same* diagonal as the closing. On this diagonal give each new start intercept $T(l,x_l-u)+x_l-u$. This is at least the previous maximum by the recurrence. Close each phrase with a prefix addition over starts at most $a$. The price solver's rules for deleting dominated starts apply verbatim. Subtract $b$ from the current maximum to compare with the skip. The active endpoints satisfy $u\le x_r\le u+B$. If there are none, jump to the next value $x_r-B$ with $x_r\ge u$. A span of a trillion source words therefore need not create a trillion states.
+
+After sorting, each endpoint visits exactly $B+1$ diagonals. Each closing is considered at most $B+1$ times. Including traceback storage, the [integer solver](native/bind_cap.cpp) uses $O((n+m)(B+1)\alpha(n+1))$ time and $O((n+1)(B+1)+m)$ space for $n$ cells, $m$ intervals and all hard limits through $B$. The budget dependence is pseudopolynomial. Even disjoint intervals with arbitrary integer lengths and weights include ordinary knapsack. For unit costs the problem is a weighted interval instance of the densest subhypergraph problem. [Chlamtáč and colleagues, §7](https://arxiv.org/pdf/1605.04284#page=15) gave a polynomial method for the unweighted interval case via minimum union. Our calculation uses budget as a coordinate, permits different rewards and lengths, and charges for a jump between excerpts. We make no claim of priority.
+
+The [wrapper](src/bind_cap.py) allows compulsory and unavailable cells. Ignore every reward touching an unavailable cell. Subtract the cost of the compulsory set and add its completed rewards as a constant. Remove those cells from every remaining requirement. The unfulfilled part remains an interval after compaction. This proves conditional optimality. A forward sequence makes the previous display compulsory and a backward sequence forbids everything outside the next display. A third rule fixes the complete higher-priced groups, forbids the lower-priced groups, and optimizes only within the block cut by the budget. It also retains any previous purchase within that block. The price bound remains valid. Two unequal capacities need not share an optimizer. A two-cell phrase with value 50 and a disjoint singleton with value 24 force opposite choices at capacities two and one. The three nested methods therefore have different guarantees from the independent optima.
+
+## 803. Optimism when the possible phrase boundaries are public
+
+Keep the $L$ increasing widths and earliest tie rule of [§792](#792-a-necessary-and-sufficient-stopping-rule). Write $c_X(P)$ for the number of views in a nested plan $X$ that wholly contain a phrase $P$. A paid region has a known weighted list of phrases. Let $K(X)$ be their summed credit. For each unpaid region $j$ the public unscored list $\mathcal A_j$ is fixed, and the unknown weights are arbitrary nonnegative integers of total at most $B_j$ supported on this list. The regions are independently completable. An empty list or a zero cap is allowed. All the guarantees below concern that uncertainty class. In particular known punctuation alternatives may be used, but the eventual model's top 32 choices are private until paid for.
+
+For any sublist $T$, write $d_i(x,T)$ for the indicator that a width-$w_i$ view starting at $x$ contains at least one member of $T$. Since the views are nested,
+$$
+ \max_{P\in T}c_X(P)=\sum_{i=1}^{L}d_i(x_i,T)
+$$
+with an empty maximum interpreted as zero. Any phrase fitting in the smallest successful view attains the maximum. Thus
+$$
+ U(X)=K(X)+\sum_{j\ {\rm unpaid}} B_j\sum_i d_i(x_i,\mathcal A_j)
+$$
+is attainable, with one phrase per successful region. This is sharper than the midpoint bound and still admits the stopping rule of §792 for exact positions **and** scores. Use the proof there with a positive unread contribution in place of a positive overlap.
+
+An interval $[a,b)$ contributes starts in $[b-w_i,a]$ if nonempty, clipped to the legal range. Merge these ranges within each alternative list. The indicator can change upward only at $b-w_i$ and downward only at $a+1$. The argument of [§764](#764-why-planning-further-levels-creates-no-new-jump-locations) still applies if we keep **all** raw alternative endpoints, even hidden ones at which the merged indicator does not change. Indeed a rising event of a prior sliding maximum at $b-w_{i-1}$ reaches the current level at $b-w_i$. A fall at $a+1$ can leave on the left at $a+1$. A phrase fitting at the previous level still fits now. Include start zero and clip to legal positions. This gives a sparse nested maximum and earliest traceback without scanning unmentioned source words. Dropping currently hidden endpoint positions in every layer without this propagation check can be wrong.
+
+## 804. Paying for the display alone
+
+Can we avoid learning an exact value that the reader never requested? Let $X$ be the earliest plan maximizing $K$ under the zero completion. It is the only possible universal earliest plan. Take integers $0<p\le q$. For a competing plan $Y$, write $F$ for the unknown full reward. Its strongest possible violation of a $p/q$ fraction of optimum at $X$ is
+$$
+ D_X(Y)=pK(Y)-qK(X)+
+ \sum_{j\ {\rm unpaid}} B_j\max\left(0,\max_{P\in\mathcal A_j}
+                 [p\,c_Y(P)-q\,c_X(P)]\right).
+$$
+Indeed the expression $pF(Y)-qF(X)$ is linear in each separate unknown measure. Move all of the mass to a maximally improving phrase, or assign zero if nothing can help. This proves equality and produces a counterexample whenever the bound is violated.
+
+Consequently $qF(X)\ge p\max_Y F(Y)$ for every completion exactly when $\max_Y D_X(Y)\le0$. For $p=q=1$, the maximum is at least zero because $Y=X$ is feasible. Universal agreement on the earliest positions additionally requires that no earlier plan reaches zero. Equivalently the earliest maximizing rival is $X$ and its violation is zero. This condition is necessary and sufficient for an exact display. For $p<q$ the test is exact for a **specified** display. A different robust candidate can exist even if the earliest known optimum fails.
+
+For example, consider one view of width one on two words. A known unit of credit is on the first word. An unknown region could assign an additional unit to that first word or nothing at all. The best display is always the first word but its numerical score can be one or two. An exact-score reader must pay. A position reader can stop. Conversely, if the unpaid unit can appear on an earlier tied word, that word can win. The earliest tie is part of the decision.
+
+## 805. Reducing the rival to a small number of ordinary integrations
+
+For a fixed $X$, group each missing region's phrases by the known integer $h=c_X(P)$. Write $T_{jh}$ for that class. The improvement term in §804 is
+$$
+ \max\left(0,\ \max_{h=0}^{L-1}
+    \left[p\sum_i d_i(y_i,T_{jh})-qh\right]\right).
+$$
+The option $h=L$ cannot help. Omit a positive $h$ if the shortest phrase in the class cannot fit in enough widths to have strictly positive improvement. The $h=0$ option already covers zero or more, even with no phrases. We never need a separate skip option. Choose one class per unpaid region. Its penalty is constant and its remaining contribution is an ordinary nonnegative containment score of §803. The maximum over choices and over $Y$ commutes. Among all equal optima take the earliest $Y$. Evaluate its actual per-region contributions again to verify the result independently of the chosen classes.
+
+Only regions with a possible phrase inside the largest view of $X$ can have positive $h$. If $r$ such unresolved regions remain, the number of integrations is at most $L^r$, often much smaller after eliminating options. This is a local bound. Nothing assumes a uniform cap on the number of regions in an arbitrary book. For fixed width count and a bounded number of overlapping regions, work is independent of total source length after obtaining the public lists. For crowded regions the dependence on $r$ can be severe.
+
+A failed test on the zero-completion incumbent always identifies a positive unpaid contribution. A rival relying only on known rewards could neither beat an optimum of $K$ nor tie it earlier. Inspect one of the positive contributors and repeat. At most one observation per candidate is needed. A certified answer remains valid when more responses consistent with its uncertainty model arrive. To test hindsight deletion for the approximate case keep the **same** candidate $X$. Reoptimizing the zero completion after deletion can change the candidate and obscure what is being certified. The proof makes no monotonicity claim about the strongest rival's margin when $X$ itself changes.
+
+The required optimality concerns the sum over levels. A fractional guarantee permits a different address, a different score distribution over widths and a very different result on the actual reference phrase. It also permits any decision when the optimum is zero. [Experimental plan](VETO.md).
+
+## 806. A lower bound when the goal is the display alone
+
+Fix all realized responses. Let $X$ be the earliest plan using all of them. For each region $j$ keep the other responses fixed and allow only $j$ to vary. If §804 finds a violation of the exact display in this smaller uncertainty set, every certificate for the realized instance must inspect $j$. Otherwise both the actual responses and the completion that changes $X$ would be compatible with the observations of the alleged certificate. Summing the charges gives an order-independent lower bound. Testing only regions purchased by a known correct certificate suffices, since any omitted one already admits that certificate. For the positions-and-score requirement use §803 under the same test. For a fractional requirement the lower bound is for that particular realized output $X$ and can miss the possibility of certifying a different output more cheaply.
+
+Conversely try removing the costliest already purchased response and test the condition again. If it passes, delete that response and continue. Tests that fail cannot later become feasible as information is removed, provided $X$ stays fixed. This gives an inclusion-minimal certificate and an upper bound on the cheapest one. Jointly necessary alternatives can leave a gap between the two bounds. When the bounds meet we have the exact minimum for this realization. Both calculations assume hindsight and neither is available to the decoder.
+
+## 807. Closing the gap for a fixed required display
+
+Suppose an observer must certify the fixed $X$ on this realization. For an exact-score certificate first require every positive-cap region with an allowed phrase contained anywhere in $X_L$. A completion with mass zero there and another concentrating mass on the phrase would otherwise change the score of $X$. With these regions fixed, use the same positions-only test. For a positions-only or fractional certificate this extra constraint is absent.
+
+Having revealed the compulsory region set from §806, consider a failing observation set $S$ and its first maximizing rival $Y$. For each still-unpaid $j$ define
+$$
+ e_j=B_j\max(0,\max_{P\in\mathcal A_j}[p c_Y(P)-q c_X(P)])
+       -[p F_j(Y)-q F_j(X)]\ \ge 0,
+$$
+where $F_j$ is the **actual** hidden contribution of that region. Revealing $j$ reduces the violation for this particular $Y$ by exactly $e_j$. It may remove the threat even if the first term is zero, because the actual response might help $X$ more than $Y$. Every certifying superset must therefore contain at least one unpaid region with $e_j>0$. This also applies to an earlier tie at zero. Branch on all such regions. Eliminate repeated sets and those whose cost is already as high as a known valid certificate. By induction the resulting minimum cost is exact for this realized instance and this fixed return value. The computation can be exponential. It requires the very information that is hidden from the operational method.
+
+## 808. Reconstructing the possible phrases from their boundaries
+
+The [public replay](REPRODUCE.md#iz-prove-the-display-without-buying-its-score) need not store millions of correlated alternatives separately. Number words from zero and take a core $[u,u+d)$ of $1\le d\le96$ words contained in one original passage. Phrases have length $\ell\le224$ and midpoint $m=\lfloor(a+b-1)/2\rfloor$ inside this core. Then
+$$
+a-u=m-u-\lfloor(\ell-1)/2\rfloor\ge-111,\qquad
+b-u=m-u+\ell-\lfloor(\ell-1)/2\rfloor\le d+112\le208.
+$$
+Store 320 bits for the offsets $-111,\ldots,208$. Set one bit for each endpoint of an admissible punctuation pair, excluding the mandatory core pair. The decoder takes all increasing pairs of set bits, checks the length and midpoint, adds the core and sorts without duplicates.
+
+Every original alternative is restored, since both of its endpoints were present or it was the core. Conversely a pair assembled from two different original alternatives is legal when it passes the two checks. Both endpoints belong to the same original passage because the midpoint of each original alternative lies in this core, which never straddles a passage boundary. No paired punctuation condition is imposed other than membership, length, order and midpoint. When the fallback core is itself a punctuation pair, any of its endpoints needed elsewhere has been retained by that other pair. Including a nonpunctuation endpoint of the fallback as if it were punctuation could create spurious combinations. A filter depending on syntactic relationships between the two endpoints would in general invalidate this coding argument.
+
+This fixed-size geometry is **only** the unscored list for one core. Positions, lengths, the original text, questions and the conditional weights or a way of obtaining them are separate. It does not show compression of meaning.
+
+## 809. Commuting the choice of a reader with the construction of a forecast
+
+Take one request. A first observation $s_j$ is available for every candidate $j$. For paid indices $j\in I$, observing the joint model gives an additional response $r_j$ including a scalar $t_j$. Define
+$$
+ M_j=\begin{cases}
+  m(\min(t_j,s_j+2))&j\in I,\\
+  m(s_j)&j\notin I,
+ \end{cases}
+ \quad m(a)=\operatorname{round}\{2^{40}\exp(\min(a-6,0))\}.
+$$
+Rounding to nearest, breaking ties to even, is monotone. Thus the first case agrees with capping **after** mapping the two scores to integers. Let $P_j$ be the distribution from the syntax predictor when $j\notin I$ and the reply predictor otherwise. Both may use the book geometry, this request and initial search features. The reply predictor uses only its own additional response. Neither uses other candidates' replies. The complete forecast for $I$ has atoms of integer weight $\lfloor M_jP_j(A)\rfloor$ on possible phrases $A$. As usual we verify the rounded sum is at most $M_j$. Midpoints belong to the owning core.
+
+There are two decisions with different costs. First a causal policy chooses $I$ using only $s$ and the replies it purchases. The policy does not need the $P_j$ to decide this set. Now all $M_j$ are known. A second procedure may ask for a distribution $P_j$ at any location without additional joint inference. These are functions of already obtained inputs. Until evaluated, bound the reward of that region in a view by $M_j$ times the indicator that the view intersects the core. For a nested stack these indicators give an upper bound on the region's total. The artificial intervals of [§791](#791-turning-an-overlap-condition-into-a-containment-condition) sum the bounds and all known terms exactly.
+
+Take the earliest plan maximizing this mixed score and expand the distributions of all unresolved regions contributing a positive bound to it. Recompute the maximum. Each such pass removes at least one location from the unknown set, and can never increase the maximum. At termination the returned plan's optimistic score is its actual score at **every** level. A better plan or an equally good earlier one would have had an optimistic score at least that good, contradicting the choice of the earliest optimistic maximizer. Hence at most $K+1$ integrations give the same positions and integer scores as immediately expanding all $K$ distributions. Zero masses need no special case. Requesting the contributors in a single batch preserves the result. It may evaluate more distributions than stopping to reconsider after each one.
+
+This proof conditions on the exact numerical replies and the candidate list. It does not imply equality with an independently batched model using a different numerical path. It also does not imply equality to the forecast for any different $I$, including $I$ containing all candidates. Thus the [earlier lower bound](#807-closing-the-gap-for-a-fixed-required-display) is respected. We ask for a different quantity, then evaluate its agreement with the external reference separately.
+
+## 810. Reading only a prefix and replaying its decision
+
+Order the locations once by decreasing $s_j$, using ascending original position **in the shortlist** to break a tie. Write $a_i$ for the ordered scores and $b_i=\min(t_i,a_i+2)$ for the ordered credited observations. A policy has a minimum $l$, maximum $u$ and gap $g$. Use one of three cutoffs.
+
+1. Choose all scores $a_i\ge a_1-g$ before reading any reply, subject to $l\le |I|\le u$.
+2. Buy the first $l$. Choose all remaining scores $a_i\ge\max_{j\le l}b_j-g$ up to $u$.
+3. Starting at $k=l$, buy one more if $k<u$ and $a_{k+1}\ge\max_{j\le k}b_j-g$. Repeat with $k+1$.
+
+The third rule can only become more selective as the prefix grows. For common $l,u,g$ its final count is at most the second rule's count. The first is incomparable because a paid score may rise or fall. Each event $|I|\ge k+1$ depends on at most the first $k$ replies and initial features. Thus replacing any unpaid replies by alternatives cannot change the purchase, and a loop over all requests can batch the next submissions without requiring unobserved values. This holds for fixed numerical responses. Because all three produce an initial segment, conditional on its final length the mathematical forecast is the one for the corresponding fixed count. It is valid to **check** that equality by indexing the earlier experimental table after the selector has stopped. Using the fixed table of evidence marks to decide when to stop would give the selector extra information. The [live service](DEFER-LIVE.md) instead computes every answer from the newly observed replies.
+
+Neither a posterior coverage bound nor a universal decision rule follows from a logit gap. For instance, an interval disjoint from a high-scoring cluster can win if its proposal is concentrated and the cluster's credits are spread among long incompatible phrases. This motivates measuring both the bill and the resulting displayed evidence.
+
+## 811. Three different cost comparisons at one operating point
+
+Let $(c_i,h_i)$ give the bill and the number of views containing complete evidence for a fixed choice $i$ made on every query. A mixed control draws from these choices with the same probabilities for each request. By linearity, total expected cost and expected hits lie in the convex hull of these pairs. The choices may be correlated across requests as long as their marginal probabilities are the same and independent of the question. Variation in the realized bill is a separate matter.
+
+For a proposed adaptive method $(c,h)$ and a minimum quality $H$, define
+$$
+ C(v)=\min_{\pi\in\Delta}\left\{\sum_i\pi_i c_i:\sum_i\pi_i h_i\ge v\right\},
+ \qquad
+ A(u)=\max_{\pi\in\Delta}\left\{\sum_i\pi_i h_i:\sum_i\pi_i c_i\le u\right\}.
+$$
+With $c>0$ the eligibility comparison is $C(H)/c$ **and** $h\ge H$. The same-quality comparison is $C(h)/c$. The same-cost comparison is $h-A(c)$. If $h>H$, a gain greater than two at equal quality can coexist with a gain less than two at the minimum threshold. A method below the quality floor may still dominate every nonadaptive mixture at its own cost. If the quality exceeds all $h_i$, there is no control at that quality and we leave that ratio undefined.
+
+An optimum of either feasible problem exists with at most two positive entries. With support of at least three, a nonzero perturbation preserves both the sum of weights and the constrained quantity. Move in the direction improving the objective or in either direction when tied, until some entry vanishes. At an optimum this cannot change the objective for the worse. Repeat. If a mixture of two distinct points is needed, the constraint is tight since otherwise moving toward the more desirable endpoint would suffice. Thus enumerate singletons and intersections with the requested boundary. For $D$ views, $C(v)$ is minus the maximum with cost $D-h_i$, objective $-c_i$ and budget $D-v$. This reduction allows one numerical routine for both problems. The reported sample points have an additional independent linear-program verification. This proof assumes costs of a fixed prescription as recorded. It does not extend to elapsed times of reorganized neural batches.
+
+## 812. Minimum input with perfect per-question knowledge
+
+Suppose we could choose one of the recorded forecasts separately for each question $q$ using the answer key. Let $p_q(j)$ be the minimum cost of a candidate on $q$ with exactly $j$ hits, infinite if there is none. For the three displays $j\in\{0,1,2,3\}$. With $D_0(0)=0$ and all other initial costs infinite,
+$$
+ D_k(h)=\min_{0\le j\le 3}\{D_{k-1}(h-j)+p_k(j)\}.
+$$
+Every possible prescription decomposes into its last choice and a prefix of exactly the remaining quality. Concatenating two minimizing assignments is feasible. This proves equality by induction. A suffix minimum in $h$ gives the minimum cost for **at least** each target. Maximum attainable coverage is the sum of individual maxima. The calculation uses linear storage and quadratic work after obtaining the cost tables. A deterministic selector based on the observed question cannot do better when restricted to the same output menu and paying every required input token. The extreme computation can use hidden labels and even choose the cost-free estimate precisely on the requests where it is best. No deployable reader has that information.

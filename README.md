@@ -18,6 +18,15 @@ The [third study](zoom/README.md) tests these goals separately. The [evaluation 
 
 ## What works today
 
+Four comparisons illustrate the current limits.
+
+| Test | Result | What remains open |
+|---|---|---|
+| [Supporting phrases on 60 books](zoom/evidence/GUTEN.md) | Expanding a 48-word view to 224 words raised complete matches from 675 to 1,126 of 1,800. Every earlier word stayed visible. | Keeping a qualification or a contradiction in a generated summary requires separate evaluation. |
+| [Deciding how many passages to read](zoom/evidence/DEFER-LIVE.md) | Two rounds recovered 2,725 complete phrases in 27.82 seconds. The fastest qualifying fixed reader got 2,684 in 35.15 seconds. | Including book preparation shrinks the 1.26× gain to 1.002× for these 1,800 questions. |
+| [Questions on 29 new articles](zoom/evidence/VANTAGE.md) | A learned vote after 28 layers got 446 of 534 right. The original 36 layers got 431. Writing and reading took 459 seconds versus 592. | The quicker raw forecast at 28 layers took 458 seconds. All choices were among four letters. |
+| [Serving 30,000 questions](zoom/evidence/QUEUE-LIVE.md) | A common reading budget took 166.98 seconds versus 769.87 for eight full reads per question. | The fastest qualifying alternative took 166.80 seconds. Large gains over the exhaustive reader do not imply twofold savings over a competitive one. |
+
 The strongest design is a reader that **keeps the original words, links the evidence and lets each excerpt expand**. On [19 novels](zoom/evidence/SCROLL.md), at 4,096 words the reader showed every required paragraph for 54.27% of questions averaged across books. Even a single continuous excerpt selected with the answer key could reach only 33.25%. Finding all four sources of a complex question remains difficult.
 
 On [10,000 distinct requests](zoom/evidence/SURVEY.md), paying for more work only when needed cut one run from 283.82 to 93.21 seconds including setup. The closest simpler alternative took 94.51 seconds. The stronger goal of halving cost against the cheapest competitive alternative remains open.

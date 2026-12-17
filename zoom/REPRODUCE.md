@@ -5986,6 +5986,15 @@ To regenerate the timing data, retain the models and private design inputs throu
 python -m experiments.fast_quote_data
 shasum -a 256 results/fast_quote_{source,time,statistics}.csv > FAST-QUOTE-STATS.sha256
 python -m experiments.fast_quote_device cpu
+python -m experiments.fast_quote_device
+shasum -a 256 results/fast_quote_gpu_{solves,times,setup,impact}.csv > FAST-QUOTE-GPU.sha256
+```
+
+To audit the published times and reconstruct the solver choice on the original receipts without MLX, models or input strings, run the commands below. The replay checks every randomized slot, work count, reported median and path bound in the public tables. The direct calculation is needed to verify each state and individual source coordinate.
+
+```sh
+python -m experiments.fast_quote_replay
+python -m pytest -q tests/test_fast_quote_replay.py
 ```
 
 ## IF. Time a complete allocation and its strongest competitors
@@ -6457,6 +6466,357 @@ shasum -a256 results/glint_live_{answers,costs,setup}.csv >GLINT-LIVE.sha256
 python -um experiments.glint_timing export
 python -um experiments.glint_timing
 shasum -a256 results/glint_live_clock.csv >GLINT-CLOCK.sha256
+```
+
+## IU. Transfer to four new collections
+
+[Before testing](SQUADSHIFTS.md) · [Results and diagnostics](evidence/SQUADSHIFTS.md) · [Release and license](https://modestyachts.github.io/squadshifts-website/) · [Choice of unit](results/squadshifts_inputs.csv)
+
+The public replay reads numeric totals, resampled changes and short certificates. It needs no device, weights, text or network. It checks all five mixture optima, the four eligibility tests and the resampled competitors. Timing summaries for the different purchase schedules are separate. Individual responses are private.
+
+```sh
+shasum -c SQUADSHIFTS*.sha256 RELEASE*.sha256
+python -m pytest -q tests/test_squadshifts*.py
+python -m experiments.squadshifts_report verify
+python -m experiments.release_replay shift
+```
+
+To regenerate the underlying observations, use a fresh working directory with the earlier private inputs through IC and their matching digests. The download checks each original file. The menu comparison regenerates earlier methods before asking the new questions. Run the new collection capture on an MLX device. Its 128-question pilot uses the old development set. Use one numerical host thread and the same weights throughout. The following zsh function refreshes only the explicitly named local output files from a previous manifest, using a temporary file before replacing a local copy. Always check published files before rerunning a measurement.
+
+```sh
+refresh_vectorai_receipt() {
+    python - "$1" <<'PY'
+from pathlib import Path
+import hashlib, sys
+p = Path(sys.argv[1] + ".sha256")
+files = [line.split("  ", 1)[1] for line in p.read_text().splitlines()]
+text = "".join(hashlib.sha256(Path(v).read_bytes()).hexdigest() + "  " + v + "\n" for v in files)
+part = p.with_suffix(".updated")
+part.write_text(text)
+part.replace(p)
+PY
+}
+python -m experiments.squadshifts_data fetch
+python -m experiments.squadshifts_data
+python -m experiments.squadshifts_data verify
+python -m experiments.squadshifts_parity
+refresh_vectorai_receipt SQUADSHIFTS-PARITY
+python -m experiments.squadshifts_capture pilot
+refresh_vectorai_receipt SQUADSHIFTS-PILOT
+python -m experiments.squadshifts_capture
+refresh_vectorai_receipt SQUADSHIFTS-CAPTURE
+python -m experiments.squadshifts_open
+refresh_vectorai_receipt SQUADSHIFTS-OPEN
+python -m experiments.squadshifts_service
+refresh_vectorai_receipt SQUADSHIFTS-SERVICE
+python -m experiments.squadshifts_validate
+refresh_vectorai_receipt SQUADSHIFTS-AUDIT
+python -m experiments.squadshifts_grade
+refresh_vectorai_receipt SQUADSHIFTS-GRADES
+python -m experiments.squadshifts_report
+refresh_vectorai_receipt SQUADSHIFTS-RESULTS
+python -m experiments.squadshifts_report verify
+python -m experiments.release_service shift
+refresh_vectorai_receipt RELEASE-SHIFT
+python -m experiments.release_replay shift export
+python -m experiments.release_replay shift
+```
+
+Tests on fresh outputs retain all four domains, correct source coordinates and the original question order after deduplication. Re-estimating the costs of live decisions at different numerical precision is another experiment. The public verification cannot recreate private model calls.
+
+## IV. Time the entire one-read queue
+
+[Trial](QUEUE-LIVE.md) · [Device choice](FAST-QUOTE.md) · [Timing definitions](src/queue_budget.py)
+
+First run the public verification steps. These use the anonymous service logs, instrumented scheduling decisions and totals by article. The declarations of the underlying device models are separate.
+
+```sh
+shasum -c QUEUE-LIVE*.sha256
+python -m pytest -q tests/test_queue_{budget,receipts}.py
+python -m experiments.queue_live_report
+```
+
+For the measurements recreate the original collections, weights, earlier purchase policies and quotation comparison. Use the same binary32 quotation solver selected by the independent rehearsal. Work on an MLX device in a fresh copy. See IU for the local `refresh_vectorai_receipt` function. Keep serving alone on the device. Some lightweight single-thread work can run on the host. A repetition reruns the whole request stage. Keep `tmp/queue_timed` private. The grader reopens each stored delivery including the actual words and positions.
+
+```sh
+python -um experiments.queue_live_run pilot
+refresh_vectorai_receipt QUEUE-LIVE-PILOT
+for part in part1 part2 part3; do
+  python -um experiments.queue_live_run "$part"
+done
+refresh_vectorai_receipt QUEUE-LIVE-DELIVERIES
+python -um experiments.queue_live_grade
+refresh_vectorai_receipt QUEUE-LIVE-GRADES
+python -um experiments.queue_live_report export
+refresh_vectorai_receipt QUEUE-LIVE-REPORT
+python -m experiments.queue_live_report
+```
+
+## IW. Inspect evidence by word, window and neural input
+
+[Primary question](GUTEN.md) · [Ranking](GUTEN-RANK.md) · [Training](GUTEN-FORECAST.md) · [View selection](GUTEN-DISPLAY.md) · [Inspection](GUTEN-INSPECTION.md) · [Time](GUTEN-TIMING.md)
+
+### Public replay
+
+Use the main environment with one numerical thread and the build tools of §IL. The prediction addresses, hits, anonymous receipts and integer measures are public. The following replay does not run the neural models or use original text. The certificate replay repeats the inspections and solves the minimum-price problem a second way. The mixed-policy bootstrap reselects competitors for each sample of books. Reproducing model input, actual text matching or times requires the separate data workflow below.
+
+```sh
+shasum -c GUTEN*.sha256
+python -m pytest -q tests/test_guten*.py
+python -m experiments.guten_sampling
+for split in val test; do
+  python -m experiments.guten_report "$split" verify
+  python -m experiments.guten_inspection_report "$split" verify
+done
+python -m experiments.guten_certificate verify
+python -m experiments.guten_timing verify
+python -m experiments.guten_live_report verify
+python -m experiments.guten_retrieval check
+```
+
+### New observations
+
+Follow §IL through both book encodings, including `guten_sampling export`. Use fresh temporary and result paths by working in a separate clean copy without the generated outputs. Use the local receipt helper from §IU to record new outputs before a subsequent step consumes them. Retain the published source digests to check the code. Run the models from the [download script](experiments/fetch.py) with their listed local names `bge`, `msmarco`, `ettin` and `reader`. The original measurements used the host for BGE, LightGBM and book geometry, and the MLX device for the three joint models. Keep one host numerical thread. The private directory `tmp/guten` contains model observations and text. A capture continuation after a duplicated output keyword is [documented](GUTEN-PARTITION.md). Complete and hash the frozen predictions for all 100 books before extracting fitting marks.
+
+```sh
+python -um experiments.guten_capture pilot
+python -um experiments.guten_capture serve
+refresh_vectorai_receipt GUTEN-OBSERVATIONS
+python -um experiments.guten_enroll
+refresh_vectorai_receipt GUTEN-LEARNING
+python -um experiments.guten_resolution export
+python -um experiments.guten_resolution verify
+refresh_vectorai_receipt GUTEN-RESOLUTION-RESULTS
+python -um experiments.guten_fit
+refresh_vectorai_receipt GUTEN-FIT
+python -um experiments.guten_forecast pilot
+```
+
+### Lock decisions, then repeat on unseen books
+
+In the following loop write and sign the displays and inspection decisions separately. Validation generates both choices. Start the new book measurements before opening the test marks. The live trial and the integration benchmark should run separately. The time trial assumes the published choices. If validation selects a different reader in a new run, report that discrepancy and adapt the trial to the new choice before testing. The original reader configuration is asserted in code.
+
+```sh
+for split in val test; do
+  if test "$split" = val; then
+    part=VAL
+    main_report=SELECTION
+    inspection_report=INSPECTION-CHOICE
+  else
+    part=TEST
+    main_report=TEST-REPORT
+    inspection_report=INSPECTION-REPORT
+  fi
+  python -um experiments.guten_forecast "$split"
+  refresh_vectorai_receipt "GUTEN-$part-FORECASTS"
+  python -um experiments.guten_show "$split"
+  refresh_vectorai_receipt "GUTEN-$part-VIEWS"
+  python -um experiments.guten_reveal "$split"
+  refresh_vectorai_receipt "GUTEN-$part-ORDERS"
+  if test "$split" = test; then
+    python -um experiments.guten_timing benchmark
+    refresh_vectorai_receipt GUTEN-TIMES
+    python -um experiments.guten_timing export
+    refresh_vectorai_receipt GUTEN-TIME-REPORT
+    python -um experiments.guten_live pilot
+    refresh_vectorai_receipt GUTEN-LIVE-PILOT
+    python -um experiments.guten_live run
+    refresh_vectorai_receipt GUTEN-LIVE-DELIVERIES
+  fi
+  python -um experiments.guten_grade "$split"
+  refresh_vectorai_receipt "GUTEN-$part-GRADES"
+  python -um experiments.guten_report "$split" export
+  refresh_vectorai_receipt "GUTEN-$main_report"
+  python -um experiments.guten_inspection_grade "$split"
+  refresh_vectorai_receipt "GUTEN-$part-INSPECTION-HITS"
+  python -um experiments.guten_inspection_report "$split" export
+  refresh_vectorai_receipt "GUTEN-$inspection_report"
+done
+python -um experiments.guten_live_grade
+refresh_vectorai_receipt GUTEN-LIVE-GRADES
+python -um experiments.guten_live_report export
+refresh_vectorai_receipt GUTEN-LIVE-REPORT
+python -um experiments.guten_certificate export
+refresh_vectorai_receipt GUTEN-CERTIFICATES
+python -um experiments.guten_retrieval grade
+refresh_vectorai_receipt GUTEN-RETRIEVAL-BOOKS
+python -um experiments.guten_retrieval export
+refresh_vectorai_receipt GUTEN-RETRIEVAL-REPORT
+```
+
+Use the public checks again on your outputs. The two lower-bound algorithms have different failure modes. The first branches on a possible winning plan. The second keeps just the local assignment at the widest view. A densely clustered example gave slow branching in a synthetic service test. The [local check](src/guten_local.py) bounds that example by the number of nearby cores. The tests include it as well as comparison to exhaustive subset enumeration. Neither hindsight calculation is allowed in the deployed reading order.
+
+## IX. Compare a shorter article cache with stopping on each question
+
+[Plan](VANTAGE.md) · [Why positions and masks both matter](THEORY.md#797-a-single-attention-field-for-independent-suffixes)
+
+Use the same model, QuALITY v1.0.1 archive and isolated MLX environment as §GM. The private rebuild requires the original training and validation observations and the two fitted archives in §§GM and IQ. Reuse those weights and thresholds throughout. In a clean copy keep the code and plan seals, set `GEN` as in those sections, omit old numeric outputs and grading seals and start without `tmp/folio/vantage`. Prefixes and questions live in separate files. The pilot uses only the first non-Gutenberg training article. Do not mix any of its timings or answers into the new evaluation.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+"$GEN" -m pytest -q tests/test_vantage*.py
+"$GEN" -um experiments.vantage_inputs
+shasum -a256 results/vantage_inputs.csv >VANTAGE-INPUTS.sha256
+"$GEN" -um experiments.vantage_trial pilot
+shasum -a256 results/vantage_pilot.csv >VANTAGE-PILOT.sha256
+"$GEN" -um experiments.vantage_trial run
+shasum -a256 results/vantage_deliveries.csv >VANTAGE-DELIVERIES.sha256
+"$GEN" -um experiments.vantage_trial verify
+"$GEN" -um experiments.vantage_grade grade
+"$GEN" -um experiments.vantage_grade check
+shasum -a256 results/vantage_{books,overhead}.csv >VANTAGE-GRADES.sha256
+python -um experiments.vantage_report export
+shasum -a256 results/vantage_{summary,crossover,effects,challenge,winners}.csv >VANTAGE-REPORT.sha256
+```
+
+For the **public** replay only, use the main environment with the host's numerical threads set to one. No model, human labels or original prompts are required. The report reconstructs the paired resamples from per-article counts and times. It excludes the separate diagnostic trajectory from the cost of each decision.
+
+```sh
+shasum -c VANTAGE*.sha256
+python -m pytest -q tests/test_vantage_report.py
+python -m experiments.vantage_report verify
+```
+
+## IY. Price a jump between excerpts
+
+[Question](BIND.md) · [Scaling](BIND-TRIAL.md) · [Display rules](BIND-DISPLAY.md) · [Proof](THEORY.md#798-paying-for-an-address-by-extending-each-interval)
+
+Use the main environment and the same C++ build tools as §IW. The public data include all 460,075 integer hypotheses for 1,800 questions, all returned word addresses and the individual binary outcomes. The scale study regenerates independent inputs and repeats full numerical verification, including both one-million cases. Runtimes of the old measurements are excluded from equality checks. Allow memory for the scale study and run it alone when timing.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+shasum -c BIND*.sha256
+python -m pytest -q tests/test_bind*.py
+python -m experiments.bind_sizes verify
+python -m experiments.bind_views verify
+python -m experiments.bind_report verify
+```
+
+To regenerate the quote forecasts, reproduce §IW first. Use a clean copy without old BIND results and archives, retaining the numerical receipts as templates for the shell function of §IU. The new views must reproduce the zero-charge one-window starts from the original study. Seal them before checking the actual words and the independently marked addresses.
+
+```sh
+python -um experiments.bind_sizes export
+refresh_vectorai_receipt BIND-SIZES
+python -um experiments.bind_inputs
+refresh_vectorai_receipt BIND-INPUTS
+python -um experiments.bind_views export
+refresh_vectorai_receipt BIND-VIEWS
+python -um experiments.bind_grade
+refresh_vectorai_receipt BIND-GRADES
+python -um experiments.bind_report export
+refresh_vectorai_receipt BIND-REPORT
+python -m experiments.bind_report verify
+```
+
+## IZ. Prove the display without buying its score
+
+[Design](VETO.md) · [Proofs](THEORY.md#803-optimism-when-the-possible-phrase-boundaries-are-public) · [Findings](evidence/VETO.md)
+
+In the main environment with the C++ toolchain from §IW, recover the original unscored public geometry from 40 bytes per distinct core plus a shared index and compression. The reconstruction was checked with Python 3.13.2, NumPy 2.5.5 and zlib 1.2.12. A different ZIP writer or deflate implementation could change archive bytes even for identical arrays. The compact public archive and the original checksum are independent. `restore` writes only a missing file and checks the exact byte hash first. The replay needs no questions, book text, answer annotations or trained model.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m experiments.veto_pack restore
+shasum -c VETO*.sha256
+python -m pytest -q tests/test_veto*.py
+python -m experiments.veto_views verify
+python -m experiments.veto_bound verify
+python -m experiments.veto_report verify
+```
+
+The first replay repeats all 19,800 selections. The second solves the separate minimum-payment problems by branching on witnesses and comparing all saved arrays. The third uses the original independent binary judgments to reconstruct the tables, including the paired resamples. Timing observations are retained. For a fresh build of the sealed inputs and grades, reproduce §IW with the text and references, retain the receipt templates of §IU and use a clean copy without old VETO results and archives.
+
+```sh
+python -um experiments.veto_inputs export
+refresh_vectorai_receipt VETO-INPUTS
+python -um experiments.veto_pack export
+refresh_vectorai_receipt VETO-PACK
+python -um experiments.veto_views export
+refresh_vectorai_receipt VETO-VIEWS
+python -um experiments.veto_grade
+refresh_vectorai_receipt VETO-GRADES
+python -um experiments.veto_bound export
+refresh_vectorai_receipt VETO-BOUND
+python -um experiments.veto_report export
+refresh_vectorai_receipt VETO-REPORT
+python -m experiments.veto_report verify
+```
+
+## JA. Delay phrase computation for both observed and unobserved locations
+
+[Initial rules](DEFER.md) · [Proofs](THEORY.md#809-commuting-the-choice-of-a-reader-with-the-construction-of-a-forecast) · [Input results](evidence/DEFER.md) · [Live plan](DEFER-LIVE.md)
+
+In the main environment, use the public validation and test receipts. The first command below tests all policies on simulated replies and the delayed computation against complete enumeration on random intervals. The public validation replay uses numerical scores, fixed addresses and their binary marks. Test replay calls each policy, checks payments and verifies its recorded integer score and addresses against the independently computed full forecast at the corresponding fixed count. To recompute the expansions themselves use `rebuild` with the local forecast banks.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+shasum -c DEFER*.sha256
+python -m pytest -q tests/test_defer*.py
+python -m experiments.defer_val verify
+python -m experiments.defer_views verify
+python -m experiments.defer_report verify
+```
+
+For the local build reproduce the previously measured forecasts, responses and independently graded eager control views of §IW. Use clean output paths, keeping the receipt templates for §IU.
+
+```sh
+python -um experiments.defer_val prepare
+refresh_vectorai_receipt DEFER-VAL
+python -um experiments.defer_val grade
+refresh_vectorai_receipt DEFER-VAL-HITS
+python -um experiments.defer_val select
+refresh_vectorai_receipt DEFER-CHOICE
+python -um experiments.defer_views export
+refresh_vectorai_receipt DEFER-VIEWS
+python -um experiments.defer_report export
+refresh_vectorai_receipt DEFER-REPORT
+python -um experiments.defer_val rebuild
+python -um experiments.defer_views rebuild
+```
+
+## JB. Compare each choice with all mixtures of two fixed orders
+
+[Rules](DEFER-PRICES.md) · [Results](evidence/DEFER-PRICES.md) · [Proof](THEORY.md#811-three-different-cost-comparisons-at-one-operating-point)
+
+Use the main environment with the receipts in §JA. The public verification reruns all decisions, checks the independent linear programs and the optimal bill with an answer key. No trained reader or original article is needed.
+
+```sh
+python -m pytest -q tests/test_defer_prices.py
+python -m experiments.defer_prices verify
+```
+
+To regenerate the two tables of decisions and graded consequences, retain the receipt templates of §IU in a clean copy without the prior products.
+
+```sh
+python -um experiments.defer_prices commit
+refresh_vectorai_receipt DEFER-PRICES-VIEWS
+python -um experiments.defer_prices export
+refresh_vectorai_receipt DEFER-PRICES
+```
+
+## JC. Deliver the delayed forecasts to a queue of new questions
+
+[Live protocol](DEFER-LIVE.md) · [Decision rules](DEFER.md) · [Exact delayed evaluation](THEORY.md#809-commuting-the-choice-of-a-reader-with-the-construction-of-a-forecast)
+
+Use the same MLX, model files, book indexes, dependent measurements and environment as §§IW and JA. Build in a clean copy without old `defer_live` result tables, `defer-live` arrays or local per-book `-defer` ledgers. Keep all 15 services in the same process, in the randomized order in the protocol, including the first training book as warmup. The live reader never receives gold passages, marks or precomputed query results. Separate record and verification steps allow resuming after each completed book while preserving independent deliveries for comparison.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -um experiments.defer_live pilot
+refresh_vectorai_receipt DEFER-LIVE-PILOT
+python -um experiments.defer_live run
+refresh_vectorai_receipt DEFER-LIVE-DELIVERIES
+python -um experiments.defer_live_grade
+refresh_vectorai_receipt DEFER-LIVE-GRADES
+python -um experiments.defer_live_report export
+refresh_vectorai_receipt DEFER-LIVE-REPORT
+```
+
+For the public numerical replay in the main environment, run the following. All alternatives are selected again on each sample of books. Checking the actual supplied words and regenerating their marks requires the original corpus.
+
+```sh
+python -m pytest -q tests/test_defer*.py
+python -m experiments.defer_live_report verify
 ```
 
 ## What counts as a replication?

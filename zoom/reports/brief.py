@@ -69,8 +69,20 @@ SECTIONS = (
     ("find_evidence", "peak count windows promises marks capped signed locate_early arrived bill"),
     ("long_stories", "write_first more_keys rates charge early ceiling exchange votes verdict"),
     (
+        "fast_reader",
+        "first_pass faster_open short_tail moving halve_path new_collection new_failures serving full_time new_limit",
+    ),
+    (
+        "choose_words",
+        "search_words search_result credit_plans book_outcome view_grid book_clock possibility hindsight matched_work waiting",
+    ),
+    ("jump", "jump_price price_field address_cost answer_loss large_field"),
+    ("early_vote", "accuracy timing packing"),
+    ("exact_words", "settled payment approximate"),
+    ("later_terms", "two_prices cost_frontier randomize delivery"),
+    (
         "endmatter",
-        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide catalog",
+        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide fast_guide seek_guide jump_guide vote_guide catalog",
     ),
 )
 
