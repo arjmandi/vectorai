@@ -12025,3 +12025,344 @@ The true numerator lies between the Bernstein averages of $n_l-h_l$ and $n_l+h_l
 The same bounds apply separately on each side of a split. To see this, treat a Bernstein combination of degree $D=d-1$ as the expectation of the vertex at the count of successes in $D$ independent trials of probability $x$. For $x=y/2$, first count successes with probability $y$, then independently keep each success with probability $1/2$. Conditional on $j$ initial successes the final vertex is a binomial average of the first $j+1$ vertices. This gives every left control point. Exchanging successes and failures gives the right ones. These are precisely the two halves of [de Casteljau subdivision](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/bezier-sub.html). Apply the same nonnegative combinations to the error radii. The transformed residuals still obey them, even though the residuals themselves may depend on the setting.
 
 An address eliminated on a closed interval cannot win in either child. Retain the winning proof on a resolved interval, and bisect only unresolved intervals. A finite stop is always possible by leaving ties explicitly unresolved. Shrinking the intervals cannot remove uncertainty due to missing vector directions. If the total length of unlabelled intervals divided by four is $u$, the fraction of settings that select the correct chapter is between the known correct fraction and that fraction plus $u$, for a uniformly selected setting. This is a deterministic statement about a given request. It gives no assurance that any winning chapter is the one the user meant.
+
+## 756. Representing required passages as a flow
+
+Take a [whole story and a new question](FABLE.md). The target $H$ is a nonempty random set of the story's $n$ sections. Give it a canonical order by increasing source address. Assign start probabilities $a_i$, transition probabilities $B_{ij}$ for $i<j$ and stop probabilities $e_i$. Require $a\ge0$, $\sum a_i=1$, $B$ strictly upper triangular and nonnegative, $e_i=1-\sum_jB_{ij}\ge0$. This particular approximation remembers the last required section. Its probability for $H=\{i_1<\cdots<i_k\}$ is
+$$
+ w_H=a_{i_1}B_{i_1i_2}\cdots B_{i_{k-1}i_k} e_{i_k}.
+$$
+Summing all paths from a state gives one by backward induction. The model does not express an arbitrary dependence among three passages. For example, after the second required location, the third cannot also depend on the first given the second. Different rates may nevertheless depend on the complete fixed question and story.
+
+Let $D=\operatorname{diag}(x)$ for $x_i\in[0,1]$. A location passes independently with probability $x_i$. For a literal display these are zeros and ones. The mass still in transit is the row vector $p$ and completed mass is $c$. Give transitions a unit exponential clock. The following field starts at $p(0)=a^\top D$ and $c(0)=0$:
+$$
+ p'=p(BD-I),\qquad c'=pe.
+$$
+This directed field is generally not a Euclidean gradient field. It loses mass to rejected sections as well as to completion. The exponential clock is an auxiliary integration variable. It does not say how long someone reads.
+
+**Solution.** The field is linear and its solution is unique. The exponential of the transient matrix is $e^{-t}\sum_{k=0}^{n-1}t^k(BD)^k/k!$, because $BD$ is strictly upper triangular. The transient mass tends to zero. Each scalar factor integrates to one on the positive half-line. Hence
+$$
+ F(x)=c(\infty)=a^\top D(I-BD)^{-1}e
+      =\sum_{H\ne\varnothing}w_H\prod_{i\in H}x_i.
+$$
+A triangular solve with at most $n(n-1)/2$ edges suffices. At full visibility the value is one. On a displayed set $U$ the value is the predicted probability that **all** marked sections are in $U$. An exact solution of this equation can be wrong about the story. The timing control should exploit the same triangular structure.
+
+## 757. A gradient for revealing sections together
+
+With the notation of [§756](#756-representing-required-passages-as-a-flow), let $u=a^\top(I-DB)^{-1}$ and $v=(I-BD)^{-1}e$. Then
+$$
+ \partial_i F=u_i v_i,\qquad
+ u_i=a_i+\sum_{j<i}u_j x_j B_{ji},\qquad
+ v_i=e_i+\sum_{j>i}B_{ij}x_jv_j.
+$$
+The first factor sums the prefixes reaching $i$ and the second sums the suffixes leaving it. Every path through $i$ has exactly one such split. No other factor includes $x_i$. This proves the gradient formula without division by a visibility. It holds at zero too. At full visibility the gradient equals the probability of inclusion of each individual section. All mixed first derivatives with respect to distinct coordinates are nonnegative by the polynomial with nonnegative coefficients. For literal displays the completion objective therefore has increasing marginal benefits. A passage can have almost no value until a companion comes into view.
+
+Two stories may need singleton 1 or singleton 2 with probability one half each, or require both or neither with the same probabilities. Adding a third section required in every case yields two laws on nonempty sets with identical marginals, and different completion probabilities for the display containing only that third section. This example concerns arbitrary laws. Neither requires any assumption about the observations in a data set. For the directed model itself there are also distinct laws with the same marginals. With three locations take $a=(1/2,1/2,0)$ and jump with certainty from 1 to 3, ending immediately from 2. Interchanging these two roles yields the same marginals and a different score on the display containing only 1. Thus even a perfect marginal predictor can be insufficient.
+
+## 758. An upper bound from the whole field at a fixed display width
+
+At a width of at most $d$ sections, omit terms of degree greater than $d$. Such a path can never fit. Let $P$ be any eligible superset and $F_d$ the truncated polynomial. The integral of its gradient when increasing the visibility of every candidate together defines the credits
+$$
+ q_i^{(d)}(P)=\int_0^1\partial_i F_d(t\mathbf1_P)\,dt
+   = \sum_{\substack{i\in H\subseteq P\\ |H|\le d}}\frac{w_H}{|H|}\quad(i\in P).
+$$
+Each monomial of degree $k$ contributes $w_H\int_0^1 t^{k-1}dt$. The total is $F_d(\mathbf1_P)$. Any smaller display $U\subseteq P$ of size at most $d$ satisfies
+$$
+ F(\mathbf1_U)\le\sum_{i\in U} q_i^{(d)}(P).
+$$
+A completely shown path receives its entire mass on the right, a partly shown one receives a nonnegative amount and an entirely omitted one receives zero. This is the [Shapley value](https://www.rand.org/pubs/papers/P295.html) for a mixture of unanimity games. Each included player has probability $1/k$ of being the last of those needed. It is also a straight-line [integrated gradient](https://proceedings.mlr.press/v70/sundararajan17a.html). The total is an upper bound on **completion**, not a forecast of every display's realized benefit. See [the price calculation in §226](#226-a-single-schedule-supports-probability-log-probability-and-intermediate-powers) for a related use of additive credits.
+
+**Cost.** On $P$ let $L_{i,r}$ sum weights reaching $i$ on the $r$-th required section and $R_{i,s}$ sum the suffix weights for exactly $s$ further transitions. Start with $L_{i,1}=a_i$, $R_{i,0}=e_i$. Multiply forwards by $B$ and backwards by $B$ on $P$ for successive columns. Then
+$$
+ q_i^{(d)}(P)=\sum_{r=1}^d\sum_{s=0}^{d-r}
+           \frac{L_{i,r}R_{i,s}}{r+s}.
+$$
+This costs $O(d|P|^2+d^2|P|)$ operations and $O(d|P|)$ extra memory with a dense transition table. In particular there is no need to evaluate all four-section displays to obtain their bounds. Coarser quadrature that underestimates a credit need not be safe for elimination.
+
+## 759. Choosing three nested widths with a certificate for every skipped group
+
+Use [the 1, 2, 4 section limits](FABLE.md) with nondecreasing word caps $b_1,b_2,b_4$ and positive costs. Write $F(S)$ for the value of one display. The first display can be empty, as can later ones. Precompute every feasible singleton or pair $T$ at the second level and
+$$
+ G(T)=F(T)+\max\{F(I):I\subseteq T,\ |I|\le1,\ c(I)\le b_1\}.
+$$
+Include the empty pair. The best **sum** of three display scores with last display $U$ is
+$$
+ J(U)=F(U)+\max_{T\subseteq U,\, |T|\le2,\,c(T)\le b_2} G(T).
+$$
+The second display must be such a $T$. Conversely each eligible $T$ has its own maximizing first display inside $U$. This eliminates permutations and retains an exact optimum even when the best early display has to be sacrificed. The final display can contain three rather than four items, or even fewer.
+
+Form the set $P$ of addresses that fit the last view individually. Use [the degree-four credits](#758-an-upper-bound-from-the-whole-field-at-a-fixed-display-width) on $P$ and sort them in decreasing order. Let $G_*$ be the largest early value over all legal $T$. At a branch a final display has a required prefix $A$ in this credit order and a suffix of remaining candidates $C$. An upper bound on the joint score of any extension, stopping early included, is
+$$
+ G_*+\sum_{i\in A}q_i+\sum_{j=1}^{\min(4-|A|,|C|)}q_{C_j}.
+$$
+Indeed, the bound in §758 applies to the final display and the earlier pair contributes at most $G_*$. Ignoring the remaining word budget in the last sum cannot decrease this upper bound. When considering successive possible next elements, the bound for including the next element and its best remaining followers is nonincreasing. A strict shortfall against a feasible incumbent discards this branch and all subsequent siblings. An equality must survive to support the separate deterministic tie rule. The implementation uses a positive margin before discarding and checks all choices against the unrestricted scan. This accounts for roundoff empirically.
+
+With a degree cap of four the extra preprocessing is quadratic. Searching the largest display remains quartic in the worst case. The cost comparison counts every feasible singleton and pair whose final score was calculated in the early table, including those subsequently screened out. Include the empty display too. For a fair unrestricted control use the same constant-size score and earlier-subset calculation without gradient credits or screening. A mathematical optimum is conditional on the predicted path law. None of these bounds assert that a hidden mark in the human record can be safely omitted.
+
+## 760. A location field on the words of a book
+
+The [book experiment](GUTEN-FIELD.md) uses distinct query terms with nonempty sets $A_j$ of matching word positions and positive weights $w_j$. The positions increase in reading order. At every hit, emit one unit in each direction and evolve along distance $r$ by $u'_t=-2u_t/(t+r)$ at travel scale $t>0$. Multiplying by $(t+r)^2$ gives derivative zero, so the unique propagation law is $u_t(r)=t^2/(t+r)^2$. Take the strongest arrival rather than counting repeated occurrences of one name as different clues. Define
+$$
+ d_j(x)=\min_{p\in A_j}|x-p|,\qquad
+ e_j(x)=w_j\sum_{t}\alpha_t u_t(d_j(x)),\qquad \alpha_t>0.
+$$
+This defines a continuous function of position. The distance solves $|d'_j|=1$ away from sources and their equidistant points. Computing distances by the two neighboring positions is the analytic solution in one dimension. The index supplies those positions and term rarity. In particular this location estimate is not an output of a visual model. The useful feature here is the mathematical structure of the solution between observations.
+
+## 761. A maximum in every region with no fine grid
+
+Take any closed interval $I$ in the book and subdivide it at all hits of the active terms. On a closed piece between consecutive cuts the function $d_j(x)$ is the minimum of one or two affine functions, omitting a missing direction. Hence $d_j$ is concave there. Since $-\log(t+r)$ is convex and decreasing for $r\ge0$, $\log u_t(d_j(x))$ is convex. A positive sum of log-convex functions is log-convex by Hölder's inequality, and products are log-convex by addition of logarithms. Therefore every nonnegative polynomial in the $e_j$, including
+$$
+ P(x)=\sum_j e_j(x)+\sum_{j<k} e_j(x)e_k(x),
+$$
+is convex on each piece. Zero terms cause no difficulty. For any interior point its value is bounded by the interpolation of the two ends. A maximum therefore occurs at **a hit or an endpoint**. The first location attaining the maximum is also such a point. If an interior value equals the maximum then both ends must do so. Integral hit and endpoint addresses make the statement exact on the discrete word domain. The test treats both end *words* of each part as eligible.
+
+This argument also works for different positive travel scales per clue and for any nonnegative mixture of such fields. Adding one constant to a part does not change its within-part maximizers. Negative interactions, a signed attention readout or an arbitrary learned correction can destroy the bound. On $[0,2]$ the negative of a field with one term at both ends has its maximum at 1. Exact peak retrieval is an arithmetic statement about a specific score, with no guarantee of semantic relevance.
+
+## 762. Counting samples, not pixels
+
+Let $N$ be the word count, $B$ the number of unpadded parts, $K$ the number of active clues, $M=\sum_j|A_j|$, and $E$ the number of distinct hits and part endpoints. The ordered [solver](native/guten.cpp) keeps a cursor in each term list, advances past the current position, and compares its nearest left and right occurrence. Its next sample is the smaller of the earliest as yet unseen hit and the last word of the current part. It starts again at the first word of the next part. At each sample accumulate total $s$ and pair sum $b$ by updating $b\gets b+s e_j$ before $s\gets s+e_j$. Induction adds exactly the pairs with new second factor $j$. Thus
+$$
+ E\le\min(N,2B+M),\qquad T=O(M+(1+K)E),\qquad S=O(K+B)
+$$
+in addition to the input lists. If $K=0$ every score is zero and the earliest word is selected. Dense matches can exhaust the whole grid. A fixed stride $h$ gives no exactness guarantee. But $|u'_t|\le2/t$ and $d_j$ is 1-Lipschitz. With $L_j=w_j\sum_t2\alpha_t/t$ and $U_j=w_j\sum_t\alpha_t$, a Lipschitz bound for $P$ is
+$$
+ L=\sum_j L_j\left(1+\sum_{k\ne j}U_k\right).
+$$
+A grid including both endpoints and with gaps at most $h$ loses at most $Lh/2$ in peak score. Ordering can change for arbitrarily close peaks. Take a single occurrence on an omitted word to see why a coarse grid can miss the exact score even when the equation itself is known. The calculation of every-sample agreement on the release checks finite precision separately. It cannot certify decisions from a different kernel, a learned approximation or omitted book information.
+
+## 763. The derivative of evidence visible through a sliding window
+
+Let the possible location of a required phrase be a random half-open interval $[a_i,b_i)$ in a book of $N$ words. Give it mass $p_i\ge0$. If the sum is below one, the rest can denote the possibility that the answer is absent from the model's list. Positive unnormalized weights also define a useful utility. For a width $w$ the view $[x,x+w)$ recovers phrase $i$ exactly if $b_i-w\le x\le a_i$. An impossible phrase $b_i-a_i>w$ contributes nothing. The expected credit $F_w(x)$ at integral starts has a signed first difference, using a zero value immediately before start 0,
+$$
+ F_w(x)-F_w(x-1)=\sum_{b_i-a_i\le w}p_i
+ \left({\bf1}_{x=\max(0,b_i-w)}-{\bf1}_{x=a_i+1}\right),
+ \quad 0\le x\le N-w .
+$$
+Each indicator starts and then ends one run. This proves the formula including a phrase beginning at the very first word or ending at the last. For a piecewise constant extension on unit cells these same impulses are the distributional derivative on the interior with the entrance at zero included under zero extension to the left. Integrating signed mass recovers the complete numerical score, with precisely specified values after a jump. These are simultaneous **alternative** hypotheses, not a law for a conjunction of two separate required phrases. A query with multiple identical occurrences can have better realized recall than the predicted probability for one particular occurrence.
+
+## 764. Why planning further levels creates no new jump locations
+
+Use integer widths $0<w_1<\cdots<w_L\le N$. Define $V_j(x)$ to be the greatest sum of credits through level $j$ when the last window begins at $x$. Two windows of widths $v<w$ are nested exactly when the start $y$ of the shorter window lies between $x$ and $x+w-v$. Thus
+$$
+ V_1=F_{w_1},\qquad V_j(x)=F_{w_j}(x)+
+ \max_{x\le y\le x+w_j-w_{j-1}} V_{j-1}(y).
+$$
+Every member of the maximum is feasible. A maximizing history can be extended by this final window, and conversely every permitted history is included. This proves the optimality of the recurrence. Unlike the [variable-length case](#80-the-best-uninterrupted-window-at-every-level), widths are exact here.
+
+**Claim.** On the interior integer starts every strictly positive change in $V_j$ occurs at $b_i-w_j$ and every strictly negative change at $a_i+1$, for an interval that fits at width $w_j$. Include start zero regardless of sign. The result holds even if the nonnegative weights differ by level, provided the common list includes all atoms and their events, including zero and cancelling masses.
+
+**Proof.** The first differences in §763 prove the first level. Set $D=w_j-w_{j-1}$. In moving the maximization range from $[x-1,x-1+D]$ to $[x,x+D]$ only one value enters and only one leaves. If the maximum strictly increases, the entering value at $x+D$ is larger than the old maximum and in particular larger than the value at $x+D-1$. By induction $x+D=b_i-w_{j-1}$, so $x=b_i-w_j$. A strict decrease requires that the departing value at $x-1$ was strictly above every new value, including $V_{j-1}(x)$. Hence $x=a_i+1$. Every interval that fitted earlier still fits. Adding $F_{w_j}$ can move the total up only if at least one summand rises and down only if one falls. Both summands have the indicated event positions. This proves the claim. It is necessary to keep an event location even if the local arrivals and departures there have zero net contribution. The earlier maximization can still change there.
+
+## 765. An exact nested solution in time proportional to the number of phrases
+
+For $m$ possible intervals sort the two endpoint lists separately. At each new width merge the sorted entrances and departures for phrases that fit, combining equal positions and including zero. The order is unchanged by subtracting the common width or clipping at zero. There are at most $2m+1$ starts of constant runs for $V_j$, independent of the number of book words or earlier widths. A run $[s,t)$ in the previous table participates at $x$ if and only if $s\le x+D$ and $t>x$. Insert eligible starts in increasing order and discard expired runs. On inserting a run, remove smaller values from the back of a deque. They expire no later than their replacement. Each run enters and leaves at most once and the largest available value is always at the front. By §764 only the current event positions need be queried. Thus the arithmetic work is $O(m\log(m+1)+L(m+1))$ including both sorts, with $O(L(m+1))$ storage for a witness. Direct dense sliding maxima are already linear in the number of book words per level. Either implementation can win depending on $m$ and $N$.
+
+Choose the earliest largest-window maximum and trace backwards through the tables. At each step choose the earliest *feasible* position of the best run, taking the larger of its start and the left boundary of the permitted range. Restricting this traceback to starts of runs can break nesting. This tie convention maximizes total credit and then minimizes the tuple of starts from largest window to smallest. Individual earlier credits can be smaller than those of a greedy choice. Independent levels supply an upper bound and both greedy directions supply feasible lower bounds for the predicted objective.
+
+## 766. The effect of changing the grid and the precision of the weights
+
+Restrict all starts to multiples of $h$ with each width divisible by $h$. Divide the possible starts by $h$, replace $N$ by $\lfloor N/h\rfloor$ and each atom by $[\lfloor a_i/h\rfloor,\lceil b_i/h\rceil)$. Drop an atom beyond the scaled extent. For an aligned start the two integer inequalities in §763 are unchanged. This converts the problem to the same exact one at a coarser scale. A finer grid whose step divides $h$ contains the coarse plans and therefore cannot decrease the **total forecast**. Quality at a single width or against the actual hidden phrase can decrease.
+
+Suppose two nonnegative forecasts on the same intervals have $\ell_1$ difference at most $\epsilon$. For every fixed display the credit changes by at most $\epsilon$ by the triangle inequality. If the total masses are equal, the sum of positive changes equals half the $\ell_1$ change, giving a bound $\epsilon/2$. Apply this once to the true optimum and once to the plan selected on the approximate forecast. After averaging over widths the optimality gap on the original forecast is at most $2\epsilon$ or $\epsilon$ with equal mass. For independent rounding to a mesh $1/Q$ the first bound gives $m/Q$. These are perturbation bounds for **the forecast**. They do not measure error in the learned representation of the book.
+
+[Planned tests](GUTEN-WINDOWS.md)
+
+## 767. Comparing two normalized responses without separately bounding their lengths
+
+The [point reader](CONE.md) has two different costs. Eight high-dimensional dot products buy the complete polynomial approximation of a chapter. For most losing chapters a rougher estimate is enough. Here is a bound whose precision depends on the direction error of the rough estimate.
+
+Fix a piece and reuse the notation of [§754](#754-a-query-can-open-directions-in-order-even-after-rounding-the-basis). Let $A$ be the eight-dimensional polynomial with control vectors after rounding to binary32. Increase each radius by $(1+E)\|\hat a_l-a_l\|$ and round the radius upwards. This covers the change of coefficients by the triangle inequality, plus the possible increase in the term for the rounded basis. Write $\Delta$ for their Bernstein average. At a point with $\|A\|>\Delta$, substituting $\widetilde B A/\|A\|$ for the original unit direction costs at most $2\Delta/\|A\|$. The stored basis has spectral norm at most $1+E$. For the original orthonormal columns rounded componentwise in binary32, even a bound of $10^{-5}$ on $E$ has ample room under ordinary nearest rounding. The Euclidean error from the normal entries is at most $\sqrt{8}\,2^{-24}$, plus the negligible absolute error on subnormals.
+
+Let $C$ be a vector polynomial in the same eight coordinates, zero outside the first $k$ directions. It can be a direct interpolant of the normalized response at a small number of locations. Use the actual rounded coefficients of $C$. Define three scalar polynomials $T=A^\top A$, $U=C^\top C$ and $M=A^\top C$. Where $T>0$ and $M>0$ an exact expression for squared error is
+$$
+ \left\|\frac{A}{\sqrt T}-C\right\|^2
+ =1+U-\frac{2M}{\sqrt T}
+ =\frac{T(1-U)^2+4(TU-M^2)}{T(1+U)+2\sqrt T\,M}.
+$$
+Multiply numerator and denominator by the conjugate to verify the identity. The two numerator terms control errors of length and orientation. The Gram determinant $TU-M^2$ is the sum of $(A_i C_j-A_j C_i)^2$ over $i<j$. Exact proportionality with a positive scalar makes this term zero even if $\|A\|$ varies greatly. A bound that treats the two norms as unrelated can lose this cancellation.
+
+## 768. A whole-piece error from polynomial coefficients
+
+For two Bernstein polynomials of degrees $d,f$ with scalar controls $u_i,v_j$, the product control at index $m$ is
+$$
+ \sum_{i+j=m}u_i v_j {d\choose i}{f\choose j}/{d+f\choose m}.
+$$
+This follows by multiplying the powers of $x$ and $1-x$ in their definitions. Multiply by a polynomial with all controls one to raise degree without changing the function. Every value lies between the extreme controls. Using these operations, form the numerator $H=T(1-U)^2+4(TU-M^2)$ as one polynomial, of degree at most $14+4\deg C$ for a degree-seven $A$. Take its largest control $H_+$ and lower controls $T_-,U_-,M_-$, replacing $U_-$ by at least zero. If $\sqrt{T_-}>\Delta_+=\max_l\hat\delta_l$ and $M_->0$, then
+$$
+ R_0 =
+ \frac{2\Delta_+}{\sqrt{T_-}}+
+ (1+E)\sqrt{\frac{H_+}{T_-(1+U_-)+2\sqrt{T_-}M_-}}
+$$
+bounds the discrepancy in the score of any unit request throughout the piece. Otherwise the first stage can abstain. A large bound means that more chapters will require a second look. It never authorizes discarding a plausible winner. The estimate can be tightened by subdivision, including for pieces where lower controls fail to be positive despite positive polynomial values.
+
+## 769. Pricing the initial matrix product and the exact recovery pass
+
+For the fast dot products assume standard single-precision multiplication and addition, rounding to nearest without overflow. For dimension $D=384$, unit roundoff $u=2^{-24}$ and $\gamma_j=ju/(1-ju)$, one rounded request and a matrix column stored in that precision give an absolute error at most
+$$
+ \epsilon=\big(u+(1+u)\gamma_{2D}\big)(1+E).
+$$
+Indeed, the error from rounding the request is at most $u$ in norm. The sum of absolute products for the rounded inputs is at most $(1+u)(1+E)$ by Cauchy-Schwarz. Expanding each product contribution through at most $2D$ relative errors gives the usual product bound $\gamma_{2D}$. Any subnormal arithmetic requires a further tiny absolute term. For $k$ active directions, add $\sqrt{k}\,\epsilon \sqrt{U_+}$ to $R_0$, where $U_+$ bounds $U$ on the whole piece. This pays for all $k$ projection errors by another Cauchy-Schwarz bound. The implementation uses an additional allowance and explicitly checks the numerical backend. The argument does not guarantee a reduced-precision matrix multiply with a different arithmetic contract. Polynomial formation and the second pass also require numerical care beyond the real-arithmetic argument.
+
+Given lower and upper scores, every chapter whose upper score is strictly below the largest lower one is impossible. A sole survivor is certified without further work. Otherwise recompute all eight projections in double precision for every survivor and apply §754 with the enlarged control radii. Any remaining close call is an abstention. For $n$ chapters and $s$ first-stage survivors the actual number of projections is $kn+8s{\bf1}_{s>1}$, including all repeated projections. It can exceed the direct eight-direction count in the worst case. The position of the winner in a book is a different target from agreement with the complete numerical score.
+
+## 770. Reading the order of hints through a differential equation
+
+Consider [a new description of a chapter](GLIMPSE.md). Pick a fixed frequency $h>0$. For a term $w$ in chapter $c$, let $P_{cw}$ be its empirical distribution over normalized locations $s$ in the chapter. Use midpoints of the stemmed word positions in $[0,1]$. Write
+$$
+ v_{cw}(h)=a_{cw}\int(\cos(hs),\sin(hs))\,dP_{cw}(s).
+$$
+Use a nonnegative weight $a_{cw}$ computed from the book, and the zero vector when the term is absent. This is a pair of Fourier moments of the location measure, formed by a rotation at angular speed $h$. Different editions need their own addresses. Nothing in this definition uses the new description.
+
+Number the distinct recognized terms of the description in order of first mention. For time in the $i$-th unit interval its input is term $w_i$. Every chapter solves the same family of controlled equations, with variables $X\in\mathbb R^2$ and scalar $A$ initially zero,
+$$
+ X'=v_{cw_i},\qquad A'=X_1v_{cw_i,2}-X_2v_{cw_i,1}.
+$$
+The vector field has a unique solution on each interval and the terminal state supplies the next initial state. For constant $v$ and step $d$, the update is exactly
+$$
+ (X,A)\longmapsto (X+dv, A+d\det(X,v)).
+$$
+The cross term $\det(v,v)$ is zero. Drawing more arrows within a step cannot change its exact end state. This is a directed system. Its last coordinate is twice the signed area traced by the path closed by a straight segment to the origin. See [the signature method](https://arxiv.org/abs/1603.03788) for the broader class of iterated integrals.
+
+**Interpretation.** At the end,
+$$
+ A=\sum_{i<j}\det(v_{cw_i},v_{cw_j})
+  =\sum_{i<j} a_{cw_i}a_{cw_j}
+     \mathbb E[\sin(h(S_j-S_i))].
+$$
+The expectation uses independent draws from the two within-chapter location distributions. The first equality follows by expanding the recurrence and the second by the angle subtraction identity. At $h=\pi$ each nonzero pair contributes with the sign of its order in the chapter, downweighted when very close or nearly a full chapter apart. Larger $h$ can distinguish smaller separations but can reverse the sign. Increasing the number of frequencies is a change to the stored response.
+
+A chapter whose first term is at one quarter and second at three quarters has $A=1$ for unit weights and $h=\pi$. Reverse the source positions and $A=-1$ although the individual frequencies of the words, sum of the two vectors and their distance are unchanged. Conversely two words with the same location distribution have zero expected signed contribution. The result is a statement about order of hints. It makes no claim that a summary follows that order.
+
+## 771. A control that preserves all single-word data and pairwise proximity
+
+For a fixed list of $m$ distinct terms, define $L=\sum_i\|v_i\|$, $E=\sum_i\|v_i\|^2$ and $Z=\sum_i v_i$. For any permutation of the list,
+$$
+ \frac{\|Z\|^2-E}{2}=\sum_{i<j} v_i\cdot v_j
+ =\sum_{i<j} a_i a_j\mathbb E[\cos(h(S_j-S_i))].
+$$
+It is invariant to reordering the list. The corresponding determinant sum changes sign under reversal because each unordered pair is reversed. Consequently, negating **all** the signed sums while preserving all other features exactly reverses the order of the distinct introductions. Reversing the original prose and then taking first mentions is a different intervention when words repeat. A reversal test can be done without another inference or introducing a difference in any unordered statistic. A uniformly random permutation has expected signed sum zero by the same pairing.
+
+Every absolute determinant is bounded by the product of the vector norms. Hence $2|A|\le L^2-E$. This also bounds the absolute doubled cosine sum. For $r$ frequencies and $M$ chapter postings reached by distinct terms, a single pass requires $O(rM)$ operations and $O(rn)$ state for $n$ chapters, excluding the seen-term map. A direct enumeration of pairs within chapters costs $O(r\sum_c m_c^2)$ including singles, with $m_c$ matching terms. Both counts omit tokenization. A dense raster of all candidate words by chapter is unnecessary.
+
+## 772. Joining two streams and the derivative of an interaction
+
+For two successive lists with summaries $(X,A)$ and $(Y,B)$ from zero at the same frequency, their concatenation has summary
+$$
+ (X+Y,\ A+B+\det(X,Y)).
+$$
+Every cross pair contributes once and bilinearity combines them. This is an associative law by expansion. Prefixes and suffixes can be composed in a tree. The identity assumes the sequences have already been filtered to distinct introductions globally. Filtering each piece in isolation and appending the results may introduce a second copy.
+
+For a fixed filtered list, give each vector a gate $g_i$ and put $v_i(g)=g_i v_i$. Write $P_i=\sum_{j<i}g_jv_j$ and $S_i=\sum_{j>i}g_jv_j$. Then
+$$
+ \partial_{g_i} A=\det(P_i-S_i,v_i).
+$$
+Indeed, pairs ending at $i$ contribute the prefix and those starting at $i$ contribute the negative suffix. Since $A$ is affine in any one coordinate, this derivative is the *exact* finite effect of changing one visibility from zero to one while the other gates stay fixed. It is not necessarily positive. If all $g_i=1$, the sum of these effects is $2A$ since each pair is counted twice. One half of every effect gives a decomposition into individual credits. The sum of occurrence weights alone cannot produce this signed dependence. One needs at least a representation of which contribution came first.
+
+## 773. Why a prefix cannot generally certify the last decision
+
+Condition on an observed prefix. A fixed terminating description and a longer description sharing this prefix may have different final winning chapters. Any stopping rule that has observed the same input, including a nonterminal flag, in two such cases returns the same distribution in both. If the correct winners differ, the two error probabilities add to at least one, because the total probability assigned to the two distinct labels is at most one. For the nonterminal case, take two continuations of a neutral prefix with mutually exclusive chapter names. Any rule that would inspect the rest of the text must be charged for reading it.
+
+For a restricted stream, a deterministic bound is possible. Suppose the sum of the norms of still unseen increments of a chapter is at most $R$. By §772 the absolute change in its signed area variable is at most $\|X\|R+R^2/2$. Apply the determinant bound to the old and new states for the first term and §771 to the suffix for the second. Bounds on the remaining terms, including any normalization, would also be necessary to certify a classifier. Without such knowledge early stopping is a statistical decision. The [empirical study](GLIMPSE.md) gives the reader a terminal flag only at the actual end and measures losses against both the full model and the real chapter.
+
+## 774. Seeing the end is a distinct observation
+
+A [streaming reader](GLIDE.md) sees the first $\min(N,k)$ words and a flag indicating whether a description of unknown length $N$ has ended. Let $S$ be the event of a voluntary early exit before the end. On $S^c$ a complete description is available. Given any predictor $f$ for whole descriptions, keep the same voluntary decisions and, when $S^c$ occurs, return $f$ on the already observed words. This operation preserves every stopping time. Its difference in any per-request utility $U$ relative to full reading is exactly
+$$
+ \mathbb{E}[\mathbf 1_S (U(g)-U(f))],
+$$
+where $g$ denotes the old streaming reader. Proof follows by restricting the two outcomes to $S$ and $S^c$. In particular no new disagreement with $f$ can be introduced. Under absolute loss of agreement with $f$ the modification is weakly better for every individual request. This statement need not hold for true answers, since $f$ can be wrong. The transformation can require recomputation. In this application the state before the final linear model is identical regardless of which predictor we plan to apply.
+
+## 775. Resolving a whole grid of adaptive policies with boxes
+
+On each of $d$ nonfinal stages select a threshold from an increasing grid of $b$ values, including $+\infty$ for never. A gap at least the threshold authorizes a stop. A single observed request defines $r_j$, the number of grid values at stage $j$ at most its gap. The policy stops voluntarily at stage $k$ precisely on the following subset of the grid of threshold **indices**, provided the request has not ended:
+$$
+ \prod_{j<k}[r_j,b)\ \times\ [0,r_k)\ \times\ \prod_{j>k}[0,b).
+$$
+An earlier exit would violate one of the first inequalities. Given no such exit, the middle inequality is sufficient. The sets are disjoint over $k$. A terminal decision contributes the full outcome by [§774](#774-seeing-the-end-is-a-distinct-observation). Start with all full outcomes and word counts. Add the difference of the partial and full utilities to the title for this request, and the difference of the charged word counts to the whole collection, on each such box. A confidence calculation is charged on a similar box with the $k$-th range replaced by $[0,b-1)$, regardless of the eventual exit, when the policy checks a nonterminal stage. A threshold of infinity needs no calculation.
+
+Each box increment factors into one-dimensional differences, adding to $2^d$ corners with alternating sign. A cumulative sum along every axis recovers exactly the desired rectangle indicator, including empty rectangles. For $Q$ requests, $B$ titles and a fixed number of cost and outcome channels, this costs $O(Qd(2^d+\log b)+(B+1)d(b+1)^d)$ using one simultaneous vector of channels. Auxiliary accumulators need $O((B+1)(b+1)^d)$ memory in addition to the request table, or further batches can be used. The exponential dependence on the number of stages remains. There is no $Q b^d$ term in this evaluation. A timing comparison should count writing or materializing the grid and compare with a direct calculation using the same measurements. This is a way to make selection on validation cheap. It does not on its own accelerate the chosen reader.
+
+## 776. The fixed-reader comparison after correcting for the end
+
+For each fixed model and prefix limit use the full decision if the observed description has already ended. A fixed rule may choose its model and limit randomly, independently of any request. Let $W_i$ be the total number of purchased words and $H_i$ the equally weighted mean accuracy of fixed rule $i$. Randomization gives exactly the convex hull of these pairs by linearity of expectation, even though word costs and quality are aggregated with different weights. With an upper bound on the horizontal coordinate, a maximum occurs at a feasible vertex or on a line segment between two vertices. This proves that at most two rules suffice, without rounding any requests. The guarantee is in expectation. Realized costs of a random implementation can differ.
+
+When several predictors use the same fixed prefix, all have the same $W_i$. Keep only the best $H_i$ at that length. This leaves five points for each resample, so we can recompute the full envelope for each draw. Reweight both the word sums and the title scores before applying the maximum. Reusing the original mixture after drawing new books would compare with an easier control. Any positive result here is relative to that finite set of fixed readers. It does not rank every conceivable adaptive policy.
+
+## 777. The most an ideal stopping decision can save
+
+Consider the [early forecasts](CREST.md). For request $i$, let $b_i>0$ denote the number of dense multiply-adds per layer, $L=36$ and $l=12$ the last and first available depths. Treat the cost of output projections and routing as zero for the candidate. Let $d_i$ be the earliest depth at which any permitted forecast would supply the original final letter. It always exists because one can run the original to the end. Index the stopping choices by their potential reductions from $L b_i$:
+$$
+ a_i=(L-d_i)b_i,\qquad v_i=(L-l)b_i .
+$$
+A choice agreeing with the final answer can save at most $a_i$. A choice allowed to disagree can save at most $v_i$. Both are attainable by someone with the hidden answer key in this optimistic accounting. If $v_i=a_i$, a permission to disagree can be left unused. A restriction to at most $K$ early exits therefore amounts to choosing $K$ requests and marking at most $D$ of them as unrestricted. We may pad the selection with zero-savings agreements that actually finish at depth $L$. Since $0\le a_i\le v_i$, we may also pad the number of unrestricted choices up to $\min(K,D)$. A solution to this padded problem always translates to a feasible actual selection with no larger exit or mistake count. The equality is specific to optimizing an upper allowance, rather than imposing exactly $D$ mistakes.
+
+The cost denominator may include the native output projection, as it does here. Subtract the savings from $L\sum_i b_i$ before taking the ratio. This gives an optimistic speed bound, since the decision engine and the candidate projections are free. The argument applies to a fixed menu of outputs, any routing signal whatsoever and the stated computation model. It says nothing about a new predictor, lower layer arithmetic, parallel speed on another device or another number of layers. It does not charge for reading a future state to choose an earlier forecast.
+
+## 778. How to spend one more allowed mistake
+
+Give each request one of three assignments. A protected choice scores $a_i$, an unrestricted choice scores $v_i$, and an unselected request scores zero. For $D=0$, take the $K$ largest $a_i$. Suppose the current assignment is optimal with $D<K$ unrestricted choices. Write $P$ for the protected and $U$ for the unselected. The largest possible gain from adding one permission is
+$$
+ \max\left(\max_{i\in P}(v_i-a_i),\
+             \max_{j\in U}v_j-\min_{i\in P}a_i\right),
+$$
+with the second term omitted for empty $U$. Either change the best single assignment, or exchange two assignments by dropping a protected request and taking a previously unselected one as unrestricted.
+
+**Proof.** Compare with an optimal assignment for $D+1$. For every changed request draw an edge from its old type to its new type, weighted by its gain. The edges split into one simple path from protected to unrestricted and cycles. Each cycle alone would preserve the old counts. Its gain is nonpositive by optimality. A simple path either goes directly or visits the unselected type once. These are precisely the two displayed possibilities. Each listed change is feasible independently, which proves equality and allows the procedure to repeat.
+
+The gains are nonincreasing. One proof compares optimal assignments at $D-1$ and $D+1$. The same difference graph now has two paths and some cycles. Assign one path to each of two copies of the old assignment and distribute all cycles once. The changed requests in the paths and cycles are disjoint. Both copies are feasible at $D$ and the sum of their values equals the sum of the two outer optima. Twice the middle optimum must be at least that large. This is discrete concavity.
+
+Within one story the protected set only shrinks. Heaps ordered by maximum $v_i-a_i$, minimum $a_i$ on that set and maximum $v_i$ among the unused suffice. Use lazy deletion for the first two heaps. A dropped protected request can be inserted once in the unused heap. All allowances for that story therefore cost $O(n\log(n+1))$ time and $O(n)$ space. With a separate exit cap on each story but a single pooled upper bound on errors, sort all marginal gains together and take successive prefixes, respecting earlier choices first on ties within each story. The result is feasible by concavity and meets the upper bound obtained by ignoring order. This computes the entire pooled curve with the same asymptotic cost in the total number of requests. A separate count of mistakes for each title, or fractional weights per mistake, would be a different problem.
+
+## 779. The most favorable selector for human accuracy
+
+A teacher agreement can preserve a mistake. Drop the teacher target and consider a separate optimistic selection scored against human answers. Take the earliest permitted depth for every request. Choose a correct forecast there when one exists. If none is correct, the only possible benefit on this request is one unit of accuracy. Buy it at the cheapest subsequent layer with an available correct forecast, including the native answer. An infinite price means that none is available. The marginal charge is the layer difference times $b_i$.
+
+Let $T$ and $H$ be the number of additional successes required overall and on difficult questions after the free choices. Clip each requirement at zero. Buy the $H$ cheapest finite improvements on difficult questions, then the $\max(0,T-H)$ cheapest remaining improvements on either group. If either supply is insufficient the requirements are impossible. To prove optimality, start with any feasible solution. By exchanges among difficult cases it can contain those $H$ cheapest purchases without increasing cost. After those purchases any improvements have the same unit effect on the remaining total. Positive costs exclude any advantage to buying an unnecessary one. The argument requires no early-exit cap and no simultaneous constraint on teacher agreement. It works for a difficult group nested in the full group. Overlapping group restrictions would require a separate calculation.
+
+## 780. Learning a causal path of opinions
+
+At the $j$-th inspected layer let $x_{jk}$ denote features of the currently proposed letter $k$, including the proposals' relative scores and indicators. A four-way distribution evolves by
+$$
+ \dot p_k=p_k\left(g_{jk}-\sum_\ell p_\ell g_{j\ell}\right),\qquad
+ g_{jk}=u_j^\top x_{jk} + v_j^\top(x_{jk}-x_{j-1,k})
+$$
+for one unit of time. Set the first change to zero and the initial distribution uniform. These are learned utilities. The normalization is enforced by the equation. For strictly positive initial values the solution over a stage is
+$$
+ p_k(t)=\frac{p_k(0)e^{tg_{jk}}}{\sum_\ell p_\ell(0)e^{tg_{j\ell}}}.
+$$
+Differentiation verifies the equation. Positivity and the total mass follow immediately. Its final logits are the cumulative sums of all observed utilities up to an additive constant per observation. This gives a direct solution without drawing a grid. If the selection is restricted to current winning letters, compare only their cumulative logits, but measure confidence including the other alternatives. A fourth letter with no vote can still be the correct one.
+
+The partial log loss over all inspected layers is convex in the coefficients because these logits are linear and log-sum-exp is convex. A positive penalty on every coefficient makes the objective strictly convex and coercive, giving a unique minimizer. The derivative of the sum of stage losses with respect to the utilities at $j$ is the sum of $(p_i-e_y)$ over $i\ge j$, where $e_y$ is the one-hot training target. This is obtained by expanding the log loss and using a suffix sum. Training uses future observations and final labels. The deployed forward calculation uses no future observations.
+
+The [experiment](COUNCIL.md) compares instantaneous, integrated and change-sensitive forecasts. An equal direct sum with the same coefficients gives the same answer. The change term is linear in current and previous features. For the last time alone it can be absorbed into a different sequence of coefficients. Across all exit times it affords each intermediate observation a second role when the next stage arrives. An advantage over a single-layer fit would show a value of history and the regularizer. It cannot establish an intrinsic advantage over all discrete predictors.
+
+## 781. An upper bound for any fixed early voting mechanism
+
+Suppose a voting function selects one current proposal at each potential early depth $d$. Include the configured final fallback. For each request, keep the earliest depth at which this function selects the target, with no penalty for previous misses. This defines a second ideal selector in [§777](#777-the-most-an-ideal-stopping-decision-can-save). If the target is the final letter, the final depth always works. For human answers the earliest layer may not exist. Use the rule in [§779](#779-the-most-favorable-selector-for-human-accuracy).
+
+This upper bound is at most that of freely choosing among all proposals because the available answers form subsets. It is at least as favorable as the performance of any real stopping policy for that voter under the same error restrictions and computation measure with nonnegative additional costs. The two gaps separate a failure to **choose** the right letter from a failure to **stop** when it was selected. A selected letter that first matches early may be a lucky guess. Requiring a later confirmation would narrow the opportunity further.
+
+## 782. The signed information lost by an early vocabulary projection
+
+Consider the [two-stage chapter reader](GLINT.md). For one Fourier frequency, let $v_i$ be the weighted position vector for each first mention in the request, in the order those terms arrive. Keep a subset $R$ of terms and omit $D$. Denote the endpoint and doubled signed area from [§770](#770-reading-the-order-of-hints-through-a-differential-equation) by $X,A$. The projected stream has $X_R,A_R$. Write $L_S=\sum_{i\in S}\|v_i\|$, $E_S=\sum_{i\in S}\|v_i\|^2$. Then
+$$
+ \|X-X_R\|\le L_D,\qquad
+ |A-A_R|\le L_R L_D+(L_D^2-E_D)/2.
+$$
+The endpoint difference is a sum on $D$. Every lost interaction in the area has either one or two terms in $D$. A mixed pair occurs once with magnitude bounded by the product of its two norms, whatever the order. The remaining pairs within $D$ are bounded by [§771](#771-a-control-that-preserves-all-single-word-data-and-pairwise-proximity). Equality of the two vector sums alone need not imply equality of the areas. For instance, a discarded closed triangle need not have zero signed area.
+
+The order of interleaving is essential for correction. The exact cross contribution for a discarded term $i$ is $\det(\sum_{j<i,j\in R}v_j-\sum_{j>i,j\in R}v_j,v_i)$. Sum these and the within-$D$ signed area to restore the full quantity. This follows by bilinearity and antisymmetry. Appending all discarded vectors at the end can give a wrong sign. The implementation retains the paid term identifiers and replays all of them at the end when needed. A bound on the unnormalized area alone cannot certify the eventual chapter, which also depends on normalization and other features. No early choice is treated as an exact certified choice.
+
+## 783. Count a provisional pass even on an eventual restart
+
+For one description and $d$ nonfinal stages, let $\ell\le d$ be the number of stages strictly before the end. Use zero-based indices. Let $s_i$ be the threshold index from $0$ to $b-1$, with the last reserved for never, and $r_i$ the number of allowable finite thresholds no larger than the current gap. The cost of the $k$-th increment of the provisional index, for $0\le k<\ell$, must be counted exactly when both conditions hold:
+$$
+ \forall i<k:\ s_i\ge r_i,\qquad \exists j\in[k,\ell):\ s_j<b-1 .
+$$
+If the first condition fails we have already stopped. If the second fails we will receive the terminal signal before any more provisional calculation. Otherwise take the first enabled $j$ in that range. There can be no earlier stop between $k$ and $j$, so computing $j$ consumes the increment, including any earlier skipped stages. It is never consumed twice by the provisional reader. The indicator is a rectangular region minus its subregion with all remaining nonterminal checks disabled. A chapter scoring charge uses the first condition and $s_k<b-1$. Start with the price of full reading for every request and remove the final matching and scoring charge precisely on each disjoint early exit region of [§775](#775-resolving-a-whole-grid-of-adaptive-policies-with-boxes). Apply the same regions to reduce the word count once. This counts prior provisional matches and the full recomputation on an inconclusive request, with no second charge for turning earlier spellings into term identifiers.
+
+For $Q$ requests, $B$ books and fixed coefficient and cost channels, [the range additions](src/glint.py) cost $O(Qd(2^d+\log b)+(B+1)d(b+1)^d)$ apart from the initial calculation of all the observed features. The ceiling remains exponential in the number of stages. The exact costs here are for a fixed additive model of reading. It is the predictions, decisions, word and posting counts we check against actual service. The conversion from counts to time still requires measurement.
+
+## 784. When a ratio can pay back the second reader
+
+Suppose fixed setup is $a$ for a reference service and $c$ for its replacement. Mean service costs at a fixed mix are $b$ and $d$ per request. A ratio of at least $r$ on $n$ requests requires $n(b-rd)\ge rc-a$. This follows by multiplying the time ratio by its positive denominator. In the case $rc>a$, even a positive advantage at warm service can never achieve the required total ratio unless $b>rd$. For $b>rd$ we can read off the break-even count by rounding $(rc-a)/(b-rd)$ up to an integer, bounded below by the first real request. At $b=rd$ only the setup comparison matters. If $b<rd$, a sufficient setup advantage can permit only a bounded initial range. Matching the input distribution, memory regime, concurrency and hardware behind those rates is an assumption. A projected crossover is not a measured trial.

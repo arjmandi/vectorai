@@ -1,0 +1,15 @@
+# What does a story reader have to recompute?
+
+[Question](FABLE.md) · [Data](results/fable_data.csv) · [Inputs](experiments/fable_data.py) · [Checkpoints](experiments/fetch.py)
+
+## Input audit
+
+The original 4,095 section rows form 4,094 units, with the single planned join of two rows in one fitting story. All addresses resolve and all 10,580 questions have the required answers. Whitespace counts from the actual sections total 601,118 words. We use these measurements rather than the metadata word field. Case, punctuation and whitespace normalization found no shared story or section across the splits. Six training questions, one validation question and three test questions have identical normalized wording in another split. They occur in separate stories. Keep the primary analysis intact and show the effect of removing those question occurrences on evaluation.
+
+## Three budgets of information
+
+1. **Lexical.** Break each story into the supplied sections and count word occurrences. Query terms interact with counts, local rarity and position. Include a BM25 ranking. Give the official document boundaries and no labeled locations to every method.
+2. **Separate encodings.** Use the [BGE small English v1.5 checkpoint](https://huggingface.co/BAAI/bge-small-en-v1.5) and its retrieval prefix on each question. Encode each full section separately. Split text over 510 content pieces into nearly equal consecutive parts. Normalize each part's first vector, average by content length and normalize again. Compute cosine scores against all sections. Also compare question and section tokens by their normalized last-layer directions. Use just the question's own pieces for this calculation. Keep track of exact identity, contextual match and agreement between them. This is a diagnostic on the same weights, distinct from a trained [late interaction engine](https://arxiv.org/abs/2004.12832). Store the sizes needed to retain one first vector, every projected token, or just the computed scores. Score caches for known questions cannot be used to serve new questions.
+3. **Joint encoding.** Read every question against every complete section with [MS MARCO MiniLM L6 v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2). Give each pair room for 512 tokens, including boundaries. If necessary use the same question with roughly equal contiguous parts of the section, then take the maximum logit. Use every word for every model. Measure the 194,591 section comparisons, additional chunks and wall clock explicitly. No time measured in separately encoding the entire question bank is a live request time.
+
+Keep neural weights frozen and use the same local checkpoints as the [earlier new-document test](TRANSFER-ZOOM-FIT.md). Keep the new features local. Seal a public ledger with the score array digests, counts, cost and size. Models may be evaluated on the unlabeled validation and test inputs. Evaluation labels stay separate. Use a single CPU thread and record overlapping work. Select all downstream models and comparisons separately under the [study protocol](FABLE.md).

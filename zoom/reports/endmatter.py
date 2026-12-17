@@ -524,6 +524,11 @@ def expanding(b):
                 ("Does keeping every word preserve its effect?", "chapter_retain"),
                 ("How do we measure what each passage adds?", "chapter_context"),
                 ("Why did the gain reverse on test books?", "chapter_rivals"),
+                ("Which writer preserved the shorter account?", "chapter_voice"),
+                ("What can we still query after discarding the vectors?", "chapter_curve"),
+                ("How can two matching ends hide a different winner?", "chapter_switches"),
+                ("How much of a request does the faster calculation save?", "chapter_cost"),
+                ("How much does a proof cost after one matrix product?", "chapter_certify"),
             ),
         ),
         (
@@ -540,10 +545,98 @@ def expanding(b):
         y,
         sections,
         "quoting_index",
-        "catalog0",
-        "Browse every page",
+        "finding_index",
+        "Evidence in context",
         "How to read these tests",
         "Identifying a chapter, matching a person's account, agreeing with the full model and answering a question correctly are different outcomes. Every experiment makes its own comparison at its own budget.",
+    )
+
+
+def finding(b):
+    y = b.section(
+        "finding_index",
+        "Study 03   /   Additional evidence",
+        "Finding the evidence",
+        "Where do the clues point, and how much of a story does a reader need to see? Follow one displayed word back to a numerical score or check an entire reading strategy on unseen requests.",
+        3,
+    )
+    sections = [
+        (
+            "Word positions and phrases",
+            (
+                ("What do the arrows mean between two matching words?", "local_clues"),
+                ("Can we check 3% of the grid and find every peak?", "local_count"),
+                ("What should we show now if the user may ask for more?", "local_windows"),
+            ),
+        ),
+        (
+            "Sections that belong together",
+            (
+                ("Can identical attention scores hide different evidence?", "story_promise"),
+                ("How much of a story does a reader need to see?", "story_marks"),
+                ("Does the gradient improve the choices or the speed?", "story_price"),
+            ),
+        ),
+        (
+            "The first 24 words",
+            (
+                ("Which words come first?", "clue_order"),
+                ("When do word locations tell us the chapter?", "clue_position"),
+                ("Should a complete description be scored differently?", "clue_arrival"),
+                ("Did reading fewer words save the expected time?", "clue_bill"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "expanding_index",
+        "long_index",
+        "Ask a story a new question",
+        "How to read these tests",
+        "A numerical check uses the complete equation as a reference. A reading test uses the location or answer supplied with the story. Agreement with the equation is compatible with a wrong answer.",
+    )
+
+
+def story_guide(b):
+    y = b.section(
+        "long_index",
+        "Study 03   /   Additional evidence",
+        "Ask a story a new question",
+        "This test brings the three goals together on 86 complete stories. See what survived a smaller memory, what the service cost and what the reader learned about stopping.",
+        3,
+    )
+    sections = [
+        (
+            "Build a field before seeing the questions",
+            (
+                ("How do the keys and values of a story become a gradient?", "novel_question"),
+                ("Does greater detail give better answers?", "novel_keys"),
+                ("Can a derivative tell us which memory is better?", "novel_derivative"),
+                ("How many questions pay back the preparation?", "novel_cost"),
+            ),
+        ),
+        (
+            "Decide how long to read",
+            (
+                ("Where did the reader stop on 1,552 questions?", "novel_exit"),
+                ("Could perfect foresight double the speed in arithmetic?", "novel_ceiling"),
+                ("How much work can one extra disagreement save?", "novel_proof"),
+                ("Can a trained system pick the right early answer?", "novel_vote"),
+                ("Do we want the model's answer or the human answer?", "novel_verdict"),
+            ),
+        ),
+    ]
+    return linked_guide(
+        b,
+        y,
+        sections,
+        "finding_index",
+        "catalog0",
+        "Browse every page",
+        "Where the evidence changes",
+        "The first five pages report the planned device experiment. The ideal bounds and learned votes use those recorded observations again. A new comparison on other stories is the next test of the fixed reader.",
     )
 
 

@@ -1,0 +1,5 @@
+# Which words count as stop words?
+
+The first validation recording stopped on the first book, before producing the panel or selecting any schedules. The initial assertion in `src/glint.py` (SHA-256 `c22a1636d333da237e9384104880bc91067b2cdc7908d489b7e214c29d2266e2`) required the stop-word bit to be identical in all postings of a stem. It need not be. [The original writer](src/landmarks.py) tests source spellings before stemming, so two chapters may use spellings that share a stem and differ in stop status.
+
+For the two optional views that remove stop words, remove a stem **only when all its uses in every chapter are on the stop list**. An individual mixed posting already has a zero indicator in the original writer. Use a logical AND across postings and keep any stem with at least one potentially informative occurrence. All six vocabulary masks are source-only. The main 75% count, the other four masks, thresholds, earlier study and original [selection protocol](GLINT.md) are unchanged. Add a mixed-flag regression test, replace the implementation checksum before recording, and rerun from the start.

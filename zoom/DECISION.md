@@ -7,6 +7,8 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 [How the design works](DESIGN.md) explains what the equation stores, where the second AI enters, why increasing resolution eventually stops helping and how many requests justify the cost. The [local guide](CATALOG.md) shows how to prepare your own book without a model download.
 
+**The strongest test of the original design so far** used [86 whole stories and 1,552 new questions](evidence/HORIZON.md). Expanding the stored keys eightfold raised accuracy from 52.06% to 60.95%. It repaired 205 answers and spoiled 67. The full model reached 68.43%. A separate adaptive computation kept 1,547 of 1,552 original choices and saved only 2.64% of total time. The 192-key writer shrank memory 28.31× but gave up 151 correct answers and took longer overall. For these books, more stored information helps. A better question reader remains essential.
+
 ## What we built
 
 1. **Write once.** Keep reversible text and source positions. Predict importance and links between pieces. We also [tested representations of actual transformer attention](../bookfield/README.md). Their weights alone cannot recover the words.
@@ -45,11 +47,17 @@ A reader can move from a claim to its supporting passages and then to the origin
 
 [A memory for new questions](#a-memory-for-new-questions) · [When extra evidence changes the answer](#when-extra-evidence-changes-the-answer) · [Finding several sources](#finding-several-sources) · [The cost of a new request](#the-cost-of-a-new-request) · [Quotations and second opinions](#quotations-and-second-opinions) · [Resolution and missing information](#resolution-and-missing-information) · [Searching a whole book](#searching-a-whole-book) · [What slows the reader down](#what-slows-the-reader-down) · [Which comparisons can we skip](#which-comparisons-can-we-skip) · [Further limits and smaller models](#further-limits-and-smaller-models)
 
+**When can we safely reuse a prefix?** Preserving the short last block [restored every recorded value](evidence/STABLE-RISK.md) on 39 selected sessions where ordinary reuse changed ten answers. Both processed 89,934 prompt positions and took about the same time. The protection worked on this device. The boundary at ten rows can change with the implementation.
+
 **Numerical correction.** An [audit of cached language-model requests](evidence/TRIANGLE.md) found a GPU mask discrepancy. It changed 129 of 253 flagged outputs among 23,691 earlier generation calls. The main 9,830 passage-expansion calls and 7,424 all-subset calls have no such exposure. We corrected all readers in the new whole-story experiment before evaluating complete stories.
 
 **Does a longer view help?** On [228 questions about 19 novels](evidence/TURN-REVISED.md), expansion from 256 to 1,536 words under a concise instruction raised F1 from 27.00 to 30.52. The corrected gain of 3.518 points now clears the adjusted threshold [0.029, 7.145]. The gain was larger where the last missing passage entered view. Fifty-nine replies still got worse, and the independent meaning check fell short.
 
 ### A memory for new questions
+
+**Can we learn when to trust the early letter?** [Combining seven predictions](evidence/COUNCIL.md) preserved 1,549 answers with 22.7% less arithmetic. The best human score came from a fixed stop at layer 28, beating the full reader 1,093 to 1,062. That choice was identified on this evaluation. No method halving work came close on quality.
+
+**Why not just improve the rule?** [With the current predictor](evidence/CREST.md), even someone with all the final answers could save at most a factor of 1.870 in arithmetic while changing only 15 choices, after dropping the exit cap. With seven predictors the optimistic limit rises to 2.113×. The reader would have to know which early answer is correct.
 
 **Can a fitted field replace the actual story cache?** The [first all-layer pilot](evidence/FOLIO.md) compressed the average reusable memory from 1,031 MB to 32 MB. On 66 questions it got 29 right, against 44 for the full cache. Raising the budget to 61 MB recovered 36 correct answers. Storing all positions at four bits used 290 MB and retained all 66 choices in this pilot. The cost of writing the memory consumed much of the saving.
 
@@ -78,6 +86,26 @@ A reader can move from a claim to its supporting passages and then to the origin
 **Can we guarantee the budget?** [A shared queue](evidence/CAPACITY.md) enforces one full call on average, with an extra small proposal per question. A fixed mixture needed 2.22 times as many full calls to meet the four observed targets on 30,000 questions. Changing the mix of articles changes who gets the final calls. Reallocating them each time missed the overall F1 lower limit by 0.064 points. The policy also lost to fixed reading on adversarial questions. A quality guarantee remains open.
 
 **Can we get below one full read?** [The revised opening and final choice](evidence/ACCORD.md) took 0.938 full reads per question, beating even the upper work check. It won by 1.49 F1 points over fixed mixtures at equal work on the original questions. Two quality checks against full reading failed. On the 480 difficult questions it had the correct passage in hand 326 times but kept it just 258 times. A different final vote at identical work kept it 295 times while lowering overall accuracy.
+
+**Can we skip most of the drawing?** For [one word-location field](evidence/GUTEN-FIELD.md), proof and experiment agree. Peaks can occur at a matching word or an edge of the region. Sampling there took 3.04% of a full grid and gave the same result in every region. The scan ran 21.10× as fast, or 1.30× including the book and request setup. This compares two solutions of the same equation. It leaves the accuracy of the recovered passage to a separate test.
+
+**Does a flow help when two passages matter together?** [Twenty-three held-out stories](evidence/FABLE.md) gave 75.55% average complete recovery against 75.37% with direct optimization. The difference is inconclusive. The field chose all three displays 48.34× faster than exhaustive search on the same scores. It still missed necessary evidence on 39 of 87 multi-section questions at the widest view, even though 86 could have fit. Test the proposal of locations before expanding the display budget.
+
+**When did a lower resolution finally halve time?** On [949 descriptions of known books](evidence/GLINT.md), the first pass skipped common words and the final one restored everything if needed. The reader reached 94.12% with 41.12% of the words, taking 28.25 ms versus 61.01 ms for full order. This meets the three local targets with the service ready. It still gives only 1.15× against the fastest other qualifying method.
+
+**What did we learn from compiling the entire reader?** [Both readers became faster](evidence/GLIDE-FAST.md). The adaptive order model took 33.55 ms versus 60.15 ms for the full model, still short of 2×. The earlier word index took just 18.28 ms and found 833 chapters versus 856 for the adaptive reader. How much to pay for each of those extra correct locations is a practical question.
+
+**When can we stop reading the description?** [A different threshold at each stage](evidence/GLIDE.md) saved 64.25% of the words at 94.70% book-weighted accuracy. It met the agreed quality limits and outscored fixed schedules at equal word cost by 5.48 points. It was 1.69× faster than full reading. Full reading still found five more individual chapters.
+
+**What information made a short description useful?** [Knowing where the words occur](evidence/GLIMPSE.md) accounts for much of the gain from 53.35% to 68.05% chapter identification with 24 words. Reading in order further helped on longer descriptions. The exact update ran 7.89× faster than enumerating all pairs. The new service stopped on 559 requests before the end. In 21 of 25 losses, the reader had actually seen the entire description but used a partial model.
+
+**Does verifying an address have to cost much more?** [Six initial directions](evidence/CONE.md) gave all 949 numerical answers in 1.14 ms, 16.61× faster than the previous verified reader. A faster unchecked method missed two. The equation located the intended chapter just 379 times. A simple word index got 822. Spend the next effort on the query and the representation.
+
+**When does finer resolution help?** On [949 descriptions of scenes](evidence/BEND.md), the same chapter won at both ends of the attention range on 75 requests with a different chapter winning inside it. The adaptive reader could establish the best chapter over 99.918% of the range. At equal resolution it spent 0.105 seconds versus 1.359 for uniform subdivision at four splits. A matrix approximation for a single point was much faster and missed just two winners. Use the interval method when the question concerns a change between points.
+
+**How much does accurate reconstruction buy?** The [first adjustable chapter record](evidence/ORIENT.md) matched every winning address in 949 comparisons. At the requested attention settings the full calculation identified only 45.18% of chapters. Fixing the setting at the trained value achieved 54.04% and was much faster. Leave that setting available even when a reader wants to explore.
+
+**Which chapter writer should we use?** Start with [the direct prediction of a reader's account](evidence/VOICE.md). It gained 7.13 identification points over the earlier specialist and gave up 0.16 points of ordered overlap. A follow-up calculation puts both lower limits over their thresholds. The main method that made chapters compete scored 8.28 identification points lower than this direct method. The average 256-word display had nearly 18 separate excerpts. A recognizable chapter can still be difficult to read.
 
 **Can we tell when an additional paragraph helps?** A [model of the effect of an addition](evidence/DISTINCTION.md) improved ordered overlap by 0.32 points across the three widths. At 64 words it raised chapter identification by 4.85 points over the earlier specialist. At 256 it lost 5.58. A rule allowed to discard earlier evidence gained 1.90 points on average over the new nested writer. The cost of preserving an early choice is measurable.
 

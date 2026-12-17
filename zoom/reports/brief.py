@@ -64,11 +64,13 @@ SECTIONS = (
         "phrases",
         "wording scores width locator field extent missing exchange proposals capacity uncertainty release",
     ),
-    ("chapter_views", "purpose retain context competition"),
+    ("chapter_views", "purpose retain context competition own curve switches costs verify_point"),
     ("request_time", "blocks arriving early"),
+    ("find_evidence", "peak count windows promises marks capped signed locate_early arrived bill"),
+    ("long_stories", "write_first more_keys rates charge early ceiling exchange votes verdict"),
     (
         "endmatter",
-        "topics further evidence services prefixes preservation deciding quoting expanding catalog",
+        "topics further evidence services prefixes preservation deciding quoting expanding finding story_guide catalog",
     ),
 )
 

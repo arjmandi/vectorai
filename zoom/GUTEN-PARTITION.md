@@ -1,0 +1,5 @@
+# Correct a duplicated column in the capture receipt
+
+During the first ungraded device recording the first book was stored and verified, then merging the book and pair timing records raised a duplicate keyword error. Both the book assignment and the count of oversized inputs had the name `split`. Only the merged table now calls the book assignment `partition`. The column `split` still names the count of split inputs. No selection, model, input, ordering, arithmetic, existing result or grading instruction was changed. The capture resumed by rechecking the first book's complete observation and then serving the remaining books. The answer keys remained closed.
+
+The original SHA-256 of `experiments/guten_capture.py` was `0e0de30e394055d4f2d54af19837800571adb9319313343724d1cea88b9c2e4f`. To verify the only change, replace the single occurrence of `partition=meta["split"]` with `split=meta["split"]` in memory before hashing. The [updated receipt](GUTEN-CAPTURE.sha256) covers the working version and the same tests.

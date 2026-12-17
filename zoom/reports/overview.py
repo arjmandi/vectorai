@@ -110,9 +110,18 @@ def index(b):
         yy = y + (i % 4) * 22
         b.label(x, yy, page, 9, MONO, TEAL)
         b.label(x + 23, yy, name, 9.3, SANS, MID, limit=219, link=dest)
+    b.label(
+        L,
+        y + 96,
+        "Whole-story test     /     86 stories, 1,552 questions and all three goals    >",
+        9.8,
+        BOLD,
+        TEAL,
+        link="novel_question",
+    )
     y = b.note(
-        y + 95,
-        "The tests use different tasks. A passage search, a grounded answer span and a generated summary have different costs and quality measures. Each speed ratio compares like outputs in the same run.",
+        y + 115,
+        "Passage search, answer extraction and summary generation have different costs and quality measures. Compare like outputs within the same run.",
     )
     b.stop(y)
     b.foot(

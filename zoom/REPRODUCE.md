@@ -4968,6 +4968,14 @@ The pilot uses only the first training article at shortened and original sizes. 
 
 The five primary intervals are in `folio_horizon_contrasts.csv`. The catalog of reader trials, per-article input checks, numerical diagnostics, decision costs, all static alternatives and auxiliary intervals use the same `folio_horizon_` prefix. `replay.csv.gz` contains one numerical observation per policy per story. No individual trajectory is published there. Reconstruct the fixed alternatives from its `kind=stop` rows. The timing table uses the corresponding actually charged layer totals from `frames.csv`. The `service.csv` table covers four live adaptive readers only. The cost of the general weight inventory is separate in `shared.csv` and excludes allocator and Python object overhead.
 
+Use the [public replay](experiments/horizon_replay.py) with Python and NumPy alone to check [the results](evidence/HORIZON.md) without a language model. It verifies article-level sums, 12 transitions, all replayed totals on the checked metrics, the three static frontiers, all five primary intervals and the reported mixture frequencies and auxiliary intervals. The raw prompt and answer checks require the preceding private rebuild.
+
+```sh
+shasum -c HORIZON-{GRADE-CODE,REPLAY,PANEL,RESULTS}.sha256
+python -m pytest -q tests/test_horizon_{stats,replay}.py
+python -m experiments.horizon_replay
+```
+
 ## GN. Verify five actions and their information requirements
 
 Check the fifteen linear optima and all 24 conditional information intervals from the two compact numerical certificates. From `zoom` the following needs only a recent Python standard library. The time to recompute the nonlinear bounds is longer than the time to read the summary CSV.
@@ -6087,6 +6095,8 @@ do
 done
 ```
 
+The [secondary comparison](evidence/VOICE.md) was added after the primary report. It uses only the public per-book rows and the earlier pair of fixed choices. Run `python -m experiments.voice_secondary` to check those 1,296 rows. To create them in a separate run, use `python -m experiments.voice_secondary export` after the two report seals above.
+
 ## II. Query a continuous change of attention
 
 [Plan](ORIENT.md) · [Moment equation](THEORY.md#749-what-a-finite-set-of-directions-says-about-a-continuum-of-requests) · [Unseen directions](THEORY.md#750-how-much-can-an-unseen-direction-change-the-winning-chapter) · [Direct comparison](THEORY.md#751-what-can-a-direct-interpolation-guarantee)
@@ -6147,6 +6157,307 @@ done
 ```
 
 The last command per split also checks the released numerical tables alone. The leaves use integer endpoints from 0 to 32,768. Divide by 8,192 to recover the attention setting. Chapters start at one. Winner zero means the interval is unresolved. When looking up a setting at a shared endpoint, prefer the interval to the right except at the upper limit. The verification probes test both adjacent closed intervals.
+
+## IK. Predict all required sections of a story
+
+[Study](FABLE.md) · [Reading budgets](FABLE-READ.md) · [Training and choices](FABLE-FIT.md) · [Grading](FABLE-TEST.md) · [Derivation](THEORY.md#756-representing-required-passages-as-a-flow)
+
+Use one CPU thread and the build environment above. Keep the archived results unchanged. The numeric checks include exact small cases for the [compiled solver](native/fable.cpp), the finite-time path integral, the attention to each candidate and the independent display option. The tests and replay do not require a trained model. To replay a completed grade panel use the corresponding `fable_report` command below without `export`. The remaining commands are for a fresh working copy where the corresponding derived tables, display files and choice do not already exist. Recompute any hashes affected by new timings or serialization as each stage completes.
+
+```sh
+shasum -c FABLE*.sha256
+python -m pytest -q tests/test_fable*.py
+```
+
+The local regeneration run requires CPU PyTorch, Transformers and the same BGE and MS MARCO MiniLM L6 weights used in the other evidence studies. Fitting used LightGBM 4.7.0. On macOS supply the OpenMP runtime as for the other LightGBM experiments. The data importer downloads the pinned [FairytaleQA archive](https://github.com/uci-edu/FairytaleQAData/tree/a24ddc17364666b7c13a425b9970c87368b03417) if missing. All source material and trained models stay under `tmp/fable`. The two encoder pilots use two fitting stories and the model pilots use eight. No validation grade is required for these steps.
+
+```sh
+set -e
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+python -m experiments.fable_data
+shasum -a 256 tests/test_fable_data.py experiments/fable_data.py results/fable_data.csv > FABLE-DATA.sha256
+for engine in bge msmarco
+do
+  tag=$(printf '%s' "$engine" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.fable_encode "$engine" pilot
+  python -m experiments.fable_encode "$engine"
+  shasum -a 256 "results/fable_$engine.csv" >"FABLE-$tag.sha256"
+done
+for budget in word dense joint
+do
+  tag=$(printf '%s' "$budget" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.fable_fit "$budget" pilot
+  python -m experiments.fable_fit "$budget" fit
+  python -m experiments.fable_fit "$budget" check
+  shasum -a 256 results/fable_"$budget"_{prep,fit,scores}.csv >"FABLE-$tag-FIT.sha256"
+done
+```
+
+Each information budget is self-contained. In the recorded run the first two fitting and validation display calculations could proceed as soon as their own inputs were ready. The labels enter only after **all three** displays for the split have been saved and sealed. No downstream score is used to choose the representation of the test panel. Every position array gives three section masks per question and method, in the order defined in [the menu](src/fable_view.py).
+
+```sh
+for part in val test
+do
+  p=$(printf '%s' "$part" | tr '[:lower:]' '[:upper:]')
+  for budget in word dense joint
+  do
+    tag=$(printf '%s' "$budget" | tr '[:lower:]' '[:upper:]')
+    stem=fable_"$budget"_"$part"
+    python -m experiments.fable_display "$budget" "$part"
+    shasum -a 256 "output/$stem.npz" results/"$stem"_{views,solver}.csv >"FABLE-$tag-$p-VIEWS.sha256"
+    if [ "$part" = test ]
+    then
+      python -m experiments.fable_display "$budget" time
+      shasum -a 256 "results/${stem}_time.csv" >"FABLE-$tag-TIME.sha256"
+    fi
+  done
+  python -m experiments.fable_grade "$part"
+  shasum -a 256 "results/fable_${part}_grades.csv.gz" >"FABLE-$p-GRADES.sha256"
+  python -m experiments.fable_report "$part" export
+  if [ "$part" = val ]
+  then
+    shasum -a 256 output/fable-choice.json > FABLE-CHOICE.sha256
+    shasum -a 256 results/fable_val_{summary,contrasts,goals,work,budgets}.csv > FABLE-VAL-REPORT.sha256
+  else
+    shasum -a 256 results/fable_test_{summary,contrasts,goals,work,budgets,clock}.csv > FABLE-TEST-REPORT.sha256
+  fi
+  python -m experiments.fable_report "$part"
+done
+```
+
+## IL. Compare resolutions on 100 books
+
+[Plan](GUTEN.md) · [Writer](GUTEN-READ.md) · [Equation](GUTEN-FIELD.md) · [Numerical results](evidence/GUTEN-FIELD.md)
+
+Use the main environment with a single numerical thread and the build tools above. The recount needs just the committed numeric tables. Changing the timestamps of the source may cause the local extension to rebuild. Run the rest in a fresh tree with no published output tables of the same name. Update the checksums of any new measurements in that copy. The source loader obtains both pinned Parquet files if absent, verifies the bytes and reads just the sources, passage order and unlabeled requests. Keep `tmp/guten` and `tmp/fable/sources` private. For this part there is no need to run an encoder.
+
+```sh
+shasum -c GUTEN*.sha256
+python -m pytest -q tests/test_guten*.py
+python -m experiments.guten_sampling
+```
+
+```sh
+python -m experiments.guten_data
+shasum -a 256 experiments/guten_data.py tests/test_guten_data.py results/guten_data.csv > GUTEN-DATA.sha256
+python -m experiments.guten_field trial
+python -m experiments.guten_field
+shasum -a 256 results/guten_field.csv results/guten_clock.csv > GUTEN-PEAKS.sha256
+python -m experiments.guten_sampling export
+python -m experiments.guten_sampling
+```
+
+For the optional BGE controls obtain the pinned `bge` model in [the fetch script](experiments/fetch.py). Each book has a separate digest and a private receipt. An interrupted writer verifies previously completed books before continuing. For a planned pause at a boundary create an empty `tmp/guten/hold` file. The writer exits with status 3 at the next book. Clear that marker to continue. Numerical comparisons use the same local checkpoints for all methods. Passage encoding and neighborhood encoding times are reported separately.
+
+```sh
+python -m experiments.guten_encode trial
+python -m experiments.guten_encode
+shasum -a 256 results/guten_bge.csv > GUTEN-BGE.sha256
+```
+
+## IM. Verify a chapter at a single setting in two passes
+
+[Plan](CONE.md) · [Decision](CONE-TEST.md) · [Calculation](THEORY.md#767-comparing-two-normalized-responses-without-separately-bounding-their-lengths) · [Results](evidence/CONE.md)
+
+The tests and summary replays use the primary environment and public measurements. Use one numerical thread. The compiled extension is built on demand.
+
+```sh
+shasum -c CONE*.sha256
+python -m pytest -q tests/test_cone*.py
+python -m experiments.cone_report val
+python -m experiments.cone_report test
+```
+
+To repeat all projections, finish [the interval run](#ij-certify-the-chapter-throughout-an-interval) in a fresh copy first. Keep the corresponding local indexed books, vectors and records. Use the same variables, compiler and thread settings. In that copy set aside published CONE measurement and choice files and re-create the receipts. Timing may choose a different basis size. The test reads the chosen setting from validation, including the second choice by projection count.
+
+```sh
+python -m experiments.cone_read val
+shasum -a 256 results/cone_val_{records,times}.csv results/cone_val_points.csv.gz > CONE-VAL-READ.sha256
+python -m experiments.cone_report val export
+shasum -a 256 output/cone-choice.json > CONE-CHOICE.sha256
+shasum -a 256 results/cone_val_{summary,comparison}.csv > CONE-VAL-REPORT.sha256
+python -m experiments.cone_read test
+shasum -a 256 results/cone_test_{records,times,stress}.csv results/cone_test_points.csv.gz > CONE-TEST-READ.sha256
+python -m experiments.cone_report test export
+shasum -a 256 results/cone_test_{summary,comparison,checks}.csv > CONE-TEST-REPORT.sha256
+```
+
+## IN. Read first mentions in order
+
+[Study](GLIMPSE.md) · [Position index](GLIMPSE-WRITE.md) · [Fitting](GLIMPSE-FIT.md) · [Timing](GLIMPSE-LIVE.md) · [Results](evidence/GLIMPSE.md)
+
+Use the main Python environment, one numerical thread and the build tools above. Reproduce the comparisons from the public numerical files without loading a novel.
+
+```sh
+shasum -c GLIMPSE*.sha256
+python -m pytest -q tests/test_glimpse*.py
+python -m experiments.glimpse_report val
+python -m experiments.glimpse_report test
+python -m experiments.glimpse_timing
+```
+
+For new fits and timings, use a fresh copy. Prepare the aligned editions and descriptions as in [the book study](STORY.md). Verify the earlier shared predictor, controls and chapter terms. In the copy set aside the old GLIMPSE measured files and their manifests. Keep the scripts, method protocols and history. Use the same seeds and a single numerical thread. The compiler builds the Python extensions on first use. Current scripts require Python 3.11 or later. These stages retain books, dictionaries, locations and prompts only locally.
+
+```sh
+shasum -c ADDRESS_SELECTION.sha256 RECOGNITION_SELECTION.sha256 GLIMPSE-HISTORY.sha256
+python -m experiments.glimpse_build
+shasum -a 256 results/glimpse_books.csv > GLIMPSE-BOOKS.sha256
+python -m experiments.glimpse_fit
+shasum -a 256 output/glimpse-fits.npz results/glimpse_{prep,fit}.csv > GLIMPSE-MODELS.sha256
+for part in val test
+do
+  tag=$(echo "$part" | tr '[:lower:]' '[:upper:]')
+  python -m experiments.glimpse_score "$part"
+  shasum -a 256 results/glimpse_"$part"_scores.csv.gz > "GLIMPSE-$tag-SCORES.sha256"
+  python -m experiments.glimpse_report "$part" export
+  if [ "$part" = val ]
+  then
+    shasum -a 256 results/glimpse_val_{trials,fixed,contrasts,adaptive,conditions,prices,paired,books,grid}.csv > GLIMPSE-VAL-REPORT.sha256
+    shasum -a 256 output/glimpse-choice.json > GLIMPSE-CHOICE.sha256
+  else
+    shasum -a 256 results/glimpse_test_{trials,fixed,contrasts,adaptive,conditions,prices,paired,books}.csv > GLIMPSE-TEST-REPORT.sha256
+  fi
+done
+python -m experiments.glimpse_live trial
+python -m experiments.glimpse_live
+shasum -a 256 results/glimpse_live_{arithmetic,times,checks,setup}.csv > GLIMPSE-LIVE.sha256
+python -m experiments.glimpse_timing export
+shasum -a 256 results/glimpse_live_{clock,numeric,ends}.csv > GLIMPSE-CLOCK.sha256
+```
+
+## IO. Replay early decisions
+
+[Protocol](GLIDE.md) · [Outcomes](evidence/GLIDE.md)
+
+Use the same main Python environment as §IN with one numerical thread. The numerical replay does not require the books or fitted models.
+
+```sh
+shasum -c GLIDE*.sha256 GLIMPSE-{CHOICE,TEST-SCORES,VAL-SCORES}.sha256
+python -m pytest -q tests/test_glide*.py
+python -m experiments.glide_routes val
+python -m experiments.glide_routes test
+python -m experiments.glide_timing
+```
+
+To select again and remeasure, set aside the old GLIDE choices and results with their manifests in a fresh copy. Use the same input files, readers and fits as §IN. Choose on validation before replaying test. Both live runs require the local books.
+
+```sh
+python -m experiments.glide_routes val export
+shasum -a256 results/glide_val_{fixed,summary,stages,paired,books,menu}.csv >GLIDE-VAL.sha256
+shasum -a256 output/glide-choice.json >GLIDE-CHOICE.sha256
+python -m experiments.glide_routes test export
+shasum -a256 results/glide_test_{fixed,summary,stages,paired,books}.csv >GLIDE-TEST.sha256
+python -m experiments.glide_live trial
+python -m experiments.glide_live
+shasum -a256 results/glide_live_{answers,costs,setup}.csv >GLIDE-LIVE.sha256
+python -m experiments.glide_timing export
+shasum -a256 results/glide_live_clock.csv >GLIDE-CLOCK.sha256
+```
+
+## IP. Price perfect stopping information
+
+[Limit study](CREST.md) · [Outcomes](evidence/CREST.md)
+
+No GPU or original material is needed for the public arithmetic check. It rebuilds each pooled envelope from anonymous within-story increments. It also checks totals for the two quotas and consistency of the cap sweep. It cannot recompute the individual forecast choices or cheapest human corrections from the published totals.
+
+```sh
+shasum -c CREST*.sha256
+python -Sm experiments.crest_replay
+python -m pytest -q tests/test_crest.py
+```
+
+To rederive those quantities, retain the private files and frozen fits of §GM, with archived labels and trajectories in the same environment. Run in a copy with the old CREST trial results set aside.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+"$GEN" -m pytest -q tests/test_crest*.py
+"$GEN" -um experiments.crest_limits
+shasum -a256 results/crest_{books,depths,grades,checks,calibration,summary,frontier}.csv > CREST-TRIAL.sha256
+python -Sm experiments.crest_replay
+```
+
+## IQ. Select among seven early forecasts
+
+[Plan](COUNCIL.md) · [Findings](evidence/COUNCIL.md)
+
+The public replay only needs NumPy, Python and the committed numerical inputs. It rebuilds 114 fixed and 42 adaptive totals, 126 equal-cost comparisons, 54 paired effects and three price intervals. The private rebuild also needs the training and development trajectories in §§GM and IP.
+
+```sh
+shasum -c COUNCIL*.sha256
+python -m experiments.council_results
+```
+
+For the private rebuild use a clean copy without the old COUNCIL numerical outputs, selected settings, study data manifests or fitted voter files. Preserve the code, protocol and original velocity files. All new individual paths and coefficients in `tmp/folio/council` stay local. Select and reproduce the decisions on validation before testing.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+"$GEN" -m pytest -q tests/test_council*.py
+"$GEN" -um experiments.council_inputs train
+shasum -a256 results/council_train{,_check}.csv >COUNCIL-TRAIN.sha256
+"$GEN" -um experiments.council_fit
+shasum -a256 results/council_fit.csv results/council_val.csv >COUNCIL-FIT.sha256
+shasum -a256 results/council_choice.json >COUNCIL-CHOICE.sha256
+"$GEN" -um experiments.council_deploy val
+"$GEN" -um experiments.council_inputs test
+shasum -a256 results/council_test{,_check}.csv >COUNCIL-TEST.sha256
+"$GEN" -um experiments.council_deploy test
+shasum -a256 results/council_test_{books,stages,potential}.csv >COUNCIL-OBSERVATIONS.sha256
+python -um experiments.council_results export
+shasum -a256 results/council_test_{summary,fixed,effects,ratios}.csv >COUNCIL-RESULTS.sha256
+```
+
+## IR. Replay the 39 sessions that change class
+
+First reproduce the [selected sessions](STABLE-RISK.md) from the generation experiment in this guide. Then use the main environment. The public check needs only the numerical tables for those 39 sessions. It replays every schedule and accounting identity, checks denominators and runs the descriptive stratified paired resampling with seed 325627.
+
+```sh
+python -m pytest -q tests/test_stable_risk*.py
+shasum -c STABLE-RISK.sha256 STABLE-RISK-REPLAY-CODE.sha256
+python -um experiments.stable_risk_replay export
+python -um experiments.stable_risk_replay
+shasum -a256 results/stable_risk_pairs.csv >STABLE-RISK-PAIRS.sha256
+```
+
+## IS. Time the compiled string-to-chapter service
+
+After §§IN and IO, retain every method and rule, use one numerical thread and record [warm and cold spelling passes](GLIDE-FAST.md). The native module includes the original chapter updates. While verifying a published copy, omit the live runs and use the final read-only replay. A new measurement needs its own set of checksums.
+
+```sh
+python -m pytest -q tests/test_glide*.py
+shasum -c GLIDE-FAST-PLAN.sha256 GLIDE-FAST-SERVICE.sha256 GLIDE-FAST-REPORT.sha256
+python -um experiments.glide_fast trial
+python -um experiments.glide_fast
+shasum -a256 results/glide_fast_{answers,costs,setup,phases}.csv >GLIDE-FAST-LIVE.sha256
+python -um experiments.glide_profile export
+python -um experiments.glide_profile
+shasum -a256 results/glide_fast_{clock,pieces}.csv >GLIDE-FAST-CLOCK.sha256
+```
+
+## IT. Vary the vocabulary while reading a description
+
+Complete §§IN, IO and IS. Keep the original chapter indexes private. [GLINT](GLINT.md) reuses the fitted readers, with [one clarification about spelling](GLINT-STEMS.md). To replay the calculations from published scores, omit the recording, live runs and all `export` flags. The cost sweeps and quality comparisons use anonymous score files. A clean run should create its own choice and output files without replacing the originals.
+
+```sh
+python -m pytest -q tests/test_glint*.py
+shasum -c GLINT-{PLAN,GRID,RECORD,ANALYSIS,SERVICE,DRIVER,CLOCK-CODE}.sha256
+python -um experiments.glint_record val
+shasum -a256 results/glint_val_scores.csv.gz >GLINT-VAL-SCORES.sha256
+python -um experiments.glint_routes val export
+python -um experiments.glint_routes val
+shasum -a256 results/glint_val_{menu,fixed,summary,books}.csv >GLINT-VAL.sha256
+shasum -a256 output/glint-choice.json >GLINT-CHOICE.sha256
+python -um experiments.glint_record test
+shasum -a256 results/glint_test_scores.csv.gz >GLINT-TEST-SCORES.sha256
+python -um experiments.glint_routes test export
+python -um experiments.glint_routes test
+shasum -a256 results/glint_test_{fixed,summary,books}.csv >GLINT-TEST.sha256
+python -um experiments.glint_live trial
+python -um experiments.glint_live
+shasum -a256 results/glint_live_{answers,costs,setup}.csv >GLINT-LIVE.sha256
+python -um experiments.glint_timing export
+python -um experiments.glint_timing
+shasum -a256 results/glint_live_clock.csv >GLINT-CLOCK.sha256
+```
 
 ## What counts as a replication?
 
