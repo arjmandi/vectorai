@@ -1,0 +1,3 @@
+# Account for mixed eligibility rules
+
+Input inspection before calculating any recovery rates found valid passages shorter than 30 words in two of the raw controls (start and paid). The 30-word exclusion cannot be treated as a loss common to all fourteen methods. Keep that ceiling separately for methods that use the filter. In the common disjoint accounting, group failures as missing alignment, insufficient width in the full edition, insufficient pool at that width, and packing. In the pool term separately count requests where even unconstrained selection from the pool would miss a source. Also give the number physically unable to fit under the 30-word filter. Unrestricted ceilings do not require actually reading every passage. The [rest of the plan](DAHLIA.md) stands.

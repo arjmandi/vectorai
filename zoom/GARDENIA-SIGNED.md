@@ -1,0 +1,9 @@
+# Can we compete fairly with inconsistent utilities?
+
+[Projection](GARDENIA-FLOW.md) · [Forecasts](GARDENIA-FIT.md) · [Nested search](AZALEA-PATH.md)
+
+The pointwise predictor of containing the whole phrase can return arbitrary values at observed apertures. Its exact mixed differences may be negative. Clipping them forces a coherence correction into the control. Instead give that raw forecast a direct solver of its own. Score a screen by summing those **signed** terms on all included measured cell intervals. At each measured interval the sum equals the original raw prediction. At unmeasured intervals this definition uses zero mass on unmeasured atoms, and extrapolated scores can fall outside the unit interval. The result is a ranking score.
+
+Use the same mandatory sentence protection and arbitrary selections of exact source words. Every attainable optimum can be attained by a union of closures of positive terms, including in the three-level problem. A negative term lost by shrinking an advertised display can only help. Maintain a distinct optimizer for arbitrary signed terms. A partial solution ending with a selected run must leave the preceding cell unused, or the boundary could hide a cross-run penalty. Compare against exhaustive subsets with hard capacities, mandatory and forbidden positions, coincident endpoints and both signs. Then certify nested choices against exhaustive three-scale tests. Confirm that nonnegative inputs agree in value and least price with the earlier native solver.
+
+Do not change any frozen code or past displays to admit negative coefficients. Preserve the earlier branching and interruption bounds on the sum of the three integer objectives. Check the grade on the actual resulting screen, including the zero-word possibility when a hypothesis has no admissible reward.

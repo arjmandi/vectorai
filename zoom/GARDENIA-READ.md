@@ -1,0 +1,13 @@
+# Freeze the overlapping probes
+
+[Design](GARDENIA.md) · [Fitting geometry](results/gardenia_geometry.csv) · [Cost of apertures](results/gardenia_prices.csv) · [Original relevance reader](AZALEA.md)
+
+On the 24 fitting books 583 of 720 requests have a literal support. In this set 506 start at sentence or passage boundaries, 444 end at one, 397 do both. Of 426 protected phrases affordable at 48 words only 381 would fit after rounding to whole sentences. Keeping every sentence edge and bisecting long sentences into balanced pieces of at most 32 words raises the number to 397. It preserves 565 of 565 at 112 and 582 of 582 at 224. No new development or test grades enter this decision.
+
+## Paid inputs
+
+Use that partition with a 32-word maximum and preserve the original passage boundaries. Take the 12 highest of the existing 32 cores by the rank sum rule used to select eight in AZALEA. Retain every cell intersecting the core **or** its original halo, and one additional neighbor on either side in the same passage if present. Deduplicate addresses only within that question. Submit every consecutive run of one to three active cells as a fresh paired input to the frozen 32M Ettin relevance model. Every subrun is also submitted. No run can cross a source passage boundary. The query to the model is the unmodified question, the passage is the exact unmodified substring from the first source character to the last. No score threshold. Keep the scores of every aperture even if sentence protection would rule out showing it. Later proposals need not end at these coarse cells. They must be closed before display. If a probe exceeds 512 subwords, use the actual length and record this. No clipping or retrospective omission.
+
+Use the earlier full-precision CPU relevance implementation with the derivative pass disabled. Check unbatched output on a predetermined sample consisting of 12 ranks spread evenly across the first fitting book. Verify deterministic ordering, the down-set condition, token counts, the source text hashes and private on-disk round trips. Log calls, actual and padded tokens, wall time and input precision. Keep all source strings and semantic response vectors private. Serialize numerical receipts. The prior 32-candidate reading and earlier indexing remain charged dependencies. This is a quality experiment, with no speed claim.
+
+One- and two-sentence scores alone are also direct inputs. There is no reason to credit a new equation for merely paying for more context. The learning rule and the test for the incremental benefit of estimating a consistent probability law will be specified before learning from these scores.

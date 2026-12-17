@@ -1,0 +1,17 @@
+# Can we infer a distribution of complete quotations from overlapping questions?
+
+[Location failures](evidence/CAMELLIA.md) · [Earlier fields](evidence/AZALEA.md) · [Criteria](GOALS-UPDATE.md)
+
+One derivative at the current reading sees every word in context. Integrating a path of hidden memory gains can improve a model's explanation while leaving it unsure **where the evidence starts and ends**. Test a new intervention. Ask the same relevance model about one sentence, two neighboring sentences and longer excerpts separately. These are fresh model inputs. Holding hidden states fixed and changing one attention weight cannot reproduce the readings. Record every model call. No answer or reference enters a query.
+
+## A representation and a falsifiable hypothesis
+
+The reusable input is a book with original word addresses, a sentence partition and the earlier book index. A fixed question induces an unknown nonnegative measure on the two ends of a sufficient quotation. Allow an extra state for no extractable evidence. Let $U(a,b)$ be the chance of containing that entire quotation in $[a,b)$. Its field of point masses is the negative mixed difference of $U$. The boundary values on empty intervals are zero. With this definition a limitation such as “never” can enlarge a hypothesis, or put it beyond the budget. It cannot be omitted from a touched marked sentence.
+
+Use a continuous gradient flow to reconcile inconsistent estimates of whole-quotation utility on overlapping observations. Require nonnegative mass and at most one unit per question. Test the claim that projecting calibrated predictions can improve complete quotation retrieval at **all** three lengths compared with a direct mass fit and an unconstrained cumulative fit. A projection guarantee for squared prediction error would not imply better decisions. Test both. A different model where several alternative quotations count can violate additivity. Count such cases and retain every one.
+
+The mathematical antecedent for a random set's containment probability is a [belief function](https://www.hds.utc.fr/~tdenoeux/dokuwiki/_media/en/chiangmai_denoeux.pdf#page=25). [EnComp](https://aclanthology.org/2026.aacl-long.39/) learns which sentences contribute to question answering. [Recent work on incomplete references](https://arxiv.org/abs/2608.04569) motivates separate checks for dependent phrases. The proposed measurements condition a trained predictor on more than one extent at **the same** location. A conventional predictor must receive the same expensive measurements.
+
+## Diagnostic before committing compute
+
+Use only the original 24 fitting books and 720 requests for this check. Compare the raw annotation to whole sentences and to cells formed by grouping consecutive very short sentences and splitting very long sentences. Preserve original passage boundaries. For all marked phrases count the minimal containing interval, the number of cells involved, exact boundary match and cost of closing a detected negation. Check eligibility at 48, 112 and 224 words and the loss from considering only a paid neighborhood's overlapping cells. Record coverage even when no training target can be matched. Measure proposed call counts and words first. Freeze the actual probing, fitting and comparison separately before their outcomes. The only possible positive result on these previously used books is exploratory.

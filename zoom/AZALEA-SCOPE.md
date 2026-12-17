@@ -1,0 +1,11 @@
+# Can we keep a negative sentence intact?
+
+[Study](AZALEA.md) · [Earlier caution cues](src/scope.py) · [Earlier explicit negatives](src/quotations.py)
+
+Keep two different promises. Every earlier source position remains present when a view grows. Additionally, whenever any word of an identified negative sentence is shown, all words of that sentence must be visible in the **same view**. There is no exemption for a long sentence. If it will not fit, omit it or choose another passage, charging the lost opportunity. Measure the effect on all requests. Never credit a reference assembled from different pieces.
+
+Use fixed whitespace coordinates across the ordered passages. A new passage is a separate physical quotation. It need not start a new sentence. Find sentence ends using terminal punctuation after stripping surrounding quotation and markup endings. Recognize periods in common titles, abbreviations and initials conservatively. Do not separate a continuation beginning with a lowercase letter after a punctuation mark. Close the final segment at the book end. Include every marker in the existing explicit lexicon plus common variants, straight and curved contracted negation, words of denial, privation, exception and some weaker limiting words. Test Unicode, multiple cues, quotations, interruptions, passages split mid-sentence and a sentence longer than the budget.
+
+Measure the exact upper bound from any complete occurrence in the released text, the same bound after closing these constraints and an all-complete-sentence constraint. Also check how many fitting examples can be addressed inside one of the 32 old regions, or one of the eight selected for a field. Inspect only the 24 fitting books in this pass. Measure all three widths and the shortest additional context independently. These bounds describe feasible quotations with unlimited knowledge, under the detector. They do not measure an actual reader.
+
+A word rule cannot certify semantic entailment. Scope can cross a sentence, a later correction can contradict an earlier statement, and a negative sense can be implicit. Report those limits alongside marker retention. Include a separate negation stress test for a new reader.

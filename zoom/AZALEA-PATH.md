@@ -1,0 +1,11 @@
+# Can we certify a complete three-level reading plan?
+
+[Deep reader](AZALEA-FIT.md) · [Earlier one-width optimizer](src/bind_cap.py) · [Sentence protection](AZALEA-SCOPE.md)
+
+A hypothesis specifies a half-open source interval and a positive integer mass. The reward of a display is the sum of masses whose entire support is visible. Pay for every source word once per display. This study uses several explicitly separate exact quotations, with no additional word charge for the jump. [BIND](evidence/BIND.md) separately studied the effect of such charges. Some earlier reference hits may not fit after protecting a negative sentence. Never drop those requests.
+
+Replace each hypothesis by the smallest interval containing it and all required protected sentences. It is now safe to restrict attention to unions of closed hypotheses. Split the line at their endpoints, retaining each elementary interval as one indivisible cell. Each word limit admits an exact capacity calculation with arbitrary required and forbidden cells. A direct scan and the faster optimization must agree on the optimal value.
+
+The sum of three independent maximum rewards bounds the best nested sum. It need not be attainable. Find the best plan assembled by committing in increasing order, decreasing order, or to the middle view first. If the upper and lower bounds differ, search only the choices responsible for a contradiction between adjacent layers. Every feasible solution must include or exclude the conflicting cell in the earlier of the two layers. Propagate inclusion to all later layers, or exclusion to all earlier layers. Recompute just the independent solutions made infeasible by the branch. All other solved layers remain optimal under the tighter constraints. Search the highest remaining upper bound first. This either certifies a global optimum or returns a specific remaining gap.
+
+Test every budget and allowed/required cut on small randomized instances against an independent brute force enumeration of first-appearance times. Check reversal examples, overlapping hypotheses, empty sets, lost scope, hard lengths, repeated support, ties and early interruption. Report certificates and remaining gaps. Exact maximization applies to a fitted measure. Its relation to observed retrieval is a separate empirical question.

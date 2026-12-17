@@ -3,15 +3,12 @@
 from .layout import (
     BOLD,
     DARK,
-    GRAY,
     INK,
     MID,
     MONO,
     OUT,
-    RUST,
     SANS,
     SER,
-    SKY,
     SLATE,
     TEAL,
     Book,
@@ -54,35 +51,39 @@ def progress(b):
     y = start(
         b,
         "progress",
-        "What can the reader do today?",
-        "We can turn a book into a searchable record, open several relevant passages together "
-        "and expand them without losing the first quotation. The hardest part is finding the "
-        "last piece of evidence that could change the answer.",
+        "What changed in the latest tests?",
+        "The reader now finds more complete quotations and can spend less time on less useful words. It still trails the strongest alternatives at each display size. All three goals remain open.",
     )
     y = group(b, y, "01", "Semantic zoom", "60 BOOKS   /   1,800 QUESTIONS")
-    y = b.par(y, "How often was the complete supporting phrase visible as the reader zoomed in?")
-    evidence = row("guten_test_outcomes", method="plan_mix_wide")
-    for title, key, color in [
-        ("48 words", "short", SLATE),
-        ("112 words", "mid", SKY),
-        ("224 words", "long", TEAL),
-    ]:
-        n = int(evidence[key])
-        v = n / 1800
-        x = L + 92
-        w = U - 218
-        b.label(L, y + 6, title, 9.65, BOLD if color == TEAL else SANS, color)
-        b.box(x, y - 3, w, 10.3, GRAY)
-        b.box(x, y - 3, v * w, 10.3, color)
-        b.label(R, y + 6, f"{n:,}    /    {v:.2%}", 10.05, BOLD, color, "right")
-        y += 21
+    y = b.par(y, "How many questions have the entire marked phrase in a single quoted piece?")
+    data = [["Complete quotations", "48 words", "112 words", "224 words"]]
+    chosen = "joint_exact_100_50__coupled"
+    first = row("guten_test_outcomes", method="plan_mix_wide")
+    data.append(["First nested reader", *[f"{int(first[k]):,}" for k in ("short", "mid", "long")]])
+    for name, key in (
+        ("Earlier, same protection", "earlier_protected"),
+        ("New protected reader", "mine"),
+        ("Best of 409 direct policies", "pooled"),
+        ("Include 32 more controls", "strong"),
+    ):
+        values = []
+        for width in (48, 112, 224):
+            r = row(
+                "azalea_paired",
+                subject=chosen,
+                against="pooled" if key == "mine" else key,
+                level=width,
+            )
+            values.append(f"{int(r['mine' if key == 'mine' else 'rival']):,}")
+        data.append([name, *values])
+    y = b.table(y - 5, [U - 260, 84, 88, 88], data, emph=(3,), height=20)
     y = b.par(
-        y + 5,
-        "Every earlier word remained visible. Planning all sizes together beat the selected fixed focus by 1.35 percentage points on average, with a 95% interval of +0.57 to +2.15. The target phrase was absent from the source on 299 requests. This test measures evidence recovery.",
+        y + 18,
+        "We kept earlier words and touched sentences with detected negation intact. Over 5,400 views the gain over the protected predecessor was 97 hits, or 1.80 points [1.24, 2.37]. Adding derivatives to the matched fit gained two. These are exploratory 95% intervals.",
         pt=10.05,
         leading=14.85,
     )
-    y = group(b, y + 14, "02", "Cost of repeated inference", "3 COLLECTIONS   /   30,000 QUESTIONS")
+    y = group(b, y + 13, "02", "Cost of repeated inference", "3 COLLECTIONS   /   30,000 QUESTIONS")
     items = [["Reader", "Full reads each", "Total time", "Answer F1"]]
     for name, method in [
         ("All eight candidates", "eight"),
@@ -98,30 +99,30 @@ def progress(b):
                 f"{100 * float(d['f1']):.2f}",
             ]
         )
-    y = b.table(y - 6, [U - 285, 111, 88, 86], items, emph=(3,), height=22.5)
+    y = b.table(y - 6, [U - 285, 111, 88, 86], items, emph=(3,), height=21)
     y = b.par(
-        y + 19,
-        "The shared budget passed four quality checks and ran 4.61× as fast as checking eight passages. It tied the fastest qualifying competitor. Reaching the 2× goal requires 83.40 seconds including indexing. F1 measures answer word overlap.",
+        y + 18,
+        "The shared budget passed the four one-point quality checks. It ran 4.61× as fast as checking eight passages and tied the fastest qualifying rival. The 2× target is 83.40 seconds including indexing. F1 measures answer word overlap.",
         pt=10.05,
         leading=14.85,
     )
-    y = group(b, y + 15, "03", "Adaptive computation", "THE SAME 60 BOOKS")
+    y = group(b, y + 13, "03", "Adaptive computation", "PREPARED BOOKS")
     y = b.par(
         y,
-        "Encoding each passage once cut preparation and the first 30 questions per book from 501.88 to 125.47 seconds, with 11 fewer hits. In a later trial on prepared books, the planner found 2,701 quotations in 16.54 seconds. Three fixed reads gave 2,684 in 20.29 seconds. The adaptive gain was 1.23×.",
+        "On the same 60 books the planner found 2,701 complete quotations in 16.54 seconds. Three fixed reads gave 2,684 in 20.29 seconds. This is a 1.23× speedup with the index already available.",
         pt=10.05,
         leading=14.85,
     )
     y = b.callout(
-        y + 8,
-        "The earlier answer won on one collection and lost on another",
-        "The vote at layer 28 beat the full model by 15 answers on 29 articles. It lost by ten on 31 others. A single forecast on those 31 got 391 of 509 right in 449 seconds including preparation. The full model got 395 in 580 seconds.",
+        y + 6,
+        "Why a later 1.67× result answers a different question",
+        "That trial supplied two passages, including the correct one. The clock covered deciding which words to read and choosing the answer. Finding the passages and preparing their codes would add time.",
     )
     b.stop(y)
     end(
         b,
-        "Study 03   /   GutenQA   ·   Queue timing   ·   Adaptive inspection   ·   Article transfer",
-        "Next page    /    The equation, the AI model and the remaining work",
+        "GutenQA   /   AZALEA and CAMELLIA     ·     10,000 fresh requests per collection   /   QUEUE and CEDAR",
+        "Next page    /    The equation and the faster reader",
         "design",
     )
 
@@ -131,66 +132,57 @@ def design(b):
         b,
         "design",
         "What does the equation add?",
-        "The field can approximate how a model combines information or help decide what "
-        "to read next. No one system has met all three goals. The strongest direct methods "
-        "often match the result with less work.",
+        "One field describes how a particular question reads a book. Another describes how information moves when we change the visibility of words. Exact quotations still require the source text and its addresses.",
     )
-    y = group(b, y, "01", "From a book to an equation", "REPRESENTATION")
+    y = group(b, y, "01", "From the book to a field", "REPRESENTATION")
     y = b.par(
         y,
-        "The writer keeps words and their positions separately. An attention head assigns a "
-        "weight to each word using the match between a question and a key. The weighted "
-        "average of the values is a gradient of a scalar function with an extra input. "
-        "The error was below 2.2 × 10⁻¹⁵.",
+        "A question gives a direction for reading the stored keys. Attention weights describe which words receive emphasis. Their values carry the content. Two passages can have identical weights and different values, so the weights alone cannot recover the words.",
     )
     y = b.par(
-        y + 5,
-        "On two novels, we compressed one simulated global layer of keys and values by "
-        "34.8× and 46.7×. The learned field had 2.89% and 2.38% relative response error. "
-        "Those ratios exclude the text and the rest of the model. Reconstructing words "
-        "exactly still required a reversible record.",
+        y + 4,
+        "On two novels, we compressed one simulated global layer of keys and values by 34.8× and 46.7×. The learned field had 2.89% and 2.38% relative response error. Both storage ratios exclude the text and the rest of the model.",
     )
-    y = group(b, y + 13, "02", "Can AI draw the field?", "APPROXIMATION")
+    y = group(b, y + 10, "02", "What can finer resolution recover?", "GUARANTEE")
     y = b.par(
         y,
-        "A diffusion model learned numerical arrows at requested locations. On 24 cases, "
-        "its mean root error was 0.000422, versus 0.000470 for direct regression. Sampling "
-        "2.51 billion velocities per method on the book task still left the nonlinear reader "
-        "at 33 successful searches out of 72. A direct score found 43.",
+        "Fix the selected passage and the derivatives of a particular attention response. Suppose each head keeps at least 0.01% of its attention outside the passage. Then 17 well-placed samples suffice to estimate the response at every later visibility within one millionth of its allowed scale. Sixteen cannot guarantee this accuracy.",
     )
     y = b.par(
-        y + 5,
-        "On 86 complete stories, increasing the number of stored keys eightfold raised accuracy from 52.06% to 60.95%. The full model scored 68.43%. An adaptive reader preserved 1,547 of 1,552 full-model choices, saving just 2.64% of total time.",
+        y + 4,
+        "That guarantee covers the stated response. Predicting an answer also requires selecting the right evidence. On the 60 books, 376 of the 485 affordable short misses showed none of the required words at an eligible location.",
     )
+    y = group(b, y + 11, "03", "Can the reader spend less?", "1,024 SUPPLIED PAIRS")
+    y = b.par(
+        y,
+        "At a quarter of passage work, forecasting word influence raised F1 from 81.82 to 85.52, a gain of 3.70 points [2.44, 5.09]. Letting each departing word send its current key and value once lifted F1 to 86.91, up 1.39 [0.51, 2.32]. Both intervals use paired article resampling. The timed trial below allowed more words.",
+    )
+    data = [["Timed implementation", "Time", "Answer F1", "Right passage"]]
+    for name, k in (
+        ("Original, full", "original"),
+        ("Adapted, full", "adapted"),
+        ("Filter and regroup twice", "sort"),
+    ):
+        v = row("hemlock_summary", mode=k, stage="check")
+        data.append(
+            [
+                name,
+                f"{float(v['seconds']):.2f} s",
+                f"{100 * float(v['f1']):.2f}",
+                f"{float(v['source']):.2%}",
+            ]
+        )
+    y = b.table(y + 1, [U - 267, 77, 85, 105], data, emph=(3,), height=21)
     y = b.callout(
-        y + 6,
-        "How much can a finer field tell us?",
-        "Four corrections restored the winning cell in 96.01% of 57,600 comparisons. Holding the decoder fixed and splitting each region into 1, 2, 4 and 8 cells gave 2,343, 2,356, 2,370 and 2,368 complete quotations without extra neural reads. Finer detail did not guarantee better evidence.",
+        y + 13,
+        "Why the measured speedup stopped at 1.67×",
+        "Reading alone took 3.76 seconds. The target for the entire step was 3.47. Regrouping changed one delivered answer. F1 was 0.77 points below the original and 1.42 below the adapted full reader using unrounded scores.",
+        warm=True,
     )
-    y = group(b, y + 25, "03", "What still blocks the three goals?", "RESEARCH PRIORITIES")
-    for title, text in [
-        (
-            "Science",
-            "Find the missing source. In a 1,366-question book trial, F1 rose "
-            "5.73 points when expansion recovered the final missing paragraph.",
-        ),
-        (
-            "Architecture",
-            "Rebuild candidate locations from punctuation. This reduced the full "
-            "index from 583 to 271 MB. Exact wording still needs the source.",
-        ),
-        (
-            "Engineering",
-            "Reading 31.3% of the cell data preserved every choice. "
-            "At memory speeds the selective scan took 11.74× as long.",
-        ),
-    ]:
-        b.label(L, y, title, 10.0, BOLD, RUST)
-        y = b.par(y, text, L + 95, U - 95, 10.15, 14.6) + 6
     b.stop(y)
     end(
         b,
-        "Study 02   /   Attention and scale   ·   Study 03   /   QuALITY, GutenQA and answer expansion",
+        "Field resolution   /   JASMINE     ·     Word selection and timing   /   PINE, POPLAR and HEMLOCK",
         "Previous page    /    The three goals",
         "progress",
     )
@@ -198,7 +190,7 @@ def design(b):
 
 def main():
     b = Book(TARGET)
-    b.c.setTitle("Vectorai | What can the reader do today?")
+    b.c.setTitle("Vectorai | What changed in the latest tests?")
     progress(b)
     design(b)
     b.finish()

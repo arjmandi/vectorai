@@ -2,6 +2,8 @@
 
 [Read the research checkpoint](DECISION.md) · [Five design questions](DESIGN.md) · Updated 17 December 2026
 
+[Latest results and what changed](LATEST.md) · [Acceptance tests](GOALS-UPDATE.md) · [Remaining work](GAPS.md)
+
 **The useful discovery is where to spend the next read.** On familiar questions a small model can select enough evidence to approach a much more expensive reader. Compiling a book also makes changing an existing view extremely cheap. A separate, much harder problem is deciding what the book must retain for a question that has never been asked. We have no general result that an AI-generated picture of a vector field preserves this information or beats a direct computation.
 
 [Try the reader offline](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Study guide](README.md) · [Criteria set before testing](PROTOCOL.md) · [Scientific comparisons](RESEARCH.md) · [Proofs](THEORY.md)
@@ -155,6 +157,29 @@ For known additive word scores and a fixed number of layer groups, [the exact pl
 [The optimal rectangular grouping](evidence/TEAK.md) for the second development group lies between 49.9720% and 49.9845% of full reading for groups of 32 at width alignment eight. All 512 groups and 1,749 multipliers passed independent checks. The saving relative to simple grouping is too small to pay for a costly online search.
 
 [The measured reader](evidence/HEMLOCK.md) delivered addresses for 1,024 questions in 4.16 seconds, 1.67× faster than the original full reader at 6.95 seconds. F1 was 88.42 against 89.20, or 89.85 with the full adapted reader. It needs two supplied passages and precomputed features for the selector. Regrouping changed one returned answer.
+
+## How much can better selection recover?
+
+Even perfect access can show all four marked paragraphs on only **0, 0 and 16 of 509** requests at the three requested widths. At 4,096 words, 495 could fit and the best earlier priced method showed 71. A single retaining path reached all independent coverage limits on every request under perfect selection. [Full diagnosis](evidence/DAHLIA.md).
+
+[Book retrieval at 4,096 tokens](evidence/WISTERIA.md) gained 0.40 points [0.10, 0.73] when adding the field to four other signals. On unchanged contexts, editing the reference alone caused literal hits to fail. [Visibility interpolation](evidence/JASMINE.md) needs just 17 samples for one specific millionth-scale tolerance, with a matching lower bound. None of these diagnostics certifies correctness of the final answer.
+
+## How much did better quotation forecasts buy us?
+
+[Differentiating a relevance model](evidence/AZALEA.md) and fitting new interval probabilities improved complete protected quotations from 671, 995 and 1,172 to 700, 1,024 and 1,211 on 1,800 requests per width. The matched fit without the new slopes gave 700, 1,021 and 1,212. The best direct choices reached 702, 1,045 and 1,224. The best controls allowed the same new signals and reached 714, 1,045 and 1,224. No gain on the first goal. The solver certified 1,796 of 1,800 path optima under the chosen forecast.
+
+[Diagnosing the screens](evidence/CAMELLIA.md), 376 of 485 affordable short misses showed none of the reference positions. At most five words were missing in only 22. Protection reduced screens dropping a detected cue from a touched sentence from 528, 666 and 713 to zero. A later correction or an implicit denial can still escape the test. Only 14 of 1,800 complete answers can be extracted literally from their corresponding book. Measure answers and supporting quotations separately.
+
+## Which differences can be proved without knowing the precise source span?
+
+With perfect containment answers on every two-word cell interval, [the average difference](evidence/ANEMONE.md) between two existing readers is exact for 1,645 requests out of 1,800. The other 155 allow anything from 127 net losses to 49 net wins overall. [Checking only passages that can matter](evidence/ASTER.md) took 7,591 ideal bits in longest-first order against 18,488 for the shortest fixed list that always suffices. A different order read fewer words. Neither number measures inference time.
+
+## Which recent improvements survived stronger comparisons?
+
+- [Integrated question likelihood](evidence/MAGNOLIA.md) recovered 696, 1,047 and 1,234 complete phrases on the 1,800-question book panel. The best of 80 nested protected direct displays at each width had 702, 1,054 and 1,224. No interval with a positive lower bound at every width. A tangent measurement alone beat the matched integral by four hits overall.
+- [Moving the word “not”](evidence/HYACINTH.md) left every yes/no answer of the small reader unchanged. Assigning the two actors to opposite roles repaired 216/216 pairs, as did a direct contrast using one polar question per actor. Neither applies to the 7,240 independently written CondaQA test items under the frozen grammar.
+- [Predicting the utility of prior replies](evidence/LILY.md) improved on taking the latest reply by 3.13 F1 points on searched passages and 0.79 on supplied passages. A simpler direct mixture outscored it on both. Keeping a stable answer by paying a large penalty to change it reduced mean accuracy.
+- [Planning each new ideal check](evidence/VIOLET.md) lowered the count from 6,922 to 6,177 on the comparison with the direct leaders. Even the unrestricted minimum of 3,616 single-interval questions is larger than half the new direct cost. Planning took more CPU time. These observations concern verification, separate from expensive model reads.
 
 ## Did the one-read queue cut total time in half?
 

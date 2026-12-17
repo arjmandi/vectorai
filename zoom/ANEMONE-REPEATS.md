@@ -1,0 +1,9 @@
+# Can we drop the assumption of a unique quotation?
+
+This extension precedes the [book analysis](ANEMONE.md). The single-occurrence proof used no source labels. Multiple instances do occur. We can bound the actual rule, which gives credit if *any* occurrence is complete, without knowing how many instances a text contains.
+
+Use the original calculation for requests known to have at most one occurrence. Flag the other requests explicitly. Allow an arbitrary finite set of occurrences on those requests. Also compute a second version **without the flag on any request**. Each actual yes/no answer, including a negative on every complete cell interval for an absent target, must still be preserved. Only aperture answers are known. Ignore constraints such as fixed wording, a common length, and the number of copies. That relaxation can widen the interval relative to a model which exploits those facts.
+
+For any proposed joint pattern across the six frames, add all runs of purported misses to the negative observations. Each positive observation and each proposed success must have a witness avoiding every negative. A proposed hit in a run can use the entire run if anything can work there. Every positive observation can use itself. Thus witnesses can be tested separately and combined by union. For a complete grid, retain the minimal positive cell unions only, and use the smallest union enclosing a candidate run to check it against the negative observations. For an explicit partial grid, keep every negative. The number of frames is small here. Check every possible occurrence set on small examples before using this relaxation.
+
+Record how often this additional uncertainty matters. Fixed comparisons, coverage checks and book-level resampling stay as declared. Defer performance claims about either reader to their respective full strength comparisons. This is a question about **measurement**, separate from how well a model predicts the answer to a probe.

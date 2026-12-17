@@ -14242,3 +14242,229 @@ Every grouping then has shape-dependent cost at least
 Multiply the inequalities defining $\alpha$ by the actual counts, sum over corners, and apply §913 with nonnegative multipliers. Rounding up is valid because $\sum_z c_z y_z$ is integral. A negative $\alpha$ is allowed. Add the common charge for compact dense rows separately. Stages can be priced independently because reordering between them is free in the arithmetic model, and either stage order can be combined with any other via the intermediate permutation. The bound also holds when orders are constrained, although an upper bound must then respect those constraints.
 
 The [verification procedure](experiments/teak_check.py) checks the suffix thresholds, demands, prices and integer sums independently of a solver. A second witness is the complete list of group members. Check that the members form a permutation, take the actual maxima and sum the prices. Together the witnesses give an interval. A lower endpoint above half rules the target out and an upper endpoint below half proves feasibility, regardless of whether the two endpoints agree. Neither a favorable partition nor the proof includes its search time in the matrix operation count.
+
+## 916. When a literal match need not survive scoring
+
+Let $N$ lower the text, delete ASCII punctuation, remove English articles at word boundaries and collapse whitespace. Let $T$ remove the space from every period-space pair. The comparison implemented in [WISTERIA](evidence/WISTERIA.md) tests whether the resulting nonempty $N(T(r))$ occurs inside $N(c)$, where $r$ is the reference and $c$ the context. Even $r=c$ need not pass. For `We left. We returned.` the first side is `we leftwe returned` and the second is `we left we returned`. Deleting the separating space changes a word boundary. More location precision or a better rank cannot fix this example.
+
+If $r$ occurs as a complete substring isolated by whitespace or string ends in $c$, and $N(r)$ is nonempty, then $N(r)$ occurs in $N(c)$ under the stated rules for English ASCII. Punctuation deletion cannot remove the two external barriers. Article removal on the inside therefore has exactly its stand-alone boundaries. Collapsing whitespace leaves the same internal sequence. The conditions matter. An article in isolation can disappear, and a match inside a word need not respect the same boundaries. Hence the counts from [LOTUS](results/lotus_scores.csv) on all actual Unicode passages are empirical observations.
+
+For a fixed prepared context and cumulative token prefix, literal containment is monotone if the next decoded prefix retains every earlier character in the same piece. A partially decoded multi-byte character can invalidate that premise. The implementation both checks it and excludes partial code points in the literal calculation. The implication does not hold for arbitrary transformations of the right boundary. Check the actual decisions after each normalization.
+
+## 917. What a visibility curve can remember
+
+In one head take a fixed word group, its complement mass $x>0$, and the scalar output change $b$ from deleting the group, with the original adjoint applied. Multiplying the group weights by $v$ before normalization produces a projected change $bx/(x+t)$ with $t=v/(1-v)$. Its contribution at full visibility vanishes. For a common objective the sum has the correct first variation because all internal dependencies are already in the original adjoints. Higher derivatives through a changing network add terms.
+
+Suppose $a\le x\le d$ and the signed coefficients have total variation at most $B$. Fix one sample at full removal and $r$ further samples at positive odds $t_j$. Write $s_t=\sqrt{(t+a)/(t+d)}$. The smallest possible worst error at any later odds $t$ is
+
+$$
+\frac{B\,t(d-a)}{2(t+a)(t+d)}
+\prod_{j=1}^r\left|\frac{s_{t_j}-s_t}{s_{t_j}+s_t}\right|.
+$$
+
+The [complete proof](JASMINE-MATH.md) supplies a linear decoder and constructs indistinguishable signed inputs on $r+2$ points. Choosing the nodes so the intervening maxima agree gives a minimax design. The construction also gives a lower bound against a deterministic adaptive writer by following the all-zero transcript. These claims concern the specified measurement class. An encoder that writes arbitrary hidden parameters has a different information budget. The [integer audit](evidence/JASMINE.md) brackets the optimal risk without presuming a numerical solver converged.
+
+This result explicitly separates three sources of error. The discrepancy between the full network and the fixed-derivative response is model error. Interpolation of that response has the bound above. A stored error $\delta_j$ multiplied by decoder coefficient $w_j$ contributes at most $\sum |w_j\delta_j|$ before rounding the arithmetic. Changing the number of samples addresses just one of these errors. If the winning candidate has a score lead greater than the sum of its and every rival's error radii, all such perturbations preserve the decision.
+
+## 918. The exact price of retaining earlier evidence
+
+In [DAHLIA](evidence/DAHLIA.md), an address covers a subset of at most four marked sources and costs its word length. Give the empty set cost zero and all others infinite cost. For each distinct address with mask $M$ and charge $c>0$, update the cost of $S\cup M$ with the smaller of its previous cost and the previous cost of $S$ plus $c$. Induction by including or omitting the address proves the minimum cost of every attainable union. Only the cheapest representative of any identical mask is needed. A second such address can be dropped, even from a path, by retaining the first representative at every later stage.
+
+At limit $L$, maximize the population count over attainable unions costing at most $L$. This supplies an independent upper bound at every scale. To find the best nested sum, order addresses by first appearance and break any ties. Drop every address that adds no new mark to the preceding union. All future unions still contain its marks, and no budget increases. At most four strictly growing steps remain. In each such order let each display show the longest prefix affordable at its limit. This dominates the former nested display coordinate by coordinate. Conversely each resulting path is feasible. Enumerating all strictly growing orders therefore gives an exact maximum of the sum of the coverages for the path. Equality of that sum with the sum of the independent upper bounds is equivalent to simultaneous equality at every width.
+
+A two-word address covering $A$ and a separate three-word address covering $A,B$ illustrate the possible loss. At limits two and three the independent optima cover one and two marks. A retaining sequence must omit the first address or have no space for the second at three. The absence of this conflict on [the measured novel panel](results/dahlia_distribution.csv) is informative about that panel. It is not a general property of a multiscale representation.
+
+## 919. Attention log gates as an intervention field
+
+[AZALEA](evidence/AZALEA.md) estimates how a relevance score changes when each layer and head sees a source word a little less clearly. Fix the input and admissible keys. Let $p_{ij}$ be the softmax weight from receiver $i$ to key $j$, let $v_j$ be the value, $o_i=\sum_jp_{ij}v_j$ and let $d_i$ be the full downstream derivative of the score with respect to $o_i$. A gate $g_j$ added to the logit for $j$ at **every** receiver has derivative
+
+$$
+\partial_{g_j}S=\sum_{i:\,j\text{ allowed}}p_{ij}\langle d_i,v_j-o_i\rangle.
+$$
+
+Indeed $\partial_{g_j}p_{ik}=p_{ik}(\mathbf 1_{k=j}-p_{ij})$ for an unmasked $j$. Masked entries have zero derivative. Apply the chain rule, sum over all keys assigned to a word and sum over heads and layers for a shared word gate. A particular head's derivatives sum to zero over **all** keys, since a common shift cancels. Summing absolute contributions before aggregation gives a different, unsigned feature. Its value need not vanish. This proof assumes exact smooth arithmetic. The [finite-difference checks](results/azalea_slopes.csv) measure numerical agreement.
+
+For a log dimming $t$ applied to a set of keys at fixed input scores and values, its mass satisfies $p'(t)=-p(t)(1-p(t))$. Replacing all downstream dependence by the original adjoint gives the rational response of [the preference experiment](ORCHID.md). In the full network, an upper layer's inputs change too. For the actual score the fundamental theorem of calculus instead gives $S(0)-S(t)=\int_0^t\sum_j \partial_{g_j}S(-u)\,du$ along the jointly dimmed path, with the sum over dimmed gates. Evaluating only the initial derivative can miss a change of sign. The measured finite response and the supporting quotation are separate prediction targets.
+
+## 920. A certificate for three nested sets of quotations
+
+For each marked hypothesis $I$ in [the path problem](AZALEA-PATH.md), take the smallest superset $C(I)$ formed by adding every protected sentence touched by $I$. The sentences partition the source. Their endpoints can cross the physical breaks at which quotations must be printed separately. For any legal display $D$, $I\subseteq D$ exactly when $C(I)\subseteq D$. Replacing a display by the union of closed hypotheses it earns preserves every reward, preserves protection and cannot enlarge the display. This replacement is monotone under inclusion, so performing it independently at all widths preserves nesting. Hence there exists an optimum represented by whole cells of the common endpoint partition. We assume nonnegative rewards, a hard limit on distinct word positions and no price for a jump.
+
+Relax nesting temporarily. Independent optima at the three capacities sum to an upper bound. Any feasible nested path gives a lower bound. If a smaller optimum contains cell $c$ absent at the next level, split on the truth of inclusion at the smaller level. Presence requires $c$ in all subsequent views. Absence forbids it in all preceding views. The two branches partition the legal descendants. A previously optimal view still legal after adding constraints stays optimal, since its feasible set only shrank. When recomputing one affected view at a time, retaining the old optima of as yet unresolved views still gives an upper bound. Prune a branch when this bound is no better than the incumbent, when a cell is simultaneously required and forbidden or when mandatory length exceeds capacity. Each active split fixes a previously free decision, proving termination under unrestricted search.
+
+The maximum unresolved bound minus the incumbent certifies any interrupted run. The result is exact for the integer objective, subject to the capacity solver. It says nothing about misranked hypotheses. With $m$ atoms of probability rounded individually to the nearest multiple of $1/Q$, the score of any three-view path differs from its unrounded value by at most $3m/(2Q)$. Twice this error plus the solver gap bounds regret for the original probability measure. Neither term accounts for a true span excluded before rounding.
+
+## 921. When can a fixed quotation be repaired?
+
+For a legal set of previously committed word positions $P$ and a complete occurrence $I$, any legal display containing both must include $P\cup C(I)$. This union itself is legal because it is a union of closed sets for a fixed partition into protected sentences. Its size is
+
+$$
+ |P|+|C(I)|-\sum_{J\in\mathcal R(P)}|J\cap C(I)|,
+$$
+
+where $\mathcal R(P)$ are the disjoint maximal runs of $P$. The least such charge over all occurrences is therefore the exact minimum required to keep $P$ and complete at least one occurrence. It can be infinite when no occurrence exists. This assumes arbitrary separate quotations at zero additional jump price and exact source addresses. The [repair experiment](evidence/CAMELLIA.md) uses it both with the earlier display committed and with the current display committed. For limits $B$ and $B'\ge 2B$, a feasible occurrence at $B$ can always be added to any legal display of size at most $B$ at the next limit, by subadditivity of the union size. The guarantee depends on knowing where to look. It does not follow that adding the recovered evidence corrects an answer.
+
+## 922. A common length field for competing answers
+
+For [LILY](LILY.md), let $\mathcal H$ denote everything already purchased, including answers, passages, their costs and the question. For each token type $w$ create a separate position $u=(w,k)$ for each occurrence rank $k=1,2,\ldots$. A bag containing $r$ copies activates the first $r$ positions. Its intersection count with any other bag is the dot product of their resulting binary vectors. The submitted answer must be one previously obtained response. For a nonempty candidate $A$ of length $a$ and a random reference $Y$ of length $L$,
+
+$$
+ R(A)=\mathrm E[F_1(A,Y)\mid\mathcal H]
+ =2\sum_{u\in A}\mathrm E[\mathbf 1_{u\in Y}/(a+L)\mid\mathcal H].
+$$
+
+This is the length-and-inclusion decomposition of the [general F-measure maximizer](https://proceedings.neurips.cc/paper/2011/hash/71ad16ad2c4d81f348082ff6c4b20768-Abstract.html) on occurrences. It assumes no independence. A reference with $L=0$ has no activated positions. A nonanswer has value zero by convention. In particular a model may estimate $h_u(t)=\mathrm E[\mathbf 1_{u\in Y}\exp(-Lt)\mid\mathcal H]$ once per occurrence. Solve $z'_u(t)=2\exp(-at)h_u(t)$ from zero initial state. Nonnegativity permits integration inside the expectation. The terminal state $z_u(\infty)$ is the contribution above. The field stores the association with answer length only. It cannot certify word order, semantic roles or truth.
+
+## 923. A rank certificate at every resolution
+
+For any positive length $x$ and positive pivots $p_j$, set $P_0(x)=1$, $P_j(x)=P_{j-1}(x)(x-p_j)/(x+p_j)$ and $\phi_j(x)=\sqrt{2p_j}P_{j-1}(x)/(x+p_j)$. Then
+
+$$
+ \frac1{a+b}-\sum_{j=1}^r\phi_j(a)\phi_j(b)
+ =\frac{P_r(a)P_r(b)}{a+b}.
+$$
+
+Subtract the consecutive residuals. The identity follows since $(a+p)(b+p)-(a-p)(b-p)=2p(a+b)$. No ill-conditioned linear solve is required. Extra pivots append coordinates without changing old ones. As $|P_r(b)|\le 1$ for $b>0$, the supremum of the pointwise relative error for eligible integer $a$ and unbounded positive integer $b$ equals $\epsilon_r=\max_a |P_r(a)|$. Sharpness for this kernel ratio follows by letting $b\to\infty$ at a maximizing $a$. It does not imply the worst absolute F1 error is attained there. If both lengths are in the eligible range the relative bound improves to $\epsilon_r^2$. No optimality for the greedy choice of pivots is required. For general minimax separation see [Moussa](https://arxiv.org/abs/1909.06911).
+
+With an occurrence record $m_{uj}=\mathrm E[\mathbf 1_{u\in Y}\phi_j(L)\mid\mathcal H]$ and a zero contribution when $L=0$, evaluate $2\sum_{u\in A}\sum_j\phi_j(a)m_{uj}$. Nonnegative reference probabilities give an absolute error at most $|P_r(a)|R(A)\le\epsilon_r$. Storing approximate moments adds at most $2\sum_j|\phi_j(a)|\sum_{u\in A}|\delta_{uj}|$. Given valid radii, a gap larger than the winner's radius plus every rival's respective radius certifies its decision. With uniform error $\epsilon$, the selected candidate has regret at most $2\epsilon$ by applying the error bound to the true and predicted winners. The same proof applies to a fixed empirical distribution over possible references. Fitting error is separate.
+
+To find $\epsilon_r$ without enumerating the field, put $s=\log a$. The derivative of $\log |(\exp s-p)/(\exp s+p)|$ is $1/\sinh(s-\log p)$ with strictly negative derivative off its pole. Sums preserve this strict concavity on each interval between pivots. On the sorted positive integers of each such gap the product increases then decreases, allowing ties at the maximum. Binary search by comparing **neighboring integer products** finds the first maximum. Compare exact numerator and denominator products by cross multiplication. Pivots have value zero. With $r$ pivots the test needs at most $(r+1)(1+2\lceil\log_2 A\rceil)$ product evaluations for $1\le a\le A$. This counts product evaluations, not all integer arithmetic. The previous numerical problem concerned visibility of a fixed selection. Here the index is a possible answer length.
+
+As a simpler control, interpolate the kernel linearly at $l\le a\le h$ with $l<h$. The ratio of interpolated minus true value to true value is $(a-l)(h-a)/((b+l)(b+h))$. The maximum occurs at $b=1$ and either nearest integer to the midpoint. For a single sample at $p$ use the constant predictor, whose worst relative error is $\max(|1-p|,|A-p|)/(1+p)$. The guarantees compare the same number of stored real coordinates under exact arithmetic.
+
+## 924. What is observed by interval questions?
+
+In [ANEMONE](ANEMONE.md) a source has finitely many passages. Every interval $[a,b)$ contains one or more whole words of **one** passage. The hidden occurrence $J$ is such an interval or $\bot$ for no match. A probe $I$ returns $\mathbf 1\{J\ne\bot,\ J\subseteq I\}$. A screen earns a hit on any of its maximal contiguous runs within a passage. Adjacent words of different passages never make one run.
+
+Fix a feasible answer vector. Let $H$ be the intersection of its positive probes, taking $H=\bot$ when there are none. Each negative probe excludes all its subintervals. When there is a positive, the feasible intervals are exactly the subintervals of $H$ surviving those exclusions. In particular $H$ survives, since if it were contained in a negative probe, every possible witness would fail. Without positives, $\bot$ and every physical interval surviving the exclusions are feasible. Thus substituting $H$ yields a simultaneous minimum for **all** displays. A hit for $H$ implies a hit for every feasible $J$, including the vacuous case with no forced hits. This property alone cannot bound the difference of two utilities sharply.
+
+Now suppose the measurements are exact **probabilities** $U(I)$, with one random occurrence at most, and the probe family is closed under nonempty intersection. Then every non-null $H$ is measured. The probability $p_H$ of each answer class is determined by the triangular system
+
+$$
+ U(I)=\sum_{H\subseteq I,\ H\ne\bot}p_H .
+$$
+
+Indeed $J\subseteq I$ implies $H\subseteq I$ when $I$ is measured, and the converse follows from $J\subseteq H$ for non-null $H$. Every such $H$ describes a feasible class since $J=H$ realizes it. Residual mass goes to the all-negative class. Conversely nonnegative coefficients summing to at most one suffice, by concentrating on those witnesses. This recovers the idea of least committed belief for intersection-closed observations in [Moral and de Campos, Proposition 5](https://arxiv.org/pdf/1303.1513#page=5). For a downward-closed set of cell intervals the inverse simplifies to
+
+$$
+ p_{a,b}=U(a,b)-U(a+1,b)-U(a,b-1)+U(a+1,b-1),
+$$
+
+taking empty or reversed intervals as zero. Each true subinterval cancels except the full pair of endpoints. On a partial grid, all-negative mass can include a real occurrence extending outside the measured intervals. A probability of containing the **entire** occurrence differs from the probability of word overlap or topical relevance.
+
+## 925. Exact comparisons from a shared unknown span
+
+Let $F(J)=\sum_i c_i \mathbf 1\{J\ne\bot,\ J\subseteq I_i\}$ for a finite set of signed terms. Take one term per physical display run, using the same display weight for every run. Disjointness guarantees that one occurrence contributes at most once to each display. This gives any linear comparison across readers or stops.
+
+For any feasible non-null $J$, enlarge it to the intersection of $H$, when available, and every **negatively weighted** $I_i$ containing $J$. At least one such constraint makes the intersection a physical interval. It contains $J$, preserves all negative-weight hits, preserves probe answers and cannot add a positive-weight hit. In the case with no constraint, no negative term contributes and $\bot$ is feasible with score zero. Hence the lower extreme occurs at $\bot$ if feasible or at an interval with left and right ends taken from $H$ and negative-weight terms. For the upper extreme reverse signs. For *all* attainable hit patterns repeat with all hit terms, preserving every hit. Enlarging cannot create another hit. Conversely check each endpoint pair against the exclusions. With no $H$, reject pairs crossing passage boundaries. Equivalently retain only pairs hitting a run, and use $\bot$ for the remaining zero pattern or value. A spurious nonphysical pair cannot have nonzero score. In the code the search accepts a replacement of $\bot$ only on strict improvement.
+
+Write $B(a)=\max(\{a\}\cup\{v:[u,v)\text{ negative probe},\,u\le a\})$. Apart from the hull and passage constraints, $b>B(a)$ is necessary and sufficient. Store the monotone prefix maxima in left-end order. Sort possible right endpoints. Sweep left endpoints from small to large and activate every term with start no later than the current left endpoint. Add $c_i$ to the prefix of right endpoints up to and including $I_i$'s end. A suffix minimum beyond $B(a)$ gives the best feasible right endpoint at that step. A binary range tree retains a minimum, an attaining index and a lazy increment in each node. A prefix update and a suffix minimum each cost logarithmic time. With $K$ excluded probes and $m$ terms, sorting and sweeping cost $O(K\log(2+K)+m\log(2+m)+m\log(2+K))$ operations and $O(K+m)$ auxiliary words. This assumes machine words large enough for positions and exact sums. No array indexed by book length or exponential in the number of displays is required for one linear objective.
+
+With exact class masses from §924, optimize in each class and take the mass-weighted sum. This is sharp because conditional distributions can concentrate independently on the attaining intervals. Similarly, subject to no extra constraints tying different questions, sum the per-question extremes. For the three-stop average **combine the terms before optimizing**. Taking independent extrema can assign different original locations to different readers or stops. For instance, identical uncertain screens each have a success range of $[0,1]$ but a contrast of exactly zero. The result is sharp in this observation model, which does not hold an unobserved wording or length fixed.
+
+## 926. When the number of occurrences is unknown
+
+[Allow a finite set of occurrences](ANEMONE-REPEATS.md) and give a positive answer when any occurrence is contained. Every positive probe must contain a witness avoiding all negative probes. Therefore the whole positive probe itself avoids the negatives. It is enough to keep the minimal positives under inclusion. Define $M(x)$ as the set of displays containing $x$ in some physical run. Let $R$ be the union of $M(p)$ over the positive probes. The exact possible success patterns are
+
+$$
+ R\ \cup\ \bigcup_{x\in T}M(x),
+ \qquad T\subseteq \{x:\ x\text{ is a display run contained in no negative probe}\}.
+$$
+
+Every such pattern is possible by using the positive probes themselves and the selected runs as occurrences. For the converse, a feasible set forces $R$. For each of its additional successes, choose one run containing a witness. This run avoids all negatives. Its entire $M(x)$ is already present since the witness is smaller. Taking the union proves equality. Iterating bitwise union works well for six displays. Its worst-case output size is exponential in the number of displays. The argument does not depend on a single-span assumption.
+
+For a complete grid of adjacent cells within each passage it is unnecessary to enumerate its quadratic set of observations. Snap each actual occurrence outward to whole cells and discard strict supersets and duplicates. These are precisely the minimal positives. A candidate run avoids every negative if and only if its own smallest enclosing cell interval contains at least one such positive. Otherwise that enclosing interval is already a negative. This compression requires access to the true cell answers. It establishes no efficiency claim for predicting them.
+
+## 927. Which containment probes are necessary?
+
+[ASTER](ASTER.md) asks for a vector of **signed hit differences**, one per width. The source can contain any set of occurrences. These results concern a bit oracle for entire intervals within one passage. Write each screen as its set of disjoint maximal runs. Start with zero prior information.
+
+A fixed list of probes that works on every question of this kind must contain every distinct run in every pair of unequal screens. This list also suffices. For necessity take such a run $r$. Put an occurrence at each legal extension of $r$ by one word on the left or on the right, with no others initially. Comparing this world to one in which $r$ itself is added changes the answer to probe $r$ alone. Every strictly larger probe was already positive. If the opposite screen has no run equal to $r$, its bit cannot change. The screen including $r$ changes from false to true. If both screens contain $r$ and differ elsewhere, add the same singleton in their word-set difference to both worlds. It lies outside $r$ and fixes exactly one screen as true. The other screen now changes when $r$ is added. Thus $r$ is indispensable even if all other possible probes are given. It is essential that a probe tests one physical interval. If the oracle accepts arbitrary disjoint sets or the occurrence count is known, this lower bound need not apply.
+
+After a feasible transcript a run is forced positive if it contains some positive probe, forced negative if it is inside some negative probe, and otherwise unknown by §926. Remove forced negatives. A screen with any forced positive is true. With nothing left it is false. Otherwise it is represented by its remaining set of runs. A contrast is determined if and only if both screens are fixed or both remaining sets are identical. In the latter case the contrast is zero. For necessity put witnesses at the positive probes. Every undecided screen is then false. If only one is undecided, insert any of its remaining runs to change it. For two different undecided sets, choose a maximal interval of their symmetric difference. It cannot be contained in a common run as each screen is an antichain. No larger differing run contains it. Inserting that interval changes one screen only. All such changes avoid the negative probes. Therefore the stopping and continuation tests are exact, even with repeated occurrences.
+
+## 928. Minimum cost to certify a particular answer retrospectively
+
+Suppose an observer now knows all true occurrences. What is the smallest number of additional correct bits that would prove the same vector of contrasts to somebody else? Keep any initial observations. Each nonzero pair requires a positive witness for the winning screen and negative probes covering every run of the losing screen. For each zero contrast, choose either positive witnesses for **both** screens or negative probes covering every run in the symmetric difference. These two alternatives are jointly exhaustive by §927. In the second case the two residual disjunctions are identical. Any subsequently discovered positive in a common run certifies both. Discard requirements fulfilled by the initial transcript.
+
+For each of at most $2^3$ combinations, separate the positive and negative covering jobs. A positive probe covers a subset of the six screens. Use dynamic programming over the union of their bits to compute the smallest cover. For an unrestricted probe alphabet, actual occurrences suffice, since shrinking a true positive to any contained occurrence cannot decrease its cover. Among negative probes discard strict subintervals of other valid negatives. The remaining probes have strictly increasing ends in increasing start order. For each required run the eligible probes are consecutive in this order. Sort requirements by increasing start. Their last eligible indices are nondecreasing. If the current requirement is uncovered, use its last eligible index. Replacing an earlier choice which would cover this requirement by that last index cannot hurt any later requirement it also covered. Induction proves optimality. For unrestricted probes, shrink the known occurrences to their inclusion-minimal list by deleting redundant supersets. The maximal negative intervals within passage $[L,R)$ are the nonempty intervals starting at $L$ or just after an occurrence start and ending just before the next occurrence end or at $R$. These pairs exhaust all possible maximal gaps. Use only pages touched by some required run. With a restricted alphabet, use exactly the permitted true positive or negative probes in each covering job.
+
+Minimize the sum of the two counts over the feasible combinations. This is the exact minimum certificate for the observed sample. Its value need not be attainable by a procedure without advance information. A direct order allowed to skip previously resolved probes and to stop early is already adaptive. Its measured count is a different comparator from the universal fixed list.
+
+## 929. Reconcile graded evidence by a constrained flow
+
+For [GARDENIA](GARDENIA-FLOW.md) take an interval family closed down to individual cells, with no cross-passage interval. Let $A$ be the containment matrix of §924. One input $u$ predicts the chance of containing a whole occurrence. A second $r$ predicts masses on the corresponding smallest enclosing cell intervals. With $\lambda\ge0$, define
+
+$$
+ C=\{p\ge0:\mathbf 1^\top p\le1\}, \qquad
+ f(p)=\tfrac12\|Ap-u\|^2+\tfrac{\lambda}{2}\|p-r\|^2 .
+$$
+
+The unit of time in $\dot p+N_C(p)\ni-\nabla f(p)$ is a relaxation parameter. Here $N_C(p)=\{z:\langle z,x-p\rangle\le0\ \forall x\in C\}$ on $C$. Its equilibrium is the variational condition for the constrained minimum. A unique minimizer exists by compactness, convexity and invertibility of $A$. For any two absolutely continuous trajectories, monotonicity of the normal cone and strong convexity give $\tfrac12 d\|p-q\|^2/dt\le-\mu\|p-q\|^2$ almost everywhere. In particular every such trajectory converges exponentially to the equilibrium. The experiment computes the equilibrium. It does not interpret each accelerated iteration as a physical time step.
+
+Every row and column of $A^{-1}$ has at most four entries of absolute value one by the mixed-difference formula. Thus $\|A^{-1}\|_2\le4$. If at most $d$ cells form an aperture, a row of $A$ has at most $d(d+1)/2$ subintervals. A fixed subinterval has no more enclosing intervals of those lengths, bounding the column sums too. We can use $\mu=1/16+\lambda$ and $L=(d(d+1)/2)^2+\lambda$ as lower and upper Hessian bounds. The recurrence for $U=Ap$ adds the two neighboring smaller utilities, subtracts their overlap and adds the point mass. Its reverse accumulation computes the transpose. An interval missing from the measured grid is never needed as a dependency for a present one. Both passes take linear work once the adjacency is built. No source-length buffer is needed.
+
+Take projected steps of size $1/L$ at an extrapolation of the previous feasible iterates with momentum $(\sqrt L-\sqrt\mu)/(\sqrt L+\sqrt\mu)$. The Euclidean projection clips negative entries, then subtracts a common threshold before clipping if necessary to enforce the sum. This follows by the multiplier conditions for the sum constraint. On a small proposed support, also solve the restricted unconstrained normal equations and apply the sum multiplier if their total exceeds one. A negative coordinate can invalidate that face. Accept a repaired proposal only if the following **global** test succeeds.
+
+For $g=\nabla f(p)$ and feasible $p$, set $G=p^\top g-\min(0,\min_i g_i)$. This is $\max_{x\in C}\langle g,p-x\rangle$ because $C$ is the convex hull of zero and the coordinate vectors. For the optimum $p^*$, use $\langle\nabla f(p^*),p-p^*\rangle\ge0$ to obtain
+
+$$
+ \mu\|p-p^*\|^2
+ \le \|A(p-p^*)\|^2+\lambda\|p-p^*\|^2
+ \le G.
+$$
+
+For any coherent target $x\in C$, expand the squares to get
+
+$$
+ \|u-Ax\|^2+\lambda\|r-x\|^2
+ \ge \|Ap-Ax\|^2+\lambda\|p-x\|^2+2f(p)-2G .
+$$
+
+Thus projection alone at $\lambda=0$ cannot increase total squared utility loss in exact arithmetic at equilibrium. The combined projection protects only the combined score. Neither inequality controls the selected quotation without a decision margin. The computed gaps are floating-point diagnostics of these exact-arithmetic statements. Multiple unrelated minimal positive intervals may give a target outside $C$.
+
+## 930. A fair signed comparison under a hard word budget
+
+The direct [unconstrained control](GARDENIA-SIGNED.md) uses the **signed** mixed inverse of its raw utility estimates. Scores on measured intervals before rounding coincide with those estimates. Equation §920's protection closure preserves hits for either sign. To compress endpoints for the optimization, shrink a display to the union of all its attained positive-weight closures. The positive hits survive and negative hits can disappear. If the same signed menu applies at all stops, this replacement preserves nesting. Hence there exists an optimum represented by whole cells of the common endpoint partition. Gaps without any term can be omitted from that partition. When conditioning on previous choices, count a mandatory cell immediately and remove it from every outstanding requirement. A forbidden cell eliminates every term it touches. The remaining clauses are intervals in the ordered free cells.
+
+Let $D(i,b)$ be the largest signed value using the first $i$ free cells at cost at most $b$, and let $P(a,i)$ be the price of cells $[a,i)$ in zero-based notation. Write $W(a,i)$ for the sum of weights of terms completely contained in those cells. With $D(0,b)=0$, use
+
+$$
+ D(i,b)=\max\left(D(i-1,b),\
+ \max_{0\le a<i,\ P(a,i)\le b}\{W(a,i)+D(\max(0,a-1),b-P(a,i))\}\right).
+$$
+
+Either the last cell is absent or its maximal selected run starts at $a$. The preceding cell, if present, must be **unselected**. Therefore no term can connect that run to earlier selected cells. Conversely every entry of the recurrence describes a feasible selection. Omitting the gap could evade a negative term spanning the boundary. An optional run with nonpositive total reward can be removed entirely. Along increasing $i$, maintain the cumulative reward at each starting point of terms ending no later than $i$. A backward scan accumulates $W$ until the price exceeds the largest budget $B$. For $m$ terms and $n$ positive-integer-price cells this costs $O(m+nB^2)$ time and $O(m+nB)$ space. Maximize integer reward times $B+1$ minus cost to prefer the cheapest optimal display. The independent upper bounds and branch partition of §920 require exact conditioned optima, without a positivity assumption.
+
+## 931. Integrating a change in decoder memory
+
+For the [question likelihood experiment](MAGNOLIA.md) let $F(s)$ be the sum of teacher-forced log probabilities divided by the number of unmasked target tokens, including the stop token. Multiply each encoder memory row by $s_j$ in **each** cross-attention block. At one head and receiver write the unscaled key logit as $r_j$, the attention as $p=\mathrm{softmax}(r\odot s)$ over unmasked rows and the output as $\sum_j p_j s_j v_j$. With $a_j$ the inner product of the output adjoint and $v_j$, the contribution to $\partial_{s_j}F$ through this site is
+
+$$
+ \underbrace{p_j a_j}_{\text{value}}+
+ \underbrace{r_j p_j\left(s_j a_j-\sum_i p_i s_i a_i\right)}_{\text{key}} .
+$$
+
+Indeed, differentiate the value multiplier directly. For keys use $\partial_{s_j}p_i=r_jp_i(\mathbf 1_{i=j}-p_j)$. Use the actual downstream adjoint, then sum over receivers, heads and layers. Effects of earlier sites on later queries are already included in the earlier sites' adjoints. Extra terms for the same paths would count them twice. Masked rows get zero credit. Bias-free projections let us precompute keys and values before varying exposure. At zero all values vanish, even though softmax probabilities still exist.
+
+Along $s=t\mathbf1$, solve $A'_j(t)=\partial_{s_j}F(t\mathbf1)$ from zero. By the chain rule, $\sum_j A_j(1)=F(\mathbf1)-F(\mathbf0)$ for the continuous path, with ordinary almost-everywhere derivatives on any piecewise smooth portions. This is the completeness property of [integrated gradients](https://proceedings.mlr.press/v70/sundararajan17a.html). It requires retaining prompt and end rows. It is an identity of the sum. Even a zero residual allows two equal and opposite word errors. Teacher-forced conditioning exposes every earlier question token, with no reference answer. Neither the sign of a contextual row nor the total identifies a uniquely necessary source word.
+
+## 932. Which answer does a complementary role contrast support?
+
+In the [two-actor test](HYACINTH.md), let $\ell_{ij}$ be log likelihood of the entire answer sequence $j$ for role question $i$. Use a uniform prior on the two permitted assignments and a likelihood proportional to the product of their two model scores. The posterior log odds are
+$$
+ d=\ell_{+,A}+\ell_{-,B}-\ell_{+,B}-\ell_{-,A}.
+$$
+Each sum contains each row and column once. Substituting $\ell_{ij}+u_i+v_j$ for $\ell_{ij}$ leaves $d$ unchanged. Swapping the two names or the two role labels reverses the sign. Multiplying all scores by a positive constant preserves the choice. A candidate-length normalization applied separately to each column does **not** enjoy this cancellation. Sequence log probabilities include EOS.
+
+This is also the equilibrium of a scalar entropy-regularized assignment. With $x$ the probability of the first assignment, the strictly convex objective $x\log x+(1-x)\log(1-x)-xd$ has the unique minimizer $\sigma(d)$. For the induced odds flow $\dot x=x(1-x)(d-\log(x/(1-x)))$, from $0<x(0)<1$, log odds obey $\dot z=d-z$, so $z(t)=d+(z(0)-d)e^{-t}$. A direct comparison computes the same decision. Any advantage over one yes/no prompt comes from the evidence supplied by the two role questions and the constraint on the assignments. Extra numerical steps cannot identify whether the constraint is true. Both or neither actor might have acted in an unrestricted passage.
+
+## 933. When is a one-step change to an inspection order useful?
+
+Use the one-bit observations of §927 and the [weighted planner](VIOLET.md). For each state $s$ consisting of implied positives and negatives, let $m(s)$ be the sum of forecast masses on signatures consistent with it. For each of the seven direct orders compute its remaining cost on each compatible signature, weighted by **unnormalized** mass. Let $B(s)$ be the smallest total. For a required test $i$ with price $c_i$, consider
+$$
+ Q_i(s)=m(s)c_i+B(s_i^+)+B(s_i^-).
+$$
+The two sets of signatures partition the old one. The order attaining $B(s)$ begins with some eligible $i$. After that step its own remaining order is an admissible continuation in both children. Choosing the cheaper continuation independently on either answer gives $Q_i(s)\le B(s)$. Taking the smallest $Q_i$ can only help. Repeating the choice at each reached state is at least as good **in forecast expectation**, by induction on the number of untested required bits. The empty state of work costs zero. An answer with zero forecast mass contributes zero to this calculation. Upon receiving it the real algorithm still resolves every unknown contrast using an ordinary order. Hence the forecast is unnecessary for logical correctness and insufficient to guarantee a saving on a particular document.
+
+The observed lower bound on calls is independent of this forecast. Every transcript of every correct deterministic strategy separates the observed answer from every compatible world giving another contrast. Thus its cost is at least the retrospective certificate cost of §927. The argument applies per realization to randomized strategies that must always be correct. For the primary comparison the unrestricted single-interval minimum totals 3,616 calls. A policy taking 6,922 calls makes a twofold reduction impossible under those rules, since $2\cdot3616>6922$. The conclusion is specific to these requests, this exact objective and this observation alphabet.

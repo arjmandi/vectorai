@@ -7832,6 +7832,277 @@ refresh_vectorai_receipt HEMLOCK-SCORES
 python -um experiments.hemlock_grade verify
 ```
 
+## KU. Match token prefixes for the book retrieval comparison
+
+[Study](WISTERIA.md) · [Results and sources](evidence/WISTERIA.md) · [Boundary condition](THEORY.md#916-when-a-literal-match-need-not-survive-scoring)
+
+For the public check run `python -m experiments.wisteria_report verify`. To repeat the measurement first prepare the released GutenQA book inputs, rankings from `output/guten_ranks.npz`, references and the Qwen3 tokenizer in its existing folder. The code checks the tokenizer digest and recomputes all contexts. The first run exercises a sample.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_wisteria.py
+python -um experiments.wisteria_read pilot
+python -um experiments.wisteria_read capture
+refresh_vectorai_receipt WISTERIA-READ
+python -um experiments.wisteria_report export
+refresh_vectorai_receipt WISTERIA-RESULTS
+python -um experiments.wisteria_report verify
+```
+
+## KV. Change only the reference preprocessing
+
+[Plan](LOTUS.md) · [Score changes](results/lotus_scores.csv) · [Explanation](evidence/WISTERIA.md)
+
+After KU, keep its original 100 context fingerprints. Repack using cached encodings and alternate which side receives a period edit. The last line verifies the exported counts independently of private texts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lotus.py
+python -um experiments.lotus_read
+refresh_vectorai_receipt LOTUS-DATA
+python -um experiments.lotus_report export
+refresh_vectorai_receipt LOTUS-RESULTS
+python -um experiments.lotus_report verify
+```
+
+## KW. Certify the minimum size of a visibility record
+
+[Mathematical argument](JASMINE-MATH.md) · [Designs](JASMINE-CONTROL.md) · [Bounds and numerical experiments](evidence/JASMINE.md)
+
+Run `python -S -m experiments.jasmine_public verify` first on the public artifacts. It uses standard-library integer calculations. Regenerating the designs uses mpmath and NumPy. The last two commands check readout in floating point. No source collection, weights or GPU are needed.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_jasmine.py
+python -um experiments.jasmine_build
+refresh_vectorai_receipt JASMINE-CERT
+python -S -um experiments.jasmine_public export
+refresh_vectorai_receipt JASMINE-RISK
+python -S -um experiments.jasmine_public verify
+python -um experiments.jasmine_numeric export
+refresh_vectorai_receipt JASMINE-PRECISION
+python -um experiments.jasmine_numeric verify
+```
+
+## KX. Account for the loss of whole paragraphs
+
+[Study](DAHLIA.md) · [Scope](DAHLIA-SCOPE.md) · [Counting argument](THEORY.md#918-the-exact-price-of-retaining-earlier-evidence) · [Results](evidence/DAHLIA.md)
+
+First reproduce the frozen RECIPROCAL test lists and CUBE admissions. The program checks the earlier source, ranking, archive and grade receipts. The public cases contain only numeric masks summarized as counts and costs plus admission status. The last command reconstructs all decisions from the private lists and compares them with the saved arrays and tables.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_dahlia.py
+python -um experiments.dahlia_bound write
+refresh_vectorai_receipt DAHLIA-COUNTS
+python -um experiments.dahlia_bound verify
+```
+
+## KY. Differentiate relevance and solve three nested quotation budgets
+
+[Measurement](AZALEA.md) · [Gate checks](AZALEA-CHECKS.md) · [Word estimates](AZALEA-WORDS.md) · [Span hypotheses](AZALEA-FIT.md) · [Nested optimizer](AZALEA-PATH.md) · [Decision](AZALEA-DECISION.md) · [Results](evidence/AZALEA.md)
+
+The final command replays the comparisons and confidence limits using public numeric tables, the earlier GUTEN archives and receipts. For a full rebuild first reproduce GUTEN (including capture, forecasts and training targets) and BIND including the native capacity solver. Use the same frozen Ettin files. The added measurements use local CPU PyTorch with single-precision weights, plus LightGBM fitting. The public tables include timing and private file hashes. Use a fresh private `tmp/azalea` for a new run. On the original Apple host the OpenMP library was supplied by the packages installed in the virtual environment.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+# Original macOS environment when LightGBM cannot find libomp
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_azalea*.py
+python -um experiments.azalea_probe
+refresh_vectorai_receipt AZALEA-PROBE
+python -um experiments.azalea_read train
+refresh_vectorai_receipt AZALEA-TRAIN-CAPTURE
+python -um experiments.azalea_read val
+refresh_vectorai_receipt AZALEA-VAL-CAPTURE
+python -um experiments.azalea_read test
+refresh_vectorai_receipt AZALEA-TEST-CAPTURE
+python -um experiments.azalea_scope
+refresh_vectorai_receipt AZALEA-LIMITS
+python -um experiments.azalea_words fit
+refresh_vectorai_receipt AZALEA-RIDGE
+python -um experiments.azalea_words train
+refresh_vectorai_receipt AZALEA-TRAIN-WORDS
+python -um experiments.azalea_words val
+refresh_vectorai_receipt AZALEA-VAL-WORDS
+python -um experiments.azalea_words test
+refresh_vectorai_receipt AZALEA-TEST-WORDS
+python -um experiments.azalea_fit
+refresh_vectorai_receipt AZALEA-FITTED
+python -um experiments.azalea_predict val
+refresh_vectorai_receipt AZALEA-VAL-SPANS
+python -um experiments.azalea_predict test
+refresh_vectorai_receipt AZALEA-TEST-SPANS
+python -um experiments.azalea_proof
+refresh_vectorai_receipt AZALEA-EXACT
+python -um experiments.azalea_display val
+refresh_vectorai_receipt AZALEA-VAL-DISPLAYS
+python -um experiments.azalea_grade val
+refresh_vectorai_receipt AZALEA-SELECTED
+python -um experiments.azalea_display test
+refresh_vectorai_receipt AZALEA-TEST-DISPLAYS
+python -um experiments.azalea_grade test
+refresh_vectorai_receipt AZALEA-GRADED
+python -um experiments.azalea_report export
+refresh_vectorai_receipt AZALEA-RESULTS
+python -um experiments.azalea_report verify
+```
+
+## KZ. Locate missed quotations and test negation protection
+
+[Diagnostic plan](CAMELLIA.md) · [Exact repair cost](THEORY.md#921-when-can-a-fixed-quotation-be-repaired) · [Results](evidence/CAMELLIA.md)
+
+The public command checks the scores against the committed AZALEA results and regenerates the paired contrasts and synthetic cases. The full audit requires the previous private views, scores and source data. The diagnostic opens Answer only after display selection and grading. No result here enters the reader.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_camellia.py
+python -um experiments.camellia_check export
+refresh_vectorai_receipt CAMELLIA-GRADES
+python -um experiments.camellia_check public
+python -um experiments.camellia_check verify
+```
+
+## LA. Recover the range of a comparison with coarsened locations
+
+[Definition](ANEMONE.md) · [Arbitrary repetition](ANEMONE-REPEATS.md) · [Proof](THEORY.md#924-what-is-observed-by-interval-questions) · [Bounds](evidence/ANEMONE.md)
+
+The check command needs no book inputs. Rerunning the stress tests changes time and traced allocation fields. For the book runs restore the earlier AZALEA views, the saved hit record and the inputs used by GUTEN. The only GARDENIA dependency is address construction. No neural answers from that study are loaded. The two book commands independently check each result against the literal text and recorded outcomes.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_anemone*.py
+python -um experiments.anemone_check
+refresh_vectorai_receipt ANEMONE-CHECKS
+python -um experiments.anemone_book export
+refresh_vectorai_receipt ANEMONE-OUTPUT
+python -um experiments.anemone_book verify
+```
+
+## LB. Count the checks needed to certify the actual comparison
+
+[Plan](ASTER.md) · [Certificate](THEORY.md#927-which-containment-probes-are-necessary) · [Observed costs](evidence/ASTER.md)
+
+The small test checks every set of probes and of occurrences on up to four positions. For the primary result restore the files needed in LA, including its summaries. No other reference data enter the policies.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_aster.py
+python -um experiments.aster_check
+refresh_vectorai_receipt ASTER-CHECKS
+python -um experiments.aster_book export
+refresh_vectorai_receipt ASTER-OUTPUT
+python -um experiments.aster_book verify
+```
+
+## LC. Does explaining the question locate a complete quotation?
+
+[MAGNOLIA](evidence/MAGNOLIA.md) uses the AZALEA inventory, stored direct estimates and the original GUTEN indices and extractive marks. Install the same Torch, Transformers, Tokenizers and supervised fitting environment used above. Use a disposable replication tree for regeneration. Fetch only the pinned weights, then run offline. The two final verification commands in the report and audit modules also work from the numerical tables alone.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -um experiments.magnolia_inputs --fetch
+refresh_vectorai_receipt MAGNOLIA-INPUTS
+python -um experiments.magnolia_probe
+refresh_vectorai_receipt MAGNOLIA-CHECKS
+python -m pytest -q tests/test_magnolia*.py
+python -um experiments.magnolia_read train
+refresh_vectorai_receipt MAGNOLIA-TRAIN-CAPTURE
+python -um experiments.magnolia_read val
+refresh_vectorai_receipt MAGNOLIA-VAL-CAPTURE
+python -um experiments.magnolia_read test
+refresh_vectorai_receipt MAGNOLIA-TEST-CAPTURE
+python -um experiments.magnolia_words fit
+refresh_vectorai_receipt MAGNOLIA-RIDGE
+python -um experiments.magnolia_words train
+refresh_vectorai_receipt MAGNOLIA-TRAIN-WORDS
+python -um experiments.magnolia_words val
+refresh_vectorai_receipt MAGNOLIA-VAL-WORDS
+python -um experiments.magnolia_words test
+refresh_vectorai_receipt MAGNOLIA-TEST-WORDS
+python -um experiments.magnolia_fit
+refresh_vectorai_receipt MAGNOLIA-FITTED
+python -um experiments.magnolia_predict val
+refresh_vectorai_receipt MAGNOLIA-VAL-SPANS
+python -um experiments.magnolia_display val
+refresh_vectorai_receipt MAGNOLIA-VAL-DISPLAYS
+python -um experiments.magnolia_grade val
+refresh_vectorai_receipt MAGNOLIA-SELECTED
+python -um experiments.magnolia_predict test
+refresh_vectorai_receipt MAGNOLIA-TEST-SPANS
+python -um experiments.magnolia_display test
+refresh_vectorai_receipt MAGNOLIA-TEST-DISPLAYS
+python -um experiments.magnolia_grade test
+refresh_vectorai_receipt MAGNOLIA-GRADED
+python -um experiments.magnolia_report export
+refresh_vectorai_receipt MAGNOLIA-RESULTS
+python -um experiments.magnolia_report verify
+python -um experiments.magnolia_audit export
+refresh_vectorai_receipt MAGNOLIA-AUDIT
+python -um experiments.magnolia_audit verify
+```
+
+## LD. Can predictions reduce exact verification work?
+
+[VIOLET](evidence/VIOLET.md) requires the ASTER and AZALEA records and local input and forecast files. Verification repeats the observations on the original books. Separate wall times are descriptive. No accelerator is needed.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_violet.py
+python -um experiments.violet_check
+refresh_vectorai_receipt VIOLET-EXACT
+python -um experiments.violet_book export
+refresh_vectorai_receipt VIOLET-OUTPUT
+python -um experiments.violet_book verify
+```
+
+## LE. An answer-length field and the cost of predicting it
+
+[LILY](evidence/LILY.md) starts with the self-contained numerical experiment. The two learning panels additionally require the original local CUBE, FINISH and JURY answer records and sealed grades. Regenerate those in the same tree. Raw generated answers including `results/finish_test_base_answers.csv` stay local. The last report verification uses anonymous per-book numbers. Keep the 19 exclusions independent and preserve the original book order in the diagnostic.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lily*.py
+python -um experiments.lily_numeric
+refresh_vectorai_receipt LILY-NUMBERS
+python -um experiments.lily_numeric --verify
+python -um experiments.lily_prepare found
+refresh_vectorai_receipt LILY-ARRAYS-FOUND
+python -um experiments.lily_prepare given
+refresh_vectorai_receipt LILY-ARRAYS-GIVEN
+python -um experiments.lily_fit found
+refresh_vectorai_receipt LILY-FOUND-FITTED
+python -um experiments.lily_fit given
+refresh_vectorai_receipt LILY-GIVEN-FITTED
+python -um experiments.lily_choose
+refresh_vectorai_receipt LILY-OBSERVED
+python -um experiments.lily_grade
+refresh_vectorai_receipt LILY-GRADED
+python -um experiments.lily_report export
+refresh_vectorai_receipt LILY-RESULTS
+python -um experiments.lily_report verify
+```
+
+## LF. Do two complementary questions repair attribution of a negation?
+
+[HYACINTH](evidence/HYACINTH.md) begins with the controlled FREESIA challenge. Use the same frozen small model from LC, initial FREESIA checks and CPU environment. The two generation runs write only under `tmp/` and numeric results. The final replay of the paired uncertainty uses only public anonymous group counts. The LILAC input verification fetches the three hash-pinned CondaQA splits when missing.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_freesia*.py tests/test_hyacinth*.py tests/test_lilac.py
+python -um experiments.freesia_pairs export
+refresh_vectorai_receipt FREESIA-PAIRS-OUTPUT
+python -um experiments.freesia_pairs verify
+python -um experiments.hyacinth_read
+refresh_vectorai_receipt HYACINTH-OBSERVED
+python -um experiments.hyacinth_grade export
+refresh_vectorai_receipt HYACINTH-RESULTS
+python -um experiments.hyacinth_grade verify
+python -um experiments.hyacinth_grade replay
+python -um experiments.lilac_inputs --fetch
+refresh_vectorai_receipt LILAC-INPUTS
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

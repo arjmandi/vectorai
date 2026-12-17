@@ -3,6 +3,8 @@
 **17 December 2026 · Research checkpoint**  
 [Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
 
+[Latest results and what changed](LATEST.md) · [Acceptance tests](GOALS-UPDATE.md) · [Remaining work](GAPS.md)
+
 A reader can move from a claim to its supporting passages and then to the original pages without running the original model again. We have demonstrated this on complete books. **We have yet to demonstrate that one AI-generated field replaces the book or that a higher numerical resolution reliably gives a better answer.**
 
 [How the design works](DESIGN.md) explains what the equation stores, where the second AI enters, why increasing resolution eventually stops helping and how many requests justify the cost. The [local guide](CATALOG.md) shows how to prepare your own book without a model download.
@@ -100,6 +102,22 @@ The [whole-reader derivative](evidence/ROWAN.md) helped identify context words. 
 [The capacity proof](evidence/TEAK.md) settles the half-work question for groups of 32. The rectangular schedule passes by only 0.0155 percentage points, before charging for planning and moving states.
 
 [Timing the actual word selector and reader](evidence/HEMLOCK.md) yielded 1.67× with prepared codes against full reading. The 4.16 seconds include 3.76 for executing and moving reader states, already above the 3.47-second total target. It costs another 1.59 seconds to prepare selector inputs from stored features on that split.
+
+## What changed after the first timed book reader?
+
+The [dated timeline](LATEST.md) separates 25 subsequent studies and the latest measurements. [At short widths](evidence/DAHLIA.md), the four full paragraphs rarely fit. A better question for very short displays is which exact words preserve the answer and its qualifications. Keep measuring full-set recovery separately. [A controlled scoring experiment](evidence/WISTERIA.md) and [a sampling limit for attention](evidence/JASMINE.md) separate two other causes of apparent gains, changes in the evaluator and changes in numerical resolution.
+
+## Is the search for nested evidence the main obstacle?
+
+[An exact comparison](evidence/AZALEA.md) reached a certified optimum for 1,796 of 1,800 forecasts while losing to the strongest per-width alternatives. [At the shortest width](evidence/CAMELLIA.md), the reader completely missed the relevant positions on 376 of the 485 affordable failures. Only one could be repaired by adding a single missing reference word before accounting for protection and spare capacity. Keep the optimizer as a control. Improve estimation of which words answer the question. Test the question's likelihood given the text, actual generated answers, and how each claim is supported. Preserve previous positions and detected negation in every primary reading.
+
+## Ask where resolution matters
+
+Even perfect knowledge of whether a two-word grid interval contains a complete quotation leaves the [reader ranking uncertain](evidence/ANEMONE.md). Sharing the same unknown quotation across all six screens rules out many inconsistent interpretations. [Targeted checks](evidence/ASTER.md) recover every actual difference without locating the quotation, but neither tested lookahead policy beat longest first. A proof for an ideal containment query identifies which information matters. To know its value in service we must pay a real reader to estimate it and measure its errors.
+
+## What separates a reliable excerpt from a reliable answer?
+
+[Our best controlled repair](evidence/HYACINTH.md) changed 0 of 216 fully correct yes/no pairs to 216 of 216 when we queried which of two people acted. Two direct questions about the people did equally well. The assumption that one of two named people acted made this possible. On human-written passages the rule never activated. [Adding derivatives of the question likelihood](evidence/MAGNOLIA.md) and [learning the value of earlier replies](evidence/LILY.md) did not beat the strongest matched alternatives. [Forecast-guided checking](evidence/VIOLET.md) reduced ideal observations but cost more processor time.
 
 ## Where the evidence is strongest
 

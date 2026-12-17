@@ -1,0 +1,7 @@
+# Can protection and nesting change the verdict?
+
+[Original comparison](MAGNOLIA-DECISION.md) · [Original numbers](results/magnolia_paired.csv)
+
+Exploratory audit after seeing the comparison. The declared 451 older methods include the earlier absence of cue protection, a deliberate stress test. It wins the short level. The original `all_other` row includes that case but excludes the new whole-sentence diagnostic. Preserve all original comparisons and make eligibility explicit here. Keep 1,800 questions at every width, the same selected reader and the same paired draws and inference rules.
+
+For a relaxed sensitivity remove only the earlier `unprotected` and retain all 364 historical methods without certifying their scope. Compare against new direct policies, direct plus tangent and the full stronger pool, each including that reduced archive. For a strict sensitivity use the 86 older and 136 new cue-protected methods, including full sentence closure, less the selected subject. Check every protected method has zero reported broken cue sentences. Count direct methods alone first, then all alternative methods. For each, allow independent maximization and also restrict to methods guaranteed nested by construction. Check no supposedly nested method ever loses an earlier position. Classify any mixed reader using a derivative on the non-direct side. Cue protection still cannot certify meaning.

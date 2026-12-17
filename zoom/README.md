@@ -8,6 +8,8 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 
 [Research priorities and related work](RESEARCH.md) · [Evaluation criteria](PROTOCOL.md) · [Mathematics and proofs](THEORY.md) · [Run the experiments](REPRODUCE.md) · [Corrections](CLARIFICATIONS.md)
 
+[Latest results and what changed](LATEST.md) · [Acceptance tests](GOALS-UPDATE.md) · [Remaining work](GAPS.md)
+
 ## Where to start
 
 | What you want to understand | What to read first |
@@ -56,6 +58,13 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | How much can better scheduling recover? | [Reorder once](evidence/SEQUOIA.md), [exact two-group exchange](THEORY.md#912-an-exact-exchange-of-two-arbitrary-groups) and [432 schedules](results/sequoia_summary.csv) |
 | Can groups of 32 alone bring the work below half? | [Proof and concrete partition](evidence/TEAK.md), [capacity criterion](THEORY.md#913-which-full-rectangles-can-serve-the-entire-set-of-requests) and [public data](results/teak_shapes.csv) |
 | Did half the arithmetic cut the elapsed time in half? | [Device trial](evidence/HEMLOCK.md), [fixed first-group choice](results/hemlock_choice.csv) and [all times](results/hemlock_summary.csv) |
+| Why does a perfect ranking still fail? | [The four-source budget ceiling](evidence/DAHLIA.md), [what exact quotations can score](evidence/WISTERIA.md) and [sampling an attention response](evidence/JASMINE.md) |
+| Where do complete quotations still go missing? | [Differentiating a real reader and certifying the best path](evidence/AZALEA.md) · [Repair costs, reference answers and cue losses](evidence/CAMELLIA.md) |
+| How much location detail establishes which display wins? | [Coarse interval answers](evidence/ANEMONE.md) · [Adaptive verification](evidence/ASTER.md) |
+| Does the integral contribute more than an endpoint derivative? | [14,400 inspections with three matched fits](evidence/MAGNOLIA.md) and [the protected-only comparison](results/magnolia_audit.csv) |
+| Does preserving a negative sentence ensure a correct answer? | [Moving one word, repairing the answer and checking applicability to human questions](evidence/HYACINTH.md) |
+| Can a short field tell us which earlier answer to retain? | [A bound through a trillion possible answer lengths, 19 held-out works and a direct control](evidence/LILY.md) |
+| Does replanning checks after each reply help? | [Exact differences for 1,800 requests and three ways of pricing work](evidence/VIOLET.md) |
 | Can we return the words without knowing their exact score? | [When unseen replies cannot change what is shown](evidence/VETO.md), [minimum costs](results/veto_limits.csv) and [proof](THEORY.md#804-paying-for-the-display-alone) |
 | Did the one-read budget lower actual service time? | [30,000 questions on the device](evidence/QUEUE-LIVE.md), [what the proposal costs](evidence/FAST-QUOTE.md) and [where it stopped helping](evidence/SQUADSHIFTS.md) |
 | How to encode a book and a new question | [The five design questions](DESIGN.md), [preserving attention responses](evidence/TANGENTS.md) and [what a second model draws](evidence/BRUSH.md) |

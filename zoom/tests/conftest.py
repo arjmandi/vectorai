@@ -7,12 +7,14 @@ import pytest
 TORCH_AT_IMPORT = frozenset(
     f"test_{name}.py"
     for name in (
+        "azalea",
         "density",
         "enumeration_model",
         "intent_grade",
         "junction",
         "junction_bound",
         "lead",
+        "magnolia",
         "occlusion",
         "occlusion_field",
         "occlusion_limits",

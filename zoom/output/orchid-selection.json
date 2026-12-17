@@ -1,0 +1,695 @@
+{
+  "selected": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "leader": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "new_mean": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.25,
+    "weight": 0,
+    "free": false
+  },
+  "old_mean": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "context": {
+    "kind": "context",
+    "loss": "joint",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "context_mean": {
+    "kind": "context",
+    "loss": "independent",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": false
+  },
+  "context_match": {
+    "kind": "context",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "context_joint": {
+    "kind": "context",
+    "loss": "joint",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "context_independent": {
+    "kind": "context",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "context_regression": {
+    "kind": "context",
+    "loss": "regression",
+    "rounds": 192,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "context_free": {
+    "kind": "context",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "context_mean_free": {
+    "kind": "context",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "context_match_free": {
+    "kind": "context",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "context_joint_free": {
+    "kind": "context",
+    "loss": "joint",
+    "rounds": 192,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "context_independent_free": {
+    "kind": "context",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "context_regression_free": {
+    "kind": "context",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "preference": {
+    "kind": "preference",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.25,
+    "weight": 0,
+    "free": false
+  },
+  "preference_mean": {
+    "kind": "preference",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "preference_match": {
+    "kind": "preference",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "preference_joint": {
+    "kind": "preference",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.25,
+    "weight": 0,
+    "free": false
+  },
+  "preference_independent": {
+    "kind": "preference",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": false
+  },
+  "preference_regression": {
+    "kind": "preference",
+    "loss": "regression",
+    "rounds": 192,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "preference_free": {
+    "kind": "preference",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "preference_mean_free": {
+    "kind": "preference",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "preference_match_free": {
+    "kind": "preference",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "preference_joint_free": {
+    "kind": "preference",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "preference_independent_free": {
+    "kind": "preference",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "preference_regression_free": {
+    "kind": "preference",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "attention": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "attention_mean": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "attention_match": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "attention_joint": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "attention_independent": {
+    "kind": "attention",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "direct",
+    "fraction": 0.25,
+    "weight": 1,
+    "free": false
+  },
+  "attention_regression": {
+    "kind": "attention",
+    "loss": "regression",
+    "rounds": 192,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "attention_free": {
+    "kind": "attention",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "attention_mean_free": {
+    "kind": "attention",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "attention_match_free": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "attention_joint_free": {
+    "kind": "attention",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "attention_independent_free": {
+    "kind": "attention",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "attention_regression_free": {
+    "kind": "attention",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "tangent": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "tangent_mean": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.25,
+    "weight": 0,
+    "free": false
+  },
+  "tangent_match": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "tangent_joint": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "tangent_independent": {
+    "kind": "tangent",
+    "loss": "independent",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "tangent_regression": {
+    "kind": "tangent",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "tangent_free": {
+    "kind": "tangent",
+    "loss": "independent",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "tangent_mean_free": {
+    "kind": "tangent",
+    "loss": "independent",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "tangent_match_free": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "tangent_joint_free": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "tangent_independent_free": {
+    "kind": "tangent",
+    "loss": "independent",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "tangent_regression_free": {
+    "kind": "tangent",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "finite": {
+    "kind": "finite",
+    "loss": "joint",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": false
+  },
+  "finite_mean": {
+    "kind": "finite",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 2,
+    "free": false
+  },
+  "finite_match": {
+    "kind": "finite",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "finite_joint": {
+    "kind": "finite",
+    "loss": "joint",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": false
+  },
+  "finite_independent": {
+    "kind": "finite",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": false
+  },
+  "finite_regression": {
+    "kind": "finite",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "finite_free": {
+    "kind": "finite",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "finite_mean_free": {
+    "kind": "finite",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "finite_match_free": {
+    "kind": "finite",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "finite_joint_free": {
+    "kind": "finite",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "finite_independent_free": {
+    "kind": "finite",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "finite_regression_free": {
+    "kind": "finite",
+    "loss": "regression",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "shuffled": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "shuffled_mean": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": false
+  },
+  "shuffled_match": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "shuffled_joint": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "shuffled_independent": {
+    "kind": "shuffled",
+    "loss": "independent",
+    "rounds": 192,
+    "extra": "direct",
+    "fraction": 0.5,
+    "weight": 1,
+    "free": false
+  },
+  "shuffled_regression": {
+    "kind": "shuffled",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "projection",
+    "fraction": 0.75,
+    "weight": 1,
+    "free": false
+  },
+  "shuffled_free": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "shuffled_mean_free": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "shuffled_match_free": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  },
+  "shuffled_joint_free": {
+    "kind": "shuffled",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "shuffled_independent_free": {
+    "kind": "shuffled",
+    "loss": "independent",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "shuffled_regression_free": {
+    "kind": "shuffled",
+    "loss": "regression",
+    "rounds": 96,
+    "extra": "direct",
+    "fraction": 0.75,
+    "weight": 0,
+    "free": true
+  },
+  "selected_free": {
+    "kind": "tangent",
+    "loss": "joint",
+    "rounds": 384,
+    "extra": "projection",
+    "fraction": 0.5,
+    "weight": 0,
+    "free": true
+  }
+}
