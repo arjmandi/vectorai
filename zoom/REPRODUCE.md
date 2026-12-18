@@ -10940,6 +10940,420 @@ python -um experiments.yarrow verify
 python -um experiments.yarrow replay
 ```
 
+## PO. Where do misses arise on the actual protected book views?
+
+[Definitions](YARROW-VIEWS.md) and [loss decomposition](evidence/YARROW-VIEWS.md). Use the private books and sealed MARIGOLD proposals to regenerate the counts. To check the statistics alone run the two replay commands on the public counts. Both check every original MARIGOLD book total.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_yarrow*.py
+python -um experiments.yarrow_views val export
+refresh_vectorai_receipt YARROW-VAL-VIEWS
+python -um experiments.yarrow_views val verify
+python -um experiments.yarrow_views val replay
+python -um experiments.yarrow_views test export
+refresh_vectorai_receipt YARROW-TEST-VIEWS
+python -um experiments.yarrow_views test verify
+python -um experiments.yarrow_views test replay
+```
+
+## PP. Can every retrieved word contribute to the estimate?
+
+[Inputs and supervision](evidence/MIMOSA-INPUTS.md). Use the same frozen GutenQA rankings, raw books, tokenizer and MiniLM weights. Only the fitting books supply labels. All derived source tokens, targets and weights remain private. Export to an empty MIMOSA cache, or use the verification commands on an existing one.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_inputs export
+refresh_vectorai_receipt MIMOSA-INPUTS
+python -um experiments.mimosa_inputs verify
+python -um experiments.mimosa_inputs replay
+python -um experiments.mimosa_teach export
+refresh_vectorai_receipt MIMOSA-TEACHING
+python -um experiments.mimosa_teach verify
+python -um experiments.mimosa_reader probe export
+refresh_vectorai_receipt MIMOSA-PROBE-READER
+python -um experiments.mimosa_reader probe verify
+```
+
+## PQ. Does training on the changed words help on development?
+
+[Losses and selection](LOBELIA-FIT.md), [development results](evidence/LOBELIA-FIT.md). Use the pinned English model and the training and development examples in the original LOBELIA preparation. Timings are device dependent. Verify each first and selected checkpoint before any final inference.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_lobelia*.py
+python -um experiments.lobelia_train fit ordinary
+refresh_vectorai_receipt LOBELIA-ORDINARY-FIT
+python -um experiments.lobelia_train verify ordinary
+python -um experiments.lobelia_train fit grouped
+refresh_vectorai_receipt LOBELIA-GROUPED-FIT
+python -um experiments.lobelia_train verify grouped
+python -um experiments.lobelia_train fit exchange
+refresh_vectorai_receipt LOBELIA-EXCHANGE-FIT
+python -um experiments.lobelia_train verify exchange
+python -um experiments.lobelia_train fit localized
+refresh_vectorai_receipt LOBELIA-LOCALIZED-FIT
+python -um experiments.lobelia_train verify localized
+python -um experiments.lobelia_train fit moved
+refresh_vectorai_receipt LOBELIA-MOVED-FIT
+python -um experiments.lobelia_train verify moved
+```
+
+## PR. Learning which source decisions remain after word search
+
+[Design](TAMARIND-RESIDUAL.md) and [outcome](evidence/TAMARIND-RESIDUAL.md). Reuse the four fitting groups, the two article panels and all earlier TAMARIND ranks. The two replay commands use only the public article tables and summaries. The full refit and rank commands require the local input and model records. Use the same single-threaded linear algebra and check the ranking order before grading.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_tamarind*.py
+python -um experiments.tamarind_compete export
+refresh_vectorai_receipt TAMARIND-COMPETE
+python -um experiments.tamarind_compete verify
+python -um experiments.tamarind_routes tune export
+refresh_vectorai_receipt TAMARIND-TUNE-ROUTES
+python -um experiments.tamarind_routes tune verify
+python -um experiments.tamarind_competition tune export
+refresh_vectorai_receipt TAMARIND-TUNE-COMPETITION
+python -um experiments.tamarind_competition tune verify
+python -um experiments.tamarind_competition tune replay
+python -um experiments.tamarind_routes check export
+refresh_vectorai_receipt TAMARIND-CHECK-ROUTES
+python -um experiments.tamarind_routes check verify
+python -um experiments.tamarind_competition check export
+refresh_vectorai_receipt TAMARIND-CHECK-COMPETITION
+python -um experiments.tamarind_competition check verify
+python -um experiments.tamarind_competition check replay
+```
+
+## PS. Exact interval scoring and the book-exclusion fits
+
+[Measurements](evidence/MIMOSA-INPUTS.md) and [proof](THEORY.md#1026-which-interior-evidence-can-an-endpoint-model-reproduce). Continue from PP. The native scorer requires a C++17 compiler and pybind11. The two separation certificates use only exact integer and rational operations.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_reader moments export
+refresh_vectorai_receipt MIMOSA-MOMENTS-READER
+python -um experiments.mimosa_reader moments verify
+python -um experiments.mimosa_reader compress export
+refresh_vectorai_receipt MIMOSA-COMPRESS-READER
+python -um experiments.mimosa_reader compress verify
+```
+
+## PT. Train and replicate all interval readers
+
+[Fitting design](MIMOSA-FIT.md), [training measurements](evidence/MIMOSA-FIT.md) and [display criterion](MIMOSA-VIEWS.md). Continue from PS. Reopen all 24 projections, using only training labels. Preserve both sets of scaling parameters and all three snapshots per model. The same initialization and order are used in each process.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_reader train export
+refresh_vectorai_receipt MIMOSA-TRAIN-READER
+python -um experiments.mimosa_reader train verify
+python -um experiments.mimosa_fit raw export
+refresh_vectorai_receipt MIMOSA-FIT-RAW
+python -um experiments.mimosa_fit raw verify
+python -um experiments.mimosa_fit aligned export
+refresh_vectorai_receipt MIMOSA-FIT-ALIGNED
+python -um experiments.mimosa_fit aligned verify
+```
+
+## PU. Choose the interval models on 16 books
+
+[MIMOSA development](evidence/MIMOSA-CHOICE.md). Use the same frozen word reader and inputs as in PT. Regenerate all 54 response sets before opening the original labels. Freeze one choice per model.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_reader val export
+refresh_vectorai_receipt MIMOSA-VAL-READER
+python -um experiments.mimosa_reader val verify
+python -um experiments.mimosa_forecast val export
+refresh_vectorai_receipt MIMOSA-VAL-FORECAST
+python -um experiments.mimosa_forecast val verify
+python -um experiments.mimosa_choice val export
+refresh_vectorai_receipt MIMOSA-VAL-CHOICE
+python -um experiments.mimosa_choice val verify
+python -um experiments.mimosa_choice val replay
+```
+
+## PV. Test five ways of learning from scope edits
+
+[LOBELIA results](evidence/LOBELIA.md) require the earlier trained adapters, BEGONIA, CALENDULA and both HIBISCUS records. Read each request independently. Recheck every input with different batch slots. Replay from aggregate data alone with the last command.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_lobelia*.py
+python -um experiments.lobelia_read ordinary export
+refresh_vectorai_receipt LOBELIA-ORDINARY-READ
+python -um experiments.lobelia_read grouped export
+refresh_vectorai_receipt LOBELIA-GROUPED-READ
+python -um experiments.lobelia_read exchange export
+refresh_vectorai_receipt LOBELIA-EXCHANGE-READ
+python -um experiments.lobelia_read localized export
+refresh_vectorai_receipt LOBELIA-LOCALIZED-READ
+python -um experiments.lobelia_read moved export
+refresh_vectorai_receipt LOBELIA-MOVED-READ
+python -um experiments.lobelia_grade export
+refresh_vectorai_receipt LOBELIA-GRADED
+python -um experiments.lobelia_grade verify
+python -um experiments.lobelia_grade replay
+```
+
+## PW. Choose the short and long displays before comparing books
+
+[MIMOSA views](evidence/MIMOSA-VIEWS.md). Use PU as input. Preserve the probabilities of discarded and unrepresentable intervals in the accounting.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_views val export
+refresh_vectorai_receipt MIMOSA-VAL-VIEWS
+python -um experiments.mimosa_views val verify
+python -um experiments.mimosa_grade val export
+refresh_vectorai_receipt MIMOSA-VAL-GRADED
+python -um experiments.mimosa_grade val verify
+python -um experiments.mimosa_grade val replay
+python -um experiments.mimosa_report val export
+refresh_vectorai_receipt MIMOSA-VAL-REPORT
+python -um experiments.mimosa_report val replay
+```
+
+## PX. Restore a message from a skipped passage word
+
+[HORNBEAM numerical checks](evidence/HORNBEAM-PILOT.md) use the fitted PINE reader, previous POPLAR decisions and article labels only at the eventual grading step. Run these checks on MLX before the larger captures.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_hornbeam*.py
+python -um experiments.hornbeam_probe export
+refresh_vectorai_receipt HORNBEAM-PROBE
+python -um experiments.hornbeam_probe verify
+python -um experiments.hornbeam_read pilot export
+refresh_vectorai_receipt HORNBEAM-PILOT
+python -um experiments.hornbeam_read pilot verify
+```
+
+## PY. Check which reading histories a direct model can reconstruct
+
+[PALMETTO measurements](evidence/PALMETTO-INPUTS.md) require the canonical observations and the five completed English readers. Compare all seven feature sets before calibration.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_palmetto*.py
+python -um experiments.palmetto_inputs export
+refresh_vectorai_receipt PALMETTO-INPUTS
+python -um experiments.palmetto_inputs verify
+```
+
+## PZ. Check the candidate ceiling on sixty comparison books
+
+Use the same [locked settings](MIMOSA-CHOICE.md) chosen on development books. Repeat the projected token features, evaluate every interval, then open the marks for [list and confidence comparisons](evidence/MIMOSA-FORECAST.md). The last command requires only the public score arrays.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_reader test export
+refresh_vectorai_receipt MIMOSA-TEST-READER
+python -um experiments.mimosa_reader test verify
+python -um experiments.mimosa_forecast test export
+refresh_vectorai_receipt MIMOSA-TEST-FORECAST
+python -um experiments.mimosa_forecast test verify
+python -um experiments.mimosa_choice test export
+refresh_vectorai_receipt MIMOSA-TEST-CHOICE
+python -um experiments.mimosa_choice test verify
+python -um experiments.mimosa_choice test replay
+```
+
+## QA. Do changes in the order of evidence improve negation?
+
+Run after PY and PV. Use the existing eleven observations per view. Refit the 218 controls and interventions on passage folds, seal the selection, then refit and grade. [Results and costs](evidence/PALMETTO.md) include all alternatives and all 7,240 items.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_palmetto*.py
+python -um experiments.palmetto_fit dev export
+refresh_vectorai_receipt PALMETTO-DEV-VOTES
+python -um experiments.palmetto_fit dev verify
+python -um experiments.palmetto_fit choose export
+refresh_vectorai_receipt PALMETTO-CHOSEN
+python -um experiments.palmetto_fit choose verify
+python -um experiments.palmetto_fit test export
+refresh_vectorai_receipt PALMETTO-TEST-VOTES
+python -um experiments.palmetto_fit test verify
+python -um experiments.palmetto_grade export
+refresh_vectorai_receipt PALMETTO-GRADED
+python -um experiments.palmetto_grade verify
+python -um experiments.palmetto_grade replay
+```
+
+## QB. Evaluate one interpolated message at five possible depths
+
+Run after PX with the same adapted weights. Each sweep has 70 choices. Rerun both panels, choose on the first, then compare on the second. [Results with preparation](evidence/HORNBEAM.md) keep both arithmetic conventions. The grading replays require no GPU.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_hornbeam*.py
+python -um experiments.hornbeam_read tune export
+refresh_vectorai_receipt HORNBEAM-TUNE
+python -um experiments.hornbeam_read tune verify
+python -um experiments.hornbeam_read check export
+refresh_vectorai_receipt HORNBEAM-CHECK
+python -um experiments.hornbeam_read check verify
+python -um experiments.hornbeam_grade tune export
+refresh_vectorai_receipt HORNBEAM-TUNE-SCORES
+python -um experiments.hornbeam_grade tune verify
+python -um experiments.hornbeam_grade tune replay
+python -um experiments.hornbeam_grade check export
+refresh_vectorai_receipt HORNBEAM-CHECK-SCORES
+python -um experiments.hornbeam_grade check verify
+python -um experiments.hornbeam_grade check replay
+python -um experiments.hornbeam_pair export
+refresh_vectorai_receipt HORNBEAM-REPORT
+python -um experiments.hornbeam_pair verify
+```
+
+## QC. Enumerate only the sentences in the present display
+
+Run after PV. Build the [input census](evidence/LANTANA-INPUTS.md) and regenerate the price of each menu from the exact per-request lengths. The model weights are required for checking the tokenizer inventory. No reader inference occurs here.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lantana*.py
+python -um experiments.lantana_inputs export
+refresh_vectorai_receipt LANTANA-INPUTS
+python -um experiments.lantana_inputs verify
+python -um experiments.lantana_cost export
+refresh_vectorai_receipt LANTANA-COST
+python -um experiments.lantana_cost verify
+```
+
+## QD. Enumerate compatible quotation outcomes on development books
+
+Build the native index on first use and regenerate the [display census](evidence/ACACIA-INPUTS.md). The first two development books were used to inspect shapes. No marked targets are loaded.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_acacia.py
+python -um experiments.acacia_inputs val export
+refresh_vectorai_receipt ACACIA-VAL-INPUTS
+python -um experiments.acacia_inputs val verify
+```
+
+## QE. Rebuild all 31 services twice on the pilot requests
+
+[Rehearsal](evidence/MACADAMIA-REHEARSAL.md). Run with the assets and code from the earlier fixture audit. Rebuilds may write private receipts. The audit verifies the two orders separately. The timing here is deliberately excluded from speed claims.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_macadamia*.py
+python -um experiments.macadamia_time pilot
+refresh_vectorai_receipt MACADAMIA-TIME-PILOT
+python -um experiments.macadamia_time_audit pilot export
+refresh_vectorai_receipt MACADAMIA-TIME-PILOT-AUDIT
+python -um experiments.macadamia_time_audit pilot verify
+```
+
+## QF. How reliably can we predict the probability of a visible quotation?
+
+[Held-book forecast](evidence/ACACIA-FORECAST.md) after QD. Generate the 181 inputs with no access to the target. During fitting, verify both physical containment and membership in the precomputed family of possible outcomes for each of the 480 development questions. Reproduce the probabilities and the choice among all twelve forecasts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_acacia*.py
+python -um experiments.acacia_features export
+refresh_vectorai_receipt ACACIA-VAL-FEATURES
+python -um experiments.acacia_features verify
+python -um experiments.acacia_fit val export
+refresh_vectorai_receipt ACACIA-VAL-FIT
+python -um experiments.acacia_fit val verify
+```
+
+## QG. How much does a guaranteed probability improvement help the final quotation?
+
+[Development decisions and bounds](evidence/ACACIA-DECISION.md) after QF. Freeze all placements and their alternatives before opening the outcomes. Check exact source addresses, lower certificates and feasible oracle coverage. The final two commands replay 10,000 paired book draws using the numeric grades.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_acacia*.py
+python -um experiments.acacia_decision val export
+refresh_vectorai_receipt ACACIA-VAL-PLACED
+python -um experiments.acacia_decision val verify
+python -um experiments.acacia_grade val export
+refresh_vectorai_receipt ACACIA-VAL-GRADED
+python -um experiments.acacia_grade val verify
+python -um experiments.acacia_report val export
+refresh_vectorai_receipt ACACIA-VAL-REPORT
+python -um experiments.acacia_report val verify
+```
+
+## QH. How far does increasing resolution help the whole-sentence reader?
+
+[60-book display counts](evidence/MIMOSA-BOOKS.md) after PZ. Construct, verify and grade the frozen views for 480 policies. Keep every empty answer, guard failure and previously lost position. The full paired comparison waits for the remaining direct competitors.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_views test export
+refresh_vectorai_receipt MIMOSA-TEST-VIEWS
+python -um experiments.mimosa_views test verify
+python -um experiments.mimosa_grade test export
+refresh_vectorai_receipt MIMOSA-TEST-GRADED
+python -um experiments.mimosa_grade test verify
+python -um experiments.mimosa_grade test replay
+```
+
+## QI. Can a new path preserve every previously possible literal hit?
+
+[Proof and development result](evidence/DOGWOOD.md) after QG. Rebuild the choices without marks, repeat them, then verify every opportunity set and outcome before replaying the comparisons. The final table uses all 480 questions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_dogwood*.py
+python -um experiments.dogwood val placed export
+refresh_vectorai_receipt DOGWOOD-VAL-PLACED
+python -um experiments.dogwood val placed verify
+python -um experiments.dogwood val graded export
+refresh_vectorai_receipt DOGWOOD-VAL-GRADED
+python -um experiments.dogwood val graded verify
+python -um experiments.dogwood_report val export
+refresh_vectorai_receipt DOGWOOD-VAL-REPORT
+python -um experiments.dogwood_report val verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

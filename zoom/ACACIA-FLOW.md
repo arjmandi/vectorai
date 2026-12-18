@@ -1,0 +1,17 @@
+# Can we stop an update with a guarantee on the actual numbers?
+
+[Outcomes](ACACIA-INPUTS.md) · [Certificate](THEORY.md#1034-a-certificate-at-any-numerical-stopping-point) · [Best possible guaranteed gain](THEORY.md#1036-what-is-the-largest-gain-we-can-promise-before-seeing-an-answer)
+
+**Numerical plan before any fitted display scores.** Each coordinate represents one distinct set of visible word positions, regardless of how many original policies used it. No labels or original address annotations enter this calculation. Round probabilities to the nearest multiple of $1/2^{23}$. Apply the same rule to every direct comparator. The primary metric of coherence is the sum of squared probability errors divided by the number of distinct displays within a question. Give requests equal weight and keep the original book clusters.
+
+## How is the field evaluated?
+
+Start from the all-miss outcome and use the standard squared-loss gradient. On each step find the admissible outcome most aligned with the residual and the least aligned currently active outcome. Compare moving toward the former to transferring weight from the latter. Use exact line minimization on each allowed segment and choose the larger decrease, preferring the toward motion at equality. Stop at numerical stationarity or after 1,024 updates. Inspect the prefixes at 1, 4, 16, 64, 256 and 1,024 steps even when several return the same answer. Record how many updates actually ran. [Conditional gradient methods](https://arxiv.org/abs/1511.05932) are established optimization tools. This is a discretely chosen sequence of straight motions in probability space.
+
+At each prefix round the nonnegative mixture weights to integer counts summing to $2^{23}$. Give the residual units to the largest fractional parts with ties by original order. Check that the resulting estimate is an actual mixture. Consider this forecast and the analytic partial step of Section 1034, rounded to the same grid. Use the higher guaranteed improvement, keeping earlier answers on a tie. Preserve the best lower and upper bounds among all prefixes, including the original forecast with lower bound zero. Every accepted change must strictly improve the guarantee. Compute both bounds again with integer operations. Report the exact maximum uncertainty remaining and the fraction of cases where the gap certifies the winning coordinate at each word limit.
+
+## Controls and checks
+
+Compare to the unchanged forecasts, using just the first step, taking the full mixture without the safety test, and enforcing the pairwise implications between outcomes. For these implications include equality when two views have identical outcome columns. Enforce known all-zero coordinates, then make eight passes through all pairs $i\ne j$ with $h_i\le h_j$ in every outcome. At a violation give both the mean, rounding down for $i$ and up for $j$. Prefer deterministic coordinate order. Report the worst-case certificate of this direct control too.
+
+Check the native procedure against independently evaluated objective values, feasible weights, brute force minima over possible outcomes, an independent numerical projection on tiny problems, and multiple iteration limits. Repeating earlier display results under integer weights and obtaining a positive lower bound for each changed question are implementation checks. A guarantee on the probabilities cannot be substituted for an advantage in the selected quotations.

@@ -1,0 +1,19 @@
+# Can an interaction field improve a prediction from the same words?
+
+[Input census](evidence/LANTANA-INPUTS.md) · [Interventions](LANTANA-FIELD.md) · [Earlier selection](PALMETTO-FIT.md)
+
+**Exploratory analysis locked before the new readings.** Use the same display and the same grouped English model as the reference reader. Use softmax probabilities and centered logits as in the feature plan. Only consider the current view's subsets, plus the ordinary history of earlier complete views. Make two versions of every new estimator. One uses the grouped reader alone. The main one has the eleven streams of [the preceding study](evidence/PALMETTO.md). Retain the current, first, previous and question-only scores, using the earlier convention for a shorter path. Represent ordinary scores by the two differences from unknown, with word counts. Use the raw history without saturation. A change to a later view must not affect any earlier decision.
+
+## Matched inputs
+
+Compare a plain history, history with geometry, then history and geometry with each of the singleton, endpoint difference, unordered, by-level, conditional mean, padded size, and raw leading and trailing blocks. Also use a direct combination of all seven of those blocks. There are ten direct families. The three intervention families add the signed integral alone, integral and energy, or their reconstruction from the short menu. The primary is the exact integral with the two energy statistics, with all eleven streams. The short-menu substitute uses the fitted training center, scales and coefficients of that exact model, with the short-menu values replacing its last block at prediction. Keep another version trained directly on the short menu.
+
+Use the same 15 estimators for every family. The fourth arm in addition to the three interventions is the substitution above, so total settings are $2\times14\times15=420$. Keep the earlier direct and field programs in the comparison. There are no new settings chosen using the comparison outcomes.
+
+## Learning and selection
+
+Within each of five passage folds on 1,110 development requests preserve whole groups. Use each of the three nonblank widths as one training example, even when two displays coincide. Compute training means and standard deviations for each feature. Set the divisor to one below or at $10^{-9}$. Add an unpenalized intercept. The four ridge penalties, in order, are 0.1, 1, 10 and 100. For penalties 0.1, 1 and 10 use ordinary, grouped and random-group multinomial fits in that order. Keep the existing objective, optimization limits and training-only randomization from [the prior regression comparison](PALMETTO-FIT.md). Also try the deterministic 32 and 96 round boosted controls. Always score each query individually. Require identical decisions on a repeated view and identical predictions for exact and substituted features up to three sentences.
+
+Within each history select one direct program across the ten direct families and one per family. Also select a direct method across histories. Maximize the weakest margin in number of complete groups over the best of all 300 new direct choices per width, then the total groups, then correct answers, then prefer earlier enumeration. Order histories as single then eleven, families in the above order, then estimators. Keep substituted models coupled to the exact choice when testing resolution. Each primary model is fixed at all three widths. Refit on all 1,110 development requests and save decisions before evaluating any of the 7,240 items.
+
+Do not infer a timing advantage from these offline fits. Report failures of optimization without replacing them, and preserve the original answers when logging a diagnostic or running a cheaper comparison. The controlled statistical comparison is fixed separately before training.

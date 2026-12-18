@@ -413,6 +413,86 @@ Preserve the wide rule. [The conservative change](evidence/NUTMEG-ZOOM.md) helps
 
 [Increasing recall beyond twenty passages](evidence/YARROW.md) can supply at most two points of additional exact evidence on the original release. Test first-hit ordering and the cost of fitting the words into protected views. Preserve the raw benchmark when using formatting diagnostics.
 
+## Can changing the nesting algorithm solve the book task?
+
+The [new decomposition](evidence/YARROW-VIEWS.md) isolates 306, 248 and 159 affordable hits unavailable to any selector restricted to the same menu. Even a perfect selector on the current proposals cannot retrieve them. Broaden the source evidence before tuning placement further. Forcing all sentences to remain intact changes the feasibility problem again.
+
+## Why read the entire proposed passage?
+
+The [new inputs](evidence/MIMOSA-INPUTS.md) remove the old restriction on where the reader can look inside the first five passages. The tradeoff is 11,688,316 active tokens on 3,000 requests before charging the existing rankers. Treat it as a quality test and reserve speed claims for a fully measured service.
+
+## What does a higher score after editing tell us?
+
+[The five development fits](evidence/LOBELIA-FIT.md) separate an ordinary reader, a group loss, a change in answer preference, and two localized interventions. The intervention did best on long views but fell behind direction training at 48. Keep the primary and the moved-location control unchanged.
+
+## Leave the stronger retriever in the comparison
+
+[Training against word search](evidence/TAMARIND-RESIDUAL.md) reached 9,009 correct paragraphs out of 9,498. Even the best observed correction after seeing the comparison answers found only 9,013, against 9,213 for the old prior. Isolate the information missing from one vector per passage before pursuing another change to this loss.
+
+## Keep independent selection at each word limit
+
+[The containment argument](THEORY.md#1027-when-should-nesting-improve-a-quotation) shows that the unrestricted independent optimum would already maximize expected utility for a correct common distribution at each width. Credit any gains specifically to observed improvements in the evidence supplied or in how it is used. Keep [both independent and nested readers](MIMOSA-VIEWS.md) in the comparison.
+
+## Does correcting confidence alone change the best display?
+
+[Scaling the probability of every nonempty span by the same positive factor](THEORY.md#1028-which-probability-changes-can-affect-a-quotation) preserves the exact maximizing display with zero reward for declining. [On development](evidence/MIMOSA-CHOICE.md), counting only the decision against the empty target would give a misleading impression of localization. Keep the full distribution and the registered display tests.
+
+## Which new controls now lead on negation?
+
+[Five objective functions for the same English reader](evidence/LOBELIA.md) produced new direct marks of 644, 729 and 732 complete groups at the three allowances. The primary localized objective missed all three and the 700-passage paired limits exclude zero. Add all five to the comparison. A supplied passage and different training from other systems preclude claims about book retrieval or general leadership.
+
+## What limits the full interval experiment?
+
+[The choice on 16 books](evidence/MIMOSA-VIEWS.md) shows that the solver reliably maximizes a quantity that overestimates literal coverage. Full integration tied a cheaper truncation in count, with both below the development envelope. Keep the primary decision fixed and test the distribution on the same 60 evaluation books.
+
+## When can an omitted message be reconstructed?
+
+[The estimate](THEORY.md#1029-how-much-can-interpolation-repair-in-one-round-of-attention) depends on distance, curvature and errors in the live rows. Free ends require a slope bound. Retain the fully paid prefix diagnostic and the masked numerical control in the [larger comparison](HORNBEAM-GRADE.md).
+
+## Which comparison should an ordered response model face?
+
+[The three-step identity](THEORY.md#1030-can-a-direct-reader-reproduce-the-order-of-three-observations) requires a direct model with unrestricted history products and one with the full interaction matrix. Both are included in [the calibration design](PALMETTO-FIT.md).
+
+## Does the book reader need hundreds more candidates?
+
+[The first 1,024](evidence/MIMOSA-FORECAST.md) already include 1,409 of the 1,423 targets reachable under current retrieval and marking. Concentrate on choosing among plausible spans and bringing more evidence into view. Preserve all 1,800 cases.
+
+## Does signed area explain why a new ensemble beats the older readers?
+
+[No](evidence/PALMETTO.md). Equally informed direct methods do at least as well and the per-width envelope leads at all three scales. Correct answers still become incorrect during expansion. Test genuine new observations at fixed evidence.
+
+## Is the smaller reader limited by one missing message?
+
+[Even exact skipped states](evidence/HORNBEAM.md) at the primary layer did not restore the answer quality of the existing sparse reader. Study what was removed across layers, including eligibility for the final answer. Preserve preparation costs.
+
+## Does cheaper enumeration imply cheaper service?
+
+[No](evidence/LANTANA-INPUTS.md). Even the short menu has a substantial cost. Separate new information about interactions from algebra on the same scores and keep the ordinary path as a comparator.
+
+## Does a better forecast guarantee a better screen?
+
+[No](evidence/ACACIA-INPUTS.md). A worst-case improvement in squared error over the menu can leave its ranking unchanged. Evaluate the final word addresses and semantic criteria separately.
+
+## What does the two-order test settle?
+
+[The rehearsal](evidence/MACADAMIA-REHEARSAL.md) verifies implementation and reproducibility on the pilot requests. GPU contention makes its times unsuitable for comparing service costs.
+
+## Which estimate should be corrected?
+
+[Keep the registered winner](evidence/ACACIA-FORECAST.md) for the placement test. Its lead over a single regression on development books is too small to justify a new complexity claim.
+
+## What does the projection prove?
+
+[All 480 development questions](evidence/ACACIA-DECISION.md) received a positive worst-case improvement in squared forecast error. The joint choice still lost six complete quotes at 48 words. Require an independent check of the selection objective.
+
+## Is the bottleneck numerical resolution?
+
+[Resolving 1,024 candidate spans](evidence/MIMOSA-BOOKS.md) recovered all but one count of the full model across the three budgets. Extra resolution has little effect after this point. Its service cost is unmeasured.
+
+## How strict can protection be?
+
+[Protecting every quotation](evidence/DOGWOOD.md) of one starting reader leaves only three additional hits across 1,440 development views. An independent starting reader could be protected with nested choices on just 116 of 480 questions.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

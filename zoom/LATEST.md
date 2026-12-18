@@ -72,6 +72,42 @@
 
 **Where did the 526 missing quotations go?** [Rechecking 3,000 book questions](evidence/YARROW.md) found 470 with the same contiguous alphanumeric tokens in the original passage, including 172 where only whitespace normalization was needed. At twenty passages the complete reader retrieved 2,414 literal hits. The ceiling is 2,474. The reader's clearest advantage is placing evidence first, +2.50 points [1.40, 2.90] over the best of 19 other rankings.
 
+**Where do short views fail?** [Rechecking every prior placement in the answer-word study](evidence/YARROW-VIEWS.md) found 306, 248 and 159 eligible phrases missing from every proposal at the three widths. Another 159, 160 and 87 were available but missed by the selected reader. Nesting itself removed zero possible hits with the original cue protection. Requiring every sentence to stay whole produced a separate loss.
+
+**Can training cover missing regions?** [Re-encoding every word of the first five retrieved passages](evidence/MIMOSA-INPUTS.md) preserved all positions across 27,845 windows. Of 720 fitting questions, 554 supply literal examples and another 124 supply token-aligned training signals. No known passage was added.
+
+**Where should learning respond to a negation?** [Five reader fits](evidence/LOBELIA-FIT.md) gave the direction loss 370 complete group views out of 984 on development. The proposed location loss gave 363 and its displaced control gave 364. All first and selected checkpoint logits were reproduced.
+
+**Can the answer reader now take over search?** [Competitive training](evidence/TAMARIND-RESIDUAL.md) found 9,009 sources in eight tries on 9,498 questions. Word search found 8,860, the matched direct fit 9,042 and the earlier retriever 9,213. Keep the stronger comparator.
+
+**What does higher resolution buy mathematically?** [Every word in five passages](evidence/MIMOSA-INPUTS.md) gives 558,253,247 potential quotations across 1,800 evaluation questions, before protection or display. [An eight-word construction](THEORY.md#1026-which-interior-evidence-can-an-endpoint-model-reproduce) proves that a centered first moment can express scores that six other interval rules cannot. The same integral can be evaluated by direct prefix sums. Whether the distinction improves the reader is still an empirical question.
+
+**Have the new models actually been fitted?** [All 16 interval models](evidence/MIMOSA-FIT.md) trained on 720 questions and reproduced all 48 saved parameter sets. The endpoint model with a length adjustment had the lowest final training loss in both groups. [A limit on the interpretation](THEORY.md#1027-when-should-nesting-improve-a-quotation) explains why nesting on its own cannot improve on an exact independent optimum at each width.
+
+**Where did the extra exact answers come from?** [With 480 development questions](evidence/MIMOSA-CHOICE.md) the two transport readers each found 107 exact first choices when forced to pick. The extended reader declined fewer questions, but its log loss rose from 3.053 to 3.492. [Changing only the chance of no match](THEORY.md#1028-which-probability-changes-can-affect-a-quotation) cannot by itself improve the exact optimum of a single question's coverage.
+
+**What changed on negation?** [The grouped English reader](evidence/LOBELIA.md) got 644, 722 and 732 groups entirely correct out of 2,057. The gains over the 2,259 earlier settings were +3.89, +5.20 and +5.74 percentage points. All three adjusted lower limits were positive. This was a direct control. A second direct reader reached 729 at 112 words. The proposed localization lost at all three widths and the grouped reader retained just 486 complete groups across all three screens.
+
+**Where did extra resolution stop helping?** [On 480 development questions](evidence/MIMOSA-VIEWS.md), the primary sentence reader gained 3, 8 and 11 exact phrases by increasing the initial candidate count from 16 to 1,024. Integrating all 157 million intervals across those questions tied 1,024 at every width. The direct controls still led.
+
+**Can a skipped word contribute once?** [A numerical pilot](evidence/HORNBEAM-PILOT.md) restored messages in one attention operation. The calculation agreed with an explicit reference within 0.000005 in single precision. In half precision even the hidden-message control changed confidence on 154 of 320 passage decisions, with no changed endpoints in that pilot.
+
+**Can a direct reader reconstruct the signed areas?** [With the question and three views](evidence/PALMETTO-INPUTS.md) every one of the 253 interactions is a quadratic of a short history. That identity held across both panels to within $4\times10^{-15}$. We include a full history-product control.
+
+**Where is the missing quotation?** Of 1,800 [book questions](evidence/MIMOSA-FORECAST.md), the model ranked 1,409 correct spans in its first 1,024, just 433 in first place if forced to answer. Only 14 of the 391 misses could be recovered by reordering the same candidates.
+
+**Can the model track who changes first?** [Combining eleven streams](evidence/PALMETTO.md) raised group success on negation to 682, 801 and 806 of 2,057 at the three widths. The older maxima were 644, 729 and 732. Direct methods with the same observations reached 709, 823 and 835. Just 582 groups stayed wholly correct at every nonblank level for the proposed model.
+
+**What if we restore a skipped word's message?** On [1,024 supplied pairs](evidence/HORNBEAM.md) the proposed correction scored 86.31 F1, the exact repair at that layer 86.62, and the same reader with no extra message 86.91. With preparation the primary cost 69.32% of full active computation and 79.65% with padding. These are operation counts.
+
+**Can the comparison be repeated?** [Both orders of 31 services](evidence/MACADAMIA-REHEARSAL.md) returned the same sources, addresses, text and work counts on the 17-request pilot. The auditor checked all 1,054 delivered replies. The shared-device times are excluded from speed claims.
+
+**Can a better probability model select worse text?** [Every one of 480 development questions](evidence/ACACIA-DECISION.md) had lower average squared error after enforcing which displays can contain the same phrase. The joint decoder went from 198, 296 and 330 complete quotes to 192, 298 and 333. It kept earlier words but fell short of the best direct totals of 198, 300 and 336. The six-model [input forecast](evidence/ACACIA-FORECAST.md) had only a small advantage over ridge regression.
+
+**Where does more resolution help?** [On 60 books](evidence/MIMOSA-BOOKS.md), at 224 words, using 16, 1,024 and all candidate spans yielded 1,200, 1,270 and 1,271 complete quotes. The same three resolutions gave 693, 700 and 700 at 48 words. The primary nested choice dropped zero earlier positions. The 480 alternatives include higher counts at every width.
+
+**Can the change be made safe for literal hits?** [A source test without the answer key](evidence/DOGWOOD.md) earned 198, 297 and 332 on the same development books. All previous hits survived at all budgets. Even using the marks, the same safety rule permitted only 0, 1 and 2 extra hits over the original in this menu. The direct leaders still reached 198, 300 and 336.
+
 **Could the trained model pick complete lists?** [The revised reader](evidence/LUPINE.md) achieved 36.05 F1 against 41.74 for the earlier leader. On 198 requests requiring several answer components it chose zero complete lists. [Changing only the component count](evidence/CHICORY.md) could at most recover 49 with these scores. Giving the grader both outer endpoints too raises the limit to 109.
 
 **Is a longer single answer sufficient?** [Counting whole answer sets](evidence/MULBERRY.md) gives a ceiling of 2,809 answers that could be named and shown at 224 words with one component even with the key. The best direct screens showed 2,848. Six short components raise that ceiling to 2,935, leaving room for 86 errors to keep any lead.

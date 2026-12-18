@@ -16110,3 +16110,322 @@ D(i,j)=\min\{1+D(i-1,j),1+D(i,j-1),[x_i\ne y_j]+D(i-1,j-1)\}.
 $$
 
 A shortest edit path can skip any prefix of $y$ for free on the top boundary and finish at any column of the last row. All its other edges edit the contiguous portion between those endpoints. Conversely every such alignment has a path of this cost. The minimum over the last row is thus zero for a nonempty target exactly when a whole token sequence occurs. Independent literal token search checks this equivalence on every record. An exhaustive short-alphabet test and multiword bit-vector tests compare the accelerated computation with scalar dynamic programming. This comparison conveys no permission to edit an excerpt. [Measurements](evidence/YARROW.md).
+
+## 1023. When one nested path realizes every attainable success
+
+Fix a question. At width $j$ each node is a proposed set of original word positions. Connect consecutive levels by literal containment. Mark only nodes legal under the specified sentence rule. A forward scan marks legal nodes with a legal prefix. A backward scan through these survivors removes nodes with no surviving suffix. Each surviving node lies on a full path, since its prefix and suffix meet at that node. Conversely no full legal path loses a node. These two statements follow by induction on the number of layers scanned.
+
+Let $h(v)$ indicate complete containment of some required source interval on node $v$. This is an upward-closed property, because every position of the same original interval remains covered on any descendant. Distinct excerpts cannot be joined to fabricate intervening words. Suppose the first layer with a successful surviving node is $j$. Complete the prefix and suffix through such a node. No earlier layer can have a successful node on this or any other complete path, and every later node on this path is successful. This realizes the coordinatewise maximum across all viable paths on all three levels **at once**. If no node succeeds, every legal path gives zero. If no complete path exists, report that separate feasibility failure.
+
+For unrestricted single-interval targets, closing each touched marked sentence is the smallest admissible extension. Only the two edge sentences can require additional words. The resulting width, the availability of any legal node with the target, survival of such a node on a path, and the delivered result give nested sets. Consecutive count differences are disjoint losses. [A measured zero](evidence/YARROW-VIEWS.md) at the survival step shows that with the target known, nesting alone does not reduce this particular menu's potential coverage. It gives no access to the target, and no guarantee about a fixed predictor, answer F1, paraphrases or other sentence rules.
+
+## 1024. Reusing the reader without teaching it its own answers
+
+A word belongs to one core on each purchased passage. In [the input construction](src/mimosa.py) the first unused address starts the next core. The core ends at the farthest word boundary under the core capacity and advances by at least one usable word. Extending its visible context left or right never changes ownership. Induction gives a disjoint cover. The classifier, question, separators and context are charged on every call, regardless of ownership.
+
+An interval with endpoint $a$ generates the two-sided signal $u(x)=\exp(-|x-a|/L)$, with $L>0$. On increasing distance $d$ the equation $du/dd=-u/L$, $u(0)=1$, has this unique solution by an integrating factor. Its values on either side of $a$ are sampled on the original passage, without reinitializing at any internal attention boundary. For uncertain endpoints use the weighted average of these responses, equivalently convolution with the two-sided kernel. If the masses sum to one over the whole passage, the values lie between zero and one. The fitted regression need not inherit that bound.
+
+For each book let $X$ be the matrix of observed hidden states, $Y$ the training responses and $Z=[X,\mathbf 1]$. Form $A=Z^\top Z$ and $B=Z^\top Y$ separately per book. Addition of the two matrices over any subset exactly reproduces the normal equations of vertical concatenation in real arithmetic. Read the word count $n$ from the bottom right of $A$ and the means $\mu,\nu$ from the remaining intercept entries of $A,B$ divided by $n$. Remove the intercept by centering. With $C=X^\top X/n-\mu\mu^\top$ and $D=X^\top Y/n-\mu\nu^\top$, the ridge objective has the solution
+
+$$
+W=(C+\lambda I)^{-1}D,\qquad c=\nu-W^\top\mu,\qquad
+\lambda=0.01\,\mathrm{tr}(C)/p.
+$$
+
+Here $\mu,\nu$ are columns and $p$ is the hidden dimension. A positive empirical variance gives a strictly positive ridge and a unique slope. Removing one book means summing only the **other** books, without even using a floating-point subtraction of that book. Thus changing that book's targets cannot change the coefficients used to project its own frozen states. This does not make the total learning procedure independent of its training data. Later supervision of the final selector is still ordinary training. [Tests and observations](evidence/MIMOSA-INPUTS.md).
+
+
+## 1025. Learning only the search score left unresolved by a prior
+
+Fix a query vector $x_i$, all independently stored paragraph vectors $z_j$ in its collection, the standardized lexical scores $L_{ij}$ and a target distribution $T_i$. Define $r_{ij}=20x_i^\top Wz_j+bL_{ij}$ and $p_{ij}=\exp(r_{ij})/\sum_m\exp(r_{im})$. For a batch of $n$ queries and hidden size $p$, differentiate mean cross entropy plus $0.1\Vert W-I\Vert_F^2/(2p)$. Differentiation of the log partition gives the student probabilities. Therefore
+
+$$
+\nabla_W J=\frac{20}{n}\sum_i x_i\left(\sum_j(p_{ij}-T_{ij})z_j\right)^\top+
+\frac{0.1}{p}(W-I).
+$$
+
+For several collections, the sum over $j$ for each question uses just that collection. When a fixed score already concentrates the appropriate probability on the target, that question contributes little to the data gradient. This is the mechanism under test. A confident prior on the wrong address can have the opposite effect. In a direction $U$ the second derivative is
+
+$$
+\frac{400}{n}\sum_i \operatorname{Var}_{j\sim p_i}(x_i^\top U z_j)
++\frac{0.1}{p}\Vert U\Vert_F^2.
+$$
+
+It is strictly positive in every nonzero direction. With a fixed feature map and fixed targets this gives a unique regularized minimizer. The ideal gradient flow $\dot W=-\nabla J$ decreases the objective at rate $-\Vert\nabla J\Vert_F^2$. The [implemented optimizer](src/tamarind_residual.py) uses minibatches and adaptive moments. Neither monotone progress along these steps nor a guarantee on recall follows from convexity. A finite difference test checks the gradient.
+
+For serving, form $20W^\top x_i$ once. A dot product with each stored $z_j$ and addition of the lexical term gives the identical logit, and softmax does not change order. Per-query standardization of the dense contribution before adding the lexical term is a different ranking and has a separate receipt. The model still pays for computing the vectors, transformation, word search and subsequent reading. [Comparison](evidence/TAMARIND-RESIDUAL.md).
+
+## 1026. Which interior evidence can an endpoint model reproduce?
+
+**Setting.** Place word $j$ on the unit cell $[j,j+1)$. Fix a question, a passage and the four fields $s,e,u,v$ on its cells, with no candidate-specific encoder invocation. Within each passage solve
+
+$$
+(Y_0,Y_1,Y_2)'(t)=(u(t),v(t),2t v(t)),\qquad Y(0)=0.
+$$
+
+These bounded piecewise continuous inputs have a unique absolutely continuous integral. For $L=b-a$, write $\Delta Y=Y(b)-Y(a)$. The following contribution to a logit has an exact evaluation at every pair of integer endpoints.
+
+$$
+H(a,b)=\frac{\Delta Y_0+[\Delta Y_2-(a+b)\Delta Y_1]/L}{\sqrt{24L}}
+=\frac{1}{\sqrt{24L}}\sum_{j=a}^{b-1}
+\left(u_j+\frac{2j+1-a-b}{L}v_j\right).
+$$
+
+This follows by integrating $2t$ on one unit cell. A change to the coordinate origin cancels. The contribution from a constant $v$ also cancels. Sampling the integral more densely inside a constant cell cannot improve this value. This is an exact prefix computation. A direct computer program implementing the same formula has the same output.
+
+**Separation.** The additive control $\sum_{j=a}^{b-1}u_j/24$ is a difference of two prefixes and can be absorbed into the start and end scores if those scores are allowed to depend on the passage. The oriented term above permits scores that cannot be reproduced by **any one** of the six alternative joint formulas in [the plan](MIMOSA-SPANS.md), even allowing arbitrary per-word fields in those formulas. This is a representational result. It does not show strict containment of every family, the ability to learn these scores or a retrieval improvement.
+
+Use two eight-word passages for the same question. On one passage place $v_4=\sqrt{24}$ and set every other signal to zero. On the other set all fields to zero. A third, fourth or fifth passage can be identical under both constructions. Compare the 16 logits for $a=0,1,2,3$ and $b=5,6,7,8$ in that order. All candidates include word 4. Subtract the corresponding logits across the two passages. This cancels any shared, arbitrarily chosen length function and the query log normalizer. A possible passage offset is an allowed constant. The required vector is
+
+$$
+t_{ab}=(9-a-b)/(L\sqrt L).
+$$
+
+Write $Q$ for the eight columns of indicators of each start and each end. In the following expressions multiplication of an indicator by a function of $L$ is row by row.
+
+1. Endpoint and additive comparisons lie in the columns of $Q$. Conditioned endpoints are in the columns of $[Q,Q/(L^2+576)]$ since $\tanh(\log(L/24))=1-1152/(L^2+576)$.
+2. Averages and the two-part score lie in the columns of $[Q,Q/L,C/L]$, where $C$ indicates each possible $a+b$. The two half sums give a combination of endpoint prefixes and two prefixes at the rounded midpoint, both determined by $a+b$. We allow an arbitrary coefficient for each midpoint sum, which can only help this control.
+3. The [exact check](tests/test_mimosa_witness.py) gives integer linear combinations of the 16 rows that annihilate all columns in the first two displays respectively. Applied to $t$, those same combinations give values strictly between 43 and 44, and between 0.007 and 0.008.
+4. The scaled control without orientation lies in the columns of $[Q,Q/\sqrt L]$. Drop the indicator for $b=8$ in each block since the starts and ends each add to one. Append $t$ as the fifteenth column. Delete the first row. The resulting determinant is in $(-8.59,-8.57)\times10^{-17}$, which excludes zero. The test certifies this with rational elimination. Replacing $1/\sqrt L$ by $\lfloor10^{36}/\sqrt L\rfloor/10^{36}$ changes each entry by at most $10^{-36}$, and all exact and approximate entries have magnitude at most one. Telescoping each product bounds the absolute determinant error by $15!\,15\,10^{-36}$.
+
+Matching all the probabilities would also match these logit differences. Therefore the witness excludes each listed alternative, including a product of independent endpoint predictions restricted to legal spans with a common length adjustment. A general pairwise neural scorer or an alternative formula that includes the centered first moment is outside this result. In particular it would be incorrect to infer a unique advantage for a differential equation from the separation.
+
+**Evaluation and learning.** For scores $S$ of legal intervals give the empty event score zero. Set $Z=1+\sum \exp S$. For any target distribution $q$ over this same set including the empty event, loss is $\log Z-\sum qS$. The derivative on an ordinary interval is $g=\exp(S)/Z-q$. With $h=g/\sqrt{24L}$ it adds $h$ to the derivative for every covered $u_j$ and $h(2j+1-a-b)/L$ to the derivative for $v_j$. Add the constant and linear coefficients in difference arrays at $a$ and subtract them at $b$. Prefix sums then implement all the required derivatives. The endpoint, paragraph and length derivatives are sums of the appropriate $g$.
+
+For $n$ total words, maximum length $w$ and $J$ legal intervals, the response and gradients cost $O(n+J)$ time where $J\le nw$. A retained list of size $k$ incurs at most $O(J\log(1+k))$ more work. The [implementation](native/mimosa.cpp) materializes all scores for only one question at a time, in addition to the word arrays, gradients and retained list. Empty events and candidates outside the retained list still contribute to the denominator. The [numerical checks](tests/test_mimosa_spans.py) use direct summation and finite differences.
+
+## 1027. When should nesting improve a quotation?
+
+Consider one observed book and question $X$. At budget $w$ a legal screen $D$ is a set of at most $w$ original word positions closed under the chosen sentence rule. A target $I$ is one interval in a passage or the empty outcome meaning unavailable. Reward $r(D,I)$ is one for a nonempty interval contained in $D$, zero otherwise. Opening an empty screen never earns credit. When there are several valid occurrences, the following argument applies to one designated occurrence or a mixture sampled among them. An evaluation that accepts **any** of several occurrences must instead use that union event in its utility.
+
+**Why merge before truncating?** For each nonempty $I$ take its minimal closure $C(I)$. Extensivity and monotonicity imply
+$$
+I\subseteq D\quad\Longleftrightarrow\quad C(I)\subseteq D
+$$
+for every closed $D$. Grouping posterior mass by identical closure preserves expected utility on every legal screen. A closure larger than the largest budget pays zero everywhere. Removing the empty event and unaffordable groups is harmless provided the scale is unchanged. For example, two events of probability 0.26 each that close to the same sentence can beat an individually stronger event of probability 0.48 on another sentence. A top-one truncation reverses the preferred sentence if only one fits.
+
+For posterior $q$ let $m$ be the total probability removed from **affordable** groups by truncation, $K$ the number of retained groups and $Q$ the denominator used for rounding. Relative to the full posterior objective $u_q$, for every closed $D$ the computed objective $\widehat u$ obeys
+$$
+-\epsilon\le u_q(D)-\widehat u(D)\le m+\epsilon,\qquad \epsilon=K/(2Q).
+$$
+Errors here are only those of truncation and rounding the supplied masses. Separate numerical checks cover integration. Hence maximizing the rounded criterion costs at most $m+2\epsilon$ in full-posterior reward. A joint path uses the sum of these bounds for its three levels and must add any reported optimization gap divided by $Q$. This bound is valid for data-dependent screens because the inequalities hold simultaneously for every $D$.
+
+**A limit on the interpretation.** Let $D_w^*$ maximize $u_q$ over all legal screens at $w$ without a nesting constraint. For any nested choice $N_w$ computed from the same observation, $u_q(N_w)\le u_q(D_w^*)$ at **every** width. If $q$ is the true conditional law given all information used by the two policies, conditional expectation followed by averaging over books preserves that inequality. Randomization independent of the target given the observations cannot help. This does not rule out a better new reader or benefits from the continuity of the reading experience. It does rule out attributing a systematic within-level reward improvement to nesting alone under an exact posterior and an unrestricted optimal comparator.
+
+More quantitatively let $p$ be the actual conditional law and let $d_w=u_q(D_w^*)-u_q(N_w)$. Integrating the signed difference of the two rewards, whose range is contained in $[-1,1]$, gives
+$$
+u_p(N_w)-u_p(D_w^*)\le 2\operatorname{TV}(p,q)-d_w.
+$$
+For an independent optimum of a truncated, rounded model one can use its computed gap in place of $d_w$ and add $m+2\epsilon$. These are conditional statements about the **whole** predictive distribution, stronger than calibration of a scalar confidence. The actual data are finite. A positive realized gap could come from model error, sampling variation, or unequal inputs, objectives or feasible sets. It must still be measured under the [fixed comparison](MIMOSA-VIEWS.md). A success judged by understanding across successive screens requires an explicit path-level outcome in addition to the three specified local outcomes.
+
+## 1028. Which probability changes can affect a quotation?
+
+Fix one question. Let $p_\varnothing$ be the chance of no legal quotation and $r_i$ the conditional distribution of the legal spans given that one exists. Put $c=1-p_\varnothing$. For a view $S$, write $I_i(S)$ for the indicator that it covers a particular span. With zero credit for abstaining,
+$$
+U(S)=\sum_i p_i I_i(S)=c\sum_i r_i I_i(S).
+$$
+
+**Consequences.** If $c>0$, any change only to $c$ leaves the maximizing views unchanged. The same holds for a weighted sum over a feasible nested path with the same $c$ at every width. Merging coincident closures, removing unaffordable ones and truncating by the rank of the remaining positive masses all commute with positive scaling. Therefore a correction to the empty logit alone cannot improve exact optimization in this setting. If $c=0$ every action ties. If weights are rounded, branch searches have absolute tolerances or capacity can be moved **between** questions, changing $c$ can matter. The statement also changes if the reward gives credit for declining an unanswerable question.
+
+A different decision compares the **one** likeliest exact span with the empty event. It returns a span precisely when $c\max_i r_i>1-c$ with ties for empty. Increasing $c$ can raise literal top-one success under that decision even if the entire ordering stays the same. Equal aggregate accuracy when forced to choose does not prove that the two rankings agree.
+
+For a nonempty target distribution $t$ the word-interval log loss is
+$$
+-\sum_i t_i\log(c r_i)=-\log c-\sum_i t_i\log r_i.
+$$
+For an empty target it is $-\log(1-c)$. This separates availability from localization, including when several occurrences share a target. To improve the views themselves, compare conditional mass on alternative locations, the set of feasible views, or their optimization. The [development comparison](evidence/MIMOSA-CHOICE.md) gives a case where ranking a reader by total loss and by its one-span decision favors different readers.
+
+## 1029. How much can interpolation repair in one round of attention?
+
+[Reader design](HORNBEAM.md) · [Device controls](HORNBEAM-READ.md) · [Mathematical implementation](src/hornbeam.py)
+
+Let $D_i$ denote a fixed state of passage word $i$ computed in isolation. Given a nonempty surviving set $A$, observe $r_i=H_i-D_i$ there. Consider
+$$
+\min_R \quad \frac12\sum_{j=1}^{n-1}\|R_{j+1}-R_j\|_2^2
+\quad \text{subject to }R_i=r_i,\quad i\in A.
+$$
+This is a discrete boundary value problem on a path. Each feature channel obeys the same discrete Laplace equation.
+
+**Existence and uniqueness.** A perturbation zero on $A$ has zero energy only when constant and hence zero. Thus the quadratic restricted to free coordinates is positive definite. The minimizer exists and is unique. Its second differences vanish at free interior sites and the first difference vanishes at either free end. Solving gives the straight line between successive fixed sites, with the closest observation copied outside their range. The result also holds componentwise on disconnected paths provided each has an observation. A component with none admits arbitrary constants. The half-correction control scales the interpolated result, so it solves a different boundary problem.
+
+**Error inside a gap.** Let $R^*_j=H^*_j-D_j$ be the residual from the full paired prefix. Suppose two consecutive sites $a,b$ have errors of norm at most $\epsilon_a,\epsilon_b$, and $\|\Delta^2R^*_k\|_2\le M$ for $a<k<b$. For $t=(j-a)/(b-a)$,
+$$
+\|D_j+R_j-H^*_j\|_2\le (1-t)\epsilon_a+t\epsilon_b+\tfrac12 M(j-a)(b-j).
+$$
+To prove it, separate the linear interpolation of endpoint errors. In an arbitrary unit direction the remaining signed error has zero endpoints and second difference bounded in absolute value by $M$. Subtract the parabola on the right, with second difference $-M$. The result is discrete convex with zero endpoints and hence nonpositive. Negate the direction for the other inequality and maximize over directions. The bound is attained for a quadratic in one channel. At free ends a curvature bound alone fails for a residual with large constant slope. A first-difference bound $L$ yields $\epsilon_a+L|j-a|$ there. Interpolation of $R$ imposes no smoothness assumption on $D$ itself. If the observations came from a sparse prefix, ignoring the endpoint errors would be unwarranted.
+
+**What reaches one surviving query?** Compare a recovered message with the fresh-message control, fixing the active query $q$, all live messages and the visible indices. For one head let $B$ bound the largest norm of the fresh values (including live ones) and let $e$ bound the largest hidden-state error at missing sites. With the Euclidean operator norm put
+$$
+\eta=\|q\|_2\|W_K\|_2 e/\sqrt{d_h},\qquad \nu=\|W_V\|_2 e.
+$$
+The value error is at most $\nu$, and every change $h_i$ in attention logits lies in $[-\eta,\eta]$, vanishing on live columns. If $p(s)=\mathrm{softmax}(z+sh)$ then $p'_i=p_i(h_i-\sum_k p_k h_k)$. Its $\ell_1$ norm is at most $\sqrt{\mathrm{Var}_{p(s)}h}\le\eta$. The first inequality uses Cauchy–Schwarz and the second uses $|h_i|\le\eta$. Integrating from zero to one bounds the $\ell_1$ change by $\min(2,\eta)$. Splitting the reply difference into the value contribution and the change in weights gives
+$$
+\|\widehat y-y^*\|_2\le \widehat p(\mathrm{missing})\nu+B\min(2,\eta).
+$$
+The key and value maps are affine, so one can instead project **differences** without a bias and interpolate in each head, adding the passage projection with its bias exactly once. In finite precision this reordering needs a numerical check.
+
+These are sufficient conditions in real arithmetic for one transmission. They do not bound F1 or compare the entire sparse and dense trajectories. A small error in the transferred message can flip close endpoints. Conversely an accurate reconstruction can lower answer accuracy when mixed into a sparse trajectory. The [experiment](HORNBEAM-GRADE.md) measures these outcomes separately.
+
+## 1030. Can a direct reader reproduce the order of three observations?
+
+[Hypothesis](PALMETTO.md) · [Features and direct controls](PALMETTO-FIT.md) · [Calculation](src/palmetto.py)
+
+Let $u\wedge v=uv^\top-vu^\top$. Along a straight segment $x(t)=u+t(v-u)$ with $0\le t\le 1$,
+$$
+\int x\wedge dx = \int_0^1 (u+t(v-u))\wedge(v-u)\,dt = u\wedge v.
+$$
+Splitting the line into subsegments preserves this integral by additivity. A repeat contributes zero. The initial segment from zero to the question also contributes zero.
+
+Let $q,f,p,x$ denote the question, first nonempty reading, preceding distinct reading and latest reading. Before observing any nonempty excerpt fill all three reading positions with $q$. The predecessor of the first observation is $q$. With **at most three** distinct readings the cumulative matrix is always
+$$
+q\wedge f+f\wedge p+p\wedge x.
+$$
+For zero readings the terms vanish. For one reading $f=x$ and $p=q$, so the middle and last terms cancel. With two, $p=f$ and the middle term vanishes. With three, these are exactly the transitions. The area is therefore a fixed quadratic function of the same four vectors used by the direct history reader. No observation counter is needed. Nonconstant affine column scaling preserves this representation in the span of linear terms, pair products and an intercept. If a truly constant column has been discarded, use its constant value in the polynomial on its support.
+
+This identity supplies a direct control and a falsifiable prediction. In principle an unrestricted quadratic function of the four observed vectors can encode the same signal, while linear regression on the area terms shares coefficients across transitions. Measured differences can arise from this constraint, estimation, conditioning and regularization. They cannot establish that the ordered field contains information unavailable to those four vectors.
+
+The three-step assumption matters. If four nonempty readings are possible, keep $q,f,p,x$ fixed and move only the second reading $b$ by $v$. The change is $f\wedge v+v\wedge p=(f-p)\wedge v$, nonzero whenever these directions are independent. Exact storage of the accumulated antisymmetric matrix then allows a distinction that retaining just these four locations can miss.
+
+## 1031. What can another reading reveal about a fixed answer?
+
+[Scientific question](LANTANA.md) · [Multilinear extension](https://pubsonline.informs.org/doi/abs/10.1287/mnsc.18.5.64)
+
+Let $f$ be any finite real score on subsets of $m$ visible sentences. Work separately for each answer contrast. Draw each sentence independently with probability $p_j$ and write $F(p)=\mathbb E[f(S)]$. This polynomial is linear in each coordinate separately. Its derivative in coordinate $i$ is the difference of the two conditional expectations obtained by forcing $i$ present and absent. This also defines the derivative at the boundary, without dividing by zero.
+
+For $m>0$ put $d=m-1$ and write $b_{ik}$ for the average of $f(S\cup\{i\})-f(S)$ over the $\binom{d}{k}$ subsets of size $k$ omitting $i$. Grouping terms by size gives
+$$
+g_i(t)=\partial_iF(t\mathbf1)=\sum_{k=0}^d b_{ik}\binom{d}{k}t^k(1-t)^{d-k}.
+$$
+The integral of each basis function on the unit interval is $1/m$ by the beta integral. Therefore $A_i(1)=\int_0^1g_i(t)\,dt=\sum_k b_{ik}/m$, the average marginal change over uniformly random insertion orders. The chain rule gives $\sum_i A_i(1)=f([m])-f(\emptyset)$. For $m=0$ use the empty sum. The entire sum supplies no additional statistic to a direct reader with both endpoints.
+
+What is lost by summation? For two sentences, $f(\emptyset)=f(12)=0$, $f(1)=a$, $f(2)=-a$ gives $A=(a,-a)$. Instead set $f(1)=f(2)=a$. Now $A=(0,0)$ and $g_1(t)=g_2(t)=a(1-2t)$. Even the individual effects vanish on integration. Each nevertheless has squared integral energy $\int_0^1g_i^2=a^2/3$. For general $m$ expand the product before integrating. The exact energy is $b_i^\top G b_i$ where
+$$
+G_{kl}=\binom{d}{k}\binom{d}{l}\big/\left((2d+1)\binom{2d}{k+l}\right).
+$$
+The energy less $A_i(1)^2$ is the integral of $(g_i(t)-A_i(1))^2$, hence nonnegative. It measures sensitivity to how much other evidence is present. It can still miss changes that cancel within one size. The average within-size variance of the raw marginal changes detects those. No polynomial interpolation of the two endpoints distinguishes either example from a constant zero score. An equally informed direct method can compute all these statistics.
+
+**Cost and resolution.** For arbitrary $f$, the exact integral for even one specified sentence can require every one of $2^m$ readings. Every vertex occurs with a nonzero signed coefficient in that sentence's integral. Altering an unobserved vertex changes the answer while leaving an algorithm's observations unchanged. This is a worst-case identification result. For approximate arithmetic, if all vertex errors are at most $\varepsilon$, the error of each $g_i$ and $A_i(1)$ is at most $2\varepsilon$ by convexity. If also $|f|\le M$, the energy error is at most $2\varepsilon(4M+2\varepsilon)$ by the difference of squares. Neither bound ensures a correct label at a small margin. Tests of resolution should report both numerical and decision differences.
+
+## 1032. Can two readings per sentence suffice?
+
+[All subsets](LANTANA-READ.md) · [Integral and error bound](#1031-what-can-another-reading-reveal-about-a-fixed-answer)
+
+In addition to empty and full context, read each sentence alone and remove each sentence once. This requires at most $2m+2$ distinct evaluations. On up to three sentences this menu is exhaustive, so use the exact coefficients. For larger $m$ it supplies $b_{i0}$ and $b_{id}$ from Section 1031, where $d=m-1$.
+
+Let $\Delta=f([m])-f(\emptyset)$, $r=(\Delta-\sum_i(b_{i0}+b_{id})/2)/m$ and
+$$
+\widehat b_{ik}=(1-k/d)b_{i0}+(k/d)b_{id}+
+r\,\frac{6k(d-k)}{d(d-1)} .
+$$
+This has both measured endpoints. Over $k=0,\ldots,d$ the last weight averages to one by the sums of integers and their squares. Thus the sum of the reconstructed integrals is exactly $\Delta$. Among adjustments to the linear interpolants by a multiple of that quadratic weight per sentence, this common shift minimizes total squared coefficient change subject to the sum. Indeed the squared cost is a positive constant times the sum of squared shifts, minimized at their common mean.
+
+If the set score has only a constant, main effects and two-sentence interaction terms, the marginal for $i$ has the form $a_i+\sum_{j\in S}a_{ij}$. At size $k$ each other sentence appears with frequency $k/d$. Therefore all true coefficients are linear in $k$, $r=0$, and the reconstructed diagonal field and its energy are exact. This does not imply identification of the individual pair terms. For $m\ge4$, adding a spike only at one particular two-sentence subset leaves the cheap menu unchanged and alters a true integral by Section 1031. Neither conservation nor agreement at both ends can rule out such an error.
+
+A further caution applies to labels. Summing a field from a model insensitive to a negation cannot by itself recover the missing distinction. Compare sentence effects to taking the same observations as an unordered collection and to their individual conditional means. Fitting a learned readout makes any benefit attributable to the features only under these matched comparisons.
+
+## 1033. What outcomes can the words on the screen permit?
+
+[Problem](ACACIA.md) · [Literal source rule](experiments/guten_marks.py)
+
+A display is a list of disjoint runs of original word positions. Split each run at stored passage boundaries. For containment, use the lowercased **complete source passage** first and cut at the first and last non-space word characters of the piece, just as when computing the minimal containing word interval. This also handles a lowercase conversion that changes the number of characters. No marker may cross a break. A marker with leading whitespace can need the word before it, and one with trailing whitespace can need the next word. An absent, missing or whitespace-only marker gives all zeros. Otherwise its bit for a display is one precisely when it is a substring of at least one of those clipped pieces. The forward direction follows by restricting the occurrence to its minimal containing words. In the converse direction an occurrence entirely within a trimmed piece has both bounding words inside that piece. Every retained query can be checked against its original address-based label vector.
+
+Here is a way to find **all** possible vectors without the target. Assign a distinct bit to each distinct display. Deduplicate identical pieces and associate each with the union of its display bits. Concatenate the pieces with a sentinel outside the character alphabet. Build a suffix automaton for the concatenation. Its noninitial states represent substrings with identical end-position sets. The represented lengths at state $v$ form the integer interval
+$$
+[\ell(\operatorname{link}(v))+1,\ell(v)].
+$$
+This standard property follows by starting with the longest representative and deleting initial letters until its end-position set strictly increases. The first state of the enlarged class is its suffix link. A reader can also use [Blumer and coauthors](https://www.sciencedirect.com/science/article/pii/0304397585901574) for the classical construction.
+
+Mark each original prefix state with the bit set of the piece containing its final character and propagate bitwise union from longer states to their suffix links. The accumulated bits at a state are precisely the displays contributing an end position. Choose a representative end, let $r$ be the number of contiguous characters since the most recent sentinel, and let $w$ be the length of its trailing whitespace within that piece. Retain the state if and only if
+$$
+\max(\ell(\operatorname{link}(v))+1,w+1)\le\min(\ell(v),r).
+$$
+Every length in this intersection is a nonblank string within a piece. Since its content is identical at all end positions, no occurrence can include a sentinel. Conversely every admissible occurrence reaches a state that passes the test. Deduplicate the surviving bit sets and include the zero vector. This equality of sets is valid even when a phrase occurs at many unrelated addresses. It is not enough to consider physical intervals one at a time and assume exclusivity across disjoint displays.
+
+For $T$ input characters including sentinels, there are at most $2T+1$ states because an extension adds at most one prefix state and one clone. With $m$ displays, bit propagation uses at most $O(T\lceil m/64\rceil)$ word operations. Transition lookup and final deduplication are separate. The number of distinct success vectors is at most the number of states plus one even though the number of possible substrings can be quadratic.
+
+## 1034. A certificate at any numerical stopping point
+
+[Classical coherence argument](https://arxiv.org/abs/0710.3183) · [Earlier local constraints](#968-a-source-probability-repair-that-helps-every-compatible-label-vector) · [Source index](#1033-what-outcomes-can-the-words-on-the-screen-permit)
+
+Fix the question and all offered views before reading a target. Let $H$ be the finite set above, $p$ a vector of marginal probability forecasts and $C=\operatorname{conv}(H)$. A coherent set of probabilities for this model is a point in $C$. Use the ordinary squared error over distinct displays. Projection onto $C$ gives a unique forecast $z$ even if its representation as a mixture of possible outcomes is not unique. For any compatible target $h$, the first-order condition gives $(p-z)^\top(h-z)\le0$ and hence
+$$
+\|p-h\|^2-\|z-h\|^2\ge\|p-z\|^2.
+$$
+This includes unknown targets with no visible occurrence. It is a pointwise guarantee on the sum, with no assumption that the references are a random draw from the fitted model.
+
+At an arbitrary candidate $x$, set $d=p-x$ and $g=\max_{h\in H}d^\top(h-x)$. For $x\in C$ this is a nonnegative dual gap. The **exact worst-case** gain of the partial step $p-\alpha d$ over $p$ is
+$$
+2\alpha(\|d\|^2-g)-\alpha^2\|d\|^2,\qquad 0\le\alpha\le1 .
+$$
+Expand both squares and maximize the one term depending on $h$. If $d\ne0$, its maximizing step is $\alpha=\operatorname{clip}(1-g/\|d\|^2,0,1)$, yielding a nonnegative guarantee. If $d=0$ leave the estimate alone. A partial step can be outside $C$ and is not reported as an exact projection.
+
+An implementation need not trust floating-point convergence. Express the original and final forecasts as integer vectors $P,U$ divided by a common $Q$. For **any** proposed rounded answer the exact minimum numerator is
+$$
+D=\sum_i(P_i^2-U_i^2)-2Q\max_{h\in H}\sum_i(P_i-U_i)h_i.
+$$
+Accept a change only when $D>0$, else keep $P$. The certified mean gain is $D/(mQ^2)$ for an accepted change and zero otherwise. For $m\le 8192$ and $Q=2^{23}$ a bound on the magnitude of all terms combined is $3mQ^2<2^{63}$. This verifies the actual quantized outputs. It says nothing about whether the maximum-probability display changed, whether the winning view contains the phrase, or whether the phrase answers the question. Those tests are separate.
+
+## 1035. How close is a finite forecast to the best coherent one?
+
+Let $z$ be the exact projection in Section 1034. For a feasible iterate $x$ and $d=p-x$,
+$$
+g=\max_{h\in H}d^\top(h-x)\ge d^\top(z-x)
+=\|z-x\|^2+(p-z)^\top(z-x)\ge\|z-x\|^2.
+$$
+The first inequality uses the convex representation of $z$. The last follows from the projection condition applied to $x$. Thus a finite solve can be bounded without estimating its asymptotic rate. For an accepted rounded forecast $u$, even one that is not feasible, add $\|u-x\|$ to $\sqrt g$ by the triangle inequality.
+
+If the proposed display wins by more than $\sqrt2$ times that distance bound over the best other display, the winner is unique at $z$. The difference of any two coordinate vectors has norm $\sqrt2$. For a path scored by adding three coordinates with repeats, the corresponding coefficient vectors are nonnegative, have entries summing to three and norm at most three. The difference has norm at most $3\sqrt2$. Thus a margin larger than $3\sqrt2$ times the same bound certifies the path among all competitors. Ties are unresolved. These sufficient tests concern *the optimal coherent prediction*. A label can still disagree with that prediction. Error gains in Section 1034 are certified by separate integer checks that do not require a feasible iterate.
+
+One numerical update is a directed change in the current probabilities. Move toward the most violated outcome $h^+$, or from the worst active outcome $h^-$ toward $h^+$, whichever allowed motion gives the greater decrease in squared distance to $p$. For direction $v$ and cap $c$, the ideal step is $\operatorname{clip}((p-x)^\top v/\|v\|^2,0,c)$ when $v$ is nonzero. The toward step has cap one. The transfer step has cap equal to the weight on $h^-$. Both remain feasible in real arithmetic. This is a form of conditional gradient optimization. A finer grid of actual updates can change the ranking, while interpolation of a completed step cannot supply any new observations of the book.
+
+## 1036. What is the largest gain we can promise before seeing an answer?
+
+Let $G(u)$ be the minimum reduction in squared loss against **any** admissible pattern, using the units of Section 1034 before dividing by the number of views. For any feasible mixture $x=\sum_h w_hh$, averaging the gain over $h$ with these weights gives
+$$
+G(u)\le\sum_h w_h(\|p-h\|^2-\|u-h\|^2)
+      =\|p-x\|^2-\|u-x\|^2.
+$$
+Only linear terms in $h$ remain in the difference. Take $x=z$ at the exact projection. Section 1034 gives the reverse inequality at $u=z$. Consequently
+$$
+\max_u G(u)=G(z)=\operatorname{dist}(p,C)^2.
+$$
+The unique optimizer is the projection, even if a competing optimizer is allowed to return probabilities inconsistent with every mixture. This is a minimax statement for improvement in the specified loss. It does not show dominance in top-choice accuracy.
+
+For an exact integer upper bound take nonnegative integer weights $W_h$ summing to $Q$ and set $X=\sum_h W_hh$. This can be obtained by rounding a numerical mixture down and distributing the residual to the largest fractional parts. Feasibility follows from checking the integers alone. For any accepted integer forecast $U$ with certified numerator $D$, put $B=\|P-X\|^2$. Then
+$$
+D\le Q^2 G(z)\le B,\qquad
+\|U-Qz\|^2\le B-D .
+$$
+The same weighted-average argument gives $\|U-X\|^2\le B-D$, an additional executable check. Combining the largest lower and smallest upper numerator **across all previous steps** therefore gives a monotonically shrinking interval without consulting the target. For a finite forecast the exact integer test for an isolated winning view with lead $L$ in grid units is $L>0$ and $L^2>2(B-D)$. The corresponding sufficient test for the sum of three slots uses $18(B-D)$ with unrestricted integer arithmetic. These inequalities concern the unrounded optimal coherent forecast. For a problem with several equivalent maximizers of the display score the tests correctly leave the tie open.
+
+## 1037. Can a nested quotation have a certified runner-up?
+
+[Decision rule](ACACIA-DECISION.md) · [Implementation](src/acacia_path.py) · [Independent enumeration](tests/test_acacia_path.py)
+
+Let $V$ be the deduplicated menu of sets of actual word positions. Retain all $A$ of cost at most 48, $B$ of cost at most 112, and $C$ of cost at most 224. Score a triple by $q_A+q_B+q_C$ subject to $A\subseteq B\subseteq C$. Sets may repeat across levels. For each middle choice $B$ keep the top two distinct eligible $A$ and $C$ in their respective lists. Discard a middle choice lacking either side.
+
+Conditional on $B$, the two outer choices have no further coupling. The best path uses the best of both lists. A different path must replace at least one of the two outer choices, so its best score is obtained by replacing just one by the runner-up on that side. The best path with any other middle choice uses both of its best outer choices. Taking the maximum over these three possibilities gives the second-best distinct path, including ties. An absent alternative is a forced decision. The lead supplies the exact grid margin required by Section 1036.
+
+An eligible path always exists because every 48-word choice is also allowed at each larger width. The score of a joint optimum is at least the score of any forward strategy and at most the sum of the three independent maxima. The same inequalities need not hold for *actual* target inclusion if the probabilities are imperfect.
+
+## 1038. What change of words guarantees preservation of an unknown quotation?
+
+For a display $A$ let $T(A)$ be its nonempty lowercase physical text pieces, separated at any gap and any original passage boundary. Each piece begins and ends with a non-whitespace character. Write $L(A)$ for the set of all nonblank contiguous substrings of the individual pieces. A display $B$ keeps every possible literal hit of $A$ exactly when
+
+$$
+L(A)\subseteq L(B)
+\quad\Longleftrightarrow\quad
+(\forall s\in T(A))(\exists t\in T(B))\ s\text{ is a substring of }t.
+$$
+
+Necessity follows because the entire piece is an eligible target. For sufficiency, any substring of a piece is also a substring of the longer piece. This holds for repeated words at different positions and for pieces containing punctuation. It also holds with the empty display on the left. The result uses Section 1033's lowercase mapping of the *whole original passage before clipping*. With a restricted vocabulary of allowable targets the right side is still sufficient but may be unnecessarily strong.
+
+In a finite menu the same test needs only an intersection of bits. For each possible hit pattern $h$ with $h_A=1$ the bit $h_B$ must be set. To protect several displays take all patterns with **any** of their bits set. Preserving all earlier physical words at their original coordinates implies preservation of every substring, since the renderer retains every word between a piece's endpoints and merges adjacent intervals. The converse fails for a duplicate passage elsewhere in the source. Neither test shows that the new surrounding text preserves the meaning of a quotation.
+
+## 1039. Counting all safe nested triples and bounding possible gains
+
+Given any three filters from Section 1038 or word-price tests, let $E_i$ be the allowed indices at level $i$ and $U_{ab}$ be true when all word positions in $a$ occur in $b$. For each middle display $b\in E_2$ form $A_b=\{a\in E_1:U_{ab}\}$ and $C_b=\{c\in E_3:U_{bc}\}$. With fixed middle, the left and right sides can be chosen independently. There are exactly $\sum_b |A_b||C_b|$ triples. Their middle choices are precisely those with both sides nonempty. The attainable short and long sets are the respective unions over these retained middle choices. This counts triples with repeated displays and requires only quadratic work after building the filters.
+
+Among these triples the best additive score, followed by any additive secondary score and then lexicographic order, is obtained by taking the best two outer choices separately for each middle and comparing the resulting triples. Equivalently, if a secondary integer is between 0 and $D$ per display, multiply the primary by $3D+1$ before adding the secondary. A unit gain in the primary then exceeds any loss in the secondary.
+
+Given the actual mark, test whether **any** reachable display at each level contains it. This supplies an exact upper bound at that level. More strongly, if some complete triple has its first hit at level $i$, it also hits at every later level by containment. Thus the earliest achievable hit for one question is sufficient to attain the three individual ceilings simultaneously. A different triple can be chosen for each question only in this oracle diagnostic. With one nested anchor the anchor is itself feasible, so the possible gains in valid literal hits have lower bound zero. If the oracle gain is zero, no new ranker over this filtered menu can recover another literal hit.

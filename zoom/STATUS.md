@@ -501,6 +501,86 @@ The [OREGANO pilot](evidence/OREGANO-PILOT.md) found usable whole-answer targets
 
 [The source audit](evidence/YARROW.md) reconstructed 10,000 earlier ranking summaries. The correct address was already reached for 519 out of 526 impossible literal targets. Of all 526, 470 have the same contiguous tokens at their original address. The first recall gain was +2.50 points [1.40, 2.90] against the best of 19 other rankings, while the top-twenty gap was zero. Keep all failures.
 
+## How many short views were missing before the chooser ran?
+
+[The proposal audit](evidence/YARROW-VIEWS.md) reconstructed 20,295 settings on 60 evaluation books. Of 1,185 phrases that could fit at 48 words with protection, 879 appeared in proposed views and all 879 could appear in nested paths. The selected reader showed 720. The unchanged views also showed 112 additional aligned phrases when measured by contiguous tokens. The direct controls still led.
+
+## Can the reader see both ends of a phrase across internal cuts?
+
+[The new whole-passage measurements](evidence/MIMOSA-INPUTS.md) checked 27,845 windows against the original book slices. On 24 fitting books, 28 of 554 proposed exact phrases crossed a core boundary. The reader keeps those targets intact during training. With the additional 124 contiguous token sequences, 32 cross an internal cut. The test retains the original strict criterion.
+
+## Does attention to the edited words pay off on development?
+
+[Five independently reopened fits](evidence/LOBELIA-FIT.md) reached 353, 359, 370, 363 and 364 complete group views out of 984. Training to prefer the right direction led overall. The designated local intervention led at 224 words and did worse at 48. These counts selected epochs and do not establish generalization.
+
+## Does competitive training improve search with shared states?
+
+[The correction](evidence/TAMARIND-RESIDUAL.md) gained 1.57 points [1.08, 2.07] over word search. It lost 0.35 [0.15, 0.54] against an otherwise matched ordinary fit and 2.15 [1.58, 2.79] against all direct controls. The 2,048-request source ceiling remains above the floor, without evidence of a complete service gain.
+
+## How far does the new quotation reader reach?
+
+[Training](evidence/MIMOSA-FIT.md) compared 16 models, seven joint and one independent for each teaching signal. The joint readers cover 242,474,580 intervals per training pass. Every saved parameter set reproduced. The simplest length-conditioned endpoint control had the lowest final training loss in each group. [The test](MIMOSA-VIEWS.md) requires all widths to beat the strongest matched and earlier controls.
+
+## Does the additional teaching signal help?
+
+[The 54 development settings](evidence/MIMOSA-CHOICE.md) include all 480 questions. Adding aligned teaching to the transport model moved the mean probability of no match from 23.81% to 3.31%. The target frequency was 23.75%. Exact hits among the first 1,024 options stayed at 362. The reader still has to turn those alternatives into useful displays.
+
+## Does locating the edit help?
+
+[The grouped English reader](evidence/LOBELIA.md) improved on 2,259 older settings by +3.89, +5.20 and +5.74 percentage points on all-version accuracy. The three adjusted lower bounds were positive. The localized training intervention lost −2.19, −2.87 and −2.97 points against the new direct controls. Even the grouped reader failed to retain a previously correct answer for 660 individual requests during expansion.
+
+## How many candidates did the display need?
+
+[For 480 development requests](evidence/MIMOSA-VIEWS.md) the complete sentence distribution and a truncation to 1,024 intervals each reached 167, 286 and 322. A direct control chosen by worst deficit got 180, 284 and 322. All 384 ordered configurations retained the source words. The solver certified optimality on 477 of the 480 primary displays, while the mean predicted coverage exceeded literal coverage by 12 to 21 points.
+
+## How closely can we check one restored interaction?
+
+[Single-precision checks](evidence/HORNBEAM-PILOT.md) agreed with a separate softmax to within 0.000005. The masked half-precision calculation on 32 pairs preserved every endpoint in the pilot. Changes to 154 scores show why a separate masked control is necessary.
+
+## Does a direct model have the same ordering information?
+
+[The reading history audit](evidence/PALMETTO-INPUTS.md) reproduced every pairwise area to within $4\times10^{-15}$. For at most three distinct nonempty views the same values come from direct history products. A measured difference could still support the way the model learns with a compact feature set.
+
+## Is the quotation in the candidate list?
+
+On 1,800 requests, [the interval reader](evidence/MIMOSA-FORECAST.md) included 1,409 targets among the first 1,024. Of the other 391, 299 had no literal target and 78 were outside the five passages. Choosing the best nonempty interval recovered 433. A simpler additive score recovered 446.
+
+## Can order explain the gain on negation?
+
+[The ordered model](evidence/PALMETTO.md) got every answer right on 682, 801 and 806 groups, compared to 709, 823 and 835 for the best direct methods at each width. It did better than the older readers, with eleven input streams. Only 14 of 431 unknown answers were recovered at 224 words.
+
+## Does repairing one layer restore a skipped word?
+
+[The new message](evidence/HORNBEAM.md) lost 0.75 F1 [0.29, 1.83] against the strongest of 172 registered alternatives. Storing the collection at one depth cost 233 MB. With the build charged on this panel, active work rose from 33.04% to 69.32% of a full pair reader.
+
+## Can extra readings isolate a qualification?
+
+[The subset census](evidence/LANTANA-INPUTS.md) checked all ordinary views and their visible subsets. The short menu is exact for at most three sentences and for diagonal effects with only pair interactions. Serving it at all widths takes 4.98 times as many tokens as ordinary expansion.
+
+## Can the source constrain confidence before a reader sees the target?
+
+[The consistency index](evidence/ACACIA-INPUTS.md) enumerated possible outcomes for a median 237 distinct views per development question. Repeated words and partial-word matches count. The [finite bound](THEORY.md#1034-a-certificate-at-any-numerical-stopping-point) permits rejecting a probability update before seeing the target.
+
+## Does the comparison service reproduce all programs?
+
+[The rehearsal](evidence/MACADAMIA-REHEARSAL.md) rebuilt the collection and checked all 31 policies in two orders. With 17 requests per policy, all 1,054 deliveries and the costs reproduced. No speed conclusion follows.
+
+## How good were the input probabilities?
+
+[The six-model mean](evidence/ACACIA-FORECAST.md) scored 0.170568 against 0.170746 for a ridge fit. Each held-out development target agreed with the visible words and the inventory of possible outcomes. All twelve forecasts remain eligible controls.
+
+## Where did improved probabilities fail?
+
+[The correction](evidence/ACACIA-DECISION.md) changed 239 of 480 short displays. One gained a correct quote, seven lost one. Nested expansion preserved every earlier word. The best direct totals were higher at each budget.
+
+## How far does finer evidence resolution help?
+
+[The 60-book whole-sentence test](evidence/MIMOSA-BOOKS.md) found 700, 1,105 and 1,271 complete quotes out of 1,800 with zero loss of prior words. Direct alternatives still matter. The primary trailed the best counts in its own set of 480 policies.
+
+## How much room remains under a guarantee of no lost hits?
+
+[The protected choice](evidence/DOGWOOD.md) recovered 198, 297 and 332 phrases on 480 development questions, equal to the oracle for this menu and guard. No earlier words disappeared on expansion. The direct controls still lead.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.
