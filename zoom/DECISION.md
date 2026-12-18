@@ -1,7 +1,7 @@
 # What Vectorai can do today
 
-**17 December 2026 · Research checkpoint**  
-[Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
+**18 December 2026 · Research checkpoint**  
+[Try two levels of the same question](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Short PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Results and remaining questions](STATUS.md) · [Mechanism](README.md#1--what-is-actually-encoded) · [Evaluation criteria](PROTOCOL.md)
 
 [Latest results and what changed](LATEST.md) · [Acceptance tests](GOALS-UPDATE.md) · [Remaining work](GAPS.md)
 
@@ -236,6 +236,56 @@ Track the source independently of the visible short answer. The [trained reader]
 [In the same 1,536-call queue](evidence/PAPAYA.md) letting the reader spend up to eight on a difficult case hurt overall answers. Limiting each case to two calls still missed the floor by 0.77 points. The next design should reconsider after every call, including whether another question would benefit more. Use the same hard cases and the expanded 54,516 fixed entries.
 
 [Rebuilding the queue](evidence/GUAVA.md) kept the cap of two ahead at the same work but removed a marginal first-queue lead for the cap of three. Rebuild future budgets within each paired draw, including the competing first and subsequent reads.
+
+[Repricing every attempt](evidence/LYCHEE.md) preserved the equal-work gain. It left the one-point limit 0.54 points out of reach at 1,536 calls on the second queue. With 128 more calls the count ratio was 1.85. Fix the reliability of word decisions and first-queue hard cases before timing.
+
+[The answer-key diagnostic](evidence/FIG.md) placed the first queue's hard-case ceiling at 62.13 F1 under the current same-address choices, below 66.20. Preserve the addresses and replies of every paid alternative when making the last decision.
+
+[Training all versions together](evidence/MYRTLE.md) reduced missed flips but harmed stability. A change counts only if both responses are correct. Separate recognition of what changed from answering the original question.
+
+[Testing every new return rule at fixed depth](evidence/MINT.md) brought the second queue’s tolerant price to 1.49970 calls. Even 1,536 calls on 2,048 requests miss 2×. Keep the 1,664-call choice as a potential timing comparison. Seek a change in which questions are purchased, monitor both hard groups and compare against keeping the old answer.
+
+[Optimistic follow-ups](evidence/APRICOT.md) leave a tradeoff between scarce openings and low-ranked sources. Use the actual compact word alternatives to test whether unneeded calls can be spared before lowering the sensitive groups’ priority.
+
+## Can we credit the group objective for handling negation?
+
+No. [LAVENDER](evidence/LAVENDER.md) combines strong and weak readers and gains at all three widths against previous checkpoints. Adding the same observations to the ordinary competition erases that lead. Preserve individual and group controls with access to previous screens. Holding early verdicts can inflate persistence while losing recoveries.
+
+## Should we rely on compact consensus?
+
+[The exact bound](evidence/NECTARINE.md) measures sensitivity of F1 to changing a prediction. It cannot certify correctness. No allocation based on this evidence in the second queue met all requirements at 1,535 calls. Change the information used to make the answer or the local reader's ability to recover a missing fact.
+
+## Can we restrict the reader to the four most probable locations?
+
+[The four starts](evidence/HAZEL-FIRST.md) captured 99.72% of conditional mass but only 53 of the 83 starts with a literal reference. Measure the effect of replacing some confidence by evidence from other positions. Maintain direct scores and fixed readers at every resolution.
+
+## Allow a quotation to continue in the stored book
+
+[The fitting census](evidence/SYCAMORE-CHECK.md) shows that a supporting interval can be reached from a neighboring block even when the central block was never read. Keep these neighboring proposals available to direct readers as well. Train and grade their selection separately from the answer-key calculation.
+
+## Keep all recognized sentences in the primary book reader
+
+In the [four-book fitting check](evidence/SYCAMORE-PILOT.md), whole-sentence protection cost three feasible matches at 48 words. It prevented all measured broader cue omissions. Full-sentence and cue-guarded methods remain separately visible in the preregistered comparison.
+
+## What failure can better excerpts fix?
+
+[The exact observation bound](evidence/THISTLE.md) leaves 333 conflicts at 48 words. At 224 there are none. Even when a distinguishing sentence was already visible at 48, the grouped reader failed to update on 564 of 932 required scope changes. Use edit supervision on fitting passages to predict where the decisive sentence lies. Keep decisions independent at inference and measure the right change of answer as well as exposure.
+
+## Does a gain in evidence imply better answers?
+
+[The witness reader](evidence/CATNIP.md) reduced collisions from 333 to 271 groups, while a direct policy left 264. Retain the best direct choice, measure changed verdicts, and check stability on paraphrases. Fitting the joint reward alone was insufficient.
+
+## Which training gain reaches all three screens?
+
+[With competing locations](evidence/ALMOND.md), the fixed layout gained 80, 83 and 56 complete answers over the previous trained model. Stronger direct choices still led. Keep one-step inference and ordinary normalization, and test the connection between a chosen answer and the visible evidence needed to justify it. The gain on the 3,653 questions outside a prior short-answer panel was uncertain.
+
+## Distinguish forecast accuracy, allocation and service time
+
+[PANSY](evidence/PANSY.md) met the one-point means at half the fixed-mixture call count with an ordinary first-call ranking selected on the earlier queue. Keep that ranking as a strong alternative. A better estimate of current risk need not imply better acquisition. Reprice the fixed mixtures under article resampling, then charge every request and shared step before making a time claim.
+
+## Reprice each comparison on the same resampled articles
+
+[SUNDEW](evidence/SUNDEW.md) found the observed twofold ratio extremely sensitive to which articles appeared. Require simultaneous evidence for price, quality and equal-work advantage. For the selected 1,535-call ranking, the last condition held in all 10,000 resamples of the second queue. Only 80 met the other two together.
 
 ## Where the evidence is strongest
 

@@ -1,0 +1,19 @@
+# Can evidence from two readers make a verdict survive a change in meaning?
+
+[Grouped training](evidence/MYRTLE.md) · [Larger reader](evidence/DAISY.md) · [Original experiment](LILAC.md) · [Acceptance tests](GOALS-UPDATE.md)
+
+## A different reason to weight an example
+
+Previous group training charged a large penalty to a badly missed edit. When a group is scored only if **all** its answers are right, an additional correction can instead have its largest effect when every other version is already handled well. For independent decisions from a shared classifier, the relevant multiplier on the probability of getting version $i$ correct is the product of those probabilities for the other versions. The product is over the model's independent randomized actions on a fixed labeled group. It does not assert that people's labels are independent.
+
+Test the actual optimization of this score with ordinary log loss as a safeguard. Learn a small correction using a larger reader's calibrated answer scores and two smaller adapted readers. Compare against conventional ensembles receiving exactly the same observations. Keep groups confined to training and evaluation. At inference each item is isolated. The decision must be a function of its own displayed words and prior displays, with no later state, edit indicator, group identifier, related question, source label or other version. No external judge. The smallest screen cannot use the answers of the larger screens.
+
+## What is new evidence?
+
+Use only the already acquired DAISY and MYRTLE measurements. These readers use different architectures and exhibit different tradeoffs between missed changes and incorrect flips. Include raw full-depth Qwen answer scores and previously trained ridge and boosted maps from its internal layers. Recover these predictions without using the answer key and require exact agreement with every archived top choice. Use the actual MYRTLE outputs for ordinary and grouped supervision. Their checkpoint selection used the development set. The ensemble will use those 1,110 development requests explicitly as **calibration training**. A grouped split there can manage calibration overfit but cannot establish independent generalization. Keep the 7,240 test requests without using their label or edit structure in construction. This is exploratory since earlier results are known.
+
+## What counts as improvement?
+
+[Contrast set consistency](https://arxiv.org/abs/2310.13781) depends on individual accuracy. Report these together with fully correct pairs, failures to switch, switches that should not have occurred, complete quartets and surviving all zoom levels. Keep all 89 unsupported test responses in the denominator. The 224-word screen includes every word in these supplied passages. A published [CondaQA comparison](https://aclanthology.org/2025.naacl-long.413.pdf#page=6) reports 68.3% accuracy and 34.8% group consistency for a specially pretrained RoBERTa-large, and lists 73.3% and 42.2% for UnifiedQA-v2 3B. Those published settings do not measure our nested displays or the same three-choice and calibration rules. Do not treat them as paired results or assume these are the best systems available.
+
+Test two hypotheses separately. Does conventional fusion beat the previous strongest single-reader choices in 10,000 paired passage draws? Does the coupled objective add a reliable advantage over the strongest conventional ensemble? Keep the earlier raw methods, each adapted reader and a control for holding the first decision during expansion. Separately test group success at every level, on average, in the worst level and jointly across all three. No aggregate gain compensates for a failure at a required width. Charge all acquired inputs in any future time comparison. These prepared decisions do not measure service time.

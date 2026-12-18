@@ -15248,3 +15248,300 @@ At a decision, let $x$ be the largest exposed bid. For the selected copy, take t
 For each request, put all consecutive steps of equal prefix minimum into one burst of length $d$. For a draw with $w_g$ copies of article $g$, the burst of an item in $g$ costs $w_g d$. For each burst boundary precompute the vector of cumulative calls by article and an analogous vector for each outcome, using increments $v_{ik}-v_{i,k-1}$ relative to the preceding paid state. A dot product with $w$ gives cost through that boundary. These costs are nondecreasing. Binary search for the last affordable boundary, including every zero-copy burst at that price. Add the weighted increments through it to the weighted fallback. If any calls remain before the next unaffordable boundary, divide the remainder by $d$. The quotient counts complete replicas and the residue counts steps of the next. Add exactly those increments. This telescopes to the total of the outcomes at the actual paid depths of the replicated queue. In particular a draw need only reweight **prefixes**, never the final choices on the original queue.
 
 [Replicated-queue check](evidence/GUAVA.md) · [Literal and indexed allocation](src/guava.py) · [Tests](tests/test_guava.py)
+
+## 982. A price for opening a request and an exact random assignment check
+
+Fix a cheap answer worth $F=U v_j$ in a model with at most one relevant source, where $v_i=p_i w_i\ge 0$, $\sum p_i\le1$ and $0\le U\le1$. Suppose a purchase at source $i$ could return its entire value if correct. For a fixed purchase set of size $m$, the maximum possible value in this model is the sum of the $m$ largest $v_i$. Exchanging any selected smaller component for an unselected larger one proves optimality. Write $a_m=(\sum_{k\le m}v_{(k)}-F)/m$. Then
+
+$$
+a_{m+1}-a_m=\frac{v_{(m+1)}-a_m}{m+1}.
+$$
+
+Once $v_{(m+1)}\le a_m$, the updated average is at least $v_{(m+1)}$, so the next score cannot increase. The maximum over $m$ is an opening price, determined before any reply. It is the greatest charge per call at which some fixed bundle can break even with the cheap reply in this idealization. A real sequential policy may see different evidence, stop on a random number of replies or give a wrong answer at the correct location. This price is neither its realized gain nor a universal guarantee.
+
+For a separate diagnostic take $N$ requests, including all replicated copies in one article sample. Let $h_k$ be the number assigned depth $k$ in that draw and $y_{ik}$ the outcome for request $i$ when forced to make exactly $k$ purchases with the same within-question policy. Under a uniform permutation of that multiset of depths,
+
+$$
+\mathbb E\sum_i y_{i,K_i}
+=\sum_k \frac{h_k}{N}\sum_i y_{ik}.
+$$
+
+Each request has marginal probability $h_k/N$ of receiving $k$, regardless of the dependence among assignments. Thus there is no need to estimate the shuffle mean with a single permutation. Dividing by the fixed subgroup size within the sample gives the analogous hard-case statistic when $y$ includes the subgroup indicator. Call count remains $\sum_k kh_k$ exactly. The same calculation also identifies an attainable query-independent mixture in expectation. Its F1 cannot exceed the best fixed mixture at that price if all component depths and the fallback are in the comparison. The underlying word cost need not be constant.
+
+[Estimate](evidence/LYCHEE.md) · [Implementation](src/lychee_stats.py) · [Exhaustive small-case test](tests/test_lychee_grade.py)
+
+## 983. Minimum final-answer changes on a fixed paid route
+
+Each question has an incumbent reply and a finite menu of alternative extracted answers. Fix its article and difficult groups. In a class of alternatives with identical located-source accuracy, keeping only the highest F1 is sufficient. All four quality totals are weakly increasing in that score, and the cost of each switch is one. Keeping the incumbent costs zero even if a better alternative exists. Since the source indicator is binary, at most two non-incumbent choices per question are necessary. Discard actions that improve no metric.
+
+Let $g_{ij}$ be the four-vector of changes to unnormalized totals for alternative $j$ at request $i$. Let $d$ be the vector of deficits, which may be negative. Minimize $\sum_{ij}x_{ij}$ subject to
+
+$$
+\sum_{ij}g_{ij}x_{ij}\ge d,\qquad
+\sum_j x_{ij}\le 1,\qquad x_{ij}\in\{0,1\}.
+$$
+
+Zero choices on a row means keeping the incumbent. A feasible policy supplies exactly such indicators. Conversely every integral solution specifies a simultaneous choice on each row, and its cost is its number of switches. This is a retrospective assignment problem. No policy is thereby given a way to identify the right rows.
+
+For any $\lambda\ge0$ a lower bound is
+
+$$
+L(\lambda)=\lambda^\top d-\sum_i\max\{0,\max_j(\lambda^\top g_{ij}-1)\}.
+$$
+
+Indeed each switched row contributes its multiplier-weighted benefit minus one at most equal to the subtracted maximum. Sum over the rows and use the four inequalities. This holds also for fractional per-row assignments. Evaluate the multipliers independently and compare with the relaxation. Round the bound upward only after accounting for numerical tolerance. In 26 of 27 feasible instances this proves the observed integer minimum by rounding. The last requires the integer solver's stronger lower bound. A continuous relaxation can even be feasible when no deterministic rule is, as the two-option test demonstrates.
+
+[Diagnostic results](evidence/FIG.md) · [Integer and fractional calculations](src/fig.py) · [Exhaustive checks](tests/test_fig.py)
+
+## 984. Making the final choice with already purchased words
+
+Fix the observations up to and including the last paid address. Each possible output $i$ has an address $a_i$ and normalized answer $t_i$. Let $m_s>0$ denote the score of address $s$, and let $r_j\ge0$ denote a share assigned to representative answer $j$ at that address. Assume $\sum_{j:a_j=s} r_j\le1$. This holds for a single reliability in $[0,1]$ or a half allocation to two such reliabilities. Unobserved sites without a representative get zero shares. Put $Z=\sum_s m_s$ over the original addresses, counting each once. Construct a surrogate in which the source has probability $m_s/Z$ and, conditionally, the correct text is $t_j$ with share $r_j$. Assign the remaining mass to a special value giving zero text credit for every permitted action.
+
+For location bonus $c\ge0$, expected text F1 plus $c$ times source accuracy is maximized by maximizing
+
+$$
+ \sum_j m_{a_j}r_j\, F_1(t_i,t_j)+c\,m_{a_i}.
+$$
+
+This follows by summing separately over the representative texts and over all states with source $a_i$, then multiplying by $Z$. If the task gives text credit only at the right address, include $\mathbf1\{a_i=a_j\}$ inside the sum. A repeated location does not get twice the source bonus. The extra incumbent multiplier is a different heuristic unless a corresponding action-dependent reward is wanted. Neither the reliability proxy nor the source masses are guaranteed to describe human answers. Agreement on words alone does not establish a correct address.
+
+After a prefix has been purchased, all terms depending on replies at unpaid locations have zero share or use the compact proposal known before the first purchase. Changing any other unpurchased observation therefore leaves the choice invariant. The bill does not change. For each fixed path and depth, identical action arrays yield identical article totals. Compute those totals once per identical array, then restore every entry for the mixture and paired comparisons. No comparison across different debits is needed for this identity.
+
+[Rules](MINT-RULES.md) · [Decision](src/mint_rules.py) · [Article aggregation tests](tests/test_mint_grade.py)
+
+## 985. Which quotation starts become identifiable at higher resolution?
+
+Fix a list of physical starts and their literal continuations, each followed by a special token outside the ordinary vocabulary. Partition the starts by their prefix of $d$ tokens. A class can only split as $d$ increases. A singleton needs no further token and a shared completed suffix remains ambiguous. Therefore the number of singleton addresses never decreases. Two starts with identical complete continuations cannot be distinguished by copying alone. No version of this argument asserts that a singleton is correct.
+
+For a node $u$ with legal next tokens $T_u$, write $p_t$ for a model’s ordinary probability of $t$ given the prompt and the path to $u$. Assign its child masses by
+
+$$
+m(ut)=m(u)\frac{p_t}{\sum_{r\in T_u}p_r},\qquad m(\varnothing)=1.
+$$
+
+Propagate an absorbing class unchanged. The legal masses sum to one on every cut by induction. Splitting each class equally among its member starts yields a probability law on physical addresses. At every finer depth the sum on each earlier class is unchanged. Individual addresses may gain or lose mass and the most likely one may move. Without the denominator, some probability is lost at each split and shallow singleton paths have fewer opportunities to lose it.
+
+The law can be resolved continuously within a split. Let $b$ be the uniform allocation of the parent mass to its addresses, $c$ the allocation implied by its children, $0\le t\le1$, and $x(0)=b$. The constant vector field $\dot x=c-b$ is the negative gradient of $\langle b-c,x\rangle$. Its exact solution $x(t)=(1-t)b+tc$ stays nonnegative and preserves mass. This interpolation is available equally to a direct reader. A drawing with more intermediate arrows adds no observations. Only evaluating additional branches can change the target $c$.
+
+To check shape sensitivity, suppose each competing log probability changes by at most $\epsilon$. The best legal token cannot change if its margin over second place is strictly greater than $2\epsilon$. The log normalizer changes by at most $\epsilon$, by bounding its sum above and below by a common exponential factor. A normalized log probability can consequently move by $2\epsilon$ per active split. A path has at most $d$ such splits. Uniform division adds no error, so a log gap larger than $4d\epsilon$ is sufficient to preserve the winning address. A pilot maximum on sampled nodes is not a uniform error bound.
+
+[Generation plan](HAZEL-READ.md) · [Branch calculation](src/hazel_flow.py) · [Exhaustive prefix checks](tests/test_hazel.py) · [Literal identity checks](tests/test_hazel_measure.py)
+
+## 986. An optimistic score for paying to test one more source
+
+Let $S$ take values in the eight candidate sources or a missing-source outcome. Suppose a measurement $X_j$ tests $S=j$ only, with likelihood ratio $L_j$ against a common negative law. Assume conditional independence given $S$. With prior $p_j$ and single-test posterior $q_j$, Bayes' formula gives $L_j=\operatorname{odds}(q_j)/\operatorname{odds}(p_j)$. For a realized adaptive prefix, the next chosen address is a deterministic function of past measurements, or is drawn by an independent scheduler conditional on that history. Its selection probability cancels from the likelihood ratio. The full posterior is therefore proportional to
+
+$$
+m_j=\begin{cases}(1-p_j)q_j/(1-q_j)&j\ \text{observed},\\p_j&\text{otherwise}.\end{cases}
+$$
+
+The missing-source mass is unchanged before normalization. Multiple measurements at a single site and arbitrary dependent signals require different likelihoods. Forecasts from shared models need not obey these assumptions.
+
+Write $\pi$ for the normalized masses and $w_j$ for a difficulty premium. Imagine tests that would return a perfect answer at their true address and otherwise retain the current answer. Pay text credit only at the true site. If the incumbent has reliability $r$ at its own address $a$, testing the as yet unopened set $B$ gives expected improvement
+
+$$
+\sum_{j\in B} w_j\pi_j(1-r\mathbf 1\{a=j\}).
+$$
+
+The events that the individual tests succeed are disjoint, which proves additivity. If one must begin with $j_0$, the best set of size $b$ contains $j_0$ and the largest $b-1$ remaining gains by the exchange argument. Maximize the resulting sum divided by $b$ for $1\le b\le |B_\mathrm{available}|$. This is an optimistic score for a constrained order in this thought experiment. It is not necessarily a bound on the utility of a real reader that may learn about other sites or change a previously returned answer incorrectly. It uses no future observations.
+
+[Scores](src/apricot.py) · [Exhaustive prefix and posterior checks](tests/test_apricot.py) · [Experiment](evidence/APRICOT.md)
+
+## 987. Expected correctness of every edit and the limit of answer persistence
+
+Fix a calibration group of versions of the same question at one width. The classifier sees its own version only. For each item $i$, logits $z_i$ define a randomized action with probabilities $p_i=\operatorname{softmax}(z_i/T)$. Given this fixed labeled group, draw actions independently using that policy. The chance of answering all versions correctly is
+
+$$
+P_G=\prod_{i\in G}p_{i,y_i}.
+$$
+
+If any true answer is inadmissible, the product is zero. Otherwise the partial derivative of $P_G$ with respect to the success probability of one version is $\prod_{j\ne i}p_{j,y_j}$. Through softmax, the gradient for each item is
+
+$$
+\nabla_{z_i}P_G = \frac{P_G}{T}\left(e_{y_i}-p_i\right).
+$$
+
+It vanishes for an impossible group. By the product rule an accumulated prediction error on the other versions reduces the expected gain of improving this one. This can reward already tractable groups. It motivates keeping ordinary log loss and measuring individual accuracy and hard cases separately. A uniform random tie-break appears as $T$ tends to zero at equal maximum logits. Deployed answers use deterministic argmax. Maximizing a product at positive temperature need not maximize deterministic group accuracy.
+
+For any fixed labels and nested observations, success at every level implies success at the first one. Freezing the first verdict attains equality identically under this particular criterion. This proves that maximizing persistence by itself can reward ignoring subsequent evidence. Always compare both recovery of initially missed answers and loss of initially correct ones, on the full cohort. A wrong answer merely repeated does not contribute to any of the correctness scores.
+
+[Objective](LAVENDER-FIT.md) · [Gradient](src/lavender_fit.py) · [Tests](tests/test_lavender_fit.py)
+
+## 988. What is the greatest disagreement two proposed answers could have?
+
+Let $A,B$ be finite word multisets. A match counts repetitions up to the smaller multiplicity in the two bags. Write $a=|A|\ge b=|B|$, $c=|A\cap B|$, $d=a-c$, $e=b-c$ and $t=|T|$ for a reference $T$. Write $F(A,T)=2|A\cap T|/(a+t)$, using zero if either bag is empty. The largest absolute change for any one reference also bounds the change for the maximum over any common list of references, by applying the same inequality at a maximizing reference on each side.
+
+**Bound from three counts.** Every absolute difference is at most $U=2d/(a+d)$ for $a>0$, otherwise zero. To see it, put $x=|A\cap T|$, $y=|B\cap T|$. Then $x-y\le\min(t,d)$. Since $a\ge b$ the forward difference is at most $2\min(t,d)/(a+t)\le U$. For the reverse, when $t\le e$ it is at most $2e/(b+e)\le U$ if $b>0$. When $t\ge e$,
+
+$$
+F(B,T)-F(A,T)=
+\frac{(a-b)F(B,T)+2(y-x)}{a+t}
+\le\frac{d+e}{a+e}\le U.
+$$
+
+The last inequality follows from $(d-e)(a-d)\ge0$. If $b=0$ the reverse difference is nonpositive. For sets, take $T=A\setminus B$. The bound is exact. That witness also works for multisets when all additional copies are of words absent from $B$. The original equality for arbitrary repeated words failed its first test. If $A$ consists of two copies of the one word of $B$, the bound is $2/3$, whereas the largest possible change is $1/3$. An extra copy can still match the other answer.
+
+**An exact recurrence.** Consider the ordered difference $F(A,T)-F(B,T)$, now allowing either answer to be longer. For fixed $x$, shrink $T$ to its intersection with $A$. This preserves $x$ and does not increase $y$. To assess whether the deleted words might help by diluting $B$, replace them by unseen words at the original length. We need maximize
+$$g(t)=\frac{2x}{a+t}-\frac{2y}{b+t},\qquad t\ge x,\quad 0\le y\le x.$$
+If $a\le b$, it is nonincreasing. If $a>b$ and $x=y$ it is nonpositive. When $a>b$ and $x>y$, its supremum is at $t=x$ or at a stationary point. At any such point $y/(b+t)^2=x/(a+t)^2$, so
+$$
+g(t)=\frac{2x(a-b)}{(a+t)^2}
+\le\frac{a-b}{2a}\le\frac{a-b}{a+b}\le F(A,A)-F(B,A).
+$$
+Here $(a+x)^2\ge4ax$. The limit at infinity is zero. Thus some maximizing reference is a submultiset of the favored answer. Empty cases follow directly. No bound on reference length or vocabulary is needed.
+
+Initialize $D_0(0)=0$ and all other entries to infinity. For the next word with multiplicities $u,v$ in the two answers, compute
+$$D_{i+1}(x)=\min_{0\le k\le\min(u,x)}\big[D_i(x-k)+\min(k,v)\big].$$
+By partitioning submultisets according to $k$, the final $D(x)$ gives the smallest possible overlap with $B$ of a size-$x$ submultiset of $A$. Maximize $2x/(a+x)-2D(x)/(b+x)$ over $1\le x\le a$ and zero. Repeat in the reverse direction. The larger value is the exact answer. Rolling arrays use linear storage and at most quadratic arithmetic in the combined token count. When the bound has a witness, the recurrence can be skipped.
+
+[Correction before grading](NECTARINE-COUNTS.md) · [Rule](src/nectarine.py) · [Exhaustion](tests/test_nectarine.py). This measures sensitivity to changing the proposed answer. Two identical incorrect answers give zero. No truth guarantee follows from agreement.
+
+## 989. A stopping time measured on representable source boundaries
+
+Let $j$ index just the eligible observed word cuts of one proposed continuation. At each such cut the model assigns log probabilities $s_j$ to stopping and $c_j$ to the next literal token. If these are distinct outcomes, the conditional probability of stopping among these two alternatives is $h_j=\sigma(s_j-c_j)$. If they are the same token we have no experiment, so leave that cut out. A word boundary inside a merged token is not another observation.
+
+Put $S(0)=1$ and solve $S'(t)=-r_j S(t)$ on $(j-1,j)$ for constant $r_j=\log(1+\exp(s_j-c_j))$. Then
+$$
+S(j)=S(j-1)e^{-r_j}=S(j-1)(1-h_j),\qquad
+P_j=S(j-1)-S(j)=S(j-1)h_j.
+$$
+It follows by telescoping that $\sum_{j=1}^m P_j+S(m)=1$. This gives the direct recurrence, an independent numerical check and an exact solution without rendering a raster. It is an equation in available decisions. Its clock counts possible cuts, not the physical length or number of model tokens before each one. The survival past the last observation is a censored tail. Moving that probability to the last word would fabricate an endpoint.
+
+The two-way conditional probability does not establish that the next token really is one of these two, or that a user needs the words that a model prefers to copy. A model could assign the same two logits to two distinct questions with different human endpoints. The diagnostic estimates this loss directly. [Calculation](src/hazel_first.py) · [Checks](tests/test_hazel_first.py) · [Fitting-only result](evidence/HAZEL-FIRST.md)
+
+## 990. How much context reaches either side of a gap?
+
+Take the unweighted path on $n$ positions with its graph Laplacian $L$. Let $B$ be the nonempty set of positions still receiving updates and $I$ its complement. At the physical ends, path degrees count only actual neighbors. Fix $u_B=0$. Each component of a stored vector $Z_i$ at an omitted position enters independently as a source,
+$$
+L_{II}u_I=Z_I,\qquad J_B=-L_{BI}u_I.
+$$
+Only $J_B$ is needed. The principal minor is positive definite for nonempty $I$ because its energy equals the sum of squared edge differences for a vector extended by zero at $B$. Vanishing energy forces a constant, hence zero. The same flux follows by integrating time-dependent heat transport with absorbing boundaries, $\dot v=-L_{II}v,\ v(0)=Z_I$. All eigenvalues are positive, so $\int_0^\infty v(t)\,dt=L_{II}^{-1}Z_I$. With $I$ empty all incoming fluxes vanish.
+
+**Flux without a matrix inverse.** To find the effect on one boundary value, prescribe 1 there and 0 at the other active positions and harmonically extend those numbers to $I$. If $p_B$ denotes these values, $p_I=-L_{II}^{-1} L_{IB}p_B$. Symmetry gives $p_B^\top J_B=p_I^\top Z_I$. A discrete harmonic function has constant first difference on each interior gap and vanishing first difference along either exterior tail. Thus for an omitted position $i$ between adjacent retained positions $a<b$, its two coefficients are
+$$
+p_{i\to a}=\frac{b-i}{b-a},\qquad p_{i\to b}=\frac{i-a}{b-a}.
+$$
+Exterior positions send all their input to the nearest active boundary.
+
+Every column of this transfer is nonnegative and sums to 1. Adding the retained rows' own inputs preserves the total of every signed feature channel. At an interior source the weighted recipient coordinate equals $i$ itself. At an exterior source it equals the nearest clamped coordinate. Consequently the first moment equals that of the data after clamping positions to the active extent. This is the unique split between the two neighbors preserving both mass and that moment. Uniform and nearest assignment preserve mass but in general lose the moment. For a test function with second derivative bounded by $M$, linear interpolation changes its value at $i$ by at most $M(i-a)(b-i)/2$ on an interior gap, by the interpolation remainder. This does not bound the error of the nonlinear trained reader.
+
+The implementation deposits left arrivals and right arrivals separately, keeping their means and masses. Counts recover the pre-normalized totals. The **neural** map subsequently normalizes channels, and need not retain invertibility. It retains a source pointer for every surviving endpoint. A linear sweep costs $O(nd)$ operations for $d$ features, with output proportional to the active count. A single assignment uses the same solution as the continuous-time limit. Neither storage nor elapsed time follows from the count of surviving joint updates.
+
+[Plan](LINDEN.md) · [Native sweep](native/linden.cpp) · [Independent solve](src/linden.py) · [Mass, moment, offset and boundary tests](tests/test_linden.py)
+
+## 991. Learn a nonnegative measure through complete inclusion
+
+Suppose $p_{ab}$ is probability on a finite set of legal half-open word intervals with integers $a<b$. The field
+$$
+  F(x,y)=\sum_{a\ge x,\;b\le y}p_{ab}
+$$
+specifies the chance that the **whole** target lies in a view. In continuous coordinates this is the bounded solution of $-\partial_x\partial_y F=\sum p_{ab}\delta_{(a,b)}$ that vanishes for sufficiently large $x$ or sufficiently small $y$. Integrate from those two boundaries. The mixed derivative of a difference of solutions vanishes, so its remaining terms depend on just one argument each. The two boundary conditions remove both. Interpret the step function at jumps by its inclusive convention above. On the lattice the inversion is
+$$
+ p_{ab}=F(a,b)-F(a+1,b)-F(a,b-1)+F(a+1,b-1).
+$$
+Nonnegative recovered entries and the boundary conditions make increasing a screen monotone in probability. A score of the left and right ends separately cannot generally determine $F$. For instance the two equal mixtures of $[0,3),[1,4)$ and $[0,4),[1,3)$ have identical endpoint marginals. Their values at $(1,3)$ are 0 and $1/2$. Closing every candidate on protected sentences first pushes the law forward to the closed spans. Inversion then recovers only the merged masses. It need not recover the edges that were present before closure.
+
+Three slices do not determine the full field either. All mass beyond the longest width is invisible. Even on shorter intervals, take the mixtures just described. For $w\ge4$, every window of length $w$ that could cover just one of these four endpoints has the same expected inclusion in both mixtures. More explicitly, on the four spans $1\{a\ge x,b\le x+w\}=1-1\{a<x\}-1\{b>x+w\}$ because the two failures cannot occur together. Thus **every** sliding observation at widths 48, 112 and 224 agrees, although the full laws differ. Include a separate joint classification term.
+
+## 992. A proper screen score and the cost of its derivative
+
+For a fixed origin $x$, width $w$, predictive intensity $h=F(x,x+w)$ and binary label $Y$, take $h-Y\log(h+\epsilon)$ with $\epsilon=0.001$. This unshifted formula alone would be minimized at $\max(0,\mathbb E Y-\epsilon)$. To make the score proper at the floor use
+$$
+ \ell(h,Y)=h-(Y+\epsilon)\log(h+\epsilon).
+$$
+Its expected derivative $(h-\mathbb E Y)/(h+\epsilon)$ changes sign at the event probability. One may subtract the constant at $h=0,Y=0$ to make blank placements contribute exactly zero. Integrate over integer origins, divide each width by $w$, and average the widths. The true field minimizes this risk whenever representable. Restricting the forecast family to a finite local dictionary, training with surrogate interval labels, or adding another loss can move that optimum. Fitting confidence on continuous windows also does not by itself calibrate a collection of disjoint excerpts.
+
+For each interval, the set of origins covering it is $[b-w,a+1)$ or empty. A difference of two impulses at those boundaries and one cumulative sum gives $h$. Insert the two edges of the true event also. Within each resulting segment the intensity and label are constant, so multiplication by its length integrates the score exactly. Integrating the derivative once on the same axis gives every derivative with respect to a mass as a difference of two prefix values. Write $d_i$ for these integrals. If $p=\mathrm{softmax}(z)$, the derivative with respect to $z_i$ is $p_i(d_i-\sum_jp_jd_j)$ within its own group by the chain rule. Add the joint classification gradient when used. The positive diagonal supplied to the tree optimizer is a step-size approximation. It is not the exact Hessian.
+
+Sorting $m$ interval events per width needs $O(m\log m)$ comparisons once, with $O(m)$ additional space. Each training sweep at fixed width then takes $O(m)$ time independent of the number of unrepresented book words. A direct interval sweep implements the same operator and has the same bound. These facts give neither an advantage over optimized direct code nor a bound on human accuracy.
+
+[Design](SYCAMORE.md) · [Calculation](src/sycamore.py) · [Independent integer scans and differentiation checks](tests/test_sycamore.py)
+
+## 993. When a shorter view makes the right verdict impossible
+
+A deterministic decision based on $X$ must give identical answers at identical $X$. Let $X$ include the question and rendered evidence, optionally the earlier renderings, and the width. The last coordinate lets the rule change with width. Exclude page identifiers, unexposed words, device state and differences in execution order. Each group requires one correct label for every version at every requested width.
+
+**An exact upper limit on this finite sample.** Remove groups containing an answer outside the prediction vocabulary. Remove groups assigning different labels to the same $X$. For each remaining group $g$, the requirements form a partial map $f_g$. Join two groups by an edge if their maps disagree somewhere on their common domain. The largest possible count of successful groups is the independence number of this graph.
+
+Indeed, simultaneously successful groups cannot be adjacent. Conversely the union of the maps from any independent set is a function, and may be extended arbitrarily. This proves sharpness even if unrelated groups contain identical observations. One may solve components independently and at any vertex take the better of deleting it and deleting its closed neighborhood with one unit of credit. This exponential search is useful when there are few conflicts. It has access to the labels and says nothing about a learnable rule. For a history-aware observer the optimum for success at **all** three screens equals the optimum on the first alone. The first is required, and every later decision can repeat it. For the current-screen observer this need not hold. A successful group may need a genuinely different reply *across versions*, even when repeating replies *across widths* suffices.
+
+**Minimum joint exposure.** Give version $i$ a list of whole sentences. Each sentence $s$ costs $c_{is}$ words and has a set $M_{is}$ of witnesses. It witnesses the pair $(i,j)$ if its exact word sequence is absent from the entire text of $j$. For any required set of pairs $R$, first retain only bits in $R$. For each version start with cost zero on the empty set and infinity elsewhere. At each sentence keep the old cost and relax from each old $A$ to $A\cup M_{is}$ at the old price plus $c_{is}$. This gives the least price $C_i(B)$ of realizing each **exact** union $B$, by induction on inclusion of the last sentence. Sentences occupy disjoint word positions.
+
+Now initialize $D_0(\varnothing)=0$ and all other entries to infinity. Write
+
+$$
+D_i(U)=\min_{A\cup B=U}\max\{D_{i-1}(A),C_i(B)\}.
+$$
+
+Separating the last version proves that $D_i$ is the smallest maximum screen length over collections giving union $U$. The desired allowance is $D_m(R)$ for $m$ versions. Both directions are constructive. The check recovers the actual sentences, recounts the words and recomputes their union. An optimal placement may be kept at all larger allowances. There are at most six pair bits for four versions. A witness requires a genuine difference in literal wording. Even displaying every witness does not imply a reader knows which change matters. Conversely a deletion, reordering or incidental choice of context can yield distinct observations without a witness.
+
+[Plan](THISTLE.md) · [Calculation](src/thistle.py) · [Exhaustive small comparisons](tests/test_thistle.py)
+
+## 994. Learn which differences to reveal by propagating sets of witnessed edits
+
+**Reducing the path menu.** Fix one text, its whole sentences and caps $a\le b$. Any feasible ordered pair $S\subseteq T$ can be enlarged to an inclusion-maximal $T'$ within $b$, then to an inclusion-maximal $S'$ inside $T'$ within $a$. Neither operation removes a previously visible sentence. Each witness survives. Doing this independently for every version preserves the best achievable value of any increasing function of the witnessed edge sets. It can change a stochastic model over the menu. It need not preserve an optimum for signed scores, the absence of identical rendered inputs, or reader accuracy. [Enumeration test](tests/test_catnip.py)
+
+**Training signals.** In a group of $m$ versions index the at most six unordered pairs by bits. Let $T$ be the set whose required verdicts differ, or alternatively all pairs. Each version $i$ independently draws a complete path $p$ with probability $P_i(p)$ proportional to $\exp(s_i(p))$. At a fixed screen let $B_i(p)$ be the set of edges for which this path on version $i$ shows a literal witness. A bit can be supplied only by one of its two endpoints. Define
+$$
+q_i(A)=\sum_{p:B_i(p)\cap A=\varnothing}P_i(p).
+$$
+
+Then the probability of witnessing every required edge is exactly
+$$
+J=\sum_{A\subseteq T}(-1)^{|A|}\prod_i q_i(A).
+$$
+
+To see this, expand the product over required edges of one minus the indicator of an unseen edge. A set of edges is entirely unseen precisely when every version avoids it. Only the independent randomizations of the decisions are used in the product. This calculation makes no independence assumption on human edits or labels. The probability of covering an empty requirement is one. In general $J$ is different from the product of individual edge success probabilities.
+
+**How a signal reaches one sentence.** Aggregate each version's probability into bins $u_i(B)$ indexed by its exact witness set. Then $q_i(A)=\sum_{B\subseteq \bar A}u_i(B)$. Starting with the bins, loop over each bit and at each index containing that bit add the value at the index without it. After visiting $k$ bits, the value includes precisely the subsets obtained by optionally clearing these $k$ bits. Complementing the final index gives all $q_i$. Differentiation first multiplies the coefficient of each subset by the product of all *other* versions' avoidances. Prefix and suffix products do this even at a zero. Undo the complement permutation and apply the transpose of the subset sum to get $g_i(B)=\partial J/\partial u_i(B)$. The derivative at one path is
+
+$$
+\frac{\partial J}{\partial s_i(p)}
+=P_i(p)\left(g_i(B_i(p))-\sum_r P_i(r)g_i(B_i(r))\right).
+$$
+
+This centered difference sums to zero over paths. Add the signals over widths and groups with their registered weights. The score is additive in the visible sentences so the gradient for a sentence feature is the sum of its contributions over all relevant paths. At $d$ pair bits and $P$ total paths, the work per screen after computing the masks is $O(P+m(d+1)2^d)$ for one group, avoiding the product of its path counts. Using just singleton edge terms instead gives the exact mean edge success. For ordinary endpoint success, subtract the constant $m-2$ nonincident avoidances before averaging the two endpoint avoidances of each edge. These equations have different optima. A more accurate gradient of one does not establish that it is the better training target.
+
+[Experiment](CATNIP-FIT.md) · [Calculation](src/catnip.py) · [Audit](tests/test_catnip.py)
+
+## 995. Accurate confidence in the current answer need not identify which question to read
+
+Let $X$ contain only observations available before any purchase. Write $C$ for correct source, $Y\in[0,1]$ for the current text's human overlap and $p=P(C\mid X)$. Define $\mu=E[Y\mid X,C]$ and $\nu=E[Y\mid X,\neg C]$, assigning any value in $[0,1]$ on null events. The conditional mean is
+
+$$
+m=E[Y\mid X]=p\mu+(1-p)\nu.
+$$
+
+Even with known $p,\mu$, the lower estimate $p\mu$ can miss by $1-p$ because another page may contain the right words. That endpoint is attained by making the text perfect on the wrong page. For estimated values $\hat p,\hat\mu$ in the unit interval the absolute error is at most $|\hat p-p|+p|\hat\mu-\mu|+1-p$, by splitting the product difference at $p\hat\mu$. The same identity explains why an estimate already trained for $m$ need not benefit from multiplication by $p$.
+
+**Proper error measurements.** Conditioning on $X$, squared loss in predicting $x$ is the conditional variance plus $(x-m)^2$. Expected fractional log loss is $-m\log x-(1-m)\log(1-x)$, minimized at $m$ by its derivative $(x-m)/(x(1-x))$ and continuity at the relevant endpoints. Restricting to correct sources changes $m$ to $\mu$. If $x$ is a logistic response to a fixed offset, an unpenalized intercept and features, differentiation of mean log loss in that intercept gives the mean residual. At a stationary point the fitted mean equals the training mean, including with a slope penalty. None of these facts implies that a new collection is calibrated.
+
+**Decision sensitivity.** Given fixed address beliefs and nonnegative weights, each package in [the opening rule](PANSY-RULES.md) is affine in $x$ with slope $-w_c p_c/k$. The maximum over packages, beliefs and a constant floor is nonincreasing and Lipschitz with constant $\max_p w_c p_c$. For a fixed number of independent first calls, if each bid is within $\epsilon$ of expected gain, taking the highest $B$ bids loses at most $2B\epsilon$ in total expected gain. Sum the errors on that choice and on the truly best choice and use the maximizing property for estimated bids. This bound requires a direct error guarantee for **gain**. A correct answer forecast alone cannot give it. Two proposals can have known scores 0.1 and 0.2 while a read leaves the first unchanged and makes the second perfect. Highest current risk selects the first and loses 0.8. Later paid choices introduce further dependence. This is why we measure forecast error and reallocate whole queues separately.
+
+[Calibration](src/pansy_fit.py) · [Offers](src/pansy_rules.py) · [Queue experiment](experiments/pansy_grade.py)
+
+## 996. The cost of the best competitor can change at the same time as our quality
+
+Use one draw at a time. Let vector $d_i$ be the four mean differences of alternative $i$ from the eight-call reference and $c_i$ its cost in expensive calls per question. Indexing the alternatives includes the reference $(0,8)$ and a zero-read choice. For a common nonnegative tolerance $e$, minimize $c^\top x$ over the probability simplex in $x$ subject to $\sum_i x_i d_i\ge -e\mathbf{1}$. Call the result $C(e)$. The minimization expresses a query-independent random choice. This relaxation favors the competitor when the optimal fractions are not integer multiples of the reciprocal of the number of questions.
+
+**A check on every price.** For any $u\ge0$, feasibility implies
+$$
+c^\top x\ \ge\ \min_i(c_i-u^\top d_i) - e\mathbf{1}^\top u.
+$$
+This follows by subtracting and adding the weighted sum of the four rewards. A feasible mixture gives an upper bound. Save both its indices and weights, the four multipliers and the intercept. On a given draw two policies with the same cost and identical four numerators on every article represent the same column, including after any replication. Use this equality before pricing. The minimum over all remaining columns checks the lower bound regardless of the optimizer.
+
+**An upper edge on the tolerable loss.** For $0<B<8$ define
+$$
+E(B)=\min_{x\ \mathrm{in\ simplex},\,c^\top x\le B}\ \max(0,\max_j -\sum_i x_i d_{ij}).
+$$
+For $u\ge0$, $\mathbf1^\top u\le1$ and $\lambda\le0$, a lower bound is
+$$
+\min_i(-u^\top d_i-\lambda c_i)+\lambda B .
+$$
+Indeed, the objective at a feasible point dominates $-u^\top\sum_i x_i d_i$, and $\lambda c^\top x\ge\lambda B$. The upper bound again comes from an explicit mixture. The compact simplex and closed constraints give attainment. Thus $E(B)\le e$ exactly when $C(e)\le B$.
+
+Suppose that an adaptive allocation uses mean $a$ and set $B=2a$. For $e<E(B)$ the competitors must spend strictly more than $2a$. For $e>E(B)$ a sufficiently small positive mixture of the optimum at $E(B)$ with a zero-cost candidate has cost strictly below $2a$ and still meets all four constraints. If $E(B)>0$, an optimum attaining $E(B)$ with strictly lower cost would allow a small positive mixture with the eight-call reference and improve the objective. This contradicts optimality. Hence $C(E(B))=B$ in this case. If $E(B)=0$, check $C(0)$ explicitly. Writing $m$ for the largest nonnegative deficit of the adaptive reader, simultaneous quality and halving require $m\le e\le E(B)$, with the zero case just described. A narrow or empty interval can coexist with a decisive gain over the best competitor at the adaptive policy's own cost.
+
+All quantities here are functions of one replicated queue. A confidence interval for one margin with the other price held fixed cannot establish the joint result. Use the same resampled articles for the floor, actual allocation, fixed policies and both programs. The test for a positive gain at equal work remains separate.
+
+[Plan](SUNDEW.md) · [Primal and dual checks](src/sundew.py) · [Independent optimizer tests](tests/test_sundew.py)

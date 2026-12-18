@@ -1,0 +1,13 @@
+# Can we measure ambiguous quote branches with one common reading?
+
+[Task](HAZEL.md) · [Earlier mask bug](evidence/TRIANGLE.md) · [Positions on the first fitting book](results/hazel_pilot_inputs.csv)
+
+The first 30 fitting prompts contain 24,154 possible word addresses. One token singles out 6,614 positions, three single out 22,649 and six single out 23,991. We need 6,298 distinct prefixes to expose all unresolved next choices, including the 30 roots. There are 35,240 tokens in the unmarked book prompts. Every candidate has been tokenized and decoded independently, with the original spacing and a single initial space after the answer header. The ID ending a displayed source piece is the reader's end-of-message token. A repeated suffix stays ambiguous.
+
+## Arithmetic and cost check
+
+Use only the first fitting book. Probe position zero, the longest prompt, the largest branch set and the most typical branch count (smallest difference to the median). Fill any duplicate sites with the earliest remaining ones. Run the fixed local language model with an explicit causal mask and keep its question-specific projected keys and values only within that request. Compute next-token logits for all distinct nonterminal prefixes up to depth six. Stop splitting when only one address is left. Contrast normalization on legal outgoing edges with unconstrained next-token probability. At each resolution up to six, split unresolved mass equally across physical starts. Count a letter as evidence only at its mapped position.
+
+Reproduce the root with an independent ordinary run. Compare the packed branch implementation with cached ordinary forced copies at the first and last active branches at each available depth, and at the highest mass split. Independently concatenate the whole prompt and a tested deep suffix as a check on cached-path arithmetic. Alter a sibling prefix token while fixing layout, leaving all ancestors and unrelated branches unchanged. Check every unaffected logit. Test numerical errors in full-vocabulary log probabilities, conditional preferences and the ordering of legal children. Do not infer bitwise agreement merely from equal decisions.
+
+For up to four most likely starts from the six-token legal law, copy the exact physical suffix, stopping the diagnostic at 112 words or the excerpt end. Record the model's end-of-message score and next source token score at reproducible whole-word cuts, including the normalizer over the full vocabulary. Check token and source positions and an independently evaluated complete input. Record unrepresentable endpoints separately. Preserve peaks, token charges and time. No human support label is needed for this pilot. Freeze a subsequent measurement rule after examining the arithmetic.

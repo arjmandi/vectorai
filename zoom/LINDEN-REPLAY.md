@@ -1,0 +1,7 @@
+# Distinguish optimization arithmetic from delivery arithmetic
+
+[Original pilot](LINDEN-FIT.md)
+
+The first training-only pilot stopped on the initial flux step. Evaluating an ordinary inference loss gave 0.2921806573867798, while evaluating the same expression under automatic differentiation gave 0.2921069860458374. The difference exceeded the planned $10^{-5}$ comparison. This also happened without the adapter. A diagnostic exposed both outputs under differentiation on the first four training batches. Their activations differed by up to 0.033203125 at the output. The independently computed selected start and end maxima stayed the same in these two pilot arms. The training loss reproduced the differentiating probe exactly. Different execution of a floating-point program with and without differentiation can matter. No held-out predictions or new training checkpoints exist yet.
+
+Record the disagreement instead of enlarging the tolerance. Require the exact repeated training loss under an independent differentiation call showing its output, every repeated gradient and state fingerprint in a fresh process, and the original **delivery** calculation at zero injection. Compare physical endpoint winners and numerical gaps from ordinary inference to the training path. Continue to score validation and every displayed answer using the inference path. A changed vote must be counted. Recompute the initial validation outputs and compare across all five arms. Keep every training decision and comparison from the original schedule.

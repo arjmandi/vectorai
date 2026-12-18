@@ -9421,6 +9421,592 @@ refresh_vectorai_receipt GUAVA-CHECK-GRADED
 python -um experiments.guava check verify
 ```
 
+## NH. Reconsider the next purchase after every paid reply
+
+Run [LYCHEE](LYCHEE.md) after NG. Keep the two queues in order. The first-queue catalogue supplies the locked selection. The second queue never grades the remaining alternatives.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lychee*.py
+python -um experiments.lychee_bids pilot export
+refresh_vectorai_receipt LYCHEE-PILOT-BIDS
+python -um experiments.lychee_bids pilot verify
+python -um experiments.lychee_bids tune export
+refresh_vectorai_receipt LYCHEE-TUNE-BIDS
+python -um experiments.lychee_bids tune verify
+python -um experiments.lychee_bids check export
+refresh_vectorai_receipt LYCHEE-CHECK-BIDS
+python -um experiments.lychee_bids check verify
+python -um experiments.lychee_grade tune export
+refresh_vectorai_receipt LYCHEE-TUNE-GRADED
+python -um experiments.lychee_grade tune verify
+python -um experiments.lychee_grade check export
+refresh_vectorai_receipt LYCHEE-CHECK-GRADED
+python -um experiments.lychee_grade check verify
+```
+
+## NI. Bound which errors can be fixed after the last purchase
+
+Run [FIG](FIG.md) after NH. Keep the purchased cells fixed. Gold labels enter only the diagnostic and witness checks.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_fig.py
+python -um experiments.fig export
+refresh_vectorai_receipt FIG-REPORT
+python -um experiments.fig verify
+```
+
+## NJ. Measure correct responses to negation at every width
+
+After ND, rebuild every selected reader from its verified checkpoint and grade the unchanged [test plan](MYRTLE-CHECK.md). The [comparison](evidence/MYRTLE.md) uses aggregate earlier BLUEBELL and DAISY results. Exact repeats require the original batch geometry. The separate right-padding test deliberately changes that geometry.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_myrtle*.py
+python -um experiments.myrtle_read frozen export
+refresh_vectorai_receipt MYRTLE-FROZEN-VIEWS
+python -um experiments.myrtle_read frozen verify
+python -um experiments.myrtle_read ordinary export
+refresh_vectorai_receipt MYRTLE-ORDINARY-VIEWS
+python -um experiments.myrtle_read ordinary verify
+python -um experiments.myrtle_read joint export
+refresh_vectorai_receipt MYRTLE-JOINT-VIEWS
+python -um experiments.myrtle_read joint verify
+python -um experiments.myrtle_read shuffle export
+refresh_vectorai_receipt MYRTLE-SHUFFLE-VIEWS
+python -um experiments.myrtle_read shuffle verify
+python -um experiments.myrtle_grade export
+refresh_vectorai_receipt MYRTLE-GRADED
+python -um experiments.myrtle_grade replay
+python -um experiments.myrtle_grade verify
+```
+
+## NK. Construct every unmarked quote branch and check isolation
+
+[HAZEL](HAZEL.md) uses all 100 earlier book records and MAGNOLIA nominations, plus the same Qwen3 4B reader as DAISY. Keep MLX 0.27.1 in the reader environment. The [pilot](HAZEL-PILOT.md) writes new CSV files in a clean replication. Its timing will vary. Reconstruct prompts and book boundaries before taking the measurements in [the full schedule](HAZEL-READ.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_hazel*.py
+python -um experiments.hazel_inputs pilot export
+refresh_vectorai_receipt HAZEL-PILOT-INPUTS
+python -um experiments.hazel_inputs pilot verify
+python -um experiments.hazel_inputs train export
+refresh_vectorai_receipt HAZEL-TRAIN-INPUTS
+python -um experiments.hazel_inputs train verify
+python -um experiments.hazel_inputs val export
+refresh_vectorai_receipt HAZEL-VAL-INPUTS
+python -um experiments.hazel_inputs val verify
+python -um experiments.hazel_inputs test export
+refresh_vectorai_receipt HAZEL-TEST-INPUTS
+python -um experiments.hazel_inputs test verify
+/opt/homebrew/bin/python3.11 -um experiments.hazel_pilot
+refresh_vectorai_receipt HAZEL-PILOT
+```
+
+## NL. Decide what to return after the final purchase
+
+[MINT](MINT.md) uses the complete candidate and reader traces from MANGO to LYCHEE. Load the original paid endpoint data and build the native kernel with the earlier native extension environment. Commit the 2,400 [rules](MINT-RULES.md) for all paths and both queues before selecting on the first. The article summaries expand duplicate decisions for fixed competitors and preserve all charged reads. Recheck the second queue using only the locked choices.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_mint*.py
+python -um experiments.mint_inputs pilot export
+refresh_vectorai_receipt MINT-PILOT-INPUTS
+python -um experiments.mint_inputs pilot verify
+python -um experiments.mint_inputs tune export
+refresh_vectorai_receipt MINT-TUNE-INPUTS
+python -um experiments.mint_inputs tune verify
+python -um experiments.mint_inputs check export
+refresh_vectorai_receipt MINT-CHECK-INPUTS
+python -um experiments.mint_inputs check verify
+python -um experiments.mint_rules pilot export
+refresh_vectorai_receipt MINT-PILOT-RULES
+python -um experiments.mint_rules pilot verify
+python -um experiments.mint_rules tune export
+refresh_vectorai_receipt MINT-TUNE-RULES
+python -um experiments.mint_rules tune verify
+python -um experiments.mint_rules check export
+refresh_vectorai_receipt MINT-CHECK-RULES
+python -um experiments.mint_rules check verify
+python -um experiments.mint_grade tune export
+refresh_vectorai_receipt MINT-TUNE-GRADED
+python -um experiments.mint_grade tune verify
+python -um experiments.mint_grade check export
+refresh_vectorai_receipt MINT-CHECK-GRADED
+python -um experiments.mint_grade check verify
+```
+
+## NM. Compare three normalizations on the same fit requests
+
+Start after NA and NC. Keep the 10,946 eligible training requests and 1,448 checks. [ALMOND](ALMOND-FIT.md) uses the same model at initialization, seed, examples and order for all three choices. Each training job writes only its best selected model. The next invocation reloads it and regenerates the logits on the held diagnostic.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_almond*.py
+python -um experiments.almond_train local export
+refresh_vectorai_receipt ALMOND-LOCAL-FIT
+python -um experiments.almond_train local verify
+python -um experiments.almond_train shared export
+refresh_vectorai_receipt ALMOND-SHARED-FIT
+python -um experiments.almond_train shared verify
+python -um experiments.almond_train address export
+refresh_vectorai_receipt ALMOND-ADDRESS-FIT
+python -um experiments.almond_train address verify
+```
+
+## NN. Test insurance for lower-ranked evidence
+
+[APRICOT](APRICOT.md) uses NL, preserving all its fixed options for repricing. Recompute the bids with the hidden posterior values replaced and the subsequent order changed. Select at 47 calls per 64 requests using the first queue alone. See the [rules](APRICOT-RULES.md) and [two separate outcomes](evidence/APRICOT.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_apricot*.py
+python -um experiments.apricot_bids pilot export
+refresh_vectorai_receipt APRICOT-PILOT-OFFERS
+python -um experiments.apricot_bids pilot verify
+python -um experiments.apricot_bids tune export
+refresh_vectorai_receipt APRICOT-TUNE-OFFERS
+python -um experiments.apricot_bids tune verify
+python -um experiments.apricot_bids check export
+refresh_vectorai_receipt APRICOT-CHECK-OFFERS
+python -um experiments.apricot_bids check verify
+python -um experiments.apricot_grade tune export
+refresh_vectorai_receipt APRICOT-TUNE-GRADED
+python -um experiments.apricot_grade tune verify
+python -um experiments.apricot_grade check export
+refresh_vectorai_receipt APRICOT-CHECK-GRADED
+python -um experiments.apricot_grade check verify
+```
+
+## NO. Can reward for getting every edit right improve semantic zoom?
+
+[LAVENDER](evidence/LAVENDER.md) uses the frozen DAISY and MYRTLE measurements. Reproduce the [signal selection](LAVENDER-FIT.md), all cross-fitted and full fits, the [optimization check](LAVENDER-STABILITY.md) and the paired comparisons in that order. Use the same LightGBM environment as MYRTLE.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lavender*.py
+python -um experiments.lavender_inputs dev export
+refresh_vectorai_receipt LAVENDER-DEV-SCORES
+python -um experiments.lavender_inputs dev verify
+python -um experiments.lavender_inputs test export
+refresh_vectorai_receipt LAVENDER-TEST-SCORES
+python -um experiments.lavender_inputs test verify
+python -um experiments.lavender_fit dev export
+refresh_vectorai_receipt LAVENDER-DEV-VOTES
+python -um experiments.lavender_fit dev verify
+python -um experiments.lavender_fit test export
+refresh_vectorai_receipt LAVENDER-TEST-VOTES
+python -um experiments.lavender_fit test verify
+python -um experiments.lavender_stability export
+refresh_vectorai_receipt LAVENDER-STABILITY
+python -um experiments.lavender_stability verify
+python -um experiments.lavender_grade export
+refresh_vectorai_receipt LAVENDER-GRADED
+python -um experiments.lavender_grade replay
+python -um experiments.lavender_grade verify
+```
+
+## NP. Can similar answers safely skip a first read?
+
+[NECTARINE](evidence/NECTARINE.md) uses MANGO and QUINCE measurements, the LYCHEE offers and all MINT decisions. The [counterexample](NECTARINE-COUNTS.md) precedes signal computation. Fit on the first queue before opening the second queue for grading.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_nectarine*.py
+python -um experiments.nectarine_signals pilot export
+refresh_vectorai_receipt NECTARINE-PILOT-SIGNALS
+python -um experiments.nectarine_signals pilot verify
+python -um experiments.nectarine_signals tune export
+refresh_vectorai_receipt NECTARINE-TUNE-SIGNALS
+python -um experiments.nectarine_signals tune verify
+python -um experiments.nectarine_signals check export
+refresh_vectorai_receipt NECTARINE-CHECK-SIGNALS
+python -um experiments.nectarine_signals check verify
+python -um experiments.nectarine_grade tune export
+refresh_vectorai_receipt NECTARINE-TUNE-GRADED
+python -um experiments.nectarine_grade tune verify
+python -um experiments.nectarine_grade check export
+refresh_vectorai_receipt NECTARINE-CHECK-GRADED
+python -um experiments.nectarine_grade check verify
+```
+
+## NQ. How informative are the first six copied tokens?
+
+[HAZEL-FIRST](evidence/HAZEL-FIRST.md) uses the first four completed fitting records from the [reading plan](HAZEL-READ.md) and stored fitting labels. Recreate those measurements by running the train capture below after the earlier pilot, retaining the inputs and fixed shape. These tests read no validation or evaluation labels.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+/opt/homebrew/bin/python3.11 -um experiments.hazel_read train export
+python -m pytest -q tests/test_hazel*.py
+python -um experiments.hazel_first export
+refresh_vectorai_receipt HAZEL-FIRST-COUNTS
+python -um experiments.hazel_first verify
+```
+
+## NR. Verify the coverage score on the fitting books
+
+[SYCAMORE](evidence/SYCAMORE-CHECK.md) uses the training inputs from NK and the original GUTEN geometry. It requires no new GPU replies. The rare-event check tests the optimum independently of the sweep.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sycamore.py
+python -um experiments.sycamore_check export
+refresh_vectorai_receipt SYCAMORE-PROBE
+python -um experiments.sycamore_check verify
+```
+
+## NS. Check the book reader on four fitting books
+
+[SYCAMORE pilot](evidence/SYCAMORE-PILOT.md) requires the exposures from NQ and the older raw16 TULIP profile. The historical comparison also needs the earlier reports through MARIGOLD. The four fitting books are never counted as new evidence.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sycamore*.py
+python -um experiments.sycamore_fit pilot first fit
+refresh_vectorai_receipt SYCAMORE-PILOT-FIRST
+python -um experiments.sycamore_fit pilot first repeat
+python -um experiments.sycamore_fit pilot prefix fit
+refresh_vectorai_receipt SYCAMORE-PILOT-PREFIX
+python -um experiments.sycamore_fit pilot prefix repeat
+python -um experiments.sycamore_fit pilot copy fit
+refresh_vectorai_receipt SYCAMORE-PILOT-COPY
+python -um experiments.sycamore_fit pilot copy repeat
+python -um experiments.sycamore_predict pilot export
+refresh_vectorai_receipt SYCAMORE-PILOT-VIEWS
+python -um experiments.sycamore_predict pilot verify
+python -um experiments.sycamore_grade pilot export
+refresh_vectorai_receipt SYCAMORE-PILOT-GRADED
+python -um experiments.sycamore_grade pilot verify
+python -um experiments.sycamore_report audit
+python -um experiments.sycamore_report pilot
+refresh_vectorai_receipt SYCAMORE-PILOT-SUMMARY
+python -um experiments.sycamore_report pilot_check
+```
+
+## NT. Which limits survive when fewer words are visible?
+
+[THISTLE](evidence/THISTLE.md) uses the frozen BLUEBELL views. The public replay regenerates both the exposure and edit comparisons from passage arrays without fitting a reader. Export and verify also need the original inputs and LAVENDER measurements. In the ceiling table −1 marks an unavailable observer check on training or development. Test has both observers.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_thistle.py
+python -um experiments.thistle export
+refresh_vectorai_receipt THISTLE-TABLES
+python -um experiments.thistle replay
+python -um experiments.thistle verify
+```
+
+## NU. Transfer context across a gap in the reader
+
+[LINDEN](LINDEN.md) uses the [two acquisition points](LINDEN-FIT.md), [training and inference arithmetic](LINDEN-REPLAY.md) and the existing PINE, ROWAN and MAPLE training data. Requires the MLX environment. Reopen the selected checkpoint to check the held diagnostic as well as predictions. Training time includes concurrent work.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_linden*.py
+python -um experiments.linden_pilot export
+refresh_vectorai_receipt LINDEN-PILOT
+python -um experiments.linden_pilot verify
+python -um experiments.linden_fit flux export
+refresh_vectorai_receipt LINDEN-FLUX-FIT
+python -um experiments.linden_fit flux verify
+```
+
+## NV. Learn a sentence selection rule from related edits
+
+[CATNIP](evidence/CATNIP.md) takes the same inputs as THISTLE. Fitting uses single-thread LightGBM and scikit-learn as in the main environment. The two `replay` commands recompute the comparisons from anonymous counts without the training data. The `verify` commands additionally reopen all source views and check every literal position.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_catnip*.py
+python -um experiments.catnip_features export
+refresh_vectorai_receipt CATNIP-FEATURES
+python -um experiments.catnip_features verify
+python -um experiments.catnip_fit export
+refresh_vectorai_receipt CATNIP-FITTED
+python -um experiments.catnip_fit verify
+python -um experiments.catnip_views dev export
+refresh_vectorai_receipt CATNIP-DEV-VIEWS
+python -um experiments.catnip_views dev verify
+python -um experiments.catnip_grade dev export
+refresh_vectorai_receipt CATNIP-DEV-GRADED
+python -um experiments.catnip_grade dev replay
+python -um experiments.catnip_grade dev verify
+python -um experiments.catnip_views test export
+refresh_vectorai_receipt CATNIP-TEST-VIEWS
+python -um experiments.catnip_views test verify
+python -um experiments.catnip_grade test export
+refresh_vectorai_receipt CATNIP-TEST-GRADED
+python -um experiments.catnip_grade test replay
+python -um experiments.catnip_grade test verify
+```
+
+## NW. Recompute the full-page reader and its matched direct alternatives
+
+[ALMOND](evidence/ALMOND.md) has a public comparison that requires only the released counts. The command `python -um experiments.almond_public verify` reconstructs both historical prefixes and checks the 968 paired rows without a source page, private prediction or neural runtime. The longer reconstruction below also requires the earlier captures in NC, the trained variants in NM and the private inputs reconstructed by the preceding experiments. Both `almond_history` and `almond_pair` use those reconstructions, including for their own intermediate replay commands. Keep one numerical thread throughout and the earlier MLX and LightGBM environments.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_almond*.py
+python -um experiments.almond_read origin train export
+refresh_vectorai_receipt ALMOND-ORIGIN-READ-TRAIN
+python -um experiments.almond_read origin train verify
+python -um experiments.almond_read origin validation export
+refresh_vectorai_receipt ALMOND-ORIGIN-READ-VALIDATION
+python -um experiments.almond_read origin validation verify
+python -um experiments.almond_read local train export
+refresh_vectorai_receipt ALMOND-LOCAL-READ-TRAIN
+python -um experiments.almond_read local train verify
+python -um experiments.almond_read local validation export
+refresh_vectorai_receipt ALMOND-LOCAL-READ-VALIDATION
+python -um experiments.almond_read local validation verify
+python -um experiments.almond_read shared train export
+refresh_vectorai_receipt ALMOND-SHARED-READ-TRAIN
+python -um experiments.almond_read shared train verify
+python -um experiments.almond_read shared validation export
+refresh_vectorai_receipt ALMOND-SHARED-READ-VALIDATION
+python -um experiments.almond_read shared validation verify
+python -um experiments.almond_read address train export
+refresh_vectorai_receipt ALMOND-ADDRESS-READ-TRAIN
+python -um experiments.almond_read address train verify
+python -um experiments.almond_read address validation export
+refresh_vectorai_receipt ALMOND-ADDRESS-READ-VALIDATION
+python -um experiments.almond_read address validation verify
+python -um experiments.almond_decide origin fit export
+refresh_vectorai_receipt ALMOND-ORIGIN-FITTED
+python -um experiments.almond_decide origin fit verify
+python -um experiments.almond_decide origin val_scores export
+refresh_vectorai_receipt ALMOND-ORIGIN-VAL-SCORES
+python -um experiments.almond_decide origin val_scores verify
+python -um experiments.almond_decide origin val_choices export
+refresh_vectorai_receipt ALMOND-ORIGIN-VAL-CHOICES
+python -um experiments.almond_decide origin val_choices verify
+python -um experiments.almond_grade origin val_qa export
+refresh_vectorai_receipt ALMOND-ORIGIN-VAL-QA
+python -um experiments.almond_grade origin val_qa replay
+python -um experiments.almond_grade origin val_qa verify
+python -um experiments.almond_decide origin val_views export
+refresh_vectorai_receipt ALMOND-ORIGIN-VAL-VIEWS
+python -um experiments.almond_decide origin val_views verify
+python -um experiments.almond_grade origin val_display export
+refresh_vectorai_receipt ALMOND-ORIGIN-VAL-DISPLAY
+python -um experiments.almond_grade origin val_display replay
+python -um experiments.almond_grade origin val_display verify
+python -um experiments.almond_decide origin eval_scores export
+refresh_vectorai_receipt ALMOND-ORIGIN-EVAL-SCORES
+python -um experiments.almond_decide origin eval_scores verify
+python -um experiments.almond_decide origin eval_choices export
+refresh_vectorai_receipt ALMOND-ORIGIN-EVAL-CHOICES
+python -um experiments.almond_decide origin eval_choices verify
+python -um experiments.almond_decide origin eval_views export
+refresh_vectorai_receipt ALMOND-ORIGIN-EVAL-VIEWS
+python -um experiments.almond_decide origin eval_views verify
+python -um experiments.almond_decide local fit export
+refresh_vectorai_receipt ALMOND-LOCAL-FITTED
+python -um experiments.almond_decide local fit verify
+python -um experiments.almond_decide local val_scores export
+refresh_vectorai_receipt ALMOND-LOCAL-VAL-SCORES
+python -um experiments.almond_decide local val_scores verify
+python -um experiments.almond_decide local val_choices export
+refresh_vectorai_receipt ALMOND-LOCAL-VAL-CHOICES
+python -um experiments.almond_decide local val_choices verify
+python -um experiments.almond_grade local val_qa export
+refresh_vectorai_receipt ALMOND-LOCAL-VAL-QA
+python -um experiments.almond_grade local val_qa replay
+python -um experiments.almond_grade local val_qa verify
+python -um experiments.almond_decide local val_views export
+refresh_vectorai_receipt ALMOND-LOCAL-VAL-VIEWS
+python -um experiments.almond_decide local val_views verify
+python -um experiments.almond_grade local val_display export
+refresh_vectorai_receipt ALMOND-LOCAL-VAL-DISPLAY
+python -um experiments.almond_grade local val_display replay
+python -um experiments.almond_grade local val_display verify
+python -um experiments.almond_decide local eval_scores export
+refresh_vectorai_receipt ALMOND-LOCAL-EVAL-SCORES
+python -um experiments.almond_decide local eval_scores verify
+python -um experiments.almond_decide local eval_choices export
+refresh_vectorai_receipt ALMOND-LOCAL-EVAL-CHOICES
+python -um experiments.almond_decide local eval_choices verify
+python -um experiments.almond_decide local eval_views export
+refresh_vectorai_receipt ALMOND-LOCAL-EVAL-VIEWS
+python -um experiments.almond_decide local eval_views verify
+python -um experiments.almond_decide shared fit export
+refresh_vectorai_receipt ALMOND-SHARED-FITTED
+python -um experiments.almond_decide shared fit verify
+python -um experiments.almond_decide shared val_scores export
+refresh_vectorai_receipt ALMOND-SHARED-VAL-SCORES
+python -um experiments.almond_decide shared val_scores verify
+python -um experiments.almond_decide shared val_choices export
+refresh_vectorai_receipt ALMOND-SHARED-VAL-CHOICES
+python -um experiments.almond_decide shared val_choices verify
+python -um experiments.almond_grade shared val_qa export
+refresh_vectorai_receipt ALMOND-SHARED-VAL-QA
+python -um experiments.almond_grade shared val_qa replay
+python -um experiments.almond_grade shared val_qa verify
+python -um experiments.almond_decide shared val_views export
+refresh_vectorai_receipt ALMOND-SHARED-VAL-VIEWS
+python -um experiments.almond_decide shared val_views verify
+python -um experiments.almond_grade shared val_display export
+refresh_vectorai_receipt ALMOND-SHARED-VAL-DISPLAY
+python -um experiments.almond_grade shared val_display replay
+python -um experiments.almond_grade shared val_display verify
+python -um experiments.almond_decide shared eval_scores export
+refresh_vectorai_receipt ALMOND-SHARED-EVAL-SCORES
+python -um experiments.almond_decide shared eval_scores verify
+python -um experiments.almond_decide shared eval_choices export
+refresh_vectorai_receipt ALMOND-SHARED-EVAL-CHOICES
+python -um experiments.almond_decide shared eval_choices verify
+python -um experiments.almond_decide shared eval_views export
+refresh_vectorai_receipt ALMOND-SHARED-EVAL-VIEWS
+python -um experiments.almond_decide shared eval_views verify
+python -um experiments.almond_decide address fit export
+refresh_vectorai_receipt ALMOND-ADDRESS-FITTED
+python -um experiments.almond_decide address fit verify
+python -um experiments.almond_decide address val_scores export
+refresh_vectorai_receipt ALMOND-ADDRESS-VAL-SCORES
+python -um experiments.almond_decide address val_scores verify
+python -um experiments.almond_decide address val_choices export
+refresh_vectorai_receipt ALMOND-ADDRESS-VAL-CHOICES
+python -um experiments.almond_decide address val_choices verify
+python -um experiments.almond_grade address val_qa export
+refresh_vectorai_receipt ALMOND-ADDRESS-VAL-QA
+python -um experiments.almond_grade address val_qa replay
+python -um experiments.almond_grade address val_qa verify
+python -um experiments.almond_decide address val_views export
+refresh_vectorai_receipt ALMOND-ADDRESS-VAL-VIEWS
+python -um experiments.almond_decide address val_views verify
+python -um experiments.almond_grade address val_display export
+refresh_vectorai_receipt ALMOND-ADDRESS-VAL-DISPLAY
+python -um experiments.almond_grade address val_display replay
+python -um experiments.almond_grade address val_display verify
+python -um experiments.almond_decide address eval_scores export
+refresh_vectorai_receipt ALMOND-ADDRESS-EVAL-SCORES
+python -um experiments.almond_decide address eval_scores verify
+python -um experiments.almond_decide address eval_choices export
+refresh_vectorai_receipt ALMOND-ADDRESS-EVAL-CHOICES
+python -um experiments.almond_decide address eval_choices verify
+python -um experiments.almond_decide address eval_views export
+refresh_vectorai_receipt ALMOND-ADDRESS-EVAL-VIEWS
+python -um experiments.almond_decide address eval_views verify
+python -um experiments.almond_grade origin eval_qa export
+refresh_vectorai_receipt ALMOND-ORIGIN-EVAL-QA
+python -um experiments.almond_grade origin eval_qa replay
+python -um experiments.almond_grade origin eval_qa verify
+python -um experiments.almond_grade origin eval_display export
+refresh_vectorai_receipt ALMOND-ORIGIN-EVAL-DISPLAY
+python -um experiments.almond_grade origin eval_display replay
+python -um experiments.almond_grade origin eval_display verify
+python -um experiments.almond_grade local eval_qa export
+refresh_vectorai_receipt ALMOND-LOCAL-EVAL-QA
+python -um experiments.almond_grade local eval_qa replay
+python -um experiments.almond_grade local eval_qa verify
+python -um experiments.almond_grade local eval_display export
+refresh_vectorai_receipt ALMOND-LOCAL-EVAL-DISPLAY
+python -um experiments.almond_grade local eval_display replay
+python -um experiments.almond_grade local eval_display verify
+python -um experiments.almond_grade shared eval_qa export
+refresh_vectorai_receipt ALMOND-SHARED-EVAL-QA
+python -um experiments.almond_grade shared eval_qa replay
+python -um experiments.almond_grade shared eval_qa verify
+python -um experiments.almond_grade shared eval_display export
+refresh_vectorai_receipt ALMOND-SHARED-EVAL-DISPLAY
+python -um experiments.almond_grade shared eval_display replay
+python -um experiments.almond_grade shared eval_display verify
+python -um experiments.almond_grade address eval_qa export
+refresh_vectorai_receipt ALMOND-ADDRESS-EVAL-QA
+python -um experiments.almond_grade address eval_qa replay
+python -um experiments.almond_grade address eval_qa verify
+python -um experiments.almond_grade address eval_display export
+refresh_vectorai_receipt ALMOND-ADDRESS-EVAL-DISPLAY
+python -um experiments.almond_grade address eval_display replay
+python -um experiments.almond_grade address eval_display verify
+python -um experiments.almond_pair val export
+refresh_vectorai_receipt ALMOND-VAL-JOINT
+python -um experiments.almond_pair val replay
+python -um experiments.almond_pair val verify
+python -um experiments.almond_pair eval export
+refresh_vectorai_receipt ALMOND-EVAL-JOINT
+python -um experiments.almond_pair eval replay
+python -um experiments.almond_pair eval verify
+python -um experiments.almond_public export
+refresh_vectorai_receipt ALMOND-PUBLIC
+python -um experiments.almond_public verify
+```
+
+## NX. Test the price of accepting the compact answer
+
+[Plan](PANSY.md) · [Calibration](PANSY-FIT.md) · [Budget](PANSY-RULES.md). Use the same one-thread environment with LightGBM as in the earlier compact reader runs. Requires the MANGO, MINT, LYCHEE and NECTARINE inputs. Keep the two queues separate. Finish both opening files before grading. The second queue must only use the first queue’s selected indices.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_pansy*.py
+python -um experiments.pansy_inputs tune export
+refresh_vectorai_receipt PANSY-TUNE-INPUT
+python -um experiments.pansy_inputs tune verify
+python -um experiments.pansy_inputs check export
+refresh_vectorai_receipt PANSY-CHECK-INPUT
+python -um experiments.pansy_inputs check verify
+python -um experiments.pansy_fit tune export
+refresh_vectorai_receipt PANSY-TUNE-PREDICTION
+python -um experiments.pansy_fit tune verify
+python -um experiments.pansy_fit check export
+refresh_vectorai_receipt PANSY-CHECK-PREDICTION
+python -um experiments.pansy_fit check verify
+python -um experiments.pansy_opening tune export
+refresh_vectorai_receipt PANSY-TUNE-OPENING
+python -um experiments.pansy_opening tune verify
+python -um experiments.pansy_opening check export
+refresh_vectorai_receipt PANSY-CHECK-OPENING
+python -um experiments.pansy_opening check verify
+python -um experiments.pansy_grade tune export
+refresh_vectorai_receipt PANSY-TUNE-GRADED
+python -um experiments.pansy_grade tune verify
+python -um experiments.pansy_grade check export
+refresh_vectorai_receipt PANSY-CHECK-GRADED
+python -um experiments.pansy_grade check verify
+```
+
+## NY. Reprice the fixed mixture in each article draw
+
+[Plan](SUNDEW.md) · [Results and conditions](evidence/SUNDEW.md) · [Theory, §996](THEORY.md#996-the-cost-of-the-best-competitor-can-change-at-the-same-time-as-our-quality). The public replay commands below can run alone on the numerical archives. The export and verification steps require PANSY inputs and the earlier fixed-policy ledgers. Every draw solves both cost problems and three reverse problems and checks all resulting inequalities.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sundew*.py
+python -um experiments.sundew_price check export
+refresh_vectorai_receipt SUNDEW-CHECK-PRICES
+python -um experiments.sundew_price tune export
+refresh_vectorai_receipt SUNDEW-TUNE-PRICES
+python -um experiments.sundew_price check replay
+python -um experiments.sundew_price tune replay
+python -um experiments.sundew_price check verify
+python -um experiments.sundew_price tune verify
+python -um experiments.sundew_grade check export
+refresh_vectorai_receipt SUNDEW-CHECK-GRADED
+python -um experiments.sundew_grade check verify
+python -um experiments.sundew_grade check replay
+python -um experiments.sundew_grade tune export
+refresh_vectorai_receipt SUNDEW-TUNE-GRADED
+python -um experiments.sundew_grade tune verify
+python -um experiments.sundew_grade tune replay
+```
+
+## NZ. Connect four changed displays to frozen reader inputs
+
+[JONQUIL](JONQUIL.md) uses exactly the development selections in CATNIP and validates every old token sequence against MYRTLE. This step only constructs the new inputs.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_jonquil.py
+python -um experiments.jonquil_inputs dev export
+refresh_vectorai_receipt JONQUIL-DEV-INPUTS
+python -um experiments.jonquil_inputs dev verify
+python -um experiments.jonquil_inputs test export
+refresh_vectorai_receipt JONQUIL-TEST-INPUTS
+python -um experiments.jonquil_inputs test verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

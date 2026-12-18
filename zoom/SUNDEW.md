@@ -1,0 +1,15 @@
+# Does the twofold comparison survive repricing on each collection?
+
+[Opening result](evidence/PANSY.md) · [Earlier pricing](evidence/MINT.md) · [Numerical guard](PANSY-RULES.md)
+
+PANSY's ordinary selection passed on average at 1,535 of 2,048 calls with a count ratio of 2.00090× on the second queue. Its lower F1 limit against eight calls was worse than a point. Before any claim, test the paired question in each draw. Do the four quality floors hold, does a mixture of fixed policies still cost at least twice as much as the adaptive approach, and is the equal-work gain positive? Keep the three requirements separate and also record their intersection. Preserve all 131,316 priced alternatives and the eight-call reference. We can combine exactly identical vectors of four outcomes by article at the same price. Never silently omit a draw, a request or a hard group.
+
+## Statistic
+
+Use the identical 10,000 article resamples and seed as PANSY, including all copies when an article repeats. On each, let q be the four reference means. Let f and c be the corresponding four means and average calls of a fixed alternative. At tolerance e compute the least mean cost C(e) of a convex combination of fixed alternatives satisfying all four floors q − e. Compute for both e = 0 and 0.01. For cost ratio use actual charges divided by each draw's size. Undefined hard-case means make a draw undefined for all joint comparisons. Preserve the count of such draws.
+
+Record the per-draw smallest tolerance m that the adaptive answers need against the reference. For each of the three predeclared twofold allowances (1,472, 1,504, 1,535) also solve the reverse problem. For a mixture costing at most twice that allowance per request, how small can the largest nonnegative quality miss be? This quantity sets an upper edge on tolerance consistent with saving half the costs. Report the gap between the two limits and whether the fixed one-point standard lands between them. The protocol is fixed. The resulting intervals diagnose fragility and do not select a new acceptance threshold.
+
+## Methods and checks
+
+Use the PANSY ranking chosen on queue one for one point, its proposed primary, the strict selection and the same-budget raw and earlier controls from the original reader route. Keep the primary and both selections at all three allowances, plus the 1,775 strict diagnostic. The original paired F1 differences against the best equal-work mixtures must reproduce. For a queue with a fixed set of article weights, each linear program must have feasible primal weights and a matching lower bound from dual prices. Check all four constraints, explicit sums, nonnegativity and all reduced costs in double precision. Reject a gap larger than 1e−7. Use a separate general linear solver for an independent sample, including the complete unresampled queues. Reproduce earlier original prices to 1e−7. A failed computation must be diagnosed or rerun with the full solver. Report draw fractions as empirical stability, not posterior probabilities. This follow-up is exploratory and prices only counts.

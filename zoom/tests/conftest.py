@@ -53,6 +53,7 @@ def pytest_pycollect_makemodule(module_path, parent):
         return WithTorch.from_parent(parent, path=module_path)
     if module_path.name in {
         "test_clerk_grade.py",
+        "test_linden_net.py",
         "test_myrtle.py",
         "test_myrtle_bucket.py",
         "test_sumac_net.py",

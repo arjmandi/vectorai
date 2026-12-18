@@ -57,10 +57,11 @@ def end(b, sources, caption, dest):
             ("design", "The equation"),
             ("pages", "The first reader"),
             ("risk", "Resolution"),
+            ("meaning", "Meaning"),
         )[b.p - 2]
         b.label(R - 58, 815, "Previous    /    " + label, 8.45, BOLD, TEAL, "right", link=key)
     b.label(L, 815, caption, 8.45, BOLD, TEAL, link=dest)
-    b.label(R, 815, f"{b.p} / 5", 9.35, MONO, MID, "right")
+    b.label(R, 815, f"{b.p} / 6", 9.35, MONO, MID, "right")
 
 
 def group(b, y, number, title, caption):
@@ -75,7 +76,7 @@ def progress(b):
         b,
         "progress",
         "What changed in the latest tests?",
-        "On books, a better answer selector gained 7.99 F1 points over the earlier best. On complete articles, showing the right words proved much easier than identifying them. Strong direct alternatives still lead. All three goals remain open.",
+        "The reader found more answers on books and complete articles. A confidence ranking helped at equal work. Its twofold saving in expensive reads rarely survived changes in the questions. All three goals remain open.",
     )
     y = group(b, y, "01", "Semantic zoom", "60 BOOKS   /   1,800 QUESTIONS")
     y = b.par(
@@ -125,10 +126,10 @@ def progress(b):
         pt=10.05,
         leading=14.85,
     )
-    y = group(b, y + 13, "03", "Adaptive computation", "PREPARED BOOKS")
+    y = group(b, y + 13, "03", "Adaptive computation", "2,048 QUESTIONS PER QUEUE")
     y = b.par(
         y,
-        "On the same 60 books the planner found 2,701 complete quotations in 16.54 seconds. Three fixed reads gave 2,684 in 20.29 seconds. This is a 1.23× speedup with the index already available.",
+        "At 1,535 calls on the second queue the selected rule scored 85.37 F1 against 81.67 for the best equal-work mixture. The primary scored 84.56 and missed the floor. Quality and twofold savings held together in only 80 of 10,000 resamples.",
         pt=10.05,
         leading=14.85,
     )
@@ -140,7 +141,7 @@ def progress(b):
     b.stop(y)
     end(
         b,
-        ("MARIGOLD", "SALVIA", "QUEUE-LIVE", "RUE", "CEDAR-LIVE"),
+        ("MARIGOLD", "SALVIA", "QUEUE-LIVE", "RUE", "PANSY"),
         "Next page    /    The equation and the faster reader",
         "design",
     )
@@ -294,7 +295,7 @@ def resolution(b):
     y = group(b, y, "01", "A better reader changes the starting point", "7,830 QUESTIONS")
     y = b.par(
         y,
-        "Training on 49,942 question and passage pairs raised short-answer F1 from 26.59 to 34.87. The direct reader reached 35.37 with the same training. Each new reader still had to find the evidence among up to 16 candidate passages.",
+        "Training first lifted short-answer F1 from 26.59 to 34.87. Training with competing passages raised it again to 41.70, a gain of 6.82 [5.43, 8.22]. A direct single update reached 41.74. The resolution study below used the earlier reader.",
         pt=10.4,
         leading=15.4,
     )
@@ -355,7 +356,81 @@ def resolution(b):
     b.stop(y)
     end(
         b,
-        ("BORAGE", "TARRAGON", "SAFFRON", "BASIL", "PEPPER"),
+        ("BORAGE", "TARRAGON", "ALMOND", "BASIL", "PEPPER"),
+        "Next page    /    Preserving meaning",
+        "meaning",
+    )
+
+
+def meaning(b):
+    y = start(
+        b,
+        "meaning",
+        "Did the reader keep the meaning?",
+        "Keeping every earlier word protects the quotation. It still leaves a harder test. If someone changes the scope of a negation, does the answer change for the right reason?",
+    )
+    y = group(b, y, "01", "Compare related edits during training", "7,240 HUMAN QUESTIONS")
+    y = b.par(
+        y,
+        "Each question appears in isolation. During training we reward getting every version of a group right. The reader combines several predictions, including its answer before seeing a passage. Ordinary alternatives receive the same information.",
+        pt=10.4,
+        leading=15.4,
+    )
+    y = group(b, y + 14, "02", "Every available version must be correct", "2,057 GROUPS")
+    table = [["View", "Joint", "Prior best", "New best", "Joint minus new, 95%"]]
+    for width in (48, 112, 224, "through"):
+        metric = "available" if width != "through" else "available_through"
+        a = row("lavender_paired", target="joint", against="combined", metric=metric, width=width)
+        r = row("lavender_paired", target="joint", against="previous", metric=metric, width=width)
+        table.append(
+            [
+                f"{width} words" if width != "through" else "All three",
+                str(round(float(a["mine"]) * int(a["n"]) / 100)),
+                str(round(float(r["rival"]) * int(a["n"]) / 100)),
+                str(round(float(a["rival"]) * int(a["n"]) / 100)),
+                f"{float(a['delta']):+.2f} [{float(a['lo']):+.2f}, {float(a['hi']):+.2f}]",
+            ]
+        )
+    y = b.table(y - 5, [U - 395, 60, 78, 80, 177], table, emph=(4,), height=22, pt=9.4)
+    y = b.par(
+        y + 18,
+        "The joint reader beat all 462 earlier choices at each width. Adding 108 ordinary alternatives reversed the lead. The last column shows percentage points from 10,000 paired passage draws. Each draw reselects the strongest rival.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = group(b, y + 14, "03", "When should an answer change?", "FULL PASSAGE VISIBLE")
+    table = [["Scope edit", "Pairs", "Changed", "Both correct", "Net correct pairs"]]
+    for required, title in [(1, "Must change"), (0, "Must stay")]:
+        a, r = [
+            row("lavender_changes", width=224, target=m, edit="scope", should_change=required)
+            for m in ("direct", "joint")
+        ]
+        table.append(
+            [
+                title,
+                f"{int(a['n']):,}",
+                a["changed"] + " → " + r["changed"],
+                a["correct"] + " → " + r["correct"],
+                f"{int(r['correct']) - int(a['correct']):+d}",
+            ]
+        )
+    y = b.table(y - 5, [U - 373, 59, 94, 105, 115], table, height=22, pt=9.4)
+    y = b.par(
+        y + 18,
+        "Arrows compare ordinary and joint rules chosen on development passages. With all words visible, the joint rule missed 734 of 1,107 required changes. Ten additional changes gave just one more fully correct pair.",
+        pt=10.15,
+        leading=15.05,
+    )
+    y = b.callout(
+        y + 8,
+        "Is the missing information on the screen?",
+        "At 48 words, 333 groups required different answers to identical visible questions and text. A new selector cut that number to 271. At 224 no such conflict remained, yet errors persisted.",
+        warm=True,
+    )
+    b.stop(y)
+    end(
+        b,
+        ("MYRTLE", "DAISY", "LAVENDER", "THISTLE", "CATNIP"),
         "Next page    /    Spending fewer reads",
         "adapt",
     )
@@ -366,62 +441,67 @@ def adaptation(b):
         b,
         "adapt",
         "Who needs an extra read?",
-        "Giving more work to uncertain questions helped at a tight budget. The hardest questions still suffered, and the gain disappeared when the reader spent enough to protect them.",
+        "At 1,535 calls on each of two queues, a conventional ranking met all four one-point averages. The advantage at equal work held up. The twofold price advantage proved fragile.",
     )
-    y = group(b, y, "01", "Two different tests for the same answer", "2,048 QUESTIONS")
+    y = group(b, y, "01", "What counts as a call?", "2,048 QUESTIONS PER QUEUE")
     y = b.par(
         y,
-        "The reader searched 2,020 passages. It could accept a compact model’s proposal or run a larger reader on one or more of the eight retrieved candidates. The comparison mixes fixed depths independently of the question, at the same mean number of calls or less.",
+        "A compact reader proposes words from eight retrieved passages. A confidence estimate decides who may need help first. Each passage read by the larger model costs one call, even if the answer is discarded. Every earlier step still takes time.",
         pt=10.4,
         leading=15.4,
     )
-    y = group(b, y + 14, "02", "How much did adapting help?", "ANSWER F1")
-    table = [["Calls per question", "Adaptive", "Best mixture", "Gain and 95% limits"]]
-    for role in ("primary", "solve"):
-        t = row("quince_check_paired", role=role, against="mixture", metric="f1")
-        table.append(
-            [
-                f"{float(t['bill']):.1f}",
-                f"{float(t['mine']):.2f}",
-                f"{float(t['rival']):.2f}",
-                f"{float(t['delta']):+.2f} [{float(t['lo']):+.2f}, {float(t['hi']):+.2f}]",
-            ]
-        )
-    y = b.table(y - 5, [U - 336, 81, 98, 157], table, emph=(1,), height=23, pt=9.4)
+    y = group(b, y + 14, "02", "Compare at the same mean work", "131,316 FIXED OPTIONS")
+    table = [["Queue and calls", "Adaptive", "Best mixture", "Gain and 95% limits"]]
+    for s, name in (("tune", "First"), ("check", "Second")):
+        for role in ("tolerant_overall_1472", "tolerant_overall_1535"):
+            t = row("pansy_" + s + "_paired", role=role, against="mixture", metric="f1")
+            table.append(
+                [
+                    f"{name}, {round(float(t['bill']) * 2048):,}",
+                    f"{float(t['mine']):.2f}",
+                    f"{float(t['rival']):.2f}",
+                    f"{float(t['delta']):+.2f} [{float(t['lo']):+.2f}, {float(t['hi']):+.2f}]",
+                ]
+            )
+    y = b.table(y - 5, [U - 336, 81, 98, 157], table, emph=(4,), height=21.5, pt=9.4)
     y = b.par(
-        y + 19,
-        "The first policy skipped the larger reader on 1,093 requests. The second, chosen on a separate queue, protected all four averages but needed two reads per question. With 54,404 fixed options the cheapest mixture within one point cost 1.50 reads, down from 2.09.",
-        pt=10.15,
-        leading=15.05,
+        y + 18,
+        "We selected the rule on the first queue. Each of 10,000 paired article draws reassigns calls and reselects the best mixture of fixed depths. At 1,535 calls the F1 gain was positive in every draw on both queues.",
+        pt=10.1,
+        leading=14.9,
     )
-    y = group(b, y + 14, "03", "Where the low budget failed", "HARD CASES STAY IN THE TEST")
-    table = [["Policy", "All", "Right source", "Late search", "Late locator"]]
+    y = group(b, y + 12, "03", "Match the quality of eight reads", "SECOND QUEUE")
+    table = [["Paid calls", "All", "Right source", "Low search", "Low locator"]]
     for name, k in (
-        ("Half a call", "primary"),
-        ("Two calls", "solve"),
-        ("Eight calls", "reference"),
+        ("1,472", "tolerant_overall_1472"),
+        ("1,535", "tolerant_overall_1535"),
+        ("16,384", "reference"),
     ):
-        v = row("mango_check_summary", role=k)
+        v = (
+            row("mango_check_summary", role=k)
+            if k == "reference"
+            else row("pansy_check_scores", role=k, allocation="reader")
+        )
         table.append(
             [name, *[f"{100 * float(v[j]):.2f}" for j in ("f1", "source", "late", "hard")]]
         )
-    y = b.table(y - 5, [U - 333, 61, 97, 88, 87], table, emph=(1,), height=21.5, pt=9.4)
+    y = b.table(y - 5, [U - 333, 61, 97, 88, 87], table, emph=(2,), height=21.5, pt=9.4)
     y = b.par(
         y + 18,
-        "Right source is a percentage. Other columns show answer F1. The last two columns cover the 77 and 27 questions whose correct passage ranked fourth or lower in the initial search or in the locator. The reader could not see these labels.",
+        "Right source is a percentage. Other columns show F1. The last two cover 77 and 27 questions whose correct passage initially ranked fourth or lower. At 1,535 calls the low-locator gap was -0.39 points [-19.68, +15.92].",
         pt=10.05,
         leading=14.85,
     )
     y = b.callout(
-        y + 8,
-        "The cost of deciding when to stop",
-        "Each compact model still examined 16,384 candidates. An earlier selective policy met the one-point limits here in 1.007 calls. Only a fresh end-to-end clock can establish a service saving.",
+        y + 6,
+        "Does the twofold comparison survive repricing?",
+        "At 1,535 calls the cheapest qualifying fixed mixture cost 2.001× as much. On the second queue 3,284 resamples met all four quality floors and 3,620 halved the competing price. Only 80 did both. This measures calls. Service time remains open.",
         warm=True,
     )
     b.stop(y)
     end(
         b,
-        ("MANGO", "QUINCE", "MAPLE", "SUMAC", "PEAR", "QUEUE-LIVE"),
+        ("MANGO", "MINT", "NECTARINE", "PANSY", "SUNDEW", "QUEUE-LIVE"),
         "Return    /    The three goals",
         "progress",
     )
@@ -434,6 +514,7 @@ def main():
     design(b)
     pages(b)
     resolution(b)
+    meaning(b)
     adaptation(b)
     b.finish()
 

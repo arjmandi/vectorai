@@ -1,12 +1,12 @@
 # Vectorai research results and open questions
 
-[Read the research checkpoint](DECISION.md) · [Five design questions](DESIGN.md) · Updated 17 December 2026
+[Read the research checkpoint](DECISION.md) · [Five design questions](DESIGN.md) · Updated 18 December 2026
 
 [Latest results and what changed](LATEST.md) · [Acceptance tests](GOALS-UPDATE.md) · [Remaining work](GAPS.md)
 
 **The useful discovery is where to spend the next read.** On familiar questions a small model can select enough evidence to approach a much more expensive reader. Compiling a book also makes changing an existing view extremely cheap. A separate, much harder problem is deciding what the book must retain for a question that has never been asked. We have no general result that an AI-generated picture of a vector field preserves this information or beats a direct computation.
 
-[Try the reader offline](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Study guide](README.md) · [Criteria set before testing](PROTOCOL.md) · [Scientific comparisons](RESEARCH.md) · [Proofs](THEORY.md)
+[Try the reader offline](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Short PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf) · [Study guide](README.md) · [Criteria set before testing](PROTOCOL.md) · [Scientific comparisons](RESEARCH.md) · [Proofs](THEORY.md)
 
 ## What we built
 
@@ -314,6 +314,66 @@ At exactly 0.75 full reads, the risk-based ordering spent 855 of 1,536 on attemp
 ## Does every sample get its own reading budget?
 
 [GUAVA](evidence/GUAVA.md) reran both priority orders for all 43 policies inside 10,000 paired draws per queue. The cap of two retained a 2.69-point second-queue gain [1.06, 3.48] over the best equal-work mixture. Reallocating moved its F1 by 0.46 points on average in absolute value. The original quality failure remains.
+
+## Which request should receive the next purchase?
+
+[LYCHEE](evidence/LYCHEE.md) spent 260 of 1,536 calls on repeats, compared to 855 in the original queue. At equal work the new policy gained 2.93 points [1.91, 3.49] against the best fixed mixture. The change over the earlier cap of two was uncertain. Neither the price nor the hard-group requirement cleared on both queues.
+
+## How many answers would a perfect selector need to change?
+
+[FIG](evidence/FIG.md) held the same routes fixed. A chooser with the answer key could meet both one-point targets using 14 and 12 changes to the first proposal or an already-paid reply. A chooser confined to the best available words at the delivered address cannot meet the first hard-group target.
+
+## Did training complete groups keep meaning intact?
+
+[MYRTLE](evidence/MYRTLE.md) gained 14 correctly changed scope pairs at full context but lost 22 pairs that needed stability relative to ordinary training. Across screens it averaged 22.22% complete groups versus 24.96% for the reselected best (−2.74 [−4.72, −1.35]). Exact repeat at the original batch sizes coexists with one different decision each for the two main readers in a padding check of 512 inputs.
+
+## Can the compact reply compete after paying for a new answer?
+
+[MINT](evidence/MINT.md) gave all 76,800 additional combinations to fixed competitors. A choice from the first queue at 1,664 calls gained 2.79 [1.72, 3.25] F1 on the second versus the new equal-work comparison. Quality averages passed the one-point criterion on both queues, with only 1.846× fewer calls on the second. Its hard-case interval was wide and the change in F1 from the final rule alone was uncertain.
+
+## Can the reader protect a rare low-ranked answer?
+
+[APRICOT](evidence/APRICOT.md) won at equal counted work. The primary at 1,504 calls scored 58.73 hard-case F1 but lost 0.71 [0.33, 1.46] overall against the previous ordering. The selected rule spent only 129 repeats but lost 17.72 hard-case F1 [3.35, 38.10] on the second queue.
+
+## Does fitting whole groups explain the improvement?
+
+[Combining readers](evidence/LAVENDER.md) got 540, 596 and 584 of 2,057 groups right at 48, 112 and 224 words. Relative to earlier readers the minimum paired gain was +2.33 points [0.24, 3.26]. Relative to new ordinary competitors it was −0.78 [−2.47, −0.73]. The ordinary reader using previous scores kept 461 groups correct at every width, against 377. All 7,240 items count.
+
+## Does recognizing stable answers close the 129-read gap?
+
+[The exact disagreement calculation](evidence/NECTARINE.md) tightened 696 comparisons of 49,152 on the second queue. Its primary gave 84.84 F1 and 47.62 on the low-locator group with 1,535 calls. None of the 81 reported configurations there met all four one-point targets. At 1,664, the F1 difference from the earlier bids was −0.006 [−0.114, 0.121].
+
+## Does beginning a quotation identify both ends?
+
+[The first four fitting books](evidence/HAZEL-FIRST.md) had 83 possible references among 120 questions. A six-token direct forecast identified 30 starts. Four conditional guesses included 53, but the preferred stops yielded only 23 exact pairs across these alternatives. Keep the censored survival mass.
+
+## Can the reader recover what it did not measure?
+
+[SYCAMORE](evidence/SYCAMORE-CHECK.md) found 520 first words and 497 last words on 720 fitting requests. Complete exposure occurred on 487. A protected proposal addressed from the same blocks but allowed to grow can contain 378, 512 and 539 targets at 48, 112 and 224 words with the answer key. The screen score and a literal comparison agreed to within $10^{-13}$ on all 72 fitting probes. These are opportunity counts and arithmetic checks.
+
+## Does stronger sentence protection compile?
+
+[The four-book rehearsal](evidence/SYCAMORE-PILOT.md) verified 259,200 marked fitting displays. All ordered policies retained all earlier source positions. The broader cue audit flagged no full-sentence views and 16,554 of 129,600 views under the narrower lexical protection. Empty views count as failures. No generalization claim follows.
+
+## Can semantic zoom repair a hidden edit?
+
+[THISTLE](evidence/THISTLE.md) finds 333 conflicting groups at 48 words, 35 at 112 and none at 224 among the 2,057 groups. The upper limit for the three allowed responses rose from 1,691 to 2,024 groups, while the actual grouped reader moved from 540 to 584. If permitted all related texts and labels, whole-sentence selection could expose every required difference for 284 more groups at the short width.
+
+## Does the isolated selector expose the changed sentence?
+
+[CATNIP](evidence/CATNIP.md) recovered 58 groups at 48 and 14 at 112 in net counts. The joint selector still trailed the strongest direct alternatives by four and six groups. All 100 nested layouts preserved every earlier word. The full view was already complete.
+
+## Did training on competing locations improve recovery?
+
+[ALMOND](evidence/ALMOND.md) reached 41.70 short F1 on 7,830 pages against 34.87 earlier, +6.82 [5.43, 8.22]. Its gain against local normalization was +0.39 [−0.53, 1.32]. One update achieved 41.74. At 48, 112 and 224 words the fixed nested screen showed 2,313, 2,489 and 2,638 complete answers. The strongest direct choices reached 2,453, 2,669 and 2,848.
+
+## How close is the count result to real service?
+
+[PANSY](evidence/PANSY.md) selected an ordinary conditional forecast on the first queue. On the second it used 1,535 reads and reached 85.37 F1 against 81.67 for the best equal-work mixture, +3.70 [2.65, 4.12]. At the four one-point means the cheapest fixed mixture cost 2.00090× as many reads. The primary missed the F1 floor and no transfer rule passed strict quality. Uncertainty on 27 difficult requests and end-to-end time remain open.
+
+## Does the cheapest qualifying alternative stay expensive?
+
+[SUNDEW](evidence/SUNDEW.md) repriced 131,316 fixed choices on each paired draw. At 1,535 reads the four one-point quality floors passed in 3,284 resamples of the second queue. The cheapest fixed mixture cost at least twice as much in 3,620. Both conditions held in only 80. The equal-work F1 advantage held in all 10,000. The original improvement in counts is fragile.
 
 ## Did the one-read queue cut total time in half?
 

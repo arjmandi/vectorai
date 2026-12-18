@@ -1,0 +1,13 @@
+# Can we tell which proposed quotation could help before fitting a model?
+
+[Measurements](HAZEL-READ.md) · [Decision criteria](GOALS-UPDATE.md)
+
+Only the first **four training books** had completed their readings when this exploratory inspection began. A first pass found 27 top predictions starting on the marked words, 53 with at least one such start among four, and 76 of 120 containing the target somewhere in the provided text. No published or held-out accuracy follows. Freeze a more exact diagnostic for these four books. Do not select any trained model by these questions.
+
+## Prefix and endpoint measurements
+
+For depth 1 through 6 compare the unconditioned and within-tree probabilities split across physical starts, greedy copying and a simple length correction. Resolve equivalent sites by their prompt order. Also retain the four sites chosen under the original frozen conditional law. For each measure exact start, distance to a matching start, direct 48-word containment, a protected 48-word feasible span and any-complete quotation at each wider allowance from that start. A continuous span must stay within one physical passage. For a test with protection, extend the **minimal successful interval** to cover any touched sentences with explicit cues before counting cost. This test of opportunity needs an answer key. Pointing to the beginning of a sentence does not prove that the sentence completely supports an answer.
+
+For each of the four observed continuations define a stop logit as the scored end-of-message log probability minus that of the literal next token. If the next token is itself end-of-message this is a censored boundary. No evidence is available at an unrepresentable cut. For a valid cut $k$, let $h_k$ be the logistic of this difference. If the quotations surviving to that point transition according to the constant rate $-\log(1-h_k)$ for one interval, the fraction stopping at that word is $h_k$ times the incoming mass. The remaining fraction waits. Preserve the final unobserved survivor mass, even at the last available word. Check this equation against a direct probability product, including saturated logits. Underflow is allowed only at the precision of the independent check.
+
+Measure how frequently there is appreciable evidence to stop before censorship, whether the preferred location gives the correct right boundary (also within two words), and whether any of the four sites could supply both literal endpoints at a representable cut. Use all 120 questions, preserving absences and multiple valid positions. The diagnostic does not establish a deployed joint decision, service time or a comparison with an unrestricted direct reader. Preserve final decisions for later studies.

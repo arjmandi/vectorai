@@ -10,9 +10,39 @@
 |---|---|---|
 | 1. Semantic zoom | On [60 books](evidence/MARIGOLD.md), the new answer selector recovered 720, 1,071 and 1,252 of 1,800 complete phrases at 48, 112 and 224 words. Direct controls reached 727, 1,088 and 1,259. The [first continuous windows](evidence/GUTEN.md) had 675, 957 and 1,126. | Still open. Require gains at **every** width over strong direct choices, reliable meaning and negation protection. |
 | 2. Drastically cheaper repeated inference | [Three runs of 10,000 fresh questions](evidence/QUEUE-LIVE.md) took 166.98 seconds in total against 166.80 for the cheapest qualifying alternative. [The later 1.67× result](evidence/HEMLOCK.md) measures the reader with supplied candidates. | Still open. At comparable quality, total time would have to be at most 83.40 seconds for that earlier three-run comparison. |
-| 3. Adaptive computation | [Adaptive reading on prepared books](evidence/CEDAR-LIVE.md) took 16.54 seconds against 20.29 with three fixed reads. [Adaptive word selection](evidence/PEAR.md) used 65.37% of the earlier queue's neural work but missed the F1 floor. | Still open. Require a positive equal-work comparison, at least twofold fewer expensive reads at the floor, hard-case checks and real service timing. |
+| 3. Adaptive computation | [The selected first-call rule](evidence/PANSY.md) used 1,535 reads for 2,048 questions and met the four one-point means on both queues. The second queue’s cheapest qualifying fixed mixture cost 2.00090× as many reads. | Partial. [Only 80 of 10,000 draws](evidence/SUNDEW.md) kept both the quality and price thresholds. The primary missed. Strict quality, hard cases and actual service time remain open. |
 
 ## 18 December, UTC
+
+**What happens when the competitors get cheaper?** [Repricing all fixed choices](evidence/SUNDEW.md) on 10,000 resamples of the second queue preserved a positive equal-work advantage in every draw at 1,535 calls. The four quality means passed in 3,284, the twofold price in 3,620 and both together in 80. The observed result is fragile.
+
+**Did a choice from one queue halve the read count on another?** [A conventional confidence ranking](evidence/PANSY.md) reached 85.37 F1 against 81.67 for the best equal-work fixed mixture on the second queue, +3.70 [2.65, 4.12]. It met all four one-point means on that panel at 1,535 calls. The primary scored 84.56. Neither result measures wall time.
+
+**Which full-page gains survived?** [On 7,830 Natural Questions requests](evidence/ALMOND.md) short-answer F1 rose from 34.87 to 41.70, +6.82 [5.43, 8.22]. The earlier screen rule showed 80, 83 and 56 additional complete answers. The best direct answer reached 41.74, and the strongest direct screens showed 140, 180 and 210 more answers. The gain outside the prior short-answer panel was uncertain.
+
+**Can we teach the reader to expose changed words?** [On 2,057 groups](evidence/CATNIP.md), confusing identical visible inputs at 48 words fell from 333 groups to 271. Required contrasts were visible in 1,780 groups against 1,722 earlier and 1,784 for the best direct selector. This tests the excerpt itself.
+
+**Could the reader see the change?** [Conflicting answers to identical questions and views](evidence/THISTLE.md) made 333 of 2,057 groups impossible at 48 words and 35 at 112. At 224 none collided, yet the reader still missed 734 of 1,107 required verdict changes when the scope of negation moved. The short view and the full reader have different problems.
+
+**What is the cost of protecting full sentences?** [Four fitting books](evidence/SYCAMORE-PILOT.md) allowed 56 of 120 exact phrases at 48 words with full sentences versus 59 with the narrower cue guard. All 69,120 ordered paths retained every earlier word. The full-sentence views had no broader cue omissions under the fixed splitter. The configurations share 120 requests.
+
+**Does a phrase have to fit in the prompt?** [Among 720 fitting requests](evidence/SYCAMORE-CHECK.md), the prompt included 487 complete quotations. At 224 words, 539 could be shown by growing proposals inside their original passage with the answer key. No trained improvement follows from these counts.
+
+**How far does a copied prefix point?** On [four training books](evidence/HAZEL-FIRST.md) the six-token direct forecast located 30 exact starts compared to 20 after one token. Four conditional starts included 53. Their preferred stops gave both exact boundaries somewhere among the four on 23 of 120 questions. These are fitting diagnostics.
+
+**Can we detect when a first read adds little?** [A correction for repeated words](evidence/NECTARINE.md) matched the largest possible change in word F1 over all 4,096 small multiset pairs. At the twofold allowance of 1,535 calls, the primary led the fixed mixture by +3.17 [2.18, 3.76] on the second queue but fell 0.31 points short on overall F1 and 3.10 short on low-locator F1.
+
+**Does combining readers preserve meaning?** [A group reward](evidence/LAVENDER.md) beat all 462 earlier choices by at least 2.33 points [0.24, 3.26] in complete group accuracy across widths. The 108 ordinary competitors with the same evidence took the lead. At 224 words our reader still failed to change 734 of 1,107 verdicts that should change when the scope of negation shifts.
+
+**How far could we take that gain?** [At 1,504 calls](evidence/APRICOT.md) the first-queue selection still led the second queue’s fixed mixture by 3.52 [2.50, 3.98] F1, but lost 17.72 points [3.35, 38.10] against full reading on low-locator cases. Giving them more weight left too many questions without a first read.
+
+**One reader kept all four one-point averages on both queues.** [At 1,664 calls per 2,048 questions](evidence/MINT.md) it beat the best equal-count mixture by 2.79 F1 [1.72, 3.25] on the second queue. Pricing 131,316 fixed choices lowered the twofold allowance to 1,535. The count ratio is 1.846× there. Hard-case safety and service time remain open.
+
+**Did training on human negation edits transfer?** [The grouped reader](evidence/MYRTLE.md) kept 292 of 2,057 groups correct through zoom versus 336 after ordinary training. The apparent development gain reversed. On complete passages, it gained 14 pairs requiring an answer change but lost 22 requiring stability when the scope changed.
+
+**Can we fix those errors at the same address?** [With the answer key](evidence/FIG.md), the first queue's hard group could reach only 62.13 of the required 66.20 F1 that way. Comparing the original proposal with already purchased replies instead could meet all four tolerant targets by changing at least 14 and 12 responses on the two queues. This is a feasibility test.
+
+**Should a second read displace another question?** [Bidding again after each reply](evidence/LYCHEE.md) reached 84.61 F1 at 1,536 calls for 2,048 requests, +2.93 [1.91, 3.49] over the best fixed mixture. It missed the second queue's tolerance by 0.54 points. At 1,664 calls all four averages qualified on that queue but the counted advantage fell to 1.85×. The first queue's low-locator subgroup still failed.
 
 **Can we protect the hard cases at 0.75 reads?** [Limiting each question to two reads](evidence/PAPAYA.md) reached 84.37 F1 against 81.68 for the best equal-work mixture, a gain of 2.69 [1.24, 3.50] with the original decisions and **[1.06, 3.48]** after [reallocating on every draw](evidence/GUAVA.md). The original ordering scored 79.63. The cap met three quality averages but missed overall F1 by 0.77 points on this queue. The earlier queue also failed the low-locator test. Adding 112 fixed-depth readers with adaptive ordering tightened the no-loss cost to 1.7445 reads.
 

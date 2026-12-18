@@ -1,0 +1,9 @@
+# Can the reader's proposed intervals cover the target?
+
+[SYCAMORE](SYCAMORE.md) · [Window score](THEORY.md#992-a-proper-screen-score-and-the-cost-of-its-derivative)
+
+Repeat the earlier exploratory training census with a digest check over every one of the 24 books. Count physical words, sentence and passage boundaries, coverage of beginnings, last words, both and complete intervals. Report the 32 midpoint candidates and the observed eight. Do not remove any question for an absent match. Separately compute what the best **single** punctuation proposal containing the true interval could show at each budget with protection. This is a diagnostic on atoms. Merging several touching proposals can improve on that bound. Compare to the cost of the closed label, whether proposed or not.
+
+Independently grade the new screen score against direct integer placements on one of the fitting questions per book with an active midpoint proposal, using every candidate for that midpoint and fixed pseudorandom logits. Compare every derivative with respect to the masses. Compare achievable logit derivatives with a central difference along a fixed random direction. Measure work in placements and compressed segments. Include uninformative and censored slices. These checks use no new response scores.
+
+The first synthetic preflight applied the numerical offset only inside the logarithm. Both scans and finite differences agreed but this would have biased the optimum. The derivation in §992 exposed the error. The model now adds the offset symmetrically and subtracts a label-independent constant. The preflight source and test fingerprints began `91b43bcb` and `d59b2adc`. No learner ran under that code. Repeat the numerical tests and include a check at probabilities 0, 0.0004, 0.1, 0.9999 and 1 before this study.

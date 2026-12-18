@@ -1,0 +1,19 @@
+# Can training on edits teach an isolated reader which sentence to reveal?
+
+[Observed failures](evidence/THISTLE.md) · [Earlier selection](BLUEBELL.md) · [Answer scoring](LAVENDER.md) · [Goals](GOALS-UPDATE.md)
+
+**Exploratory follow-up.** The [CondaQA study](https://aclanthology.org/2022.emnlp-main.598/) supplies human edits. Its questions about negation are a setting where [synthetic and human evaluations](https://aclanthology.org/2025.findings-emnlp.526/) merit a separate comparison. We keep the original human versions. As in the distinction between explanations and predictive outcomes in [ERASER](https://aclanthology.org/2020.acl-main.408/), assess extracted text separately from correctness of verdicts. A visible difference can be irrelevant, and a deletion can be informative in the absence of a witness. Do not equate any of these results with the original benchmark accuracy.
+
+## What should be learned?
+
+For every question and version learn the distribution of which **whole sentences** expose differences in the answer across versions. A witness is the sequence of whitespace words defined in [the exposure test](THISTLE.md). Every choice must work on its own. Never seek out other versions to make a decision. A fitting group may teach us which sentence changes between versions. A deployed model can see the question, unmarked source and its own features only. No question from the same passage, edit status, human cue, annotated sentence or related passage at prediction time. Labels are for training and subsequent evaluation only.
+
+First ask whether a conventional learner can predict the difference at all. Give it the same exposure labels on each fitting sentence as the later structured learner. Then ask whether training for success on *all* changed pairs at once lets a reader do better. Compute the exact probability of each group passing its exposure test under independent draws of paths, using a flow on covered pair sets. Differentiate the complete probability. Compare with simpler per-sentence, per-version and per-pair methods using precisely the same information. Compare the calculations against independent enumeration on small graphs. The distribution is used for training. At deployment choose a deterministic maximum-scoring path.
+
+## Complete path search
+
+The view starts with no sentence, reveals a union of whole sentences of at most 48 whitespace words, then up to 112 retaining the first union, then the whole source at 224. Use exactly the existing splitter and verify every position, boundary, cue, order and word. At the two shorter widths consider all paths maximal by inclusion at both stages. Every feasible path can be enlarged to one of these paths and exposure can only increase. In a training-only inventory, 8,636,441 possible paths reduced to 744,102. The largest single fitting question had 15,148 maximal paths. The reduction need not preserve an arbitrary signed score or human understanding. Permit independent selection at each width in the direct comparison. Keep the existing screens as the default direct comparison. No access to other edits at deployment even if it would make the problem simpler.
+
+## What would count?
+
+Keep all 5,832 fitting versions, all 1,110 development versions and all 7,240 tested versions. Freeze development choices before grading test. Include the 331 test groups whose versions require no change. Report all-pair visibility and actual indistinguishability for the predeclared selected rules in addition to the complete required-pair event. Compare all tested direct rivals at each allowance, reselecting within 10,000 paired passage draws. Disclose all widths. At 224 the passage already fits. Exposure cannot improve there. This is a selection test. A gain in exposure would need a separate test of answer correctness, including both missed changes and responses that should be stable. A selection gain cannot satisfy the goal for the whole reader.
