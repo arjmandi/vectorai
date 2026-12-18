@@ -1,0 +1,15 @@
+# Can a reader learn the source boundaries that were missing?
+
+[Original task](CARAWAY.md) · [Earlier reader](CHERVIL.md) · [MRQA release](https://github.com/mrqa/MRQA-Shared-Task-2019) · [KILT release](https://github.com/facebookresearch/KILT)
+
+The first answer selector's candidate pool includes only 178 exact answer sets on the 305 selection questions with literal short answers. Its unmodified neural favorite inside any of the 16 crops is exact on only 96 of those questions. We test improving the **reader**, while keeping retrieval, crop, answer task and full evaluation population fixed. This is a separate experiment with additional training data. It does not enter the 2,615-example CARAWAY locator or replace the frozen unmodified reader results.
+
+## Training information and exclusions
+
+Use only the training portion of [MRQA NaturalQuestionsShort](https://s3.us-east-2.amazonaws.com/mrqa/release/v2/train/NaturalQuestionsShort.jsonl.gz). These examples supply the answer-containing passage. They train an answer extractor and must never be scored as full-page questions. This format lacks page titles. Match normalized training questions to [KILT NQ training provenance](https://huggingface.co/datasets/facebook/kilt_tasks/tree/0f7881c6bf693742af91a31b4d8f827db2f41233/nq). Retain only unambiguous single normalized provenance titles. Reject normalized question or title overlap with **any** of the 12,114 original inputs, including the 2,615 fitting rows. KILT and NQ versions can differ. Independently search all those pages for the first 80 normalized UTF-8 bytes of each remaining training passage with markup removed. Exclude short passages, any prefix match, and duplicate training questions. Count each reason separately. This establishes disjointness of the observed keys and excludes exact normalized copied passages. It cannot certify that titles with different aliases or paraphrases never refer to the same facts.
+
+The reader sees question and text with HTML stripped. Require exact agreement of detected answer text with its inclusive character offsets. Only use targets expressible in visible source words. Map the original character ranges to WordPiece boundaries. Keep the 60-token question and 256-token input limit from CARAWAY. For supervised training a passage longer than the limit can be centered around an annotated span. Do not center any **validation or evaluation** crop this way. Reserve one deterministic title group out of 32 for internal model checks. Freeze the learning schedule and the full-page comparison separately before fitting or testing.
+
+## Interpretation
+
+This additional data is charged to training. Give the best direct competitors exactly the same new responses. Report what the reader learns before attributing any improvement to a field. For repeated inference, new data, an additional model, a changed source inventory or a hidden marked passage cannot be treated as free improvements. The method is a follow-up to known development failures.

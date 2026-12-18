@@ -16,6 +16,7 @@ from .layout import (
     R,
     U,
     row,
+    size,
 )
 
 TARGET = OUT.with_name("Vectorai-Checkpoint.pdf")
@@ -35,9 +36,25 @@ def start(b, key, title, lead):
 
 def end(b, sources, caption, dest):
     b.line(L, 778, R, 778)
-    b.label(L, 794, sources, 8.15, SANS, SLATE, limit=U)
+    b.label(L, 795, "EVIDENCE", 8.25, MONO, SLATE)
+    x = L + 55
+    for name in sources:
+        b.label(
+            x,
+            795,
+            name,
+            8.35,
+            BOLD,
+            TEAL,
+            link=f"https://github.com/arjmandi/vectorai/blob/main/zoom/evidence/{name}.md",
+        )
+        x += size(name, BOLD, 8.35) + 18
+    if b.p > 2:
+        b.label(
+            R - 56, 815, "Previous    /    The equation", 8.45, BOLD, TEAL, "right", link="design"
+        )
     b.label(L, 815, caption, 8.45, BOLD, TEAL, link=dest)
-    b.label(R, 815, f"{b.p} / 2", 9.35, MONO, MID, "right")
+    b.label(R, 815, f"{b.p} / 3", 9.35, MONO, MID, "right")
 
 
 def group(b, y, number, title, caption):
@@ -52,30 +69,30 @@ def progress(b):
         b,
         "progress",
         "What changed in the latest tests?",
-        "Longer excerpts include more of the right words. Does the answer improve too? We tested a small reader at three lengths on the same questions. All three goals remain open.",
+        "On books, a better answer selector gained 7.99 F1 points over the earlier best. On complete articles, showing the right words proved much easier than identifying them. Strong direct alternatives still lead. All three goals remain open.",
     )
     y = group(b, y, "01", "Semantic zoom", "60 BOOKS   /   1,800 QUESTIONS")
     y = b.par(
-        y, "Each view keeps every earlier word. Answer F1 measures word overlap with a reference."
+        y, "Each view keeps all earlier words. We score a highlighted answer by word overlap (F1)."
     )
     data = [["Word limit", "Full phrases", "Answer F1", "Best rival F1", "Exact answers"]]
-    chosen = "magnolia.integral_exact_100_0__coupled"
+    chosen = "transport_seven_balanced_dynamic_joint_nested"
     for width in (48, 112, 224):
-        r = row("freesia_summary", method=chosen, width=width)
-        t = row("freesia_paired", subject=chosen, metric="f1", against="endpoints", level=width)
+        r = row("marigold_summary", name=chosen, width=width)
+        t = row("marigold_paired", subject=chosen, metric="f1", against="combined", width=width)
         data.append(
             [
                 str(width),
-                f"{int(r['support']):,}",
-                f"{float(r['f1_pct']):.2f}",
+                f"{int(float(r['hit'])):,}",
+                f"{float(t['mine']):.2f}",
                 f"{float(t['rival']):.2f}",
-                r["em"],
+                str(int(float(r["em"]))),
             ]
         )
     y = b.table(y - 5, [U - 405, 102, 91, 100, 112], data, height=21)
     y = b.par(
         y + 18,
-        "F1 fell at least once on 625 questions. The mean was 15.09, trailing the best of 181 alternatives by 0.34 points [0.24, 0.70]. Using the answer key to choose among 1,761,705 nested paths would give 23.47. Allowing earlier words to disappear would give 24.37. Both are ceilings for these replies.",
+        "Mean F1 rose from 25.57 to 33.56, up 7.99 [7.13, 8.53]. Direct controls reached 34.05, ahead by 0.49 [0.17, 1.02]. Repeating the question alone scored 37.87 with zero exact answers. Excluding question words left an uncertain gain of 1.16 [-0.06, +2.15] over the earlier options.",
         pt=10.05,
         leading=14.85,
     )
@@ -117,7 +134,7 @@ def progress(b):
     b.stop(y)
     end(
         b,
-        "Exploratory   /   FREESIA, PEONY, QUEUE, RUE and CEDAR     ·     95% limits from 10,000 book resamples",
+        ("MARIGOLD", "SALVIA", "QUEUE-LIVE", "RUE", "CEDAR-LIVE"),
         "Next page    /    The equation and the faster reader",
         "design",
     )
@@ -146,7 +163,7 @@ def design(b):
     )
     y = b.par(
         y + 4,
-        "That guarantee covers the stated response. Predicting an answer also requires selecting the right evidence. On the 60 books, 376 of the 485 affordable short misses showed none of the required words at an eligible location.",
+        "For 1,532 of 1,800 questions, interpolation got the direction of at least one change in relevance wrong. Measuring more points changed complete phrase coverage by just -0.15 points [-0.41, +0.09]. A finer grid did little to improve the choice of evidence.",
     )
     y = group(b, y + 11, "03", "Can the reader spend less?", "1,024 SUPPLIED PAIRS")
     y = b.par(
@@ -178,8 +195,85 @@ def design(b):
     b.stop(y)
     end(
         b,
-        "Field resolution   /   JASMINE     ·     Word selection and timing   /   PINE, POPLAR and HEMLOCK",
-        "Previous page    /    The three goals",
+        ("JASMINE", "TULIP", "PINE", "POPLAR", "HEMLOCK"),
+        "Next page    /    Human answers on complete articles",
+        "pages",
+    )
+
+
+def pages(b):
+    y = start(
+        b,
+        "pages",
+        "Does more evidence help us answer?",
+        "On 7,830 Natural Questions requests with full articles, the wider screen revealed 508 more complete answers. The reader identified just 22 more exact answer positions.",
+    )
+    y = group(b, y, "01", "What the reader could see", "3,340 LITERAL TARGETS")
+    b.box(L, y - 2, 10, 9, TEAL)
+    b.label(L + 16, y + 6, "Correctly identified", 9.25, SANS, MID)
+    b.box(L + 142, y - 2, 10, 9, "#81B9AB")
+    b.label(L + 158, y + 6, "Also visible, missed by the reader", 9.25, SANS, MID)
+    b.label(R, y + 6, "Exact / visible", 8.6, MONO, SLATE, "right")
+    table = [["Words", "Nested view", "Best direct", "Gap and 95% limits", "Visible F1"]]
+    for j, w in enumerate((48, 112, 224)):
+        d = row("fennel_eval_screens", part="eval", width=w, primary=1)
+        p = row("fennel_eval_paired", part="eval", metric="text", against="direct", width=w)
+        a, c, g = (int(d[k]) for k in ("exact", "text", "text_gold"))
+        r = y + 30 + j * 29
+        x = L + 73
+        bar = U - 181
+        b.label(L, r + 4, f"{w} words", 9.55, BOLD, INK)
+        b.box(x, r - 7, bar, 13, "#EDF1ED")
+        b.box(x, r - 7, bar * c / g, 13, "#81B9AB")
+        b.box(x, r - 7, bar * a / g, 13, TEAL)
+        b.label(R, r + 3.3, f"{a:,} / {c:,}", 10.5, MONO, INK, "right")
+        table.append(
+            [
+                str(w),
+                f"{float(p['mine']):.2f}%",
+                f"{float(p['rival']):.2f}%",
+                f"{float(p['delta']):+.2f} [{float(p['lo']):+.2f}, {float(p['hi']):+.2f}]",
+                f"{float(d['f1']):.2f}",
+            ]
+        )
+    y = b.par(
+        y + 116,
+        "All earlier words stayed on screen. Every excerpt preserved the source positions and every touched sentence marked by the wider cue list. Those checks cannot prove that the interpretation preserved a negation.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = group(b, y + 12, "02", "What the strongest direct placements found", "ALL 7,830 QUESTIONS")
+    y = b.table(y - 6, [U - 446, 96, 79, 177, 94], table, height=21, pt=9.1)
+    y = b.par(
+        y + 19,
+        "Percentages count complete literal answers per request. Visible F1 scores exact answers and supported verdicts. All questions stay in the test.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = b.par(
+        y + 3,
+        "Across the three widths, linked excerpts beat a continuous window by 5.21 points [4.65, 5.72]. They trailed the strongest direct choices by 1.69 points. Even with the same guard and nesting, direct choices led by 0.17 [0.07, 0.35].",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = group(b, y + 11, "03", "Why a wider view cannot always fix a mistake", "THREE EXCERPTS")
+    y = b.par(
+        y,
+        "At 224 words the independent placement found 208 answers missed by its nested twin. In 171 of those cases, keeping the previous words made the answer impossible to fit. The nested view also found 53 answers the independent view missed.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = b.callout(
+        y + 5,
+        "Where we still need independent evidence",
+        "Of 3,340 literal targets, 3,253 questions occurred in earlier MRQA development work. Only 87 of the 3,653 other requests have literal targets. The largest screen showed 17 of those.",
+        warm=True,
+    )
+    b.stop(y)
+    end(
+        b,
+        ("CARAWAY", "FENNEL", "ANISE-LIMITS", "BLUEBELL"),
+        "Return    /    The three goals",
         "progress",
     )
 
@@ -189,6 +283,7 @@ def main():
     b.c.setTitle("Vectorai | What changed in the latest tests?")
     progress(b)
     design(b)
+    pages(b)
     b.finish()
 
 

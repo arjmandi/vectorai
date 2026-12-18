@@ -14793,3 +14793,203 @@ where $\phi,\Phi$ are the standard normal density and distribution. The initial 
 The identity is exact in real arithmetic for the specified scalar model. The implementation uses binary64, omits the negligible normal tail terms beyond 39, and verifies errors separately against sorting every path and integrating each active line with both normal moments. Upper-envelope precision, density of sampled word boundaries and semantic zoom level are three different parameters.
 
 **A limit of one-step acquisition.** The expected gain from a further observation need not decline with more measurements. Consider an alternative of known mean zero with independent unit-variance uncertainty and another of mean two with the same uncertainty. Measuring the former would yield $\phi(2)-2\Phi(-2)$. After observing a value close to zero at the second, the value of the first observation approaches $\phi(0)$, which is strictly larger. This event has positive probability for any nonzero neighborhood of zero. These two alternatives can share the same other two nodes of a path. Thus an early low-gain decision need not imply low future value. There is no general diminishing-returns guarantee here.
+
+## 953. When does adaptive reading beat every fixed-budget mixture?
+
+[Acquisition](CRESS-ORDER.md) · [Final payments](CRESS-FINISH.md) · [Comparison](CRESS-GRADE.md) · [Results](evidence/CRESS.md)
+
+For a request let $O$ be the set of physical prompts observed along an exploratory prefix. All decisions about this prefix are measurable functions of the stored source, common fitted models, input prices and previously purchased measurements. Let $p$ be the winning legal path under the prefix forecast and $G(p)$ the distinct prompts it needs. Purchasing $G(p)\setminus O$ makes at least one path feasible. It adds between zero and three purchases. Re-optimizing on $O\cup G(p)$ cannot lower the maximum **currently measured** utility relative to choosing $p$ with those same measurements. This says nothing about changes relative to the old unobserved forecasts or the actual answer grades. A fixed depth of $k+3$, subject to exhaustion, can always use exactly $\min(k+3,n)$ distinct inputs by filling any unused slots after this commitment. The true consumer of a prefix with no filling is charged $|O\cup G(p)|$, not $k$ or $k+3$ automatically.
+
+For each eligible fixed method $j$ let $(c_j,r_j)$ be the realized mean paid work and mean reward, including any physical exhaustion. A lottery over methods with probabilities independent of the question achieves $(\sum_j p_j c_j,\sum_j p_j r_j)$ in expectation. Conversely every point of the convex hull has such a distribution. Intersect the hull with the half-plane of cost at most $c$. A linear reward maximum occurs at an original vertex or where an edge crosses the budget. At most two methods suffice. For $c_i\le c<c_j$ the latter reward is
+$$
+ r_i + (r_j-r_i)\frac{c-c_i}{c_j-c_i}.
+$$
+Retain the largest reward at each equal price. Sort by price, discard weakly worse points with higher cost and maintain decreasing slopes, removing a middle point whenever the two consecutive slopes fail to decrease. The removed point lies on or below the chord between its neighbors. This proves that the upper boundary left by [the computation](native/cress_front.cpp) gives the best feasible expected reward. The [test](tests/test_cress_front.py) also enumerates every possible pair.
+
+The comparison uses a different hull for each width and outcome and for the one-policy mean. Optimizing three independent widths can only increase the mean relative to optimizing one policy. Neither computation is a strategy that knows the outcome of an individual question. A joint six-component quality floor is a separate constraint. A single observed direct policy with no larger cost and all six rewards at least as large as the adaptive policy suffices to refute a twofold reduction against the cheapest qualifying alternative on this sample. Conversely, the absence of such a policy from a finite menu cannot prove superiority to every other possible method.
+
+## 954. Separating overlap with a question from words contributed by its reply
+
+[Controls](SALVIA.md) · [Checks](evidence/SALVIA.md) · [Implementation](src/salvia.py)
+
+Let $q_w,y_w,r_w,s_w$ be the multiplicities of normalized word $w$ in the question, proposed reply, reference and displayed source. The token intersection weight $m_w=\min(y_w,r_w)$ splits into $a_w=\min(m_w,q_w)$ and an excess
+$$
+ b_w=m_w-a_w=\min\{(y_w-q_w)_+,(r_w-q_w)_+\}.
+$$
+This follows by subtracting the same integer from both arguments of the minimum and clipping negative values. Write $c_w=\min(b_w,s_w)$. With common denominator $|y|+|r|$, the three numerators $2\sum_w a_w$, $2\sum_w c_w$ and $2\sum_w (b_w-c_w)$ give exactly the original F1 when added. They specify an accounting convention. Word co-occurrence cannot identify which evidence caused a prediction.
+
+Using the residual bags with lengths $\sum_w(y_w-q_w)_+$ and $\sum_w(r_w-q_w)_+$ gives a different, renormalized measure. It is not invariant to repeating the question because a second use of a question term can survive subtraction. By contrast let $P_q$ delete all words whose type occurs in the question. For any string $u$ consisting solely of those types, $P_q(uy)=P_q(y)$. The F1 of $P_q(y)$ and $P_q(r)$ therefore cannot increase through arbitrary repetition of question terms. Empty intersections always score zero. This stricter measure can discard legitimate repeated names, numbers and negation markers.
+
+**A counterexample to identifying quality with F1.** Suppose a reference consists of all $n$ question tokens plus one new answer word. Copying the question gives $2n/(2n+1)$ F1 while supplying none of the new word. This approaches one. Giving just the correct new word scores $2/(n+2)$, approaching zero. Permuting subject and object can preserve both scores exactly. Source location, content beyond the question and meaning under controlled edits are consequently distinct checks.
+
+## 955. Expected answer overlap inside a legal source interval
+
+In [DILL](DILL.md), let $Y$ be a candidate interval in the displayed source, $m$ its length after normalization, and $c_w(Y)$ the multiplicity of word type $w$. Let $B$ be the random reference, $R=|B|$ and $N_w=c_w(B)$. For $m>0$,
+$$
+ E[F_1(Y,B)\mid X]=\sum_w\sum_{j=1}^{c_w(Y)}E\left[\frac{2\mathbf 1\{N_w\ge j\}}{m+R}\mid X\right].
+$$
+The numerator of the ordinary score counts $\min(c_w(Y),N_w)$ copies of each word. Expanding that minimum and interchanging finite sums proves the identity. Empty predictions score zero. The same argument applies after striking question words from both sides, using the new lengths. A conditional law of $R$ given the copy event is essential. For example, an event that occurs only in a long answer receives less credit at fixed $m$ than an equally likely event confined to a short answer.
+
+To estimate a law from a finite display graph, write $A_{ij}$ for containment at the first transition and $B_{jk}$ for the second transition. There are $A_{ij}\sum_kB_{jk}$ paths joining vertices $i,j$, $\sum_iA_{ij} B_{jk}$ paths joining $j,k$ and $(AB)_{ik}$ joining $i,k$. Reflect those counts across the diagonal of a matrix ordered by level. The sum of any row is twice the number of paths through its vertex, since each such path contains two other vertices. Put the number of paths on the diagonal and normalize the row. This is exactly the law obtained by uniformly choosing a full legal path through the vertex and then uniformly choosing one of its three vertices. Grouping identical replies by addition preserves the expectation. A vertex lying on no path requires a separate rule.
+
+[The interval search](native/dill.cpp) starts at each permitted position of each physical piece. Extending the right boundary adds a normalized word's $j$th matching occurrence exactly for the replies containing at least $j$ copies. It updates **all** denominators for the new length, including for previously matched words. Recording the best allowed end at each allowed start and the best start over all pieces covers every feasible answer interval. There is no cross-gap phrase. The algorithm maximizes the specified expected score, including ties within its numerical tolerance. The proof does not identify a vote over model responses with a law of true answers.
+
+## 956. Seven conditional measurements for a length-dependent word score
+
+[General F-measure maximization](https://proceedings.neurips.cc/paper/2011/file/71ad16ad2c4d81f348082ff6c4b20768-Paper.pdf) conditions label contributions on the number of positive labels. In §955 the labels are the successive copies of a word. We constrain the choices to intervals in a displayed physical piece. An application of [Cauchy kernel approximation](https://arxiv.org/abs/1909.06911) lets us approximate the dependence on candidate length even if reference length and word occurrence are correlated. The following choice of integer evaluation points has a simple certificate. We do not claim optimal placement or a new general kernel approximation.
+
+Let $m,r$ be positive lengths, $A$ a set of distinct positive numbers, and define
+$$
+ h(x)=\prod_{a\in A}\frac{x-a}{x+a},\qquad
+ L_a(x)=\frac{2a}{x+a}\prod_{b\in A\setminus\{a\}}
+ \frac{(x-b)(a+b)}{(x+b)(a-b)}.
+$$
+The cardinal functions $L_a$ are one at their own node and zero at all others. Then
+$$
+ 1-(m+r)\sum_{a\in A}\frac{L_a(m)}{a+r}=h(m)h(r).
+$$
+**Proof.** Multiply the left side by $\prod_a(m+a)$. The resulting polynomial in $m$ has degree at most $|A|$ and vanishes at every $a$. It is a constant times $\prod_a(m-a)$. For $r$ outside the node set, substituting $m=-r$ gives the constant $h(r)$. Continuity gives the same result at the nodes.
+
+For one possible copy let $I$ be the indicator that it occurs in the reference. The law of $R$ conditioned on $I=1$ may depend on the copy, the question and all the observed features. For each $a$ the solution of $u'=1-(a+R)u$, $u(0)=0$ approaches $1/(a+R)$. Keep the seven values $v_a=E[I/(a+R)\mid X]$. Use $2\sum_a L_a(m)v_a$ as the predicted contribution. A term with $I=0$ contributes zero even for empty references. When $I=1$, $R\ge1$. Since the underlying kernel and probability masses are nonnegative, the relative error for a given conditional distribution is at most
+$$
+ |h(m)|\sup_{r\,:\,\Pr(I=1,R=r\mid X)>0}|h(r)|.
+$$
+The same upper bound, maximized over contributing terms, holds for their sum. Zero scores remain zero. These statements also apply to any **fixed estimated** nonnegative laws. They give no bound on model error, missing words, copy truncation, or the effect of replacing reference answers by empirical guesses.
+
+With $A=\{1,2,4,8,16,32,64\}$, [exhaustive rational evaluation](src/marigold.py) at integers 1 through 64 gives maximum $|h|=169576/22189245$ at 49. Squaring gives $5.84042\cdot10^{-5}$ relative error, below 0.006%. This is dimensionless, not a 0.006 point guarantee on the real reader's test score. The bound worsens to about 1.51% if both lengths can reach 128. For two laws at different length bounds use the product of their two separate maxima. Probabilities for unmodeled copies are taken as zero and all proposed words remain in the denominator. The bound relates the truncated models to one another.
+
+**Decision sensitivity.** Suppose every nonnegative candidate score has relative approximation error at most $\epsilon<1$. The exact modeled score of a candidate maximizing the approximate score is at least $(1-\epsilon)/(1+\epsilon)$ times the maximum exact modeled score. Chain the inequalities through the approximate maximizer. A strict ratio larger than the reciprocal of this factor between first and second exact scores is sufficient for an unchanged decision in real arithmetic. Ties and floating-point effects require separate checks. An absolute solver tolerance $\tau$ on the approximate maximum changes the lower bound by at most $\tau/(1+\epsilon)$ when that tolerance is guaranteed globally. The empirical comparison records actual winning positions.
+
+## 957. A local transport signal and its direct control
+
+For a fixed passage and a constant drive $f_i$ on word cell $[i,i+1)$, solve $u'=(f_i-u)/s$, $s>0$, starting at zero at the left boundary. Write $a=e^{-1/s}$. The post-word response equals $a u_i+(1-a)f_i$, hence the value after word $j$ is
+$$
+ (1-a)\sum_{i=0}^j a^{j-i} f_i.
+$$
+Reversing the word order gives the right-hand response. The two computations use the same zero condition at their respective boundaries. The [implementation](src/marigold.py) checks the recurrence against direct triangular matrix multiplication on the first question of every book for both scales. Positive and negative changes are separate inputs. Passing state from the last word of one retrieved passage into a different passage would violate the boundary condition. The direct computation is an equality check. Any quality effect comes from the added features or resulting fit, with no mathematical advantage over access to the identical direct sum.
+
+## 958. Exact reachability of a literal answer
+
+Let $w_0,\ldots,w_{N-1}$ be physical source words, with $p_i$ the number of normalized tokens before word $i$. Check that concatenating the word normalizations reproduces the source normalization. A word can contain zero, one or several tokens. Let $R$ be a nonempty normalized reference. A matching word contributes at least one token type in $R$. We permit a quotation wholly within one stored chunk, require both boundaries to respect the [cue guard](src/azalea_scope.py), and count physical words. Other families drop either or both restrictions.
+
+Take any quotation with positive F1. Let $i,j$ be its first and last matching words. Trim the quotation to $[i,j+1)$ and close the two ends under the guard, or leave them alone without a guard. This is a subset of the original legal quotation because the closure uses a fixed partition into sentences. The trimmed result cannot cross a new chunk boundary. Both ends removed contain no matched types, so the numerator stays constant and the denominator cannot increase. This also holds if all question terms are removed before counting. For an exact match the removed ends cannot contain any normalized token at all. Thus it suffices to visit the closures of matching pairs, including $i=j$. Skip a pair if the closure would contain any earlier or later matching word, since that word would have defined the corresponding extreme. A score of zero requires no witness. The [scanner](native/cilantro.cpp) uses cumulative lengths and integer counts and compares ratios by multiplication. Its exact-match check requires ordered equality in addition to the perfect multiset score.
+
+One independent check starts with a least frequent reference token in the book. Each occurrence determines a candidate start by subtracting that token's reference offset. Keep only full matches to $R$ and then require both ends to belong to the prefix array $p$. At either endpoint repeated values of $p$ stand for words that disappear during normalization. The latest possible start and earliest possible end minimize the physical length. This verifies every unconstrained single-quotation count without relying on candidate scores.
+
+## 959. The minimum number of words a copy mechanism cannot supply
+
+For each reference interval $[i,j)$ let $C_{ij}$ be the least number of physical words in a legal quotation with exactly these normalized tokens, or infinity if none fits the largest budget. A shortest quotation can be chosen by the same trimming argument. Allow reordering, duplication, and unlimited gaps in the source. These freedoms make the bound generous to a real reader. Track the smallest physical cost $D(i,k,r)$ of covering the first $i$ tokens with $k$ pieces and $r$ externally supplied tokens. Initialize $D(0,0,0)=0$ and all other costs to infinity. In order of increasing $i$, relax
+$$
+ D(i+1,k,r+c_i)\ \leftarrow\ \min\{D(i+1,k,r+c_i),D(i,k,r)\},
+$$
+$$
+ D(j,k+1,r)\ \leftarrow\ \min\{D(j,k+1,r),D(i,k,r)+C_{ij}\}\quad(j>i).
+$$
+Use $c_i=1$ throughout for literal recovery. Separately set it to zero on question terms for an optimistic diagnostic. Each path is a permissible construction. Conversely the last action in any construction is one of these two transitions, and replacing its quotation by a shortest one cannot affect any earlier choice. Induction therefore gives the exact optimum. The smallest $r$ with $D(|R|,k,r)$ within budget for some permitted $k$ is the unavoidable supply from outside these quotations. Drop the $k$ coordinate for unlimited pieces. A zero value in the literal calculation means an exact splice exists. It says nothing about whether joining these fragments preserves their original meaning. See the [exhaustive tests](tests/test_cilantro.py) and [results](evidence/CILANTRO.md).
+
+## 960. Source impulses on a complete article
+
+An impulse of mass $m_i\ge 0$ at visible word $i$ enters the field $u$ with a jump $u(i^+)-u(i^-)=m_i$. Between words $du/dt=-u/s$ for $s>0$. With zero state entering the article the signal just before word $j$ is
+$$
+ u(j^-)=\sum_{i<j}m_i e^{-(j-i)/s}.
+$$
+Hence $u((j+1)^-)=e^{-1/s}(u(j^-)+m_j)$. Use reversed positions for a second incoming signal, and add $m_j$ only once to get the full symmetric signal. The [locator](src/caraway_features.py) observes at 12 and 48 word scales. This is a linear-time recurrence in the number of visible words per scale, with no reset at overlapping candidate boundaries. A direct sum gives the same real-valued signal. [Tests](tests/test_caraway_features.py) compare both directions and the rectangular direct control. A learned model can gain from including the distance information. The recurrence cannot beat its own exact evaluation in information content.
+
+## 961. Least exposure of a marked answer
+
+Forbid cuts inside any protected sentence or between words belonging to one original token. Let $B$ be the remaining valid cuts, including both ends of the page. A required nonempty interval $[a,b)$ forces exposure at least from $\max(B\cap[0,a])$ through $\min(B\cap[b,N])$ because the interval belongs to one contiguous component of the displayed union. For several required intervals take the union of their closures. Every legal display includes it, and its own maximal runs have permitted endpoints. The total length of this union is therefore the exact minimum when any number of runs is allowed. Take the minimum over complete alternatives. Never minimize separately over pieces from incompatible annotations.
+
+These lengths are upper-bound diagnostics for readers restricted to a small number of fragments or a shortlist. A rendered HTML row can require additional context beyond the marked spans. A second, stronger closure can only increase the minimum. The [test suite](tests/test_caraway_labels.py) covers multiple alternatives, partial tokens and a passage with no feasible short protected display. Unmarked answers never earn success by satisfying an empty conjunction.
+
+## 962. Answer scores are observations along a differential equation
+
+Inside one observed excerpt, enumerate every allowed endpoint pair, including a classification alternative with score equal to the sum of its two classification logits. Let $s_i$ be the resulting scores. The distribution $p_i(\beta)=e^{\beta s_i}/\sum_j e^{\beta s_j}$ starts uniform at $\beta=0$. Differentiation gives
+$$
+ \dot p_i=p_i(s_i-\bar s),\qquad \frac{d\bar s}{d\beta}=\sum_i p_i(s_i-\bar s)^2,\qquad
+ \frac{dH(p)}{d\beta}=-\beta\,\mathrm{Var}_p(s)
+$$
+where $\bar s=\sum_i p_i s_i$ and $H$ uses natural logarithms. Mass and positivity are preserved. For a fixed collection of hypotheses, increasing the inverse temperature therefore concentrates the distribution but can do so around a wrong answer. At any positive temperature the largest score retains its rank. The [predictor](src/chervil.py) uses the evolution of mass and entropy only as features of a supervised estimate. The [derivative test](tests/test_chervil.py) compares central differences.
+
+## 963. A field for compatible short and long answers
+
+Take positive marginal vectors $p,q$, each normalized to one, and a nonnegative compatibility matrix $K$ with at least one positive entry in each row and column. The [source and answer model](CHERVIL-DECISIONS.md) meets these assumptions including null and missing sources. Write $T(u,v)=(-c\log(K(q\odot e^v)),-c\log(K^\top(p\odot e^u)))$ for $0<c<1$ and let $z=(u,v)$. The field is $\dot z=T(z)-z$.
+
+For any $v,v'$ with maximum coordinate difference $r$, every positive summand changes by a factor in $[e^{-r},e^r]$. The same bounds hold for each sum. Taking logs proves that $T$ is a contraction in maximum norm with factor $c$. Thus there is a unique fixed point $z^*$ and
+$$
+ \|z-z^*\|_\infty\le\frac{\|T(z)-z\|_\infty}{1-c}.
+$$
+The field is globally Lipschitz. Integrating $\dot z+z=T(z)$ using the integrating factor $e^t$ and applying the integral Grönwall inequality to the distance between two solutions gives decay at least $e^{-(1-c)t}$. An alternating iteration replaces $u$ then $v$ and contracts the second coordinate by $c^2$ per round. The [implementation](src/chervil_field.py) checks the simultaneous residual on the returned pair. The certificate is for the equations in exact arithmetic. Floating-point residuals are numerical checks. If the bound is $\delta$, each positive **normalized** pair mass differs from its fixed-point value by a ratio between $e^{-4\delta}$ and $e^{4\delta}$, allowing for both its own factor and normalization.
+
+Set $R_{ij}=p_i q_j K_{ij}$ and $M_{ij}=R_{ij}e^{u_i+v_j}$. Before final normalization this fixed point minimizes
+$$
+ D(M\|R)+\lambda D(M\mathbf1\|p)+\lambda D(M^\top\mathbf1\|q),\qquad \lambda=\frac{c}{1-c}
+$$
+where $D(a\|b)=\sum_k(a_k\log(a_k/b_k)-a_k+b_k)$ and forbidden entries stay zero. Indeed $u_i=-\lambda\log((M\mathbf1)_i/p_i)$ and analogously for $v$. Substitution gives zero gradient on the allowed support and strict convexity gives uniqueness. This is the KL scaling formulation of [Chizat and colleagues](https://arxiv.org/abs/1607.05816). We compare the compatibility model, an uncoupled estimate, direct products, a single update and other regularizations. An equivalent solver cannot improve the exact posterior.
+
+A joint distribution supported on compatible pairs does **not** make its marginal maxima compatible. For example, put mass 0.3 on each of two distinct short answers supported only by source A and 0.4 on a third answer supported only by source B. The preferred source is A, and the preferred short answer belongs to B. Deciding on a pair with maximum permitted joint mass avoids this conflict but optimizes a different objective from choosing the two best margins. [Tests](tests/test_chervil_field.py) verify the residual, stationarity, support and a direct implementation with simultaneous updates.
+
+## 964. An exact display at one resolution with obligations from earlier screens
+
+For a fixed question and legal page boundaries, form a list of intervals $[a_i,b_i)$ with nonnegative rewards $p_i$. A display earns each reward once if the corresponding interval is wholly present. A protected sentence or inseparable token can be enforced by rounding each of the two ends of an interval outward to its closest legal cut. For a required set of several disjoint intervals, rewarding their hull is sufficient but can be stricter than requiring each component. [FENNEL](FENNEL.md) grades every human component separately from the hull used in its objective.
+
+For a **single run** $[l,r)$ form the table
+$$
+ H(l,r)=\sum_{i:a_i\ge l,\ b_i\le r}p_i .
+$$
+Start with the masses at $(a_i,b_i)$, sum down the starts in descending order and then across the ends in ascending order. This is the tail in the first coordinate and the cumulative sum in the second. Its mixed finite difference recovers the original mass. It is the same function as direct containment counting. No additional precision follows from interpolation.
+
+Merge touching runs. Any solution with at most $k$ disjoint runs and at most $w$ words can discard a run collecting no event. Each surviving run can shrink to the first start and last end among its contained events. All events it used to cover are retained and no other run is touched. Therefore an optimum exists on event endpoints alone. With required earlier runs, add each of those as an event with weight $1+\sum_i p_i$. Missing even one such event is worse than any feasible display containing all of them. Reject infeasible outputs. No required word can be lost when expanding the screen.
+
+Let $r_j$ be the $j$th distinct sorted end, $\nu(l)$ the number of ends strictly less than $l$, and $D(k,j,w)$ the best reward among displays ending by $r_j$. Use zeros for an empty prefix, a zero budget or zero available runs. For positive indices take
+$$
+ \max\left(D(k,j-1,w),\quad\max_{l:\ 0<r_j-l\le w}
+ [H(l,r_j)+D(k-1,\nu(l),w-r_j+l)]\right).
+$$
+The final run, when present at this end, separates the preceding display by a strict gap. No contiguous event can straddle the gap and still be earned. This proves the recurrence by induction. At a fixed right end, an equally valuable shorter offer leaves at least as much budget and a weakly larger preceding prefix. Discarding the longer offer preserves the value. With $A$ starts, $B$ ends and $E$ allowed start-end pairs, table size is $AB$ and the dynamic program costs $O(kw(B+E))$ after creating offers. [The implementation](native/fennel.cpp) stores back pointers and checks every mandatory interval. The [small-page test](tests/test_fennel.py) enumerates legal masks independently, including prior words, missing cuts and repeated rewards. As usual, exact optimality is about the recurrence over real numbers. Floating-point comparisons can break near ties differently.
+
+The successive conditional maxima need not maximize the three-screen mean. For one run, budgets one and two, place rewarded events of weight one on word 1 and weight three on the two-word interval at words 5 and 6. The best small screen chooses word 1. Keeping it on the next screen earns total two. Starting instead with word 5 allows total three. Backward expansion of a core inside the next screen preserves nesting and nonnegative gains but cannot repair every earlier choice. Similarly, a nested screen preserves the **presence** of any already visible fixed address. Its interpretation by a free reader need not be preserved.
+
+## 965. Minimum words for a screen containing earlier words and one new answer
+
+Force every desired interval to its closest legal cuts and merge touching components. Suppose the resulting ordered runs have total size $m$, component count $r$ and gaps of sizes $g_1,\ldots,g_{r-1}$. The exact minimum length under a limit of $k\ge1$ runs is
+$$
+ m+\sum_{j=1}^{(r-k)_+}g_{(j)},
+$$
+with gaps sorted smallest first. Each connected run of the display can cover a sequence of components only by paying all gaps between them. To get from $r$ components to at most $k$, at least $r-k$ complete gaps must be paid. Closing the cheapest such gaps attains the bound. The outer cuts are still legal. The empty set costs zero. For alternative annotations minimize separately over each **whole** annotation. A human marking with no visible target is not an empty correct answer. [The implementation](src/anise_limits.py) compares the formula with [every word mask on eight words](tests/test_anise_limits.py).
+
+This also distinguishes a word shortage from a run shortage. Given any earlier legal display of width $w$ with $k$ runs, a new, independently located closed answer with at most $b$ words and $s$ runs can always be added within $w+b$ words and $k+s$ runs. This follows by taking the union. For one new word at arbitrary distance the same guarantee fails if all $k$ existing runs must be kept and no new run is allowed. Place the old runs and new word farther apart than the spare word budget. Any required join is then unaffordable.
+
+## 966. A certificate for planning several widths
+
+Let $U_j(S)$ denote the nonnegative containment score of a screen $S$ at width $j$. Denote by $P$ the mandatory answer, common across widths. For a fixed number of runs and word allowance at each width define
+$$
+ M_j=\max_{S\supseteq P} U_j(S),\qquad
+ J=\max_{P\subseteq S_1\subseteq S_2\subseteq S_3}\sum_{j=1}^3 U_j(S_j),
+$$
+with the same slot and word limits at each occurrence of a given $S_j$. For any feasible path $s$,
+$$
+ 0\le J-\sum_j U_j(s_j)\le\sum_j (M_j-U_j(s_j)).
+$$
+The second bound holds by removing all nesting restrictions. A zero bound certifies a jointly optimal predicted score even if the maximizing displays are not unique. No corresponding inequality against human utility follows without assumptions connecting human labels to the fitted weights.
+
+To optimize one screen between two already fixed cores $A\subseteq B$, force all runs of $A$ as in §964. Discard events outside $B$ and add $w+1$ to the coordinate gap between each pair of successive components of $B$ when the word cap is $w$. The map is a translation inside each component. A run crossing components costs more than the entire budget. Every useful segment in the resulting dynamic program has endpoints in the same component, preserves its physical word count and can be mapped back. The lower core is feasible because the run counts and budgets are nondecreasing. To see the reverse direction, any optimum in the real room can shrink to useful endpoints there, then translate as a feasible solution with identical utility. Therefore the conditional maximum is exact. A room with no affordable atom can leave this level empty.
+
+At each step in an arbitrary order use the closest fixed smaller core (or $P$) and the closest fixed larger core (or the page). Induction maintains all assigned inclusions. Expanding one selected run inside its enclosing room before solving a smaller width can add obligations for a later larger width. The expanded run is already affordable at its own width, so it remains affordable at that larger width. Finally expand in descending order inside the completed next screen. This gives a feasible path for each order. The [path optimizer](native/anise.cpp) tests the six orders with both padding conventions and keeps the best predicted total, with ties favoring the forward run. Selecting a maximum over this finite collection guarantees at least the forward predicted score subject to numerical tolerances. The finite search does not in general visit every feasible path.
+
+[Tests](tests/test_anise.py) independently enumerate all feasible triples of masks on five-word pages, compare with the lower and upper bounds, and test the conditional solver on seven-word masks with separated rooms. The original forward and independent placements must agree exactly with their previous source coordinates on every common policy. The first numerical pilot revealed a tie caused by deleting oversized events before summing the mandatory penalty. Unrestricted steps now use the original summation sequence. The proof concerns real arithmetic. Reported numerical closure of a bound means an absolute gap at most $10^{-9}$.
+
+## 967. Exact limits on enlarging one proposed answer
+
+Use physical word coordinates and half-open runs. Let $L(t)$ be the closest legal cut at or before boundary $t$ and $R(t)$ the closest at or after $t$. Both endpoints of the page are legal. After guarding a collection of required words, merge all touching runs. If $k$ disjoint runs remain and at most $s$ are allowed, the minimum additional word count is the sum of the $\max(0,k-s)$ smallest internal gaps. This is the special case of [§965](#965-minimum-words-for-a-screen-containing-earlier-words-and-one-new-answer) without retained words.
+
+Consider expanding a particular proposal $[a,b)$ in both directions by the same nonnegative integer $r$, clipping to the page and then closing under the guard. To include a specified complete target, let $x$ and $y$ be the first and last required **word indices**, inclusive. The least successful radius is
+
+$$
+r_*=\max\{0,\ a-(R(x+1)-1),\ L(y)+1-b\}.
+$$
+
+Indeed, the unclosed interval must begin before the right edge of the first required atom and end after the left edge of the last required atom. Cutting exactly at either of those edges would omit that atom. These two inequalities are necessary because closure cannot jump across a legal cut. They are sufficient because closure completes both atoms and the interval fills the intervening positions. Page clipping preserves the inequalities. As the radius grows the closed interval can only expand, so its first success has the minimum legal cost. This also covers a target consisting of several runs, since a single interval must span their hull. With several proposals and acceptable targets minimize that cost over the allowed pairs.
+
+Let $D$ indicate success of an existing display and $H$ indicate that some allowed expansion could cover at least one target within budget. Even granting an answer key that can retain the original display on every question, the maximum gain from this menu is exactly $\Pr(H \land \neg D)$. For any actual choice that must commit to a single proposal or a single radius, this is an upper bound, since some existing gains can be lost. It says nothing about a method that may rearrange several pieces. In particular a passage selected without a person’s answer is not interchangeable with the best passage in the collection.
+
+[Implementation](src/sorrel_limits.py) · [Enumeration over radii including indivisible atoms](tests/test_sorrel_limits.py)

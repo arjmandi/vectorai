@@ -1,0 +1,19 @@
+# Freeze answer and abstention policies
+
+[Idea](CHERVIL.md) · [Supervision](CHERVIL-FIT.md) · [Original NQ scorer](https://github.com/google-research-datasets/natural-questions/blob/master/nq_eval.py)
+
+No answer scores for these selectors have been examined. The same 16-candidate limit applies to every rule. This is a question answering comparison with no display constraint. Evaluation of a **visible** answer is separate. All follow-ups on these collections are exploratory.
+
+## Preselected comparison
+
+The primary is the augmented predictor with marginal relaxation $c=1/2$. Build one event per selected long source and one per distinct short address set, with one no-text state and two verdicts. If a reader sees the same address set several times, keep the maximum learned probability. A candidate's probability of a verdict and this long answer contributes to the sum for that verdict. Transform each individual probability $v$ to odds $v/(1-v)$ after clipping to $[10^{-7},1-10^{-7}]$. Include a residual state of weight one on each side and normalize each vector. A concrete long and short pair has compatibility one exactly when the long source contains every short address. Either verdict and the no-text state remain possible with every source. Give the residual long source weight 0.05 for any concrete text, representing a missing passage. Solve the field to a certified maximum log-coordinate error below $10^{-8}$. Normalize the final weights to sum to one. Rank each set of predictions by its marginal. Report how often the separately preferred nonempty answers are inconsistent.
+
+## Controls
+
+Use the unaltered and classification-adjusted neural maxima, with and without a log retrieval prior, plus direct long-source scores. Include a direct extraction from the first, first four and first eight read positions as well as all 16. Use deterministic ties in original candidate-list order and in proposal order. The first three are post hoc prefixes of a shared 16-read observation. They do not measure less paid work in this study. Compare both learned families under independent probabilities, the legal product, one simultaneous relaxation step, equilibrium at $c=1/2$ and $c=4/5$, maximum-probability allowed pair and unnormalized probabilities. Include a simple direct average of the two learned predictors. Give the direct alternatives the same learned quantities, including the field features. The primary comparison includes **every** other setting. Also report the strongest direct option without an equilibrium solve, and compare the same learned family without coupling.
+
+## Thresholds and tests
+
+For each policy choose separate long and short acceptance thresholds on the 887 selection rows. Maximize exact-address micro F1 by sweeping all distinct observed scores. Accept the whole tie group or none. Prefer fewer positive predictions on equal F1. Also report each system forced to answer whenever it has a proposal, and the best answer-key threshold after grading, marked as an oracle. Freeze calibrated and forced predictions before accessing evaluation labels. Keep five-vote disagreement, nulls and no-candidate pages in every overall grade. The single training annotation and the two-vote rule on evaluation may have different optimal refusal rates.
+
+Use 10,000 paired normalized-title draws. For both official positive F1 and correct answer-or-refusal accuracy give individual limits and simultaneous checks for the two tasks. Recompute the best rival in every draw with the fixed selection thresholds. Keep all questions in the prespecified population, record false alarms, wrong refusals, incorrect answers and positive successes separately, and identify the familiar subset. A long address alone is not a displayed quotation. A yes/no verdict does not earn textual address credit.

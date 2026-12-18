@@ -12,10 +12,24 @@ The goal is a reader that builds a reusable representation **once per book**, an
 
 ### Three bottlenecks now measured directly
 
-1. **The quantity being modeled.** On [the same 60 books](evidence/GARDENIA.md), an exact projection improved the fit of all 1,800 containment forecasts, but the selected displays still trailed the strongest legal choices at all three widths. On [the word grid](evidence/PETAL.md) we can observe additional motion with denser sampling. Test whether that motion locates the needed text before paying for it on each question.
+1. **The quantity being modeled.** On [the same 60 books](evidence/GARDENIA.md), an exact projection improved the fit of all 1,800 containment forecasts, but the selected displays still trailed the strongest legal choices at all three widths. On [the word grid](evidence/PETAL.md) we can observe additional motion with denser sampling. [Measuring the missing responses](evidence/TULIP.md) revealed 4,124 sign errors in interpolation. Using the denser curve with the same fitted response changed coverage by −0.15 [−0.41, +0.09]. Compare future work with the best new direct controls, which reach 727, 1,085 and 1,257 complete phrases, and with the full-sentence result of 1,259 at 224 words. All direct maxima remain attainable under nested selection.
    [The manuscript test](evidence/ORCHID.md) isolated the derivative from raw attention on 1,044 primary papers. Its +0.005 point change was uncertain. A scalar confidence curve can be identical for opposite sentence rankings. Retain the identity of the sentence that gained probability.
 2. **The meaning of the words.** [The controlled negation repair](evidence/HYACINTH.md) gave 216 correct pairs. [The larger study](evidence/LILAC.md) found zero items where that rule applied. Start from full human-written items and measure the changes in verdict when an actor, condition or scope changes. Treat literal source integrity and semantic integrity as separate tests.
 3. **Which work can disappear.** [The verifier](evidence/ZINNIA.md) used 3,383 ideal calls versus a 2,341-call lower bound. On this fixed task the 2× verification target against the 3,476-call competitor is mathematically impossible. Work on avoiding new reader evaluations and on shortening the common preparation path instead. The verifier's bound says nothing about either cost.
+
+### When 112 words determine what 224 can show
+
+The [complete Natural Questions panel](evidence/CARAWAY.md) separates four losses. Of 3,340 literal targets, 3,097 entered a neural crop and 2,138 occurred as exact proposals. A [three-interval display](evidence/FENNEL.md) showed 2,431 at 224 words. Its fixed short answer was correct at the literal address on 616. The [geometry audit](evidence/ANISE-LIMITS.md) found 171 independent wins that could never fit after the actual earlier screen. Plan the widths together. Change the number of excerpts only with equally strong direct controls. Improve the answer reader separately and retest on different articles. Almost all literal questions overlap the earlier MRQA development work.
+
+[Joint planning](evidence/ANISE.md) narrowed the 224-word gap to independent placement from 155 complete answers to 13. It still lost at all three widths against direct placements. Starting with the widest view was just as competitive as an expensive search across orders. All three use the same local answer guesses. The next interventions change the reader [using independent answer supervision](CUMIN.md) and check [transfer to a different full-page task](GINGER.md). Require a test of the field's added value when the direct rules receive the same improved observations.
+
+### When exact wording and meaning disagree
+
+[The new word predictor](evidence/MARIGOLD.md) moved average F1 to 33.56 with only six exact answers per width. The strongest direct comparison was 0.49 points ahead. The technical precision of seven measurements now exceeds our ability to predict which words answer the question. An [exhaustive search](evidence/CILANTRO.md) found only 33 legal exact references. At 224 words the largest opportunity in literal F1 is deciding which of the already visible words answer the question. Separately test [7,830 full-page human questions](CARAWAY.md), with ambiguous and empty answers left in the population.
+
+### When the right answer is already visible
+
+[Selecting an interval inside the original display](evidence/DILL.md) achieved 19.79 F1 at 224 words. An oracle choice within the same visible pieces could reach 49.37. Letting that oracle change the display raised the ceiling to 51.03. Within this finite menu most of the gap is in choosing the response. [Forecast the value of individual words](MARIGOLD.md) while checking direct alternatives, quotation support and question echo.
 
 ### When more words look like more understanding
 
@@ -24,6 +38,8 @@ The goal is a reader that builds a reusable representation **once per book**, an
 [Exact vote preservation](evidence/VERBENA.md) requires at least 50,580 calls under the independent uncertainty class, above the 42,207 allowed for twofold savings. [Change the target](CRESS.md) to the expected quality of the complete nested decision after the next purchase. Keep the direct closed form, the independent version and a fixed allocation with the same observation rights as baselines. This line concerns paid reading and cannot waive localization cost.
 
 [A first check on 480 book questions](evidence/CRESS-CHECK.md) finds a reproducible decrease in forecast error for unobserved replies. Removing common shifts across a width reduces the advantage of eight purchases over independence from 2.07 to 0.15 error points for answers. A simpler direct choice of similarity then nearly ties the proposal. This leaves an empirical question about the quality of the choices made with that information.
+
+[The actual purchases](evidence/CRESS.md) require 9,890 prompts. A four-step ranking plus its final replies uses 9,807, matching or exceeding all six quality values. Equal-work mixtures also outperform the selector. [The independent question-copy test](evidence/SALVIA.md) exposed a more basic limitation. The input itself gets 37.87 F1 without providing any additional word or any exact answer. Future comparisons must preserve the original scores and separately ask which new answer words are supported, which roles they play and whether the relationship survives changes in meaning.
 
 ### What the equation buys
 

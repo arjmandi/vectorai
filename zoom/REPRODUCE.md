@@ -8511,6 +8511,391 @@ refresh_vectorai_receipt CRESS-TEST-COMMITTED
 python -um experiments.cress_finish test verify
 ```
 
+## LV. Compare observed quality with actual purchases and equal-cost mixtures
+
+Complete §LU. The [prescribed rules](CRESS-GRADE.md) call for a sealed choice and sealed test placements before the test grade. Use [the price comparison](evidence/CRESS.md) for the scope of each denominator. On a public checkout the two grade replays, the matched replay and the final report replay use the released per-book numerical totals. The last replay builds the C++17 frontier routine via pybind11. The choice, three costs, hard subsets and comparison masks are reconstructed at each stage.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cress*.py
+python -um experiments.cress_grade val export
+refresh_vectorai_receipt CRESS-VAL-GRADED
+python -um experiments.cress_grade val choose
+refresh_vectorai_receipt CRESS-SELECTED
+python -um experiments.cress_grade val verify
+python -um experiments.cress_grade val replay
+python -um experiments.cress_grade test export
+refresh_vectorai_receipt CRESS-TEST-GRADED
+python -um experiments.cress_grade test verify
+python -um experiments.cress_grade test replay
+python -um experiments.cress_matched export
+refresh_vectorai_receipt CRESS-MATCHED
+python -um experiments.cress_matched verify
+python -um experiments.cress_matched replay
+python -um experiments.cress_report export
+refresh_vectorai_receipt CRESS-RESULTS
+python -um experiments.cress_report replay
+```
+
+## LW. Separate words already in the question from the answer
+
+Follow §§LP, LS and LV to reconstruct the private placements. The [test](SALVIA.md) leaves the original scores in view. The extra independent check needs only the earlier question parquet, book IDs and the [released lexical totals](evidence/SALVIA.md). The three replay commands reconstruct the public comparisons with no private text or model.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_salvia*.py
+python -um experiments.salvia_inputs export
+refresh_vectorai_receipt SALVIA-BOOKS
+python -um experiments.salvia_inputs verify
+python -um experiments.salvia_inputs replay
+python -um experiments.salvia_report export
+refresh_vectorai_receipt SALVIA-RESULTS
+python -um experiments.salvia_report replay
+python -um experiments.salvia_copy export
+refresh_vectorai_receipt SALVIA-COPY
+python -um experiments.salvia_copy verify
+python -um experiments.salvia_copy replay
+```
+
+## LX. Measure and use intermediate scores along growing excerpts
+
+[TULIP](evidence/TULIP.md) follows §LK and the previous AZALEA and MAGNOLIA fits. Use the same MLX runtime for reading, then the numerical environment and LightGBM with the earlier OpenMP paths. Keep numerical data, text and trained models under `tmp/`. The test read acquires model responses without opening their target evidence. Freeze the choice on development before committing the test locations. For a public replay of the 60 book totals and all comparisons only the last command, the signed study files and earlier public numerical reports are required.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_tulip*.py
+/opt/homebrew/bin/python3.11 -um experiments.tulip_read train
+refresh_vectorai_receipt TULIP-READ-TRAIN
+/opt/homebrew/bin/python3.11 -um experiments.tulip_read val
+refresh_vectorai_receipt TULIP-READ-VAL
+/opt/homebrew/bin/python3.11 -um experiments.tulip_read test
+refresh_vectorai_receipt TULIP-READ-TEST
+python -um experiments.tulip_signal train export
+refresh_vectorai_receipt TULIP-SIGNAL-TRAIN
+python -um experiments.tulip_signal train verify
+python -um experiments.tulip_signal val export
+refresh_vectorai_receipt TULIP-SIGNAL-VAL
+python -um experiments.tulip_signal val verify
+python -um experiments.tulip_signal test export
+refresh_vectorai_receipt TULIP-SIGNAL-TEST
+python -um experiments.tulip_signal test verify
+python -um experiments.tulip_fit
+refresh_vectorai_receipt TULIP-FITTED
+python -um experiments.tulip_predict val
+refresh_vectorai_receipt TULIP-VAL-SPANS
+python -um experiments.tulip_display val
+refresh_vectorai_receipt TULIP-VAL-DISPLAYS
+python -um experiments.tulip_grade val
+refresh_vectorai_receipt TULIP-SELECTED
+python -um experiments.tulip_predict test
+refresh_vectorai_receipt TULIP-TEST-SPANS
+python -um experiments.tulip_display test
+refresh_vectorai_receipt TULIP-TEST-DISPLAYS
+python -um experiments.tulip_grade test
+refresh_vectorai_receipt TULIP-GRADED
+python -um experiments.tulip_report export
+refresh_vectorai_receipt TULIP-RESULTS
+python -um experiments.tulip_report replay
+```
+
+## LY. Recover one literal answer within an existing view
+
+[DILL](evidence/DILL.md) uses the views and generated responses from POPPY, the earlier labels from FREESIA and SALVIA's archived scores. Keep the integer addresses and text private. The native search compiles locally as in earlier studies. Verify the choices before generating any comparisons. Only the two replay commands require no book capture.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_dill*.py
+python -um experiments.dill_choose export
+refresh_vectorai_receipt DILL-CHOICES
+python -um experiments.dill_choose verify
+python -um experiments.dill_grade export
+refresh_vectorai_receipt DILL-BOOKS
+python -um experiments.dill_grade replay
+python -um experiments.dill_report export
+refresh_vectorai_receipt DILL-RESULTS
+python -um experiments.dill_report replay
+```
+
+## LZ. Learn conditional word counts and compare literal highlights
+
+[MARIGOLD](evidence/MARIGOLD.md) uses TULIP, DILL, POPPY and their dependencies. Keep the 32 word locations per question and the private reader outputs. Use the same LightGBM library path as in the other fitted comparisons. Seal the models before choosing development views, the selected settings before choosing evaluation views, and both sets of positions before opening the respective grades. Refitting verifies the original model bytes. Replay the two grades and the final comparison from anonymized aggregates.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_marigold*.py
+python -um experiments.marigold_fit export
+refresh_vectorai_receipt MARIGOLD-FITTED
+python -um experiments.marigold_choose val export
+refresh_vectorai_receipt MARIGOLD-VAL-CHOICES
+python -um experiments.marigold_grade val export
+refresh_vectorai_receipt MARIGOLD-SELECTED
+python -um experiments.marigold_grade val replay
+python -um experiments.marigold_choose test export
+refresh_vectorai_receipt MARIGOLD-TEST-CHOICES
+python -um experiments.marigold_grade test export
+refresh_vectorai_receipt MARIGOLD-GRADED
+python -um experiments.marigold_grade test replay
+python -um experiments.marigold_choose val verify
+python -um experiments.marigold_choose test verify
+python -um experiments.marigold_fit verify
+python -um experiments.marigold_report export
+refresh_vectorai_receipt MARIGOLD-RESULTS
+python -um experiments.marigold_report replay
+```
+
+## MA. Hold out full articles and keep every human annotation
+
+[CARAWAY](CARAWAY.md) uses the [pinned source manifest](experiments/caraway_sources.json) and the original NaturalQuestionsShort.jsonl.gz for the overlap check. The first export downloads about 2.12 GB one Parquet file at a time, verifies each SHA-256 and retains compressed sources, split assignments and separate answer files locally. Replay uses the original checksums. These commands produce an inventory and no retrieval grades.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_caraway*.py
+python -um experiments.caraway_inputs export
+refresh_vectorai_receipt CARAWAY-SOURCES
+python -um experiments.caraway_inputs replay
+```
+
+## MB. Measure whether a literal answer is possible
+
+[CILANTRO](evidence/CILANTRO.md) uses the complete private copies from GUTEN and requires MARIGOLD's public comparison tables. The command compiles the numerical extension locally. Verification recomputes all books. Replay checks only public book totals and the 10,000 paired draws.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cilantro.py
+python -um experiments.cilantro_check export
+refresh_vectorai_receipt CILANTRO-COUNTS
+python -um experiments.cilantro_check replay
+python -um experiments.cilantro_check verify
+```
+
+## MC. Separate passage location from answering
+
+[CARAWAY location](evidence/CARAWAY-LOCATE.md) follows MA. Keep the source, separate annotation files and split manifests private. Compute observations and source closures before grading. Ranking verification repeats all 15 fits and every score. The final development replay requires only the public totals. The neural pilot uses the reader checkpoint already used by the earlier service.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_caraway*.py
+python -um experiments.caraway_features export
+refresh_vectorai_receipt CARAWAY-OBSERVATIONS
+python -um experiments.caraway_features verify
+python -um experiments.caraway_rank fit export
+refresh_vectorai_receipt CARAWAY-FITTED
+python -um experiments.caraway_rank rank export
+refresh_vectorai_receipt CARAWAY-RANKINGS
+python -um experiments.caraway_rank fit verify
+python -um experiments.caraway_rank rank verify
+python -um experiments.caraway_scope export
+refresh_vectorai_receipt CARAWAY-SCOPES
+python -um experiments.caraway_scope verify
+python -um experiments.caraway_read pilot export
+refresh_vectorai_receipt CARAWAY-READ-PILOT
+python -um experiments.caraway_read pilot verify
+python -um experiments.caraway_locate dev export
+refresh_vectorai_receipt CARAWAY-DEV-LOCATOR
+python -um experiments.caraway_locate dev replay
+python -um experiments.caraway_locate dev verify
+```
+
+## MD. Score exact short answers and their long sources
+
+[CHERVIL](evidence/CHERVIL.md) uses the aligned training and selection inputs from MC. Use the same CPU build of PyTorch and tokenizer files. The first run populates an experimental cache of neural outputs. The check command verifies sealed cache contents and lengths. It does not time the live service. The other recomputations repeat fitting, scoring, deciding and grading. The public development replay needs only the repository.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_chervil*.py
+python -um experiments.caraway_read train export
+refresh_vectorai_receipt CARAWAY-READ-TRAIN
+python -um experiments.caraway_read train verify
+python -um experiments.chervil_fit export
+refresh_vectorai_receipt CHERVIL-FITTED
+python -um experiments.chervil_fit verify
+python -um experiments.chervil_scores val export
+refresh_vectorai_receipt CHERVIL-VAL-SCORES
+python -um experiments.chervil_scores val verify
+python -um experiments.chervil_decide val export
+refresh_vectorai_receipt CHERVIL-VAL-CHOICES
+python -um experiments.chervil_decide val verify
+python -um experiments.chervil_grade val export
+refresh_vectorai_receipt CHERVIL-SELECTED
+python -um experiments.chervil_grade val replay
+python -um experiments.chervil_grade val verify
+```
+
+## ME. Prepare additional source-span supervision
+
+[CUMIN](CUMIN.md) uses MRQA and KILT training sources. The first input export downloads 130.6 MB if the two pinned files are absent. It reopens every CARAWAY source without its human annotations. Rebuilding repeats the complete screen, tokenization and training-title split. The six-batch CPU pilot starts independently of the optimizer and writes no weights.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cumin*.py
+python -um experiments.cumin_inputs export
+refresh_vectorai_receipt CUMIN-INPUTS
+python -um experiments.cumin_inputs verify
+python -um experiments.cumin_train pilot
+```
+
+## MF. Compare complete short answers on nested full-page views
+
+[FENNEL selection](evidence/FENNEL-SELECTION.md) uses the positions and scores from MD. The evaluation neural observations and predictions below precede the [full-page lock](CARAWAY-LOCK.md). Each remedy is tested on identical crops. The display solver compiles locally. Replay uses only anonymous development counts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_fennel*.py
+python -um experiments.caraway_read validation export
+refresh_vectorai_receipt CARAWAY-READ-VALIDATION
+python -um experiments.caraway_read validation verify
+python -um experiments.chervil_scores eval export
+refresh_vectorai_receipt CHERVIL-EVAL-SCORES
+python -um experiments.chervil_scores eval verify
+python -um experiments.chervil_decide eval export
+refresh_vectorai_receipt CHERVIL-EVAL-CHOICES
+python -um experiments.chervil_decide eval verify
+python -um experiments.fennel_choose val export
+refresh_vectorai_receipt FENNEL-VAL-CHOICES
+python -um experiments.fennel_choose val verify
+python -um experiments.fennel_grade val export
+refresh_vectorai_receipt FENNEL-SELECTED
+python -um experiments.fennel_grade val replay
+python -um experiments.fennel_grade val verify
+```
+
+## MG. Grade full articles after freezing all predictions
+
+The [full-page lock](CARAWAY-LOCK.md) covers the original rankers, full reader and displays at all widths. Run MF first. All 19 input receipts in the lock are verified separately. For public replay without the private source files use the `replay` commands on the supplied tables only. [Location and decisions](evidence/CARAWAY.md), [screens](evidence/FENNEL.md) and [geometric losses](evidence/ANISE-LIMITS.md) use the complete validation set.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -um experiments.fennel_cost export
+refresh_vectorai_receipt FENNEL-COST
+python -um experiments.fennel_cost verify
+python -um experiments.fennel_choose eval export
+refresh_vectorai_receipt FENNEL-EVAL-CHOICES
+python -um experiments.fennel_choose eval verify
+refresh_vectorai_receipt CARAWAY-EVAL-PREDICTIONS
+python -m pytest -q tests/test_caraway*.py tests/test_chervil*.py tests/test_fennel*.py tests/test_anise*.py
+python -um experiments.caraway_locate eval export
+refresh_vectorai_receipt CARAWAY-EVAL-LOCATOR
+python -um experiments.caraway_locate eval replay
+python -um experiments.caraway_locate eval verify
+python -um experiments.chervil_grade eval export
+refresh_vectorai_receipt CHERVIL-GRADED
+python -um experiments.chervil_grade eval replay
+python -um experiments.chervil_grade eval verify
+python -um experiments.fennel_grade eval export
+refresh_vectorai_receipt FENNEL-GRADED
+python -um experiments.fennel_grade eval replay
+python -um experiments.fennel_grade eval verify
+python -um experiments.anise_limits val export
+refresh_vectorai_receipt ANISE-VAL-LIMIT
+python -um experiments.anise_limits val replay
+python -um experiments.anise_limits val verify
+python -um experiments.anise_limits eval export
+refresh_vectorai_receipt ANISE-EVAL-LIMIT
+python -um experiments.anise_limits eval replay
+python -um experiments.anise_limits eval verify
+```
+
+## MH. Plan three screen widths in any order
+
+[ANISE selection](evidence/ANISE-SELECTION.md) uses the frozen FENNEL views, scores and direct decisions. The new native extension compiles against the same one-width solver. The source replay checks that every common independent and forward placement is identical. The public replay uses anonymous title counts and summaries.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_anise*.py
+python -um experiments.anise_choose val export
+refresh_vectorai_receipt ANISE-VAL-PATHS
+python -um experiments.anise_choose val verify
+python -um experiments.anise_grade val export
+refresh_vectorai_receipt ANISE-SELECTED
+python -um experiments.anise_grade val replay
+python -um experiments.anise_grade val verify
+```
+
+## MI. Trace the gains and losses from planning all three widths
+
+[ANISE evaluation](evidence/ANISE.md) repeats the matched test on all 7,830 public validation examples. Complete MG and MH. The replay uses frozen title totals. The verification repeats source coordinates and the entire grading comparison.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_anise*.py
+python -um experiments.anise_choose eval export
+refresh_vectorai_receipt ANISE-EVAL-PATHS
+python -um experiments.anise_choose eval verify
+python -um experiments.anise_grade eval export
+refresh_vectorai_receipt ANISE-GRADED
+python -um experiments.anise_grade eval replay
+python -um experiments.anise_grade eval verify
+```
+
+## MJ. Transfer the article reader without target answers
+
+[GINGER](GINGER.md) uses [the full English article](GINGER-SOURCE.md) and [the same shortlist](GINGER-READ.md). Complete ME, the original fit in MC–MD and the source audits in MA. The input command downloads the pinned 232,035,124-byte validation file if missing. The first export separates annotations from the reader inputs. Reserve that file for grading after both readers and all placements have been sealed. Preserve duplicate questions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_ginger*.py
+python -um experiments.ginger_inputs export
+refresh_vectorai_receipt GINGER-INPUTS
+python -um experiments.ginger_inputs verify
+python -um experiments.ginger_read locations export
+refresh_vectorai_receipt GINGER-LOCATIONS
+python -um experiments.ginger_read locations verify
+python -um experiments.ginger_read original export
+refresh_vectorai_receipt GINGER-ORIGINAL-READS
+python -um experiments.ginger_read original verify
+```
+
+## MK. Seal original transfer decisions
+
+After MJ and MI, [use all 41 rules and 316 placements](GINGER-DECIDE.md). Preserve the distinction between [the answer and a placement's own pointer](GINGER-ASSOCIATION.md). These commands process the first reader only and require no target annotations.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_ginger*.py
+python -um experiments.ginger_choose original scores export
+refresh_vectorai_receipt GINGER-ORIGINAL-SCORES
+python -um experiments.ginger_choose original scores verify
+python -um experiments.ginger_choose original paths export
+refresh_vectorai_receipt GINGER-ORIGINAL-PATHS
+python -um experiments.ginger_choose original paths verify
+```
+
+## ML. Adapt one answer reader and pair the supplied-paragraph checks
+
+[CUMIN](evidence/CUMIN.md) starts after ME. Training checks the frozen base model hashes, runs one full CPU pass, and writes an update to the private working directory. Budget roughly an hour on this machine. A separate process restores the trained parameters and compares initial and final predictions. Timings vary with load. The paired replay needs the anonymous title counts and public receipts. Full verification rebuilds the intermediate comparisons.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cumin*.py
+python -um experiments.cumin_train fit
+refresh_vectorai_receipt CUMIN-TRAINED
+python -um experiments.cumin_train verify
+python -um experiments.cumin_pair groups
+refresh_vectorai_receipt CUMIN-TITLES
+python -um experiments.cumin_pair confirm
+python -um experiments.cumin_pair export
+refresh_vectorai_receipt CUMIN-PAIRED
+python -um experiments.cumin_pair replay
+python -um experiments.cumin_pair verify
+```
+
+## MM. Bound what symmetric expansion can recover
+
+[SORREL](evidence/SORREL-LIMITS.md) uses the original reader after MG. Repeat every protected cost and the disjoint-set checks. Keep wide, narrow and whole-sentence guards separate. These counts require reference answers.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sorrel_limits.py
+python -um experiments.sorrel_limits original val export
+refresh_vectorai_receipt SORREL-ORIGINAL-VAL-LIMIT
+python -um experiments.sorrel_limits original val replay
+python -um experiments.sorrel_limits original val verify
+python -um experiments.sorrel_limits original eval export
+refresh_vectorai_receipt SORREL-ORIGINAL-EVAL-LIMIT
+python -um experiments.sorrel_limits original eval replay
+python -um experiments.sorrel_limits original eval verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

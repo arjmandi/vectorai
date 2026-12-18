@@ -1,0 +1,7 @@
+# Freeze transferred neural observations
+
+[English primary transfer](GINGER.md) · [Source contract](GINGER-SOURCE.md) · [NQ setup](CARAWAY-READ.md)
+
+Use all 1,031 English requests from the TyDiQA-SelectP and TyDiQA-MinSpan public validation split. Keep repeated questions and article appearances. Compute the original 27 location orders by applying the three frozen full-training CARAWAY rankers and original feature cuts. Treat each passage as top-level, so some controls become duplicates. Use the same interleaved direct order to start at most 16 calls. Allow repeats in wording but no repeat of the same candidate ID in one list. Apply the same 60-piece question and 256-piece input limits, full-page cue flags, wide guard, exact candidate words, neural precision and tie order. Record any call that could not be made. The hypotheses, scores and direct rule thresholds must be transferred without adjustment.
+
+Apply the original reader and, separately, the final supervised one on identical input examples. Record raw classification and endpoint logits for each. Check the WordPiece mapping, mask and an independent recomputation on an entire block from each run. Verify shared input identities across readers. Equal candidates do not provide a free re-reading credit. We are measuring quality on frozen observations. Neither branch gets a passage from an annotator, the original question's training membership or the decisions of the other branch. No answer grade may feed this process.

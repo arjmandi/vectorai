@@ -1,0 +1,7 @@
+# Freeze the adapted source observations
+
+[Original reader](CARAWAY-READ.md) · [One pass](CUMIN-TRAIN.md) · [Recheck](CUMIN-PAIR.md)
+
+Restore the sole final adapted model in a new CPU process. Repeat the original tokenization, input, length sort, attention mask, padding, candidate identities and batch size. Before every block compare the candidate bounds, prompt lengths, words, WordPiece counts and original null positions to the original capture. Preserve every reading, including empty rows. Publish the protected summaries with digests, including a hash of the token sequence entering each batch. Store only changed endpoint scores and null logits in private numeric observations. Reassemble the new scores using the original geometry. A separate verify checks the content digests and recovered inputs without claiming to pay for a second all-page inference pass. Verify the neural result on a fresh subset of batches for both training and evaluation. Use the same precision as [CARAWAY](CARAWAY-PRECISION.md).
+
+The adaptation objective scored positive contexts only. A high response on a wrong excerpt is possible. Its raw classification logit cannot be interpreted as a calibrated probability of refusal. Refit decision rules against all original fitting pages and compare both unadjusted and adjusted maxima. Charge every candidate and disclose any mixing of the old and new readers separately. This is an offline comparison with other processes running.

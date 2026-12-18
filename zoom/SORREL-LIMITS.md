@@ -1,0 +1,11 @@
+# Freeze source opportunity measurements
+
+[Question](SORREL.md) · [Display rules](FENNEL-PLACEMENT.md)
+
+For each positive literal annotation take the union of its visible components. Use the same physical word addresses as the original reader. Close each component under the fixed wide guard and merge overlaps. When more than three runs remain, bridge the cheapest gaps until there are only three. Charge every additional word. Repeat with the whole-sentence guard. Minimize cost over all eligible human alternatives. The source words of a target need to be inside its parent or its crop for those respective diagnostics. Guard-induced additions may extend beyond the crop. These are necessary input conditions for the extractor, not necessary conditions for lucky display padding.
+
+Test if that annotation is exactly proposed, or simply contained by one protected proposal hull that fits. Expand a proposal hull on both sides by the smallest integer radius giving a complete answer, clipping only at the two page ends. Charge its resulting protected length. Give the same expansion to the unthresholded top neural proposal of the field and the best directly scored crop. For the latter, allow every proposal in the crop. Keep the 136 original policy reference maximum per question, the actual default nested mixed display and its residual opportunities on identical inputs. The union of the 136 is a label-dependent ceiling, not a rival.
+
+Before any outcome comparison, also count the pages with at least two overlapping neural crops, the fraction of total predicted containment mass assigned to such crops, and the number of predictions violating elementary probability constraints. The average of the two fitted families is the stipulated observation. Exact-set probability cannot exceed its own word containment probability. Containment in a smaller proposal implies containment in its parent crop. Check how often both inequalities fail at the native probabilities. These are within-estimator inconsistencies. A disagreement on a fraction of a probability point does not establish a meaningful effect.
+
+Report all title panels, 10,000 paired normalized-title draws for differences and a simultaneous check over widths. Any gain here measures an opportunity requiring the answer key.

@@ -215,6 +215,54 @@ The [joint selector](evidence/POPPY.md) raised 15.09 to 18.82 F1 against the ear
 
 A [lower bound on measurements](evidence/VERBENA.md) rules out halving the 84,414 calls used to guarantee the original policy vote. At least 50,580 are necessary against arbitrary independent unknown votes. This is a reason to use the observations to seek better outcomes directly, without requiring the same vote.
 
+## Would a higher score answer the user's question?
+
+[Copying 1,800 questions](evidence/SALVIA.md) scored 37.87 F1 despite zero exact answers. The joint selector's advantage over the earlier display persisted after removing question words, but the strongest direct alternatives still led. [Choosing purchases by expected value](evidence/CRESS.md) took 9,890 replies and scored 16.00. The initial ranking with four exploratory purchases used 9,807 replies and matched or exceeded every primary score. A mixture at the proposed expenditure reached 17.08 F1.
+
+## Where can we see more detail without recovering more evidence?
+
+[The prefix measurements](evidence/TULIP.md) located 4,124 decisions that linear interpolation from a 16-word grid plus sentence ends got wrong, on 1,532 of 1,800 questions. Paying for those measurements changed mean coverage by −0.15 points [−0.41, +0.09] in the fitted response comparison. The selected nested displays held 706, 1,074 and 1,253 complete phrases. Direct methods at the same three widths reached 727, 1,085 and 1,257. All three maxima were also attainable by nested choices. Keeping every sentence raised final coverage to 1,259 and dropped first coverage to 679. The selected reader broke no original guard sentence, yet a wider vocabulary exposed missed markers on 137, 166 and 189 requests.
+
+## Could the reader point to an answer inside the existing words?
+
+[The highlight test](evidence/DILL.md) raised original answer F1 on unchanged MAGNOLIA displays from 15.09 to 20.35, +5.26 [4.52, 6.05]. Excluding question words it gained +1.11 [0.38, 1.86]. The strongest budget-matched direct highlight controls reached 25.57 and 22.68 on these respective measures, and generated answers could do better on the latter. A reference-assisted highlight on those very same screens could score 42.05, 46.83 and 49.37 F1. The actual reader had 7, 6 and 6 exact answers.
+
+## How far does predicting individual answer words get us?
+
+[The new book reader](evidence/MARIGOLD.md) chooses a literal answer within a nested display. It reached 33.29, 33.70 and 33.69 F1, beating the earlier highlight and reply menus at every width. Stronger direct controls reached 34.05, 34.00 and 34.10. Only six exact answers remained at each width. [The next panel](CARAWAY.md) adds 7,830 human-annotated requests with the original full sources, including refusals. All 4,177 questions in the earlier short-answer file are still in the denominator.
+
+## How much exact recovery is possible?
+
+[The full-book check](evidence/CILANTRO.md) found a missing reference word in 1,116 of 1,800 questions. Even unrestricted normalized sequence matching permits only 36 exact answers. The legal 48-word ceiling is 33 exact and 54.61 F1. The selected answer on the widest view scored 33.69. Given exactly those words a perfect selector could reach 49.68, leaving a 15.99-point opportunity before any retrieval improvement.
+
+## Does retrieval help at the first position?
+
+[On 887 selection questions](evidence/CARAWAY-LOCATE.md) with one human annotation each the transport model recovered 203 long and 157 short supports first, compared with 190 and 145 for direct rankers. Simultaneous lower bounds did not clear zero. Results were uncertain on the out-of-fold fitting split too. At 16 positions the shared direct order retained 401 of 419 long answers and a parent for 294 of 305 literal short answers. The main denominator is 887.
+
+## Does a common law for short and long answers help?
+
+[The selection split](evidence/CHERVIL.md) reached 41.72 exact long F1 and 21.14 short F1, below the strongest settings at 42.92 and 22.77. Only 178 of 305 literal short answers occurred in the proposal list. The [reader study](CUMIN.md) tests whether training on screened additional passages improves the supply of correct boundaries.
+
+## Does a nested view solve the answer problem?
+
+On [887 full-page selections](evidence/FENNEL-SELECTION.md) the selected display gained 2.48 points in complete short text over continuous anchors, but lost 2.03 to the strongest direct placements. Coverage rose from 151 to 203 as the screens grew. Correct literal pointers rose from 49 to 50. [Freeze](CARAWAY-LOCK.md) the 7,830-question evaluation before consulting its labels.
+
+## Does zoom reveal evidence on a complete article?
+
+[The public NQ development set](evidence/CARAWAY.md) retained every question. The [nested reader](evidence/FENNEL.md) exposed 1,923, 2,173 and 2,431 complete literal answers. Mean visibility rose 5.21 points against continuous anchors and fell 1.69 against the strongest direct placements. [Previous words](evidence/ANISE-LIMITS.md) made 171 independent wins impossible to recover at the last step. Only 87 of 3,340 literal targets had a question missing from the prior MRQA development work.
+
+## Can the reader anticipate which words a longer answer needs?
+
+[Planning the three screens](evidence/ANISE.md) narrowed the 224-word deficit against independently chosen screens from 155 complete answers to 13 across 7,830 pages. It cost 12 at 48 words. The mean gain over forward planning was 0.84 points [0.63, 1.05]. The gap to selecting the largest screen first was −0.004 [−0.132, 0.127]. Direct rules still led at every width.
+
+## Can the reader learn where an answer starts and ends?
+
+[One supervised pass](evidence/CUMIN.md) found the exact span on 64.38% of 1,499 held-back questions with positive contexts, up from 37.29%. The difference was +27.08 points [24.51, 29.69] over 10,000 paired title draws. Of the 406 net gains, 355 occurred in uncut passages. [Full pages](BORAGE.md) and [English transfer](GINGER.md) require locating the evidence among distractors.
+
+## How much does widening the quote help?
+
+[The protected radius test](evidence/SORREL-LIMITS.md) gives an oracle access to every label and preserves all previous successes. Choosing the best expansion of the field's leading guess can recover at most 34, 91 and 147 answers. A choice among all guesses gives 596, 662 and 620. Wide and narrow guards impose different ceilings.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

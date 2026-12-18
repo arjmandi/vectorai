@@ -1,0 +1,9 @@
+# Freeze the common numerical reader
+
+[Common shortlist](CARAWAY-READ.md) · [Measured pilot](results/caraway_read_pilot.csv)
+
+Use the original 12-layer, 384-channel [deepset reader](https://huggingface.co/deepset/minilm-uncased-squad2/tree/934656cdda79824eabf503ed56e15c01ddbdbe3f), evaluated in float32 on CPU. Keep the weights fixed. The two unused pooler parameters do not enter this model's question answering head. Require that only these two parameters are unused, all parameters in the question answering model load, and the checkpoint, configuration and vocabulary match the pinned digests.
+
+For the first 128 fitting candidates the batch output differed from independent single-item inference by at most 0.00002027 across 31,420 valid start and end logits, with no change in the maximum start or end word. Use stable length sorting within blocks of 32 source rows, 16 inputs per batch, explicit valid masks and token type boundaries, including for any token ID zero appearing in the input. Preserve the float32 values on disk. Keep classification-position logits and the first and last subword logits per physical word. A normalized-away word can occur inside an interval but cannot be an endpoint. Check addresses against independent joint tokenization in the pilot. Repeat input checks in each shard, record all crops and lengths and count actual evaluations. Absence of a change in the pilot is no guarantee of exact agreement on other inputs.
+
+Run fitting, selection and full-page evaluation inference with the same code. Skip only the 782 excluded training rows, unfilled slots and reader candidates with no feasible text. They remain accounted for in the corresponding records. Any reuse of a sealed block is only for experimental reproducibility. A live timing run would have to pay again for every read.

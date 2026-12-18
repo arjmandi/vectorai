@@ -147,6 +147,54 @@ A correct causal mask protected each tested response against interventions on un
 
 Keep the [direct selectors with equal observations](evidence/POPPY.md), [length-only and repetition controls](evidence/THYME.md) and [human-written edits](evidence/BLUEBELL.md). A larger answer overlap can coexist with fewer complete quotations and with systematic mistakes in scope. Count the price of generating each available answer. Pursue an observation for its ability to change the decision in a useful way. An [exact vote certificate](evidence/VERBENA.md) cannot halve current calls under the independent uncertainty class.
 
+## What can a single word-overlap score hide?
+
+Always show the original score and a [control that repeats the question](evidence/SALVIA.md), credited with no new information. A correct answer also needs the right additional words, source positions and relationships. [Reading overlapping alternatives](evidence/CRESS.md) on the same book predicted the unobserved score changes better than independence. It still lost the comparison with fixed budgets and their mixtures. New measurements should target the role each word plays in an answer.
+
+## Separate the response signal from the decision
+
+[TULIP](evidence/TULIP.md) exposed many genuine reversals between coarse observations. More samples did not reliably locate more supporting quotations. Keep the stronger raw-score direct controls, including backward selection. The fitted objective was already solved exactly on 1,797 of 1,800 questions. More search over that same forecast has little room. Test whether a predicted phrase actually answers the question, use the additional warning vocabulary and preserve the original denominators.
+
+## Learn the answer separately from the support interval
+
+[The fixed display test](evidence/DILL.md) suggests a different failure at 224 words from the one at 48. Moving to any earlier display with the reference key raises the attainable answer F1 by 4.85 points at 48 and 1.66 at 224. Selecting a better answer inside the existing final display could be worth as much as 29.58 points. These are ceilings. Test [word contributions](MARIGOLD.md) with the original 1,800 requests, exact source coordinates and generated and extractive controls.
+
+## What does the new answer selector justify?
+
+[Learning the value of the next answer word](evidence/MARIGOLD.md) buys 7.99 F1 points [7.13, 8.53] against prior choices, but the result is 0.49 points behind stronger direct controls. Seven measurements approximate a conditional score well enough that the selected policy has identical book totals to a full calculation. The equation cannot certify which word carries the right meaning. Keep exact human addresses and counterfactual answers as separate tests.
+
+## Why keep the citation and the interpretation separate?
+
+[In the complete books](evidence/CILANTRO.md), 1,764 of 1,800 normalized references never occur as a single interval. Only 33 exact answers are possible with the original guard. Preserve the denominator. Verify the quotation and its address separately from the language used to explain it. Greater resolution can refine the selection of an existing quotation. It cannot supply an absent reference word.
+
+## Why judge retrieval, display and answering separately?
+
+[The human selection split](evidence/CARAWAY-LOCATE.md) permits 304 complete short selections at 48 words, 283 with original cue closure, 251 with an extended set and 166 with all sentences. The direct 16-candidate list contains the evidence for 294 of the 305 short texts. Better retrieval can leave a reader with a source that does not fit. Retain the full denominators and separate the constraints.
+
+## What does joint probability guarantee?
+
+[Compatible pairs](evidence/CHERVIL.md) do not guarantee compatible marginal decisions. The default field issued 15 contradictory source and short-address combinations on 887 selection rows. The direct joint maximum avoided them and gave better exact long F1. Retain the joint maximum in the comparison. Change the training signal for the endpoints themselves.
+
+## Charge the cost of retaining earlier words
+
+An [independently optimized screen](evidence/FENNEL-SELECTION.md) showed 17 additional complete answers at 224 words. On 442 of 887 transitions it lost earlier words. Keep both that control and a truly nested version under the same guard. Measure correct answer selection separately from showing its words.
+
+## Plan displays before filling the shortest one
+
+The full [visibility comparison](evidence/FENNEL.md) still lost at all three scales. At 224 words [an exact oracle](evidence/ANISE-LIMITS.md) could not fix 171 of the 208 independent wins while keeping the earlier display. Test the order of decisions and the cost of a new excerpt with equal access for the direct alternatives. Preserve the [answer decision](evidence/CARAWAY.md) as a distinct objective.
+
+## Give a direct reader the same freedom to plan
+
+[ANISE](evidence/ANISE.md) showed that most of the largest screen’s shortfall could be avoided with the original probabilities. Optimizing in reverse order alone retained the entire largest screen. Include it, the independent choices, joint plans and their common guards in the next comparison. Judge an exact pointer separately from visible answer words.
+
+## Attribute reader training to the reader
+
+The [supplied-paragraph test](evidence/CUMIN.md) gained 432 answers and lost 26 with identical inputs. Use the specified last update for every follow-up. Give all direct controls the adapted reader, the same source shortlist and another chance to fit their own thresholds. Claim a field improvement only for an additional matched gain.
+
+## Change where the reader looks
+
+[The exact radius bound](evidence/SORREL-LIMITS.md) leaves little room for widening one early decision on the small screen. Model the distribution of answer locations over all retrieved passages. Use separate direct choices with identical measurements and a test of probability consistency.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

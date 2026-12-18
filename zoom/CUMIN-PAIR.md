@@ -1,0 +1,5 @@
+# Recheck identical answers and pair by title
+
+[Training](CUMIN-TRAIN.md) · [Input split](results/cumin_inputs.csv)
+
+The initial and first-quarter scores have been logged. The single prespecified endpoint remains the end of one shuffled pass, even if an earlier checkpoint is better. Build an ordered list of integer groups by replaying the source filters, matching every held-back input and answer position. Do not retain title strings in the published file. For every checkpoint recompute WordPiece interval scores and verify membership and order. The primary metric is exact start and end on **all 1,499** held-back supplied contexts. Count newly correct and lost positions too. Compare each stage to initialization using 10,000 paired normalized-title draws and report a conservative simultaneous check over four metrics and three stages. Show the 1,345 uncut and 154 answer-centered cases as diagnostics. A supplied positive example does not test refusal or evidence location. No evaluation example can train this reader.
