@@ -1,0 +1,32 @@
+# Can complete-answer probability guide a progressive display?
+
+[Whole-answer model](OREGANO.md) · [Frozen choices](OREGANO-ANSWER.md) · [Event and gradient identities](THEORY.md#1005-what-can-one-complete-visible-quotation-certify) · [Earlier panel](evidence/GINKGO.md)
+
+**Exploratory application.** Keep every earlier question, source word and alternative in both full-page panels. No cropping to a labeled location. At most three disjoint excerpts at each width with already split source tokens kept together. Use the same short-answer predictor on all three screens. Require the whole protected sentence containing a cue in the wider inventory for the primary and matched controls. This guards a finite list of cues. It cannot certify all negation, pronouns or relations. Check actual positions and never infer semantic preservation from the guard alone.
+
+## A probability and a useful bound
+
+At each observed crop solve the complete equation on legal physical words. For a screen `D` compute `P(D)` by repeating the forward calculation with starts and ends restricted to the same shown run within a component. Credit every part of a complete set, or none. Keep the outside alternative in the original denominator. For an additive upper bound `U(D)` allocate a configuration's mass equally among all its endpoints, counting a one-word interval twice. Use the reverse calculation with terminal weights divided by count. For a single-component control explicitly remove all counts beyond one and renormalize with the outside option.
+
+Weight crops by the following fixed priors, normalizing over active crops.
+
+- `rank` uses reciprocal one-based rank. A skipped crop leaves its original rank unused.
+- `parent` uses the mean direct support probability of the old local and shared ALMOND readers. Use their direct long-answer score (first target of the direct head), clipped to [0.000001, 0.999999], then take odds. These two previous readers cost two additional passes. All methods including direct controls get the same observations.
+
+## Candidate menus and selection
+
+For each arm and prior build endpoint maps from the complete and single laws. Also consider the first-start, last-end and uniform-over-parent maps. Give each nonzero map unit total over the page. A mixture with 20% of the parent map supplies context. Use the same weighting whether or not a position has appeared in multiple crops. Empty maps contribute no mass. In both arms preserve the option of using only the two older direct readers' deduplicated literal probabilities as a proposal map. For each reader take its highest direct exact probability for each physical set, apply the same clip and odds, normalize over sets, divide each contribution equally over that set's endpoints, then average the two maps.
+
+For each reward use legal intervals between successive valid cuts as atomic units. Aggregate endpoint weights within each unit. Optimize total additive reward with at most three runs at the actual word budget. A secondary control uses only one run. A zero-reward gap can be bridged at its full length. Preserve mandatory earlier intervals and cap later refinements to the allowed region. Prove the additive recurrence and verify against exhaustive search. Invisible long protected atoms still use their full length. Deterministic filling can spend remaining room subject to those constraints. Keep all eligible words in the additive bound, with no truncation by rank. Report that bound before adding any obligations. Test the following paths.
+
+1. Choose 48 first, then require each larger screen to contain the earlier core. Also build an independent control with no such requirement.
+2. Choose 224 first and place each smaller screen inside the next larger one.
+3. Choose 112 first. Place 48 within and 224 around that middle core.
+
+Fill unused space from the largest to the smallest core in the nested cases. For the primary include the structured maximum's entire protected answer when its hull fits 48 words. For separated components outside that limit also use their legal closure merged over the cheapest gaps until at most three runs remain, when the result fits 48. Treat this as a possible answer pin before abstention. Use the corresponding maximum for the direct arm. On cases where the pointer cannot legally fit, keep the page, record the failure and show context without requiring it. Separate unpinned controls. An answer must be fully visible for named-answer credit on the actual screen.
+
+**Primary.** For the structured reader and parent prior, choose among the pinned nested wider-guard paths using the sum of the **exact complete-answer probability** at all three widths. Use equal width weights. Include the two priors' paths and the older proposal map in this menu. Prefer the larger 48 probability then the larger 112 probability then the earlier path in deterministic menu order. No selection using evaluation outcomes. Run the same menu optimizer on the direct arm, with the direct maximum in place of the structured maximum. Include variants scored by rank, by the single law and by the additive bound. Include direct policies using the exact same endpoint rewards and the individual placement rules, with independent layout and the earlier cue guard as additional direct controls. Show separate results without the prior requiring additional reader passes. A second result must not replace the primary if it fails.
+
+## Tests
+
+Freeze screens on 887 selection and 7,830 evaluation pages before scoring them. Verify source interval identity, budgets, nonoverlap, every width's guard and every nested inclusion. Negative cases and missing answers are retained. The screen measure uses all literal components of at least one original alternative at their marked coordinates. Show separately the delivered pointer actually present at each width, any supporting passage, and complete answer with its own support. Report independent direct and matched nested direct comparisons. Retain the earlier 1,306 direct layouts and 856 matched direct layouts. Include the new direct displays. Reselect the strongest separately by width in 10,000 paired normalized-title draws and report 95% limits for each difference, their mean and their minimum. Include overlap sensitivity. Distinguish menu construction, all neural passes, solving and grading. Failure on visibility alone precludes the larger claim. A gain in visibility would still need evidence for meaning and negation.

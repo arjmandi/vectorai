@@ -10007,6 +10007,405 @@ refresh_vectorai_receipt JONQUIL-TEST-INPUTS
 python -um experiments.jonquil_inputs test verify
 ```
 
+## OA. Predict the opening from one compact answer
+
+Use the same private queues as [MANGO](evidence/MANGO.md), [PANSY](evidence/PANSY.md) and [SUNDEW](evidence/SUNDEW.md). Rebuild both forecasts before grading either. The [counting note](CHERRY-CHECK.md) explains the distinction between indexed and active lengths. [Outcomes](evidence/CHERRY.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cherry*.py
+python -um experiments.cherry_fit tune export
+refresh_vectorai_receipt CHERRY-TUNE-PREDICTED
+python -um experiments.cherry_fit tune verify
+python -um experiments.cherry_fit check export
+refresh_vectorai_receipt CHERRY-CHECK-PREDICTED
+python -um experiments.cherry_fit check verify
+python -um experiments.cherry_grade tune export
+refresh_vectorai_receipt CHERRY-TUNE-GRADED
+python -um experiments.cherry_grade tune verify
+python -um experiments.cherry_grade check export
+refresh_vectorai_receipt CHERRY-CHECK-GRADED
+python -um experiments.cherry_grade check verify
+```
+
+## OB. Issue only certain purchases
+
+Replay [AMARANTH](evidence/AMARANTH.md) from the frozen [CHERRY](evidence/CHERRY.md) forecasts, the saved responses of the original full reader and the [LYCHEE](evidence/LYCHEE.md) continuation prices. The prices and full traces are used by the verifier. The online scheduler sees only the opening and calls it purchases.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_amaranth.py
+python -um experiments.amaranth tune export
+refresh_vectorai_receipt AMARANTH-TUNE-ROUNDS
+python -um experiments.amaranth tune verify
+python -um experiments.amaranth check export
+refresh_vectorai_receipt AMARANTH-CHECK-ROUNDS
+python -um experiments.amaranth check verify
+```
+
+## OC. Separate answer space and layout constraints
+
+[GINKGO](evidence/GINKGO.md) uses the frozen six-reader outputs. For a public replay of the statistical tables, run only the two `ginkgo_grade` replay commands. The independent reassembly and verification steps use the prior private captures. The two local ledgers are grading inputs and must remain isolated from future inference.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_ginkgo*.py
+python -um experiments.ginkgo_ledger val export
+refresh_vectorai_receipt GINKGO-VAL-LEDGER
+python -um experiments.ginkgo_ledger val replay
+python -um experiments.ginkgo_ledger val verify
+python -um experiments.ginkgo_ledger eval export
+refresh_vectorai_receipt GINKGO-EVAL-LEDGER
+python -um experiments.ginkgo_ledger eval replay
+python -um experiments.ginkgo_ledger eval verify
+python -um experiments.ginkgo_caps val export
+refresh_vectorai_receipt GINKGO-VAL-CAPS
+python -um experiments.ginkgo_caps val replay
+python -um experiments.ginkgo_caps val verify
+python -um experiments.ginkgo_caps eval export
+refresh_vectorai_receipt GINKGO-EVAL-CAPS
+python -um experiments.ginkgo_caps eval replay
+python -um experiments.ginkgo_caps eval verify
+python -um experiments.ginkgo_grade val export
+refresh_vectorai_receipt GINKGO-VAL-GRADED
+python -um experiments.ginkgo_grade val verify
+python -um experiments.ginkgo_grade val replay
+python -um experiments.ginkgo_grade eval export
+refresh_vectorai_receipt GINKGO-EVAL-GRADED
+python -um experiments.ginkgo_grade eval verify
+python -um experiments.ginkgo_grade eval replay
+```
+
+## OD. Count exact answer sets
+
+[Support and overlap](MULBERRY.md) · [Results and controls](evidence/MULBERRY.md). Reconstruct the CARAWAY reader records and the GINKGO checks above for the full rerun. The two replay commands alone verify all comparisons from the public anonymous title files and checksums. No references are read during counting.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_mulberry*.py
+python -um experiments.mulberry_count val export
+refresh_vectorai_receipt MULBERRY-VAL-COUNTS
+python -um experiments.mulberry_count val verify
+python -um experiments.mulberry_count eval export
+refresh_vectorai_receipt MULBERRY-EVAL-COUNTS
+python -um experiments.mulberry_count eval verify
+python -um experiments.mulberry_grade val export
+refresh_vectorai_receipt MULBERRY-VAL-GRADED
+python -um experiments.mulberry_grade val verify
+python -um experiments.mulberry_grade val replay
+python -um experiments.mulberry_grade eval export
+refresh_vectorai_receipt MULBERRY-EVAL-GRADED
+python -um experiments.mulberry_grade eval verify
+python -um experiments.mulberry_grade eval replay
+```
+
+## OE. Fit an equation for complete answers
+
+[Training](LUPINE-FIT.md), [decisions](LUPINE-ANSWER.md), [stopping check](LUPINE-CHECK.md), [evidence](evidence/LUPINE.md). Restore all ALMOND and MULBERRY source receipts first for private reconstruction. The new small weights and anonymous tables are public. Use the two `lupine_grade` replay calls to reconstruct all score comparisons without private files. Recomputing a learned optimum across hardware may change floating-point rounding.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lupine*.py
+python -um experiments.lupine_fit pilot export
+refresh_vectorai_receipt LUPINE-PILOT
+python -um experiments.lupine_fit pilot verify
+python -um experiments.lupine_fit fit export
+refresh_vectorai_receipt LUPINE-FITTED
+python -um experiments.lupine_fit fit verify
+python -um experiments.lupine_read val export
+refresh_vectorai_receipt LUPINE-VAL-READ
+python -um experiments.lupine_read val verify
+python -um experiments.lupine_read eval export
+refresh_vectorai_receipt LUPINE-EVAL-READ
+python -um experiments.lupine_read eval verify
+python -um experiments.lupine_check fit export
+refresh_vectorai_receipt LUPINE-REFINED
+python -um experiments.lupine_check fit verify
+python -um experiments.lupine_check val export
+refresh_vectorai_receipt LUPINE-VAL-REFINED
+python -um experiments.lupine_check val verify
+python -um experiments.lupine_check val replay
+python -um experiments.lupine_check eval export
+refresh_vectorai_receipt LUPINE-EVAL-REFINED
+python -um experiments.lupine_check eval verify
+python -um experiments.lupine_check eval replay
+python -um experiments.lupine_previous val export
+refresh_vectorai_receipt LUPINE-VAL-PRIOR
+python -um experiments.lupine_previous val verify
+python -um experiments.lupine_previous eval export
+refresh_vectorai_receipt LUPINE-EVAL-PRIOR
+python -um experiments.lupine_previous eval verify
+python -um experiments.lupine_grade val export
+refresh_vectorai_receipt LUPINE-VAL-GRADED
+python -um experiments.lupine_grade val verify
+python -um experiments.lupine_grade val replay
+python -um experiments.lupine_grade eval export
+refresh_vectorai_receipt LUPINE-EVAL-GRADED
+python -um experiments.lupine_grade eval verify
+python -um experiments.lupine_grade eval replay
+```
+
+## OF. Separate number from location
+
+[Conditions](CHICORY.md) · [Results](evidence/CHICORY.md). The reference join uses the previous unmarked inputs and both sealed sets of answer receipts. The two replay calls rebuild all summaries and intervals from anonymous title counts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_chicory.py
+python -um experiments.chicory val export
+refresh_vectorai_receipt CHICORY-VAL-GRADED
+python -um experiments.chicory val verify
+python -um experiments.chicory val replay
+python -um experiments.chicory eval export
+refresh_vectorai_receipt CHICORY-EVAL-GRADED
+python -um experiments.chicory eval verify
+python -um experiments.chicory eval replay
+```
+
+## OG. Do the skipped words help a smaller reader?
+
+[LINDEN](evidence/LINDEN.md) continues the training and numerical probes in NU. Hold fixed the selected readers and every article comparison. The final work audit is exploratory. It distinguishes a masked answer from a skipped computation.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_linden*.py
+python -um experiments.linden_fit none export
+refresh_vectorai_receipt LINDEN-NONE-FIT
+python -um experiments.linden_fit none verify
+python -um experiments.linden_fit average export
+refresh_vectorai_receipt LINDEN-AVERAGE-FIT
+python -um experiments.linden_fit average verify
+python -um experiments.linden_fit nearest export
+refresh_vectorai_receipt LINDEN-NEAREST-FIT
+python -um experiments.linden_fit nearest verify
+python -um experiments.linden_fit self export
+refresh_vectorai_receipt LINDEN-SELF-FIT
+python -um experiments.linden_fit self verify
+python -um experiments.linden_read tune export
+refresh_vectorai_receipt LINDEN-TUNE-READ
+python -um experiments.linden_read tune verify
+python -um experiments.linden_read check export
+refresh_vectorai_receipt LINDEN-CHECK-READ
+python -um experiments.linden_read check verify
+python -um experiments.linden_grade export
+refresh_vectorai_receipt LINDEN-SCORES
+python -um experiments.linden_grade verify
+python -um experiments.linden_work export
+refresh_vectorai_receipt LINDEN-WORK
+python -um experiments.linden_work verify
+```
+
+## OH. Can a reader learn exterior and interior boundaries?
+
+[OREGANO pilot](evidence/OREGANO-PILOT.md) uses exactly the earlier ALMOND training selection. Verify the schedules, independent loss calculations, repeated device updates and exact application solver before any full-panel scoring.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_oregano*.py
+python -um experiments.oregano_inputs export
+refresh_vectorai_receipt OREGANO-INPUTS
+python -um experiments.oregano_inputs verify
+python -um experiments.oregano_pilot export
+refresh_vectorai_receipt OREGANO-PILOT
+python -um experiments.oregano_pilot verify
+```
+
+## OI. Do visible distinctions help a reader act on negation?
+
+[JONQUIL](evidence/JONQUIL.md) continues from the CATNIP and MYRTLE inputs. Check the word and token identities, repeated predictions, earlier logits, all 700 passage totals and all 829 alternative decisions, with resampled re-selection.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_jonquil*.py
+python -um experiments.jonquil_read dev ordinary export
+refresh_vectorai_receipt JONQUIL-DEV-ORDINARY-LOGITS
+python -um experiments.jonquil_read dev ordinary verify
+python -um experiments.jonquil_read dev joint export
+refresh_vectorai_receipt JONQUIL-DEV-JOINT-LOGITS
+python -um experiments.jonquil_read dev joint verify
+python -um experiments.jonquil_read test ordinary export
+refresh_vectorai_receipt JONQUIL-TEST-ORDINARY-LOGITS
+python -um experiments.jonquil_read test ordinary verify
+python -um experiments.jonquil_read test joint export
+refresh_vectorai_receipt JONQUIL-TEST-JOINT-LOGITS
+python -um experiments.jonquil_read test joint verify
+python -um experiments.jonquil_grade dev export
+refresh_vectorai_receipt JONQUIL-DEV-GRADED
+python -um experiments.jonquil_grade dev verify
+python -um experiments.jonquil_grade dev replay
+python -um experiments.jonquil_grade test export
+refresh_vectorai_receipt JONQUIL-TEST-GRADED
+python -um experiments.jonquil_grade test verify
+python -um experiments.jonquil_grade test replay
+```
+
+## OJ. Can a shared preference fix a missed reversal?
+
+Reproduce [EDELWEISS](EDELWEISS.md), the [schedule audit](EDELWEISS-PAD.md) and [interpretation](evidence/EDELWEISS.md). Use the same single-threaded linear algebra and LAVENDER coefficients as before. The two replay commands alone need only the tracked anonymous counts and comparison tables. The full exports require the earlier private evaluations. No new scores are chosen by this oracle.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_edelweiss*.py
+python -um experiments.edelweiss dev export
+refresh_vectorai_receipt EDELWEISS-DEV-GRADED
+python -um experiments.edelweiss dev verify
+python -um experiments.edelweiss dev replay
+python -um experiments.edelweiss test export
+refresh_vectorai_receipt EDELWEISS-TEST-GRADED
+python -um experiments.edelweiss test verify
+python -um experiments.edelweiss test replay
+python -um experiments.edelweiss_pad export
+refresh_vectorai_receipt EDELWEISS-PAD-CHECK
+python -um experiments.edelweiss_pad verify
+```
+
+## OK. Can conditional training fix the answer threshold?
+
+[HIBISCUS](evidence/HIBISCUS.md) uses [the original batch schedule](HIBISCUS.md). The replay command reads only the sealed reports. Full reproduction requires the LAVENDER development and evaluation feature files, EDELWEISS (§OJ) and the historical controls. Development choices are fixed before exporting test predictions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_hibiscus*.py
+python -um experiments.hibiscus_fit archive dev export
+refresh_vectorai_receipt HIBISCUS-ARCHIVE-DEV-VOTES
+python -um experiments.hibiscus_fit archive dev verify
+python -um experiments.hibiscus_fit archive test export
+refresh_vectorai_receipt HIBISCUS-ARCHIVE-TEST-VOTES
+python -um experiments.hibiscus_fit archive test verify
+python -um experiments.hibiscus_grade archive export
+refresh_vectorai_receipt HIBISCUS-ARCHIVE-GRADED
+python -um experiments.hibiscus_grade archive verify
+python -um experiments.hibiscus_grade archive replay
+```
+
+## OL. Freeze the quotation display on the validation novels
+
+Run NQ first, including its initial HAZEL training export. [SYCAMORE selection](evidence/SYCAMORE-CHOICE.md) requires the earlier HAZEL and TULIP inputs. The validation grading reads committed displays. Lock the choice before opening any new evaluation grade.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+refresh_vectorai_receipt HAZEL-TRAIN-READ
+python -m pytest -q tests/test_hazel*.py tests/test_sycamore*.py
+/opt/homebrew/bin/python3.11 -um experiments.hazel_read train verify
+refresh_vectorai_receipt HAZEL-TRAIN-CONTROL
+/opt/homebrew/bin/python3.11 -um experiments.hazel_read val export
+refresh_vectorai_receipt HAZEL-VAL-READ
+/opt/homebrew/bin/python3.11 -um experiments.hazel_read val verify
+refresh_vectorai_receipt HAZEL-VAL-CONTROL
+python -um experiments.sycamore_fit train first fit
+refresh_vectorai_receipt SYCAMORE-TRAIN-FIRST
+python -um experiments.sycamore_fit train first reopen
+python -um experiments.sycamore_fit train prefix fit
+refresh_vectorai_receipt SYCAMORE-TRAIN-PREFIX
+python -um experiments.sycamore_fit train prefix reopen
+python -um experiments.sycamore_fit train copy fit
+refresh_vectorai_receipt SYCAMORE-TRAIN-COPY
+python -um experiments.sycamore_fit train copy reopen
+python -um experiments.sycamore_predict val export
+refresh_vectorai_receipt SYCAMORE-VAL-VIEWS
+python -um experiments.sycamore_predict val verify
+python -um experiments.sycamore_grade val export
+refresh_vectorai_receipt SYCAMORE-VAL-GRADED
+python -c 'from src.velocity_store import check_seals; check_seals("SYCAMORE-VAL-GRADED")'
+refresh_vectorai_receipt SYCAMORE-SELECTED
+python -um experiments.sycamore_grade val verify
+```
+
+## OM. Is the history helping, or did the fit change?
+
+[BALSAM](evidence/BALSAM.md) takes the original HIBISCUS scores from OK. Select using the old development votes before examining test comparisons. The replay command reads only the tracked anonymous counts and decisions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_balsam*.py
+python -um experiments.balsam_fit pick
+refresh_vectorai_receipt BALSAM-SELECTED
+python -um experiments.balsam_fit export
+refresh_vectorai_receipt BALSAM-OBSERVED
+python -um experiments.balsam_fit verify
+python -um experiments.balsam_grade export
+refresh_vectorai_receipt BALSAM-GRADED
+python -um experiments.balsam_grade verify
+python -um experiments.balsam_grade replay
+```
+
+## ON. Can a common threshold restore unknown answers?
+
+[CALENDULA](evidence/CALENDULA.md) uses the frozen HIBISCUS data from OK and the history choice from OM. Only the two training partitions may set an offset. Keep all test predictions sealed before applying the oracle sweep. Replay uses only the anonymous archive and earlier public tables.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_calendula*.py
+python -um experiments.calendula_fit fit
+refresh_vectorai_receipt CALENDULA-SELECTED
+python -um experiments.calendula_fit repeat
+python -um experiments.calendula_fit export
+refresh_vectorai_receipt CALENDULA-PREDICTIONS
+python -um experiments.calendula_fit verify
+python -um experiments.calendula_grade export
+refresh_vectorai_receipt CALENDULA-GRADED
+python -um experiments.calendula_grade verify
+python -um experiments.calendula_grade replay
+```
+
+## OO. Decide whether to withhold a particular binary offer
+
+[BEGONIA](evidence/BEGONIA.md) requires the sealed DAISY and BLUEBELL prompt scores, the LILAC inputs and the HIBISCUS and CALENDULA fits. Keep the same LightGBM library and single numerical thread for the supervised fit. The public replay uses only anonymous counts and metadata. One table label distinguishes the selected single direct control from the entire direct menu. All scores and decisions are identical before and after that label clarification.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_begonia*.py
+python -um experiments.begonia_source export
+refresh_vectorai_receipt BEGONIA-INPUTS
+python -um experiments.begonia_source verify
+python -um experiments.begonia_train fit
+refresh_vectorai_receipt BEGONIA-TRAINED
+python -um experiments.begonia_train repeat
+python -um experiments.begonia_decide choose
+refresh_vectorai_receipt BEGONIA-SELECTED
+python -um experiments.begonia_decide repeat
+python -um experiments.begonia_decide export
+refresh_vectorai_receipt BEGONIA-PREDICTIONS
+python -um experiments.begonia_decide verify
+python -um experiments.begonia_grade export
+refresh_vectorai_receipt BEGONIA-GRADED
+python -um experiments.begonia_grade verify
+python -um experiments.begonia_grade replay
+```
+
+## OP. Train the two complete-answer readers
+
+[OREGANO](evidence/OREGANO-FIT.md) follows the earlier training-only pilot. Keep the same inputs and initial checkpoint. The two fits independently verify their chosen weights and all diagnostic logits, and the second one checks that the inputs, initial model and update schedule match. Training times are descriptive.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_oregano*.py
+python -um experiments.oregano_train structured export
+refresh_vectorai_receipt OREGANO-STRUCTURED-FIT
+python -um experiments.oregano_train structured verify
+python -um experiments.oregano_train direct export
+refresh_vectorai_receipt OREGANO-DIRECT-FIT
+python -um experiments.oregano_train direct verify
+```
+
+## OQ. Verify the localized comparison before training
+
+[LOBELIA](evidence/LOBELIA-PILOT.md) requires the existing BLUEBELL views, LILAC release and relative-position buckets from the earlier NLI setup. Input export verifies or fetches a pinned English checkpoint. The CPU reference uses PyTorch and Transformers. The six updates use MLX. Keep the device and versions fixed for the exact hashes.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lobelia*.py
+python -um experiments.lobelia_inputs export
+refresh_vectorai_receipt LOBELIA-INPUTS
+python -um experiments.lobelia_inputs verify
+python -um experiments.lobelia_reference export
+refresh_vectorai_receipt LOBELIA-REFERENCE
+python -um experiments.lobelia_reference verify
+python -um experiments.lobelia_pilot export
+refresh_vectorai_receipt LOBELIA-PILOT
+python -um experiments.lobelia_pilot verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

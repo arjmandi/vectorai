@@ -287,6 +287,56 @@ In the [four-book fitting check](evidence/SYCAMORE-PILOT.md), whole-sentence pro
 
 [SUNDEW](evidence/SUNDEW.md) found the observed twofold ratio extremely sensitive to which articles appeared. Require simultaneous evidence for price, quality and equal-work advantage. For the selected 1,535-call ranking, the last condition held in all 10,000 resamples of the second queue. Only 80 met the other two together.
 
+[Compute a tentative answer at one location](evidence/CHERRY.md) for the next implementation. Keep the two search models over all eight. Dropping every compact answer from the decision cuts more work but misses the quality floor. The observed one-candidate F1 lead at equal work does not establish a time saving.
+
+[Preserve the minimum historical priority](evidence/AMARANTH.md) when batching necessary calls. Discarding it allows a later improvement to jump an already promised call. Verify the device result after regrouping before relying on the proof for recorded replies.
+
+[Generate new answer locations and plan future screens](evidence/GINKGO.md). At the three widths, even an answer key choosing from the six proposal lists would identify only 2,399, 2,512 and 2,638 complete literal alternatives under the wider guard. Use distinct tests for naming the exact words and for showing them in context.
+
+[Count physically distinct answer sets](evidence/MULBERRY.md). At 224 words the one-component ceiling of 2,809 is below the direct screen count even with the whole crop length. Extending to six components enables 2,935 correct answers with the key under a 30-piece cap. Train on completeness, test actual choice and keep both screen and naming scores.
+
+[Use complete sets to measure the gap](evidence/LUPINE.md). Keep single-span controls. Do not rely on a count predictor to fix an answer ranked below another of the same size. [Within-size comparison](evidence/CHICORY.md) proves that 95 of 144 supportable list answers need different boundary scores or a change to their legal competitors.
+
+## Keep endpoint eligibility separate from arithmetic
+
+[LINDEN](evidence/LINDEN.md) missed its comparison against a masked reference by 2.06 F1 points. Even after excluding full computation on cost grounds, giving each skipped word to the nearest survivor slightly outscored the learned diffusion model. The best common-index method at half both arithmetic budgets still trailed the strongest full references by 2.11 points on the worse of answer and source. Keep every stronger comparison and test a different allocation of work.
+
+## Separate locating an answer from exposing its words
+
+The [OREGANO pilot](evidence/OREGANO-PILOT.md) supports testing distinct positions inside a multi-part answer. The structured and direct arms use identical weights at initialization and the same legal configurations. Score actual nested exposures independently of whether a named answer fits. The availability of a new equation alone cannot count as a scientific improvement.
+
+## Separate missing evidence from unchanged verdicts
+
+[JONQUIL](evidence/JONQUIL.md) showed extra differences in 121 groups while losing earlier differences in 63 groups at 48 words. The joint reader gained twelve correct groups from the first category and lost twelve from the second. Gains elsewhere were insufficient. The full passage still left 720 required scope changes unanswered. Measure whether the model's vote moved in the right direction before trying to sharpen it.
+
+## Separate passage sensitivity from response preference
+
+[The exact bound](evidence/EDELWEISS.md) leaves 443 unflipped pairs with the correct relative change, but a common preference cannot repair the 270 with reversed signs. Train the direction of change and test single-request calibration separately. Preserve the original numbers while testing [shape stability](EDELWEISS-DEVICE.md).
+
+## Preserve history as a direct competitor
+
+[The assignment loss](evidence/HIBISCUS.md) missed against shared inputs and 830 earlier options. Its relative response limit barely moved. Include the 261 new settings in further comparisons. Keep a direct control with access to the same earlier words and responses.
+
+## Keep the novel comparison fixed despite the development deficit
+
+[The selected rule](evidence/SYCAMORE-CHOICE.md) requires complete sentences. Include all 1,800 evaluation requests, all prior direct options and every new direct control. A sentence splitter alone does not prove semantic preservation.
+
+## Separate missing classes from weak evidence
+
+[The selected history reader](evidence/BALSAM.md) gave no unknown answers at the full view. Check the maximum possible gain from a shared preference before a more expensive intervention. Retain the costs of earlier inference and never assume the earlier decision was correct.
+
+## Require additional evidence for withholding a verdict
+
+[The feasible intervals](evidence/CALENDULA.md) show that restoring an unknown answer can erase correct binary answers. Try a question- and passage-dependent decision. The direct panel now contains the new 432 settings in addition to the prior 1,091 entries.
+
+## What should replace an automatic override?
+
+[Testing which answer to withhold](evidence/BEGONIA.md) reduced mean complete groups by 0.63 points [−1.02, −0.28] against its original policy. Keep all 2,259 tested policies as comparators. Prioritize a new source of evidence about what the passage entails. Two different retrospective controls improved the longer levels and neither beat the shortest level.
+
+## What is the next scientific test?
+
+[Change the reader during training](LOBELIA.md) where an actual difference is visible. Compare these marks to shifted positions and to independent training. [The paired controls](LOBELIA-GRADE.md) keep every previous competitor. [For complete lists](evidence/OREGANO-FIT.md), use the same fixed question to compare both fitted networks on the unmarked pages.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

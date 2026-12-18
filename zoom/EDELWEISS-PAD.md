@@ -1,0 +1,9 @@
+# Can repeated identical questions acquire different preferences?
+
+[Preference test](EDELWEISS.md) · [Evaluation method](JONQUIL-READ.md)
+
+**Exploratory numerical audit.** In the first preference audit, the joint reader gave different scores for the question alone in 11 test groups, despite the grouped questions being identical. Prior 128-example sensitivity checks did not cover all such pairs. Retain all the original model outputs, scores and conclusions. Compare actual token IDs, scheduled batch lengths and the scores of every occurrence of an identical input, before grouping and within groups. Measure top-choice disagreements and maximum logit deviation. A coincident difference in batch width and prediction cannot by itself establish the cause.
+
+Reconstruct each stored shape exactly from the original schedule. Separately count any use of more than each sequence's smallest legal multiple of eight, and any final batch with fewer than sixteen examples. Cover the ordinary and joint models on all old and additional JONQUIL inputs without exposing labels to the shape calculation. The check applies to all 1,110 development and 7,240 evaluation requests. For the unedited question-only cases verify all group token IDs match. Preserve the same denominator in every follow-up. Count the largest possible effect of the observed question-only disagreement by allowing every affected group's outcome to change. With only this evidence describe any public numbers as agreement for the stored calculation.
+
+A later device intervention must give a sequence a shape determined by its own length, and must verify exact repeatability including independently regrouped inputs. Use only its own observed output in any new deployed rule. No reusing another version's score or taking the best repeated copy.

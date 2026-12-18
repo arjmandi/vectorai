@@ -14,6 +14,36 @@
 
 ## 18 December, UTC
 
+**Can the model recover context from omitted words?** [Five new fits](evidence/LINDEN.md) trained on 37,273 questions. At quarter width on 1,024 held comparison pairs, distributing context by distance gave 86.91 F1 versus 86.81 without a new message. The strongest of 95 rivals within both arithmetic budgets reached 87.03. At half both budgets the best of 114 alternatives missed the strongest full readers by 2.11 points on the worse of answer and source accuracy. This measures a supplied-pair reader.
+
+**What changed when the reader could see more of the edits?** [Re-reading the actual screens](evidence/JONQUIL.md) produced 447, 465 and 472 completely correct groups at 48, 112 and 224 words. Earlier scores with the same reader were 449, 450 and 472. Twelve new correct groups from newly visible evidence canceled twelve losses from newly hidden evidence on the shortest screen. With the entire passage visible, 720 of 1,107 required changes still got an unchanged verdict.
+
+**Did the reader notice a change without acting on it?** [Among 720 missed reversals](evidence/EDELWEISS.md), the correct answer gained ground in 443 and lost ground in 270. Seven required an answer outside the choices. [A proof](THEORY.md#1007-when-a-shared-change-of-preference-cannot-repair-an-edit) rules out any shared additive preference fixing the latter 277 pairs. The strongest existing joint ensemble got both answers right on 285 of 1,107 changes. Its ideal preference ceiling was 831. [Eleven question groups](results/edelweiss_repeated.csv) also had a batch-width discrepancy.
+
+**Can training separate a change of meaning from a preference for yes or no?** [A conditional loss](evidence/HIBISCUS.md) identified 834 of 1,107 relative changes, but only 286 pairs were fully right. It completed 533, 585 and 581 groups against 561, 609 and 608 for the strongest controls. The 112 and 224 leaders both used earlier observations.
+
+**Where does the new book experiment stand?** [Selection on 16 books](evidence/SYCAMORE-CHOICE.md) fixed a whole-sentence reader after training on 24 others. It recovered 182, 293 and 335 of 480 validation phrases versus 194, 297 and 338 for the best direct options. These are selection results. The 60 evaluation books stay separate.
+
+**What does earlier reading add?** [All 36 paired direct history models](evidence/BALSAM.md) beat their current-only refits at 224 words. Comparing the strongest in each family gave +1.07 points [0.10, 2.33] at that width only. The reader chosen on development never answered unknown at full width. It missed every one of the 157 supported scope changes involving that class.
+
+**Can one threshold restore missing answers?** [Even with an answer key](evidence/CALENDULA.md), no global adjustment to unknown on the 72 tested models could match the 564-group leader at 48 words. On the selected history model, matching the development frequency restored 92 correct unknown answers at 224 words and displaced 135 correct binary answers. Two new direct policies reached 611 full groups at the longer levels.
+
+**Could we protect correct binary answers when restoring unknowns?** [The selected rule](evidence/BEGONIA.md) restored 40 unknown answers but lost 75 correct yes/no decisions at 224 words. It completed just one of 157 required changes involving unknown. Two retrospective controls raised the longer-level marks to 615 and 614 of 2,057 groups. The leader at 48 remains 564.
+
+**Can the model learn the internal boundaries of lists?** [Two matched training runs](evidence/OREGANO-FIT.md) favored the first checkpoint for both readers. On 37 usable list questions at selection the complete-answer loss fell from 4.669 for the direct reader to 3.300 for the structured reader. This is a development result.
+
+**When is a change impossible to act on?** [The English reader pilot](evidence/LOBELIA-PILOT.md) counted 822 conflicting training pairs with identical inputs at 48 words, 51 at 112 and none at 224. This is a count of pairs among training variants. Held accuracy remains unmeasured. The new reader can use changed positions as supervision during training without needing another version at test time.
+
+**Could the trained model pick complete lists?** [The revised reader](evidence/LUPINE.md) achieved 36.05 F1 against 41.74 for the earlier leader. On 198 requests requiring several answer components it chose zero complete lists. [Changing only the component count](evidence/CHICORY.md) could at most recover 49 with these scores. Giving the grader both outer endpoints too raises the limit to 109.
+
+**Is a longer single answer sufficient?** [Counting whole answer sets](evidence/MULBERRY.md) gives a ceiling of 2,809 answers that could be named and shown at 224 words with one component even with the key. The best direct screens showed 2,848. Six short components raise that ceiling to 2,935, leaving room for 86 errors to keep any lead.
+
+**What prevents semantic zoom from winning?** [A controlled layout comparison](evidence/GINKGO.md) attributed −1.73 points at 48 words to additional sentence protection and −0.01 to retaining earlier words. At 224, retaining earlier words accounted for −1.61 points and protection for −1.02. Even if every possible direct hit survived, the wider policy needs 122, 85 and 46 new hits on other pages simply to move ahead.
+
+**Could the adaptive policy actually run in batches?** [Scheduling only certain purchases](evidence/AMARANTH.md) reduced 1,535 single-call decisions to 15 and 13 dispatch rounds. All 56 recorded replays matched the ordered policy. These are counts of batches with the same full reads.
+
+**How much preparation did the adaptive policy need?** [One compact prediction per model](evidence/CHERRY.md) preserved both queues’ one-point means at 1,535 reads. On the second queue that reduced the compact candidates from 16,384 to 2,048 and changed four delivered spans. The answer gain over the best fixed mixture was +3.71 F1 [2.63, 4.14]. Both the price and quality conditions held in 86 of 10,000 paired resamples.
+
 **What happens when the competitors get cheaper?** [Repricing all fixed choices](evidence/SUNDEW.md) on 10,000 resamples of the second queue preserved a positive equal-work advantage in every draw at 1,535 calls. The four quality means passed in 3,284, the twofold price in 3,620 and both together in 80. The observed result is fragile.
 
 **Did a choice from one queue halve the read count on another?** [A conventional confidence ranking](evidence/PANSY.md) reached 85.37 F1 against 81.67 for the best equal-work fixed mixture on the second queue, +3.70 [2.65, 4.12]. It met all four one-point means on that panel at 1,535 calls. The primary scored 84.56. Neither result measures wall time.

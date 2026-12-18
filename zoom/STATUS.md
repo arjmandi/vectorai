@@ -375,6 +375,56 @@ At exactly 0.75 full reads, the risk-based ordering spent 855 of 1,536 on attemp
 
 [SUNDEW](evidence/SUNDEW.md) repriced 131,316 fixed choices on each paired draw. At 1,535 reads the four one-point quality floors passed in 3,284 resamples of the second queue. The cheapest fixed mixture cost at least twice as much in 3,620. Both conditions held in only 80. The equal-work F1 advantage held in all 10,000. The original improvement in counts is fragile.
 
+[Using one compact candidate](evidence/CHERRY.md) instead of eight changed four returned spans on the second 2,048-question queue at 1,535 full reads. F1 was 85.39 against 81.67 for the best equal-work mixture. The change from 85.37 with all candidates was +0.016 [−0.164, 0.154]. Only 86 of 10,000 draws sustained the joint threshold.
+
+[Dispatching only necessary actions](evidence/AMARANTH.md) reduced 1,535 single-action dispatches to 15 and 13 rounds on two queues of recorded replies. The scheduler matched every reference choice across seven allowances and four bounds. This leaves call counts unchanged and needs a fresh service clock.
+
+[Separate physical constraints and ranking](evidence/GINKGO.md). At 48 words the wider guard accounted for −1.73 points in fixed-reader coverage and nesting for −0.01. At 224 the effects were −1.02 and −1.61. Of the leading direct hits, 121, 84 and 45 cannot fit with the wider guard on those same pages. All 7,830 rows remain in the main comparisons.
+
+[Exact sets of answers](evidence/MULBERRY.md) brought the maximum recoverable count from 2,399, 2,512 and 2,638 to 2,675, 2,802 and 2,935 with the key and no new crops. A reader must realize over 97% of the last figure to lead the observed direct screen in simultaneous naming and display.
+
+[The complete-answer model](evidence/LUPINE.md) recovered zero multi-part answers on 7,830 pages despite 144 supported cases. A long optimization recheck changed two delivered answers. [Supplying the outer endpoints](evidence/CHICORY.md) with the count raises the bound to 109 lists against 49 for the count alone. These last two values require the key.
+
+## Does the trained reader recover the gaps?
+
+[LINDEN](evidence/LINDEN.md) trained five variants for two passes each on 37,273 questions. The distance-based rule lowered validation loss and gave 86.91 F1 on the familiar 1,024 held comparison pairs, +0.11 [−0.47, +0.70] versus no adapter. The strongest of 127 controls at the same endpoint fraction used full computation. After repricing, the best of 95 at the same or less active and padded arithmetic gave 87.03, −0.12 [−0.86, +0.14] for the proposed rule. No complete-service claim.
+
+## How many examples can teach the reader about answer gaps?
+
+The [OREGANO pilot](evidence/OREGANO-PILOT.md) found usable whole-answer targets for 308 training and 37 checkpoint-selection lists. Counting all appearances gives 314 list crops per training pass. Gradients agreed with independent reference calculations and repeated updates. The fixed comparison uses these same inputs to train on separate roles and on the complete equation.
+
+## Does exposure predict correct answers on edited passages?
+
+[JONQUIL](evidence/JONQUIL.md) re-read all new views with two readers. The primary got 447, 465 and 472 groups right of 2,057 at 48, 112 and 224 words. The average change was +0.21 points [−0.26, +0.68] against the earlier display on the same reader and −0.96 [−2.54, −0.19] against the best equipped alternatives at the same cost class.
+
+## Can the reader notice an edit and miss the answer?
+
+[Yes](evidence/EDELWEISS.md). On 1,107 scope changes, the joint reader was correct on both versions 236 times. Shared preferences selected with an answer key could in principle handle 736. The best existing joint ensemble reached 285 with a ceiling of 831. All comparisons retain unsupported references. [The shape audit](results/edelweiss_repeated.csv) found a numerical discrepancy on 11 question groups. A separate [replication](EDELWEISS-DEVICE.md) fixes the shape for each sequence.
+
+## Does learning the direction of a change also solve the question?
+
+[The conditional likelihood trial](evidence/HIBISCUS.md) missed by 1.36, 1.17 and 1.31 points versus 938 alternatives. Its selected policy recovered both answers on 286 of 1,107 scope pairs versus 280 for the selected direct rule. The two strongest longer-view controls both used earlier observations.
+
+## Can model-generated quotation boundaries recover complete phrases?
+
+[The 16-book validation](evidence/SYCAMORE-CHOICE.md) selected 182, 293 and 335 of 480 phrases against 194, 297 and 338 for the best direct comparisons. Six empty short views count as misses. The 60 evaluation books are separate.
+
+## How much information is in previous responses?
+
+[The history intervention](evidence/BALSAM.md) improved all 36 paired direct refits at 224, with a best-to-best difference of +1.07 points [0.10, 2.33]. The frozen choice missed on all 157 supported scope changes involving unknown, despite 123 positive responses. The shorter widths and the selected rule failed the paired test.
+
+## Can the reader recover unknown answers by adjusting its preference?
+
+[The global threshold trial](evidence/CALENDULA.md) restored 92 unknown answers and lost 135 correct binary answers at the development frequency. No threshold on any of the 72 tested score models could win at 48 words. Two new direct rules reached 611 groups each at 112 and 224.
+
+## Can the reader tell when a question is unsettled?
+
+[Offer-specific evidence](evidence/BEGONIA.md) restored 36, 38 and 40 unknown answers while displacing 55, 77 and 75 correct yes/no answers. It completed 513, 579 and 583 of 2,057 groups against 564, 615 and 614. At 224 words it completed one of 157 changes involving unknown. [The proof](THEORY.md#1010-withholding-a-particular-yes-or-no) states the condition under which two separate conditional odds suffice.
+
+## Can we change the evidence a model learns from?
+
+[LOBELIA](evidence/LOBELIA-PILOT.md) starts from 4,977 pairs of training versions with conflicting supported labels. Just 4,155 have distinguishable token inputs at 48 words. Independently, the [structured answer fit](evidence/OREGANO-FIT.md) improved mean complete-answer loss from 0.447 to 0.381 at the chosen epoch. Both results concern training and validation.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

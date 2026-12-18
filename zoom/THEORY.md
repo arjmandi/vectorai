@@ -15545,3 +15545,338 @@ Suppose that an adaptive allocation uses mean $a$ and set $B=2a$. For $e<E(B)$ t
 All quantities here are functions of one replicated queue. A confidence interval for one margin with the other price held fixed cannot establish the joint result. Use the same resampled articles for the floor, actual allocation, fixed policies and both programs. The test for a positive gain at equal work remains separate.
 
 [Plan](SUNDEW.md) · [Primal and dual checks](src/sundew.py) · [Independent optimizer tests](tests/test_sundew.py)
+
+## 997. When an answer at a paid address makes a compact prediction unnecessary
+
+Consider the specific selected [return rule 914](MINT-RULES.md) with credit only at the same address, peak probability, coefficient 0.5 on the address and incumbent bonus 1. Let $c$ be the compact model's address selected before any call. For a paid address $j$ write $a_j$ for its updated weighted mass, $u_j$ for its nonnegative peak probability and $I_j$ for the indicator that its returned text has a nonempty normalized representation. Own-address credit gives score
+$$
+a_j(0.5+u_j I_j)
+$$
+whenever the compact candidate has zero quality weight. That zero is prescribed whenever $c$ was paid. Then the compact alternative scores
+$$
+a_c(0.5+u_c\,\mathrm{F1}(T_c,T_{\rm compact})).
+$$
+The implementation gives zero overlap whenever either string normalizes to empty, so $\mathrm{F1}(T_c,T_{\rm compact})\le I_c$, even in that corner. The compact score cannot exceed that of paid address $c$. The tie rule retains a paid incumbent if it ties and otherwise scans paid addresses first. No other paid score depends on the compact text or its uncertainty. Therefore any policy using an opening that is independent of compact predictions can wait until all purchases are over and omit the compact prediction if $c$ was paid.
+
+If $c$ was not paid, every eligible address differs. The compact alternative contributes only its own score $a_c(0.5+v I_{\rm compact})$, with $v$ the smaller of the two predicted positional utilities. Thus the same outcome can be obtained without any pairwise text overlaps. Retain the indicators of nonempty text and apply exactly the same ordering for equal scores. The result is specific to this rule. A bonus for retaining compact words, credit between different addresses or assigning compact quality after purchasing its address can invalidate the omission.
+
+[Experiment](CHERRY.md) · [Earlier return logic](src/mint_rules.py)
+
+## 998. Paying a batch before the next priorities are known
+
+At any moment, each question has either stopped or exposed a single priority and address. A purchase changes only that question's state. Assume a fixed tie order on questions and deterministic responses at each purchased address, independent of dispatch order. Given $R$ remaining purchases, the sequential rule repeatedly chooses the largest exposed priority, breaking ties by question, until it exhausts $R$ or there are no offers. Priorities can increase after an action.
+
+**Ordering lemma.** On a fixed realized stream of actions for each question, replace each positive priority $b_{i,k}$ by its historical running minimum $h_{i,k}=\min_{0\le j\le k}b_{i,j}$. Sort all positive reachable cells by decreasing $h$, then by question, then by increasing column. This reproduces the literal sequential order, even when a priority increases.
+
+**Proof.** At the start every current priority equals its running minimum. When a question wins, it will also win every immediate successor with priority at least that winning value. All competitors have stayed at their former scores, and the same question wins the same ties. The entire run has constant running minimum. At the first strictly lower priority, its current priority again equals its running minimum. That condition still holds for all rivals. Repeating the argument partitions the queue into the sorted runs claimed above, up to exhaustion or any chosen budget. ∎
+
+**Commitment lemma.** For each active question $i$, let $U_{i,0}$ equal the historical running minimum through its current offer. For later columns let $U_{i,k}$ bound from above the running minimum through the $k$th subsequent offer, including all earlier purchases. Use zero for known unreachable steps and positive bounds for reachable ones. Taking cumulative minima makes the bounds nonincreasing without invalidating them. Sort the remaining positive cells by decreasing bound, then by question, then by increasing column. Every current cell $(i,0)$ among the first $R$ ordered cells is certain to be purchased. Issue exactly these current cells in one round.
+
+**Proof.** Consider any still possible realization. The currently exposed cells have exact keys in the ordering lemma. Every cell preceding a given current cell in the realized ordering must have an upper bound also preceding it. Thus the realized rank among remaining actions is at most the rank by upper bound. The selected current cells belong to the desired prefix for every realization. Remove the committed cells, reduce $R$ by their count, and retain every historical minimum. This just deletes purchased items from the same ordering. It preserves all comparisons among the other items. Induction on rounds gives the exact purchased set, with at least one action committed whenever a positive offer and budget remain. Physical order across questions can differ. ∎
+
+**A necessary correction found by exhaustive testing.** With two priority streams $(1,1)$ and $(1,2)$ and three calls, the first question wins both ties in the literal queue. It is safe to dispatch both first actions together. Resetting the running minima afterwards would let the second question's 2 defeat the first question's 1 and return the wrong set. Retaining the minimum of 1 for both preserves the tie order. The original bids still determine the within-question actions and remain in the audit.
+
+**Why the bound can be computed without future replies.** For the trade policy, denote the initial source probabilities by $p_j$, missing mass by $m$, positive paid credits already observed by $c$, and the remaining unread set at some future step by $S$. Its candidate numerator is a nonnegative success probability times $p_jw_j$, less a nonnegative risk. The denominator is $m+\sum_{s\in S}p_s+c$ plus nonnegative new credits. Thus an upper bound at the $d$th follow-up after the initial read, with $d=1$ for the second read, is
+$$
+B(j,S,d)=4^{1-d}\frac{p_j w_j}{m+c+\sum_{s\in S}p_s}\le 4^{1-d}w_j .
+$$
+No monotonicity of the learned posterior is needed. The bound also holds when the full offer is nonpositive.
+
+After the current known action remove its address and initialize the empty deletion path at its historical running minimum. For a state with unread set $S$, extend the path by any $j\in S$. Update the value of the state $S\setminus\{j\}$ by taking the larger of its current value and the smaller of the parent value and $B(j,S,d)$. Retain the largest value among states at each depth. Induction over deletions gives the maximum, over all candidate orders, of the minimum of the optimistic prices. Every actual order is included. This dynamic program has at most $2^7$ states per current action. The looser version minimizes the remaining mass over sets of a given size and separately maximizes $p_jw_j$, then caps by the maximum weight. Both include the zero-knowledge bound obtained by counting the remaining locations as a fallback. The implementation uses conservative margins on positive floating-point bounds. It uses no margin on the historical minimum through the known current priority or on its tie order.
+
+The result concerns purchased sets for deterministic observations. Device batching can itself change a prediction, so a separate experimental check is required before applying it to an actual reader. [AMARANTH](AMARANTH.md)
+
+## 999. Separating a physical impossibility from a reader error
+
+Fix an unmarked page, a boundary rule and at most $s$ separated excerpts per screen. For one supported literal alternative, close each required word interval under the boundary rule and merge touching or overlapping intervals. If any component has no representation, its alternative is unavailable. Write the resulting endpoints as $[a_i,b_i)$ in increasing order. The shortest legal coverage uses exactly
+$$
+b_m-a_1-\sum_{\text{largest }\min(m-1,s-1)\text{ gaps}}(a_{i+1}-b_i)
+$$
+words. Any cover can be shortened to begin and end on required endpoints, and it can omit at most $s-1$ complete gaps. The indicated gaps realize the maximum possible saving. Taking the minimum across complete alternatives gives a threshold for the question. Without other commitments, one minimum-cost cover can be carried unchanged to every larger screen. This explains why the threshold is also a simultaneous bound for nested displays. If future screens have other obligations, the [longer feasibility test](#972-exact-reachability-with-current-and-future-evidence-obligations) is needed.
+
+Let $D$ indicate a hit by a less constrained direct display, $A$ a hit by the proposed display, and $O$ the corresponding physical possibility under the proposed restrictions. Necessarily $A\le O$. Thus
+$$
+\sum (D-A)=\sum D(1-O)+\sum (D-A)O.
+$$
+The first term is a count of the direct hits that **no** legal display can match on those same questions. An overall win must earn at least one more compensating hit elsewhere. It need not collect every possible hit. If $U$ is the number of cases with $O=1$ and $D=0$, a positive lead from a reader retaining every attainable direct hit requires $\sum D(1-O)+1$ of those $U$ cases. Every additional loss adds one to this requirement. This is a point condition only.
+
+For a separate fixed-reader diagnostic, let $f_{ij}$ be coverage with $i$ indicating the additional boundary rule and $j$ the additional nesting condition. The average change from boundary protection over the two possible intervention orders is $[(f_{10}-f_{00})+(f_{11}-f_{01})]/2$. The analogous nesting change is $[(f_{01}-f_{00})+(f_{11}-f_{10})]/2$. Their sum recovers $f_{11}-f_{00}$, with no causal assumptions about human reading. This operation keeps the same predictions. It does not substitute for reselecting a comparator inside a paired resample. [Experiment](GINKGO.md)
+
+## 1000. An exact field of answer sets in overlapping source windows
+
+A page has $n$ visible words. Word $i$ has a nonnegative integer cost $c_i$ in the reader's subword units. Write $P_j=\sum_{i<j}c_i$. A component $[a,b)$ must have two legal source-token boundaries, positive costs at the first and last words, and $P_b-P_a\le L$. All components are ordered and disjoint. They may touch. The full answer must be witnessed by **one** of a finite family of windows. Weight its components by $u_av_b\ge 0$. These weights and the endpoint legality rule refer to physical positions. They must be common to every window that contains the component. We can pool observations into physical weights first. Choosing a different weight in each window and then using the identity below would be invalid.
+
+Start a window at position $l$. The all-order prefix function has constant term one and coefficient $F_k(x)$ for exactly $k$ components in $[l,x)$. Put $F_k(l)=0$ for $k>0$. Use $S$ and $E$ for the sets of legal starting and ending **boundaries**, including the positive-cost requirements. On the unit time interval associated with the next ending boundary $b$, hold previously recorded coefficients fixed and use
+$$
+\frac{d F_k}{dt}=\mathbf1_{b\in E} v_b
+ \sum_{\substack{l\le a<b,\ a\in S\\P_b-P_a\le L}}
+ u_a F_{k-1}(a).
+$$
+Save the exact integral at its right edge as $F_k(b)$, starting from $F_k(b-1)$. This is a linear system with a finite memory of open starts on a known page. A starting term enters the memory at $a$ and leaves as soon as the cost bound fails. The positions of all changes are fixed by the input. This is a piecewise constant direction field and an exact event scan. An interval of length one contributes because the open weight uses the recorded state **before** its word is consumed. The case $F_0(x)=1$ accounts for the empty prefix.
+
+**Proof of the local equation.** Closed answers in $[l,b)$ either ended earlier or ended at $b$. Each in the second class has a unique last component $[a,b)$ after an arbitrary legal prefix ending by $a$. The grouping is disjoint even when the previous component ended at $a$. Multiplication by its weight gives exactly the derivative above. Induction proves every coefficient. Each allowed starting word enters and leaves the sums once, giving $O(K\,n_w)$ work for $K$ coefficients on a window of $n_w$ words. Arbitrary joint component weights instead require evaluating the inner sum directly or another exact factorization.
+
+**Count physical answers once.** Remove empty, repeated and contained windows for the purpose of membership. Sort remaining maximal windows $W_j=[l_j,r_j)$ by increasing left endpoint. Right endpoints are then strictly increasing. Count positive closure increments from $W_j$ only for ends $b>r_{j-1}$, with no restriction for the first window. Every nonempty answer belongs to the first containing window in this order. A set contained in $W_j$ with final end at most $r_{j-1}$ must also be contained in $W_{j-1}$ since its first start is at least $l_j$. A later end rules out every earlier window. This proves uniqueness, including endpoints exactly on a seam. The empty set receives a single external unit even if there are no windows. Equivalently, for positive orders sum the window coefficients and subtract the coefficients on consecutive intersections. The increment form avoids subtracting two completed partition functions.
+
+With unit weights, at most 256 positive words per window, 16 windows and $K\le6$, each coefficient is bounded by $16\cdot256^{12}=2^{100}$ even if all order and legality restrictions are ignored. Active sums for a new component of order $k$ are bounded by $256^{2k-1}$. Unsigned 128-bit arithmetic is sufficient. The reference checks use unbounded integers.
+
+**Why positions and witnesses matter.** Windows $[0,3)$ and $[2,5)$ contain the individual components $[0,1)$ and $[4,5)$, respectively. Neither witnesses the pair. Independently taking the union of possible starts and ends would allow it. Conversely, $[2,3)$ has two witnesses and $[0,1)$ has one. A uniform law on these two physical answers gives probability one half to each. A uniform law on the three witness records gives the former probability two thirds. Repetition can affect learned beliefs, but should not silently change the base measure.
+
+**What can be queried?** For a displayed set of words $V$, first forbid any component that crosses an omitted word. This can be done by expiring all open starts at every omission. Carry forward completed prefix coefficients so different components may be in different visible excerpts. Apply the same window and end rule. With nonnegative count weights $\lambda_k$ and positive total, the ratio $\sum_k\lambda_k F_k(V)/\sum_k\lambda_k F_k(\mathrm{page})$ is the probability that every component is visible, under this model. Set $\lambda_0=0$ to condition on a nonempty answer. This function is monotone under increasing $V$ because it sums fixed positive configuration weights. It is not a guarantee of human correctness. It is possible to represent many choices while still knowing very little about which one is right.
+
+[Study](MULBERRY.md) · [Earlier single-window equation](#328-a-two-state-equation-that-includes-the-absence-of-an-answer)
+
+## 1001. Physical endpoint probabilities from a reverse field
+
+Give each ordered answer with $k$ components the unnormalized weight
+$$
+w(C)=\lambda_k\prod_{(a,b)\in C}u_a v_b .
+$$
+Let $\lambda_0=1$, and set $\lambda_k=0$ for disabled cardinalities. A maximal window with earlier rightmost endpoint $h$ contributes only answers whose final end is greater than $h$. Use the forward field of §1000. In one window let
+$$
+S_k(b)=\sum_{a:(a,b)\text{ legal}}u_a F_{k-1}(a)
+$$
+be the incoming sum at an end. For the reverse scan, define $D_k(b)$ as the total continuation weight when the $k$th component has just closed at $b$. It includes the count weight but excludes the prefix through that closure. Let $T_k(a)$ be the sum for choosing an end when the $k$th start is at $a$. Then
+$$
+D_k(b)=\lambda_k{\bf 1}_{b>h} + \sum_{x\ge b}u_x T_{k+1}(x),
+\qquad
+T_k(a)=\sum_{y:(a,y)\text{ legal}}v_y D_k(y).
+$$
+Here $T_{K+1}=0$. The insertion for $y=a+1$ precedes evaluating $T_k(a)$, and the update of future-start sums comes afterwards. At a stopped answer the seam indicator enforces the unique witness. An answer with another component takes its first continuation uniquely, so induction in reverse word order proves the formula. Enforcing the seam at **every** end would lose valid prefixes.
+
+A legal answer contains at most one start at any given word and at most one end immediately after it. Thus the log-partition derivatives at a start and an end, respectively, are
+$$
+\frac{\partial\log Z}{\partial\log u_a}
+ =\frac{1}{Z}\sum_{W,k}u_a F^W_{k-1}(a)T^W_k(a),
+\qquad
+\frac{\partial\log Z}{\partial\log v_b}
+ =\frac{1}{Z}\sum_{W,k}v_b S^W_k(b)D^W_k(b).
+$$
+Both products split a complete answer at a unique event. Sum only across windows containing that event. A zero or forbidden factor contributes zero by continuity. The derivative in $\log\lambda_k$ is the probability of exactly $k$ components. As a consistency check the sum of the start derivatives, the sum of the end derivatives and the expected count must all agree. For affine features the derivative of one negative log probability is expected features minus observed features. Its Hessian is their model covariance, so a positive quadratic penalty gives a strictly convex finite fit on a fixed support with a **single** supervised answer per example. This proof would not establish convexity of a loss taking the log of a sum of several acceptable alternatives.
+
+Both directions admit a sliding sum. Nonnegative costs make allowed starts and allowed ends contiguous in cost order after masking illegal endpoints. Store partial sums on two stacks and transfer an entry at most once to remove it. Only additions are needed, including on expiration. Replacing the sum of positive weights by the maximum of log weights and retaining a predecessor gives the highest scoring complete answer of each cardinality. A monotone queue discards an earlier smaller start only if a later start scores at least as well and remains feasible at least as long. These operations need $O(K\sum_W |W|)$ work. Forward states and incoming sums are needed only within the current window.
+
+**Removing words of zero subword cost.** Record the original word address and its original boundary masks at every positive word. Map a start to the retained word and an end to one past the retained final word. No allowed endpoint was deleted. Positive costs preserve the length test, and order of distinct retained words preserves the disjointness and common-window tests. The inverse uses the saved start word and one past the saved last word, including all interior words. Trailing and leading zero-cost words stay excluded from the component. Only the numerical index is collapsed. To test display containment, a gap in the original coordinates must still break every open interval that crosses it, even a gap consisting solely of deleted words.
+
+[Study](LUPINE.md)
+
+## 1002. A stopping certificate for the complete-answer fit
+
+With a fixed affine design and one reference class per request, the Hessian of the sum of negative log likelihoods is positive semidefinite by §1001. Adding $\|\beta\|^2/2$ makes the objective $f$ one-strongly convex. Let $B$ be the coefficient box, $x\in B$, $g=\nabla f(x)$ and $p=\Pi_B(x-g)-x$. For every feasible $y$,
+$$
+f(y)\ge f(x)+g^\top(y-x)+\tfrac12\|y-x\|^2\ge f(x)+g^\top p+\tfrac12\|p\|^2.
+$$
+The second step minimizes a separable quadratic over the box, hence the coordinatewise clip. Consequently
+$$
+0\le f(x)-f(x_*)\le -g^\top p-\tfrac12\|p\|^2=U,\qquad
+\|x-x_*\|\le\sqrt{2U}.
+$$
+The distance follows from strong convexity at the constrained minimizer and its nonnegative directional derivative toward $x$. This upper bound accounts for large gradients at active box faces. A small projected step alone gives no equivalent bound without its slope.
+
+Let $F_C$ be the feature sum for answer $C$, including the count features. If $\|F_C\|\le R$ uniformly, its log weight changes by at most $R\sqrt{2U}$ between $x$ and $x_*$. Every log partition changes by at most the same value by bounding each exponential separately. A gap above $2R\sqrt{2U}$ between a proposed answer and every other candidate certifies a stable maximum, and a log-posterior gap of that size from a **fixed** acceptance threshold certifies its stability. In this application each endpoint has at most 20 features of magnitude at most one, leading to $R=\sqrt{(2K)^2 20+10}$ with a single count block. This can be very loose. The inequalities concern mathematical real arithmetic. Report the numerical residual and actual answer changes rather than declaring exact convergence from floating-point output.
+
+[Sensitivity check](LUPINE-CHECK.md)
+
+## 1003. The exact limit of changing only the number of components
+
+For a fixed question let $A(C)$ be the sum of endpoint scores for a nonempty supported configuration. Write $M_k=\max_{|C|=k} A(C)$. Consider any modified score $A(C)+b_k$, where $b_k$ may be a function of the whole page, the question, every neural observation, or even the reference. If an accepted set $C$ of size $k$ has $A(C)<M_k$, no choice of $b$ can make it optimal. The better competitor of the same size receives exactly the same change. Conversely, if $A(C)=M_k$, increasing $b_k$ sufficiently makes $C$ a maximizer since the support is finite. A deterministic tie convention can select a different maximizer. For a fixed within-size tie rule the achievable upper count is the number of questions with at least one accepted **chosen** within-size winner. An arbitrary tie rule with access to the key can reach the count of questions with any accepted within-size maximizer. A display requirement can be intersected with these conditions one complete alternative at a time. This result also covers choosing a count first and then maximizing over that size.
+
+**Additional evidence.** With all true starts fixed, each end may vary up to the next start. The last end may extend only to the rightmost possible window end given the first start. Such a window contains the whole answer because every previous end precedes that last end. The component cost and original boundary rules apply separately inside each interval. End scores can therefore be maximized independently. Reflect the argument for known ends using the earliest possible left boundary given the last end. With only exterior boundaries and count fixed, a single witnessing window covers every admissible interior choice. For a score matrix $W(a,b)$ on legal components in that hull, set $D_1(b)=W(a_1,b)$ and
+$$
+D_k(b)=\max_{a<b}\left\{ W(a,b)+\max_{x\le a}D_{k-1}(x)\right\}.
+$$
+Read at the fixed final end. This is exact by appending a final component, with equality permitted at an adjacent boundary. In positive-word coordinates where the last word itself indexes the end, $x\le a$ becomes $x<a$. The comparison separates localization from errors about how many distinct items there are.
+
+[Experiment](CHICORY.md)
+
+## 1004. An event equation with separate exterior and interior boundaries
+
+For a fixed crop use inclusive subword indices. Let $A_i$ be a first start, $B_i$ a final end, $U_i$ a later start and $V_i$ an earlier end. Each factor is nonnegative, with zeros at forbidden locations. Take $W_j=\{a:0\le a\le j,\ j-a<L\}$. Define incoming weights at possible closing words by
+$$
+I_{1j}=\sum_{a\in W_j} A_a,\qquad
+I_{kj}=\sum_{a\in W_j} U_a H_{k-1}(a),\qquad
+H_k(a)=\sum_{b<a} V_b I_{kb}.
+$$
+The all-set normalizer is $Z=1+\sum_{k=1}^6 \lambda_k\sum_j B_j I_{kj}$. At boundary $j$ the unit-time field has derivative $V_j I_{kj}$ for the unfinished stream $H_k$ and $\lambda_k B_j I_{kj}$ for the terminated stream of order $k$. The incoming values use only earlier snapshots of unfinished states, so exact integration is a prefix sum. Evaluating by increasing order instead of time gives the same directed computation. With window width $L$ one may explicitly sum $L$ nonnegative possibilities per end to avoid cancellation.
+
+**Why two types of closure?** Before the first interval closes it uses one first-start score. A prefix of $k-1$ intervals about to accept another cannot use a final-end factor. Its most recent end contributes $V_b$ instead. For each new component, choose a legal next start after that end, multiply by $U_a$, then close at the target end. This is a bijection by the final interval and previous closure. Ending after exactly $k$ components uses the final $B$ factor once. A one-word interval uses $a=j$. Touching intervals after an inclusive end $b$ use $a=b+1$. The strict inequality in the prefix prevents double use of a word.
+
+**Range for the arithmetic.** For a length of at most 256, ordered disjoint components with possible adjacency have at most $\binom{256+k}{2k}$ configurations. In half-open word coordinates the successive ends must be strictly after their starts, with weak inequalities at the intervening gaps. Subtract the accumulated mandatory unit lengths to obtain $2k$ weakly ordered choices between 0 and $256-k$, proving the count. At $k=6$ this is less than $2^{68}$ and all smaller orders are bounded by the same value. Log factors in the [training contract](OREGANO.md) give final log weights between $-24-60-5=-89$ and $8+20+5=33$. Hence $Z<1+6\cdot2^{68}e^{33}<e^{82.1}$, below the binary32 overflow limit. All unfinished products have log weight at least $-12-60=-72$ before final closure, and final closure before applying the count weight has lower bound $-84$. The smallest **final** weights may be subnormal. Dropping every positive term below $2^{-126}$ could remove at most $6\cdot2^{68-126}$ absolute mass from a denominator of at least one, independent of other summation error. Directly sum selected log scores for the numerator. The range argument applies to the mathematical forward computation. It does not bound the gradient of an arbitrary intermediate product, the stability of mixed-precision transformer training or the error of adding many terms.
+
+**Limits of an outer predictor.** Hold both exterior addresses and the count fixed. The factor $A_{a_1}B_{b_k}\lambda_k$ is common to all candidates in the class. New exterior scores and count biases alone can never rescue an answer strictly dominated within its class. This is the [same-size obstruction](#1003-the-exact-limit-of-changing-only-the-number-of-components) applied to a finer partition. Learning $U$ and $V$ changes the interior ordering. The architecture still cannot distinguish alternatives with equal ordered role features and equal sums of log factors.
+
+[Experiment](OREGANO.md)
+
+## 1005. What can one complete visible quotation certify?
+
+Treat each crop as a separate observation of a reader, with configuration weights from [§1004](#1004-an-event-equation-with-separate-exterior-and-interior-boundaries). Its outside option has weight 1. For a union $D$ of disjoint displayed word runs let $Z_k(D)$ be the sum of weights of all $k$-component answers whose every component lies entirely within $D$. Let $Z$ be the original unconstrained sum including outside. Legal endpoints use the original whitespace and token addresses. A zero-piece word may be inside an interval but cannot be an endpoint.
+
+**Exact restricted field.** Repeat the forward scan in source order. Discard new starts and ends outside the screen. At every boundary of a new displayed run clear only the queue of starts awaiting an end. Keep the accumulated prefixes ending at an earlier interior boundary. The two endpoints of a component must be in the same displayed run. Consecutive components need only be in order and may be in different runs. Splitting each covered configuration at its last component proves both necessity and sufficiency of this reset. In particular, compressing physical addresses by dropping zero-piece words still requires comparing run identities. Resetting when no positive words were skipped but the run changed is essential.
+
+The exact probability of a nonempty answer being displayed under this law is
+$$
+P(D)=\frac{\sum_{k=1}^6 Z_k(D)}{Z}.
+$$
+Partitioning by crop and multiplying by any fixed nonnegative mixture weights summing to one gives the same formula averaged over those crops. Repeated addresses can have evidence in multiple crops. This is a mixture over witnesses with one sampled true answer, with no assumption that crop predictions are independent. $P(D)$ is monotone under adding words to $D$. Its numerical value is a model probability. It need not agree with the frequency of human judgments.
+
+**What a gradient supplies.** For a role log weight $d_i$ let $H_i(C)$ count its presence in a legal configuration $C$. A role occurs at most once at a given location, so $H_i$ is zero or one. Denote the probability of $C$ by $p_C$ and its length in components by $k_C$. Differentiating the finite sum gives
+$$
+\frac{\partial\log Z}{\partial d_i}=\sum_C p_C H_i(C),\qquad
+\frac{1}{Z}\frac{\partial}{\partial d_i}\sum_{k=1}^6\frac{Z_k}{k}
+=\sum_{C\ne\varnothing}\frac{p_C}{k_C} H_i(C).
+$$
+Here $1/Z$ is outside the second derivative operator. Seed the reverse scan with $\lambda_k/Z$ in one case and $\lambda_k/(kZ)$ in the other, applied to each unbiased terminal mass. Both passes are linear in positions times counts using the rolling positive queue. For a score clipped at a bound these are derivatives with respect to the effective log weights. The upstream derivative through a saturated clip can be zero.
+
+For every nonempty $C$ average the indicator of a visible location over its $2k_C$ endpoints, counting a one-word start and end twice. The sum of that average weighted by $p_C$ is an additive word score $U(D)$ from the second reverse pass, divided by two. Then
+$$
+0\le P(D)\le U(D)\le 1-1/Z.
+$$
+Every covered set gets the full weight in both scores. A partly shown set can get false credit only in the bound. Selecting the highest-scoring words without a contiguity constraint bounds the best possible probability for any equal-budget display. The first and last role derivatives each sum to $1-1/Z$. The two internal roles each sum to $\mathbb E k-(1-1/Z)$ for the first pass. Their cost-normalized counterparts each sum to $1-1/Z-\sum_{k>0}P(k)/k$. These identities are checked at application.
+
+**A strong independent control.** The negative direct loss for a candidate of length $k>0$, minus its value for outside, is
+$$
+\frac12\log\lambda_k+\frac18\left(\log A_{a_1}+\log B_{b_k}+
+\frac{\sum_{i=1}^{k-1}(\log V_{b_i}+\log U_{a_{i+1}})}{\max(1,k-1)}\right).
+$$
+Each role has one softmax normalizer regardless of the number of positive locations. The count classifier has its own normalizer. They cancel only in the comparison to outside **within** a crop. For a fixed $k$, multiply the outer log factors by $\max(1,k-1)$ and run the max recurrence. Divide the resulting boundary score by this factor. Add the count contribution and restore the negative outside loss before comparing across crops. This control uses the full set of legal configurations and the same location masks. The solver compares exact modes at each count, coordinate ties, restricted masses and both derivatives with exhaustive short sequences.
+
+[Decision rules](OREGANO-ANSWER.md) · [Exhaustive tests](tests/test_oregano_field.py)
+
+## 1006. Exact layouts for a projected field
+
+Let legal cut positions after applying the chosen [sentence guard](CARAWAY.md) be $0=c_0<\cdots<c_m=n$. Assign interval $i$ from $c_{i-1}$ to $c_i$ a nonnegative score $w_i$ and length $d_i=c_i-c_{i-1}$. These units cannot be split. For example $w_i$ can be the total projected gradient from [§1005](#1005-what-can-one-complete-visible-quotation-certify). Some units must be shown to preserve a previous view. Some must be hidden to respect a larger one. Both obligations have endpoints at legal cuts.
+
+Let $F_i(k,b)$ and $G_i(k,b)$ be the highest score using exactly $k$ runs and $b$ words from the first $i$ units with unit $i$ respectively hidden and shown. Initialize $F_0(0,0)=0$ and all other entries to negative infinity. Invalid subscripts have value negative infinity. Then
+$$
+F_i(k,b)=\max\{F_{i-1}(k,b),G_{i-1}(k,b)\},
+$$
+$$
+G_i(k,b)=w_i+\max\{G_{i-1}(k,b-d_i),F_{i-1}(k-1,b-d_i)\}.
+$$
+For a required unit forbid the first update. Outside the allowed region forbid the second. A hidden word preserves both counters. A shown word either continues a run or starts the next. These possibilities partition the feasible layouts. Induction and the maximum over $k\le3,b\le B$ prove exactness for this additive objective.
+
+Adjacent required units can be merged, as can adjacent forbidden units. A contiguous optional region of zero reward can also be one unit. If only partly occupied, shorten each run ending or beginning in it to remove the partly used portion without losing reward. Completely removing a run is allowed. A run crossing the entire region must still pay for the gap. This argument uses a maximum budget and a maximum number of runs. It would fail for exact required word counts. The implementation uses $O(mKB)$ operations, $O(KB)$ working scores and one byte per unit, run count and budget for backtracking. It prefers a lower word count on ties, then fewer runs.
+
+**Nesting.** Compute each unconstrained optimum. If the required positions and enclosing region of a later subproblem contain a feasible unconstrained optimizer, that optimizer remains optimal. Otherwise repeat the recurrence with those constraints. Each upward step has a feasible solution from the smaller core. Each downward step has the mandatory pin, possibly empty, as a feasible solution. Starting at the middle uses both directions. Filling from large to small adds only complete unused neighboring units within the next screen. Each core remains contained and earlier words cannot disappear.
+
+These proofs establish an exact single-width additive maximum, including its value as an upper bound when using the unnormalized endpoint map. A complete answer may span several separated runs. Scoring the finitely many nested paths by their exact visible mass does **not** make that search globally optimal across all nonlinear objectives or all three budgets simultaneously.
+
+[Display plan](OREGANO-ZOOM.md) · [Layout tests](tests/test_oregano_place.py)
+
+## 1007. When a shared change of preference cannot repair an edit
+
+Let a fixed reader give scores $s_{ic}$ to classes $c$ on each display $i$ of one question. Include multiple widths of the same version if a single correction must serve all of them. A target $y_i$ outside the vocabulary is an automatic failure. For all remaining cases ask if a **shared** bias $b_c$ can make every $y_i$ the unique winner. An arbitrary label-aware choice of this vector for each group is permitted only to derive a ceiling.
+
+For an edge from a target class $a$ to another class $c$ define
+$$
+d_{ac}=\min_{i:y_i=a} (s_{ia}-s_{ic}).
+$$
+Omit edges with empty index sets. A margin of at least $\gamma$ is possible exactly when
+$$
+b_c-b_a\le d_{ac}-\gamma
+$$
+on every edge. Thus, for any directed cycle $C$, summing the inequalities implies
+$$
+\gamma\le \frac{1}{|C|}\sum_{a\to c\in C}d_{ac}.
+$$
+Conversely choose $\gamma$ equal to the smallest such mean. All cycles with costs $d_{ac}-\gamma$ are nonnegative, since a repeated cycle decomposes into simple cycles. Add an artificial source with a zero-cost edge to every vertex. Shortest path distances exist, since removing a repeated cycle never increases the cost. The distances satisfy every inequality by extension along one edge. This proves equality, the elementary difference-constraint argument underlying [shortest path potentials](https://courses.csail.mit.edu/6.854/21/Scribe/s10-minCostFlowAlg/s10-minCostFlowAlg.html). With no cycle every positive margin is feasible. A common deterministic class-order tie rule can equally be encoded by a sufficiently small preference for earlier classes, since there are finitely many strictly separated pairs. Consequently a strictly positive optimum or no cycle is necessary and sufficient for an oracle correction.
+
+**Three decisions.** Only three two-cycles and two oriented triangles matter. A minimum mean of zero is a true obstruction, even with arbitrarily small permitted positive margin. For binary changes with reference $a$ then $b$, a shared correction exists exactly when
+$$
+(s_{1a}-s_{1b})-(s_{2a}-s_{2b})>0.
+$$
+This criterion accounts for other available classes as well. If the third class is never a target it can always be lowered. With three distinct targets, pairwise checks alone can fail. For example take rows $(0,2,-3),(-3,0,2),(2,-3,0)$ and diagonal targets. Every two-cycle has total one. The cycle $1\to2\to3\to1$ totals minus six. The three corrections cannot coexist.
+
+**Independent check.** Consider any other assignment of labels to the same observations preserving all class counts. Relative to the target, changed items give edges from old to new labels and each vertex has equal in-degree and out-degree. The total score difference decomposes into cycle contributions, each bounded below by the corresponding sum of edge minima. Conversely any simple nonpositive cycle can be attained by choosing a minimizing row for each of its distinct starting classes. Reassigning these rows preserves counts and ties or beats the target. Strict feasibility is therefore equivalent to the target being the unique maximum assignment at its class counts. The code checks this independently by enumerating every distinct reassignment on every supported one-width group.
+
+**Precision and scope.** Stored floating-point scores are finite dyadic rationals. Convert each to integers on a common power-of-two scale. Multiplying by six permits comparing all two- and three-cycle means and constructing the bias using exact integer arithmetic. This proves a property of the saved scores. It cannot remove errors from the earlier neural calculation. A positive overall rescaling and any class preference shared by all observations preserve cycle signs. A different perturbation for each version, a new representation of the passage or another model may change them. Feasible cases only demonstrate that a *label-aware* correction exists.
+
+[Study plan](EDELWEISS.md) · [Exact implementation](src/edelweiss.py) · [Exhaustive tests](tests/test_edelweiss.py)
+
+## 1008. Separating a change in meaning from a change in preference
+
+**Conditional training.** Fix a question, one resolution and its $m$ supported training versions. Let $y_i$ be the observed class, $s_{ic}$ the score for class $c$ and $H$ the histogram of $y$. For an assignment $v$ define $d(v)=\sum_i(s_{i v_i}-s_{i y_i})$. Let $\Omega_H$ contain each distinct assignment with histogram $H$ once. The losses
+$$
+L_{\rm row}=\log\sum_{v\in\{1,2,3\}^m}e^{d(v)},\qquad
+L_{\rm change}=\log\sum_{v\in\Omega_H}e^{d(v)}
+$$
+obey $0\le L_{\rm change}\le L_{\rm row}$. Both sets contain $y$, and the second is a subset of the first. The first is ordinary independent cross entropy summed over versions, by distributing the product of row sums. Dividing the two normalizers yields
+$$
+L_{\rm row}=L_{\rm change}-\log\Pr_s(\text{histogram}=H).
+$$
+Here $\Pr_s$ denotes independent softmax sampling. The conditional loss is the negative log probability of the assignment given the histogram. This is the [conditional multinomial likelihood](https://www.stata.com/manuals/xtxtmlogit.pdf#page=29) applied to a question's human edits. There are at most $4!/(2!1!1!)=12$ distinct assignments with three labels and at most four rows.
+
+**Which errors can training address?** A shared class preference $b_c$ cancels from every $d(v)$ in the conditional sum because the class counts match. An observation-specific constant also cancels. Differentiating gives the marginal assignment probabilities minus the target indicators. Their row and column sums are zero. Constant-target groups contribute zero. This loss cannot identify the class preference needed at serving time. A second fit must recover it from information available at inference.
+
+By §1007 a valid group lacks a strict shared correction precisely when a competing permutation has $d(v)\ge0$. This forces $L_{\rm change}\ge\log 2$, since the original and the competitor each contribute at least one. Thus on a labeled panel at most $\sum L_{\rm change}/\log 2$ supported groups are impossible. The converse fails for a sum with many small terms. If there are $K>1$ assignments and the least score advantage over every rival is $\delta$, then $\log(1+e^{-\delta})\le L_{\rm change}\le\log(1+(K-1)e^{-\delta})$. With a positive common rescaling tending to infinity the conditional loss tends to zero exactly when all these advantages are positive, including the trivial unique-assignment case.
+
+**Choosing a preference.** For a response and a candidate preference fixed across versions, let
+$$
+L_{\rm single}=\log\left(1+\sum_i\sum_{c\ne y_i}\exp(s_{ic}+b_c-s_{i y_i}-b_{y_i})\right).
+$$
+This is the log normalizer over assignments changing at most one label. Any wrong individual prediction implies $L_{\rm single}\ge\log 2$ because an involved competitor at least ties. Conversely, if every row wins strictly, scaling the entire corrected score by a sufficiently large positive factor drives the loss to zero. This uses all error positions together, unlike the conditional loss which compares count-preserving changes. All three losses are convex in affine parameters by the covariance Hessian of a log sum of exponentials. With the response fixed the preference fit remains convex. Two consecutive fits need not minimize any one joint objective. A shared correction has these guarantees only if its inputs really are identical across versions. We flag the archived shape exceptions and test the revised schedule separately.
+
+[Plan](HIBISCUS.md) · [Implementation](src/hibiscus.py) · [Enumeration and derivative tests](tests/test_hibiscus.py)
+
+## 1009. What one unknown-answer threshold can achieve
+
+Let the scores for yes, no and unknown at an observed question and width be $(a_i,b_i,c_i)$. A global correction adds $\lambda$ to $c_i$ alone. The class order on a tie is yes, then no, then unknown. The preferred binary answer is yes exactly when $a_i\ge b_i$. Define $t_i=\max(a_i,b_i)-c_i$. The prediction switches from that binary answer to unknown exactly when $\lambda>t_i$. This is a deterministic statement about the scores. It assumes neither calibration nor a model of label shift.
+
+**A group is one interval.** A wrong preferred binary answer on a binary target or any unsupported label makes the group's feasible set empty. Otherwise all unknown targets impose lower bounds and all binary targets impose upper bounds. The intersection is
+$$
+\left(\max_{i\text{ unknown}} t_i,\ \min_{i\text{ binary}} t_i\right].
+$$
+The empty maximum is negative infinity and the empty minimum is positive infinity. Equal endpoints define an empty interval. Intersecting positions from multiple widths applies the same test to an entire trajectory. This interval is more restrictive than §1007. In particular a yes-to-no pair with the right direction but no flip cannot be repaired by changing the unknown preference alone.
+
+**Exact sweep.** Sort the $m$ distinct finite margins. The rank $k$ of any offset is the number of margins strictly below it, including $k=0$ and $k=m$. Index margin ranks from zero. For each observation of rank $j$ the answer is unknown exactly for $k\ge j+1$. Thus a group's winning ranks form an inclusive interval $[l,r]$. For every nonempty interval add one at $l$ and subtract one at $r+1$. The prefix sum at $k$ counts the correct groups because the contribution of an interval is exactly its membership indicator. Build the same array using just groups correct at $\lambda=0$ to detect any loss. A separate count of nonempty intervals is the limit if the key can choose a different scalar per question. That count need not be simultaneously attainable with a common scalar.
+
+If $A_w(k)$ denotes the sweep count at width $w$ and $B_w$ a fixed target, $\max_k\min_w(A_w(k)-B_w)$ is the exact best worst-width advantage for this scalar rule. The computation takes $O(n\log n)$ time for $n$ observations and any fixed number of widths and disjoint groupings. It excludes general input-dependent gates. Calculating the margins as exact dyadic numbers from the saved coordinates, then retaining the rational midpoint between adjacent distinct values, avoids rounding a shift back onto a tie. A fitted midpoint transfers as a number, since using its training rank on another collection would make a response depend on other users' requests.
+
+[Plan](CALENDULA.md) · [Sweep](src/calendula.py) · [Independent enumeration](tests/test_calendula.py)
+
+## 1010. Withholding a particular yes or no
+
+Let $U$ denote the unknown answer. Given observation $x$ and proposed binary answer $b$, withholding $b$ gains one correct answer on $Y=U$, costs one on $Y=b$, and changes nothing on any other target. This includes every unsupported target. Thus the exact expected change given the information used for the decision is
+$$
+P(Y=U\mid x,b)-P(Y=b\mid x,b).
+$$
+A rule optimizing individual accuracy with equal costs should withhold on a strictly positive difference. The unconditional count identity is recovered unknowns minus displaced correct binary answers, even if a different baseline already withheld some answers. Against that latter baseline one must instead measure the two sets of changed successes directly.
+
+**What an independent pair score estimates.** Write $p_j=P(Y=j\mid x)$. For a fixed binary label $c$, the conditional risk of scoring only compatible targets is
+$$
+p_U\log(1+\exp(-r_c))+p_c\log(1+\exp(r_c)).
+$$
+Its derivative is $(p_U+p_c)\sigma(r_c)-p_U$. For both probabilities positive, the unique minimizer is $\log(p_U/p_c)$. A single zero gives a limiting infinite optimum and two zeros leave the score unidentified. Ignoring unsupported targets in fitting preserves the ratio wherever defined. Both pairwise losses together identify the decision against either alternative, provided that knowing the external proposal cannot change those conditional odds once $x$ is known. A proposal from a richer reader can violate that assumption. In particular a pairwise fit has no automatic advantage over a correctly specified three-class predictor. Two log odds with a common reference already parameterize three positive probabilities up to normalization.
+
+**Whole groups.** For a training group $g$ at one width, create a term $s_{ic}=+r_c(x_i)$ when $Y_i=c$, and two terms $s_{ic}=-r_c(x_i)$, one per binary alternative, when $Y_i=U$. Other targets supply no terms. Use
+$$
+L_g=\log\left(1+\sum_{(i,c)\in g}\exp(s_{ic})\right).
+$$
+At zero threshold a wrong override of a correct offer or the failure to override a binary offer on an unknown target contributes at least one exponent of a nonnegative argument. Hence $\mathbf 1\{\text{any such error in }g\}\le L_g/\log 2$. At threshold $\tau$ replace every $r_c$ by $r_c-\tau$ in this bound. A wrong binary offer on a binary target, or an unsupported target, prevents complete success regardless of the override. Adding the indicator of either obstruction to this bound upper bounds the complete-group failure indicator. It can be loose because the training loss includes both binary alternatives on an unknown target even when just one can be proposed.
+
+For affine scores the loss is convex by the log-sum-exp identity. Its derivative in each term is its exponential divided by one plus the sum of all exponentials. Subtracting the maximum of zero and all terms before exponentiation gives the same ratio when the leading one is scaled too. The ridge term penalizes feature slopes only. The reported fits divide the sum of losses by the number of supported training rows across three widths. Changing group membership therefore tests how the exponentials share a denominator while holding the feature map, sample and penalty constant. A shared threshold on these new scores can be selected by §1009 with $t_i=-r_{b_i}$ and $\lambda=-\tau$, using the exact stored finite margin. The bound grants no guarantee of better retrieval, complete groups, or cheaper inference.
+
+[Plan](BEGONIA.md) · [Loss](src/begonia_fit.py) · [Strict decision](src/begonia_offer.py) · [Finite differences](tests/test_begonia_fit.py)
+
+## 1011. Where in the reader did a change of meaning act?
+
+Consider one final attention head for the classification query. Keep every input to that attention operation fixed. Let $Z_1$ sum the exponentiated scores at marked keys and $S_1$ sum the corresponding weighted values. Write $Z_0,S_0$ for the remaining keys. Require $Z_0>0$, as the unmarked classification token is visible. Give the marked keys visibility $t\in[0,1]$. The head output and its velocity are
+$$
+ A(t)=\frac{S_0+tS_1}{Z_0+tZ_1},\qquad
+ A'(t)=\frac{Z_0S_1-Z_1S_0}{(Z_0+tZ_1)^2}.
+$$
+Differentiation of the quotient proves the second identity. Each head moves on the segment from its unmarked mean to its full mean, possibly at a different speed. An empty mark gives zero velocity throughout. Removing all marked keys and retaining all keys give the exact endpoint solutions of this differential equation.
+
+**Where the integral enters the loss.** Send the collection of head outputs through the remaining output projection, residuals, normalization, feed-forward network and classifier. Write $z_i(t)$ for the resulting logits on version $i$. Use the same dropout draws throughout a training comparison. The downstream function is differentiable since normalization uses positive epsilon and all activation functions here are smooth. For two versions with answers $a\ne b$ define
+$$
+ m(t)=\frac{(e_a-e_b)^\top(z_i(t)-z_j(t))}{2}.
+$$
+Swapping the two answers changes their summed log likelihood under two independent softmaxes by $-2m(t)$. Adding any common class offset to the logits cancels from $m(t)$. The local term $\int_0^1 m'(t)\,dt=m(1)-m(0)$ measures the contribution of the direct path from those keys through the final attention. This follows by the chain rule and the fundamental theorem of calculus. Its computation uses only the endpoints and no numerical step size. The identity concerns real arithmetic. The implementation uses finite-precision endpoints and reports the comparison with an independent float32 reader.
+
+If both unmodified predictions are strictly correct, then $m(1)>0$. The reverse implication fails. For instance, giving yes a margin of four over no in one version and two in another yields positive margin for the pair (yes, no), yet both answers are yes. Likewise a positive local integral guarantees neither a positive final margin nor the two correct choices. For $r$ equal to the margin or the integral, $\log(1+\exp(-r))\ge\log 2$ for every $r\le0$. Thus the logistic loss bounds the fraction of failures of the respective sign test after division by $\log 2$. Ordinary correct-assignment losses are still needed.
+
+**Identical inputs.** For deterministic independent predictions any two identical token sequences with different labels make simultaneous correctness impossible. In each class of identical inputs at least its size minus its most frequent supported label count must be lost, including unsupported answers. Summing this bound across classes avoids counting a lost decision multiple times. A count of conflicting unordered pairs by itself is not a count of lost groups or answers. Exclude such conflicts only from training on visible differences.
+
+This is an intervention on the final attention weights. Contextual information about a marked word may already be encoded in other keys. A changed display can include many different words, and moving marks need not eliminate all overlap. The mechanism grants no causal identification of which words changed the writer's intent.
+
+[Design](LOBELIA.md) · [Training criteria](LOBELIA-FIT.md) · [Input measurements](results/lobelia_marks.csv) · [Independent integral and margin checks](tests/test_lobelia_net.py)
