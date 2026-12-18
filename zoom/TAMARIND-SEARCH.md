@@ -1,0 +1,27 @@
+# Can an operator on frozen answer states recover search addresses?
+
+[Hypothesis](TAMARIND.md) · [Reader record](TAMARIND-READ.md) · [Existing search](experiments/rank.py) · [Earlier queue](evidence/CASHEW.md)
+
+**Exploratory, specified before fitting or grading the new search.** The previous retriever found 97.00% of the paragraphs in its first eight among 2,020 documents for 9,498 questions. On the fixed 2,048-question subset, the old eight-read service named the right source in 1,889 cases. Keep this absolute score and the one-point tolerance. Retain the full 9,498 as the primary denominator. The queue is a separate subset for one source-accuracy necessary condition. It cannot change the denominator of the primary test.
+
+## Fit a query–document relation
+
+Use four disjoint training blocks with 37,273 questions and 8,248 paragraphs. Keep every occurrence as a separate observation. For each of the five depths and two summaries estimate separate question and document means from training. Subtract the corresponding mean, then divide each centered row by its Euclidean length. Call the resulting training arrays $X$ and $Z$, with $n$ and $m$ rows of dimension $p=384$. Use this transformation for all future queries and documents individually. Compute $A=X^T X/n$ and $B=Z^T Z/m$.
+
+There are two training measurements. The first is a score matrix $T$ of cosines between the earlier BGE query and document vectors, again centered and normalized separately over training. The second matrix $Y$ gives entry $m-1$ to the annotated paragraph and $-1$ to all others for each question. For either matrix $S$ take $C_S=X^T S Z/(nm)$. Each measurement enters the fit after scaling $C_S$ to the Frobenius norm of $AB$. Test those two targets separately and their arithmetic mean. Do not materialize the full training score matrices. The human target uses only the training answers' paragraph indices.
+
+Start $W$ at the identity. Follow the gradient of squared error with ridge penalty toward each relation,
+
+$$
+\dot W=C-AWB-\lambda W,\qquad\lambda=0.1/p^2.
+$$
+
+Measure time in units of $p^2$. Solve exactly at 0.003, 0.03, 0.3 and 3 of those units. Include the stationary solution as an ordinary direct regression. Report its residual and compare the finite solver and gradient on tiny explicit problems using unrelated solvers and direct marginalization. Distinguish exposure in this training equation from the number of question-time reads. The query algorithm is just $(xW)z^T$. A direct spectral filter with the same coefficients must tie that score. Treat it as the same estimator, document the identity and verify it independently. Do not claim a computational advantage for writing the training solution as an equation.
+
+## Rivals and choices
+
+* Give the same five depths and both pools to every head. At each use cosine without centering, centered cosine, three independent ridge predictions of the two centered normalized BGE encodings followed by cosine (separate penalties scaled from 0.01, 0.1 or 1 divided by $p$), direct regression of query states on the literal source vectors with the middle penalty, the three stationary regressions above, and all twelve early readings. The three early readings per time are exploratory candidates for selection. Everything else in that list is a direct control.
+* Use each dense score on its own and combine with BM25 after the original per-query standardization at weights 0.72 and 1.44. The standard deviation floor is 0.001. Sort by descending score, then by lower document index. Include the previous six archived search menus at their original top 24, including the trained prior. Preserve their original tie decisions. The supplied controls require retrieval against all stored documents. Give all methods their strongest scores on the same permitted budgets. No user sees a known answer in the input.
+* In tune choose **one** early solution at depth 6 by the most correct paragraphs at rank at most eight, breaking ties by counts through four, two and one, then the policy name ascending. Select analogously the best early solution over every depth and the best direct control at depth 6 and overall. Freeze these names before opening new check results. Require ungraded selections, digest and independent repeated execution of each ranking before grading. Report any difference in the two runs rather than selecting a run. Re-examination after an error is a follow-up.
+* Give top 1, 2, 4, 8, 16, 24 and reciprocal rank through 24 and the ceiling on correct source selection. Compare the chosen rule with each other chosen rule, the old prior, and the strongest relevant controls, selecting those maxima anew in every draw. Also report against every alternative including all unselected early solutions. Use 10,000 paired draws of the original 48 articles with replacement, seed 813775. The primary metric is top eight. Include the old queue separately, and charge truncated or absent positions against the ordinary denominators even when analyzing the failures. Measure additions and losses against the prior, and count recoveries available from the union. A useful union is an opportunity, never a free deployment.
+* These are simulations of search decisions from independent unmarked reader summaries. Training BGE queries enter only the teacher matrices. No test BGE vectors can enter a student fit or a student prediction. Timing these partial, shared jobs cannot meet the service target. A result here must first transfer to the answer task.

@@ -1,0 +1,19 @@
+# Can we recover missing answers by changing how strongly the reader prefers a list?
+
+[Four-role reader](OREGANO-READ.md) · [Earlier upper bounds](evidence/CHICORY.md) · [Physical support](evidence/MULBERRY.md) · [Display rules](GOALS-UPDATE.md)
+
+**Exploratory scientific study.** The new whole-answer reader chose multiple parts on one of the 887 selection pages and seven of the 7,830 evaluation pages. The ordinary network never did. The single list on selection was exactly right, with 30 questions requiring a list. A useful intervention must recover correct lists without paying for them by erasing additional correct single answers.
+
+## Fix the entire representation
+
+In each arm keep the four endpoint scores, outside score, six count scores and 16 original unmarked windows. No change of model, width or source positions. Keep the highest scoring legal proposal for each count over all windows. Keep the original internal ties and use the original crop-then-count priority for inter-count ties. Reproduce the issued pre-abstention answer exactly at zero shift. Preserve the 30-subword limit per component and the common witness requirement. Keep all 887 selection and 7,830 evaluation pages. Report against all 198 evaluation questions where every accepted literal alternative requires more than one component. The comparison is pre-abstention. Never infer an F1 improvement from an increase in raw recovery.
+
+For a proposed count $k$ increase the score by $t f(k)$ using two choices of $f$. The first is one for lists and zero otherwise. The second is $k-1$, rewarding every additional boundary pair. Include every real $t$, equality cases and both tails. Solve for every distinct result exactly, without a sampled grid. A single global shift must apply to all questions and widths. The choice at one width cannot exploit later evidence. Recover all possible choices by a separate enumerator on small cases.
+
+## Which failures are reversible?
+
+For the primary comparison choose the global list shift on the 887 selection pages that maximizes total accepted exact answers across all questions before abstention. Break ties by retaining more of the unshifted correct answers, then fewer changed counts, then zero shift, then the smaller absolute shift and the lower signed value among the fixed representatives. Use endpoints, zero, intervening midpoints and one extra unit beyond both ends for representatives. Repeat for the per-pair reward and the direct arm. Lock choices before computing evaluation grades for these rules.
+
+Also show the best possible global shift on each panel as a diagnostic only. Include stronger bounds with access to the labels at grading. Allow one arbitrary amount per question for each shift family. Next, allow any count, then any observed window and count, then known count and exterior of each human alternative within an observed window, then all legal supported alternatives. For the last two interventions, report ties in the most favorable direction. Separate exact pre-abstention hits from answers that can physically fit at 48, 112 and 224 with the wider guard and up to three runs. These are best possible placements of correct answers and are distinct from the actual displayed words. Keep the earlier CHICORY ceilings as context. Do not select or reveal test shifts to the readers.
+
+Use 10,000 paired normalized-title draws. Require the actual calibration to improve the 48, 112 and 224 pointer counts against the strongest equipped pre-abstention alternatives and the existing comparison, with positive intervals for each and their mean and a simultaneous check. Report new and lost exact singles and lists separately. Investigate the ceiling even if calibration fails. A grade-conditioned intervention cannot close a user goal. This experiment diagnoses the ability to name exact text, one part of semantic zoom.

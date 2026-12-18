@@ -419,7 +419,7 @@ struct Index {
 };
 }
 PYBIND11_MODULE(_wordfield,m){
-    py::class_<Index>(m,"Index")
+    py::class_<Index>(m,"Index",py::module_local())
         .def(py::init<const Set&>())
         .def("insert",&Index::insert)
         .def("seal",&Index::seal)

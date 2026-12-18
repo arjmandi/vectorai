@@ -425,6 +425,82 @@ The [OREGANO pilot](evidence/OREGANO-PILOT.md) found usable whole-answer targets
 
 [LOBELIA](evidence/LOBELIA-PILOT.md) starts from 4,977 pairs of training versions with conflicting supported labels. Just 4,155 have distinguishable token inputs at 48 words. Independently, the [structured answer fit](evidence/OREGANO-FIT.md) improved mean complete-answer loss from 0.447 to 0.381 at the chosen epoch. Both results concern training and validation.
 
+## Can the allocator be audited without a full answer table?
+
+[The exact union](evidence/PECAN.md) covers 10,000 second-queue draws at a budget of 1,535 with 191 additional observations. Even though 4,786 draws asked for a reply outside the paid path, all are recoverable from that small set under the immutable-reply convention.
+
+## Did the numerical discrepancy explain the loss on negation?
+
+[The rerun](evidence/EDELWEISS-DEVICE.md) gave identical scores for every repeated input under fixed shapes. [Refitting on the corrected scores](evidence/HIBISCUS-CANONICAL.md) changed two group totals by one and retained every selection. All three paired intervals against the strongest contemporary controls remain below zero.
+
+## Does the integrated reader reproduce the paid replies?
+
+[The 17-request pilot](evidence/CASHEW-PILOT.md) matched both independent decoders at every purchased location. All archived bids changed slightly. The writer also added 252.5 MB for context. Neither a counted benefit nor this cold pilot establishes a speedup.
+
+## Can the direct controls skip work too?
+
+[Eight strong fixed implementations](evidence/MACADAMIA.md) reproduced every archived article score. On the second queue 207 depth-two settings met all four one-point floors. Include compact omissions and conditional acquisition in the comparison.
+
+## How many lists reached the screen?
+
+[The new list objective](evidence/OREGANO-ANSWER.md) raised short-answer F1 from 34.24 to 37.07 under the same decoding rule. The strongest direct score was 41.74. The primary got two of 198 lists exactly right and delivered one after filtering. Pre-abstention pointers still trailed at all three widths.
+
+## Which adaptive gains survived an actual run?
+
+[The delivered reader](evidence/CASHEW.md) spent 1,535 full reads over 2,048 questions and beat the best equal-work mixture by 3.71 F1 [2.63, 4.14]. The ratio of counted calls was 2.0009 at one point, with only 86 of 10,000 joint passes. A fresh index and service took 31.27 seconds during concurrent inference. Strict quality failed.
+
+## Can any count correction suffice?
+
+[The answer key](evidence/JUTE.md) can choose the number of components on every question and still trail by 8, 11 and 11. Allowing choice of the source window as well raises the exact numerator from 1,556 to 2,203. [The direct deployment pilot](evidence/MACADAMIA-PILOT.md) recovered all archived actions for 17 implementations on 17 separate questions.
+
+## Does the choice of location need to preserve repeated wording?
+
+[The bank of source locations](evidence/KAPOK-BANK.md) has 2,568 possible exact answers. The 48, 112 and 224 ceilings are 2,245, 2,346 and 2,473. Deleting all choices with repeated wording would forfeit 902 of the 2,568. The second single-answer rank adds 164.
+
+## What did increasing resolution recover?
+
+[Eleven placement grids](evidence/KAPOK-GRID.md) support 1,606 correct 48-word answers at step 64, 2,221 at step 16 and 2,242 at step one. The final refinement recovers at most 21, 9 and 3 at the three widths. These are upper limits with reference access.
+
+## Does predicting the probability of complete visibility beat direct placement?
+
+[The 752 new policies](evidence/OREGANO-ZOOM.md) yielded 2,327, 2,582 and 2,805 complete answers for the primary. It gained 53 and 34 at longer widths over the best earlier matched controls. Including new controls left gaps of 17, 24 and 10.
+
+## Does a spatial loss locate better answers?
+
+[KAPOK](evidence/KAPOK-PREDICTION.md) fitted 16 models twice. The chosen rule found one correct required list among 198. Over all 7,830 questions it correctly nominated an answer that could fit on 1,329, 1,396 and 1,483 screens. The best direct rules reached 1,356, 1,430 and 1,514. The differences were negative in every simultaneous interval. [MORINGA](evidence/MORINGA-PILOT.md) certified the predicted optimum on eight unmarked fitting questions and left a small mean gap across all 128. It does not certify human relevance.
+
+## How much does original document structure matter?
+
+[NUTMEG](evidence/NUTMEG.md) restored boundaries from all supplied page blocks. Keeping the original cue sentences and additional hard markers intact recovered 62, 46 and 29 possible complete quotations. More liberal boundaries recovered 342, 276 and 147 but can divide prior protected sentences. A change to the set of allowable boundaries cannot establish an improvement on the older test.
+
+## Can the verifier compare the three service families?
+
+[The receipt check](evidence/MACADAMIA-FIXTURES.md) recovered all 786 prior pilot replies and their charges. The [new comparison](MACADAMIA-TIME.md) adds three allocation limits, rebuilds every collection twice and records both setup and service. No speed comparison follows from checking old traces.
+
+## Can the reader's own prefix give us a search representation?
+
+[The reverse experiment](evidence/TAMARIND-READ.md) separates retrieval training from answer training. Two pooling rules in a single reader pass recorded 69,008 sequences. Repeating 36 full batches from the beginning, middle and end of the archives gave identical values. Selection must now use exact search addresses.
+
+## Does more accurate placement improve what gets read?
+
+[The final MORINGA comparison](evidence/MORINGA-ZOOM.md) verified 348 new layouts per question on 7,830 pages and graded them with the 2,798 earlier policies. The 17-sweep choice showed 2,302, 2,539 and 2,771 complete answers, trailing the 1,459 equally protected direct methods by 42, 67 and 44 hits. Tightening the solver gap from 0.02103 to 0.00209 added zero correct named answers.
+
+## How far does retrieving with the answer model get us?
+
+[The reverse search](evidence/TAMARIND.md) used 636 settings. On 9,498 questions the selected representation lifted BM25 by 1.78 points through eight but lost 1.94 [1.45, 2.57] against the best direct competitor. Removing the lexical part made the source floor impossible on the smaller queue. With the lexical part there is room for 68 errors among the reachable sources at strict quality.
+
+## Can the allocator be rescued by choosing a different total allowance?
+
+[The exhaustive stopping comparison](evidence/BAOBAB.md) preserved both historical routes and every grade. The most favorable fixed budget on queue two met all three conditions at one point in 119 of 10,000 resamples. Knowing all replies and choosing a separate stop in each draw raised that to only 437. The score for the old 1,535 setting was 86.
+
+## Can an exact quotation still omit a cue?
+
+[The conservative layout](evidence/NUTMEG-ZOOM.md) recovered 59, 50 and 29 new literal answers and lost 5, 3 and 5, but 41, 34 and 25 gains omitted a marker protected by the earlier wide rule. At 224 words no net gain survived the omission check. No original or hard cue was omitted under this version. The 129 comparably nested direct alternatives led at all three widths.
+
+## How many of the 586 retrieval misses can better search fix?
+
+[The source audit](evidence/YARROW.md) reconstructed 10,000 earlier ranking summaries. The correct address was already reached for 519 out of 526 impossible literal targets. Of all 526, 470 have the same contiguous tokens at their original address. The first recall gain was +2.50 points [1.40, 2.90] against the best of 19 other rankings, while the top-twenty gap was zero. Keep all failures.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

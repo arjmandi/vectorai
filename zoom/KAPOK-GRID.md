@@ -1,0 +1,9 @@
+# Can finer placement actually rescue a correct quotation?
+
+[Unmarked geometry](results/kapok_resolution.csv) · [Screen response](KAPOK-RESPONSE.md) · [Bank](evidence/KAPOK-BANK.md)
+
+Exploratory follow-up after the ungraded candidate inventory. At 48 words a 16-word screen-start mesh leaves 57,298 physically placeable proposals with no sampled legal screen. Many of those proposals will be incorrect. Before interpreting the size of this computational effect, join only to the independently frozen complete exact original-token hits.
+
+For every question and every width, define a placement hit when at least one correct proposal can fit one uninterrupted interval. Clip to the document and round both ends inward to legal cuts. Treat any uncovered or unsupported question as zero. For steps 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 and 1,024 compare starts at multiples of the step to a uniformly chosen integer offset. Compute the latter expectation exactly, using the same offset for all proposals on the page. A duplicate coverage of the same start cannot earn extra credit. Verify the count independently and verify monotone recovery on grid refinement. Compare each to the unit mesh, then to the known upper limit with three excerpts. Reproduce the 16-step proposal counts before scoring. Report the full 7,830, both overlap groups, the two smaller panels, required lists and 10,000 paired normalized-title draws. The three widths get simultaneous limits within a contrast.
+
+These are tight feasibility bounds with knowledge of the references. They say nothing about how well a reader predicts or chooses screens. Hold all choices fixed and keep the learning intervention separate. A test of clipping a sampled placement is also distinct from quantizing stored weights, increasing numerical precision or learning a higher-resolution field.

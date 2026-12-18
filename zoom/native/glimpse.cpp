@@ -280,7 +280,7 @@ struct Reader {
 } // namespace
 
 PYBIND11_MODULE(_glimpse, m) {
-  py::class_<Reader>(m, "Reader")
+  py::class_<Reader>(m, "Reader",py::module_local())
       .def(py::init<const I &, const I &, const I &, const D &, const F &, int,
                     bool>())
       .def("begin", &Reader::begin)

@@ -337,6 +337,82 @@ The [OREGANO pilot](evidence/OREGANO-PILOT.md) supports testing distinct positio
 
 [Change the reader during training](LOBELIA.md) where an actual difference is visible. Compare these marks to shifted positions and to independent training. [The paired controls](LOBELIA-GRADE.md) keep every previous competitor. [For complete lists](evidence/OREGANO-FIT.md), use the same fixed question to compare both fitted networks on the unmarked pages.
 
+## What does an audit cost above the live delivery?
+
+[PECAN](evidence/PECAN.md) proved and checked the exact union of requested visits over all draws. For 1,535 full calls on the second queue, charge the extra 191 as separate statistical work. Test batch sensitivity and never use the extra answers to revise the primary decisions.
+
+## Can we trust the negation result after correcting the numerical schedule?
+
+[Fixing the schedule](evidence/EDELWEISS-DEVICE.md) removed the discrepancies at repeated inputs. [The refit](evidence/HIBISCUS-CANONICAL.md) gained one group each at 112 and 224 words and the chosen policies stayed the same. Keep the negative conclusion. The current direct scores are higher still.
+
+## What should the deployment test charge?
+
+[The integrated pilot](evidence/CASHEW-PILOT.md) added 252.5 MB of contextual material to the search index. Retain the new writer and verify the actual paid responses in [the larger trial](CASHEW-CHECK.md). All pilot opening bids changed slightly against the earlier archive.
+
+## Which competing reader has to be timed?
+
+[The conditional two-call control](evidence/MACADAMIA.md) scores 86.77 F1 and 93.21 source accuracy on the second queue. Keep one-call controls on the equal-work envelope and give each constituent of the cheapest mixtures its own workload reductions.
+
+## Separate refusal from a wrong list
+
+[The trained reader](evidence/OREGANO-ANSWER.md) proposed only seven lists, fewer even than the eight correct lists from an earlier comparison. [Vary the cost of each extra part](JUTE.md) and test whether the right boundaries are available. Credit lost singles as failures too. Keep this apart from the nested display score.
+
+## Separate useful decisions from robust savings
+
+[Live purchases](evidence/CASHEW.md) confirm a benefit over the matched work mixture, including a positive effect of opening priority on the two hard groups relative to shuffling it. The paired interval against exhaustive reading still spans a large loss on the 27 late-locator cases. Keep hard-case protection and cost as joint requirements.
+
+## Rank competing source locations
+
+[The exact envelope](evidence/JUTE.md) excludes a count-only repair for the existing scores. Even the oracle single choice of count per question is insufficient. Let different windows compete at the answer level. Include controls with direct access to every proposal and the same measurement budget. [The small service pilot](evidence/MACADAMIA-PILOT.md) also supports rebuilding context for only the smaller set of requests when cheaper.
+
+## Should the reader merge identical words from different places?
+
+[Repeated wording](evidence/KAPOK-BANK.md) is a useful signal. On 902 questions every correct proposal shares its words with a proposal elsewhere. Retain the distinct addresses and compare a [proper loss for the predicted screen](KAPOK-RESPONSE.md) with direct predictions on the same features.
+
+## Where is more resolution worthwhile?
+
+[A coarsely sampled placement field](evidence/KAPOK-GRID.md) can miss hundreds of feasible correct answers. At step 16 refinement to every word yields at most 21, 9 and 3 more questions. Use the exact interval sweep to avoid missing narrow cases. Investigate how the scores choose between possible locations.
+
+## Does scoring full-answer probability justify the extra work?
+
+[The new display test](evidence/OREGANO-ZOOM.md) shows that the direct one-component score and the additive bound are highly competitive. Keep the 387 new matched controls and the 740 new direct choices. Separate visible evidence from a delivered answer and from the full supporting context.
+
+## Where to spend computation on quotations
+
+[KAPOK](evidence/KAPOK-PREDICTION.md) trained with all screen starts and lost to the best direct prediction at every width. At 48 words the best single direct choice realizes 1,356 of 2,245 possibilities in the proposal bank. An extra 430 are legal somewhere in the observed windows. [The solver pilot](evidence/MORINGA-PILOT.md) closed most of the gap between the best achieved and best possible predicted layout. Keep these questions separate when testing improvements to the predictions themselves.
+
+## Keep source structure and cue protection separate
+
+[NUTMEG](evidence/NUTMEG.md) found that 8,601,576 of 54,129,165 observed source positions were in intervals too long to show at 48 words under the wider guard. Recovering paragraph and row edges can preserve every original cue sentence. It can still omit a contrast in the wider guard. Report every relaxation alongside the original condition, including which cues disappear.
+
+## Which service controls should carry forward?
+
+Require the same independent reconstruction for every [fixed, earlier and adaptive service](evidence/MACADAMIA-FIXTURES.md). Preserve distinct repeated outputs and count both quality floors. Use a fresh collection per trial, and keep historical receipts outside the serving path.
+
+## What would justify reusing layers of the answer model?
+
+Use the first eight search hits as a ceiling on downstream source accuracy. [TAMARIND](TAMARIND-SEARCH.md) fits only on 192 training articles and includes the old search controls. The [summaries](evidence/TAMARIND-READ.md) cost 529,982,976 bytes in the research run, which records all five depths and questions. A live implementation must pay separately for all representations it retains.
+
+## When does further optimization stop helping?
+
+In [MORINGA](evidence/MORINGA-ZOOM.md), the tolerance-based replay halved the number of placement calls approximately while leaving the total number of complete visible answers across widths unchanged. The entire replay concerns layout. It cannot count as fewer expensive reads. Increase the reliability of the underlying nominations and check the width-specific evidence before attributing any gain to a finer solution.
+
+## What needs to change in the reverse search?
+
+The [new lexical and dense combination](evidence/TAMARIND.md) needs to retain 96.53% of reachable sources when subsequently choosing one on the 2,048 queue. Direct regressions are competitive on the same features. Retain the old trained prior and test direct reranking and later interaction separately. These are upper limits, with no speed credit.
+
+## Can we keep the purchase order and just improve stopping?
+
+[Even perfect stopping](evidence/BAOBAB.md) on the historical second queue would still fail on 9,563 of 10,000 resamples at one point. Move useful payments earlier, change the answer choices, or improve the initial offer. Keep the four quality measures and the old frontier. Smaller unmarked search alone will have little effect if the overall answer and hard-locator scores stay unchanged.
+
+## Does crossing a table row solve the short-view problem?
+
+Preserve the wide rule. [The conservative change](evidence/NUTMEG-ZOOM.md) helps literal containment in the familiar group, but opens three new ways to lose context. It can cut a protected sentence, omit an extended marker or separate a header from a cell. Remeasure exact views under the original guard before accepting any new gain.
+
+## Should we invest in finer book search?
+
+[Increasing recall beyond twenty passages](evidence/YARROW.md) can supply at most two points of additional exact evidence on the original release. Test first-hit ordering and the cost of fitting the words into protected views. Preserve the raw benchmark when using formatting diagnostics.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

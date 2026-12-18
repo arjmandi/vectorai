@@ -10406,6 +10406,540 @@ refresh_vectorai_receipt LOBELIA-PILOT
 python -um experiments.lobelia_pilot verify
 ```
 
+## OR. Which extra purchases reproduce every resampled queue?
+
+[Proof](THEORY.md#1012-which-replies-must-an-audit-acquire) · [Plan](PECAN.md) · [Results](evidence/PECAN.md). Use the two earlier full queues as independent checkers. This measures the cost of collecting evaluation replies.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_pecan.py
+python -um experiments.pecan_check tune export
+refresh_vectorai_receipt PECAN-TUNE-CHECK
+python -um experiments.pecan_check tune verify
+python -um experiments.pecan_check check export
+refresh_vectorai_receipt PECAN-CHECK-CHECK
+python -um experiments.pecan_check check verify
+```
+
+## OS. Remove shape dependence and repeat the conditional loss comparison
+
+[Input stability](evidence/EDELWEISS-DEVICE.md) · [Refit](evidence/HIBISCUS-CANONICAL.md). Use the two trained readers and device from the earlier study. The input export includes an independently reordered second pass through every row. Retain the archived scores for the original comparison.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_edelweiss*.py tests/test_hibiscus*.py
+python -um experiments.edelweiss_device dev ordinary export
+refresh_vectorai_receipt EDELWEISS-DEV-ORDINARY-EXACT
+python -um experiments.edelweiss_device dev joint export
+refresh_vectorai_receipt EDELWEISS-DEV-JOINT-EXACT
+python -um experiments.edelweiss_device test ordinary export
+refresh_vectorai_receipt EDELWEISS-TEST-ORDINARY-EXACT
+python -um experiments.edelweiss_device test joint export
+refresh_vectorai_receipt EDELWEISS-TEST-JOINT-EXACT
+python -um experiments.edelweiss_effect dev export
+refresh_vectorai_receipt EDELWEISS-DEV-EFFECT
+python -um experiments.edelweiss_effect dev verify
+python -um experiments.edelweiss_effect dev replay
+python -um experiments.edelweiss_effect test export
+refresh_vectorai_receipt EDELWEISS-TEST-EFFECT
+python -um experiments.edelweiss_effect test verify
+python -um experiments.edelweiss_effect test replay
+python -um experiments.hibiscus_fit canonical dev export
+refresh_vectorai_receipt HIBISCUS-CANONICAL-DEV-VOTES
+python -um experiments.hibiscus_fit canonical dev verify
+python -um experiments.hibiscus_fit canonical test export
+refresh_vectorai_receipt HIBISCUS-CANONICAL-TEST-VOTES
+python -um experiments.hibiscus_fit canonical test verify
+python -um experiments.hibiscus_grade canonical export
+refresh_vectorai_receipt HIBISCUS-CANONICAL-GRADED
+python -um experiments.hibiscus_grade canonical verify
+python -um experiments.hibiscus_grade canonical replay
+```
+
+## OT. Rebuild and serve the 17-question pilot from raw text
+
+[Inputs and reader](CASHEW.md) · [Pilot](evidence/CASHEW-PILOT.md) · [Full queue plan](CASHEW-CHECK.md). The first-queue fit and the historical comparison are separate processes. The pilot reloads generic models and reconstructs the collection on every run. Compare the closed trace and counts. Timings can vary.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cashew*.py
+python -um experiments.cashew_inputs export
+refresh_vectorai_receipt CASHEW-ASSETS
+python -um experiments.cashew_inputs verify
+python -um experiments.cashew_pilot export
+refresh_vectorai_receipt CASHEW-PILOT
+python -um experiments.cashew_pilot verify
+python -um experiments.cashew_drift export
+refresh_vectorai_receipt CASHEW-PILOT-DRIFT
+python -um experiments.cashew_drift verify
+```
+
+## OU. Identify and independently implement the fixed-depth competitors
+
+[Scope](MACADAMIA.md) · [Direct comparison](evidence/MACADAMIA.md) · [Proof](THEORY.md#1013-when-a-fixed-control-can-skip-the-compact-reader). Recompute the fixed archive before using these services as timing controls.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_macadamia*.py
+python -um experiments.macadamia_check tune export
+refresh_vectorai_receipt MACADAMIA-TUNE-REPLAY
+python -um experiments.macadamia_check tune verify
+python -um experiments.macadamia_check check export
+refresh_vectorai_receipt MACADAMIA-CHECK-REPLAY
+python -um experiments.macadamia_check check verify
+```
+
+## OV. Apply both list readers and test all frozen decisions
+
+Use [the two original checkpoints](evidence/OREGANO-FIT.md), [the same unmarked inputs](OREGANO-READ.md) and [the ranking rules](OREGANO-ANSWER.md). Read all predictions and fix the pre-abstention decisions before opening [the evaluation](evidence/OREGANO-ANSWER.md). Recompute all strength comparisons including the earlier answers.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_oregano*.py
+python -um experiments.oregano_read structured train export
+refresh_vectorai_receipt OREGANO-STRUCTURED-READ-TRAIN
+python -um experiments.oregano_read structured train verify
+python -um experiments.oregano_read structured validation export
+refresh_vectorai_receipt OREGANO-STRUCTURED-READ-VALIDATION
+python -um experiments.oregano_read structured validation verify
+python -um experiments.oregano_read direct train export
+refresh_vectorai_receipt OREGANO-DIRECT-READ-TRAIN
+python -um experiments.oregano_read direct train verify
+python -um experiments.oregano_read direct validation export
+refresh_vectorai_receipt OREGANO-DIRECT-READ-VALIDATION
+python -um experiments.oregano_read direct validation verify
+python -um experiments.oregano_decide val export
+refresh_vectorai_receipt OREGANO-VAL-CHOICES
+python -um experiments.oregano_decide val verify
+python -um experiments.oregano_decide eval export
+refresh_vectorai_receipt OREGANO-EVAL-CHOICES
+python -um experiments.oregano_decide eval verify
+python -um experiments.oregano_grade val export
+refresh_vectorai_receipt OREGANO-VAL-GRADED
+python -um experiments.oregano_grade val verify
+python -um experiments.oregano_grade val replay
+python -um experiments.oregano_grade eval export
+refresh_vectorai_receipt OREGANO-EVAL-GRADED
+python -um experiments.oregano_grade eval verify
+python -um experiments.oregano_grade eval replay
+```
+
+## OW. Verify the live one-location reader and reallocate every article draw
+
+Use [the 2,048-request deployment](CASHEW-CHECK.md), the [support proof](evidence/PECAN.md) and [the paired comparison](evidence/CASHEW.md). Alternate each allowance with shuffled opening priorities. Shut each service before extending it solely for statistics. Grade only after all traces are closed. The separate extension clocks are required for reproduction.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cashew*.py tests/test_pecan*.py
+python -um experiments.cashew_check 1535_0 export
+refresh_vectorai_receipt CASHEW-CHECK-1535-0
+python -um experiments.cashew_check 1535_1 export
+refresh_vectorai_receipt CASHEW-CHECK-1535-1
+python -um experiments.cashew_check 1472_0 export
+refresh_vectorai_receipt CASHEW-CHECK-1472-0
+python -um experiments.cashew_check 1472_1 export
+refresh_vectorai_receipt CASHEW-CHECK-1472-1
+python -um experiments.cashew_check 1504_0 export
+refresh_vectorai_receipt CASHEW-CHECK-1504-0
+python -um experiments.cashew_check 1504_1 export
+refresh_vectorai_receipt CASHEW-CHECK-1504-1
+python -um experiments.cashew_check 1775_0 export
+refresh_vectorai_receipt CASHEW-CHECK-1775-0
+python -um experiments.cashew_check 1775_1 export
+refresh_vectorai_receipt CASHEW-CHECK-1775-1
+python -um experiments.cashew_check 1535_0 verify
+python -um experiments.pecan_groups export
+refresh_vectorai_receipt PECAN-GROUPS
+python -um experiments.pecan_groups verify
+python -um experiments.pecan_live 1535_0 export
+refresh_vectorai_receipt PECAN-LIVE-1535-0
+python -um experiments.pecan_live 1535_1 export
+refresh_vectorai_receipt PECAN-LIVE-1535-1
+python -um experiments.pecan_live 1472_0 export
+refresh_vectorai_receipt PECAN-LIVE-1472-0
+python -um experiments.pecan_live 1472_1 export
+refresh_vectorai_receipt PECAN-LIVE-1472-1
+python -um experiments.pecan_live 1504_0 export
+refresh_vectorai_receipt PECAN-LIVE-1504-0
+python -um experiments.pecan_live 1504_1 export
+refresh_vectorai_receipt PECAN-LIVE-1504-1
+python -um experiments.pecan_live 1775_0 export
+refresh_vectorai_receipt PECAN-LIVE-1775-0
+python -um experiments.pecan_live 1775_1 export
+refresh_vectorai_receipt PECAN-LIVE-1775-1
+python -um experiments.pecan_live 1535_0 verify
+python -um experiments.pecan_live 1535_0 replay
+python -um experiments.pecan_live 1535_1 replay
+python -um experiments.pecan_live 1472_0 replay
+python -um experiments.pecan_live 1472_1 replay
+python -um experiments.pecan_live 1504_0 replay
+python -um experiments.pecan_live 1504_1 replay
+python -um experiments.pecan_live 1775_0 replay
+python -um experiments.pecan_live 1775_1 replay
+python -um experiments.cashew_grade export
+refresh_vectorai_receipt CASHEW-GRADED
+python -um experiments.cashew_grade verify
+python -um experiments.cashew_grade replay
+```
+
+## OX. Find every attainable answer under a change in count preference
+
+Keep [the sealed predictions](evidence/OREGANO-ANSWER.md) unchanged. Reproduce the zero-shift answer and all count maxima before grading. Lock the choices on the 887 selection questions. [Apply the offsets](evidence/JUTE.md) and verify the alternative upper bounds.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_jute*.py
+python -um experiments.jute_collect val export
+refresh_vectorai_receipt JUTE-VAL-COUNTS
+python -um experiments.jute_collect val verify
+python -um experiments.jute_collect eval export
+refresh_vectorai_receipt JUTE-EVAL-COUNTS
+python -um experiments.jute_collect eval verify
+python -um experiments.jute_grade val export
+refresh_vectorai_receipt JUTE-VAL-GRADED
+python -um experiments.jute_grade val verify
+python -um experiments.jute_grade val replay
+python -um experiments.jute_grade eval export
+refresh_vectorai_receipt JUTE-EVAL-GRADED
+python -um experiments.jute_grade eval verify
+python -um experiments.jute_grade eval replay
+```
+
+## OY. Reconstruct the strong controls without using archived answers
+
+Use [the 17-question pilot](evidence/MACADAMIA-PILOT.md). The compared service must close every reply before using the archive to count differences.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1;export DYLD_FALLBACK_LIBRARY_PATH=$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib;
+python -m pytest -q tests/test_macadamia*.py
+python -um experiments.macadamia_pilot export
+refresh_vectorai_receipt MACADAMIA-PILOT
+python -um experiments.macadamia_pilot verify
+python -um experiments.macadamia_delta export
+refresh_vectorai_receipt MACADAMIA-DELTA
+python -um experiments.macadamia_delta verify
+```
+
+## OZ. Which exact source locations are available?
+
+[KAPOK](KAPOK-BANK.md) uses the frozen unmarked crops from both OREGANO fits and all four ALMOND readers. Run after [JUTE](evidence/JUTE.md). Keep the exclusion inventory and role records. Rebuild and compare every private record before reference-only grading. The three replay invocations require the published title totals, digests and earlier title panels. [Results and conditions](evidence/KAPOK-BANK.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_kapok*.py
+python -um experiments.kapok_collect fit export
+refresh_vectorai_receipt KAPOK-FIT-BANK
+python -um experiments.kapok_collect fit verify
+python -um experiments.kapok_collect val export
+refresh_vectorai_receipt KAPOK-VAL-BANK
+python -um experiments.kapok_collect val verify
+python -um experiments.kapok_collect eval export
+refresh_vectorai_receipt KAPOK-EVAL-BANK
+python -um experiments.kapok_collect eval verify
+python -um experiments.kapok_grade fit export
+refresh_vectorai_receipt KAPOK-FIT-GRADED
+python -um experiments.kapok_grade fit verify
+python -um experiments.kapok_grade fit replay
+python -um experiments.kapok_grade val export
+refresh_vectorai_receipt KAPOK-VAL-GRADED
+python -um experiments.kapok_grade val verify
+python -um experiments.kapok_grade val replay
+python -um experiments.kapok_grade eval export
+refresh_vectorai_receipt KAPOK-EVAL-GRADED
+python -um experiments.kapok_grade eval verify
+python -um experiments.kapok_grade eval replay
+```
+
+## PA. What does spatial resolution recover?
+
+Run after [the address study](evidence/KAPOK-BANK.md). The [field response](KAPOK-RESPONSE.md) compiles [the numerical sweep](native/kapok.cpp) locally. The first run uses no annotations. The [exploratory grid comparison](KAPOK-GRID.md) joins the fixed choices to references. Keep the 11 resolutions and all 7,830 evaluation pages. [Evidence](evidence/KAPOK-GRID.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_kapok{,_grade,_response,_grid}.py
+python -um experiments.kapok_resolution export
+refresh_vectorai_receipt KAPOK-RESOLUTION
+python -um experiments.kapok_resolution verify
+python -um experiments.kapok_grid export
+refresh_vectorai_receipt KAPOK-GRID
+python -um experiments.kapok_grid verify
+python -um experiments.kapok_grid replay
+```
+
+## PB. Did the predicted whole-answer probability improve a legal nested display?
+
+After [the answer choices](evidence/OREGANO-ANSWER.md), preserve both list readers and the earlier display observations. Use all 752 new choices on every page and the full historical direct set for the literal metric. [Study](OREGANO-ZOOM.md) and [results](evidence/OREGANO-ZOOM.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_oregano*.py
+python -um experiments.oregano_views val export
+refresh_vectorai_receipt OREGANO-VAL-DISPLAYS
+python -um experiments.oregano_views val verify
+python -um experiments.oregano_views eval export
+refresh_vectorai_receipt OREGANO-EVAL-DISPLAYS
+python -um experiments.oregano_views eval verify
+python -um experiments.oregano_zoom val export
+refresh_vectorai_receipt OREGANO-VAL-ZOOM
+python -um experiments.oregano_zoom val verify
+python -um experiments.oregano_zoom val replay
+python -um experiments.oregano_zoom eval export
+refresh_vectorai_receipt OREGANO-EVAL-ZOOM
+python -um experiments.oregano_zoom eval verify
+python -um experiments.oregano_zoom eval replay
+```
+
+## PC. What inputs were shared by the new rankers?
+
+Run after [the whole bank](evidence/KAPOK-BANK.md) and [the resolution study](evidence/KAPOK-GRID.md). Keep the [unmarked feature blocks](evidence/KAPOK-INPUTS.md) local. Run with the environment's LightGBM runtime loaded. The pilot uses synthetic labels on the first fitting block. [Fitting protocol](KAPOK-LEARN.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_kapok*.py
+python -um experiments.kapok_inputs fit export
+refresh_vectorai_receipt KAPOK-FIT-FEATURES
+python -um experiments.kapok_inputs fit verify
+python -um experiments.kapok_inputs fit check
+python -um experiments.kapok_inputs val export
+refresh_vectorai_receipt KAPOK-VAL-FEATURES
+python -um experiments.kapok_inputs val verify
+python -um experiments.kapok_inputs val check
+python -um experiments.kapok_train pilot
+```
+
+## PD. Can learning from every display improve the address?
+
+[Decision rules](KAPOK-DECIDE.md) · [Evidence](evidence/KAPOK-PREDICTION.md). Continue from PC with LightGBM 4.7.0. The optional Apple loader line reflects the local libraries. Keep all private blocks. Both model fits must match before selection. Rebuild both prediction sets before consulting any votes on them.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_kapok*.py
+python -um experiments.kapok_train fit
+refresh_vectorai_receipt KAPOK-MODELS
+python -um experiments.kapok_train again
+python -um experiments.kapok_train load
+python -um experiments.kapok_apply val export
+refresh_vectorai_receipt KAPOK-VAL-DECISIONS
+python -um experiments.kapok_apply val verify
+python -um experiments.kapok_apply val reopen
+python -um experiments.kapok_apply eval export
+refresh_vectorai_receipt KAPOK-EVAL-DECISIONS
+python -um experiments.kapok_apply eval verify
+python -um experiments.kapok_apply eval reopen
+python -um experiments.kapok_select export
+refresh_vectorai_receipt KAPOK-SELECTED
+python -um experiments.kapok_select verify
+python -um experiments.kapok_grade_predictions val export
+refresh_vectorai_receipt KAPOK-VAL-PANEL
+python -um experiments.kapok_grade_predictions val verify
+python -um experiments.kapok_grade_predictions val replay
+python -um experiments.kapok_grade_predictions eval export
+refresh_vectorai_receipt KAPOK-EVAL-PANEL
+python -um experiments.kapok_grade_predictions eval verify
+python -um experiments.kapok_grade_predictions eval replay
+```
+
+## PE. How much can a perfect layout optimizer still change?
+
+[Proof](THEORY.md#1017-a-certificate-for-multi-part-answers-at-three-resolutions) · [Pilot](evidence/MORINGA-PILOT.md). Use the prior unmarked fitting features and KAPOK model from PD. The native extension uses the earlier ANISE and FENNEL code. Verify all integer rewards and histories on the replay.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_moringa*.py
+python -um experiments.moringa_pilot export
+refresh_vectorai_receipt MORINGA-PILOT
+python -um experiments.moringa_pilot verify
+```
+
+## PF. Which answers did the flattened page make impossible?
+
+[Definitions](NUTMEG.md) · [Proof](THEORY.md#1018-combining-two-different-sentence-protections) · [Results](evidence/NUTMEG.md). Restore the earlier GINKGO reference checks and KAPOK proposal banks. Seal all the unmarked cuts before grading. The last command for each panel needs its grouped totals and the prior aggregate bounds.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_nutmeg*.py
+python -um experiments.nutmeg_blocks val export
+refresh_vectorai_receipt NUTMEG-VAL-BLOCKS
+python -um experiments.nutmeg_blocks val verify
+python -um experiments.nutmeg_blocks eval export
+refresh_vectorai_receipt NUTMEG-EVAL-BLOCKS
+python -um experiments.nutmeg_blocks eval verify
+python -um experiments.nutmeg_grade val export
+refresh_vectorai_receipt NUTMEG-VAL-GRADED
+python -um experiments.nutmeg_grade val verify
+python -um experiments.nutmeg_grade val replay
+python -um experiments.nutmeg_grade eval export
+refresh_vectorai_receipt NUTMEG-EVAL-GRADED
+python -um experiments.nutmeg_grade eval verify
+python -um experiments.nutmeg_grade eval replay
+```
+
+## PG. Load the solvers and their controls together
+
+[Compatibility note and preserved hashes](evidence/NATIVE-COMPATIBILITY.md). Use a fresh process for each import order. The second test command uses the optional Apple Python 3.12 environment and wheel from FANS. In other environments that particular test is skipped.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 RAYON_NUM_THREADS=1
+shasum -a256 -c {FANS,GLIMPSE-READER,LATCH,RECIPROCAL-SAMPLE,RIVER-SERVICE,KAPOK-RESPONSE,MORINGA-CORE,NATIVE-COEXISTENCE}.sha256
+python -m pytest -q -rs tests/test_{native_coexistence,fans,fans_cpu,rates_native,wordfield,river,river_service,spruce,spruce_service,latch,reciprocal,water,water_live,glimpse,glimpse_live,moringa,kapok_response,mulberry}.py
+tmp/band-env/bin/python -m pytest -q -rs tests/test_fans_cpu.py
+```
+
+## PH. Can the same verifier account for three kinds of service?
+
+[Accounting](evidence/MACADAMIA-FIXTURES.md) · [Clocks](MACADAMIA-TIME.md) · [Grading](MACADAMIA-TIME-GRADE.md). Reopen the private pilot receipts from QUEUE-LIVE, CASHEW and MACADAMIA in a CPU process. Preserve the earlier files. These commands do not execute or time any new reader.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_macadamia*.py
+python -um experiments.macadamia_time_audit fixtures export
+refresh_vectorai_receipt MACADAMIA-TIME-FIXTURES-AUDIT
+python -um experiments.macadamia_time_audit fixtures verify
+```
+
+## PI. Do the reader's own contextual summaries come from the right words?
+
+[Corpus and numerical checks](evidence/TAMARIND-READ.md) · [Study](TAMARIND.md) · [Projection proof](THEORY.md#1020-an-exact-training-flow-that-reverses-the-order-of-reuse). Use the original local APERTURE unmarked arrays, SQuAD data, MiniLM reader, PyTorch and Transformers. The checked-in files contain summaries and digests only. Start from a clean private `tmp/tamarind` folder for a new capture.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_tamarind*.py
+python -um experiments.tamarind_inputs export
+refresh_vectorai_receipt TAMARIND-INPUTS
+python -um experiments.tamarind_inputs verify
+python -um experiments.tamarind_read pilot
+refresh_vectorai_receipt TAMARIND-PILOT
+python -um experiments.tamarind_read repeat
+python -um experiments.tamarind_read export
+refresh_vectorai_receipt TAMARIND-RECORD
+python -um experiments.tamarind_read verify
+refresh_vectorai_receipt TAMARIND-AUDIT
+python -um experiments.tamarind_read reopen
+```
+
+## PJ. How does a tighter layout certificate affect a real quotation?
+
+[Measured layouts](evidence/MORINGA-ZOOM.md) · [Plan](MORINGA-LAYOUT.md) · [Grading](MORINGA-ZOOM.md). Complete KAPOK and OREGANO before the new placements. Rebuild and reopen the two ungraded sets before grading. Public replay needs the earlier article summaries and the new grouped results only.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_moringa*.py
+python -um experiments.moringa_views val export
+refresh_vectorai_receipt MORINGA-VAL-VIEWS
+python -um experiments.moringa_views val verify
+python -um experiments.moringa_views val reopen
+python -um experiments.moringa_views eval export
+refresh_vectorai_receipt MORINGA-EVAL-VIEWS
+python -um experiments.moringa_views eval verify
+python -um experiments.moringa_views eval reopen
+python -um experiments.moringa_zoom val export
+refresh_vectorai_receipt MORINGA-VAL-ZOOM
+python -um experiments.moringa_zoom val verify
+python -um experiments.moringa_zoom val replay
+python -um experiments.moringa_zoom eval export
+refresh_vectorai_receipt MORINGA-EVAL-ZOOM
+python -um experiments.moringa_zoom eval verify
+python -um experiments.moringa_zoom eval replay
+```
+
+## PK. Can the frozen answer states replace the first retrieval pass?
+
+[Search results](evidence/TAMARIND.md) · [Training and tests](TAMARIND-SEARCH.md). Requires the preceding reader record, the original training BGE vectors and ranked controls, and the original CASHEW question panel. The held rankings are computed twice. Run grading only after verification.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_tamarind*.py
+python -um experiments.tamarind_fit export
+refresh_vectorai_receipt TAMARIND-FIT
+python -um experiments.tamarind_fit verify
+python -um experiments.tamarind_rank tune export
+refresh_vectorai_receipt TAMARIND-TUNE-RANK
+python -um experiments.tamarind_rank tune verify
+python -um experiments.tamarind_rank tune reopen
+python -um experiments.tamarind_grade tune export
+refresh_vectorai_receipt TAMARIND-TUNE-GRADE
+python -um experiments.tamarind_grade tune verify
+python -um experiments.tamarind_rank check export
+refresh_vectorai_receipt TAMARIND-CHECK-RANK
+python -um experiments.tamarind_rank check verify
+python -um experiments.tamarind_rank check reopen
+python -um experiments.tamarind_grade check export
+refresh_vectorai_receipt TAMARIND-CHECK-GRADE
+python -um experiments.tamarind_grade check verify
+```
+
+## PL. Can changing just the purchase allowance rescue the twofold result?
+
+[Results](evidence/BAOBAB.md) · [Prefix and replication proof](THEORY.md#1021-testing-every-budget-without-assuming-that-more-reading-helps). Historical replay on both complete queues with the original CHERRY bids and SUNDEW prices. Export and verify require the original private archives. The standalone replay commands use saved numerical tables and no raw text.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_baobab.py
+python -um experiments.baobab tune export
+refresh_vectorai_receipt BAOBAB-TUNE
+python -um experiments.baobab tune verify
+python -um experiments.baobab tune replay
+python -um experiments.baobab check export
+refresh_vectorai_receipt BAOBAB-CHECK
+python -um experiments.baobab check verify
+python -um experiments.baobab check replay
+```
+
+## PM. Does protecting whole document blocks keep the same words?
+
+[Plans](NUTMEG-PLACE.md), [historical comparisons](NUTMEG-REFERENCE.md) and [results](evidence/NUTMEG-ZOOM.md). The views use the original unmarked Natural Questions page cache and prior readers. Use the two final zoom replay commands alone with the public archives to repeat the paired comparisons. Only the local reference reconstruction requires the earlier private grades.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+python -m pytest -q tests/test_nutmeg*.py
+python -um experiments.nutmeg_views val export
+refresh_vectorai_receipt NUTMEG-VAL-VIEWS
+python -um experiments.nutmeg_views val verify
+python -um experiments.nutmeg_views val reopen
+python -um experiments.nutmeg_views eval export
+refresh_vectorai_receipt NUTMEG-EVAL-VIEWS
+python -um experiments.nutmeg_views eval verify
+python -um experiments.nutmeg_views eval reopen
+python -um experiments.nutmeg_reference val export
+refresh_vectorai_receipt NUTMEG-VAL-REFERENCE
+python -um experiments.nutmeg_reference val verify
+python -um experiments.nutmeg_reference val replay
+python -um experiments.nutmeg_reference eval export
+refresh_vectorai_receipt NUTMEG-EVAL-REFERENCE
+python -um experiments.nutmeg_reference eval verify
+python -um experiments.nutmeg_reference eval replay
+python -um experiments.nutmeg_zoom val export
+refresh_vectorai_receipt NUTMEG-VAL-ZOOM
+python -um experiments.nutmeg_zoom val verify
+python -um experiments.nutmeg_zoom val replay
+python -um experiments.nutmeg_zoom eval export
+refresh_vectorai_receipt NUTMEG-EVAL-ZOOM
+python -um experiments.nutmeg_zoom eval verify
+python -um experiments.nutmeg_zoom eval replay
+```
+
+## PN. What prevents perfect evidence retrieval on the released books?
+
+[Attribution](YARROW.md) and [results](evidence/YARROW.md). Start from the original GutenQA split, released source files and frozen ranks. The final replay uses the public counts only and checks the earlier book summaries. For a fresh export move the four generated result files to a separate archive first.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_yarrow.py
+python -um experiments.yarrow export
+refresh_vectorai_receipt YARROW-RESULTS
+python -um experiments.yarrow verify
+python -um experiments.yarrow replay
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

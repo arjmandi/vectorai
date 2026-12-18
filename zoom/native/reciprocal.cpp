@@ -153,7 +153,7 @@ public:
 };
 }
 PYBIND11_MODULE(_reciprocal,m) {
-    py::class_<Index>(m,"Index")
+    py::class_<Index>(m,"Index",py::module_local())
         .def(py::init<const I&,const I&,const I&,const F&,int>(),
             py::arg("ptr").noconvert(),py::arg("ids").noconvert(),
             py::arg("count").noconvert(),py::arg("cap").noconvert(),py::arg("n"))

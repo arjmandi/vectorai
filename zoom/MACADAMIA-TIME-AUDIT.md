@@ -1,0 +1,9 @@
+# Can we reconstruct every service receipt independently?
+
+[Clock](MACADAMIA-TIME.md) · [Trial order](src/macadamia_time.py) · [Earlier check](CASHEW-CHECK.md)
+
+First inspect all private receipts of the earlier independent pilot programs without reusing them to produce any new answers. For the engineering rehearsal and again for the measured comparison, require two complete opposite orders, 31 services in each, a fresh build per slot, the original question count and expected number of strings. Check the first unmeasured pass on 17 separate questions. Confirm that the input digests and response format agree with earlier deployments.
+
+Reopen each receipt separately. Require all retrieval rows to have eight distinct in-range addresses. Verify every output character interval, paragraph, nonempty trimmed text and retrieval rank. Recompute the paid count and active costs from the actual traces. Reconcile padded work to the production record and compare the number of proposals. For the earlier readers whose receipts encode unvisited scores with zeros, restore the historical missing values only on positions excluded by the recorded trace before invoking the older verifier. For each policy check internal service components, both cost conventions, collection index size and the time order. Record any difference in delivered addresses, words, purchased work, repeated retrieval, cost or floating diagnostics. Do not select among executions. Count every genuine change and retain each grade.
+
+Use a separate dry run to validate engineering. It may overlap other activity, and its machine times have no comparative interpretation. If an issue occurs, retain a diagnostic about it and rerun the complete affected comparison after correction. Do not run any other research inference, training or heavy processing in the measured check. The audit and paired grading run after the clock independently of the source reader.

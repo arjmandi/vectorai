@@ -15880,3 +15880,233 @@ If both unmodified predictions are strictly correct, then $m(1)>0$. The reverse 
 This is an intervention on the final attention weights. Contextual information about a marked word may already be encoded in other keys. A changed display can include many different words, and moving marks need not eliminate all overlap. The mechanism grants no causal identification of which words changed the writer's intent.
 
 [Design](LOBELIA.md) · [Training criteria](LOBELIA-FIT.md) · [Input measurements](results/lobelia_marks.csv) · [Independent integral and margin checks](tests/test_lobelia_net.py)
+
+## 1012. Which replies must an audit acquire?
+
+Consider the [replicated queue](#981-exact-allocation-with-repeated-requests-and-rising-priorities). Replies for a given request and step are immutable across draws, including the original. Each request's available actions, bids and answers depend on its own observed prefix. A draw fixes integer copies per article and an integer budget. Scores and group labels are unavailable to the scheduler. Fix finitely many draws, a finite depth bound and a deterministic tie order by request, copy and step. Order events by decreasing running minimum of bids under that tie rule.
+
+**Claim.** For each request, keep its already observed prefix. The next available bid determines the exact running minimum of its first unobserved event. Fill its possible later positions with nonincreasing upper bounds on their running minima. Repeating the current minimum to the depth bound always works. A zero upper bound denotes an impossible event. Form the priority list from these upper bounds, the exact observed events and the exact first unobserved events. Solicit at most one new reply per request in a round, precisely when some draw reaches the first unobserved event of that request in this list. Recompute the list after receiving those replies. When the rule stops, the newly measured events are exactly the union of cells required by all the specified queue prefixes minus the cells initially supplied.
+
+**Proof.** The first unobserved event has an exact key. Replacing the future by upper bounds can only move competitors before that event or keep them in place relative to it. Its position on copy zero in any draw containing the request can therefore only become later or remain unchanged. Every solicitation is required in some real draw. Conversely, if some draw still uses an unseen event, consider the first such event in its true order. It is the next one of its request, on copy zero. No later unknown position in another request can have moved ahead of it. That would have placed that request's exact first unknown event ahead of it too, contradicting firstness. The same argument applies to other copies. Observed events have exact keys. This event is reached in the upper-bound list too. A nonempty round acquires at least one new cell, so termination follows from finiteness. The argument still applies if the budget exceeds the total supply. This proves equality of the event sets. A lower bound on measurements applies to returning the actual packets when each such reply could vary independently. A deterministic summary or a particular numerical score could sometimes be inferred without every packet.
+
+**Why multiplying counts can fail.** Take one request with two tied bids, one original copy and one purchased step. With two copies and a two-call budget the requests are served in order $(0,1),(0,2)$, giving both calls to copy zero. Multiplying the original count by two predicts enough observations while only step one is known. The missing reply matters because copy index precedes step in a tie.
+
+**Computation.** A burst is a maximal run for one request at the same running minimum. Let $P_{hg}$ count the original events before burst $h$ in article $g$, let $d_h$ be its length and $a_h$ its article. For weights $w$, a burst costs $w_{a_h}d_h$ calls. Binary search the cumulative counts for the last affordable boundary of each draw. A fully served burst contributes all $d_h$ distinct steps if the article has a positive weight. At the single interrupted burst the number of distinct steps seen is
+$$
+\min(d_h,B-w^\top P_h).
+$$
+A copy receives a complete run before the next copy begins. Take, for each article, the furthest full boundary among draws containing it, then take the largest partial count at each interrupted burst. The union is the resulting prefix for each request. This uses no table of question-by-replica-by-draw responses. For $D$ draws, $G$ articles and $H$ bursts, the boundary search takes $O(DG\log(1+H))$ work after the count table has been constructed. The support calculation does not say a GPU evaluated with different neighbors or padding will return immutable replies.
+
+[Audit plan](PECAN.md) · [Service plan](CASHEW-CHECK.md) · [Upper bounds for later calls](AMARANTH.md)
+
+## 1013. When a fixed control can skip the compact reader
+
+Use the [one-call return rule](src/macadamia.py) with observed paid quality $r$ in $[0,1]$, compact quality $c$ in $[0,1]$, self-overlaps $h_p,h_c$ in $\{0,1\}$, and token F1 $s$ between their strings. Empty normalized predictions have zero self-overlap and zero overlap with every other string. Thus $s\le h_p$ and $s\le h_c$. The paid and compact candidates have the same location precisely when the premium-adjusted first purchase is the unadjusted leader. That event is known before running either compact model.
+
+**Entry 672.** For a shared address, the compact proposal gets zero independent credit. Both candidates use the same positive address weight $a$. The scores are $arh_p$ and $ars$. The difference $ar(h_p-s)$ is nonnegative. Ties keep the purchase, even for an empty answer. Consequently no compact prediction, peak estimate or posterior is required at such a request. At separate addresses only the paid peak, its posterior, the compact reliability and both validity flags matter. No other compact address enters. This saves one of two types of forecast, with no change to the number of full reads.
+
+**Entry 2381.** Here the two candidates share the evidence. At the same address their unadjusted scores, divided by $a$, are
+$$
+2+(rh_p+cs)/2,\qquad 2+(rs+ch_c)/2.
+$$
+The paid prediction wins if its score times 1.1 is at least the compact score. The earlier omission would be invalid. With nonempty disjoint strings, $r=0.1$ and $c=0.9$, the test is $1.1(2.05) \ge 2.45$, which fails. With identical nonempty strings it holds. A procedure that ignores the compact prediction must make the same choice on these two inputs, so it cannot implement this return rule generally.
+
+**Practical scope.** Even a small fraction of compact queries may require writing contextual states for the whole collection if any address can be requested. Computing those states only on demand can be cheaper but requires charging their reconstruction. Fixed mixture cost in expected calls is linear in shares, whereas one-time writing, integer allocation, model routing, packing and service time need separate measurement. The reduction above assumes determinate replies. Rerunning the selected pairs in a smaller batch can change the logits and must be checked.
+
+[Design](MACADAMIA.md) · [Implementations](src/macadamia.py) · [Full archive comparison](experiments/macadamia_check.py)
+
+## 1014. Exact limits for a preference for extra components
+
+Let $v_k$ be the best score of a legal answer with $k$ components, over all supporting windows on one page. Treat unavailable counts as absent. Rank ties within a count by the original decoding rule, retaining the selected window index. The earlier order of pairs (window index, count) induces a fixed total priority on the remaining lines. Alter the score of every answer of size $k$ by the same amount $t f(k)$.
+
+**Claim.** All decisions are obtainable from the upper envelope of at most six affine functions. Each has a single interval of winning parameters, possibly empty or a single point. If one offset may be selected separately for each question, an accepted alternative can be returned exactly when its count winner is correct and that interval is nonempty. If arbitrary offsets for every count are permitted separately per question, the interval restriction vanishes. No such change can favor a different location over the winner at a fixed count.
+
+**Proof.** Adding a common amount leaves within-count differences and ties unchanged. A line beats a specified competitor on a half-line, or everywhere or nowhere if they are parallel. Equality belongs to that half-line precisely when the line has earlier priority. Their intersection is an interval of the asserted kind. A correct count winner can be selected with arbitrary count offsets by giving it a greater increase than the largest score deficit. Conversely those increases cannot reverse any comparison to a higher-priority winner at the same count. This last result is conditional on the fixed tie convention. Changing that convention separately for each example would give a different ceiling.
+
+**Exact representation.** In [the deployed law](src/oregano_field.py), finite measured scores are binary16 values subtracted in double precision, clipped at integer bounds and optionally divided by two. They are integral multiples of $2^{-25}$. The small sums forming the maxima are exact in double precision. Verify this against the stored maxima. Scale the offset by $120\cdot2^{25}$. The slopes $f(k)$ are either the indicator of multiple components or $k-1$. Every nonzero difference has magnitude from 1 to 5. Each divides 60, so every crossing has an **even** integer coordinate. A strict inequality can use the adjacent integer on its allowed side. Equality can matter. For example, at the common intersection of three distinct slopes, the middle slope might have priority but can win nowhere else.
+
+For a common shift over all rows, merge the finite active endpoints. Use each endpoint, a midpoint of each successive pair, a point strictly outside either end, and zero as representatives. The decisions are constant in every open cell. Mark each winning interval's first and one past its last representative. Add the row's vector of grades at the first and subtract it at the second. A prefix sum gives totals at **all** representatives. These sums provide a tight common-shift ceiling without scoring every row at every shift. For $n$ questions and $K$ counts the interval work is $O(nK^2)$ followed by $O(nK\log(nK))$ sorting and lookups at fixed grade dimension.
+
+An answer entirely outside the observed windows cannot be recovered. A correct answer also needs enough space to be displayed. Neither the per-question nor the in-sample common optimum is a deployable result. Only decisions based on the [locked selection rule](JUTE.md) may be compared as predictions.
+
+[Exact sweep](src/jute.py) · [Independent rational checks](tests/test_jute.py)
+
+## 1015. Learning a distribution from every possible screen
+
+[Study design](KAPOK-RESPONSE.md) · [Proposal identities](KAPOK-BANK.md)
+
+**What counts as one answer?** Fix a question, an article and the finite set of distinct proposed physical addresses, each consisting of one to six ordered original-token intervals. Include an outside outcome for anything else. Let $Y$ be the index of the annotation from one voter after this mapping. Its one-hot vector is $e_Y$. Distinct occurrences with identical spelling have distinct outcomes. A proposed list and another list differing by one end are distinct. If a reader has not made the exact proposal, the response target for that observation is outside. No unobserved positive passage is used to locate the answer.
+
+**An exact screen field.** Let $[a_i,b_i)$ be the smallest single interval containing every part of proposal $i$ and expand it to its nearest legal surrounding cuts $[u_i,v_i)$ under the wider guard. For a width $w$ consider each integer screen start $s$ from $1-w$ through the last word. Clip the screen to the article and round both ends inward to legal cuts. If no words remain, the screen is empty. The indicator for complete inclusion is
+
+$$
+A_{w,s,i}=\mathbf 1\{v_i-w\le s < u_i+1\}.
+$$
+
+Indeed the largest permitted left cut before $a_i$ is $u_i$ and the smallest right cut after $b_i$ is $v_i$. A raw screen that covers these two cuts still covers them after rounding. No other raw screen can reveal all parts legally in one run. This proves the equivalence even at a document edge and when the requested width exceeds the article length. The numerator becomes zero if $v_i-u_i>w$. Multi-run feasibility is measured independently.
+
+For a proposed distribution $q$, let $F_w(s)=\sum_i A_{w,s,i}q_i$. A one-dimensional difference equation suffices to obtain the whole field. Start at zero to the left, add $q_i$ at each nonempty interval's left endpoint and subtract it at the right. The first integral gives $F_w$. Taking the cumulative sum a second time gives the sum of $F_w$ over any such interval by two lookups. The identical recurrence applies to signed errors. With $m$ proposals, sorting the at most $2m$ events costs $O(m\log m)$ per width. The sweep and subsequent products cost $O(m)$ per width, independent of the number of uninteresting article words. A step $h$ replaces each boundary $x$ by $\lceil x/h\rceil$ and gives every sampled location weight $h$. Even a nonempty interval of starts can then disappear. Its normalized count changes by less than $h/w$, since each rounding error is in $[0,h)$. No refinement can resurrect an outcome with zero mass. A step of one is exact in this discrete screen model.
+
+**What is being fitted?** Stack the indicators for every admitting crop, the placement indicators scaled by $\sqrt{h/(3w)}$, or both, as columns of $A$ indexed by proposal. Set the outside column to zero. A control uses unit coordinate vectors on the proposal indices instead. In all cases let $q$ be the softmax with fixed outside logit zero and finite proposal logits $z_i$. Set
+
+$$
+L(q,Y)=-\log q_Y+\tfrac12\left\|A(q-e_Y)\right\|_2^2.
+$$
+
+Under the conditional label distribution $p$, the expected excess loss over reporting $p$ is
+
+$$
+D_{\rm KL}(p\Vert q)+\tfrac12\|A(q-p)\|_2^2.
+$$
+
+Expand the square and take the conditional mean of $e_Y-p$ to obtain zero for the cross term. The log term is the usual relative entropy. Its nonnegativity follows from the convexity of $-\log$. This proves strict propriety on the simplex, with extended losses at the boundary. Finite logits approximate a boundary optimum. The spatial term on its own cannot in general identify two answers in the same windows with the same protected outer boundaries. With unrestricted models the map does not change the optimum. Any advantage must come from fitting, regularity or generalization under restricted data and model capacity.
+
+**Gradient.** Let $\mu=Aq$, $r=\mu-Ae_Y$, $g=A^\top r$ and $d_i=\|A_i\|^2$. The exact gradient and the diagonal approximation used for fitting are
+
+$$
+\partial_i L=q_i-\mathbf1\{Y=i\}+q_i(g_i-q^\top g),\qquad
+H_i=q_i(1-q_i)+q_i^2(d_i-2A_i^\top\mu+\|\mu\|^2).
+$$
+
+This follows by $\partial_i\mu=q_i(A_i-\mu)$. The second term in $H_i$ is the squared norm of that derivative, hence nonnegative. It omits the residual times the second derivative of $\mu$. It is a Gauss–Newton approximation for the map penalty. The gradient requires no approximation. The two sweeps give all $A_i^\top\mu$ and $g_i$ without a dense quadratic matrix. The crop version just sums over the relevant witnesses. A dense enumerator and finite differences can verify both quantities independently.
+
+**Why one vote is different from five.** A useful illustration assumes independent, identically distributed annotations with probability $p_i$ of a particular exact address and probability $p_\varnothing$ of no short answer. For $r\ge2$ votes, the probability of at least one match and at least two votes for some short answer is $1-(1-p_i)^r-rp_i p_\varnothing^{r-1}$. Subtract the disjoint possibilities of no match and a single match with all others empty. The derivative in $p_i$ at a fixed null probability is $r[(1-p_i)^{r-1}-p_\varnothing^{r-1}]\ge0$. This special model preserves ranking within a question but changes calibration. The outside label combines genuine nulls and answers omitted by the bank, so it cannot substitute for $p_\varnothing$. The proof makes no independence assumption about actual voters or readers.
+
+## 1016. The exact effect of changing the placement resolution
+
+Fix a width $w$ and all correct physical proposals for one question. For proposal $i$ let $I_i=[v_i-w,u_i+1)$ denote the interval of starts from [§1015](#1015-learning-a-distribution-from-every-possible-screen). Its integer points can be negative, since the raw window is clipped before display. Remove empty intervals. Let $R_h$ be the set of residues modulo $h$ of every integer in the union of the remaining intervals.
+
+**Claim.** With starting phase $b$ there is some sampled window revealing a complete correct proposal exactly when $b\bmod h\in R_h$. The success probability of a uniform integer phase is $|R_h|/h$. The probability and the zero-phase indicator can only increase if $h$ is replaced by any positive divisor. If $|I_i|\ge h$ for at least one proposal, all phases work.
+
+**Proof.** The sampled starts are exactly the integers congruent to $b$ modulo $h$. Taking the union over proposals is necessary. Counting each proposal separately would give repeated credit to identical residues. If $d$ divides $h$, projection modulo $d$ sends $R_h$ onto $R_d$ with at most $h/d$ preimages of each element. Hence $|R_d|/d\ge|R_h|/h$. The zero residue maps to zero. A run of $h$ consecutive integers contains all $h$ residues. This also covers a negative left edge by Euclidean remainder.
+
+**Computation.** For the largest step 1,024 form a 1,024-bit mask, shifting each interval's string of ones to the left residue and wrapping around the end. Each interval has length at most 224, so a single wrap suffices. At each halving use the bitwise union of the two halves. Multiplying the phase probability by 1,024 gives an integer count at every tested scale. Verify every page by independently enumerating the valid integer starts. This is a feasibility computation with the reference key. It cannot certify the field estimator's decision.
+
+[Specification](KAPOK-GRID.md) · [Calculation](src/kapok_grid.py) · [Observed counts](results/kapok_grid.csv)
+
+## 1017. A certificate for multi-part answers at three resolutions
+
+[Physical question](MORINGA.md) · [Frozen algorithm](MORINGA-SOLVE.md) · [Implementation](native/moringa.cpp)
+
+An interval proposal $i$ consists of disjoint components $C_i$, each closed outward to permitted display cuts. Merge touching and overlapping components for the display calculation. This preserves the indicator of visibility on all legal screens. The original component boundaries remain intact for answer grading.
+
+Let $D_0\subseteq D_1\subseteq D_2$ be the shown words, with at most $k$ disjoint excerpts, respective budgets $B_0\le B_1\le B_2$, a common compulsory set $P$ and common legal cuts. The predicted reward is
+
+$$
+J(D)=\sum_{j=0}^2\sum_i q_i\prod_{c\in C_i} \mathbf 1\{c\subseteq D_j\}.
+$$
+
+First exclude a term at width $j$ if the minimum cost of showing $P$ and $C_i$ together exceeds $B_j$. To find that cost, merge the overlapping or touching intervals and bridge every gap except the $k-1$ largest. Indeed a display can leave an entire gap unused whenever it leaves any part of it out, and $k$ runs can leave at most $k-1$ interior gaps. Closing a gap uses legal existing boundaries. The same test applies even when the answer is individually feasible but the pin makes it impossible.
+
+**Upper bound.** For each remaining pair $(i,j)$ distribute its mass $q_i$ arbitrarily in nonnegative shares $a_{ijtc}$ to receivers $(t,c)$ for $t\ge j$ and $c\in C_i$. For a successful term every receiving screen contains every receiving interval by nesting. The sum of collected shares then equals its mass. For an unsuccessful term the sum is nonnegative. It follows for every allocation that
+
+$$
+\max_{D\text{ nested}}J(D)\ \le\
+U(a)=\sum_{t=0}^2\max_{S\text{ legal at }t,\ P\subseteq S}
+ \sum_{i,j\le t,c\in C_i} a_{ijtc}\mathbf 1\{c\subseteq S\}.
+$$
+
+Each inner maximum is a single-screen interval problem of [§964](#964-an-exact-display-at-one-resolution-with-obligations-from-earlier-screens). The solver uses only legal event endpoints. An arbitrary run that earns nothing can be removed unless required. Trimming any other run to its first earned or compulsory start and last earned or compulsory end cannot reduce the value. In a restricted room, discard events extending beyond a component, and require a proposed run to lie in one component. The earlier conditional recurrence therefore still applies. Compulsory intervals each receive a bonus larger than all the available charges together. A permitted solution containing all of them exists by construction. Losing even one cannot be optimal.
+
+A weaker sufficient receiver test uses both boundary words of each component, charging their legal atomic intervals. Visibility of the full component implies both tests pass. The converse fails for a component spanning a hidden hole. In the other direction, containment of the entire exterior interval is **sufficient** for the listed components. Maximizing that score alone cannot upper-bound what multiple excerpts can accomplish. We use only the total available mass as an upper bound for that heuristic.
+
+**Improving the bound.** $U$ is convex and piecewise linear as the maximum of a finite collection of linear functions. Fix any independently maximizing screens, and let $g_\alpha\in\{0,1\}$ indicate whether receiver $\alpha$ in a payment group is visible. This vector over all groups is a subgradient because the same screens remain among the choices at a new allocation. With the screens held fixed, move payment from visible receivers to missing receivers. In any group with $m$ missing receivers and $m>0$ the flow is
+
+$$
+\dot a_\alpha=-g_\alpha a_\alpha+
+\frac{1-g_\alpha}{m}\sum_{\beta}g_\beta a_\beta .
+$$
+
+Set the derivative to zero if $m=0$. The mass is conserved. Visible payments decay by $e^{-t}$ and each missing receiver gains the same fraction of the freed payment. Thus a divisor $d$ corresponds to time $-\log(1-1/d)$ with this response fixed. The integer step rounds each donor's transfer up and distributes any indivisible remainder in receiver order. No donor goes negative. The evaluated allocation still supplies a valid upper bound. A subsequent maximizing layout may differ, so no monotone convergence of individual upper bounds is assumed. The cyclic control rotates the coefficients within each payment group, independently of visibility.
+
+**Lower bound and exactness.** Solve one width after another while forcing the nearest assigned smaller set and staying within the nearest assigned larger set. That smaller set, or the pin alone if there is none, is always feasible. Permitted filling inside its enclosing room respects all previous inclusions. Score each nested result by complete proposals. The largest observed lower bound is nondecreasing. The smallest independently certified upper bound is nonincreasing. They bracket the optimal integer reward, including when they come from different iterations. Equality certifies global optimality for that reward. It does not certify agreement with a human voter.
+
+**Numerical accounting.** The 16 crops can contribute at most $16(2\cdot 6+5\cdot 2)=352$ distinct proposals and $16(2\sum_{k=1}^6 k+5\cdot 2)=832$ component occurrences. The endpoint test can double the latter count. Assign a total $Q=2^{24}$ to the conditional proposal distribution by floor and largest remainders. Each mass changes by less than $1/Q$ in probability units. Among all indicator functions the largest change in expectation is the total variation $\epsilon=\frac12\sum_i|p_i-q_i/Q|$, since the positive and negative differences sum to zero. A three-screen score changes by at most $3\epsilon$. Hence an integer gap $G$ gives the original continuous regret bound $G/Q+6\epsilon$. The conditional score omits the outside mass. It multiplies all screen values by one common factor if the outside reward is zero.
+
+All positive charges together are at most $3Q$. At most three mandatory intervals each gain $3Q+1$. The sum $12Q+3$ is below $2^{31}-1$. The DP never counts a paid interval twice, because a positive-length interval cannot lie in two separate runs. The integer field, choices and certificate avoid floating-point tie drift for the quantized problem. [Independent tests](tests/test_moringa.py) enumerate nested masks and recompute every recovered score using only the actual visible words.
+
+## 1018. Combining two different sentence protections
+
+[Question and conditions](NUTMEG.md) · [Implementation](src/nutmeg.py)
+
+A word display is a union of maximal half-open integer runs. Let $A$ be the set of permitted boundary positions, including zero and the page length. Every pair of positions belonging to the same indivisible source token has all intervening interior boundaries excluded. A protected sentence removes its own interior cuts. Consequently the words in any protected interval are either all covered or all absent. This follows by traversing the interval, since membership in the union can change only at a permitted boundary.
+
+**Refining a partition.** Write $W$ for the original wide rule, $H$ for a subset of its markers on its original segmentation and $B$ for the same wide markers on a finer segmentation. Refinement leaves every original endpoint and only adds boundaries. If a refined sentence has a marker, its containing sentence already had one. Thus $A_W\subseteq A_B$. Also $A_W\subseteq A_H$. Use $A_C=A_B\cap A_H$. Then every old admissible display remains feasible, and every new display preserves the complete original $H$ sentences and all refined wide sentences. For the conservative test the original marker set is contained in $H$. No splitting of an old sentence containing an original marker is permitted. A wider marker outside $H$ can still be omitted if the quoted words lie in a different new sentence within its old one. This proof cannot decide whether the new boundary is linguistically valid.
+
+**Closure and price.** For any required interval $[a,b)$ take the greatest position in $A_C$ at most $a$ and the least position in $A_C$ at least $b$. Every permissible display that contains $[a,b)$ contains this expanded interval, because the visible run containing $[a,b)$ cannot start later or end earlier. Close each required component, then merge touching or overlapping runs. If $s$ disjoint runs remain and at most $r$ may be displayed, include the $s-r$ smallest gaps when $s>r$. Each gap retained as an interruption uses one additional run, and the expanded outer endpoints and every gap boundary are legal. Selecting the largest $r-1$ gaps to leave open minimizes the displayed length. This proves an exact existence test for a single alternative. A score of one requires *some complete alternative* to pass the test. The complete support and quotation pair has to belong to one annotation.
+
+**What an increase can certify.** For fixed observations, the difference between two such nested feasibility indicators counts the questions newly possible under the larger cut set. The result remains valid after restricting the alternatives to those in a fixed proposal bank. The difference is neither the predicted effect on a reader nor an upper bound on its change in score. A different layout can recover already feasible answers and lose others. The empirical comparison must count both directions.
+
+## 1019. When a displayed sentence actually loses a cue
+
+Fix a segmentation and its list of protected marker words as in [NUTMEG](NUTMEG-PLACE.md). Use half-open word coordinates. Reduce the display to ordered, disjoint maximal runs $[a_i,b_i)$. A protected sentence is partially present exactly when some run starts or ends strictly inside it. In one direction such an endpoint has a shown and a hidden neighbor. In the other, a contiguous sentence containing both kinds of word has a change of state inside it. Maximality matters when two printed runs abut.
+
+Let $L(a)$ return the left boundary of the protected sentence cut by $a$ and $a$ itself if no sentence is cut. Define $R(b)$ correspondingly on the right. Set $b_0=0$ and $a_{m+1}=n$ for $m$ runs on a page of $n$ words. A marked word goes missing in a touched sentence if and only if a cue occurs in at least one of the gaps
+
+$$
+[\max(L(a_i),b_{i-1}),a_i),\qquad
+[b_i,\min(R(b_i),a_{i+1})).
+$$
+
+Each listed gap is hidden by construction and belongs to a sentence touched by the incident run. Conversely, from an omitted marked word in a touched sentence walk toward a displayed word of that sentence, stopping at the first displayed word. This meets an incident run without crossing any displayed word or sentence boundary. Hence the missing word lies in that run's clipped gap. The assertion includes the case of two visible islands in the same sentence. Summing marker counts over gaps can double count, so test whether **any** count is positive. One prefix count array costs $O(n)$ once and answers each display in $O(m)$ time. The empty display creates no such loss and receives no credit for showing an answer.
+
+An omission under this rule implies a partial sentence. A partial sentence may show all markers. Neither fact alone establishes the reader's interpretation. The [exhaustive test](tests/test_nutmeg_zoom.py) independently intersects word masks and sentences on a small page, including empty and separated displays.
+
+## 1020. An exact training flow that reverses the order of reuse
+
+Consider the [reverse retrieval experiment](TAMARIND-SEARCH.md). Let $X$ and $Z$ be the independently centered and row-normalized features supplied by the answer reader, with $n$ and $m$ rows and common dimension $p$. A score field over pairs is $X W Z^T$. Let $T$ be a desired score table, fixed before fitting $W$. Write $A=X^T X/n$, $B=Z^T Z/m$ and $C=X^T T Z/(nm)$. Differentiating the squared Frobenius distance from $XWZ^T$ to $T$, divided by $2nm$, plus $\lambda\lVert W\rVert_F^2/2$ gives $AWB-C+\lambda W$. The second variation at any nonzero perturbation $H$ is $\lVert X H Z^T\rVert_F^2/(nm)+\lambda\lVert H\rVert_F^2>0$ for $\lambda>0$. This gives a unique equilibrium even when many training observations coincide.
+
+**The table can be implicit.** For $T=UV^T$ we have $C=(X^T U/n)(V^T Z/m)$. For the human table $T_{ij}=m\,1_{\{j=y_i\}}-1$ we have $C=X^T(Z_y-\mathbf{1}\bar z^T)/n$, where $\bar z$ is the mean of the rows *after* normalizing. Centering before normalization does not permit dropping this term. Repeated questions remain separate rows. Both sufficient statistics are linear in the target. For a scaled mixture use the same scales on the two original targets, fixed from the training feature matrices.
+
+**Solution.** Take orthogonal diagonalizations of $A$ and $B$ with columns $U_A,U_B$ and nonnegative eigenvalues $a_i,b_j$. Tildes denote the transformed coordinates $U_A^T(\cdot)U_B$. Each coordinate moves independently at rate $r_{ij}=a_i b_j+\lambda$. Starting at the identity, the scaled solution in ordinary time $t$ is
+
+$$
+\widetilde W_{ij}(t)
+=e^{-t r_{ij}}(U_A^T U_B)_{ij}
++\frac{1-e^{-t r_{ij}}}{r_{ij}}\,\widetilde C_{ij}.
+$$
+
+The initial value is generally **not** a diagonal matrix in these coordinates. Substitution recovers both the derivative and initial condition. As $t$ increases to infinity every entry approaches the unique stationary value. The distance to the stationary matrix in Frobenius norm is at most $e^{-t\lambda}$ times its initial distance, since orthogonal transforms preserve that norm. No top-eight improvement follows from this convergence. Rank changes are determined by differences of scores. If a matrix is perturbed by operator norm at most $\epsilon$, every score on unit vectors changes by at most $\epsilon$, so only a gap strictly larger than $2\epsilon$ at a cutoff certifies unchanged membership under that perturbation.
+
+Computing $xW$ once per request and taking dot products with the stored rows yields the same scores as inserting the explicit two spectral transforms at search time. Both are direct bilinear retrieval. The measured research question concerns the choice of features and the spectral filter learned before search. The equation alone cannot save any document or query encoding.
+
+**A necessary condition for the proposed service.** Let $R_i$ be the retrieved addresses, $y_i$ the marked source and $d_i$ the eventual reported address. If $d_i\in R_i$ or the answer is withheld, then $1_{\{d_i=y_i\}}\le 1_{\{y_i\in R_i\}}$. This holds separately on every fixed subgroup and on every sample with nonnegative weights. In particular a proposed pool of eight with $h$ hits can lose at most $h-\lceil n f\rceil$ of those hits while meeting a source floor $f$. A negative value rules it out even with a perfect downstream chooser. Adding locations requires charging for the expanded search. Success on paragraph accuracy does not entail success on words or verification.
+
+## 1021. Testing every budget without assuming that more reading helps
+
+The [stopping experiment](BAOBAB.md) holds a queue's bids, eligibility and answer rule fixed. In one article resample let $n$ denote the actual number of requests including repeated copies. The same initial priority list and successor bids define a sequence of $M\le8n$ payments. A cap cannot change a choice made before it, since each step sees the same observations and fixed tie order up to that point. With repeated requests, consecutive events of one priority burst stay in their individual copy's order. Simply repeating each event consecutively would merge copies incorrectly when later effective bids tie. The [queue construction](src/guava.py) instead repeats a whole burst for each copy.
+
+Let $v_i(k)$ be the vector of score contributions of request $i$ after $k$ purchases, with zeros outside its two hard groups in the corresponding columns. Sum the initial contributions over the actual copies. At purchase $(i,c,k)$, where $k$ is the previous depth on copy $c$, add $v_i(k+1)-v_i(k)$. By telescoping, the running total at each prefix is exactly the result of that stopping decision. A payment may reduce one or more scores, so no binary search in the quality criterion is justified.
+
+**The fixed rival at the realized cost.** For a given draw take $F_j$ as the largest fixed F1 score at each integer depth $j$. For any allowed mean $x$ the best independent mixture at cost at most $x$ is the largest of the feasible single-depth values and the linear interpolations crossing $x$ between pairs of depths. Indeed a linear optimum exists at an extreme mixture, with one active normalization constraint and at most one active cost constraint. Three strictly positive weights admit a mass- and cost-preserving perturbation in both directions. Two positive weights with slack cost admit a mass-preserving perturbation. Thus the formula covers an optimum even when the unconstrained maximum is cheaper. Compute it from the same draw at every integer prefix $s$ using $x=s/n$. The separate least price for meeting four quality requirements still needs all four scores of each competitor.
+
+For each tolerance let $J(s)$ indicate joint success at a physically possible prefix, requiring the original quality and positive advantage, with twice the realized mean cost at most the qualifying rival's price. An undefined denominator fails. The original allowance $b=0,\dots,16384$ produces $s_b=\min(M,\lfloor nb/2048\rfloor)$. For $s<M$ its preimage is the integer interval
+
+$$
+\lceil2048s/n\rceil\le b<\lceil2048(s+1)/n\rceil.
+$$
+
+It may be empty. For the last prefix the upper edge is instead 16,385. This maps disjoint ranges of successful physical prefixes into ranges of ordinary allowances without losing plateaus or including an unreachable prefix.
+
+**Where better budgeting alone must stop.** On each fixed draw even an oracle making every stopping decision with the full set of later outcomes can only reach one prefix. Its success is at most $\max_s J(s)$. Averaging across draws bounds the empirical success fraction of every possible stopping policy on this order, including a randomized one by conditioning on its coins. Maximizing a *common* allowance gives the sharper bound for constant budgets, $\max_b\sum_j J_j(s_{j,b})\le\sum_j\max_s J_j(s)$. The inequality need not be close. Neither side bounds a different ordering, a different set of answers, unseen documents or elapsed time.
+
+## 1022. A fixed source limits the benefit of finer retrieval
+
+For each question $q$ fix the released passages, the nonempty lowercased target and the substring comparison. Let $A_q$ be all passages containing the target and $B_q(k)$ the first $k$ returned. Write $a_q=1$ when $A_q$ is nonempty and $h_q(k)=1$ when $A_q$ intersects $B_q(k)$. A missing target has both indicators zero. For any rearrangement, finer search or scorer on the same passages,
+
+$$
+0\le h'_q(k)\le a_q,\qquad
+\sum_q(h'_q(k)-h_q(k))\le\sum_q(a_q-h_q(k)).
+$$
+
+The last sum counts searchable misses. It is attainable by an oracle that places one containing passage first on every feasible question. The identity $1-h_q=(1-a_q)+(a_q-h_q)$ gives an exact disjoint decomposition. This also covers any solver required to return only exact excerpts of single passages without joining fragments. It does not cover changing the segmentation or generating an answer.
+
+For each exact occurrence $[i,j)$, the shortest covering interval that starts and ends on words uses the last word start at or before $i$ and the first word end at or after $j$. When either is absent that occurrence is unusable by trimmed displays. The two ordered searches minimize width, since every other permissible start is earlier or equal and every other end later or equal. Taking the minimum across all occurrences gives the exact fit test without context constraints. When only width limits apply, one such minimum interval suffices at every feasible width under nesting. Extra protection and retrieval constraints can only reduce this ceiling.
+
+The [diagnostic](src/yarrow.py) separately compares a target token sequence $x$ with any substring of the generating passage $y$. Set $D(0,j)=0$, $D(i,0)=i$. Use the unit edit recurrence
+
+$$
+D(i,j)=\min\{1+D(i-1,j),1+D(i,j-1),[x_i\ne y_j]+D(i-1,j-1)\}.
+$$
+
+A shortest edit path can skip any prefix of $y$ for free on the top boundary and finish at any column of the last row. All its other edges edit the contiguous portion between those endpoints. Conversely every such alignment has a path of this cost. The minimum over the last row is thus zero for a nonempty target exactly when a whole token sequence occurs. Independent literal token search checks this equivalence on every record. An exhaustive short-alphabet test and multiword bit-vector tests compare the accelerated computation with scalar dynamic programming. This comparison conveys no permission to edit an excerpt. [Measurements](evidence/YARROW.md).

@@ -160,7 +160,7 @@ F local(const F& values, const I& which, const F& basis) {
 }
 
 PYBIND11_MODULE(_river,m) {
-    py::class_<Forest>(m,"Forest")
+    py::class_<Forest>(m,"Forest",py::module_local())
         .def(py::init<int,const I&,const F&,const D&>())
         .def("read",&Forest::read,py::arg("features").noconvert())
         .def_property_readonly("bytes",&Forest::bytes);

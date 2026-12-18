@@ -1,0 +1,11 @@
+# Can we issue each direct policy without hidden work?
+
+[Archive comparison](evidence/MACADAMIA.md) · [Service plan](MACADAMIA.md) · [Live adaptive reader](CASHEW-CHECK.md)
+
+**Exploratory deployment.** Implement the eight programs listed in [the plan](MACADAMIA.md). Use only raw passages and queries. Compare the direct and conditional fixed orders, and the two return rules including the proven omission. Open the original and adapted reader weights for all methods that need them. Keep paid source identity, order, exact returned character positions and the number of active and padded tokens.
+
+Build only the source and address index when neither compact model is needed. For policies needing the compact answer, make two legitimate implementations available. Either write and reopen the same contextual states used by CASHEW or reconstruct them for distinct requested documents from plain text with a new encoder pass, charging the full cost. The query vectors must be captured at retrieval. Neither version may read an archived compact prediction. Verify both on the same strings and log numeric differences. For a smaller subset, the compact models can produce slightly different scores. Never reuse their predictions across timed requests.
+
+The mixed policies use the observed strict and one-point expected-cost optima in [the earlier study](results/mint_check_costs.csv), with weights matched by policy ID. Include the query-independent mixture at the main allowance, using 1,535 of 2,048 one-read actions and the rest zero-read actions. Before seeing questions, take largest remainders to turn fractions into counts, then permute slots with seed 173059. A pilot of 17 questions checks every decision against archived inputs after delivery. Report any difference in actual location, address, quoted text and work. A separate clock design will fix the measurement order before any service speed comparison.
+
+Check overlaps, permission to read and combinations of controls on synthetic cases and with the historical immutable replies. Run the independent service first. Abort on unseen actions or incorrect quotations. Evaluate on all 2,048 strings with the original late groups, additional live controls, article resampling and both tolerances after decisions are closed. Report historical and actual results separately.

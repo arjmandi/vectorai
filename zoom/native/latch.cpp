@@ -309,7 +309,7 @@ struct Index {
 PYBIND11_MODULE(_latch,m) {
     auto x=py::arg("x").noconvert(), p=py::arg("ptr").noconvert(), a=py::arg("fees").noconvert();
     m.def("online",&online,x,p,a);
-    py::class_<Index>(m,"Index")
+    py::class_<Index>(m,"Index",py::module_local())
         .def(py::init<const F&,const P&,bool,double>(),x,p,py::arg("field"),py::arg("floor"))
         .def("bytes",&Index::bytes)
         .def("read",&Index::read,a);

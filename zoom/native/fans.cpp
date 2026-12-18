@@ -173,7 +173,7 @@ struct Support {
 }
 
 PYBIND11_MODULE(_fans,m) {
-    py::class_<Tree>(m,"Tree")
+    py::class_<Tree>(m,"Tree",py::module_local())
         .def(py::init<const V&>(),py::arg("gram").noconvert())
         .def("split",&Tree::split)
         .def("reduced",&Tree::reduced,py::arg("x").noconvert(),py::arg("width"),
