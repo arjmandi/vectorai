@@ -1,16 +1,38 @@
-# What changed after the first timed book experiments?
+# Vectorai results since the first timed book experiments
 
-**17 December 2026** · [Acceptance tests](GOALS-UPDATE.md) · [Research gaps](GAPS.md) · [Detailed record](STATUS.md) · [Short report](output/pdf/Vectorai-Checkpoint.pdf)
+**18 December 2026** · [Acceptance tests](GOALS-UPDATE.md) · [Research gaps](GAPS.md) · [Detailed record](STATUS.md) · [Short report](output/pdf/Vectorai-Checkpoint.pdf)
 
-The late experiments answer a practical question. If a reader has already located two plausible passages, can it predict which words deserve the most processing? **Yes, with a measurable loss in answer quality.** The fastest measured schedule spent 4.16 seconds processing 1,024 questions that took the full reader 6.95 seconds. Each question came with the marked passage and a rival. Choosing the two passages from the collection remains a separate job.
+**The earlier recap stopped before the shortened reader, its actual timing and the new book tests.** [The last of the 17 linked results](evidence/HEMLOCK.md) timed a reader at 4.16 seconds for 1,024 questions, versus 6.95 for full reading. Each question came with the marked passage and a rival. Since then we have tested where evidence appears as a book comes into view, whether an answer survives a change of meaning, and what the measurement grid itself can hide.
 
 ## The three scoreboards
 
 | Goal | Best relevant observation | Decision |
 |---|---|---|
-| 1. Semantic zoom | On [60 books](evidence/GUTEN.md), complete supporting phrases grew from 675 to 957 to 1,126 of 1,800 as exact views grew from 48 to 112 to 224 words. [Allowing several runs](evidence/BIND.md) brought an earlier direct method to 2,860 hits across 5,400 views. | Still open. Require gains at **every** width over strong direct choices, reliable meaning and negation protection. |
+| 1. Semantic zoom | On [60 books](evidence/GARDENIA.md) the new protected views contained 712, 1,034 and 1,218 of 1,800 complete phrases at 48, 112 and 224 words. The strongest comparison at each width had 714, 1,062 and 1,238. The [first continuous windows](evidence/GUTEN.md) had 675, 957 and 1,126. | Still open. Require gains at **every** width over strong direct choices, reliable meaning and negation protection. |
 | 2. Drastically cheaper repeated inference | [Three runs of 10,000 fresh questions](evidence/QUEUE-LIVE.md) took 166.98 seconds in total against 166.80 for the cheapest qualifying alternative. [The later 1.67× result](evidence/HEMLOCK.md) measures the reader with supplied candidates. | Still open. At comparable quality, total time would have to be at most 83.40 seconds for that earlier three-run comparison. |
 | 3. Adaptive computation | [Adaptive reading on prepared books](evidence/CEDAR-LIVE.md) took 16.54 seconds against 20.29 with three fixed reads. [Adaptive word selection](evidence/PEAR.md) used 65.37% of the earlier queue's neural work but missed the F1 floor. | Still open. Require a positive equal-work comparison, at least twofold fewer expensive reads at the floor, hard-case checks and real service timing. |
+
+## 18 December, UTC
+
+**The new selector can find answers with more overlapping words.** [The joint result](evidence/POPPY.md) rose from 15.09 to 18.82 mean F1. It also lost 60 complete phrases and needed about 63 prompts per question. Strong direct choices with equal observations reached 20.54. The answer specialist reached 19.94, only +0.15 [−0.15, +0.43] over [selecting by length alone](evidence/THYME.md). Many replies are identical when their lengths match. F1 alone cannot identify better understanding.
+
+**More information does not ensure better use of it.** A [reader trained on edits](evidence/BLUEBELL.md) kept the same answer for 972 of 1,107 scope changes requiring a different answer even when shown the entire passage. A [guarantee of exactly reproducing the book vote](evidence/VERBENA.md) requires at least 50,580 calls under independent unread responses. Half the best fixed order would permit only 42,207. The strongest observed adaptive order saved 7.1% over that fixed order.
+
+**The book test now includes actual answers.** The [same reader on the same questions](evidence/FREESIA.md) saw the complete target phrase 696, 1,047 and 1,234 times. Answer F1 was 15.16, 15.20 and 14.90. There were 625 questions with a drop, including 102 whose support first became complete on that step. The [1,761,705 legal paths](evidence/PEONY.md) contain enough alternatives for a selector with the answer key to score 23.47 F1 under nesting, versus the 15.09 achieved. Relaxing nesting adds a further 0.90. This locates an opportunity. It does not supply a selector that can recognize it.
+
+**The direction of confidence is a weak clue.** On [1,044 papers](evidence/ORCHID.md), adding a four-billion-parameter model's gradient to the same attention reader changed overlap by +0.005 points (−0.116 to +0.125). A stronger set of direct choices won at each width, including on 176 transfer papers and 919 remaining papers. Keeping all earlier words still allowed 95 main displays to omit words on a wider list of possible qualifications.
+
+**A stopping decision cannot be the whole cost fix.** Reconstructing [30,000 initial answers](evidence/RUE.md) yielded 69.28 F1. The target leaves room for 2,450 full reads at the old price with everything else unchanged. Reaching the one-point quality floor requires at least 4,558 perfect repairs or 4,843 calls to the existing reader, even if every choice is made with the answer key. The count is a bound, the time conversion depends on price, and the actual hard-case results remain in view.
+
+## Results after the 17 December 23:11 UTC checkpoint
+
+**What can a higher resolution recover?** On [two fitting questions with 16 passages](evidence/PETAL.md), an eight-word grid including sentence ends retained only 42.1% of the up-and-down movement in relevance. The 258 actual samples agreed with a separate run at every shared point, but interpolating from them gave 43 wrong yes/no decisions at 1,370 unseen positions. We have an exact explanation of [what cancels in a cell](THEORY.md#940-what-a-finite-relevance-grid-does-and-does-not-determine). This finding is about the model. The useful question is how much correct evidence a finer measurement can buy.
+
+**Fitting the field more accurately did not improve the winning quotation.** [Reconciling overlapping forecasts](evidence/GARDENIA.md) improved squared containment error on 1,800 of 1,800 questions. Even after reading 448,940 additional excerpts, the selected method gained just one complete phrase across 5,400 displays compared with the same procedure without the new information. The strongest alternatives won at each width.
+
+**What happens to meaning?** On [7,240 human-written items](evidence/LILAC.md) with full passages supplied, FLAN-T5 small answered 48.83% correctly. It answered all four versions correctly on just 82 of 1,402 complete groups. When a change of scope required a different reply it held the original answer 996 times in 1,107 cases. The new evaluation uses those cases to distinguish preserving the text from understanding a change to it.
+
+**The exact verifier improved again.** [Checking several excerpts](evidence/CROCUS.md) cut 6,177 perfect calls to 4,341. [Checking agreements and differences first](evidence/ZINNIA.md) took 3,383, versus 3,476 for the best newer comparison. Even knowing the shortest possible proof for every case would need 2,341. No exact method under this instrument can halve that competitor's bill. This rules out one verification shortcut. It leaves the reader's end-to-end speed question open.
 
 ## New results through 22:53 UTC
 

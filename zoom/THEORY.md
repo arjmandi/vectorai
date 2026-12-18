@@ -14468,3 +14468,328 @@ $$
 The two sets of signatures partition the old one. The order attaining $B(s)$ begins with some eligible $i$. After that step its own remaining order is an admissible continuation in both children. Choosing the cheaper continuation independently on either answer gives $Q_i(s)\le B(s)$. Taking the smallest $Q_i$ can only help. Repeating the choice at each reached state is at least as good **in forecast expectation**, by induction on the number of untested required bits. The empty state of work costs zero. An answer with zero forecast mass contributes zero to this calculation. Upon receiving it the real algorithm still resolves every unknown contrast using an ordinary order. Hence the forecast is unnecessary for logical correctness and insufficient to guarantee a saving on a particular document.
 
 The observed lower bound on calls is independent of this forecast. Every transcript of every correct deterministic strategy separates the observed answer from every compatible world giving another contrast. Thus its cost is at least the retrospective certificate cost of §927. The argument applies per realization to randomized strategies that must always be correct. For the primary comparison the unrestricted single-interval minimum totals 3,616 calls. A policy taking 6,922 calls makes a twofold reduction impossible under those rules, since $2\cdot3616>6922$. The conclusion is specific to these requests, this exact objective and this observation alphabet.
+
+## 934. Exact information from a check covering several excerpts
+
+For the [multi-excerpt verifier](CROCUS.md), a witness can be any nonempty interval of word positions in one original passage. A latent world is any set of witnesses. A query $Q$ is a finite collection of intervals. Its yes event is that a witness lies completely inside at least one member. The family of possible individual witnesses admitted by a query is a downward closed set in the containment order. Its inclusion-maximal elements, denoted $M(Q)$, characterize it uniquely. Overlapping members do not concatenate. In particular, testing $[0,2)$ and $[1,3)$ together does not admit a witness $[0,3)$.
+
+Combine all observed negative queries into a single down-set $N$. Remove from each query frontier the intervals belonging to $N$. This does not claim that surviving intervals are disjoint from the negative evidence. For each surviving interval $r$, the choice of $r$ **itself** as the witness is still legal. The transcript is feasible precisely when every observed positive clause has at least one surviving member. Necessity follows by containment. Sufficiency follows by taking one surviving member itself from each clause and putting these witnesses in a single world. This construction uses the permission to have more than one occurrence.
+
+For a new screen $A$, its grade is forced zero if its frontier is empty. It is forced one if some positive clause's surviving members are each contained in a surviving member of $A$. Otherwise a world without any hit on $A$ exists. Choose for each positive clause one surviving member outside the down-set of $A$. A world with a hit can then be made by adding one surviving member of $A$.
+
+A signed difference is settled when both grades are forced or both residual frontiers are identical. These conditions are also necessary. If only one status is undetermined, the construction above varies it. If both are undetermined and the frontiers differ, one has a surviving interval outside the other's down-set. Choose a world avoiding the latter and add that interval, producing a nonzero difference. Adding a surviving member of the other frontier makes both true. This proves completeness of the stopping test.
+
+## 935. The smallest possible retrospective bill
+
+A target $+1$ requires a positive certificate on the first screen and a negative one on every interval of the second. Reverse them for $-1$. A zero difference requires either positive certificates on **both** or that every member of the symmetric difference of their initial frontiers be ruled out. Within a screen the displayed intervals are disjoint. Removing intervals cannot create a new containment within the same frontier. Thus the last condition is equivalent to identical remaining frontiers. Enumerate these obligations at the three levels jointly. At most eight alternatives arise.
+
+Fix the actual world for this paragraph only. A positive observation can be replaced by one of its true witnesses as a singleton query. This still returns yes, implies the original yes, and cannot cost more. The least positive bill therefore covers required positive screen bits with real witnesses. A subset dynamic program over at most six screen bits suffices. No positive query alone can forbid an additional witness. A required negative interval must lie inside a member of at least one negative query, since it is itself a possible witness. If it contains a true witness the proposed alternative is infeasible.
+
+Remove redundant contained negative intervals. Assign each remaining required interval to one paid negative observation that refutes it. Replacing that observation by the collection of its assigned intervals preserves these negative certificates and cannot increase its loaded word count. Conversely each group of required negative intervals whose union fits the cap is a feasible observation. Thus the optimal negative cost is an **exact set partition**, with price $c(G)=\alpha+\beta|\bigcup_{r\in G}r|$ for each nonempty group. For the set $D$ of still-required negative intervals choose any member $d$ and minimize
+$$
+ H(D)=\min_{d\in G\subseteq D,\,|\cup G|\le B} c(G)+H(D\setminus G),\qquad H(\varnothing)=0 .
+$$
+Each partition has exactly one block containing $d$. If the whole union fits, one observation achieves both the minimum number of calls and minimum loaded words. At finite cap a lower bound is $\alpha\lceil |\cup D|/B\rceil+\beta|\cup D|$. The implementation stops a search once that bound is attained. Add the positive cost and minimize across obligation alternatives. Each of the three prices is optimized separately. These are exact retrospective optima under the specified oracle and nonnegative prices. They grant access to witnesses after the fact. No online decision may consult them.
+
+## 936. Pricing all 720 orders and the optimal adaptive screen reader
+
+For the [six-screen comparison](CROCUS-ORDERS.md), §926 supplies a feasible set $W$ of at most 64 response vectors without using the target. An observation of screen $j$ partitions this set by bit $j$. A response already known is free to skip. Remove a piece contained in an already refuted screen. The exact question remains the same on every surviving world. Stop when every world has the same vector of three differences.
+
+For any proposed fixed order, the surviving worlds after processing a subset $J$ depend only on the observed bits in $J$. A skipped forced bit removes nothing. Stopping branches have zero subsequent cost. Therefore the expected immediate charge $c(J,j)$ of adding $j$ is independent of the order of $J$. Sum the charges of all 720 orders from a $64\times6$ table. To choose the best in advance, use $D(J)=\min_{j\notin J}(c(J,j)+D(J\cup\{j\}))$, zero at the full set. Repeating the recurrence with mass concentrated on the observed answers is allowed only for retrospective analysis.
+
+An adaptive direct policy can choose a different next screen after each response. For surviving world set $S$, write $p(S)$ for its unnormalized forecast mass. The optimal expected remaining bill, also unnormalized, obeys
+$$
+ V(S)=\min_{j\text{ informative}} p(S)c(S,j)+V(S_j^+)+V(S_j^-).
+$$
+A terminal state has zero bill. Every informative partition makes two smaller nonempty sets. Induction proves optimality among those six tests. To handle forecast failure, optimize a second integer bill with uniform mass on every feasible world, lexicographically after the forecast bill. This never prunes a possible response. The predicted adaptive bill is no greater than the predicted bill of any fixed order. The realized ranking can differ. The relevant comparison with a verifier allowed to choose arbitrary excerpts includes this adaptive screen policy too.
+
+## 937. All possible screen grades after an arbitrary check
+
+In [ZINNIA](ZINNIA.md) it is tempting to split the remaining 64 grade vectors in two on observing an arbitrary piece. This fails when both responses are consistent with one grade vector. Two screens containing $[0,2)$ can both be true whether the witness is $[0,1)$ or $[1,2)$. A check of the first word distinguishes the two worlds.
+
+Let $F_j$ denote the six screen frontiers and $N$ the downward closed set ruled out so far. Define the following sets of six-bit vectors, implemented as 64-bit masks.
+$$
+ A_N(r)=\{z:r\notin N,\ z_j=1\ \text{whenever }r\text{ is contained in a member of }F_j\},
+ \qquad P_N(Q)=\bigcup_{r\in M(Q)} A_N(r).
+$$
+A vector $z$ is feasible exactly when it belongs to $P_N(Q)$ for every previous positive clause $Q$ and to $P_N(F_j)$ for every $j$ with $z_j=1$. Necessity follows because a real witness in the clause survives every earlier negative and every zero screen. Any clause interval containing that witness must also survive them. Sufficiency follows by taking one such interval itself for each positive obligation. No witness in this construction makes a zero bit true. The same proof permits an empty world.
+
+For a new query $Q$, the yes branch intersects the feasible mask with $P_N(Q)$. For the no branch recompute it after adding the down-set of $Q$ to $N$. The union of the branches equals the parent and they may overlap. Only the single-location forecast weights actually divide into two disjoint populations. After further observations of complete screens the state can again be represented by a subset $S$ of the resulting mask. A screen piece $r$ can now be skipped if $A_N(r)\cap S$ is empty. Otherwise a feasible world with $r$ as a witness exists. Take a world realizing a vector in that intersection and add $r$. This proves the claimed residual prices for the screen continuation.
+
+## 938. Two useful questions and a monotonicity guarantee
+
+For the intersection of several screens, distribute intersection over the union of their individual down-sets. The nonempty intersections of their physical pieces give exactly that common down-set. A yes proves every one of the screens true. For two unresolved screen frontiers, collect the pieces of either that are not contained in any one member of the other. A no leaves only equal maximal members. Indeed any unequal contained member has a strictly larger container in the other frontier. That container has no further container back in the first frontier by maximality, so it was just ruled out along with everything it contains. The two remaining events are identical. A union of such questions within the cap can settle several equalities with one no. When one side is known we can simply ask about the other.
+
+Write $B(h)$ for the optimal unnormalized charge of the six-screen policy after history $h$, $m(h)$ for its remaining forecast mass, and $c(q)$ for the price of an allowed question. The first question of that optimal policy satisfies
+$$
+ B(h)=m(h)c(q)+B(h,q,+)+B(h,q,-).
+$$
+Minimizing the right side over the larger menu can only decrease this forecast charge. The menu may be rebuilt after each observation. All generated intervals use a finite set of original endpoints and every chosen question is still logically undetermined. Either answer permanently determines it. Induction on the number of such remaining questions shows that allowing further deviations cannot raise the expected charge of the best first deviation followed by screens alone. Zero-mass branches still complete the logical task by §936. This guarantee concerns the supplied forecast. It does not assert that a particular book has lower cost, that the menu is globally optimal or that constructing and evaluating it speeds up a model.
+
+For an exact verifier under the stated 224-word instrument, the achieved control costs of 3,476 calls, 316,577 word positions and 584,988 combined units imply a sharper limit. Twice the respective retrospective minima of §935 are 4,682, 359,892 and 661,854. Each exceeds the corresponding control. Thus no change of question order or pieces can halve any of these three bills against those controls on the primary observations. This conclusion is **specific to verification of the signed differences**. It imposes no such bound on answering the original questions.
+
+## 939. Shared causal histories and ownership of an update
+
+Let a request be a finite nonempty token list. Form a forest keyed by the complete prefix up to each position. Keep a distinct last node for every individual request. This includes a request identical to another and one whose complete sequence is the beginning of a longer one. At any vertex $v$ allow attention only to the list $A(v)$ of its ancestors and itself in path order. Assign the ordinary position $|A(v)|-1$.
+
+**Claim.** For a deterministic causal network with tokenwise embeddings, normalization, feedforward layers and readout, and rotary positions and attention over visible keys, the forest gives the same state as independent evaluation in real arithmetic at every node of every path. The statement also holds across partitions if each partition rebuilds the required prefixes.
+
+At depth zero the same token has the same embedding. Suppose the claim holds entering a block. The query at $v$ and every visible key and value have their ordinary inputs and positions. The attention numerator and denominator sum exactly the same terms. Every subsequent transformation of this row therefore has the same input. Induction proves the claim. Perturbing any subset of nodes outside $A(v)$ preserves the state at $v$, since the allowed histories of its ancestors are also contained in $A(v)$. The proof assumes no unmasked mixing, batch statistics or dropout across paths. It does not justify arbitrary merging of similar histories or changing the tokenizer's segmentation.
+
+[Gathering](PETAL-LAYOUT.md) scatters the projected rows back into their different path coordinates before attention. Every copy has the same causal history, so choosing the first after attention is exact. To compute even fewer query rows, assign $v$ to the first path containing it under a fixed total order. If a later node on that path were assigned to an earlier path, that earlier path would also contain $v$. This is impossible. Thus each path owns a nonempty terminal segment, including its private last node. Reverse order gives the last-owner variant. [The implementation](PETAL-OWNER.md) computes attention for these segments, preserving every key position they may observe. It includes valid dummy queries to avoid an empty softmax on padding. The ownership map is a bijection between the live query rows and all vertices. Padding, key replication and attention rectangles remain charged.
+
+Floating point requires a separate check. For scores $s$ and observed changes $\delta$, let $m$ be the gap between the largest and second largest original scores. A change of winner implies
+$$
+m\le \max_i\delta_i-\min_i\delta_i .
+$$
+Compare the old winner with the new one and rearrange their two inequalities. A common shift of every score cannot change the winner. A small average discrepancy alone is insufficient to preserve an individual answer.
+
+## 940. What a finite relevance grid does and does not determine
+
+For one fixed question and one source passage, let $s(j)$ be the difference of the yes and no scores on the **independently tokenized** prompt showing its first $j$ words. Set $d_j=s(j)-s(j-1)$. On a grid containing both boundaries use the piecewise constant field $g(t)=[s(b)-s(a)]/(b-a)$ inside each consecutive cell $(a,b)$. The unique absolutely continuous solution of $u'=g$ almost everywhere, $u(0)=s(0)$, is linear interpolation. It recovers the measured endpoints. On each cell $g$ minimizes the sum of squared deviations from the hidden increments among all constants, since it is their arithmetic mean.
+
+Write $P$ for the sum of the positive increments and $N$ for the absolute sum of negative increments in a cell. Its true variation is $P+N$, while the observed change has magnitude $|P-N|$. Thus the exact variation hidden by this cell is $2\min(P,N)$. A refinement at $k$ recovers precisely
+$$
+ |s(k)-s(a)|+|s(b)-s(k)|-|s(b)-s(a)|\ \ge 0.
+$$
+Refining can never reduce the variation we observe. It need not improve the predicted peak location or a yes/no decision. Within one unresolved cell of length at least two, adding an arbitrarily high positive or negative impulse at any interior point leaves every sampled value unchanged. Without restrictions on the reader one cannot infer hidden variation from the two boundaries alone.
+
+If an independently justified bound $|d_j|\le L$ holds, a useful stronger certificate follows. An interior value must be in both closed intervals of radii $L(j-a)$ and $L(b-j)$ around the respective endpoint scores. Both extreme feasible values at $j$ are attainable by linear interpolation on either side. Consequently, when the endpoints are positive and their sum is greater than $L(b-a)$, every possible value in the cell is positive. Negating the scores gives the corresponding negative test. This is a sufficient certificate. A maximum observed on a fitting set provides no universal bound. The [resolution experiment](TULIP-RESOLUTION.md) makes no such assumption.
+
+## 941. Teaching a reader which edits should change its answer
+
+[The question experiment](BLUEBELL.md) asks the reader whether each of three replies is correct. Write $a_i,b_i$ for the log likelihoods of yes and no on proposal $i$. Under the product rule for checking a complete assignment, designating $i$ alone as correct has score
+$$
+a_i+\sum_{j\ne i} b_j=\sum_j b_j+(a_i-b_i).
+$$
+A common verification bias cancels. Adding the neutral score $u_i$ and giving the verification weight $t$ yields $p_i(t)\propto\exp(u_i+t(a_i-b_i))$. Differentiating gives $p'_i=p_i(v_i-p^\top v)$ with $v=a-b$. The sum stays one, all probabilities are positive, and the smooth vector field on the compact simplex gives uniqueness. Direct addition is an exact decision rule at any $t$. The product score does not establish that the model's three judgments are statistically independent. In particular a contradictory set of judgments still has a winner.
+
+The supervised [CLOVER](CLOVER.md) experiment changes the training geometry. Each training group consists of the usable versions of a question at one width. Let $Z$ have one column per such group, with entries $1/\sqrt{k}$ on its $k$ rows and zero elsewhere. The orthogonal projector $P=ZZ^\top$ replaces each row by the group mean. Hence $H=I-P$ is also a projector. The error heat equation $\dot E=-HE$ has solution $PE(0)+e^{-t}HE(0)$. For one group $G$,
+$$
+\sum_{i\in G}\|E_i-\bar E_G\|^2
+=\sum_{i\in G}\|E_i\|^2-k\|\bar E_G\|^2
+=\frac1k\sum_{i<j,\ i,j\in G}\|E_i-E_j\|^2.
+$$
+This follows by expanding the squares. For two versions with different labels, matching their supervised difference can require a change. For identical labels it suppresses a spurious difference. A singleton has zero contrast.
+
+Let $E=XB-Y$, with feature and target columns centered over the $N$ usable rows. The intercept of the original problem restores those means because $H\mathbf 1=0$. Minimize $(\|E\|_F^2+\gamma\|HE\|_F^2)/N+\lambda\|B\|_F^2$. With $U=Z^\top X$ and $V=Z^\top Y$, its unique minimizer satisfies
+$$
+ [(1+\gamma)X^\top X-\gamma U^\top U+N\lambda I]B
+  =(1+\gamma)X^\top Y-\gamma U^\top V .
+$$
+The quadratic on every nonzero direction is strictly positive when $\lambda>0,\gamma\ge0$. This proof also gives a way to compute the supervised effect without materializing any training edge or any square matrix of all examples. The [training code](src/clover_fit.py) deploys only a linear map, which has no means computed from other test items. The analogy with diffusion concerns the training penalty. There is no claim of a runtime gain from numerically solving a heat equation, or that a decrease in a quadratic training loss implies a change in group accuracy.
+
+## 942. Minimum paid work after a fixed first answer
+
+In [RUE](RUE.md) each request $i$ has an already paid reply and several possible additional observations. Let $c_{ij}>0$ be the charged calls or input positions for an additional answer, $g_{ij}$ its vector of improvements over the cheap reply, and $d$ the total improvements required to meet the four floors. A free additional action with $g=c=0$ means keeping the first reply. Allow any fractional choice among a request's alternatives. Even a reader that knew which action to select in advance must pay at least
+$$
+L(\lambda)=\lambda^\top d-\sum_i\max\{0,\max_j(\lambda^\top g_{ij}-c_{ij})\}
+\quad\text{for every }\lambda\ge0.
+$$
+Indeed, the sum of the actual weighted improvements is at least $\lambda^\top d$. Each expected excess of weighted improvement over cost is no greater than the largest available excess. Subtract and sum. This is a retrospective necessary condition, and allowing perfect choice for one payment can only relax an ordinary search that returns one of these replies. A new measurement producing a different cheap reply is a different problem.
+
+For one objective the upper boundary of the convex hull of each request's cost and benefit gives the best fractional payoff at any price. Discard actions dominated by a cheaper one. Keep edges with strictly decreasing improvement per unit price, merging collinear edges. The aggregate frontier consumes the available edges in decreasing order of slope. Every earlier edge of the same request already precedes a later one in this order. A contrary allocation could transfer a small amount of charge from the lower to the higher slope, increasing utility. One final fractional edge reaches the target at the least cost. This also proves optimality when all improvements are discrete but the relaxation permits expectations. Round up the resulting rational bound only when bounding a realized integer bill.
+
+The [implementation](src/rue.py) rounds each attainable F1 up and each reference F1 down on a grid of one million with an extra unit of slack and clipping at zero and one. For each proposal the same rounded upper value is used on both sides, so subtracting that proposal from both the target and all actions is exact. The source indicators have integer scores. An optimization with floating point suggests supporting prices. The reported joint certificate rounds these prices to nonnegative multiples of $10^{-4}$, then evaluates the displayed lower bound with integer products and rational division. An inaccurate optimizer can weaken but cannot invalidate that certificate. The single-score bounds use rational slopes. The largest of the five valid bounds is valid.
+
+If the remaining time is $B$ seconds and a call costs $p$ seconds, at most $B/p$ calls fit in a linear price model. Each can improve at most one answer by at most one F1 unit. Thus a mean F1 floor $f$ for $n$ requests requires a proposal mean of at least $f-B/(pn)$ whenever $B\ge0$. This test even allows perfect replies on demand. **The measured mean price can change** with shape, scheduling and implementation. Only the counts are unconditional for a specified menu.
+
+## 943. A profiled response to a proposed quotation
+
+In [TULIP](TULIP-SIGNAL.md) a candidate quotation $[a,b)$ supplies a constant forcing of total mass one. Its state is zero before $a$. The unique solution for decay rate $\rho\ge0$ at a measured boundary $t$ is
+$$
+ u(t)=\frac{1}{b-a}\int_a^{\min(t,b)} e^{-\rho(t-s)}\,ds\quad(t\ge a).
+$$
+Write $h=\min\{b-a,\max(0,t-a)\}$ and $r=(t-b)_+$. For positive decay the solution is $-e^{-\rho r}\operatorname{expm1}(-\rho h)/[\rho(b-a)]$. As the rate vanishes it tends to $h/(b-a)$. This calculation depends on whether the text has **already** appeared. A lasting response, a decaying response and an impulse after a first or last word are different hypotheses about the model. The same causal forcing can appear as a constant if the whole change happened outside the measured region.
+
+Let $Q$ be the orthogonal projector removing a constant, optionally also a linear trend in the actual observed word addresses. Let $x=Qu,\ z=Qs$ for the sampled signal $s$. For $\|x\|>0$, minimizing $\|z-\beta x\|^2$ gives $\hat\beta=x^\top z/\|x\|^2$, with reduction $(x^\top z)^2/\|x\|^2$. The signed coordinate $x^\top z/\|x\|$ distinguishes equal reductions from opposite responses. Removing an intercept by centering, then removing the centered position vector, gives $Q$ without assembling a matrix. For $\|x\|=0$ the shape is unidentifiable, so report zero reduction and mark it invisible. The code treats norms up to $10^{-10}$ as zero. A zero residual signal also receives zero normalized agreement.
+
+If two proposed quotations have the same residual shape up to nonzero scale, fitting an unrestricted coefficient gives exactly the same residual loss for both. In particular every permanent response starting and finishing entirely inside the same pair of consecutive measurements has the same sampled step. No precision in evaluating this equation separates such hypotheses. Earlier textual features, an additional measurement or a demonstrably valid prior are needed. The [numerical tests](tests/test_tulip_signal.py) compare the closed form with a recursion over individual words, and the profiled estimates with dense least squares.
+
+## 944. Confidence can move in exactly the wrong direction for a display
+
+The [paper experiment](evidence/ORCHID.md) takes a gradient of $F(z)=\log(\sum_i e^{z_i}/m)-\bar z$ for $m$ label logits. Expanding $D_{\rm KL}(U\|\mathrm{softmax}(z))$ with $U_i=1/m$ gives this expression and $\nabla F=p-U$. A common logit shift leaves it unchanged. Let two different sentence labels have opposite usefulness for a particular request. For $z=(x,-x)$ and $z'=(-x,x)$ as functions of a gate $x$, both confidence functions equal $\log\cosh x$ at **every** gate value. Every derivative and finite response of this confidence function is identical, yet the probability assigned to the first sentence changes in opposite directions and the winners differ for $x\ne0$. Finer evaluation of this scalar cannot resolve that ambiguity. Individual label logits or attention can disambiguate these cases. ORCHID includes them as controls, so this counterexample concerns the extra confidence signal in isolation.
+
+If $u_i$ scores whether sentence $i$ provides evidence for a request, and $u$ is fixed during an intervention, the expected score $A_u=\sum_i p_i u_i$ instead satisfies
+$$
+ \frac{\partial A_u}{\partial z_j}=p_j(u_j-A_u).
+$$
+This follows by summing $u_i p_i(\mathbf 1_{i=j}-p_j)$. For any two probability vectors $p,q$, if a reference-free approximation $\widehat u$ obeys $\|\widehat u-u\|_\infty\le\epsilon$, the error of the estimated change is at most $\epsilon\|p-q\|_1$ by the triangle inequality. Differences larger than the bound in absolute value have the right sign. Adding a constant to all utilities changes no gate derivative or change estimate. Thus a useful target for a second measurement is *which* label gains probability, together with a separately validated utility. The bound assumes that calibration error is controlled and that utility stays fixed. It supplies neither condition in a real reader.
+
+## 945. What nesting costs on a finite set of actual answers
+
+In [PEONY](evidence/PEONY.md), nodes at each of three levels are distinct sets of literal word positions. An edge $i\to j$ connects consecutive levels when the earlier set lies inside the later one. Scores $f_j\in[0,1]$ measure one fixed reader's generated answer. An edge does not carry an earlier answer forward. Response history would need extra state. The earlier and later words can be split into different physical excerpts. The registered literal test checks that any successful source phrase remains complete on a legal expansion.
+
+For admissible nodes, initialize $V_1(j)=f_j$ and put $V_h(j)=f_j+\max_{i\to j} V_{h-1}(i)$, with an empty maximum or an inadmissible node worth $-\infty$. Every legal path has one last edge and appending an admissible edge is feasible. Induction therefore gives the exact maximum. Filtering nodes by their individual hit maximum at each width enforces attainment of every such maximum. An unattainable level has maximum zero. This condition correctly retains every node at that level. For a lexicographic maximum of hits then F1, replace $f_j$ by $4b_j+f_j$ for hit $b_j\in\{0,1\}$. A single additional hit dominates the largest possible change of three units of F1.
+
+Delete edges with $f_i>f_j$ to require nondecreasing answer quality. Equivalently, set $R_1=0$ at eligible nodes, $+\infty$ elsewhere and take
+$$
+ R_h(j)=\min_{i\to j}\max\{R_{h-1}(i),f_i-f_j\}.
+$$
+The final minimum is the smallest unavoidable worst drop. The transition is increasing in the previous cost, so a worse prefix cannot improve any extension. A zero value is equivalent to feasibility of the nondecreasing test, up to the stated numerical tolerance.
+
+For a proposed primary path, remove nodes that fail either of its two level-wise scores. A remaining node belongs to a full path if and only if a forward and a backward reachability sweep both mark it. The two paths join at that node. A weakly dominating path that strictly improves at least one coordinate exists if and only if some doubly marked node has strict improvement. Restricting every level to a strict answer improvement instead answers a different question. All these computations take linear time in the size of the explicit graph. The [independent enumeration](experiments/peony_exhaust.py) builds edges again from word sets and checks all realized paths. Every bound here is conditional on the frozen menu and specific replies.
+
+## 946. Which information can be obtained from agreement among generated replies?
+
+Fix the question, all the displayed positions and the replies actually generated from them. The [POPPY intervention](POPPY-FIELD.md) changes their weights. A distinct experiment would change the inputs of the generator itself. The following identities let us separate an improvement due to new observations from one due to using a different function of those observations.
+
+**Token overlap is a positive semidefinite kernel.** For a multiset $i$ with $n_i$ occurrences let $u_i(w,k)$ equal one when token $w$ occurs at least $k$ times, and zero otherwise. Then $u_i^\top u_j$ is the multiset intersection size. With the convention that a blank has zero score against everything, including itself, the F1 kernel has the representation
+$$
+ A_{ij}=\int_0^\infty 2 e^{-n_i t}e^{-n_j t}\,u_i^\top u_j\,dt .
+$$
+For two blanks the integrand is identically zero. Otherwise the integral gives twice the intersection divided by the combined length. Its quadratic form for any finite vector of coefficients $a$ integrates $2\|\sum_i a_i e^{-n_i t} u_i\|^2$. The same result holds for the set of occupied word addresses and for sets of normalized word types. Equal addresses should be counted once regardless of how the quotations are split. Exact agreement among nonempty answers has the simpler one-hot feature map indexed by the entire answer.
+
+Thus if a reference really had conditional distribution $p$ on the given responses, maximizing $(Ap)_i$ over the permitted replies would minimize expected $1-\mathrm{F1}$. On nonempty replies it also chooses a nearest feature vector to the mean, since the norms are one. A blank has norm zero so this distance interpretation needs the restriction. Observed choice frequencies need not describe the distribution of true answers. Repeating a passage in many similar displays can strengthen a wrong vote. No unsupervised accuracy guarantee follows from positive semidefiniteness.
+
+**The source intervention.** For a fixed display let $s_j$ be its similarity to display $j$, let $y_j$ be answer agreement and let $m_j>0$. Normalizing $m_j e^{-t s_j}$ gives the unique trajectory $\dot p_j=p_j(E_p s-s_j)$ from the normalized masses. Differentiation gives
+$$
+ g(t)=E_p y,\qquad
+ g'(t)=-E_p[(s-E_p s)(y-g)],\qquad
+ g''(t)=E_p[(s-E_p s)^2(y-g)].
+$$
+The terms introduced by differentiating each centering factor have mean zero. With both observables in $[0,1]$ the absolute slope is at most $1/4$ by Cauchy–Schwarz and the variance bound. The bound is attained when $s=y$ is a fair binary split at the time in question. Two overlap bins suffice to reproduce the whole trajectory when $s$ takes just two values and those values and the conditional means are known. With more values the initial slope need not determine later agreement. For example, take equal initial masses, $s=(0,1/2,1)$, $y=(1,0,1)$. The slope vanishes at zero and the agreement increases to one as $t\to\infty$.
+
+**Compatibility across resolutions.** Let $P$ be the row-stochastic transition on address-inclusion neighbors, with an isolated node keeping its own mass. For a table of measured values $b$ and nonnegative coupling $t$ consider
+$$
+ \frac{dx}{du}=b-x+t(P-I)x.
+$$
+The stationary point and the error envelope for this flow are
+$$
+ x_*=\frac{1}{1+t}\sum_{h=0}^\infty\left(\frac{t}{1+t}\right)^h P^hb,
+ \qquad
+ \|x(u)-x_*\|_\infty\le e^{-u}\|x(0)-x_*\|_\infty .
+$$
+Indeed $P$ has induced infinity norm one. The series converges, solves $[(1+t)I-tP]x_*=b$ and is a convex average of walks of geometric length with mean $t$. The error is multiplied by $e^{-(1+t)u}\exp(tuP)$, which proves the bound for $u\ge0$. Every coordinate stays within its column range at equilibrium, isolated nodes retain their own values and simultaneous relabeling of indices commutes with the solution. A direct linear solve gives the same answer. A stronger fitted estimate after adding these features would show the utility of that information for a particular estimator. It could not prove an advantage over evaluating the exact same formula directly.
+
+**Choosing a relative target.** For $m$ displays of a question at one width, write $e_i=f_i-y_i$ for prediction error and use bars for uniform means. Then
+$$
+ \frac{1}{m}\sum_i [f_i-(y_i-\bar y)]^2
+ = \bar f^2+\frac{1}{2m^2}\sum_{ij}(e_i-e_j)^2 .
+$$
+This follows by subtracting $\bar f$ and expanding the sum of squared differences. The centered target therefore rewards accurate pair differences with a penalty on the mean prediction. At decision time adding a common offset at a width has no effect on a complete three-level path. Centered and uncentered training can still change the fitted differences. The [implementations](src/poppy_field.py) and [tests](tests/test_poppy_field.py) check these interventions against interval enumeration, finite differences and a convergent iteration.
+
+## 947. When can an unread response still change a nested vote?
+
+The [voting rule](VERBENA.md) uses three layers of displays. At a single layer each node $j$ has a positive integer vote $w_j$. Let $B_j$ be the set of occupied token slots in its first 16 normalized answer words. Repeated occurrences occupy separate slots as in §946. The Dice score $K$ is zero if either argument is empty. The unnormalized score of returning node $i$ is $F_i=\sum_j w_j K(B_i,B_j)$. Each layer divides by its own total vote. Sum the three normalized scores and optimize over actual address-preserving paths, resolving ties by the last, middle and first node numbers in that order. The **output** of this rule is the three actual addresses and their entire original replies, regardless of the truncation in the scoring rule.
+
+Suppose we have bought the responses of nodes in $O$. Let $G(X)=\sum_{j\in O}w_j K(X,B_j)$ and $U=\sum_{j\notin O} w_j$. In the proof any unknown node can be an arbitrary set of at most $L$ atoms on an unlimited alphabet, with $L=16$ in the book study. We grant independence even between unread nodes that have the same prompt. A real repeated occurrence must use all earlier slots of the same word. Ignoring this and possible prompt identities can enlarge the adversary's set of completions. A proof against this set is safe for real responses. Necessity in this proof refers to the enlarged class. A proof that knows how the model will answer may stop sooner.
+
+### One unknown vote against two known answers
+
+Fix an observed incumbent $Q$ and any challenger $X$. Set $a=|X|,b=|Q|,c=|X\cap Q|$. For $1\le l\le L$ define $d_l=\min(l,a-c)$ and $e_l=\min(l-d_l,c)$. The largest difference from a single unknown vote is
+$$
+ D(a,b,c)=\max_{1\le l\le L}\left\{
+ \frac{2d_l}{a+l}+\max\left(0,\frac2{a+l}-\frac2{b+l}\right)e_l
+ \right\}.
+$$
+Indeed, for a set of size $l$ use the atoms unique to $X$ first. The shared atoms have the next highest gain if the coefficient is positive. Other slots can be filled with previously unused atoms of zero gain. No $Q$-only slot can improve the score. The maximum is nonnegative, so a blank cannot do better. This argument covers empty $X$ or $Q$ as well. If challenger $k$ has been read, the exact worst advantage over $Q$ is $G(B_k)-G(Q)+U D(a,b,c)$. Each missing voter can use the same maximizing reply.
+
+### A missing response is also a possible winner
+
+For a fixed $a>0$, assign atom $s$ gain $\sum_{j\in O:\,s\in B_j} 2w_j/(a+|B_j|)$. Let $H_a(c)$ denote the sum of the $c$ greatest gains on $Q$ plus the $a-c$ greatest gains outside $Q$, padding with zeros. This is the maximum of $G(X)$ at size $a$ and intersection size $c$. The objective is linear in atom indicators for fixed $a$ and the two sorted lists have disjoint domains. This is related to [fixed-size F-measure maximization](https://proceedings.neurips.cc/paper/2011/hash/71ad16ad2c4d81f348082ff6c4b20768-Abstract.html).
+
+If challenger $k$ with weight $w$ has **not** been read, its worst possible advantage is
+$$
+ \max_{\substack{1\le a\le L\\0\le c\le\min(a,b)}}
+ \left[H_a(c)-G(Q)+w\left(1-\frac{2c}{a+b}\right)
+                 +(U-w)D(a,b,c)\right].
+$$
+The challenger's own vote is tied to its proposed answer. The other missing votes can optimize their difference independently. Selecting the top atoms just described and then the maximizing remaining voters attains the bound. A blank challenger can gain at most $-G(Q)$, since it receives no credit on any vote. A fresh nonempty answer and all missing votes equal to it achieve $U-G(Q)$. This also explains why a pure bound on the numerical scores of already observed candidates is insufficient.
+
+### How to stop without assuming which challenger wins
+
+Fill unread nodes temporarily with blanks and take the optimal path $p$ with the registered tie rule. If any of its three outputs is unpaid then this completion alone prevents delivering a certified paid path. Otherwise form the above upper advantage for each node against the corresponding member of $p$ and maximize their normalized sum with the **same** path rule. Returning $p$ in this second optimization is necessary and sufficient for certification. Its margin is zero. A higher margin or a zero margin on an earlier tied path has a witness, since the one-layer constructions combine for the maximizing alternative across all three independent layers. If the second optimizer returns $p$, no path can win in any completion, by the upper bounds and the tie order. The same test with loose upper bounds is sufficient but can miss valid stops.
+
+If an actual purchase yields several identical-time observations, all are added before rechecking the criterion. Each update adds the new vote to each previously read score and computes the newly read score against the others, with an explicit self term. This is exactly the score for the temporary blank completion. It requires no inference about the length of an unobserved answer. Neither the order of payment nor the stopping test needs a key.
+
+Take $M=\operatorname{lcm}(1,\ldots,32)=144403552893600$. Every layer contribution multiplied by $M$ is an integer. The total mass of a layer is at most 220. Its positive scores are at most $220M$, as are the absolute differences. Stored coefficient sums, even before collecting the atom prefix sums, satisfy the signed 64-bit bound. For comparing levels of unequal mass, multiply each scaled layer score by the two other total masses and use signed **128-bit** arithmetic for these products and their sum. The [native code](native/verbena.cpp) is checked against [independent enumeration](experiments/verbena_exhaust.py) and a [Python integer reference](src/verbena.py). The safety statement concerns the choice under this voting rule. It gives no accuracy guarantee against unseen references.
+
+## 948. A price floor for the same winning vote
+
+The [retrospective question](VERBENA-LIMIT.md) gives the analyst every reply. A verifier still has to observe enough of those replies to settle the particular rule of §947. This distinguishes the price of an ideal observation order from the price of an entirely different answer rule. The uncertainty set shrinks on acquisition, so successful certification is monotone. Start with the sent prompts and include every prompt whose omission, with all others revealed, prevents certification. Every successful certificate contains this set $P$.
+
+**Grant two layers.** Let $p$ be the true winning path. Fix layer $h$. For each eligible alternative $k$ at that layer, give away all actual responses at the other layers. In common integer units with positive layer multipliers $m_s$, form
+$$
+ T_k=\min_{r:\,r_h=k}\left\lfloor
+ \frac{\sum_{s\ne h}m_s(F_{p_s}-F_{r_s})-\mathbf1[r\text{ precedes }p]}{m_h}
+ \right\rfloor .
+$$
+Here each $F$ uses ticks of size $1/M$ in the unnormalized score. The greatest possible advantage of $k$ over $p_h$ must be at most $T_k$. An empty set of paths puts no constraint on that node. The tie correction subtracts one unit **before** integer division. This preserves a strict inequality exactly even for negative thresholds. Granting information makes the constraints necessary, never sufficient for a three-layer certificate.
+
+**Grant the challenger.** Write $X$ for a candidate response and $Q$ for the response at $p_h$. Let $d_j=K(X,B_j)-K(Q,B_j)$ and $D$ be the largest possible such difference, both in ticks. With layer vote mass $W$ and a set of fixed votes $S$, the greatest advantage is
+$$
+ WD-\sum_{j\in S}w_j(D-d_j).
+$$
+All reductions $w_j(D-d_j)$ are nonnegative. Setting $X$ to the actual answer of $k$ and granting vote $k$ for free gives one covering constraint regardless of whether $k$ is bought. Subtract the reductions for $P$ and this grant just once. Sum remaining reductions for each distinct prompt. The smallest number that could meet the remaining deficit follows from taking the largest reductions first. With different prices, allowing fractional purchases in decreasing reduction per price and rounding the final bill up gives a lower bound. Exchange a purchase at smaller ratio for an available greater ratio to prove optimality of the fractional solution. The [code](src/verbena_limit.py) orders integral gains divided by prices at most $A$ by flooring their product with $A^2$ after division in exact integer arithmetic. Distinct ratios differ by at least $1/A^2$.
+
+**Or challenge while unpaid.** Fix any nonempty $X$. If $k$ is unpaid, its own vote must be $X$. In the preceding expression set its reduction to $w_k[D-(M-K(Q,X))]$, using ticks. All other missing nodes may reach $D$. This gives a common list of purchasable reductions and a separate required total for each unpaid $k$. Take the largest requirement for each shared prompt. Sort those requirements from largest to smallest. If the first unpaid one is at position $i$, every earlier prompt has to be purchased. Charge these and subtract their reductions, then use the corresponding greedy or fractional lower bound for the deficit at $i$, even allowing the purchase of $i$ in this relaxation. Take the minimum over such prefixes including purchase of every demanding prompt. This is safe because every feasible set belongs to some prefix case. It is exact for a single list with unit prices. Any set buying $i$ in the relaxation still satisfies the constraints of all later prompts. Taking the maximum over a fresh atom absent from all answers and each nonempty observed response gives several necessary lower bounds, without assuming the challenger will actually return any of them.
+
+**Count shared observations once.** After subtracting $P$, for any subset of layers add their individual extra lower bounds and subtract the maximum possible duplicate bill. A prompt appearing in $r$ of those layers can contribute at most $r-1$ extra copies. Take the maximum over all seven nonempty subsets and add the common bill for $P$. The call and input-token bounds can use different relaxations. The [small-graph test](tests/test_verbena_limit.py) checks every observed certificate subset in its fixtures. All claims remain conditional on the independent completions in §947. They apply neither to approximate voting nor to the cost of a new source representation.
+
+## 949. Separate a competitor, then require the same purchases to cover all competitors
+
+In the [combined check](VERBENA-COVER.md), within one layer let $z_i\in\{0,1\}$ indicate paying for a **physical prompt** beyond the compulsory set $P$. For every credible challenger generate one of the conditions from §948. After the compulsory reductions and the challenger's own contribution have been subtracted, let $r$ be the remaining deficit and $g_i$ the remaining reductions, grouped by prompt. If $r>0$ the constraint is
+$$
+ \sum_i \min(r,g_i)\,z_i \ \ge\ r .
+$$
+For a challenger granted its observed response, its own vote has been accounted for, so its contribution to the remaining reductions is zero. Other votes using the same prompt remain in the row. For a hypothetical answer at an unpaid challenger, buying that prompt removes the obligation. Give its column coefficient $r$. This disjunction is exact. Truncating other coefficients at $r$ preserves feasibility for binary purchases. It tightens a fractional relaxation. Every inequality so obtained is valid throughout the search.
+
+Start with the actual contender, a fresh atom, and feasible one-atom additions to and removals from the incumbent. The empty challenger needs no further row. At a search state, the already chosen and forbidden variables are fixed. Use decreasing reduction per price to cover each remaining deficit fractionally. Sort by cross-products and round the final bill up with integer arithmetic. The largest of these bounds is still necessary when one set of prompts must cover every row. If the bound is positive, branch on a contributing free variable, either paying or excluding it. The smaller of the two lower bounds is a lower bound for their union. It can be raised to the lower bound already proved before branching.
+
+When the chosen set meets every current row, run the exact per-layer check in §947 against $T_k$. If a known node violates its threshold, its original granted-response row would already fail. If an unknown node violates, construct its maximizing response by the two sorted atom lists, including fresh atoms as required. Check that the constructed numerical excess agrees exactly with the previously computed one. Its new row strictly separates this choice of paid prompts, because its worst remaining voters attain $D$. Add the corresponding rows for the same response at other unpaid challengers as well. If the choice passes the check, it gives a feasible upper bound for **this layer with the other two granted**. It need not suffice to certify the actual joint decision.
+
+Start with the feasible bill of purchasing every remaining prompt. Pruning against a feasible incumbent is valid for optimizing the minimum. At a capped subtree return only the cost already irrevocably paid there, even if it is below the cost of any possible valid completion. No timed-out search certifies infeasibility by itself. Each price search here is limited to 1,024 visited states per layer. Independently of the duplicate correction of §948, assign each extra prompt appearing at $r$ different layers a share of $1/r$ of its price in each. Summing the resulting individual minima is safe since a common feasible purchase pays at most one total price under this allocation. Use six integral units per original unit, then round the final sum up. Take the stronger of these two corrections and the previous bound. Check with [exhaustive small cases](tests/test_verbena_cover.py), the [earlier observation verification](tests/test_verbena_limit.py) and all actual acquisition prices. The [branch search](native/verbena_cover.cpp) uses the same [uncertainty test](native/verbena.cpp) as the voter.
+
+## 950. Which improvement remains if all three answer lengths are held fixed?
+
+[Design](THYME.md) · [Implementation](src/thyme.py) · [Observed results](evidence/THYME.md)
+
+For a fixed question let $L_{ij}$ and $R_{jk}$ indicate the two address inclusions in a three-width path. Write $a_i,b_j,c_k$ for the indicators that the corresponding normalized reply length equals the selected length at that width. The selected path is feasible by construction. The number of matching paths is
+$$
+ M=\sum_j b_j (L^\top a)_j (R c)_j \ge 1 .
+$$
+For each eligible middle node, either compatible first endpoint can be paired with every compatible last endpoint. Thus the numbers of matching paths passing through each node of the three layers are
+$$
+ a\odot L(b\odot R c),\qquad
+ b\odot (L^\top a)\odot (R c),\qquad
+ c\odot R^\top(b\odot L^\top a).
+$$
+Each vector sums to $M$. Dividing them by $M$ and taking their respective inner products with the realized grades gives the exact expected scores at each width under uniform sampling of the matching legal paths. Applying the same formula to the indicator for a reply unequal to the selected reply gives the probability of seeing a different normalized text. For a score in $[0,1]$ determined only by the reply and the reference, the absolute contrast in expected score cannot exceed this probability. This bound does not apply to address-dependent support grades. Sampling each endpoint independently with probabilities proportional to $a,b,c$ removes the nesting constraint.
+
+These identities condition on length triples **chosen by the model**, which are generally informative about its choices. They leave every question in the denominator even when the matched set is a singleton. They do not measure the effect of intervening on the generation length or show how much of a gain is caused by length. A separate direct rule with no access to the selected triples tests how far length alone can go.
+
+## 951. What an observation can teach us about another excerpt
+
+[Model](CRESS-KG.md) · [Code](src/cress_kg.py) · [Checks](evidence/CRESS-CHECK.md)
+
+Let $x_i$ be a vector of indicators for a finite set and $s_i=\|x_i\|^2$. Multiplicities can use the occurrence slots in §947. Address cells with lengths can use the square root of the cell length as a coefficient. The following integral proves that the Dice kernel is positive semidefinite.
+$$
+ D_{ij}=\frac{2\langle x_i,x_j\rangle}{s_i+s_j}
+ =2\int_0^\infty \langle e^{-s_i u} x_i,e^{-s_j u} x_j\rangle\,du .
+$$
+Assign zero to the entry for two empty sets. The integral is then zero there too, and for every finite linear combination it integrates a squared norm. Similarly, normalize the indicators of complete coverage after multiplying each by the square root of its atom's mean probability under the 14 candidate forecasts. Their Gram matrix is positive semidefinite. Entrywise fourth powers are Gram matrices of fourth tensor powers. A convex combination and the transform $K\mapsto A K A^\top$ for averaging nodes with identical physical inputs both preserve positive semidefiniteness. Normalizing the nonempty diagonal to one rescales rows and columns together. Zero-norm points can have separate orthogonal unit vectors. Mixing in 15% identity then gives minimum eigenvalue at least 0.15 in exact arithmetic. Stored binary32 similarities have rounding error. Check the actual spectrum.
+
+Now write $m_0,C_0$ for the current mean and covariance of a Gaussian random vector of **predicted score changes**, and $v=C_{0,jj}>0$, $c=C_{0,:j}$. With fixed observed value $y$, integrating an increment of observation precision $t$ gives
+$$
+ m(t)=m_0+\frac{t}{1+tv}c(y-m_{0,j}),\qquad C(t)=C_0-\frac{t}{1+tv}cc^\top.
+$$
+Indeed $C_{:j}(t)=c/(1+tv)$ and $y-m_j(t)=(y-m_{0,j})/(1+tv)$. Differentiation gives the two coupled equations in [the plan](CRESS-KG.md). The limit fixes the observed coordinate and sets its conditional variance to zero. Equivalently, the regression residual is jointly Gaussian with the observed coordinate. It has zero covariance with that coordinate, which implies independence. The limit is thus the conditional law. The same argument for a purchased set $S$ gives the simultaneous update with $C_{0,:S}(C_{0,SS})^{-1}$ in place of $c/v$. Successive limits in any order have this joint result by conditioning on the same observations. Every unobserved pivot remains positive because a principal Schur complement of a positive definite covariance is positive definite. The equivalent direct solve has the same statistical information.
+
+At a physical prompt with copies, observe the mean of their changes, and use each known copy's own score in the actual decision. Before observing, the scalar model imagines the common change. If on a particular observation the copy deviations from the common change have absolute value at most $e$, then the change in the best **mean** score from using the true copy-specific values is at most $e$. Each three-node path changes by at most $e$ on average, and taking a maximum preserves this bound. This statement concerns the copy correction while holding the mean update fixed. It is not a bound on the difference between fitted scores and human judgments.
+
+## 952. Exact one-step value from the corners of the best path
+
+[Decision rule](CRESS-ORDER.md) · [Implementation](native/cress.cpp) · [Independent integral](src/cress_kg.py)
+
+Immediately before buying $j$, let $Z$ be its standardized innovation. Under §951 the new mean for coordinate $i$ is $m_i+C_{ij}Z/\sqrt{C_{jj}}$. A legal path $p$ has an affine sum $a_p+b_p Z$ by adding the current utilities and these loadings over its three nodes. Write $H(z)=\max_p(a_p+b_p z)$, and let $x_r$ be the finite breakpoints of its upper envelope, with slope increments $d_r>0$. Then its [one-step knowledge gradient](https://pubsonline.informs.org/doi/10.1287/ijoc.1080.0314) in units of summed utility is
+$$
+ \mathbb{E} H(Z)-H(0)=\sum_r d_r\{\phi(x_r)-|x_r|\Phi(-|x_r|)\},
+$$
+where $\phi,\Phi$ are the standard normal density and distribution. The initial affine part cancels in expectation. Each change in slope contributes $d_r(z-x_r)_+$, whose normal expectation is $d_r[\phi(x_r)-x_r\Phi(-x_r)]$ by integration. Subtracting the hinge at zero gives the stated expression. Convexity ensures a nonnegative value. With full normal support it vanishes precisely when $H$ is affine everywhere. In particular a common shock to every option at one width has no direct decision value, however large the improvement in estimating that width's overall score. This is a reason to report errors after removing a common shift.
+
+**Finding all necessary lines.** At a fixed argument, the best path through a middle node chooses its best legal left and right neighbors independently. Maximize over middle nodes with both types of neighbors. This takes at most linear work in the node and link counts. At either infinity use extreme slopes, then the best intercept. Given two supported lines with distinct slopes, ask for a maximum at their intersection. If tied, no other line can appear strictly above them between their support points. On either side of the intersection, the difference between any candidate line and that side's line is affine and nonpositive at both ends. If some line is higher at the intersection, it is supported there and its slope lies strictly between those of the two outer lines, by the same endpoint inequalities. Recur on both halves. Collinear ties may be subdivided without changing the sum of the increments. If $h$ distinct supported slopes are retained, the recursion uses at most $2h+1$ calls including the extreme queries. Only in this count is path enumeration avoided. In the worst case the number of slopes is itself as large as the number of legal paths.
+
+The identity is exact in real arithmetic for the specified scalar model. The implementation uses binary64, omits the negligible normal tail terms beyond 39, and verifies errors separately against sorting every path and integrating each active line with both normal moments. Upper-envelope precision, density of sampled word boundaries and semantic zoom level are three different parameters.
+
+**A limit of one-step acquisition.** The expected gain from a further observation need not decline with more measurements. Consider an alternative of known mean zero with independent unit-variance uncertainty and another of mean two with the same uncertainty. Measuring the former would yield $\phi(2)-2\Phi(-2)$. After observing a value close to zero at the second, the value of the first observation approaches $\phi(0)$, which is strictly larger. This event has positive probability for any nonzero neighborhood of zero. These two alternatives can share the same other two nodes of a path. Thus an early low-gain decision need not imply low future value. There is no general diminishing-returns guarantee here.

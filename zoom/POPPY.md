@@ -1,0 +1,21 @@
+# Can we choose a better reply without an answer key?
+
+[Actual answers](FREESIA-GRADE.md) · [Feasible paths](PEONY.md) · [Goal](GOALS-UPDATE.md)
+
+The best nested path with the references would gain 8.388 answer F1 points over the selected reader. We can use that number only to diagnose headroom. There is also evidence of a conflict between optimizing for literal support and optimizing the generated answer. The next step is to predict the score of a concrete response to a concrete piece of text. Merely choosing the most confidently ranked passage does not perform that task.
+
+## What changes
+
+The previous reader scored a display before generating an answer. Here we pay the same small reader to answer from multiple possible **actual displays**, then choose among the literal displays based on the responses. Always return a reply acquired on the delivered words with the unmodified reader. No edited version of that reply is allowed. No correct source is supplied. The display comparisons pay for the same information. A recommendation that uses wider exposures in planning must be described as offline planning with those costs. It cannot represent a low-cost early exit.
+
+Keep exactly the 85 AZALEA and 135 MAGNOLIA source policies available on both partitions before any primary-specific guard diagnostics. Use all five placement solvers for each parent forecast, including the independent placements. Deduplicate identical physical displays for a single question. Build a three-level graph where an edge is allowed only if all earlier word positions appear in the later node. Do not equate repeated words at different addresses. Compare with direct choices ignoring the edge constraint. Include previously chosen policies, a question-only control, majority and minimum Bayes risk scoring within the same level. [Earlier answer reranking](https://aclanthology.org/P13-2075/), [multi-prompt decoding](https://aclanthology.org/2024.emnlp-main.1255/) and [CoCoA](https://proceedings.neurips.cc/paper_files/paper/2025/file/98d2006bf15f00e2ff293dfba4acb8b2-Paper-Conference.pdf) are relevant to this idea. Here the instruction stays fixed while the evidence changes.
+
+Use only the 16 earlier development books, 480 questions, as the new fitting and selection set. They do not appear among the 60 evaluation books. Recreate prompts for all 220 policies using the FREESIA device and reader settings. The extra controls are blank and the same prior displacement of the chosen integrated method. Seal the entire development schedule before using its answer or evidence outcomes. Retain the already committed FREESIA responses for these same 222 policies on the other 60 books. These panels have been inspected before. All gains are exploratory even with held-out book identities. We must not fit or select a numerical rule on the 1,800 final responses or references. Do not reuse the answer-key chooser or pass any of its outputs as input.
+
+## Hypotheses
+
+1. Estimate expected overlap from competing replies to nearby displays. Compare a vote over policies with equal weight on distinct displays, equal weight on distinct answers and explicit correction for correlated reuse of the same words.
+2. Within and across widths, measure how the reply responds to adding and removing actual source words. Compare a continuous diffusion or fitted response with raw neighbor statistics, equally fitted local scores and a calibrated direct method. Test if learning the **within-question differences** outperforms absolute regression. Explain cases where the differential representation is observationally equivalent to direct computation.
+3. Fit response value and complete evidence as separate targets. Use their trade-off to select a path. Make the independent comparisons with the same observations and each individual source policy. Report F1, exact answers, complete quotations, disappeared source words, changes in polarity, regressions at either expansion and detailed cost. Keep all questions. Recompute the best rival in at least 10,000 paired whole-book draws, separate the simultaneous across-width test, and do not trade a failed width against a gain in the average.
+
+Freeze the exact fields, feature controls, selection and costs before acquiring new fitting grades. The generation phase can proceed independently, without references.

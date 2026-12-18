@@ -1,6 +1,6 @@
 # Can one book support many levels of reading?
 
-**Vectorai · Third study · 17 December 2026**
+**Vectorai · Third study · 18 December 2026**
 
 [Five design questions](DESIGN.md) · [Research checkpoint](DECISION.md) · [Detailed results](STATUS.md) · [Open the four-book reader](output/Vectorai-Zoom.html) · [Explore a learned field](output/Vectorai-Field.html) · [Try your own sentence](output/Vectorai-Quotations.html) · [Test all sixteen views](output/Vectorai-Passages.html) · [Two-page PDF](output/pdf/Vectorai-Checkpoint.pdf) · [Full research PDF](output/pdf/Vectorai-Research.pdf)
 
@@ -65,6 +65,16 @@ A reader asks why Alice cannot drink the wine. One excerpt says that there is on
 | Does preserving a negative sentence ensure a correct answer? | [Moving one word, repairing the answer and checking applicability to human questions](evidence/HYACINTH.md) |
 | Can a short field tell us which earlier answer to retain? | [A bound through a trillion possible answer lengths, 19 held-out works and a direct control](evidence/LILY.md) |
 | Does replanning checks after each reply help? | [Exact differences for 1,800 requests and three ways of pricing work](evidence/VIOLET.md) |
+| Must a verifier inspect both entire answers? | [CROCUS](evidence/CROCUS.md) and [ZINNIA](evidence/ZINNIA.md) reduced ideal checks from 4,341 to 3,383 on 1,800 requests. With the new alternatives no correct ordering can halve any of the three bills. |
+| Did the two-person rule help on unrestricted negation? | [LILAC](evidence/LILAC.md) found zero eligible items out of 7,240. The small reader got every available version right for 209 of 2,057 questions. |
+| Does a better probability law give better evidence? | [GARDENIA](evidence/GARDENIA.md) improved squared error for all 1,800 questions. It located 712, 1,034 and 1,218 complete quotations against the strongest 714, 1,062 and 1,238. |
+| Does an exact reading every eight words recover the hidden changes? | [Across 16 fitting passages](evidence/PETAL.md) it revealed 42.1% of the total variation. Interpolation changed 43 of 1,370 hidden judgments. An alternative execution layout preserved the sampled logits. |
+| Could a perfect stopping rule halve the queue's cost? | [The recorded first replies](evidence/RUE.md) require at least 4,558 perfect corrections. The remaining budget at the measured mean price buys 2,450. |
+| Does a model's confidence locate useful content? | [ORCHID](evidence/ORCHID.md) added +0.005 points on 1,044 papers over exactly matched attention. The 95% interval includes zero. A wider check found 119 omitted markers in 95 displays. |
+| As the source grows, does the answer improve? | [FREESIA](evidence/FREESIA.md) added 538 complete quotations yet answer F1 fell from 15.16 to 14.90. [PEONY](evidence/PEONY.md) checked 1,761,705 legal paths. With the answers given, selecting the best nested path could score 23.47 against the current mean of 15.09. |
+| Can comparing replies improve book answers? | [Answers, support and the price of reading all alternatives](evidence/POPPY.md) and [controls matching answer length](evidence/THYME.md) |
+| Could we reproduce those votes with half the observations? | [When all rivals must be ruled out by the same purchases](evidence/VERBENA.md) and [an alternative targeting answer quality](CRESS.md) |
+| Can training on edits teach a reader to change its answer? | [Whole sentences, all 7,240 CondaQA items and paired passage tests](evidence/BLUEBELL.md) |
 | Can we return the words without knowing their exact score? | [When unseen replies cannot change what is shown](evidence/VETO.md), [minimum costs](results/veto_limits.csv) and [proof](THEORY.md#804-paying-for-the-display-alone) |
 | Did the one-read budget lower actual service time? | [30,000 questions on the device](evidence/QUEUE-LIVE.md), [what the proposal costs](evidence/FAST-QUOTE.md) and [where it stopped helping](evidence/SQUADSHIFTS.md) |
 | How to encode a book and a new question | [The five design questions](DESIGN.md), [preserving attention responses](evidence/TANGENTS.md) and [what a second model draws](evidence/BRUSH.md) |

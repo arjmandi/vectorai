@@ -119,6 +119,34 @@ Even perfect knowledge of whether a two-word grid interval contains a complete q
 
 [Our best controlled repair](evidence/HYACINTH.md) changed 0 of 216 fully correct yes/no pairs to 216 of 216 when we queried which of two people acted. Two direct questions about the people did equally well. The assumption that one of two named people acted made this possible. On human-written passages the rule never activated. [Adding derivatives of the question likelihood](evidence/MAGNOLIA.md) and [learning the value of earlier replies](evidence/LILY.md) did not beat the strongest matched alternatives. [Forecast-guided checking](evidence/VIOLET.md) reduced ideal observations but cost more processor time.
 
+## Stop optimizing the price of an ideal verdict
+
+On the exact signed differences, the [multi-excerpt minima](evidence/CROCUS.md) and [achieved controls](evidence/ZINNIA.md) rule out twofold savings on all three registered prices. Distinguish this proof from direct answer inference. On the [human-written negation test](evidence/LILAC.md) the two-person rule never applies. Prioritize extracting answer-relevant evidence under unrestricted questions, including cases where a full passage already fits.
+
+## Evaluate the final decision after reconciling predictions
+
+[Consistent probabilities](evidence/GARDENIA.md) yielded a smaller cumulative error for every request. The highest-ranked location was nevertheless correct 58 fewer times than for a direct estimate. Retain the certificate and the signed control. Drop the additional 448,940 independent relevance calls from the service proposal.
+
+## Which changes do we actually measure?
+
+A correct causal mask protected each tested response against interventions on unrelated branches, but reordering attention still changed two decisions. [The replacement](evidence/PETAL.md) preserved every tested score. [Even with that precision](results/tulip_resolution.csv), interpolation from sentence ends and eight-word samples got 43 of 1,370 hidden judgments wrong. Keep numerical resolution, reader behavior and source truth separate.
+
+## Can we reach the time goal by changing stopping alone?
+
+[At the measured unit rates](evidence/RUE.md) the answer is no. The first reply needs to become more accurate, its shared preparation cheaper, or the paid corrections faster. Even perfect correction needs at least 4,558 calls. The budget permits 2,450 under the unchanged call price. With actual expensive replies the bound rises to 4,843.
+
+## Stop using preference strength as evidence of relevance
+
+[On papers](evidence/ORCHID.md), adding the derivative changed mean overlap by just +0.005 points over matched attention (−0.116 to +0.125). A reader may confidently select the wrong sentence. [An explicit two-label example](THEORY.md#944-confidence-can-move-in-exactly-the-wrong-direction-for-a-display) shows why even infinitely dense measurements of this confidence cannot recover the missing identity. Keep individual responses visible and test direct choices.
+
+## Fit the reader's response separately from quotation location
+
+[The 60-book answer test](evidence/FREESIA.md) found 625 questions whose F1 dropped on at least one increase in the budget. A [full search over existing choices](evidence/PEONY.md) gives room for 8.39 points of mean F1 under nesting and only another 0.90 by dropping it. The limit assumes a perfect chooser with the answers available. A real chooser must pay for its observations and compete with the best same-information decision at all widths.
+
+## What must a better answer selector prove?
+
+Keep the [direct selectors with equal observations](evidence/POPPY.md), [length-only and repetition controls](evidence/THYME.md) and [human-written edits](evidence/BLUEBELL.md). A larger answer overlap can coexist with fewer complete quotations and with systematic mistakes in scope. Count the price of generating each available answer. Pursue an observation for its ability to change the decision in a useful way. An [exact vote certificate](evidence/VERBENA.md) cannot halve current calls under the independent uncertainty class.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

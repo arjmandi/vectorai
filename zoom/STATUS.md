@@ -181,6 +181,40 @@ With perfect containment answers on every two-word cell interval, [the average d
 - [Predicting the utility of prior replies](evidence/LILY.md) improved on taking the latest reply by 3.13 F1 points on searched passages and 0.79 on supplied passages. A simpler direct mixture outscored it on both. Keeping a stable answer by paying a large penalty to change it reduced mean accuracy.
 - [Planning each new ideal check](evidence/VIOLET.md) lowered the count from 6,922 to 6,177 on the comparison with the direct leaders. Even the unrestricted minimum of 3,616 single-interval questions is larger than half the new direct cost. Planning took more CPU time. These observations concern verification, separate from expensive model reads.
 
+## Which discoveries still hold when we change the task?
+
+**Combining checks helps.** [CROCUS](evidence/CROCUS.md) reduced calls but used too many words. [ZINNIA](evidence/ZINNIA.md) checked common and disputed excerpts and needed 3,383 ideal calls compared with 3,476 for its best new alternative. The estimated word-only saving has an interval that includes zero. The exact lower bound now precludes halving any of the three charges against those controls.
+
+**The controlled negation repair does not apply to open language on this panel.** [LILAC](evidence/LILAC.md) fell back on all 7,240 CondaQA questions. With the full passage the forced-choice reader answered only 82 of 1,402 complete four-way groups correctly.
+
+## Does a more accurate field select better passages?
+
+[Projection of overlapping observations](evidence/GARDENIA.md) reduced cumulative error on all 1,800 questions. Under the same nested display rule the new reader recovered only five more complete phrases than the matched direct choice across 5,400 views. Against the 751-way comparison it lost 50. Additional reading alone cost about 45 minutes under concurrent load.
+
+## Can we trust the differences between adjacent readings?
+
+[The numerical study](evidence/PETAL.md) found two altered decisions in 258 prompts despite a correct causal mask. Giving each shared history a single owner and restoring native key positions reproduced every tested score. This made a separate sampling failure visible. Reading every eight words plus sentence ends missed 58% of relevance variation on two fitting questions. The relationship of those changes to usable answers remains open.
+
+## What must change to halve cost?
+
+[Reconstructing 30,000 initial replies](evidence/RUE.md) put the cheap answer at 69.28 F1, with 17.15 on the 480 low-locator cases. Keeping all other work and the observed mean price leaves room for 2,450 full reads. Even perfect corrections need at least 4,558. The counts hold for the stated menu. The payment in seconds depends on implementation.
+
+## Does the direction of confidence help select the next sentence?
+
+[ORCHID](evidence/ORCHID.md) asked three questions of each of 3,786 manuscript prefixes. It used the derivative from a four-billion-parameter model to estimate changes in preference as the reader could see more or less of each proposed excerpt. The selected nested reader scored 32.716 against 33.202 from 55 direct choices, a difference of −0.486 points (−0.722 to −0.421) over 1,044 primary papers. It lost at each width on both other panels as well. Despite preserving all earlier positions it omitted 220 wider markers in 173 of 6,417 views.
+
+## Is a larger passage enough for a better answer?
+
+[The same 1,800 questions at three widths](evidence/FREESIA.md) recovered 696, 1,047 and 1,234 complete phrases. Answer F1 was 15.16, 15.20 and 14.90. All earlier words survived, but answers got worse at least once on 625 questions. The answer worsened on 102 of the 538 steps where the quotation first became complete. The mean advantage over a blank input was +5.61 points (+4.19 to +7.04). The gap to the best of 181 earlier comparisons was −0.343 (−0.701 to −0.243).
+
+[Checking all the available paths](evidence/PEONY.md) gave a nested answer-key ceiling of 23.47 F1 against 15.09 observed. Abandoning nesting raised the ceiling by just another 0.90 points. Even the answer key could reach exact normalized answers for only five, six and five questions at the three allowances. The count is specific to one model and the available screen texts.
+
+## Are the better book answers evidence of better understanding?
+
+The [joint selector](evidence/POPPY.md) raised 15.09 to 18.82 F1 against the earlier fixed method but lost 60 complete supporting phrases across 5,400 views. A direct selector with the same observations could do better. [Matching the three selected reply lengths](evidence/THYME.md) on every question left just 0.10 F1 of mean advantage over a uniform legal alternative. The [edit-trained small reader](evidence/BLUEBELL.md) kept 972 of 1,107 answers it needed to change when the full passage was visible.
+
+A [lower bound on measurements](evidence/VERBENA.md) rules out halving the 84,414 calls used to guarantee the original policy vote. At least 50,580 are necessary against arbitrary independent unknown votes. This is a reason to use the observations to seek better outcomes directly, without requiring the same vote.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

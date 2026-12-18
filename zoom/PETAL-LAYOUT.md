@@ -1,0 +1,9 @@
+# Can we preserve the arithmetic order within a path?
+
+[Shared histories](PETAL.md) · [First comparison](results/tulip_pilot.csv) · [Isolation](results/tulip_sibling.csv)
+
+On the first 48 fitting prompts the shared square arrangement gave the same decisions as the independent model but moved the largest final logit difference by up to 0.184. Padded independent sequences gave identical final logits on this pilot. When measuring signed changes between nearly identical documents, even small differences can matter. No reference answer was involved.
+
+Try a second arrangement. Project queries, keys and values only once per distinct node. At each layer gather those projected rows to their **actual contiguous positions** along each path. Apply the unaltered native rotary operation at positions starting from zero and native scaled attention with an explicit triangular mask. Copy the first realization of each shared node back before performing the remaining projection and feedforward computations. All copies of a node have identical ancestors. Check the mapping independently, including causal prefixes that are themselves full requests. Count physical query, key, value and feedforward positions, plus every additional padded attention position and product. Repeating attention is a charge. Dense and scattered costs can differ on the same number of unique histories.
+
+In addition to the 48 previously used fitting prompts compare the full registered eight-word grid in those sixteen passages, with a conventional padded computation for that group. Use caps of 256, 512 and 768 shared positions and limit expanded attention positions per group. Include a reversed order and a second sibling perturbation test. Record any numerical changes including at intermediate layers, flips and clock times under concurrent use. Choose a production schedule after this check. Do not mix it with service latency measurement.

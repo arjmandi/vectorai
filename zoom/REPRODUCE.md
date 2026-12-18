@@ -8103,6 +8103,414 @@ python -um experiments.lilac_inputs --fetch
 refresh_vectorai_receipt LILAC-INPUTS
 ```
 
+## LG. Checking multiple separated excerpts with a single observation
+
+[CROCUS](evidence/CROCUS.md) requires the earlier VIOLET, ASTER and AZALEA results. The exact finite comparison works without original books. For the full run restore the book data and original estimated span records as for LD. The final public report uses only numeric summaries and the permutations archive.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_crocus*.py
+python -um experiments.crocus_check
+refresh_vectorai_receipt CROCUS-EXACT
+python -um experiments.crocus_book export
+refresh_vectorai_receipt CROCUS-OBSERVED
+python -um experiments.crocus_book verify
+python -um experiments.crocus_report export
+refresh_vectorai_receipt CROCUS-RESULTS
+python -um experiments.crocus_report verify
+```
+
+## LH. Intersections and disputed excerpts
+
+[ZINNIA](evidence/ZINNIA.md) requires LG, a C++17 compiler and pybind11. The tests compile the planner in the local cache. Exact cases need no original text. The book stage also requires the same local records as LG. The final replay uses only committed numerical results.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_zinnia*.py
+python -um experiments.zinnia_check export
+refresh_vectorai_receipt ZINNIA-EXACT
+python -um experiments.zinnia_book export
+refresh_vectorai_receipt ZINNIA-OBSERVED
+python -um experiments.zinnia_report export
+refresh_vectorai_receipt ZINNIA-RESULTS
+python -um experiments.zinnia_report verify
+```
+
+## LI. Full-context negation in independently written questions
+
+[LILAC](evidence/LILAC.md) continues from LF. Use the same FLAN weights and CPU setting. Preserve the split order, group sizes and reference spelling. The last replay uses only the anonymous passage counts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lilac*.py
+python -um experiments.lilac_read train
+refresh_vectorai_receipt LILAC-TRAIN-BASE
+python -um experiments.lilac_read dev
+refresh_vectorai_receipt LILAC-DEV-BASE
+python -um experiments.lilac_read test
+refresh_vectorai_receipt LILAC-TEST-BASE
+python -um experiments.lilac_grade export
+refresh_vectorai_receipt LILAC-RESULTS
+python -um experiments.lilac_grade verify
+python -um experiments.lilac_grade replay
+```
+
+## LJ. Reconciling scores on overlapping quotations
+
+[GARDENIA](evidence/GARDENIA.md) uses the frozen inputs from GUTEN and AZALEA, the 32M CPU relevance reader and the earlier MAGNOLIA comparisons. The full numerical checks need a C++17 compiler and pybind11. The paired score replay uses numeric summaries. Keep the validation decision before the final test and use the exact same measured active cells for every decision.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_gardenia*.py
+python -um experiments.gardenia_check export
+refresh_vectorai_receipt GARDENIA-CHECKS
+python -um experiments.gardenia_check verify
+python -um experiments.gardenia_flow
+refresh_vectorai_receipt GARDENIA-NUMBERS
+python -um experiments.gardenia_signed
+refresh_vectorai_receipt GARDENIA-SIGNED-CHECKS
+python -um experiments.gardenia_read train
+refresh_vectorai_receipt GARDENIA-TRAIN-CAPTURE
+python -um experiments.gardenia_read val
+refresh_vectorai_receipt GARDENIA-VAL-CAPTURE
+python -um experiments.gardenia_fit
+refresh_vectorai_receipt GARDENIA-FITTED
+python -um experiments.gardenia_predict val
+refresh_vectorai_receipt GARDENIA-VAL-FORECASTS
+python -um experiments.gardenia_display val
+refresh_vectorai_receipt GARDENIA-VAL-DISPLAYS
+python -um experiments.gardenia_grade val
+refresh_vectorai_receipt GARDENIA-SELECTED
+python -um experiments.gardenia_read test
+refresh_vectorai_receipt GARDENIA-TEST-CAPTURE
+python -um experiments.gardenia_predict test
+refresh_vectorai_receipt GARDENIA-TEST-FORECASTS
+python -um experiments.gardenia_display test
+refresh_vectorai_receipt GARDENIA-TEST-DISPLAYS
+python -um experiments.gardenia_grade test
+refresh_vectorai_receipt GARDENIA-GRADED
+python -um experiments.gardenia_report export
+refresh_vectorai_receipt GARDENIA-RESULTS
+python -um experiments.gardenia_report verify
+```
+
+## LK. Reuse identical causal histories and measure the hidden variation
+
+[PETAL](evidence/PETAL.md) and [TULIP](TULIP.md) reuse the book capture and eight proposed locations from [AZALEA](AZALEA.md). Run those preparations first. Use the book environment for input construction and the earlier MLX environment with Python 3.11 for device checks. On a fresh checkout the pilot input step downloads the seven pinned model files to `tmp/tulip/model` and verifies each SHA-256 before use. The tokenizer is parsed without executing the downloaded chat template. Keep the token arrays and all model responses private. Table writers with exclusive publication need a clean reproduction directory. Use the repository root named `zoom` as the working directory for these commands. On other platforms expect changes in rotary and attention arithmetic. Check each failure before using any later capture.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_petal*.py tests/test_tulip*.py
+/opt/homebrew/bin/python3.11 -um experiments.petal_rotation export
+refresh_vectorai_receipt PETAL-ROTATION
+/opt/homebrew/bin/python3.11 -um experiments.petal_rotation verify
+python -um experiments.tulip_inputs pilot
+refresh_vectorai_receipt TULIP-INPUTS-PILOT
+python -um experiments.tulip_inputs train
+refresh_vectorai_receipt TULIP-INPUTS-TRAIN
+python -um experiments.tulip_inputs val
+refresh_vectorai_receipt TULIP-INPUTS-VAL
+python -um experiments.tulip_inputs test
+refresh_vectorai_receipt TULIP-INPUTS-TEST
+/opt/homebrew/bin/python3.11 -um experiments.tulip_pilot
+refresh_vectorai_receipt TULIP-PILOT
+/opt/homebrew/bin/python3.11 -um experiments.tulip_layout
+refresh_vectorai_receipt TULIP-LAYOUT
+/opt/homebrew/bin/python3.11 -um experiments.tulip_resolution
+refresh_vectorai_receipt TULIP-RESOLUTION
+/opt/homebrew/bin/python3.11 -um experiments.tulip_owner
+refresh_vectorai_receipt TULIP-OWNER
+```
+
+## LL. Bound the number of paid corrections
+
+[RUE](evidence/RUE.md) checks both complete measured services against the original replies. The reconstruction needs the three original queue directories with selection and answer receipts, the earlier single-index token coordinates, and the original source panels. It fits no model. For an aggregate replay with only the published counts and rate tables run just the replay command. The optimizer suggests prices. Every reported bound uses rational arithmetic on the rounded data.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_rue.py
+python -um experiments.rue_read export
+refresh_vectorai_receipt RUE-INPUTS
+python -um experiments.rue_read verify
+python -um experiments.rue_report export
+refresh_vectorai_receipt RUE-RESULTS
+python -um experiments.rue_report replay
+python -um experiments.rue_report verify
+```
+
+## LM. Do changes in confidence select better evidence on papers?
+
+[Design](ORCHID.md) · [Frozen choices](ORCHID-FIT.md) · [Evidence and limitations](evidence/ORCHID.md)
+
+Start with the manuscript choices, training targets, grades and identifiers from HICKORY and the pinned language model from FOLIO. The input ledger, device layer, fitting stage, paths and grade each have separate receipts. Use the same Apple MLX environment as PETAL and the local analysis environment for the remaining commands. Substitute your equivalent Python 3.11 executable. The plots and public tables require no access to the private article prompts. The last replay uses the archived numerical observations and paired counts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_orchid*.py
+python -um experiments.orchid_inputs pilot
+python -um experiments.orchid_inputs fit
+refresh_vectorai_receipt ORCHID-INPUTS-FIT
+python -um experiments.orchid_inputs dev
+refresh_vectorai_receipt ORCHID-INPUTS-DEV
+python -um experiments.orchid_inputs main
+refresh_vectorai_receipt ORCHID-INPUTS-MAIN
+python -um experiments.orchid_inputs transfer
+refresh_vectorai_receipt ORCHID-INPUTS-TRANSFER
+python -um experiments.orchid_inputs remaining
+refresh_vectorai_receipt ORCHID-INPUTS-REMAINING
+/opt/homebrew/bin/python3.11 -um experiments.orchid_check
+refresh_vectorai_receipt ORCHID-FORWARD
+/opt/homebrew/bin/python3.11 -um experiments.orchid_read fit
+refresh_vectorai_receipt ORCHID-OBS-FIT
+/opt/homebrew/bin/python3.11 -um experiments.orchid_read dev
+refresh_vectorai_receipt ORCHID-OBS-DEV
+/opt/homebrew/bin/python3.11 -um experiments.orchid_read main
+refresh_vectorai_receipt ORCHID-OBS-MAIN
+/opt/homebrew/bin/python3.11 -um experiments.orchid_read transfer
+refresh_vectorai_receipt ORCHID-OBS-TRANSFER
+/opt/homebrew/bin/python3.11 -um experiments.orchid_read remaining
+refresh_vectorai_receipt ORCHID-OBS-REMAINING
+python -um experiments.orchid_fit
+refresh_vectorai_receipt ORCHID-FITTED
+python -um experiments.orchid_select dev
+refresh_vectorai_receipt ORCHID-SELECTED
+python -um experiments.orchid_select dev --verify
+python -um experiments.orchid_select main
+refresh_vectorai_receipt ORCHID-PLANS-MAIN
+python -um experiments.orchid_select main --verify
+python -um experiments.orchid_select transfer
+refresh_vectorai_receipt ORCHID-PLANS-TRANSFER
+python -um experiments.orchid_select transfer --verify
+python -um experiments.orchid_select remaining
+refresh_vectorai_receipt ORCHID-PLANS-REMAINING
+python -um experiments.orchid_select remaining --verify
+python -um experiments.orchid_grade
+refresh_vectorai_receipt ORCHID-GRADES
+python -um experiments.orchid_grade --verify
+python -um experiments.orchid_report
+refresh_vectorai_receipt ORCHID-RESULTS
+python -um experiments.orchid_report --verify
+```
+
+## LN. Do the actual answers improve with the source?
+
+[Task](FREESIA.md) · [Reader settings](FREESIA-RECORD.md) · [Scoring](FREESIA-GRADE.md) · [Results](evidence/FREESIA.md)
+
+Use the fixed FLAN-T5 small model and earlier AZALEA and MAGNOLIA displays from KY and LC. The two answer phases are substantial single-thread CPU calculations. The final replay requires only the public numerical grades and receipt files. Regeneration of answers requires the underlying source and private intermediate records. Keep the two displaced controls separate.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_freesia*.py
+python -um experiments.freesia_probe
+refresh_vectorai_receipt FREESIA-PROBE
+python -um experiments.freesia_speed
+refresh_vectorai_receipt FREESIA-SCHEDULE
+python -um experiments.freesia_read legacy
+refresh_vectorai_receipt FREESIA-LEGACY
+python -um experiments.freesia_read combined
+refresh_vectorai_receipt FREESIA-COMBINED
+python -um experiments.freesia_grade export
+refresh_vectorai_receipt FREESIA-GRADED
+python -um experiments.freesia_grade verify
+python -um experiments.freesia_report export
+refresh_vectorai_receipt FREESIA-RESULTS
+python -um experiments.freesia_report verify
+```
+
+## LO. What can a perfect selector do with the same replies?
+
+[Proposed ceilings](PEONY.md) · [Path tests](evidence/PEONY.md)
+
+Use the saved prompts, coordinates and realized replies in LN. The first calculation uses a dynamic program. The independent enumeration uses individual word sets instead of intervals and a different computation of the overlap. The summary replay only needs numerical results.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_peony.py
+python -um experiments.peony_check export
+refresh_vectorai_receipt PEONY-COUNTS
+python -um experiments.peony_check verify
+python -um experiments.peony_report export
+refresh_vectorai_receipt PEONY-RESULTS
+python -um experiments.peony_report replay
+python -um experiments.peony_exhaust export
+refresh_vectorai_receipt PEONY-EXHAUST
+python -um experiments.peony_exhaust verify
+```
+
+## LP. Choose a path by comparing its actual replies
+
+[Study](POPPY.md) · [Source perturbations](POPPY-FIELD.md) · [Selection](POPPY-FIT.md)
+
+Use the book environment with the LN readers and the AZALEA and MAGNOLIA forecasts, LightGBM and its OpenMP runtime. Restore the earlier test generations. The 16 development books require new generations. All subsequent fits use only these 16 books and hold out four by identity at a time for development choices. The scoring script requires the placement receipt before reading the panel outcomes. Pay for every source localization model and every generated prompt in a new timing run. The report replay uses only committed numerical data. The live schedule wrote the test feature inventory during the development generation. This does not change the required dependencies.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_poppy*.py
+python -um experiments.poppy_read
+refresh_vectorai_receipt POPPY-VAL-READ
+python -um experiments.poppy_inputs test
+refresh_vectorai_receipt POPPY-TEST-FEATURES
+python -um experiments.poppy_inputs val
+refresh_vectorai_receipt POPPY-VAL-FEATURES
+python -um experiments.poppy_targets val
+refresh_vectorai_receipt POPPY-VAL-TARGETS
+python -um experiments.poppy_fit
+refresh_vectorai_receipt POPPY-FITTED
+python -um experiments.poppy_select val export
+refresh_vectorai_receipt POPPY-VAL-PLACEMENTS
+python -um experiments.poppy_select val verify
+python -um experiments.poppy_grade val export
+refresh_vectorai_receipt POPPY-SELECTED
+python -um experiments.poppy_grade val verify
+python -um experiments.poppy_predict
+refresh_vectorai_receipt POPPY-TEST-PREDICTIONS
+python -um experiments.poppy_select test export
+refresh_vectorai_receipt POPPY-COMMITTED
+python -um experiments.poppy_select test verify
+python -um experiments.poppy_targets test
+refresh_vectorai_receipt POPPY-TEST-TARGETS
+python -um experiments.poppy_grade test export
+refresh_vectorai_receipt POPPY-GRADED
+python -um experiments.poppy_grade test verify
+python -um experiments.poppy_report export
+refresh_vectorai_receipt POPPY-RESULTS
+python -um experiments.poppy_report replay
+```
+
+## LQ. Certify a finite response vote and bound the price of a certificate
+
+[Voter](VERBENA.md) · [Acquisition](VERBENA-ORDER.md) · [Price bounds](VERBENA-LIMIT.md) · [Simultaneous constraints](VERBENA-COVER.md) · [Assessment](VERBENA-GRADE.md)
+
+Use the outputs of LP. The initial arithmetic check needs only the public sources, a C++17 compiler supporting signed 128-bit integers and pybind11. The controller does not see a hidden answer until its prompt is purchased. The independent enumeration of a complete vote, certificate price analysis and final grading each run after the observation decisions. Neither elapsed time for processing files nor the time of an offline decision sweep measures deployed generation time. The price and grade replay commands use only the committed numerical archives. The verify commands rebuild the corresponding aggregates from the local research records.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_verbena*.py
+python -um experiments.verbena_exhaust export
+refresh_vectorai_receipt VERBENA-EXHAUST
+python -um experiments.verbena_exhaust verify
+python -um experiments.verbena_read test export
+refresh_vectorai_receipt VERBENA-TEST-READ
+python -um experiments.verbena_read test verify
+python -um experiments.verbena_read val export
+refresh_vectorai_receipt VERBENA-VAL-READ
+python -um experiments.verbena_read val verify
+python -um experiments.verbena_limit test export
+refresh_vectorai_receipt VERBENA-TEST-LIMIT
+python -um experiments.verbena_limit test verify
+python -um experiments.verbena_limit val export
+refresh_vectorai_receipt VERBENA-VAL-LIMIT
+python -um experiments.verbena_limit val verify
+python -um experiments.verbena_cover test export
+refresh_vectorai_receipt VERBENA-TEST-COVER
+python -um experiments.verbena_cover test verify
+python -um experiments.verbena_cover val export
+refresh_vectorai_receipt VERBENA-VAL-COVER
+python -um experiments.verbena_cover val verify
+python -um experiments.verbena_cost export
+refresh_vectorai_receipt VERBENA-PRICES
+python -um experiments.verbena_cost verify
+python -um experiments.verbena_cost replay
+python -um experiments.verbena_grade export
+refresh_vectorai_receipt VERBENA-GRADE
+python -um experiments.verbena_grade verify
+python -um experiments.verbena_grade replay
+```
+
+## LR. Can supervised changes repair human-written negations?
+
+Use the frozen [CondaQA inputs](LILAC.md), local FLAN weights and numerical environment from [the first check](evidence/LILAC.md). Build the [three literal views](BLUEBELL.md), run the [tree and direction pilot](BLUEBELL-DEVICE.md) and score the distinct prompts. The two training losses, choices and comparisons use [CLOVER](CLOVER.md) and [the small-model menu](BLUEBELL-FIT.md). The paired evaluation is reproducible with just the released passage summaries by running the two replay commands. Rebuilding the private activations requires the model and original inputs. The separate [report](evidence/BLUEBELL.md) gives complete denominators.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_bluebell*.py tests/test_clover*.py
+python -um experiments.bluebell_views
+refresh_vectorai_receipt BLUEBELL-VIEWS
+python -um experiments.bluebell_pilot
+refresh_vectorai_receipt BLUEBELL-PILOT
+python -um experiments.bluebell_read train
+refresh_vectorai_receipt BLUEBELL-TRAIN-READ
+python -um experiments.bluebell_read dev
+refresh_vectorai_receipt BLUEBELL-DEV-READ
+python -um experiments.bluebell_read test
+refresh_vectorai_receipt BLUEBELL-TEST-READ
+python -um experiments.clover_fit bluebell
+refresh_vectorai_receipt CLOVER-BLUEBELL-FIT
+python -um experiments.clover_predict bluebell dev
+refresh_vectorai_receipt CLOVER-BLUEBELL-DEV-VOTES
+python -um experiments.clover_grade bluebell dev export
+refresh_vectorai_receipt CLOVER-BLUEBELL-CHOICE
+python -um experiments.clover_grade bluebell dev replay
+python -um experiments.clover_grade bluebell dev verify
+python -um experiments.clover_predict bluebell test
+refresh_vectorai_receipt CLOVER-BLUEBELL-TEST-VOTES
+python -um experiments.clover_grade bluebell test export
+refresh_vectorai_receipt CLOVER-BLUEBELL-COMPARISONS
+python -um experiments.clover_grade bluebell test replay
+python -um experiments.clover_grade bluebell test verify
+```
+
+## LS. Hold the reply lengths fixed while changing the chosen evidence
+
+After §LP use [the length controls](THYME.md) on the same 220-policy menus. The [report](evidence/THYME.md) retains all 1,800 questions and distinguishes conditional randomization from a rule that uses only measured lengths. The last command checks the public book counts, reconstructs the earlier selected grades from POPPY and replays all paired comparisons without reader weights or the text archive.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_thyme.py
+python -um experiments.thyme_check export
+refresh_vectorai_receipt THYME-BOOKS
+python -um experiments.thyme_check verify
+python -um experiments.thyme_check report
+refresh_vectorai_receipt THYME-RESULTS
+python -um experiments.thyme_check replay
+```
+
+## LT. Measure information shared between alternative replies
+
+Follow §LP for the two private inventories. The [construction](CRESS-SOURCE.md) checks the original localization rewards. The response block is recomputed separately before the [two fits](CRESS-FIT.md). The [mathematical check](CRESS-CHECK.md) uses only development books and the forecast difference obtained from the same observation. Build the [path oracle](native/cress.cpp) via the repository's usual pybind11 loader. The last command requires only the public development totals, tested code and numerical environment. [Interpretation and separate direct comparisons](evidence/CRESS-CHECK.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cress*.py
+python -um experiments.cress_inputs val
+refresh_vectorai_receipt CRESS-VAL-SOURCE
+python -um experiments.cress_inputs test
+refresh_vectorai_receipt CRESS-TEST-SOURCE
+python -um experiments.cress_post val
+refresh_vectorai_receipt CRESS-VAL-PAID
+python -um experiments.cress_post test
+refresh_vectorai_receipt CRESS-TEST-PAID
+python -um experiments.cress_fit
+refresh_vectorai_receipt CRESS-FITTED
+python -um experiments.cress_check export
+refresh_vectorai_receipt CRESS-CHECKS
+python -um experiments.cress_check verify
+python -um experiments.cress_error export
+refresh_vectorai_receipt CRESS-ERROR
+python -um experiments.cress_error replay
+```
+
+## LU. Charge all explored and final displays before opening their grades
+
+[Order](CRESS-ORDER.md), [billing and masking](CRESS-FINISH.md) and [the registered comparison](CRESS-GRADE.md) use the fitted scores from §LT. In §LU no grades are needed. The trajectory verifier reruns every purchase and checks the private numerical records against their digests. The commitment verifier compares every all-prompt length assignment with the independent dynamic program and audits a further decision for each question by purchasing and enumerating that subset alone. In particular, if identical prompts occur across widths, only distinct inputs inside this request are charged.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_cress*.py
+python -um experiments.cress_order val export
+refresh_vectorai_receipt CRESS-VAL-ORDERS
+python -um experiments.cress_order val verify
+python -um experiments.cress_order test export
+refresh_vectorai_receipt CRESS-TEST-ORDERS
+python -um experiments.cress_order test verify
+python -um experiments.cress_finish val export
+refresh_vectorai_receipt CRESS-VAL-COMMITTED
+python -um experiments.cress_finish val verify
+python -um experiments.cress_finish test export
+refresh_vectorai_receipt CRESS-TEST-COMMITTED
+python -um experiments.cress_finish test verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

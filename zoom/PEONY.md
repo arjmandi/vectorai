@@ -1,0 +1,20 @@
+# Can the same evidence choices improve both quotation coverage and the generated answer?
+
+[Fixed response archive](FREESIA-GRADE.md) · [Decision criteria](GOALS-UPDATE.md)
+
+This is an exploratory follow-up. Both answer cohorts are sealed. Before examining the new scores, fix two questions about the 60 evaluation books. Would choosing the best evidence available for each question force a worse answer? Is the constraint to retain earlier words itself the obstacle? Keep 1,800 requests throughout. The answers are the actual responses of one small reader on this finite menu. A ceiling can use references only to grade or diagnose. No production selector receives those references.
+
+## Feasible displays
+
+Keep exactly the 222 protected source policies in the combined comparison, excluding the two unprotected diagnostics, blank and displaced controls. Include complete-sentence variants. At each width form the set of unique source-address displays produced by any such strategy, including the independent choices. Each node has a deterministic greedy reply from its original registered prompt. Repeated addresses must agree. Positions in disjoint pieces are never concatenated into a phrase. Link two successive nodes when the later positions contain the earlier ones. Permit any connected path, including switches of strategy between levels. For the narrower comparison keep only paths actually produced by a single protected, nested policy. Do not select one book policy globally with the references.
+
+## Exact diagnostic questions
+
+1. Compute the best sum of actual token F1 over all three widths independently, then subject to retaining earlier words and then when limited to complete preexisting paths. Separately maximize the number of literal hits, settling ties with summed F1. Also find the best F1 with no loss of any individually available literal hit at any width. Report impossibility explicitly. Use integer counts for hits. In floating comparisons treat differences up to $10^{-10}$ as ties.
+2. On the full graph, require that F1 never decreases as additional text appears while earlier source positions remain visible. Count how many questions admit even one such path, with and without the simultaneous hit requirement. Also require exact agreement with every independent best F1 as a distinct diagnostic. If infeasible, give the least possible largest single drop over all admissible nested paths. F1 stability is a grading criterion, not a semantic guarantee. An uninformative constant answer can have zero drop.
+3. At each width count any available literal hit, the smallest and largest answer F1 over all nodes, whether every F1-maximizing node misses a reachable hit and whether switching between alternatives could change the answer at all. For the registered MAGNOLIA source policy, count the questions where a *single* other path weakly improves both hit and F1 at **each** level and strictly improves at least one, or strictly improves F1 at all three. Test also the condition of improving literal evidence at all three. Never improve the denominator by throwing out an unfavorable exposure.
+4. Quantify the distance to the known policies with means and paired whole-book intervals over 10,000 resamples. Where a quantity is undefined for a missing path, report the count of such cases and use an explicit zero for their contribution to the all-questions score. Include a strategy that falls back to the primary when the stricter path does not exist. Keep maxima separate from operational results. No claim about cheaper inference follows from these answers.
+
+## Checks
+
+Re-evaluate the exact physical hits, response identities and agreement with the sealed book totals. Compare a dynamic program with exhaustive enumeration on small graphs, including disjoint sources, ties, holes in the feasible set, contradictory objectives and monotone paths which cannot reach the best answer. Release only numeric summaries by book. Use the result to decide whether to change the decision variable, supply a better reader or find better evidence.

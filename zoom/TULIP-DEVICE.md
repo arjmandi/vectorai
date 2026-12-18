@@ -1,0 +1,9 @@
+# Freeze prefix execution after training-only numerical checks
+
+[Study](TULIP.md) · [Resolution](TULIP-RESOLUTION.md) · [Independent references](results/tulip_layout.csv) · [Ownership](results/tulip_owner.csv) · [Isolation](results/tulip_foreign.csv)
+
+Choose forward input order, first ownership, up to 768 projected and 4,096 expanded key positions, and the 32-row partition. This used 6,925 projected positions, 57,870 full rotated positions, 10,677 query rows and about 2.32 million attention products per head and layer on the fitting grid. Among the forward schedules it had the lowest elapsed time there. Reversing with last ownership was very close. All nine arrangements agreed on every recorded score. Changing unrelated inputs altered none of the twelve protected outputs. The pilot cannot guarantee every score on every other question.
+
+Run the frozen schedule once per book, separately on all three splits. Compute the two decision logits at all 28 layers in single precision after normalizing the native hidden state. Count every intermediate projection, the complete token histories and the expanded attention work. Save raw scores privately, bound to the model, code and inputs. Resume only from matching numeric records. In **every book** check independent computation of the first, first shortest and first longest prompts, removing duplicates of the same index. Pause if any tested logit moves and retain the evidence. Never use a reference to decide which computation to accept. Charge the verification separately. Raw execution includes other active experiments, so it cannot be used to claim service throughput or a twofold cost reduction.
+
+Earlier input capture fixes 3,000 questions, 24,000 proposed locations and 448,683 observations. Keep the 1,628 fitting probes from the all-words comparison physically separate. They are unavailable to every fitting, selection and evaluation rule.

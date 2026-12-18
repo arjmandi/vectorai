@@ -25,7 +25,7 @@ def start(b, key, title, lead):
     b.new(key, title, cover=True)
     b.label(L, 36, "VECTORAI", 10.1, BOLD, DARK, link="progress")
     b.label(L + 73, 36, "RESEARCH CHECKPOINT", 9.0, MONO, SLATE)
-    b.label(R, 36, "17 DEC 2026", 9.0, MONO, TEAL, "right")
+    b.label(R, 36, "18 DEC 2026", 9.0, MONO, TEAL, "right")
     b.line(L, 48, R, 48)
     b.label(L, 91, title, 26.0, SER, INK, limit=U)
     y = b.par(118, lead, pt=11.4, leading=16.7, color=MID)
@@ -52,34 +52,30 @@ def progress(b):
         b,
         "progress",
         "What changed in the latest tests?",
-        "The reader now finds more complete quotations and can spend less time on less useful words. It still trails the strongest alternatives at each display size. All three goals remain open.",
+        "Longer excerpts include more of the right words. Does the answer improve too? We tested a small reader at three lengths on the same questions. All three goals remain open.",
     )
     y = group(b, y, "01", "Semantic zoom", "60 BOOKS   /   1,800 QUESTIONS")
-    y = b.par(y, "How many questions have the entire marked phrase in a single quoted piece?")
-    data = [["Complete quotations", "48 words", "112 words", "224 words"]]
-    chosen = "joint_exact_100_50__coupled"
-    first = row("guten_test_outcomes", method="plan_mix_wide")
-    data.append(["First nested reader", *[f"{int(first[k]):,}" for k in ("short", "mid", "long")]])
-    for name, key in (
-        ("Earlier, same protection", "earlier_protected"),
-        ("New protected reader", "mine"),
-        ("Best of 409 direct policies", "pooled"),
-        ("Include 32 more controls", "strong"),
-    ):
-        values = []
-        for width in (48, 112, 224):
-            r = row(
-                "azalea_paired",
-                subject=chosen,
-                against="pooled" if key == "mine" else key,
-                level=width,
-            )
-            values.append(f"{int(r['mine' if key == 'mine' else 'rival']):,}")
-        data.append([name, *values])
-    y = b.table(y - 5, [U - 260, 84, 88, 88], data, emph=(3,), height=20)
+    y = b.par(
+        y, "Each view keeps every earlier word. Answer F1 measures word overlap with a reference."
+    )
+    data = [["Word limit", "Full phrases", "Answer F1", "Best rival F1", "Exact answers"]]
+    chosen = "magnolia.integral_exact_100_0__coupled"
+    for width in (48, 112, 224):
+        r = row("freesia_summary", method=chosen, width=width)
+        t = row("freesia_paired", subject=chosen, metric="f1", against="endpoints", level=width)
+        data.append(
+            [
+                str(width),
+                f"{int(r['support']):,}",
+                f"{float(r['f1_pct']):.2f}",
+                f"{float(t['rival']):.2f}",
+                r["em"],
+            ]
+        )
+    y = b.table(y - 5, [U - 405, 102, 91, 100, 112], data, height=21)
     y = b.par(
         y + 18,
-        "We kept earlier words and touched sentences with detected negation intact. Over 5,400 views the gain over the protected predecessor was 97 hits, or 1.80 points [1.24, 2.37]. Adding derivatives to the matched fit gained two. These are exploratory 95% intervals.",
+        "F1 fell at least once on 625 questions. The mean was 15.09, trailing the best of 181 alternatives by 0.34 points [0.24, 0.70]. Using the answer key to choose among 1,761,705 nested paths would give 23.47. Allowing earlier words to disappear would give 24.37. Both are ceilings for these replies.",
         pt=10.05,
         leading=14.85,
     )
@@ -102,7 +98,7 @@ def progress(b):
     y = b.table(y - 6, [U - 285, 111, 88, 86], items, emph=(3,), height=21)
     y = b.par(
         y + 18,
-        "The shared budget passed the four one-point quality checks. It ran 4.61× as fast as checking eight passages and tied the fastest qualifying rival. The 2× target is 83.40 seconds including indexing. F1 measures answer word overlap.",
+        "The shared budget met all four one-point quality limits. To halve the fastest rival’s time, we have 83.40 seconds. After other work, 7.43 seconds buys 2,450 reads at the measured average price. Even perfect corrections need 4,558. We need better first answers or lower costs.",
         pt=10.05,
         leading=14.85,
     )
@@ -121,7 +117,7 @@ def progress(b):
     b.stop(y)
     end(
         b,
-        "GutenQA   /   AZALEA and CAMELLIA     ·     10,000 fresh requests per collection   /   QUEUE and CEDAR",
+        "Exploratory   /   FREESIA, PEONY, QUEUE, RUE and CEDAR     ·     95% limits from 10,000 book resamples",
         "Next page    /    The equation and the faster reader",
         "design",
     )
