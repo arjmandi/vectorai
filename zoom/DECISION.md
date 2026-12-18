@@ -195,6 +195,48 @@ The [supplied-paragraph test](evidence/CUMIN.md) gained 432 answers and lost 26 
 
 [The exact radius bound](evidence/SORREL-LIMITS.md) leaves little room for widening one early decision on the small screen. Model the distribution of answer locations over all retrieved passages. Use separate direct choices with identical measurements and a test of probability consistency.
 
+## Measure the selected words after repairing probabilities
+
+[A proof about score improvement](evidence/SORREL-ORDER.md) does not bound the human value of the top decision. Preserve the unrepaired scores and the simpler direct changes as serious baselines. Compare actual displayed words at each width.
+
+## Keep resolution and storage claims separate
+
+[The exact coarsening identity](evidence/TARRAGON-RESOLUTION.md) reduces the latent variables for solving. To restore every position requires the original within-group weights. Count these and any recomputation in storage or service claims. Increasing numerical precision does not establish a semantic improvement.
+
+## What counts as a useful expansion?
+
+Track the source independently of the visible short answer. The [trained reader](evidence/BORAGE-SELECTION.md) helped on its selection domain. The [frozen field](evidence/TARRAGON-SELECTION.md) transferred with [substantial answer errors](evidence/GINGER.md). On the [same 1,031 requests](evidence/TARRAGON-ENGLISH.md), 15 additional complete answers at the largest width coincided with 202 fewer complete passages than the previous planner. Keep both denominators. A gain in one cannot certify success in the other.
+
+## Does increasing model size solve scope errors?
+
+[The larger reader](evidence/DAISY.md) exposed two separate issues. It lost 805 previously correct answers during expansion and failed to reverse 785 of 1,107 answers when required with the whole passage supplied. Keep a test of paraphrases that require no change. Both kinds of error matter.
+
+## What should change before another zoom comparison?
+
+[The finite-menu bound](evidence/SAFFRON.md) is below the direct scores at every width, even with the key. [The unrestricted placement bound](evidence/BASIL.md) is above them. Change the placement space under the same coverage obligations. Evaluate context, exact answers and negation independently. Retain the improved [supervised reader](evidence/BORAGE.md), the [matched interval baselines](evidence/TARRAGON.md) and the [new compact controls](evidence/SUMAC.md). No objective has passed its full test.
+
+## Improve which evidence comes first
+
+[Tripling the number of proposals](evidence/PEPPER.md) from 256 to 768 added two net answers at 224 words and none at 48 or 112. Keep the proof of placement for a fixed order. Improve the ranking and include the same evidence in strong direct comparisons before building a bigger search.
+
+## Give the next reader plausible alternatives
+
+[The training panel](evidence/ALMOND-INPUTS.md) includes complete pages with many tempting negative passages. Compare the same initialization using independent and shared normalization. [Correcting for duplicate exposures](THEORY.md#975-exact-correction-for-repeated-exposure-of-a-source-address) is exact for repeated identical evidence. Test whether this helps even when repeats are scarce.
+
+## Protect low-ranked evidence before claiming savings
+
+[The half-read forecast](evidence/MANGO.md) chose its budget using only the cheap predictions. Gains over a count-matched mixture did not hold on the hardest cases against the full reference. The stronger two-read setting met the four quality means and lost its equal-count advantage. Include the older selective service and a wider range of source orders in the next comparison.
+
+## The twofold requirement just tightened
+
+[With every earlier ordering on the same queue](evidence/QUINCE.md), a feasible common mixture uses 1.5016 reads at the one-point floors. To halve this, use at most 1,537 purchases on 2,048 requests, keep the 27 low-locator cases and the 77 low-search cases in the quality tests, and beat the best fixed mixture at the same work. The previous two-read rule clears the mean quality constraints but loses on both costs and the equal-work comparison.
+
+## Reconsider the next purchase after each reply
+
+[In the same 1,536-call queue](evidence/PAPAYA.md) letting the reader spend up to eight on a difficult case hurt overall answers. Limiting each case to two calls still missed the floor by 0.77 points. The next design should reconsider after every call, including whether another question would benefit more. Use the same hard cases and the expanded 54,516 fixed entries.
+
+[Rebuilding the queue](evidence/GUAVA.md) kept the cap of two ahead at the same work but removed a marginal first-queue lead for the cap of three. Rebuild future budgets within each paired draw, including the competing first and subsequent reads.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

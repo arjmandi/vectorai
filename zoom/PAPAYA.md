@@ -1,0 +1,17 @@
+# Can we protect rare witnesses before spending the first read?
+
+[Stronger comparison](evidence/QUINCE.md) · [Earlier stopping model](evidence/RESCUE.md) · [Compact answers](MANGO-RISK.md) · [Four quality targets](GOALS-UPDATE.md)
+
+This exploratory follow-up keeps the same two development queues and the one-point limit. A stronger fixed mixture led to a new question. Can we separate the need for a first read from the opportunity to stop after it? The previous half-read rule allocated every depth beforehand. The earlier independent rule spent just above one read but recovered most hard cases. Start from the latter's within-question comparisons, protect low-ranked evidence, and determine the first purchase from the answer that would otherwise be returned.
+
+This is related to [adaptive reading in open QA](https://aclanthology.org/2020.emnlp-main.244/) and [confidence versus mixtures at the same mean work](https://arxiv.org/abs/2606.29959). The latter compares uses of retrieval before generation. Our setting already retrieved eight candidates. The expensive act is joint question and paragraph reading. Pairwise outcomes use exact source substrings and the same earlier SQuAD grading. No external accuracy is imported.
+
+## Read path
+
+Generate the continuation within each question at its original question index. Keep the two full YEW variants, the trained opening and continuation estimators from the earlier work, and the 0.75 weight on GATHER versus the model that does not see the locator. Use exactly the earlier `lift_trade_3_4_0_buffer` decision and check its actions against the earlier receipts. For the new prefix comparison force the first purchase and retain the same continuation threshold. Also test lowering the purchase premium, lowering the terminal bonus or removing both to separate the role of rare addresses. Keep the paid predictor trained for the original reader when using the adapted full reader. This is a transfer check, with no refitting. No purchase score can enter a decision to open its own question. Verify that changing the answers of unvisited cells cannot change the path.
+
+## Budget and comparison
+
+At a fixed queue budget order all requests using observable signals, then finish the first active question, proceed to the second, and so on. If a budget ends within a question, return the best reply in its paid prefix. Use the specified cheap reply for remaining requests. Select the order with no access to the completed depths. Materializing all continuations is an offline evaluation device. Verify actual prefix behavior and count every charged passage, including all attempted changes. No live timing claim can use this replay.
+
+Keep 0.5, 0.625, **0.75**, 0.875 and 1.0 mean reads. Also test 1.25 for comparison with the earlier queue. The primary at 0.75 can spend 1,536 calls on 2,048 questions. Predeclare all priority and model choices before opening new grades. Select on the first queue, check the selection once on the second, and label all results exploratory. Compare the earlier 54,404 fixed entries, add any new fixed-depth family used here, match work exactly and under a cap, report all four floors at both tolerances, a shuffled priority, earlier adaptive choices and the two hard groups. Use 10,000 paired article draws and preserve the original eight-read reference. A claim of general superiority or lower total service time requires a separate study.

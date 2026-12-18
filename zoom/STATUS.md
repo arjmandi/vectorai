@@ -263,6 +263,58 @@ On [887 full-page selections](evidence/FENNEL-SELECTION.md) the selected display
 
 [The protected radius test](evidence/SORREL-LIMITS.md) gives an oracle access to every label and preserves all previous successes. Choosing the best expansion of the field's leading guess can recover at most 34, 91 and 147 answers. A choice among all guesses gives 596, 662 and 620. Wide and narrow guards impose different ceilings.
 
+## Can the guarantee on a field transfer to the answer?
+
+[Within each passage](evidence/SORREL-ORDER.md), the projected probabilities improve the combined squared score on 6,797 of 7,830 examples and harm none. Choosing by the revised containment probabilities loses 26 hits on balance. Raising parent forecasts alone lowers the overall mean even further but worsens 5,559 pages.
+
+## How far have we pushed the resolution of the answer field?
+
+[The original full-page field](evidence/TARRAGON-RESOLUTION.md) represents 247,106,150 fine answer states over 7,830 inputs, with up to 85,872 in a single solve. Grouping by equal measurements reduces the number of latent variables by 151.05×. The largest discrepancy upon re-expansion was below $10^{-15}$. This result requires the internal relative weights. Its user-facing value depends on how well the states predict human answers.
+
+## Do short answers and complete sources improve together?
+
+[Supervised reading](evidence/BORAGE-SELECTION.md) improved answer scores on selection. [Solving over intervals](evidence/TARRAGON-SELECTION.md) had a smaller effect. On [1,031 English transfer requests](evidence/GINGER.md) the trained field issued 263 short replies, getting 115 right. A stronger original direct rule issued 557 and got 180 right. The [expanded display study](evidence/TARRAGON-ENGLISH.md) found 447 complete human answers at 224 words against 446 for the strongest direct rival. The paired interval includes zero, and it lost at both shorter widths. Relative to the earlier planner, the full-passage count fell from 399 to 197.
+
+## What changed when we gave the same sentences to a larger model?
+
+[DAISY](evidence/DAISY.md) got 459, 510 and 502 complete groups of 2,057 at 48, 112 and 224 words. With all text visible the larger reader kept the old answer in 785 of 1,107 cases requiring a reversal. Training on paired changes helped one matched setting, but the strongest ordinary rules led by 0.18 points on average, with an interval spanning zero.
+
+## Where can new excerpts help?
+
+**Which part of zoom needs to change?** [Even a perfect choice among the earlier safe layouts](evidence/SAFFRON.md) cannot beat the strongest direct counts. [A search over all legal positions](evidence/BASIL.md) raised the answer-key limits by 394, 325 and 271. Matching the earlier protections while gaining 178, 134 and 107 net answers would put the system ahead on counts. That is about a third of the remaining feasible opportunities. Statistical confidence and semantic fidelity would still need separate checks.
+
+**What did we actually recover?** On [7,830 human questions with distractors](evidence/BORAGE.md), training the reader and refitting lifted exact short-answer F1 from 26.59 to 34.87. The strongest direct comparison was 35.37. [Holding the trained reader, the equation and the word budgets fixed](evidence/TARRAGON.md), retaining 128 intervals instead of 24 added 21, 31 and 35 complete visible answers. All three gains survived the simultaneous check. The best direct choices still led. [Preserving every previously visible complete public passage](evidence/SAFFRON.md) added 8, 15 and 14 complete human passages with zero losses. The direct regression tied the expanded regression.
+
+**A compact reader still needs help with the words.** [The source decision](evidence/SUMAC.md) improved to 93.36% against 82.03% for the earlier confidence rule on 1,024 supplied pairs. Answer F1 was 65.83 against 66.76 for that rule and 89.85 for the full adapted reader. Even forcing the correct passage gave only 68.83. Removing all local detail cost 18.08 points on the larger SQuAD diagnostic. The last increment to individual-token precision did not help reliably.
+
+## Does a perfect placement search rescue the current ranking?
+
+[PEPPER](evidence/PEPPER.md) attained the best feasible sequence of successes in a fixed predicted order. On 7,830 questions the converged field gained 0.18 points [0.05, 0.31] on average over a single update. The strongest direct choices remained ahead by 2.07 points [1.80, 2.43]. The order can displace useful evidence, even when every earlier complete passage is protected.
+
+## How often does the answer even reach training?
+
+[The new 16-crop panel](evidence/ALMOND-INPUTS.md) spans 10,946 fitting questions and 1,448 checks. Of 3,721 annotated text answers, the first crop contains 1,665 and the list contains 3,440. In the actual four-crop fitting groups 78 questions repeat a positive coordinate, limiting the direct reach of a duplicate correction.
+
+## Does adaptation help before the first full read?
+
+[The half-read test](evidence/MANGO.md) gained 5.31 F1 [4.04, 5.93] over its 1,764-entry fixed comparison at the same mean work. Low-locator F1 was only 14.22. The choice using the converged field at two reads preserved the four means but trailed the equal-count comparison by 0.16 points. The compact proposal networks still require time.
+
+## Do the earlier adaptive gains survive stronger controls?
+
+[QUINCE](evidence/QUINCE.md) · [Plan](QUINCE.md) · [Second queue](results/quince_check_paired.csv) · [Cost certificate](results/quince_check_frontier.csv)
+
+Rebuilt every fixed depth on the same 2,048 questions, giving each ordering the earlier rank adjustments, compact proposals and shortened paid reads. Against 54,404 entries the earlier half-read gain was 5.18 F1 [3.75, 5.85]. At two reads the selected equilibrium lost 0.30 [−1.43, 0.30]. The strict and one-point mixtures cost 1.7693 and 1.5016 respectively. Even the latter can use full paid readers throughout. Read counts alone cannot settle wall time.
+
+## Should an uncertain question hold the queue?
+
+[PAPAYA](evidence/PAPAYA.md) · [Rule](PAPAYA-ORDER.md) · [Paired scores](results/papaya_check_paired.csv)
+
+At exactly 0.75 full reads, the risk-based ordering spent 855 of 1,536 on attempts beyond the first. Limiting each search to two allowed 503 more questions to receive a first read and raised F1 by 4.74 [3.91, 5.64]. This alternative won at equal work on both queues but missed the overall answer floor and transferred poorly on one hard subgroup. The selected policy and main comparison also failed.
+
+## Does every sample get its own reading budget?
+
+[GUAVA](evidence/GUAVA.md) reran both priority orders for all 43 policies inside 10,000 paired draws per queue. The cap of two retained a 2.69-point second-queue gain [1.06, 3.48] over the best equal-work mixture. Reallocating moved its F1 by 0.46 points on average in absolute value. The original quality failure remains.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

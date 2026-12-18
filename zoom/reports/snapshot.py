@@ -26,6 +26,8 @@ def start(b, key, title, lead):
     b.new(key, title, cover=True)
     b.label(L, 36, "VECTORAI", 10.1, BOLD, DARK, link="progress")
     b.label(L + 73, 36, "RESEARCH CHECKPOINT", 9.0, MONO, SLATE)
+    if b.p > 2:
+        b.label(R - 96, 36, "HOW IT WORKS", 9.0, MONO, TEAL, "right", link="design")
     b.label(R, 36, "18 DEC 2026", 9.0, MONO, TEAL, "right")
     b.line(L, 48, R, 48)
     b.label(L, 91, title, 26.0, SER, INK, limit=U)
@@ -49,12 +51,16 @@ def end(b, sources, caption, dest):
             link=f"https://github.com/arjmandi/vectorai/blob/main/zoom/evidence/{name}.md",
         )
         x += size(name, BOLD, 8.35) + 18
-    if b.p > 2:
-        b.label(
-            R - 56, 815, "Previous    /    The equation", 8.45, BOLD, TEAL, "right", link="design"
-        )
+    if b.p > 1:
+        key, label = (
+            ("progress", "Progress"),
+            ("design", "The equation"),
+            ("pages", "The first reader"),
+            ("risk", "Resolution"),
+        )[b.p - 2]
+        b.label(R - 58, 815, "Previous    /    " + label, 8.45, BOLD, TEAL, "right", link=key)
     b.label(L, 815, caption, 8.45, BOLD, TEAL, link=dest)
-    b.label(R, 815, f"{b.p} / 3", 9.35, MONO, MID, "right")
+    b.label(R, 815, f"{b.p} / 5", 9.35, MONO, MID, "right")
 
 
 def group(b, y, number, title, caption):
@@ -206,7 +212,7 @@ def pages(b):
         b,
         "pages",
         "Does more evidence help us answer?",
-        "On 7,830 Natural Questions requests with full articles, the wider screen revealed 508 more complete answers. The reader identified just 22 more exact answer positions.",
+        "On 7,830 Natural Questions requests with full articles, the original reader revealed 508 more complete answers at the widest level. It identified just 22 more exact answer positions.",
     )
     y = group(b, y, "01", "What the reader could see", "3,340 LITERAL TARGETS")
     b.box(L, y - 2, 10, 9, TEAL)
@@ -273,6 +279,149 @@ def pages(b):
     end(
         b,
         ("CARAWAY", "FENNEL", "ANISE-LIMITS", "BLUEBELL"),
+        "Next page    /    The effect of higher resolution",
+        "risk",
+    )
+
+
+def resolution(b):
+    y = start(
+        b,
+        "risk",
+        "Where does finer resolution help?",
+        "A trained reader found more exact answers. Asking the field to retain more possible locations also helped, until the extra options rarely changed what fit on screen.",
+    )
+    y = group(b, y, "01", "A better reader changes the starting point", "7,830 QUESTIONS")
+    y = b.par(
+        y,
+        "Training on 49,942 question and passage pairs raised short-answer F1 from 26.59 to 34.87. The direct reader reached 35.37 with the same training. Each new reader still had to find the evidence among up to 16 candidate passages.",
+        pt=10.4,
+        leading=15.4,
+    )
+    y = group(b, y + 16, "02", "Keep the word limits fixed", "COMPLETE ANSWERS IN VIEW")
+    y = b.par(
+        y,
+        "Each proposed answer can contain several separated pieces. For the same trained reader and field, raise the maximum number of proposals. Keep all earlier words, all promised passages and the same three-excerpt limit.",
+        pt=10.4,
+        leading=15.4,
+    )
+    widths = (48, 112, 224)
+    table = [["What the planner could use", "48 words", "112 words", "224 words"]]
+    for cap in (24, 256, 768):
+        values = [
+            row("pepper_eval_screens", part="eval", name=f"warm_solve_all_{cap}_horizon", width=w)
+            for w in widths
+        ]
+        table.append([f"At most {cap} proposals", *[f"{int(float(d['text'])):,}" for d in values]])
+    for tag, label in (
+        ("protected", "Best direct, same promises"),
+        ("direct", "Best direct, all options"),
+        ("physical", "If we knew the answer"),
+    ):
+        values = [
+            row(
+                "pepper_eval_paired",
+                part="eval",
+                metric="text",
+                design="primary",
+                against=tag,
+                width=w,
+            )
+            for w in widths
+        ]
+        table.append(
+            [label, *[f"{round(float(t['rival']) * int(t['n']) / 100):,}" for t in values]]
+        )
+    y = b.table(y + 2, [U - 260, 86, 86, 88], table, emph=(2,), height=21.5)
+    y = b.par(
+        y + 20,
+        "Going from 24 to 256 added 11, 16 and 12 answers. Going from 256 to 768 added zero, zero and two. The last row uses human labels to find the best legal positions. It measures room for improvement and cannot be served.",
+        pt=10.15,
+        leading=15,
+    )
+    y = group(b, y + 16, "03", "Which effect belongs to the field?", "10,000 PAIRED DRAWS")
+    y = b.par(
+        y,
+        "At 256 proposals, solving the equation to convergence improved on a single update by 0.18 points [0.05, 0.31] across widths. Compared with 91 direct controls keeping exactly the same promises, it lost 0.37 points [0.22, 0.59]. With all 930 direct options the gap grew to 2.07 points [1.80, 2.43].",
+        pt=10.35,
+        leading=15.35,
+    )
+    y = b.callout(
+        y + 9,
+        "Why ordering matters",
+        "An early guess can occupy the space needed by a correct answer. The planner checks exactly which promises can fit together. That proof leaves open whether the reader put the right guess first.",
+        warm=True,
+    )
+    b.stop(y)
+    end(
+        b,
+        ("BORAGE", "TARRAGON", "SAFFRON", "BASIL", "PEPPER"),
+        "Next page    /    Spending fewer reads",
+        "adapt",
+    )
+
+
+def adaptation(b):
+    y = start(
+        b,
+        "adapt",
+        "Who needs an extra read?",
+        "Giving more work to uncertain questions helped at a tight budget. The hardest questions still suffered, and the gain disappeared when the reader spent enough to protect them.",
+    )
+    y = group(b, y, "01", "Two different tests for the same answer", "2,048 QUESTIONS")
+    y = b.par(
+        y,
+        "The reader searched 2,020 passages. It could accept a compact model’s proposal or run a larger reader on one or more of the eight retrieved candidates. The comparison mixes fixed depths independently of the question, at the same mean number of calls or less.",
+        pt=10.4,
+        leading=15.4,
+    )
+    y = group(b, y + 14, "02", "How much did adapting help?", "ANSWER F1")
+    table = [["Calls per question", "Adaptive", "Best mixture", "Gain and 95% limits"]]
+    for role in ("primary", "solve"):
+        t = row("quince_check_paired", role=role, against="mixture", metric="f1")
+        table.append(
+            [
+                f"{float(t['bill']):.1f}",
+                f"{float(t['mine']):.2f}",
+                f"{float(t['rival']):.2f}",
+                f"{float(t['delta']):+.2f} [{float(t['lo']):+.2f}, {float(t['hi']):+.2f}]",
+            ]
+        )
+    y = b.table(y - 5, [U - 336, 81, 98, 157], table, emph=(1,), height=23, pt=9.4)
+    y = b.par(
+        y + 19,
+        "The first policy skipped the larger reader on 1,093 requests. The second, chosen on a separate queue, protected all four averages but needed two reads per question. With 54,404 fixed options the cheapest mixture within one point cost 1.50 reads, down from 2.09.",
+        pt=10.15,
+        leading=15.05,
+    )
+    y = group(b, y + 14, "03", "Where the low budget failed", "HARD CASES STAY IN THE TEST")
+    table = [["Policy", "All", "Right source", "Late search", "Late locator"]]
+    for name, k in (
+        ("Half a call", "primary"),
+        ("Two calls", "solve"),
+        ("Eight calls", "reference"),
+    ):
+        v = row("mango_check_summary", role=k)
+        table.append(
+            [name, *[f"{100 * float(v[j]):.2f}" for j in ("f1", "source", "late", "hard")]]
+        )
+    y = b.table(y - 5, [U - 333, 61, 97, 88, 87], table, emph=(1,), height=21.5, pt=9.4)
+    y = b.par(
+        y + 18,
+        "Right source is a percentage. Other columns show answer F1. The last two columns cover the 77 and 27 questions whose correct passage ranked fourth or lower in the initial search or in the locator. The reader could not see these labels.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = b.callout(
+        y + 8,
+        "The cost of deciding when to stop",
+        "Each compact model still examined 16,384 candidates. An earlier selective policy met the one-point limits here in 1.007 calls. Only a fresh end-to-end clock can establish a service saving.",
+        warm=True,
+    )
+    b.stop(y)
+    end(
+        b,
+        ("MANGO", "QUINCE", "MAPLE", "SUMAC", "PEAR", "QUEUE-LIVE"),
         "Return    /    The three goals",
         "progress",
     )
@@ -284,6 +433,8 @@ def main():
     progress(b)
     design(b)
     pages(b)
+    resolution(b)
+    adaptation(b)
     b.finish()
 
 

@@ -1,0 +1,17 @@
+# Can a reader learn to reject misleading passages on a full page?
+
+Exploratory follow-up to [CUMIN](evidence/CUMIN.md) and [BORAGE](evidence/BORAGE.md). Their supplied-passage gains were much larger than the gains against a direct read of the same ranked page. The next intervention changes what the reader learns from. A positive by itself does not show how its boundary scores compare to an appealing wrong paragraph. All earlier evaluation outcomes are known.
+
+## Scope fixed before gathering the additional training examples
+
+Use precisely shards 4 through 19 of the released [Natural Questions training split](https://huggingface.co/datasets/google-research-datasets/natural_questions/tree/e8103d566bef4154c2c12b17c6095ec5275840cc/default), checked against the public file sizes and SHA-256 digests in [the source list](experiments/almond_sources.json). No new validation labels. Reserve existing CARAWAY fitting, choice and evaluation partitions in their entirety. Exclude empty normalized question or title, overlap of normalized title, question or first 160 normalized visible characters with any of the original eleven CARAWAY shards, earlier MRQA development questions, CUMIN's diagnostic title fold (also by unique provenance of the question), and duplicate questions in the new panel. First eligible occurrence wins in release order. Within the fitting data, use a fixed title hash to hold one eighth of titles for diagnosis. Some questions in the new shards may already have contributed a *positive* crop to CUMIN. Count this overlap. This is a training diagnostic, never an independent test.
+
+Use the original fully fitted passage rankers and deterministic 16-slot shortlist. Build WordPiece inputs from question and page alone. Keep each page, even with no proposed evidence. Commit these inputs to a digest independently of the targets. Only then derive human source and span targets from the one released training annotation. No injection of marked candidates. Distinguish an unavailable answer, no short annotation, a polar answer, a multi-part answer and a missing source. Retain all these strata. Negative crops teach rejection. Missing positives cannot be treated as positive evidence. Report coverage before fitting.
+
+## Falsification
+
+1. Does a correct answer or source even reach the reader? Quantify hit rates at 1, 4 and 16 versus supplied positives. Separate annotation multiplicity and missing crops.
+2. On the *same* crops and initialization, compare ordinary training with distractors against a loss that couples the candidates for the same question. Freeze optimization, controls and admission before gradient updates. Charge for the fit separately.
+3. Keep the 2,615 / 887 / 7,830 full-page experiment intact. Test the ordinary reader directly, plus the same choices available to field methods. A gain over a weak reader is not a win over direct search. Re-select the strongest eligible direct controls in paired title resamples. Report answer quality on the full denominator, source quality, and nested screen coverage at all three scales. Apply the separate negation test and cost requirements in [the goal ledger](GOALS-UPDATE.md). Do not use any of the new training examples as evidence for deployment.
+
+Private material stays under the ignored cache. Export counts, hashes, code and aggregate statistics. Download one shard at a time into a temporary directory. Reopen and verify the source digest before processing. Allow a restart only from a contiguous prefix whose input, target, membership and exclusion hashes check out.

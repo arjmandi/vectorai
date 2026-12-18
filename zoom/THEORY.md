@@ -14993,3 +14993,258 @@ Indeed, the unclosed interval must begin before the right edge of the first requ
 Let $D$ indicate success of an existing display and $H$ indicate that some allowed expansion could cover at least one target within budget. Even granting an answer key that can retain the original display on every question, the maximum gain from this menu is exactly $\Pr(H \land \neg D)$. For any actual choice that must commit to a single proposal or a single radius, this is an upper bound, since some existing gains can be lost. It says nothing about a method that may rearrange several pieces. In particular a passage selected without a person’s answer is not interchangeable with the best passage in the collection.
 
 [Implementation](src/sorrel_limits.py) · [Enumeration over radii including indivisible atoms](tests/test_sorrel_limits.py)
+
+## 968. A source probability repair that helps every compatible label vector
+
+For each neural input let $c$ estimate the event that the crop contains a complete human answer. For proposal $i$ from this crop let $x_i$ estimate an exact match and $y_i$ estimate the presence of a complete answer in the proposed source runs. Even when human alternatives disagree, the observed binary labels obey $X_i\le Y_i\le C$. Different crops may reference the same words. Imposing these inequalities separately by crop is a relaxation of full article consistency. It imposes no exclusivity between accepted alternatives.
+
+**Exact repair.** Use equal unit weights on all observations. Within each pair replace $x_i>y_i$ by their average in both positions and leave any ordered pair alone. Write the resulting values $u_i\le v_i$. Holding the corrected crop probability $t$ fixed, the optimal pair is $(\min(u_i,t),\min(v_i,t))$. For an already ordered pair this clips both to the common upper bound. With an inversion the optimum must have equal entries, since drawing the two entries together strictly lowers the cost until they meet. Conditional on equality, use the smaller of the original mean and $t$.
+
+Let $q_j$ be the sorted list, decreasing, of all $u_i,v_i$ from this crop. After pair pooling, minimizing half the remaining squared displacement over $t$ gives the scalar equation
+
+$$
+f(t)=t-c-\sum_j(q_j-t)_+=0,\qquad
+t_*=\max_{0\le k\le 2m}\frac{c+\sum_{j=1}^k q_j}{1+k}.
+$$
+
+In the inverted case the cross term between the pair residual and subsequent equal clipping vanishes. Thus the remaining cost is the sum of half the squared positive parts plus $(t-c)^2/2$. The derivative is continuous and increases by at least the change in $t$, and has opposite weak signs at zero and one. For each prefix the root is at least its displayed average, since $(1+k)t_*\ge c+\sum_{j\le k}q_j$. Equality holds for the prefix of values exceeding the root. This proves the formula including zero proposals and ties. Pooling preserves total mass over the crop and its two scores per proposal. A sorted solution takes $O(m\log(m+1))$ comparisons for $m$ proposals. The gradient flow $\dot t=-f(t)$ contracts to this root, with error at most $e^{-s}|t(0)-t_*|$ after time $s$. This follows by differentiating half the squared error and applying strong monotonicity of $f$. An independent numerical check uses 44 bisections.
+
+**Outcome guarantee.** Let $p$ concatenate all input estimates, $z$ their Euclidean projection onto these order constraints and $h$ any compatible labels. The derivative at $z$ toward $h$ is nonnegative. Expanding the norm gives
+
+$$
+\|p-h\|_2^2-\|z-h\|_2^2
+=\|p-z\|_2^2+2(p-z)^\top(z-h)
+\ \ge\ \|p-z\|_2^2.
+$$
+
+This is a finite application of the established [probability coherence and proper scoring literature](https://arxiv.org/abs/0710.3183). It applies both to total loss and after dividing by any fixed per-page observation count. For an empty observation set define zero loss. A repaired individual event, a rank choice, a threshold decision or a resulting display can still become worse. As a numerical example, use two crops with one proposal each, $c=(.25,.25)$, $x=(.81,.80)$ and $y=(.01,.80)$. Give the first crop and both its proposal events true labels and the second all false. Projection lowers total error but changes the leading exact proposal from correct to incorrect.
+
+**A single diffusion step as a control.** Direct each inequality from smaller to larger event. Let $B$ be the incidence matrix with positive entry on the smaller side and $d$ the maximum degree with lower bound one. For $r=(Bp)_+$ consider $p'=p-B^\top r/d$. This convex neighbor averaging step preserves the unit interval. Since $Bh\le0$, $\langle p-h,B^\top r\rangle\ge\|r\|^2$. By Cauchy–Schwarz at each vertex, $\|B^\top r\|^2\le2d\|r\|^2$. Hence squared loss cannot increase in this step. It need not resolve all constraints or give the Euclidean projection.
+
+[Exact solver](src/sorrel_order.py) · [Enumeration of active sets and a counterexample to rank preservation](tests/test_sorrel_order.py)
+
+## 969. Exact coarsening of a field over source intervals
+
+Let $j$ index distinct admissible answers at their original coordinates, with reference intensities $\pi_j>0$. Let $A$ be the binary matrix of all measurement events. Row $i$ contains every answer state that would make its observation true. In an independent Poisson model the chance that some such state occurs is $1-\exp(-(A\nu)_i)$. Invert each clipped forecast to a positive intensity $d_i$ and attach reliability $\lambda_i>0$. Overlap in the rows is allowed. The Poisson assumption is about the model. The observed human labels can violate independence.
+
+Write $D(u\Vert v)=u\log(u/v)-u+v$ for $u\ge0,v>0$ with $D(0\Vert v)=v$. Consider
+$$
+J(\nu)=\sum_j D(\nu_j\Vert\pi_j)+\sum_i\lambda_i D((A\nu)_i\Vert d_i).
+$$
+A zero row contributes the constant $\lambda_i d_i$ and is excluded from the dual equations below. The objective is coercive and strictly convex. The optimum is positive since the one-sided derivative of the first term at zero is $-\infty$ and all other contributions have finite or negative infinite right derivative. There is a unique solution, including the trivial empty case.
+
+**Exact compression.** Group identical columns into cells $g$. Set $\Pi_g=\sum_{j\in g}\pi_j$, $m_g=\sum_{j\in g}\nu_j$, and keep one column per group in $B$. The observation terms depend on $Bm$ alone. The reference term for group $g$ splits exactly as
+$$
+D(m_g\Vert\Pi_g)+m_g\,{\rm KL}((\nu_j/m_g)_{j\in g}\Vert(\pi_j/\Pi_g)_{j\in g}).
+$$
+The second term is zero at the unique proportional split. When $m_g=0$ the term is taken as zero. Consequently solving the smaller problem and setting $\nu_j=\pi_j m_g/\Pi_g$ recovers the full optimum. Equality holds for the **solution**. The coordinates and original conditional probabilities must still be stored or recomputed to expand a group. If a new query distinguishes two formerly identical columns, the grouping must refine accordingly.
+
+**Gradient field and certificate.** On supported rows set
+$$
+F(r)=\sum_g\Pi_g\exp(-(B^\top r)_g)+\sum_i\lambda_i d_i\exp(r_i/\lambda_i),\quad
+m=\Pi\odot e^{-B^\top r},\quad y_i=d_i e^{r_i/\lambda_i}.
+$$
+The dual gradient flow is $\dot r=Bm-y$. The Hessian is $B\,{\rm diag}(m)B^\top+{\rm diag}(y_i/\lambda_i)$ and positive definite. Sublevel sets are bounded. A coordinate escaping to positive infinity forces one term of the second sum to diverge. If all coordinates are bounded above while one escapes to negative infinity, its supported column forces a term of the first sum to diverge. Hence the flow on its initial compact convex sublevel set converges to the unique minimizer, with a positive lower bound on Hessian curvature there. At equilibrium $Bm=y$ and the primal gradient vanishes.
+
+Holding all other coordinates fixed, the exact minimizer adds
+$$
+\delta_i=\frac{\lambda_i}{1+\lambda_i}\log\frac{(Bm)_i}{y_i}
+$$
+to $r_i$ and multiplies each covered $m_g$ by $\exp(-\delta_i)$. This uses the binary entries of $B$. Sweeping the coordinates is a solver for the equilibrium, rather than a simulation of elapsed physical time. Each step decreases $F$, and on the compact sublevel set the decrease controls the squared step length by strict uniform curvature. The step lengths tend to zero. Every accumulation point after complete cycles therefore has every coordinate derivative zero, giving convergence of the cycles by uniqueness.
+
+The dual lower bound at any $r$ is $\sum_g(\Pi_g-m_g)+\sum_i\lambda_i(d_i-y_i)$ plus the excluded constant. This follows by minimizing the Lagrangian over positive $m$ and the measured intensities with equality constraint $Bm=z$. Subtracting the bound from $J$ at the expanded $m$ gives the computable gap $\sum_i\lambda_i D((Bm)_i\Vert y_i)$. The code independently evaluates these expressions. A difference of event probabilities for two solutions is bounded uniformly over sets by $1-\exp(-R)$ where $R$ is the larger of the total positive and total negative intensity changes in absolute value. Indeed, any event intensity can change by at most $R$, and the exponential transformation is steepest at zero. No such certificate prevents a rank change across a tie or a poor answer when the model is wrong.
+
+[Definitions](TARRAGON-SPACE.md) · [Native operations](native/tarragon.cpp) · [Independent dense optimization](tests/test_tarragon.py)
+
+## 970. Exact multiscale diffusion on a stored sequence
+
+[Question](SUMAC.md) · [Test contract](SUMAC-FIELD.md) · [Independent solve](src/sumac.py) · [Checks](tests/test_sumac.py)
+
+Fix the source, question, masses and strengths. Work on one group of features over the finite set of active tokens. Use the inner product $\langle x,y\rangle_m=\sum_i m_i x_i^\top y_i$ with $m_i>0$. At scale $b$, replace each vector by the mass-weighted mean over its cell. Call this $P_b$. The residual sums to zero against any constant vector in each cell. Thus $P_b$ is an orthogonal projection in this inner product. Put $P_0=I$. Nesting implies $P_aP_b=P_bP_a=P_{\max(a,b)}$ even with a partial terminal cell. Consequently $D_j=P_{j-1}-P_j$, for $j=1,\ldots,B$, and $P_B$ are pairwise orthogonal projections summing to the identity.
+
+The derivative of the [energy](SUMAC-FIELD.md) in direction $v$ is $\langle Az-u,v\rangle_m$, where
+$$
+ A=I+\sum_{b=1}^{B}\lambda_b(I-P_b)
+   =P_B+\sum_{j=1}^{B}(1+s_j)D_j,
+ \qquad s_j=\sum_{b=j}^{B}\lambda_b.
+$$
+This gives curvature at least one, a unique minimizer and a global solution of $\dot z=u-Az$. Starting from $z(0)=u$ gives
+$$
+ z(t)=P_Bu+\sum_j \left[h_j+(1-h_j)\exp(-(1+s_j)t)\right]D_j u,
+ \qquad h_j=\frac1{1+s_j}.
+$$
+Therefore $P_Bz(t)=P_Bu$, and the distance to equilibrium is at most $e^{-t}$ times the initial distance. The equilibrium also equals $h_1 u+\sum_{j<B}(h_{j+1}-h_j)P_j u+(1-h_B)P_Bu$. These nonnegative weights sum to one. Each coordinate stays within its observed range. In fact, the same convexity argument applies at finite time because the finite-time gain is nonincreasing in $s_j$. The masses and strengths are allowed to depend on the input. This proof assumes they remain fixed as $z$ evolves. It does not assert a global contraction of the entire neural network.
+
+One gradient step at $1/(1+s_1)$ retains gain $1-s_j/(1+s_1)$. Its excess over the equilibrium gain is $s_j(s_1-s_j)/((1+s_1)(1+s_j))$. For a single nontrivial strength the two calculations are identical. In general their squared distance is the sum of the squared gain differences times $\|D_j u\|_m^2$. If the reader instead drops the first $k$ fine details, its squared deviation from equilibrium is exactly $\sum_{j\le k}h_j^2\|D_j u\|_m^2$. This identifies a numerical error price for changing resolution. It does not imply a matching improvement in answer quality. Conditional on retaining the cell means, finer details can be added progressively. If the fine vectors were discarded, any nonzero vector in the kernel of the retained projection would be invisible, and finer sampling could not recover it.
+
+## 971. Retaining full source passages along an optimal nested path
+
+[Contract](SAFFRON.md) · [Graph and scores](SAFFRON-PATH.md) · [Implementation](src/saffron.py) · [Native sweep](native/saffron.cpp) · [Independent checks](tests/test_saffron_grade.py)
+
+Identify a display $z$ with a union of disjoint nonempty half-open intervals of integer source-word positions. Merge contiguous intervals. A public candidate with nonempty representable support $[a,b)$ is complete if one of the runs contains $[a,b)$. At width $i$ let $w_i$ be a feasible reference display, with $w_i\subseteq w_{i+1}$. Require $w_i$ itself to be in the available menu. Form $C_i$ from every complete public candidate in $w_i$ plus each individually visible component of either retained literal pointer. Permit $z$ only if it meets the width, boundary and run constraints and contains every member of $C_i$.
+
+**Preservation.** Every reference display passes its own test. Join adjacent levels by an edge if every earlier run is inside one later run. This is equivalent to set inclusion because later runs are separated by a missing word. Thus the original path remains feasible. Any permitted path displays at least the same complete public candidates at each level, by identity. If the evaluation key later identifies any of them as supporting, it remains visible without consulting that key at planning time. The same holds for the promised pointer components. Earlier words of the chosen path persist by transitivity. Partially covered passages, unlisted text, hidden answer components and the semantics of a passage are outside this guarantee.
+
+**Optimality in a finite menu.** With reward $r_i(z)$ and $V_1=r_1$ on allowed nodes, put
+
+$$
+ V_i(z)=r_i(z)+\max_{y\subseteq z} V_{i-1}(y)
+$$
+
+on allowed nodes and use $-\infty$ for missing options. By induction the recurrence enumerates the best possible prefix ending at each $z$. Taking the largest final value and tracing predecessors attains the largest sum on one feasible path. This is a guarantee for the available displays and supplied scores. Replacing the reward by a held-out hit indicator **only after prediction** gives a bound for that menu. Using the indicator at just one level gives a separate upper bound for that level. In fact for a fixed accepted set of answers, completeness is monotone under word inclusion. A path reaching a hit at the earliest attainable level reaches it at all later levels, so one path attains all three individual hit bounds. No such result follows for unrelated answers, a change of source or independently scored levels without a nesting constraint.
+
+**Full mass coverage.** For a contiguous state $[u,v)$ inside a run $[a,b)$ we require $u\ge a$ and $v\le b$. Sweep the distinct run starts right to left, inserting every newly eligible state once into a Fenwick tree of end totals. Map each $v$ to the first queried end at least $v$, omitting ends beyond all queries. For every queried $b$ the prefix through $b$ contains exactly the eligible states ending at or before $b$. A nonempty state cannot be in two disjoint runs. Thus summing their prefixes gives its mass exactly once. For a state made of several components the sweep first counts its enclosing interval. Add its weight once if all components occur but the enclosing interval does not. This permits words in an intervening gap to be absent without counting the state twice. With $N$ source states already sorted by start and $M$ runs, the main sweep costs $O((N+M)\log(2+M))$ per scalar weight and $O(1+M)$ working space. Checking the exceptional multi-part states is extra.
+
+**Learning differences.** Fix a question and width. For two independent uniformly chosen distinct-menu entries $I,J$ sampled with replacement let $e_i=x_i^\top\theta-y_i$. Then $\frac12\mathbb E[(e_I-e_J)^2]=\mathbb E[e_I^2]-(\mathbb E[e_I])^2$. Centering features and responses within each menu therefore solves a squared pairwise preference problem without enumerating all pairs. Average these moments equally over questions and widths. For any positive ridge coefficient the Hessian is positive definite, so the fitted coefficients are unique. No correctness or transfer theorem follows from this regression.
+
+## 972. Exact reachability with current and future evidence obligations
+
+[Design](BASIL.md) · [Path search](src/basil.py) · [Exhaustive checks](tests/test_basil.py)
+
+A fixed set of legal boundaries splits the page into indivisible portions. Close the ends of each required interval to the nearest legal boundaries outside it and coalesce touching runs. Call the resulting ordered runs $R_1,\ldots,R_m$. Every admissible display containing the requirements must contain their closure. Suppose its limit is $k\ge1$ runs and $B$ words.
+
+**All minimal covers.** For $m\le k$ there is exactly one inclusion-minimal cover, the union of the closed runs. For $m>k$ all inclusion-minimal covers keep exactly $k-1$ of the $m-1$ intervening gaps open and fill the rest. To see this, remove any displayed run meeting no required words and trim each remaining run to the outermost required ends within it. These ends are legal. Each trimmed run joins a consecutive block of required runs. If there are fewer than $k$ blocks and an intervening gap is filled, open it. This strictly shrinks the display and stays within the limit. Conversely, shrinking any remaining bridge between required runs would introduce a new run, exceeding the limit. The price is the enclosing span less the total lengths of the open gaps. Ignore prices over $B$. Empty requirements have the empty minimal cover.
+
+**Nesting.** Let $R^{(i)}$ be the closed obligations at level $i$. Given a feasible path $z_1,\ldots,z_L$, recursively shrink its first display to a minimal cover of $R^{(1)}$ inside $z_1$, then each later one to a minimal cover of $R^{(i)}\cup z'_{i-1}$ inside $z_i$. Each step is possible by inclusion and the preceding argument. Thus enumerating just those minimal covers, inheriting the entire previous choice, is necessary and sufficient for reachability. A single cheapest prefix can fail. For example, with two runs allowed, take the three single words at positions 0, 3 and 7. A first budget of six allows either bridge. At the second level require $[0,1)$ and $[3,8)$ with budget seven. Filling the shorter first gap leaves a later requirement of eight words. Filling the longer second gap yields a six-word path through both levels.
+
+For a requested first hit at level $j$ add a complete human alternative to every $R^{(i)}$ for $i\ge j$. Test each acceptable alternative and take their union of possibilities. This procedure never requires the system to identify a human answer. It is an upper bound computed after grading. Every existing legal path gives a witness in the unrestricted search. If the hit passes a later level in isolation, the earlier or future commitments can still make that hit unreachable on a full path. The existence result does not imply that a real reader can find or rank the path without the answer key.
+
+## 973. A differentiable training objective for complete edit groups
+
+[Study](MYRTLE.md) · [Schedule](MYRTLE-FIT.md) · [Finite differences](tests/test_myrtle.py) · [Numerical correction](MYRTLE-PULLBACK.md)
+
+Let $s_{ic}$ be the score of class $c$ for one independently read example $i$ with true class $y_i$. Write $d_{ic}=s_{ic}-s_{iy_i}$ for $c\ne y_i$. An assignment of labels to a training group receives the sum of the corresponding scores. Give mass proportional to the exponential of that sum to the correct assignment and to each assignment making exactly one substitution. The negative log probability of the correct assignment is
+
+$$
+ L_G=\log\left(1+\sum_{i\in G}\sum_{c\ne y_i}e^{d_{ic}}\right).
+$$
+
+If any member is classified incorrectly, at least one $d_{ic}\ge0$. Thus the indicator of group failure is at most $L_G/\log 2$. With ordinary per-example cross-entropies $L_i$, we have $\max_i L_i\le L_G\le\sum_i L_i$ since the product of $1+\sum_{c\ne y_i}e^{d_{ic}}$ contains every term in the group denominator and additional nonnegative terms. This is a surrogate and the bound can be loose. In particular it cannot certify that edits will actually be handled correctly.
+
+Each wrong-class score has derivative $e^{d_{ic}-L_G}$, and the correct score derivative is minus the sum of those derivatives on its row. The individual gradients sum to zero over classes. All competition between versions occurs in training through a common denominator. At inference each prediction uses its own passage and question. A class outside the response vocabulary has no supervised logit. Such observations count as failures in the evaluation even when they have no training gradient.
+
+For a relative-position gather $Y_{ij}=X_{i,b(i,j)}$ the derivative with respect to each $X_{ik}$ is $\sum_{j:b(i,j)=k}\partial L/\partial Y_{ij}$. A monotone row of the index map makes each nonempty preimage contiguous. Assigning the entire sum to its first element and zeroing empty buckets implements the same adjoint with no conflicting writers. This identity concerns the local derivative. It cannot certify reproducibility of the training framework on arbitrary hardware.
+
+## 974. The lexicographically best reachable evidence path
+
+[Event selection](PEPPER.md) · [Frozen ordering](PEPPER-PATH.md) · [Native code](native/pepper.cpp) · [Exhaustive tests](tests/test_pepper.py)
+
+Let $\mathcal F$ be the nonempty set of paths satisfying all physical budgets, required intervals and nesting. Take a fixed ordered list $(E_i,j_i)_{i=1}^m$. A hit at position $i$ requires every word of the possibly separated source set $E_i$ to be visible at width $j_i$. Write $v_i(z)\in\{0,1\}$ for this event. Start with $\mathcal F_0=\mathcal F$. At step $i$ keep the paths with $v_i=1$ if any survive, otherwise keep all remaining paths. Never commit to a particular witness during this search.
+
+By induction the surviving set equals precisely the paths with the lexicographically largest possible first $i$ bits. If the next hit is possible, its first difference beats every path missing that hit. Otherwise all current paths have zero there. This also proves that a rejected bit cannot become one by enforcing subsequent constraints. It suffices to retain the obligations of accepted bits and test the next extension by §972. Even a hit already visible in a witness must become a new obligation unless earlier obligations already imply it. Adding permitted context to a final witness cannot reverse any accepted hit or turn a rejected one into a hit. For any prefix length the optimal bit vector for that prefix agrees with the full optimum's prefix when the ordering is unchanged.
+
+**Fast rejections.** With at most three runs the smallest one-level cost for four or more required runs is their enclosing length less the two largest gaps. This gives a necessary budget check. Moreover, a gap can be left open only when it and the largest *other* gap suffice to reduce the enclosing cost to the budget. Any gap failing this test is present in every feasible display and can be merged immediately. The rule is exact as a compulsory merge. It cannot certify which of the remaining gaps will be open on the final path. The continuation test still considers all feasible choices when the cheapest prefix cannot extend.
+
+Lexicographic optimality does not imply a maximum expected number of hits. For example, a two-word budget might fit either one high-priority two-word answer of mass 0.4 or two adjacent single-word alternatives of mass 0.3 each. With suitable separation the first priority would spend the whole budget for 0.4 and lose the alternative total 0.6. Scoring quality, the event order and which hypotheses were supplied therefore remain empirical questions.
+
+## 975. Exact correction for repeated exposure of a source address
+
+Suppose a question has a finite collection of retrieved crops. Each eligible coordinate is a **word position on this page**, separately for start and end. Let $I_x$ be its appearances, $m_x=|I_x|$, and $d_i$ the logit of an appearance minus its crop's null logit. Use a single null outcome with unnormalized weight one. Define
+
+$$
+w_x=\frac1{m_x}\sum_{i\in I_x}e^{d_i},\quad
+Z=1+\sum_x w_x,\quad P(x)=w_x/Z.
+$$
+
+If all appearances of a coordinate have a common value, copying that value any number of times leaves every probability unchanged. More generally, replacing each collection $I_x$ by any integer number of complete replicas, separately for each $x$, leaves the distribution unchanged. In contrast, if appearances are added as independent states without the divisor, duplication of the entire collection for a single coordinate multiplies its odds against null by the replication factor. None of these claims make a single unusually high scoring view irrelevant. Copying that view alone can change the mean.
+
+For a nonempty set $Y$ of physically distinct correct coordinates use
+
+$$
+L=\log Z-\frac1{|Y|}\sum_{x\in Y}\frac1{m_x}\sum_{i\in I_x}d_i .
+$$
+
+Write $p(i\mid x)=e^{d_i}/\sum_{j\in I_x}e^{d_j}$ and $U_x$ for the uniform distribution on the copies. Expansion of the logarithm gives
+
+$$
+L=\frac1{|Y|}\sum_{x\in Y}
+\big[-\log P(x)+D_{\rm KL}(U_x\Vert p(\cdot\mid x))\big].
+$$
+
+Indeed the divergence is $\log w_x$ minus the average logit. This is a physical address log loss plus a penalty for disagreement across its copies. The derivative with respect to a copy is $e^{d_i}/(m_x Z)-{\bf1}\{x\in Y\}/(m_x|Y|)$. If there is no target, $L=\log Z$ is the exact null loss. Equalizing copies also applies when two distinct strings happen to display identical tokens. It does not merge separate positions in the source.
+
+For the pooled losses the positive set is formed from complete marked components available in at least one admitted crop. All views of a resulting endpoint participate in its pooled target. A local target still needs its whole component in that crop. This distinction matters at a crop boundary. The argument applies to two marginal distributions. It does not guarantee their highest scoring endpoints make a legal pair, rank the right source first, support a negation, or outperform a direct baseline. See the [experiment](ALMOND-FIT.md).
+
+## 976. Worst conditional answer and regret over two passage forecasts
+
+Let $U_r(I)$ be expected positional F1 of interval $I$ if its true location in this passage follows law $r$. Laws $a,b$ may disagree. On the segment $p_\lambda=\lambda a+(1-\lambda)b$ the expected answer score of any fixed $I$ is affine in $\lambda$. Its worst value over the segment is $\min(U_a(I),U_b(I))$. For regret against an oracle that knows the mixture, write
+
+$$
+R(I,\lambda)=\max_J [U_{p_\lambda}(J)-U_{p_\lambda}(I)].
+$$
+
+This is convex as the maximum of affine functions. Its maximum also occurs at an endpoint, by the defining convexity inequality. Thus the least worst regret among deterministic legal answers is
+
+$$
+\min_I\max\{U_a^*-U_a(I),U_b^*-U_b(I)\},\qquad U_r^*=\max_J U_r(J).
+$$
+
+This solves a different question from maximizing the lower score. If one model is much more diffuse, the lower score may be small even when a single answer is optimal under both models. Regret then vanishes. Neither criterion guarantees correctness given a misspecified model or an absent passage.
+
+To calculate every $U_r$ on $n$ positions with maximum length $B$, add each interval's probability to a difference array at its beginning and subtract it at the end, in a row indexed by its length $l$. Vertical or horizontal storage order does not matter. Prefix summation gives $c_{tl}$, the probability of a true span of length $l$ covering position $t$. For each proposed length $k$, define $f_{tk}=\sum_l 2c_{tl}/(k+l)$. A sliding sum over positions in $I$ gives its exact expected F1. Interchanging the finite sums proves the identity. Work is $O(nB^2)$ and storage $O(nB)$ per model, including every candidate interval. This is the [earlier expected-overlap technique](#885-a-field-that-answers-every-expected-word-overlap-query) applied to a set of competing predictions.
+
+If success also requires a correct passage then a conditional utility must be scaled by the probability of that passage. A conditional certificate within one passage cannot be used as an unconditional guarantee. The [study](MANGO-RISK.md) treats the source decision explicitly.
+
+## 977. The first decision can require a bundle of reads
+
+Consider any question with predicted source probabilities $p_1\ge\ldots\ge p_K\ge0$, cheap response value $0\le c\le p_1$ and predicted paid values $s_j=\sum_{i\le j}p_i$ for $j>0$. These are forecasts. The realized benefit of a paid response can have either sign.
+
+Let $h$ maximize $(s_j-c)/j$ over positive depths, using the last maximizer. The segment joining $(0,c)$ to $(h,s_h)$ lies above each earlier point by definition. Every later increment is a single $p_i$. They decrease and the first one cannot exceed that line's slope, since otherwise extending the line to $h+1$ would raise the average. This forms a concave majorant. It is the least one because it joins points of the original curve and concavity forces every upper bound above the joining segments.
+
+For a total integer budget $B$, give the first $h$ units of each question this common slope and subsequent units their original increments. Take the $B$ largest unit slopes over all questions, using a stable ordering of questions then units to break ties. This is feasible because each question receives a prefix. It attains the largest possible sum of the concave majorants and hence bounds the integer optimum from above. At most one initial bundle is partial. All others attain their exact predicted value, even in ties. For that one partial bundle at depth $j$, the upper bound minus the realized surrogate is
+$$
+c+j(s_h-c)/h-s_j.
+$$
+It is nonnegative and at most one. Thus over $N$ questions the mean surrogate is within $1/N$ of the best integer allocation, and it is optimal when no bundle is split. This gives no guarantee for human answers or measured time.
+
+For comparison, a query-independent mixture draws a fixed policy with probabilities independent of the question. Its expected cost and expected scores are convex combinations of the fixed points. With a single score and fixed mean paid depth, an extremizer uses at most two depths, taking the best score at each. With several simultaneous floors the minimum cost is instead a linear program in the mixture weights. A mixture that maximizes F1 alone can fail the other floors. [Test](MANGO-WORK.md)
+
+## 978. The price of matching several quality constraints
+
+[QUINCE](evidence/QUINCE.md) compares a variable number of purchases with a stronger reference class than a single depth. Write $c_i$ for the charge of a fixed policy and $q_i$ for its vector of answer F1, correct-source rate and mean F1 on each of two fixed hard groups. With a fixed query population these four numbers are means of per-request outcomes on fixed sets, so a query-independent probability mixture $x$ has expected score $\sum_i x_i q_i$. This identity would fail for a ratio with a policy-dependent denominator.
+
+For a target $t$, assign nonnegative prices $\lambda$ to the four quality shortfalls. Every feasible mixture satisfies
+
+$$
+\sum_i x_i c_i
+\ge \lambda^\top t+\sum_i x_i(c_i-\lambda^\top q_i)
+\ge \lambda^\top t+\min_i(c_i-\lambda^\top q_i).
+$$
+
+Thus any feasible weights and nonnegative prices producing the same number certify the cheapest possible mixture. A standard-form linear program with four surplus variables and one normalization constraint has a basic optimum using at most five policies when feasible. Removing duplicate decisions does not change the result. Adding a common unit to every charge shifts both bounds by one, including when a policy uses zero reads. These checks are performed for both margins, with and without shortened readers.
+
+A useful consequence is an *upper* limit on the cost of a new policy. If the measured feasible mixture costs $C$, any claim of a factor of two against the cheapest mixture requires a new charge at most $C/2$. Expanding the control set can only tighten this requirement. In the second QUINCE queue $C=1.50163475749$ at the one-point margin. With 2,048 requests and integral read counts the permitted total is at most 1,537. It must still be possible to match all quality limits and show a positive paired advantage at equal work. A price certificate puts no lower bound on the time of a different hardware implementation.
+
+## 979. The value of keeping a second address open
+
+[PAPAYA](evidence/PAPAYA.md) orders requests before new joint reading. Let $p_i$ assign mass to each of the eight possible sources and $1-\sum_i p_i$ to the event that the right source is missing. Suppose an answer quotes from source $j$ and has token-overlap utility $U$ conditional on $j$ being correct. Give each source a fixed positive weight $w_i$. In the model a perfect inspection of the retrieval set can obtain one unit from the correct source if present and none otherwise. Reward is zero for a wrong address. Its expected improvement over the proposed answer is
+
+$$
+\sum_{i\ne j} w_i p_i + w_j p_j(1-U).
+$$
+
+For independent sets of possible source forecasts and conditional utilities, the worst case uses the lowest utility and the largest of the displayed expressions over source models. This follows by conditioning on each true address, and from the nonpositive coefficient of $U$. The score measures opportunity under the model. It has no information about how many attempts a real inspection needs. Maximizing it can starve other questions.
+
+## 980. How to price every prefix without using future replies
+
+Fix a permutation of requests determined from their initial observations. For each request, fix a deterministic policy whose $k$th attempt and decision to continue depend only on the initial observations and replies through attempt $k-1$. Let $d_i$ be the eventual number of attempts on request $i$ and $B$ an integer budget. If the requests are completed in order until the budget runs out, the number used on request $i$ equals
+
+$$
+r_i=\min\left(d_i,\left[B-\sum_{h<i}d_h\right]_+\right).
+$$
+
+At the start the balance is $B$. Each completed item deducts exactly $d_i$. The first incomplete item exhausts the balance and leaves zero for every later request, proving the formula by induction. Even when $d_i$ is unknown before opening, a reader can stop exactly after the $r_i$th reply because the remaining balance is observable and the decision to request one more reply uses only the paid prefix. Thus at most one positive prefix is interrupted. In particular a candidate ending up outside the purchased prefix cannot affect the response. A policy sorting by the completed $d_i$ would violate the hypothesis.
+
+For a replay, write each completed reward as an increment relative to its cheap fallback. Evaluate the cumulative sum in the committed order. At a cutoff, add the increments of all complete items and, if necessary, a single partial increment. The same computation applies to charged work. The direct evaluator checks this identity on the selected requests and the prefix audit checks the corresponding winners and bills. Permuting priorities and then completing requests is distinct from permuting the final $r_i$ and enforcing those exact depths. The first preserves feedback and the second destroys the association between each request and its eventual depth.
+
+## 981. Exact allocation with repeated requests and rising priorities
+
+Consider finitely many requests. The $k$th call on request $i$ receives a real bid $b_{ik}$ determined by that request's known observations and its first $k-1$ paid replies. Either the next bid or a terminal decision follows each call. Identical copies follow the same path. Choose the largest currently available bid, breaking ties by request index and then copy index. Stop on exhausting the budget or the available calls.
+
+**Claim.** Sort the potential events by decreasing $p_{ik}=\min_{1\le t\le k} b_{it}$, then by increasing request, copy and step. Any prefix equals the literal service order. This extends [the queue budget](#731-a-single-price-that-enforces-a-queue-budget) to replicated tied bursts.
+
+At a decision, let $x$ be the largest exposed bid. For the selected copy, take the longest consecutive run starting there whose bids are at least $x$. This run is served consecutively because the other exposed bids do not change and the same tie order continues to favor the selected copy. Its next bid, if present, is strictly below $x$. Run prices are therefore nonincreasing. Within this run the prefix minimum is exactly $x$ since the first bid is $x$ and all earlier ones were at least $x$. Any competing run with the same price starts with a tied bid, so the selected request and copy precede it in the stated order. Induction over the runs proves the claim, including a final interrupted run. It does not cover cross-request updates, dependence on future replies or randomized replicas with different hidden states.
+
+For each request, put all consecutive steps of equal prefix minimum into one burst of length $d$. For a draw with $w_g$ copies of article $g$, the burst of an item in $g$ costs $w_g d$. For each burst boundary precompute the vector of cumulative calls by article and an analogous vector for each outcome, using increments $v_{ik}-v_{i,k-1}$ relative to the preceding paid state. A dot product with $w$ gives cost through that boundary. These costs are nondecreasing. Binary search for the last affordable boundary, including every zero-copy burst at that price. Add the weighted increments through it to the weighted fallback. If any calls remain before the next unaffordable boundary, divide the remainder by $d$. The quotient counts complete replicas and the residue counts steps of the next. Add exactly those increments. This telescopes to the total of the outcomes at the actual paid depths of the replicated queue. In particular a draw need only reweight **prefixes**, never the final choices on the original queue.
+
+[Replicated-queue check](evidence/GUAVA.md) · [Literal and indexed allocation](src/guava.py) · [Tests](tests/test_guava.py)

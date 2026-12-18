@@ -1,0 +1,3 @@
+# Correct a probability sum before ranking the queue
+
+The [priority plan](PAPAYA-ORDER.md) specifies division by the greater of one and the row total. The initial pilot applied that rule to source classifiers but accepted the earlier compact mean as a unit vector. Some components were originally single precision. The compact mean had totals up to 1.000000051281 on pilot, 1.000000063214 on tuning and 1.000000057365 on the second queue. This tripped the invariant before saving the pilot order. The original `src/papaya_order.py` digest was `885e48515e291e2dc64f51ab424a5895881d6dda28139ffee5946c96fdc45d68`. Apply the specified normalization to that input too. Do not relax the invariant or alter any prior comparison. No adaptive grades have been computed.

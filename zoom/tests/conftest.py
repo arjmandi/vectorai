@@ -51,6 +51,11 @@ class WithMLX(pytest.Module):
 def pytest_pycollect_makemodule(module_path, parent):
     if module_path.name in TORCH_AT_IMPORT:
         return WithTorch.from_parent(parent, path=module_path)
-    if module_path.name == "test_clerk_grade.py":
+    if module_path.name in {
+        "test_clerk_grade.py",
+        "test_myrtle.py",
+        "test_myrtle_bucket.py",
+        "test_sumac_net.py",
+    }:
         return WithMLX.from_parent(parent, path=module_path)
     return None

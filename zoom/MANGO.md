@@ -1,0 +1,15 @@
+# Can a user stop on a cheap answer after an actual search?
+
+[Three goals](GOALS-UPDATE.md) · [Earlier cost bound](evidence/RUE.md) · [Context forecast](evidence/MAPLE.md) · [Compact source model](evidence/SUMAC.md) · [Earlier open queues](evidence/PEAR.md)
+
+The context predictor preserves more details of the answer. The newer compact network is better at choosing between two supplied sources. This exploratory study puts both back in an eight-candidate open search. It asks how far reliable **stops before the first full read** can move the budget when the first reply changes. We already know that stopping on the old proposal cannot halve the historical service time at its measured rates. The new proposal may also cost too much. It must pay the full price of both representations wherever it uses both.
+
+## Measurements to seal before doing anything with answers
+
+Use the identical YEW and PEAR queues with 2,048 requests per split, starting with tune and then check, from separate groups of SQuAD training articles. No extra true passages. Keep the prior ordering, index membership, source identifiers, crop boundaries, 30 WordPiece cap and all unanswerable retrieval failures. Freeze the original forecasts from the actual query and source record. Also take the ninth-layer retrieval states, checking exact token and source positions against those forecasts. Do not mix in teacher readings. Capture the equilibrium, single step and direct SUMAC readers on all eight candidates independently. For each proposal decoder keep its original, discrete answer plus enough numerical statistics to test source choice, interval concentration, and agreement. Include a plain endpoint mixture, each constituent on its own, and the unchanged locator.
+
+The two candidate types are scored using matched word coordinates. Merge by **position**, never by a reference string. Measure whether uncertainty in the answer is more useful when the cheap readers agree, and whether that gain survives the work needed for the second model. Compare a fixed expensive read and all widths including the original and adapted reader with the best query-independent mixture at the same mean paid count. Count every new full or shortened 12-layer joint question and passage run as a read, in addition to the complete count and time of compact proposals. Do not charge a shortened read as a fraction of a call. Report token work separately. Use the same hard-case definitions and full eight-read comparison as PEAR. Retain the strict and one-point floors on all four quality measures.
+
+## Decision rule
+
+Freeze the policy families and the order for choosing among them before inspecting their grades. Select on tune only and evaluate all frozen choices on check. Re-select the strongest fixed and mixture controls inside 10,000 paired article resamples. Isolate whether the solve itself helps. A good result must survive open retrieval, selection on another split and the 10,000-request cost test. Work on precomputed forecasts and paid-response replays is for diagnosis. **No result on these small queues can pass the wall-clock goal.**

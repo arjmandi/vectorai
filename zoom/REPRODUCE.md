@@ -3134,7 +3134,7 @@ Keep the per-question orders local. The aggregate inventory separates native, ce
 
 ## DF. Rebuild the research report
 
-The [decision brief and research supplement](output/pdf/Vectorai-Research.pdf) and [two-page summary](output/pdf/Vectorai-Checkpoint.pdf) are already built. The first 21 pages of the full report give the decisions and worked examples. Page 22 links to the studies and the topic and page indexes. Each subsequent experiment page lists the supporting files. For the report build use the CPU installation and the plotting and PDF requirements listed in `requirements-macos.txt`. The source figures use the included numerical records, including the trained field and its harmonic inputs. No new training or generation is required.
+The [decision brief and research supplement](output/pdf/Vectorai-Research.pdf) and [short summary](output/pdf/Vectorai-Checkpoint.pdf) are already built. The first 21 pages of the full report give the decisions and worked examples. Page 22 links to the studies and the topic and page indexes. Each subsequent experiment page lists the supporting files. For the report build use the CPU installation and the plotting and PDF requirements listed in `requirements-macos.txt`. The source figures use the included numerical records, including the trained field and its harmonic inputs. No new training or generation is required.
 
 ```sh
 python -m reports.snapshot
@@ -8894,6 +8894,531 @@ python -um experiments.sorrel_limits original eval export
 refresh_vectorai_receipt SORREL-ORIGINAL-EVAL-LIMIT
 python -um experiments.sorrel_limits original eval replay
 python -um experiments.sorrel_limits original eval verify
+```
+
+## MN. Repair containment probabilities and audit ranking changes
+
+[The original comparison](evidence/SORREL-ORDER.md) uses MC–MG and the pre-existing neural observations. The independent computation checks an order bound on every example and a bisection solution on every crop.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sorrel_order.py
+python -um experiments.sorrel_order original val export
+refresh_vectorai_receipt SORREL-ORIGINAL-VAL-ORDER
+python -um experiments.sorrel_order original val replay
+python -um experiments.sorrel_order original val verify
+python -um experiments.sorrel_order original eval export
+refresh_vectorai_receipt SORREL-ORIGINAL-EVAL-ORDER
+python -um experiments.sorrel_order original eval replay
+python -um experiments.sorrel_order original eval verify
+```
+
+## MO. Reproduce interval coarsening on all original articles
+
+[TARRAGON](evidence/TARRAGON-RESOLUTION.md) uses MC–MG and MN. Build with the native compiler and Python environment specified above. Each request reconstructs the physical interval population and solves at the five prescribed stopping rules. The replay compares all numerical outputs via per-panel hashes.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_tarragon*.py
+python -um experiments.tarragon_resolution original val export
+refresh_vectorai_receipt TARRAGON-ORIGINAL-VAL-RESOLUTION
+python -um experiments.tarragon_resolution original val verify
+python -um experiments.tarragon_resolution original eval export
+refresh_vectorai_receipt TARRAGON-ORIGINAL-EVAL-RESOLUTION
+python -um experiments.tarragon_resolution original eval verify
+```
+
+## MP. Test supervised reading with distractors on selection
+
+[BORAGE selection](evidence/BORAGE-SELECTION.md) follows ML, MI and the original full-page observations. Use the same candidate parent and crop for both readers. The recorded neural digest is specific to the stated runtime. These are selection scores.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_borage*.py tests/test_cumin*.py
+python -um experiments.cumin_read train export
+refresh_vectorai_receipt CUMIN-READ-TRAIN
+python -um experiments.cumin_read train verify
+python -um experiments.borage_fit export
+refresh_vectorai_receipt BORAGE-FITTED
+python -um experiments.borage_fit verify
+python -um experiments.borage_score val scores export
+refresh_vectorai_receipt BORAGE-VAL-SCORES
+python -um experiments.borage_score val scores verify
+python -um experiments.borage_score val choices export
+refresh_vectorai_receipt BORAGE-VAL-CHOICES
+python -um experiments.borage_score val choices verify
+python -um experiments.borage_grade val qa export
+refresh_vectorai_receipt BORAGE-VAL-QA
+python -um experiments.borage_grade val qa replay
+python -um experiments.borage_grade val qa verify
+python -um experiments.borage_score val views export
+refresh_vectorai_receipt BORAGE-VAL-VIEWS
+python -um experiments.borage_score val views verify
+python -um experiments.borage_grade val display export
+refresh_vectorai_receipt BORAGE-VAL-DISPLAY
+python -um experiments.borage_grade val display replay
+python -um experiments.borage_grade val display verify
+python -um experiments.borage_pair val export
+refresh_vectorai_receipt BORAGE-VAL-PAIRED
+python -um experiments.borage_pair val replay
+python -um experiments.borage_pair val verify
+```
+
+## MQ. Choose one solving rule per reader without transfer labels
+
+[TARRAGON selection](evidence/TARRAGON-SELECTION.md) follows MP and MM through MO. Include all the additional adapted controls and apply the same source constraints. The last three commands export, replay and independently check the paired comparison.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sorrel*.py tests/test_tarragon*.py
+python -um experiments.sorrel_limits trained val export
+refresh_vectorai_receipt SORREL-TRAINED-VAL-LIMIT
+python -um experiments.sorrel_limits trained val replay
+python -um experiments.sorrel_limits trained val verify
+python -um experiments.sorrel_order trained val export
+refresh_vectorai_receipt SORREL-TRAINED-VAL-ORDER
+python -um experiments.sorrel_order trained val replay
+python -um experiments.sorrel_order trained val verify
+python -um experiments.tarragon_resolution trained val export
+refresh_vectorai_receipt TARRAGON-TRAINED-VAL-RESOLUTION
+python -um experiments.tarragon_resolution trained val verify
+python -um experiments.tarragon_controls val export
+refresh_vectorai_receipt TARRAGON-CONTROL-VAL
+python -um experiments.tarragon_controls val verify
+python -um experiments.tarragon_place original val export
+refresh_vectorai_receipt TARRAGON-ORIGINAL-VAL-PATHS
+python -um experiments.tarragon_place original val verify
+python -um experiments.tarragon_place trained val export
+refresh_vectorai_receipt TARRAGON-TRAINED-VAL-PATHS
+python -um experiments.tarragon_place trained val verify
+python -um experiments.tarragon_grade val export
+refresh_vectorai_receipt TARRAGON-VAL-GRADED
+python -um experiments.tarragon_grade val replay
+python -um experiments.tarragon_grade val verify
+```
+
+## MR. Lock 1,040 English views per question
+
+After MK and MQ, preserve both [the original transfer study](GINGER-LOCK.md) and [the additional interval choices](TARRAGON-TRANSFER.md). Complete and verify the English predictions before any access to transfer grades. The lock binds earlier receipts to both sets of predictions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_ginger*.py tests/test_tarragon*.py
+python -um experiments.ginger_read trained export
+refresh_vectorai_receipt GINGER-TRAINED-READS
+python -um experiments.ginger_read trained verify
+python -um experiments.ginger_choose trained scores export
+refresh_vectorai_receipt GINGER-TRAINED-SCORES
+python -um experiments.ginger_choose trained scores verify
+python -um experiments.ginger_choose trained paths export
+refresh_vectorai_receipt GINGER-TRAINED-PATHS
+python -um experiments.ginger_choose trained paths verify
+python -um experiments.tarragon_transfer original export
+refresh_vectorai_receipt TARRAGON-ORIGINAL-ENGLISH
+python -um experiments.tarragon_transfer original verify
+python -um experiments.tarragon_transfer trained export
+refresh_vectorai_receipt TARRAGON-TRAINED-ENGLISH
+python -um experiments.tarragon_transfer trained verify
+```
+
+```sh
+refresh_vectorai_receipt GINGER-EVAL-PREDICTIONS
+shasum -c GINGER-EVAL-PREDICTIONS.sha256
+```
+
+## MS. Test both English comparisons at the frozen thresholds
+
+[GINGER](evidence/GINGER.md) and [TARRAGON English](evidence/TARRAGON-ENGLISH.md) follow MR. Use all 1,031 requests. The anonymous aggregates support replay. Full verification additionally requires the original inputs and intermediate numerical records.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c GINGER-EVAL-PREDICTIONS.sha256
+python -m pytest -q tests/test_ginger*.py tests/test_tarragon*.py
+python -um experiments.ginger_grade export
+refresh_vectorai_receipt GINGER-GRADED
+python -um experiments.ginger_grade replay
+python -um experiments.ginger_grade verify
+python -um experiments.tarragon_grade english export
+refresh_vectorai_receipt TARRAGON-ENGLISH-GRADED
+python -um experiments.tarragon_grade english replay
+python -um experiments.tarragon_grade english verify
+```
+
+## MT. Test whether a larger reader responds to human edits
+
+[DAISY](evidence/DAISY.md) uses the same exposures as LR and the existing Qwen3 4B four-bit model. Initialize the frozen model environment as in the earlier gathered-path runs. The separate Python 3.11 executable uses MLX 0.27.1. The input and fitted rule commands use the project environment. Readouts are resumable only with matching signatures. Allow several hours for the three source passes.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_daisy*.py tests/test_clover*.py
+python -um experiments.daisy_inputs
+refresh_vectorai_receipt DAISY-INPUTS
+/opt/homebrew/bin/python3.11 -um experiments.daisy_pilot
+refresh_vectorai_receipt DAISY-PILOT
+/opt/homebrew/bin/python3.11 -um experiments.daisy_read train
+refresh_vectorai_receipt DAISY-TRAIN-READ
+/opt/homebrew/bin/python3.11 -um experiments.daisy_read dev
+refresh_vectorai_receipt DAISY-DEV-READ
+/opt/homebrew/bin/python3.11 -um experiments.daisy_read test
+refresh_vectorai_receipt DAISY-TEST-READ
+python -um experiments.clover_fit daisy
+refresh_vectorai_receipt CLOVER-DAISY-FIT
+python -um experiments.clover_predict daisy dev
+refresh_vectorai_receipt CLOVER-DAISY-DEV-VOTES
+python -um experiments.clover_grade daisy dev export
+refresh_vectorai_receipt CLOVER-DAISY-CHOICE
+python -um experiments.clover_grade daisy dev replay
+python -um experiments.clover_grade daisy dev verify
+python -um experiments.clover_predict daisy test
+refresh_vectorai_receipt CLOVER-DAISY-TEST-VOTES
+python -um experiments.clover_grade daisy test export
+refresh_vectorai_receipt CLOVER-DAISY-COMPARISONS
+python -um experiments.clover_grade daisy test replay
+python -um experiments.clover_grade daisy test verify
+```
+
+## MU. Assess trained reading on every Natural Questions page
+
+After MP, use the same trained reader on all 7,830 evaluation pages. Verify the recurrent source coordinates before comparing the two independent readers in [BORAGE](evidence/BORAGE.md). Account for the refitted thresholds and retain wrong, refused and multi-part cases.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_borage*.py tests/test_cumin*.py
+python -um experiments.cumin_read validation export
+refresh_vectorai_receipt CUMIN-READ-VALIDATION
+python -um experiments.cumin_read validation verify
+python -um experiments.borage_score eval scores export
+refresh_vectorai_receipt BORAGE-EVAL-SCORES
+python -um experiments.borage_score eval scores verify
+python -um experiments.borage_score eval choices export
+refresh_vectorai_receipt BORAGE-EVAL-CHOICES
+python -um experiments.borage_score eval choices verify
+python -um experiments.borage_score eval views export
+refresh_vectorai_receipt BORAGE-EVAL-VIEWS
+python -um experiments.borage_score eval views verify
+python -um experiments.borage_grade eval qa export
+refresh_vectorai_receipt BORAGE-EVAL-QA
+python -um experiments.borage_grade eval qa replay
+python -um experiments.borage_grade eval qa verify
+python -um experiments.borage_grade eval display export
+refresh_vectorai_receipt BORAGE-EVAL-DISPLAY
+python -um experiments.borage_grade eval display replay
+python -um experiments.borage_grade eval display verify
+python -um experiments.borage_pair eval export
+refresh_vectorai_receipt BORAGE-EVAL-PAIRED
+python -um experiments.borage_pair eval replay
+python -um experiments.borage_pair eval verify
+```
+
+## MV. Vary source resolution at fixed display sizes
+
+Use the original and adapted reader receipts in MO, MQ and MU. Keep the two readers separate during inference. First verify the trained consistency corrections and numerical solver, then compute the extended controls and [full 1,040-policy check](evidence/TARRAGON.md).
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sorrel*.py tests/test_tarragon*.py
+python -um experiments.sorrel_limits trained eval export
+refresh_vectorai_receipt SORREL-TRAINED-EVAL-LIMIT
+python -um experiments.sorrel_limits trained eval replay
+python -um experiments.sorrel_limits trained eval verify
+python -um experiments.sorrel_order trained eval export
+refresh_vectorai_receipt SORREL-TRAINED-EVAL-ORDER
+python -um experiments.sorrel_order trained eval replay
+python -um experiments.sorrel_order trained eval verify
+python -um experiments.tarragon_resolution trained eval export
+refresh_vectorai_receipt TARRAGON-TRAINED-EVAL-RESOLUTION
+python -um experiments.tarragon_resolution trained eval verify
+python -um experiments.tarragon_controls eval export
+refresh_vectorai_receipt TARRAGON-CONTROL-EVAL
+python -um experiments.tarragon_controls eval verify
+python -um experiments.tarragon_place original eval export
+refresh_vectorai_receipt TARRAGON-ORIGINAL-EVAL-PATHS
+python -um experiments.tarragon_place original eval verify
+python -um experiments.tarragon_place trained eval export
+refresh_vectorai_receipt TARRAGON-TRAINED-EVAL-PATHS
+python -um experiments.tarragon_place trained eval verify
+python -um experiments.tarragon_grade eval export
+refresh_vectorai_receipt TARRAGON-EVAL-GRADED
+python -um experiments.tarragon_grade eval replay
+python -um experiments.tarragon_grade eval verify
+```
+
+## MW. Keep every complete public passage
+
+Use the earlier matched screens at each width, first for fitting on 887 questions and then on all 7,830. The [SAFFRON](evidence/SAFFRON.md) grade independently checks visibility obligations, earlier reader counts and what would be possible if a label-aware analyst could select the answer from the same finite menu.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_saffron*.py
+python -um experiments.saffron_fit export
+refresh_vectorai_receipt SAFFRON-FITTED
+python -um experiments.saffron_fit replay
+python -um experiments.saffron_fit verify
+python -um experiments.saffron_choices val export
+refresh_vectorai_receipt SAFFRON-VAL-CHOICES
+python -um experiments.saffron_choices val verify
+python -um experiments.saffron_choices eval export
+refresh_vectorai_receipt SAFFRON-EVAL-CHOICES
+python -um experiments.saffron_choices eval verify
+python -um experiments.saffron_grade val export
+refresh_vectorai_receipt SAFFRON-VAL-GRADED
+python -um experiments.saffron_grade val replay
+python -um experiments.saffron_grade val verify
+python -um experiments.saffron_grade eval export
+refresh_vectorai_receipt SAFFRON-EVAL-GRADED
+python -um experiments.saffron_grade eval replay
+python -um experiments.saffron_grade eval verify
+```
+
+## MX. Compare a compact joint reader with matched neural controls
+
+Run [SUMAC](evidence/SUMAC.md) in the main environment with Python 3.13 and MLX 0.32.5. Use the existing ninth-layer retrieval vectors and training targets from ROWAN plus the earlier HEMLOCK addresses. Fit only under a fresh output directory with no prior checkpoints. The selected model, direct comparison and one-update control each get their own optimization. Keep grading separate. The replay verifies the trial tables from anonymous totals alone. The verification step repeats every underlying comparison.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_sumac*.py
+python -um experiments.sumac_train solve pilot
+refresh_vectorai_receipt SUMAC-PILOT-SOLVE-TRAINED
+python -um experiments.sumac_train solve check_pilot
+python -um experiments.sumac_train step pilot
+refresh_vectorai_receipt SUMAC-PILOT-STEP-TRAINED
+python -um experiments.sumac_train step check_pilot
+python -um experiments.sumac_train direct pilot
+refresh_vectorai_receipt SUMAC-PILOT-DIRECT-TRAINED
+python -um experiments.sumac_train direct check_pilot
+python -um experiments.sumac_train solve fit
+refresh_vectorai_receipt SUMAC-SOLVE-TRAINED
+python -um experiments.sumac_train solve verify
+python -um experiments.sumac_train step fit
+refresh_vectorai_receipt SUMAC-STEP-TRAINED
+python -um experiments.sumac_train step verify
+python -um experiments.sumac_train direct fit
+refresh_vectorai_receipt SUMAC-DIRECT-TRAINED
+python -um experiments.sumac_train direct verify
+python -um experiments.sumac_pairs export
+refresh_vectorai_receipt SUMAC-PAIRS
+python -um experiments.sumac_pairs verify
+python -um experiments.sumac_grade export
+refresh_vectorai_receipt SUMAC-GRADED
+python -um experiments.sumac_grade replay
+python -um experiments.sumac_grade verify
+```
+
+## MY. Bound semantic zoom over any legal set of words
+
+Reproduce all title rows in MW before combining them with the [BASIL](evidence/BASIL.md) diagnostic. The small synthetic examples enumerate all word subsets to check the minimal-cover search. The primary estimates are answer-key ceilings with obligations carried through all levels.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_basil*.py
+python -um experiments.basil_grade val export
+refresh_vectorai_receipt BASIL-VAL-GRADED
+python -um experiments.basil_grade val replay
+python -um experiments.basil_grade val verify
+python -um experiments.basil_grade eval export
+refresh_vectorai_receipt BASIL-EVAL-GRADED
+python -um experiments.basil_grade eval replay
+python -um experiments.basil_grade eval verify
+```
+
+## MZ. Exact placement for a fixed prediction order
+
+[PEPPER](evidence/PEPPER.md) needs the trained TARRAGON path inputs, SAFFRON commitments and BASIL upper bounds. Keep the 887-row choice before the 7,830-row test. Replay uses saved aggregates. Verification rebuilds the choices and grades from private inputs.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_pepper*.py
+python -um experiments.pepper_place val pilot
+python -um experiments.pepper_place val export
+refresh_vectorai_receipt PEPPER-VAL-VIEWS
+python -um experiments.pepper_place val verify
+python -um experiments.pepper_grade val export
+refresh_vectorai_receipt PEPPER-VAL-GRADED
+python -um experiments.pepper_grade val replay
+python -um experiments.pepper_grade val verify
+python -um experiments.pepper_place eval export
+refresh_vectorai_receipt PEPPER-EVAL-VIEWS
+python -um experiments.pepper_place eval verify
+python -um experiments.pepper_grade eval export
+refresh_vectorai_receipt PEPPER-EVAL-GRADED
+python -um experiments.pepper_grade eval replay
+python -um experiments.pepper_grade eval verify
+```
+
+## NA. Construct a source-isolated hard-negative fitting panel
+
+[ALMOND](evidence/ALMOND-INPUTS.md) uses earlier CARAWAY and CUMIN inputs and all 16 pinned training files. Cache one download at a time. Export resumes from a verified contiguous prefix. To check a reconstruction independently after the listed steps, run `python -um experiments.almond_inputs rebuild`. This downloads each file again. The pilot checks the CPU reference, a scalar gradient implementation and exact repeated updates on MLX.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_almond*.py
+python -um experiments.almond_exclude export
+refresh_vectorai_receipt ALMOND-EXCLUDED
+python -um experiments.almond_exclude verify
+python -um experiments.almond_inputs pilot
+python -um experiments.almond_inputs export
+refresh_vectorai_receipt ALMOND-INPUTS
+python -um experiments.almond_inputs verify
+python -um experiments.almond_pilot export
+refresh_vectorai_receipt ALMOND-PILOT
+python -um experiments.almond_pilot verify
+```
+
+## NB. Test a stop before the first full read after open retrieval
+
+[MANGO](evidence/MANGO.md) reuses the unmarked YEW forecasts, all three SUMAC models, full PEAR receipt comparisons and 11 paid response prices. Seal the work and all rankings on both queues before scoring. The replay action rebuilds summaries, fixed mixtures and paired intervals from the released article counts.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_mango*.py
+python -um experiments.mango_capture pilot export
+refresh_vectorai_receipt MANGO-PILOT-VIEWS
+python -um experiments.mango_capture pilot verify
+python -um experiments.mango_capture tune export
+refresh_vectorai_receipt MANGO-TUNE-VIEWS
+python -um experiments.mango_capture tune verify
+python -um experiments.mango_capture check export
+refresh_vectorai_receipt MANGO-CHECK-VIEWS
+python -um experiments.mango_capture check verify
+python -um experiments.mango_work pilot export
+refresh_vectorai_receipt MANGO-PILOT-BUDGETS
+python -um experiments.mango_work pilot verify
+python -um experiments.mango_work tune export
+refresh_vectorai_receipt MANGO-TUNE-BUDGETS
+python -um experiments.mango_work tune verify
+python -um experiments.mango_work check export
+refresh_vectorai_receipt MANGO-CHECK-BUDGETS
+python -um experiments.mango_work check verify
+python -um experiments.mango_grade tune export
+refresh_vectorai_receipt MANGO-TUNE-GRADED
+python -um experiments.mango_grade tune replay
+python -um experiments.mango_grade tune verify
+python -um experiments.mango_grade check export
+refresh_vectorai_receipt MANGO-CHECK-GRADED
+python -um experiments.mango_grade check replay
+python -um experiments.mango_grade check verify
+```
+
+## NC. Reconstruct the original inputs and every competing placement
+
+[Read contract](ALMOND-READ.md) · [Earlier training panel](evidence/ALMOND-INPUTS.md). Use the CARAWAY and CUMIN reading archives and all original and adapted decisions through PEPPER. Rebuild the neural inputs from unmarked pages, then independently reconstruct the earlier measurements, including all 930 direct displays. The tables contain hashes of private intermediate files. The history program sees labels only for grading the earlier methods. The training program cannot open those intermediate files through its data loader.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_almond*.py
+python -um experiments.almond_pieces export
+refresh_vectorai_receipt ALMOND-PIECES
+python -um experiments.almond_pieces verify
+python -um experiments.almond_history val export
+refresh_vectorai_receipt ALMOND-VAL-PRIOR
+python -um experiments.almond_history val replay
+python -um experiments.almond_history val verify
+python -um experiments.almond_history eval export
+refresh_vectorai_receipt ALMOND-EVAL-PRIOR
+python -um experiments.almond_history eval replay
+python -um experiments.almond_history eval verify
+```
+
+## ND. Fit a negation reader under three matched losses
+
+[MYRTLE](MYRTLE.md) uses the CondaQA inventories and exact displayed text from BLUEBELL, plus the same underlying multilingual reader as the earlier frozen comparison. Use a separate working copy. See the [original pilot failure](MYRTLE-STABILITY.md), [deterministic gradient correction](MYRTLE-PULLBACK.md) and [input audit](MYRTLE-COUNTS.md). The first pilot in this list writes a new record if absent. The second compares the same twelve steps. Only the corrected pilot belongs to this run. Keep the earlier failed receipt separate. Fit and reload each selected epoch before opening the new [test decisions](MYRTLE-CHECK.md). The GPU path requires MLX and a compatible Metal device.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_myrtle*.py
+python -um experiments.myrtle_inputs export
+refresh_vectorai_receipt MYRTLE-INPUTS
+python -um experiments.myrtle_inputs verify
+python -um experiments.myrtle_buckets
+refresh_vectorai_receipt MYRTLE-BUCKETS
+python -um experiments.myrtle_pilot
+python -um experiments.myrtle_pilot
+refresh_vectorai_receipt MYRTLE-PILOT
+python -um experiments.myrtle_train fit ordinary
+refresh_vectorai_receipt MYRTLE-ORDINARY-TRAINED
+python -um experiments.myrtle_train verify ordinary
+python -um experiments.myrtle_train fit joint
+refresh_vectorai_receipt MYRTLE-JOINT-TRAINED
+python -um experiments.myrtle_train verify joint
+python -um experiments.myrtle_train fit shuffle
+refresh_vectorai_receipt MYRTLE-SHUFFLE-TRAINED
+python -um experiments.myrtle_train verify shuffle
+```
+
+## NE. Give the fixed controls all earlier source orderings
+
+[QUINCE](evidence/QUINCE.md) uses both YEW development queues, MANGO forecasts and previous NEARBY, GATHER and RESCUE models. Keep the two stages in order. Public replay requires the earlier MANGO article counts and the QUINCE dictionaries. Regenerating the orders or verifying the scores requires the private unmarked inputs and reader weights. The [CSV correction](QUINCE-METRICS.md) leaves the first tuning dictionary unchanged.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_quince*.py
+python -um experiments.quince_capture pilot export
+refresh_vectorai_receipt QUINCE-PILOT-ORDERS
+python -um experiments.quince_capture pilot verify
+python -um experiments.quince_capture tune export
+refresh_vectorai_receipt QUINCE-TUNE-ORDERS
+python -um experiments.quince_capture tune verify
+python -um experiments.quince_capture check export
+refresh_vectorai_receipt QUINCE-CHECK-ORDERS
+python -um experiments.quince_capture check verify
+python -um experiments.quince_fixed tune export
+refresh_vectorai_receipt QUINCE-TUNE-FIXED
+python -um experiments.quince_fixed tune replay
+python -um experiments.quince_fixed tune verify
+python -um experiments.quince_fixed check export
+refresh_vectorai_receipt QUINCE-CHECK-FIXED
+python -um experiments.quince_fixed check replay
+python -um experiments.quince_fixed check verify
+```
+
+## NF. Charge a variable-length search against a shared budget
+
+[PAPAYA](evidence/PAPAYA.md) needs the QUINCE controls, original PEAR traces and the tuning score distribution used in RESCUE. Use the same private caches only for generation or verification. The two public grade replays use anonymous article sums. Keep the two queues in order. The [probability repair](PAPAYA-PRECISION.md) precedes any new calibration or evaluation.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_papaya*.py
+python -um experiments.papaya_path pilot export
+refresh_vectorai_receipt PAPAYA-PILOT-PATHS
+python -um experiments.papaya_path pilot verify
+python -um experiments.papaya_path tune export
+refresh_vectorai_receipt PAPAYA-TUNE-PATHS
+python -um experiments.papaya_path tune verify
+python -um experiments.papaya_path check export
+refresh_vectorai_receipt PAPAYA-CHECK-PATHS
+python -um experiments.papaya_path check verify
+python -um experiments.papaya_order pilot export
+refresh_vectorai_receipt PAPAYA-PILOT-ORDERS
+python -um experiments.papaya_order pilot verify
+python -um experiments.papaya_order tune export
+refresh_vectorai_receipt PAPAYA-TUNE-ORDERS
+python -um experiments.papaya_order tune verify
+python -um experiments.papaya_order check export
+refresh_vectorai_receipt PAPAYA-CHECK-ORDERS
+python -um experiments.papaya_order check verify
+python -um experiments.papaya_grade tune export
+refresh_vectorai_receipt PAPAYA-TUNE-GRADED
+python -um experiments.papaya_grade tune replay
+python -um experiments.papaya_grade tune verify
+python -um experiments.papaya_grade check export
+refresh_vectorai_receipt PAPAYA-CHECK-GRADED
+python -um experiments.papaya_grade check replay
+python -um experiments.papaya_grade check verify
+```
+
+## NG. Reallocate on every paired sample
+
+Run [GUAVA](GUAVA.md) after NF. Preserve all eight candidate paths and the 43 earlier policies. The driver checks the original decisions, reproduces every point comparison, recomputes 10,000 queue allocations per policy and verifies sampled sequences against explicit copies.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_guava*.py
+python -um experiments.guava tune export
+refresh_vectorai_receipt GUAVA-TUNE-GRADED
+python -um experiments.guava tune verify
+python -um experiments.guava check export
+refresh_vectorai_receipt GUAVA-CHECK-GRADED
+python -um experiments.guava check verify
 ```
 
 ## What counts as a replication?

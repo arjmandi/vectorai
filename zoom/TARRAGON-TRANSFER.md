@@ -1,0 +1,7 @@
+# Reserve a second domain for the field over every legal interval
+
+[Original transfer](GINGER-DECIDE.md) · [Frozen screen menu](TARRAGON-PLACE.md) · [Strong controls](TARRAGON-CONTROLS.md)
+
+English annotations have not yet been graded. In addition to the previously fixed GINGER analysis transfer all 204 new placements unchanged, separately for both readers. Take the same fixed choice on the adapted reader and apply each reader's one nested choice from the 887 earlier Natural Questions selection questions. Use no other selection rule on this domain. Produce and seal all 1,040 predictions before reading any English label grade. Retain the original GINGER report, which must be reproducible without the additional placements. These are additional tests on the same English questions.
+
+Keep the supported pointer of each new placement equal to its reader’s independent `field_half` answer. Preserve reference byte intervals, the display of untrimmed hulls, the public passage identities, any verdict’s evidence and the exact trimming control. The primary outcome remains complete visible human literal answers across all requests. Use the same title groups, 1,031 requests, 711 disjoint and 320 other, with paired 10,000-draw inference. Report pointwise direct, matched, independent, fixed, all-method and extra-slots controls. Report outcomes separately from Natural Questions. Do not select any further algorithm parameters based on English transfer scores.

@@ -1,0 +1,23 @@
+# Freeze an interval competition at fixed word budgets
+
+[Measurement](TARRAGON-SPACE.md) · [Hypothesis](TARRAGON.md) · [Earlier planning comparison](evidence/ANISE.md)
+
+This plan precedes the new adapted full-page grades and English transfer outcomes. Keep the 887 selection, 7,830 full, 4,177 familiar and 3,653 other requests. The existing paragraph and neural decisions stay unchanged. Compare the original and the adapted reader, each alone. Charge every underlying crop. This tests where to show the evidence given those observations.
+
+## Scores offered to the common planner
+
+Use inverse temperatures 1 and 0.5 and the source space fixed earlier. Compare each of the following with the same whole-word guard. Give direct competitors all observations of the law, including in the controls based on a single update. The two probability families are averaged for the new scores.
+
+- Distribute one unit of prior mass per crop. Separately scale each crop by its containment intensity. Also give direct rules the mass at the exact proposed states alone using the exact or containment forecasts, either as-is or with the [tree projection](evidence/SORREL-ORDER.md).
+- For each row form the ratio of target measurement intensity to prior measurement intensity. Multiply each state's prior by the weighted arithmetic or geometric mean of the ratios of all its incident rows. Include both inputs to the tree correction and the corrected values. Rows without supporting states cannot influence any state.
+- Give the direct controls the first exact cyclic sweep with each setting tested at equilibrium. The principal setting is unit reliability on crop, exact and containment observations. The alternatives use weights (3,1,1), (1,1,3), (1,3,1) and unit reliability with the repaired forecasts. Divide reliability over repeated crops. Use both temperatures throughout.
+- Prespecify the principal screen with the **adapted reader**, temperature parameter β=1, untreated observations, unit reliability, convergence at residual 10⁻⁷, cap 128, joint planning. Separately pick one nested equilibrium screen from each reader on the 887 examples by the sum of complete human answer coverage over widths. Keep declared inventory order for ties. No tuning on evaluation marks.
+- For both temperatures, also repeat the crop-only and principal first-sweep and converged scores with caps of 24 and 384. For the primary temperature test an unpinned version of these three rules with the standard cap. Keep the main 128 events elsewhere. Retain every outcome even if it is dominated on the selection panel.
+
+## What the caller sees
+
+Merge equal protected hulls of up to 224 physical words and retain the largest positive masses up to the cap. Ties prefer earlier start then earlier end. Record the discarded mass. A hull crossing a gap must pay for those words. The support guard is the original wide rule. At most three excerpts. Give the provisional answer from `field_half` to every new rule on that reader. Where the accepted literal pointer fits the 48-word level after closure, require it in all displays except in the named unpinned ablations. The common center used if there is no rewarded interval is the raw pointer's center, then its selected source or the beginning of the article. A prediction can still be unsupported in the rendered words. Grade with that constraint.
+
+For each objective run the same [planner](ANISE-PATH.md) for forward, largest-first, joint and independent outputs. Verify every index, budget, guard, retained position and required pointer. Independent choices need not keep earlier words. They are controls only. Use complete visible human answers as the primary endpoint. Also grade complete context, answer and source together, the visible pointer and its supported F1. Retain the original direct and adapted direct portfolios, the original three-excerpt plans and all new direct methods in the per-width comparison. Compare the primary and selection choice against the same direct family constrained by nesting and guard, against an independently chosen winner at each width and against one fixed direct choice. Also give the strongest alternatives including other equilibrium rules. Reselect inside each paired title draw. Additional supervised selection among outputs is a separate, stronger comparison and cannot be presumed beaten here.
+
+A change between caps at fixed posterior is a genuine resolution intervention. A change between 48 and 224 words is an allowance intervention. Neither is a larger store of facts. Label any benefit of the supervised reader separately from any benefit of the solved equilibrium.
