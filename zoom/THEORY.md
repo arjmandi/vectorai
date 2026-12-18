@@ -16429,3 +16429,214 @@ Given any three filters from Section 1038 or word-price tests, let $E_i$ be the 
 Among these triples the best additive score, followed by any additive secondary score and then lexicographic order, is obtained by taking the best two outer choices separately for each middle and comparing the resulting triples. Equivalently, if a secondary integer is between 0 and $D$ per display, multiply the primary by $3D+1$ before adding the secondary. A unit gain in the primary then exceeds any loss in the secondary.
 
 Given the actual mark, test whether **any** reachable display at each level contains it. This supplies an exact upper bound at that level. More strongly, if some complete triple has its first hit at level $i$, it also hits at every later level by containment. Thus the earliest achievable hit for one question is sufficient to attain the three individual ceilings simultaneously. A different triple can be chosen for each question only in this oracle diagnostic. With one nested anchor the anchor is itself feasible, so the possible gains in valid literal hits have lower bound zero. If the oracle gain is zero, no new ranker over this filtered menu can recover another literal hit.
+
+## 1040. How much of a nested starting path must change to cover an extra phrase?
+
+Fix a source partition into atoms, each a protected sentence or one unprotected word. The nested starting sets $A_0\subseteq A_1\subseteq A_2$ are unions of atoms of total word counts bounded by $W=(48,112,224)$. A proposed new nested path $B$ has replacement price $\max_t |A_t\setminus B_t|$. This compares **two paths at the same width**, never the loss of earlier words during expansion.
+
+To insist that a literal mark be visible by level $j$, choose an occurrence and let $T$ be the union of the atoms meeting its minimal word interval. It must occur from $j$ onward, because all earlier positions are retained. The occurrence is impossible if $|T|>W_j$. We may take $B$ to consist of retained starting atoms plus $T$ from $j$ onward, with every starting atom belonging to $T$ retained at all its original levels. To see this, remove all other added words, including any parts of $T$ added early before $j$ and absent in the corresponding $A_t$. Restore any omitted $A_t\cap T$ before $j$. The result before $j$ is a subset of $A_t$, remains nested, covers $T$ from $j$ and cannot increase the price.
+
+Write $D_t=A_t\setminus B_t$. Required omissions are at least
+
+$$
+f_t=0\quad(t<j),\qquad f_t=\max(0,|A_t\cup T|-W_t)\quad(t\ge j).
+$$
+
+For unprotected unit words the minimum price is exactly $\max_t f_t$. Necessity follows from capacity. For sufficiency order the words of $A_2\setminus T$ by first appearance. Omit the first $\max f_t$ of these wherever they appear. At level $t$ this omits $\min(|A_t\setminus T|,\max f_t)$, enough since $T$ fits. Any retained word survives each expansion.
+
+## 1041. Exact replacement prices with indivisible source groups
+
+An atom of $A_2\setminus T$ first appears at a level $r$. Its omission starts at $r$ if at all, and ends at some level $s\in\{r,\ldots,3\}$. This follows from nesting. It contributes its word count to $D_r,\ldots,D_{s-1}$. Conversely any such schedule is nested. Enumerate the distinct three-count vectors $m$ for all atoms of size at least two by adding one such interval vector at a time. Two schedules with the same counts have identical possibilities for the remaining atoms, so one witness per vector suffices.
+
+Let $u_t$ count the remaining single words first appearing at $t$. Given $m$, the least possible pointwise single-word omissions $e$ satisfy
+
+$$
+e_2=(f_2-m_2)_+,\qquad
+e_t=\max(0,f_t-m_t,e_{t+1}-u_{t+1})\quad(t=1,0).
+$$
+
+Indeed missing words at the next level must already be missing or be new arrivals. If $e_0>u_0$ the schedule is impossible. Otherwise choose $e_0$ of the first words to omit, then at each next stage omit any $e_t$ among the previous omissions and the new arrivals. These choices attain the recursion. Minimize $\max_t(m_t+e_t)$ over the schedules and then minimize over physical occurrences of the mark. A missing mark or no fitting occurrence has infinite cost. The unprotected formula in Section 1040 is a lower bound with protection. The result is a simultaneous source-path witness for success **by the requested level**. Different requested levels may use different witnesses. An optimum for an earlier hit is always feasible for any later one.
+
+## 1042. Can moving a quotation preserve every possible earlier hit in an entire book?
+
+By Section 1038, preserving every possible literal hit of a display is equivalent to covering each original continuous piece as a substring. A requirement $(s,t)$ means that the string $s$ must occur by level $t$. If $u$ contains $s$ and is required no later than $t$, retaining $u$ is sufficient, including when $s$ has a second occurrence elsewhere. Keep a single copy of equal requirements at the earliest required level. Include an additional requirement for the actual target when testing an oracle ceiling.
+
+Enumerate every within-passage occurrence of each remaining string. Each has a unique smallest interval of whole whitespace words that displays it, accounting for edge whitespace. Enlarge it to include complete cue-bearing sentences touched by this interval. If its length exceeds the budget at its first required level, remove that option. Each requirement is a disjunction over the remaining intervals. A solution must contain at least one of them at the specified level and every later level.
+
+The following search is exact. Start with empty sets of positions. For a requirement with one option, add this interval at its first level and all later ones. Discard a state exceeding any budget. Skip requirements already covered. Otherwise branch on the intervals of an unmet requirement and propagate their positions forward. Equal partial states with the same outstanding requirements are interchangeable. An earlier covered interval can never be lost. Each step removes a requirement or discards the state. If there are no remaining requirements, the sets obtained are already a valid closed nested display.
+
+For completeness take any feasible path. It contains at least one retained option for each requirement, so at every branch there is a continuation contained in this path. No such continuation can fail a capacity test. Conversely every returned path satisfies all requirements. The proof does not assume that repetitions have the same meaning. Worst-case search can be exponential in the number of repeated pieces. The actual work and all unresolved cases matter independently of the statement of correctness.
+
+## 1043. An attention flow with fixed end measurements
+
+A context first exposes a collection of keys. At one layer and head, average the observed question-to-key probabilities over the question tokens. Keep every source token and pool all other probability in one outside coordinate. Form distributions $a$ for the question and $b$ for a fixed contrast. Add the same small uniform mixture to both distributions to ensure positivity. The unregularized averages remain available to the direct controls. This construction uses the [fixed contrast from SAGE](https://arxiv.org/pdf/2604.15583#page=6) and the [replicator equation](https://math.ucr.edu/home/baez/information/information_geometry_9.html).
+
+Let $d_i=\log(a_i/b_i)$. With exposure $t$ solve
+$$
+p_i'(t)=p_i(t)(d_i-\mu(t)),\quad \mu(t)=\sum_j p_j(t)d_j,\quad p_i(0)=b_i.
+$$
+Write $L(t)=\log\sum_i b_i\exp(t d_i)$. Differentiation gives
+$$
+p_i(t)=b_i\exp(t d_i-L(t)),\quad
+L'(t)=\mu(t),\quad L''(t)=\operatorname{Var}_{p(t)}d .
+$$
+The displayed probabilities sum to one, stay positive and reach $a$ at time one. The polynomial right hand side is Lipschitz on the compact simplex, so this is its unique solution there. Equivalently it is the gradient of log-sum-exp with respect to the token logits along an affine line in log odds. The flow variable is a model of exposure to a question. It is not a physical field in the source image, nor is it an intervention on the hidden states of an actual intermediate question.
+
+If all ratios coincide, the path is constant. Otherwise the variance is strictly positive and the slope of $\log p_i$ decreases through at most one zero. Each coordinate has a single maximum $m_i$, possibly at an endpoint. Its accumulated positive and negative changes are exactly $m_i-b_i$ and $m_i-a_i$. The contribution canceled by endpoint subtraction in **each** direction is
+$$
+c_i=m_i-\max(a_i,b_i)\ge 0.
+$$
+For example $b=(0.8,0.1,0.1)$ and $a=(0.1,0.1,0.8)$ leave the second coordinate unchanged at the endpoints. Its probability at one half is $0.1/(0.1+2\sqrt{0.08})>0.15$. With identical endpoints the corresponding peak equals the endpoint. Thus the difference at a single coordinate cannot identify that coordinate's excursion. Both full endpoint distributions suffice to compute it directly. Averaging heads before taking peaks can cancel opposing changes and is a distinct estimator.
+
+## 1044. Bounds for every resolution without a second language model call
+
+For a uniform grid of $K$ subintervals let $M_i$ be the greatest sampled probability and $R=\max d-\min d$. Since the variance of a variable on an interval of length $R$ is at most $R^2/4$ (bound its squared distance to the middle), the second derivative of $\log p_i$ lies in $[-R^2/4,0]$. On an interval of length $h$ the difference from the chord is between zero and $R^2h^2/32$. Indeed subtract $(R^2/8)(t-u)(v-t)$ from that difference on $[u,v]$. The result is convex with zero endpoints and hence nonpositive. Taking the largest grid value gives
+$$
+M_i\le m_i\le\min(1,M_i\exp(R^2/(32K^2))).
+$$
+
+A tighter calculation is available from the sampled means $\mu$. If $d_i\le\mu(0)$ or $d_i\ge\mu(1)$ the endpoint is exact. Otherwise find the interval $[u,v]$ containing the zero of $d_i-\mu(t)$. The logarithm of the maximum is at most the smaller of the two tangent values extrapolated across that interval,
+$$
+\min\{\log p_i(u)+(v-u)(d_i-\mu(u)),\,
+       \log p_i(v)+(v-u)(\mu(v)-d_i)\}.
+$$
+Both tangents bound the log probability from above, and their maxima on this interval are at the opposite ends. Subtract the larger endpoint probability after exponentiation to bound $c_i$. With dyadic refinement the measured peak cannot fall. For a midpoint the normalized geometric mean of the neighboring distributions gives the exact value, so a saved coarse path need not be recomputed. Nonnegative sums and averages preserve all these bounds. The proof is in real arithmetic. Any numerical certificate requires separate rounding control, and none of these bounds ensures a better quotation.
+
+## 1045. Which attention choices cannot change when the record is rounded?
+
+[Measurement plan](HEATHER-READ.md) · [Storage law](src/heather_store.py) · [Checks](tests/test_heather_store.py)
+
+The prior results about refining a field apply to exact values. We now hold each calculated, pre-storage word feature $x$ fixed. Require $0\le x\le64$ and store one binary16 value $r=2^{-9}\operatorname{RN}_{16}(2^9 x)$ in decoded units. The power-of-two scale is exact in the operating range. For a normal number the maximum relative error is $u=2^{-11}$, and for a subnormal the half spacing, in decoded units, is $v=2^{-34}$. The largest possible input to rounding is $32768$, below overflow. Thus
+
+$$
+ |x-r|\le ux+v,\quad
+ L(r)=\max\!\left(0,\frac{r-v}{1+u}\right)\le x\le
+ U(r)=\frac{r+v}{1-u}.
+$$
+
+Apply this coordinatewise. If the measured total of one probability channel over $m$ entries was within $\epsilon$ of 1, the stored total remains within $\epsilon+u(1+\epsilon)+mv$. This includes the outside entry. Monotonicity of rounding preserves the ordering of nested excursion measurements at any one location. It gives no such ordering between *differences* or between maxima of sums.
+
+Average the four layer bands using the lower and upper expressions separately. For attention minus fixed attention the lower bound is the first lower bound minus the second upper bound. Reverse the endpoints for the upper bound. Multiply by the positive number of original passage tokens. A common positive divisor has no effect on a comparison. With these intervals $[l_i,h_i]$ over all source words, let $j$ be the winner computed from the stored record. If $l_j>\max_{i\ne j} h_i$, then $s_j\ge l_j>h_i\ge s_i$ for every other *unrounded* score. Otherwise the check is inconclusive, including tied values. This is a sufficient condition for the first word in the score ranking. It need not preserve which quotation will be selected by a later model.
+
+For implementation, each stored number is an exact multiple of $2^{-33}$, so $r\pm v$ is an exact binary64 number in this range. Expand divisions, additions, subtraction and final multiplication by a token count outwards with the next representable binary64 value. Division of the four-term sum by four scales the bound exactly in the normal range. If a sum of zero lower limits gives a negative subnormal by directed expansion, zero is also a valid lower limit. The rank test uses the request probe. Both probes enter the storage and mass checks. This statement concerns the storage operation only. Rounding in the language model and in the calculation of the field remain separate errors.
+
+## 1046. A coarsest pairing that is worst for every visible set
+
+[HOLLY](HOLLY.md) asks what can be inferred when the two endpoint distributions of a quotation are known inside each cell pair. Unlike [§786](#786-rebuilding-an-equivalent-equation-with-fewer-possible-phrases), no fixed list of allowed run lengths needs to be known when storing these observations. The conclusion is an exact worst case. The true answer need not have this pairing.
+
+Let $S,E$ be the first and last **included** word of one hidden quotation, in one physical passage, with $0\le E-S\le W-1$. There may be an extra empty outcome. Partition the passage into consecutive cells. In a pair of cells $I,J$ retain the start and end marginals of the mass restricted to $S\in I,E\in J$. They have equal mass $m$. Assume at least one valid joint assignment exists. Consider a single visible run $[l,r)$. Write $a$ for the mass in this pair with $S\ge l$, $b$ for the mass with $E<r$. The contribution to a hit satisfies
+
+$$
+ (a+b-m)_+\ \le\ P(S\ge l,E<r,S\in I,E\in J)\ \le\ \min(a,b).
+$$
+
+These are the elementary [Fréchet–Hoeffding inequalities](https://columbia.edu/~mh2078/QRM/Copulas.pdf#page=4), using mass instead of normalized probabilities. We next show that the lower estimate is *jointly* attainable under the support restrictions.
+
+**Construction.** For $m>0$ run $u$ from 0 to $m$ with uniform mass per unit length. At each $u$ pair the two left quantiles of the retained marginals, in increasing order for both. Order of random variables implies order of quantiles, and quantiles commute with translation. The existence of a legal assignment therefore implies $s(u)\le e(u)\le s(u)+W-1$ almost everywhere. Each quantile stays inside its own cell. The admissible start event occupies the last $a$ units of the axis and the admissible end event occupies the first $b$. They overlap on exactly $(a+b-m)_+$ units. The same quantiles work for every $l,r$. They require at most $n_S+n_E-1$ positive pairs when the marginals have $n_S,n_E$ positive atoms, since at each step at least one atom is exhausted and the last exhausts both.
+
+Combine these assignments independently for each cell pair and passage. Decompose a display into its maximal contiguous runs within each original passage. A nonempty interval can be contained in at most one run, so the contributions add. The result is **one common legal distribution that minimizes the hit probability of every possible display simultaneously**. Consequently any nonnegative weighted sum of hit probabilities across widths has the same worst distribution, including for nested paths or random choices of a path. Maximizing the sum of these lower probabilities solves the corresponding robust decision problem. With another copy counted as success for the same hidden interval the lower bound is still safe, but sharpness for literal text is no longer guaranteed.
+
+The upper bound can be loose already on one run. In a three-word cell let starts and ends each place one unit on word 0 and one on word 2. Legal order forces the intervals to be the two singletons. The middle word can never contain either. Both marginal events for $[1,2)$ have mass one, so the upper estimate is one unit. Pairing starts and ends in reverse order would violate legal order.
+
+**Combining upper bounds.** Even on disjoint runs, the sum of their upper bounds can exceed the passage mass. Take one five-word cell, with three units on singleton word 0 and one on singleton word 4. The possible display of words 0, 2 and 4 has four guaranteed units but the three separate upper estimates add to five. Cap their sum by the known passage mass before adding over passages. This cap never rises under refinement and cannot remove a possible hit.
+
+## 1047. Exactly one cell pair can conceal part of a run
+
+Let $H(i,j)$ be the mass with $S\ge i,E<j$ in one passage. Put $H(i,j)=0$ for $i\ge j$. Its mixed backward difference
+
+$$
+ H(i,j)-H(i+1,j)-H(i,j-1)+H(i+1,j-1)
+   =P(S=i,E=j-1)
+$$
+
+recovers the weighted interval field. If either argument is a cell boundary, the value is known from the marginals. Conversely the sheet of all such boundary values recovers both marginals of every cell pair by differences. This is a discrete integral with opposite directions along its two axes.
+
+Take $l<r$. Let $[A,C)$ contain $l$, and $[G,B)$ contain $r-1$. For any pair other than these two cells at least one of the two conditions defining a hit is constant. Thus only one pair can require information about which start is coupled with which end. Its universal lower and valid upper bounds, including the contribution from all other pairs, reduce to
+
+$$
+ \begin{aligned}
+ L(l,r)&=\max\{H(C,r)+H(l,G)-H(C,G),\\
+       &\hspace{58pt} H(l,B)+H(A,r)-H(A,B)\},\\
+ U(l,r)&=\min\{H(l,B)-H(C,B)+H(C,r),\\
+       &\hspace{58pt}H(A,r)-H(A,G)+H(l,G)\}.
+ \end{aligned}
+$$
+
+To see this, the contribution outside the exceptional pair equals the first term in the maximum by inclusion and exclusion. The total in the pair is $H(A,B)-H(C,B)-H(A,G)+H(C,G)$. Replace $A$ by $l$ to obtain $a$, or $B$ by $r$ to obtain $b$. Substitution in §1046 gives the formulas even for the same cell or an incomplete last cell. The interval gap is $\min(a,b,m-a,m-b)\le m/2$. When either cutoff is a boundary the value is exact. Always split the run at a physical passage break.
+
+Splitting a cell partitions its masses into smaller groups. The sum of positive parts cannot decrease, while the sum of minima cannot increase. Hence refinement increases the guaranteed value weakly for every display and decreases every upper estimate weakly. At individual-word cells they coincide. A change of *chosen* display may still decrease a true grade. The proof uses the same fixed law throughout and does not recreate a detail that was never stored or newly acquired.
+
+## 1048. Refining only an undecided path
+
+Fix a finite menu of feasible nested paths and a common deterministic priority for ties. For each distinct run know an interval containing its exact score. Add these intervals with nonnegative weights. The individual upper bounds need not be simultaneously attainable. Let $p$ be the winner by upper score with the same tie priority as the final decision.
+
+If the lower score of $p$ exceeds every other upper score, or equals the greatest such upper score and $p$ has earlier priority than every tying challenger, the exact winner is $p$. In particular, if all runs of $p$ are resolved, it wins. Otherwise obtain exact scores for all unresolved runs of $p$ and propagate each to every view sharing that run. Recompute the upper winner and repeat. Each continuation resolves at least one previously unresolved run. No resolved path can require another purchase. The number of refinement rounds is at most the smaller of the number of paths and the initial number of unresolved distinct runs. The proof also covers an order-preserving integer rounding of each full display score if the same rounding convention is used at both endpoints of every bracket.
+
+A simpler sufficient test avoids examining every challenger. If the upper winner's margin over the runner-up exceeds its own upper minus lower width, it wins. If the margin is zero, a resolved upper winner still wins by priority. With multiple optimum paths this second clause is essential. Unresolved intervals can share uncertainty, so counting extra exact lookups alone says nothing about total computational cost. A direct decoder can precompute exact scores for all offered runs when the menu is small.
+
+## 1049. A sharp upper field from the same boundary measurements
+
+[Study](HOLLY-UPPER.md) · [Lower construction](#1046-a-coarsest-pairing-that-is-worst-for-every-visible-set) · [Directional transport, Corollary 2.4](https://www.math.uwaterloo.ca/~wang/papers/2021Nutz-Wang-AAP.pdf#page=8)
+
+The ordered coupling used below is classical. Our use of it depends on deciding **which endpoint must play which role** for each pair of cells. No additional reader observations are needed.
+
+Let $X\le Y$ be integer positions with a feasible coupling of two nonnegative marginal measures of equal mass. Write $F_X(k)$ for the mass strictly below $k$ and $D(k)=F_X(k)-F_Y(k)\ge0$. At each position put all arriving $X$ mass on a stack. Pay every $Y$ demand there by taking the most recent available $X$ first. There is enough mass since after each step the remainder is exactly $D(k)$ at the next cut. Each operation exhausts an atom of one marginal or the other.
+
+For $a\le b$, the mass with $X<a$ and $Y\ge b$ crosses every cut from $a$ through $b$. It cannot exceed $\min_{a\le k\le b}D(k)$. The stack attains this simultaneously on every such range. The units on the stack just before position $a$ sit below all later arrivals. Precisely the smallest remaining stack depth through cut $b$ survives among them. This argument also holds for fractional mass. Taking complements gives
+
+$$
+ \max P(X\ge a,Y<b)=F_Y(b)-F_X(a)+\min_{a\le k\le b} D(k).
+$$
+
+For $a>b$ the event on the left is impossible and $P(X<a,Y\ge b)=F_X(a)-F_Y(b)$ is already fixed. All these probabilities refer to mass in one cell pair.
+
+**Apply this to displayed runs.** Use the same cell partition on both axes with at most $W$ words per cell, where $W$ is the longest permissible interval length. In a diagonal cell, take $X=S,Y=E$. The width restriction holds automatically. For a displayed run $[l,r)$ use $a=l,b=r$ in the formula. In a strictly off-diagonal cell with positive mass, the start cell precedes the end cell. Order is automatic. Take $X=E-W+1,Y=S$, so that $X\le Y$ is exactly the remaining length constraint. The hit event is now $X<r-W+1$ and $Y\ge l$. Use the surviving stack mass with $a=r-W+1,b=l$ when $a\le b$, or the fixed difference otherwise. Both pairings are legal by construction.
+
+Thus the same upper assignment works for every run, and by summation for every union of runs and every nonnegative combination of views. For an arbitrary disclosure with all cells of size at most $W$, the lower and upper fields describe the exact range of any such single linear objective over the feasible laws. Taking mixtures of the two assignments fills the interval. The set of attainable **vectors** of all scores need not be a box. Differences of two displays do not necessarily attain differences of these bounds.
+
+**Implementation from cuts.** In §1047 only the exceptional cell pair is unresolved for a given run. Its cumulative marginal masses at cut $k$ are
+$$
+ \begin{aligned}
+ F_S(k)&=H(A,B)-H(k,B)-H(A,G)+H(k,G),\\
+ F_E(k)&=H(A,k)-H(C,k)-H(A,G)+H(C,G).
+ \end{aligned}
+$$
+Clamp $k$ to $[A,C]$ in the first line and $[G,B]$ in the second. Both need only the stored sheet of boundary values. The one-dimensional minima inspect at most $W+1$ cuts for a displayed run of width at most $W$. These minima can also be precomputed. Add the unaffected contribution $H(C,r)+H(l,G)-H(C,G)$. This requires no new partial cell value. Each extreme law needs at most one fewer pair than the sum of its positive marginal counts in each nonempty cell pair. Two explicit sparse lists can also serve as the representation.
+
+## 1050. Why a larger cell can defeat a single best pairing
+
+Consider four words in one cell, $W=3$, one unit at each of starts 0, 1, 2 and one at each of last words 1, 2, 3. On the display of word 1 alone the best legal score is one unit, obtained by pairing $(0,2),(1,1),(2,3)$. On the display of word 2 alone the same maximum is attained by $(0,1),(1,3),(2,2)$. Attaining both would require the remaining pair $(0,3)$, an illegal length of four. Even a fractional assignment cannot simultaneously attain both because the two diagonal hits exhaust their respective rows and columns. This is a failure of a common upper witness. The lower witness from §1046 remains valid. An upper calculation that ignores either constraint still bounds the legal score from above, and one can take the smaller of those estimates. A claim of sharpness requires more information or a restricted class of cells.
+
+## 1051. A certificate for the difference between two rounded displays
+
+Fix a physical representation of each display as separated contiguous runs, split by gaps and original passage boundaries. For a run $r$, let $x_r$ be the mass of intervals wholly contained there. Its known bounds are $L_r,U_r$. Let $S(v)=\sum_{r\in v}x_r$ and $g(v)=\lfloor S(v)/d\rfloor$ with integer $d\ge1$. Suppose $l_v,u_v$ are bounds on $g(v)$, including any independently known cap on the mass. All the quantities use the same interval distribution.
+
+Compare alternative $v$ with incumbent $p$ on one screen. Common **runs**, identified by both endpoints in the same source, cancel in the unrounded difference. The bound
+$$
+ g(v)-g(p)\ \le\ 
+ B(v,p)=\min\left(u_v-l_p,\,
+ \left\lceil
+ \frac{\sum_{r\in v\setminus p} U_r-\sum_{r\in p\setminus v} L_r}{d}
+ \right\rceil\right)
+$$
+uses differences of sets of runs, not differences of positions. Indeed $\lfloor x\rfloor-\lfloor y\rfloor\le\lceil x-y\rceil$ for real $x,y$. The ceiling matters even when the common runs are identical. For $d=3$ a common mass of two can turn an exclusive unit into a one-point advantage. Rounding down the difference could falsely certify a tie. If $v$ is a subset of $p$ as a set of positions, monotonicity further caps $B(v,p)$ by zero. In particular $B(p,p)=0$.
+
+For an incumbent path $P$ choose the feasible path $V$ that maximizes $\sum_b B(V_b,P_b)$, resolving ties by the **original** priority on complete paths. The maximum is at least zero, since $P$ itself is feasible. If the maximizer is $P$, every other path has a nonpositive advantage and any earlier one has a strictly negative advantage. Thus $P$ is the exact winner. Independent per-screen comparisons remain valid when the same view or run participates in multiple screens. This proof assumes neither independence of the errors nor a common upper witness.
+
+Use this as an additional exit test on the current upper winner in §1048. When it cannot certify, the same measurements are purchased as before. Thus using this test cannot increase the number of purchases or refinement rounds for that starting envelope and tie policy. It can increase processor time. Computing its maximizer needs no enumeration of triples. Condition on each middle display, take the best legal predecessor and successor with the first-index tie break, then take the best of these triples with the original lexicographic tie break. This costs linear time in the sizes of the two incidence lists plus the number of displays once the scores are known.
+
+## 1052. A direct calculation that evaluates each requested interval once
+
+For all runs $[l,r)$ requested in one passage define $R(i)$ as the largest $r$ among runs containing $i$, or $i$ if none contain it. It is nondecreasing. To see this, if $R(i)>i+1$ the attaining run also contains $i+1$, while otherwise $R(i+1)\ge i+1$ suffices. For a fixed start $i$, an interval ending just before $j$ is visible in at least one requested run exactly when $i<j\le R(i)$. For runs of at most the allowed length, the number of required atoms is precisely $\sum_i(R(i)-i)$. A sweep maintaining the largest end of the runs that have started computes $R$ in time linear in the passage length and number of runs.
+
+Compute rows in decreasing $i$. Increasing $j$ from $i+1$ to $R(i)$, keep the prefix sum for start $i$ and add $H(i+1,j)$. The needed prefix of the next row exists by monotonicity of $R$. Read the requested entries on that row, then discard the row below. This gives every requested score with one evaluation per atom in the union, even if a run occurs on many screens. If the atoms are arbitrary independent unknown weights and their sums are requested exactly, changing one unevaluated weight in this union changes a requested answer. That last argument need not apply to a parametric formula for many atoms at once, to a known normalization that determines a missing mass or to identifying the winner alone.
+
+## 1053. A narrow band suffices for the boundary record
+
+Write $F_S(i)$ for the mass starting before $i$, $F_E(j)$ for the mass ending strictly before $j$, using an inclusive last word. When $j-i\ge W-1$, every interval starting before $i$ also ends before $j$. Thus $H(i,j)=F_E(j)-F_S(i)$. For $i\ge j$ it is zero by order. Store the two cumulative arrays and only the rows and columns touching an interior grid boundary for positive differences smaller than $W-1$. The row at zero and the column at the passage end are implied by the cumulative arrays. With regularly spaced cells of size $D$, the number of allocated scalar positions in a passage of $n$ words can be bounded by
+$$
+ 2(n+1)+2\lfloor(n-1)/D\rfloor\max(0,\min(n-1,W-2)).
+$$
+The second term allows padding and storing a corner twice. It need not be smaller than storing the input logits. The original construction can stream the full band of length $W$ one row at a time, keeping only these boundaries and running sums. Every legal atom still costs one evaluation at write time.
+
+**Rounding.** Let $N$ be the number of legal intervals. Compared with the binary64 weights given to the integer conversion, the lost mass per screen is strictly less than $N2^{-45}+2^{-23}$ for $N>0$. Each included atom loses less than one unit before summing, then the total loses less than one screen unit. The same bound with a factor three holds for the sum over three views. A gap larger than this latter bound between the true best and runner-up on the same menu suffices for an unchanged best path since all rounding errors are downward. This excludes floating-point error before conversion, variations in the neural reader and changes in the menu.

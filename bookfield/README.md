@@ -2,6 +2,8 @@
 
 [Concept brief and answers to the five questions](output/Vectorai-Book-Fields.pdf) · [Offline experiment](output/Book-field-lab.html) · [Formal model and proofs](THEORY.md) · [Original study plan](PROTOCOL.md) · [Reproduction guide](REPRODUCE.md)
 
+**[December 18 recheck of the original claims](ATTRIBUTION-RESULTS.md)** · The generated and exact nonlinear readers selected identical top-three passage sets on every question at 33 nodes. Both lost ten hits to direct weighting. A numerical issue reversed an apparent decoder training benefit. The results below preserve the original measurements.
+
 The original pilot in the parent project fitted a numerical signal and inferred a law from a picture. This study starts with a book and a reader. The key question is which differences between possible stories must remain recoverable after the book and its original activations are withdrawn.
 
 **The strongest positive result is a compact approximation of an attention response.** A separate model can generate a gradient field from equation coefficients. Solving a particular cubic-energy gradient flow gives softmax exactly in continuous mathematics. Storing a fitted approximation of that function took about 1.60 MB per novel across 12 virtual heads. Direct evaluation of the same small memory was faster and more accurate than sampling and solving the field.

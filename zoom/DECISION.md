@@ -493,6 +493,52 @@ The [new inputs](evidence/MIMOSA-INPUTS.md) remove the old restriction on where 
 
 [Protecting every quotation](evidence/DOGWOOD.md) of one starting reader leaves only three additional hits across 1,440 development views. An independent starting reader could be protected with nested choices on just 116 of 480 questions.
 
+## How much of the first draft must be reconsidered?
+
+[A whole-book calculation](evidence/IRONWOOD.md) puts the minimum replacement allowance for a tie at six words [6, 20] for the primary development anchor. Even an oracle cannot beat the strongest direct counts at every level under a strict no-change rule for that anchor.
+
+## Would another copy make room?
+
+[An exhaustive source check](evidence/BANYAN.md) found no additional hit in the 16 development books from allowing the original quotations to move. Protect all earlier positions during expansion, while testing selective draft changes before committing to the initial view.
+
+## What is the right control for contrastive attention?
+
+[All 3,000 unmarked questions](evidence/HEATHER-INPUTS.md) can be presented after the prefix. Give every direct approach the same prefix reuse and access to both raw endpoints. Measure any extra benefit of the interior of the path separately.
+
+Check [the full 2,048-request service](evidence/MACADAMIA-TIME.md) before interpreting the earlier result in calls. At equal reads the adaptive policy gained 3.82 points [2.95, 4.79]. Compared with the fastest fixed policy meeting all four one-point limits it saved time by a factor of 1.27. A different adaptive budget was still cheaper.
+
+[Two versus four gates](evidence/CAPER.md) resolve the apparent discrepancy. A fixed reader qualifies in 15.17 seconds on answer and source. Adding the two difficult groups raises the fixed comparison to 20.72. In neither competition is a twofold service claim justified.
+
+[Numerical pilot](evidence/HEATHER-PILOT.md) supports refining the interpolation from two attention observations. Preserve raw scores, the ordinary length-corrected contrast and the motion inside the field so they can be compared on the same passages. The interior peak test alone establishes no advantage in retrieval.
+
+[Development selection](evidence/LANTANA-CHOICE.md) gives a direct control that uses all observed subsets without integrating a gradient. Preserve both that comparison and the cheaper approximation with the primary weights unchanged.
+
+[Construct both extrema](evidence/HOLLY.md) with cells no longer than the longest legal quotation. Count the cost of constructing them and compare to evaluating the exact requested scores directly. Mathematical certainty about the reader’s decision does not guarantee its correctness.
+
+[Retain the six-token opening](evidence/SYCAMORE.md) for both readers. The additional stop measurements cost 6,023 recorded seconds on the shared machine and gave −0.13 [−0.63, 0.39] points on average. Preserve the controls that won under identical input access.
+
+[Use the full span law as a reference](evidence/MIMOSA-PAIRED.md) when testing whether a coarser one can certify the same decisions. Counting 38,238 extra solver calls for one more complete quotation motivates the question. A call count alone cannot show savings in service time.
+
+[Keep actual writing costs in the next comparison](evidence/HOLLY-PATH.md). Ordered bounds saved individual queries, while canceling common material did nothing in a population with tied best paths on 12,126 of 12,139 examples.
+
+[Test the cost of choosing the wrong display](evidence/ACACIA-BOOKS.md). Across 3,001 changed displays, 36 gained a quotation and 25 lost one. Better mean squared error can direct effort away from the alternatives that decide success.
+
+## Before committing the opening
+
+[Keeping all draft words](evidence/PROTECTION-BOOKS.md) prevented even a perfect selector from reaching the earlier best direct counts at the two shorter widths. This argues for testing the initial choice itself. For the [same forecast](evidence/HOLLY-BOOKS.md), moving from 224-word to two-word cells raised initial certifications from 16 to 1,765 of 1,800. Both paid grids were slower than a direct sweep returning the identical words. Improving an expensive representation needs a benefit beyond evaluating the original coefficients.
+
+## Separate the book representation from the reader
+
+[The comparative audit](evidence/LINEAGE.md) found lower cost and error using direct attention on the same fitted coefficients for all six recorded CPU comparisons. At equal directions, derivative training still improved another writer at both ordinary and doubled strength. Those outcomes motivate testing whether a better response changes a user's answer.
+
+## Is 66.70% retrieval evidence for a generated solver?
+
+The [score](evidence/GUTEN-AUDIT.md) describes finding a passage, averaging 363 words. The distance law can be [evaluated directly](evidence/GUTEN-CONTROLS-INPUTS.md) for all 4,323,000 regions with identical choices. A valid comparison without the signal needs new neural scores for each policy's own choices.
+
+## Does the book result come from the ranking model?
+
+[Matched displays](evidence/NOVEL-CONTROLS.md) give the 54.27% result a narrower interpretation. Directly ranking the same 512 proposals also passed the 33.25% single-window ceiling and reached 54.51%. Preserve the linked display and benchmark the reader independently. No generated book equation was required in either case.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

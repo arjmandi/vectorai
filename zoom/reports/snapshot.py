@@ -58,10 +58,12 @@ def end(b, sources, caption, dest):
             ("pages", "The first reader"),
             ("risk", "Resolution"),
             ("meaning", "Meaning"),
+            ("adapt", "Allocating reads"),
+            ("clock", "Service time"),
         )[b.p - 2]
         b.label(R - 58, 815, "Previous    /    " + label, 8.45, BOLD, TEAL, "right", link=key)
     b.label(L, 815, caption, 8.45, BOLD, TEAL, link=dest)
-    b.label(R, 815, f"{b.p} / 6", 9.35, MONO, MID, "right")
+    b.label(R, 815, f"{b.p} / 8", 9.35, MONO, MID, "right")
 
 
 def group(b, y, number, title, caption):
@@ -76,7 +78,7 @@ def progress(b):
         b,
         "progress",
         "What changed in the latest tests?",
-        "The reader found more answers on books and complete articles. A confidence ranking helped at equal work. Its twofold saving in expensive reads rarely survived changes in the questions. All three goals remain open.",
+        "Choosing who gets a full read improved accuracy at the same read count. A cheaper policy remained competitive on the two overall measures. In books, finer search helped long quotations much more than short ones. All three goals remain open.",
     )
     y = group(b, y, "01", "Semantic zoom", "60 BOOKS   /   1,800 QUESTIONS")
     y = b.par(
@@ -129,7 +131,7 @@ def progress(b):
     y = group(b, y + 13, "03", "Adaptive computation", "2,048 QUESTIONS PER QUEUE")
     y = b.par(
         y,
-        "At 1,535 calls on the second queue the selected rule scored 85.37 F1 against 81.67 for the best equal-work mixture. The primary scored 84.56 and missed the floor. Quality and twofold savings held together in only 80 of 10,000 resamples.",
+        "Adaptive reading gained 3.82 F1 at equal reads. It took 16.37 seconds. A fixed reader met the answer and source limits in 15.17 seconds but missed on hard cases. Under the extra quality tests, another budget qualified in 16.24 seconds.",
         pt=10.05,
         leading=14.85,
     )
@@ -141,7 +143,7 @@ def progress(b):
     b.stop(y)
     end(
         b,
-        ("MARIGOLD", "SALVIA", "QUEUE-LIVE", "RUE", "PANSY"),
+        ("MARIGOLD", "SALVIA", "QUEUE-LIVE", "RUE", "CASHEW"),
         "Next page    /    The equation and the faster reader",
         "design",
     )
@@ -495,13 +497,175 @@ def adaptation(b):
     y = b.callout(
         y + 6,
         "Does the twofold comparison survive repricing?",
-        "At 1,535 calls the cheapest qualifying fixed mixture cost 2.001× as much. On the second queue 3,284 resamples met all four quality floors and 3,620 halved the competing price. Only 80 did both. This measures calls. Service time remains open.",
+        "At 1,535 calls the cheapest qualifying fixed mixture cost 2.001× as much. On the second queue 3,284 resamples met all four quality floors and 3,620 halved the competing price. Only 80 did both. These estimates count calls. The next page measures time.",
         warm=True,
     )
     b.stop(y)
     end(
         b,
         ("MANGO", "MINT", "NECTARINE", "PANSY", "SUNDEW", "QUEUE-LIVE"),
+        "Next page    /    The live service clock",
+        "clock",
+    )
+
+
+def paid_service(b):
+    def race(eps=0.01, pool="all"):
+        return row(
+            "macadamia_time_races",
+            reference="both",
+            tolerance=eps,
+            trial="mean",
+            clock="outer",
+            pool=pool,
+        )
+
+    def score(p, trial="mean"):
+        return row("macadamia_time_quality", trial=trial, policy=p)
+
+    r = race()
+    primary = r["subject"]
+    fixed = race(pool="fixed")
+    our = score(primary)
+    fastest = score(r["winner"])
+    y = start(
+        b,
+        "clock",
+        "What do the saved reads buy?",
+        "For each of 31 policies, write a new index for 2,020 paragraphs and serve the same 2,048 questions. Repeat in reverse order. Stop the clock only after answers and exact source locations are checked and formatted.",
+    )
+    y = group(b, y, "01", "Two complete runs", "SECONDS   /   2,048 QUESTIONS")
+    table = [["Policy", "Full reads", "First run", "Second", "Mean", "F1"]]
+    for label, name in [
+        ("Eight per question", "legacy_eight_old"),
+        ("One per question", "fixed_31874_plain"),
+        ("Fixed assignment", "fixed_equal_eager"),
+        ("Adaptive", primary),
+        ("Other budget, 1,504", r["winner"]),
+    ]:
+        v = score(name)
+        table.append(
+            [
+                label,
+                f"{float(v['calls']):,.0f}",
+                *[f"{float(score(name, k)['outer']):.2f}" for k in ("first", "second", "mean")],
+                f"{100 * float(v['f1']):.2f}",
+            ]
+        )
+    y = b.table(y - 5, [U - 333, 82, 72, 65, 56, 58], table, emph=(4,), height=21, pt=9.35)
+    y = b.par(
+        y + 18,
+        f"The one-point comparison allows a deficit of one point on each of four measures in both runs. We check against the live and archived eight-read answers. {r['eligible']} of 30 rivals qualified. The fastest fixed alternative averaged {float(fixed['best_s']):.2f} seconds.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = group(b, y + 13, "02", "Which answers survived?", "F1 AND SOURCE ACCURACY")
+    table = [["Two-run mean", "All", "Right source", "Late search", "Late locator"]]
+    for label, v in (
+        ("Eight per question", score("legacy_eight_old")),
+        ("Adaptive", our),
+        ("Other budget, 1,504", fastest),
+    ):
+        table.append(
+            [label, *[f"{100 * float(v[k]):.2f}" for k in ("f1", "source", "late", "hard")]]
+        )
+    y = b.table(y - 5, [U - 320, 51, 95, 85, 89], table, emph=(2,), height=21, pt=9.35)
+    y = b.par(
+        y + 18,
+        "At identical read counts, adaptive assignment gained 3.82 F1 [2.95, 4.79] against the live fixed assignment. Against eight calls it lost 0.76 [-1.73, +0.23] and missed strict parity. Keeping only the answer and source limits admits a cheaper rival that scores 21.83 against 51.72 for eight reads on the 27 late-locator cases.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = b.callout(
+        y + 7,
+        "Twofold time limit with two quality tests   /   7.58 seconds",
+        f"Indexing took {float(our['outer_setup']):.2f} seconds. The adaptive service then spent {float(our['outer_service']):.2f} seconds answering the queue. One read per question qualified in 15.17 seconds on the two ordinary tests. The separate 10,000-request test remains open.",
+        warm=True,
+    )
+    b.stop(y)
+    end(
+        b,
+        ("CASHEW", "CAPER", "MACADAMIA-TIME", "QUEUE-LIVE"),
+        "Next page    /    Enlarging a quotation",
+        "choices",
+    )
+
+
+def quotation_choices(b):
+    import numpy as np
+
+    from .layout import ROOT
+
+    y = start(
+        b,
+        "choices",
+        "When does more detail help?",
+        "A short quotation can commit the reader to the wrong part of a book. We varied how many possible answers it considered, then asked how much freedom it needs to revise its first draft.",
+    )
+    y = group(b, y, "01", "Search more possible answers", "1,800 QUESTIONS   /   60 BOOKS")
+    y = b.par(
+        y,
+        "The same reader ranks possible spans in five passages. Each view shows whole sentences. The counts give complete marked phrases at each word limit. The final column counts questions that lost earlier words at least once.",
+        pt=10.4,
+        leading=15.4,
+    )
+    with np.load(ROOT / "results" / "mimosa_test_books.npz", allow_pickle=False) as d:
+        names = d["names"].tolist()
+        totals = d["totals"].sum(0)[..., 0]
+        losses = d["losses"].sum(0)[:, 0]
+    table = [["Choices considered", "48 words", "112", "224", "With losses"]]
+    for label, key in (
+        ("First 16", "first16__coupled"),
+        ("First 1,024", "first1024__coupled"),
+        ("All, planned together", "all__coupled"),
+        ("All, chosen separately", "all__independent"),
+    ):
+        i = names.index("aligned_transport_sentences_" + key)
+        table.append([label, *[f"{v:,.0f}" for v in totals[i]], f"{losses[i]:,}"])
+    y = b.table(y + 1, [U - 302, 78, 60, 60, 104], table, emph=(3,), height=21.5, pt=9.4)
+    y = b.par(
+        y + 18,
+        "Going from 16 to 1,024 options recovered 70 more long quotations. Going beyond 1,024 recovered one more. Across 480 strategies, the highest counts were 743, 1,113 and 1,280. These comparisons use familiar books and include all 299 missing targets.",
+        pt=10.05,
+        leading=14.85,
+    )
+    y = group(b, y + 13, "02", "Revise before the reader sees a word", "480 DEVELOPMENT QUESTIONS")
+    y = b.par(
+        y,
+        "An oracle can search the whole book with the answer key. It may replace a limited number of draft words at each width before display. Once a word appears, it must stay at the same source position in every expansion. Sentences with protected cues stay together.",
+        pt=10.1,
+        leading=14.9,
+    )
+    table = [["Changes allowed per view", "48 words", "112", "224"]]
+    for name, p in (
+        ("Best observed direct counts", None),
+        ("Keep every draft word", 0),
+        ("Replace up to 8", 8),
+        ("Replace up to 32", 32),
+    ):
+        cells = [
+            row(
+                "ironwood_val_pairs",
+                scope="guard",
+                price=0 if p is None else p,
+                against="direct",
+                level=w,
+            )
+            for w in (48, 112, 224)
+        ]
+        col = "rival" if p is None else "mine"
+        table.append([name, *[str(int(v[col])) for v in cells]])
+    y = b.table(y + 1, [U - 224, 84, 70, 70], table, emph=(2,), height=21, pt=9.4)
+    y = b.callout(
+        y + 13,
+        "A limit on the design, even with perfect information",
+        "Keeping every draft word makes matching the direct counts impossible here. Moving quotes to identical copies gave no relief. The oracle needed permission to change up to six words per view to match all three counts, with a range of 6 to 20 across book resamples. A real selector still has to find the changes without the key.",
+        warm=True,
+    )
+    b.stop(y)
+    end(
+        b,
+        ("MIMOSA-BOOKS", "ACACIA-DECISION", "DOGWOOD", "IRONWOOD", "BANYAN"),
         "Return    /    The three goals",
         "progress",
     )
@@ -516,6 +680,8 @@ def main():
     resolution(b)
     meaning(b)
     adaptation(b)
+    paid_service(b)
+    quotation_choices(b)
     b.finish()
 
 

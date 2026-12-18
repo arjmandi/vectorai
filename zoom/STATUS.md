@@ -581,6 +581,52 @@ On 1,800 requests, [the interval reader](evidence/MIMOSA-FORECAST.md) included 1
 
 [The protected choice](evidence/DOGWOOD.md) recovered 198, 297 and 332 phrases on 480 development questions, equal to the oracle for this menu and guard. No earlier words disappeared on expansion. The direct controls still lead.
 
+## Does a larger menu resolve the short-view loss?
+
+[The whole-source oracle](evidence/IRONWOOD.md) could not improve a single 48-word answer while keeping all original positions. To match all three direct totals, a perfect selector needed permission to replace up to six proposed words before showing any screen. The new path stays nested.
+
+## Does accepting identical copies suffice?
+
+[The search over the entire book](evidence/BANYAN.md) resolved 232 remaining cases. Even after allowing any duplicate, retaining every possible earlier quotation could recover no more marks than retaining coordinates.
+
+## How much work could a source-first model share?
+
+[The unmarked input inventory](evidence/HEATHER-INPUTS.md) counts 10,430 distinct source locations among 15,000 retrieved pairs at depth five. A live service has to pay for storage, retrieval and every different question. These counts do not measure service speed.
+
+[Two orders of the same 31 services](evidence/MACADAMIA-TIME.md) returned identical words, addresses and bills in 63,488 paired deliveries. The 1,535-read primary scored 85.39 F1 versus 81.57 at exactly the same fixed assignment cost in reads. It took 16.37 seconds against that assignment’s 14.36. The fastest fixed alternative passing all four one-point gates took 20.72 seconds. A smaller adaptive budget passed in 16.24 seconds. No strict win or twofold cost claim.
+
+[Reselecting the cheapest competitor](evidence/CAPER.md) separately under the two overall limits and all four limits gave different winners. The primary's 16.37 seconds trails a 15.17-second fixed policy on the two one-point gates. That rival had only 21.83 F1 on the 27 later locations. For a twofold time win the primary would have 0.685 seconds left after setup, below the cost of search alone.
+
+[Four actual passages](evidence/HEATHER-PILOT.md) gave an attention measurement with reverse-order agreement and a sampled CPU discrepancy below 2.1 × 10⁻⁷. Joint processing changed four hidden-state hashes but no winning next tokens. At 16 intervals the largest measured peak error fell to 0.000032. [Five-passage measurement](HEATHER-READ.md) will check stored word choices.
+
+[Every sentence subset](evidence/LANTANA-CHOICE.md) gave 84,304 readings on development. The cheaper approximation preserved the total change but altered the individual contributions for 818 of 1,110 requests at the largest budget. It reproduced 148 complete groups against the primary’s 149 using the same parameters. Keep the two unconverged fits.
+
+[One pair of extreme distributions](evidence/HOLLY.md) suffices for every display when the cells respect the quotation length limit. On 961,932 small checks in that range both bounds were sharp. Eleven upper estimates remained loose outside it.
+
+[Opening the quotation](evidence/SYCAMORE.md) gave 744, 1,127 and 1,277 successes versus 784, 1,139 and 1,283 for the strongest direct alternatives. Adding 480 matched controls changed the mean difference from +1.35 [0.15, 2.13] to −1.07 [−1.85, −0.87]. One of 1,800 optimization gaps remained open at the registered search limit.
+
+[Full-resolution forecasts](evidence/MIMOSA-PAIRED.md) recovered 700, 1,105 and 1,271 references against 784, 1,139 and 1,285 across 23,235 eligible settings. Eleven optimization gaps remained under the fixed cap. The 224-word rival includes an earlier independent field.
+
+[Exact path verification](evidence/HOLLY-PATH.md) found zero disagreements in 157,807 decisions across 12,139 integer distributions. With only one cell per passage the ordered calculation settled 9,827 decisions immediately. The shared-run comparison gave no further reduction.
+
+[The selected correction](evidence/ACACIA-BOOKS.md) guaranteed lower mean squared error on 1,799 questions, leaving one unchanged. A secondary corrected ridge forecast improved all 1,800. The selected nested reader recovered 787, 1,137 and 1,298 against 788, 1,157 and 1,302 in the registered pool.
+
+## Do better measurements let us correct the opening?
+
+On [60 books](evidence/PROTECTION-BOOKS.md), retaining all words in an initial draft while adding material allowed a whole-book oracle only 785, 1,143 and 1,303 complete quotes. More accurate measurement also has a cost. [A two-word grid](evidence/HOLLY-BOOKS.md) settled all but 35 paths without refinement but took 8.555 and 5.305 seconds against 0.608 and 0.573 directly for the same decisions. These are exploratory upper bounds and measured placement costs.
+
+## Which gains survive the same constraints?
+
+[The audit](evidence/LINEAGE.md) found an average deficit of 0.35 percentage points on 1,800 requests even when every competing selector had to retain all earlier words. A different four-book test found a derivative-training benefit conditional on query strength. Both strict and one-point service decisions are reconstructed from the recorded clocks.
+
+## Which book retrieval scores are comparable?
+
+The [independent grader](evidence/GUTEN-AUDIT.md) reproduced every saved retrieval score on the public release. The paper's means need reconciliation with the counts in that release. Of 2,001 correct first passages only 14 would fit whole in 48 words. For [all 3,000 questions](evidence/GUTEN-CONTROLS-INPUTS.md), an ordinary distance calculation recovered the analytic rankings. Removing proximity changed the regions presented to the readers for 2,997 questions.
+
+## The comparison that changes the book result
+
+[Opening separate passages](evidence/NOVEL-CONTROLS.md) still overcomes the geometric limit of one window. The original 54.27% at 4,096 words compares with 54.51% on identical proposals and 55.25% using more checks. Both differences include zero. On the 48, 112 and 224 schedule one competing rule averaged 11.61% complete source sets against 9.95% for the original. Complete paragraphs often cannot fit. This metric cannot certify an answer or its negation.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

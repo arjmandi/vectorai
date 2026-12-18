@@ -8,6 +8,12 @@
 
 [Latest comparisons](zoom/LATEST.md) · [Acceptance tests](zoom/GOALS-UPDATE.md) · [Open research questions](zoom/GAPS.md)
 
+## Should we continue?
+
+[Decision review](REVIEW.md) · [Illustrated review](zoom/output/pdf/Vectorai-Review.pdf) · [Why the book equation missed](bookfield/ATTRIBUTION-RESULTS.md) · [Retrospective checks](zoom/evidence/LINEAGE.md)
+
+The book study produced a real compact attention response. Direct evaluation of those same coefficients was faster and more accurate than the generated solver. The strongest application gains involve locating and displaying evidence. All three full acceptance tests remain open. The review separates the case for testing a better book representation from the case for developing an evidence reader.
+
 ## Three goals
 
 | Goal | What a reader should be able to do | What counts as evidence |

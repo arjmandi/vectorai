@@ -109,3 +109,24 @@ python -m publications.bundle
 ```
 
 The lab builder requires the isolated rows in `tmp`. The already built HTML runs without them. The PDF builder uses ReportLab with locally embedded fonts. For the optional browser checks use a Python environment with Playwright and installed Chrome, then run `python -m publications.check_lab`. This opens the generated file locally on desktop and phone sizes and checks all four views, controls, offline behavior and overflow. `pdftoppm -scale-to 900 -png output/Vectorai-Book-Fields.pdf tmp/page` renders individual pages for visual review.
+
+## Retrospective audit of the field and the decoder
+
+See [results](ATTRIBUTION-RESULTS.md), [plan](ATTRIBUTION.md) and [the numerical checks](ATTRIBUTION-PRECISION.md). Reuse the published records in `output`. Use the bookfield environment only. The optional encoder download is needed for recomputing question positions, full teacher responses and training probes. To recreate missing temporary token projections run `python -m experiments.setup_encoder` followed by `python -m src.encoder`. In a workspace with a frozen encoder and original projections these steps can be skipped.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+export PYTHONWARNINGS=error::RuntimeWarning
+shasum -c ATTRIBUTION-*.sha256
+python -m pytest -q tests/test_attribution*.py
+for mode in export verify
+do
+  for stage in inputs words search grade checks probe cross precision condition solver effects
+  do
+    python -m "experiments.attribution_$stage" "$mode" || exit 1
+  done
+done
+```
+
+Run with a clean `tmp/attribution` directory for an independent reproduction. Stages create their own local inputs there. After export, verify recomputes predictions from the beginning and checks them without changing any files. The controls read and grade separately. In particular, a full teacher response is read only after the compact predictions for the book have been completed. An integrity check on the frozen files is independent of prediction. Check receipts only for the historical conditions. The scalar scoring error, rank ties, decoder coefficients and saved predictions can differ with the numerical library, especially when using the original single-precision Gram matrices. Keep all differences visible when reproducing on another host. The reported double-precision checks use a separate code path. They do not replace the historical model.

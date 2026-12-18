@@ -1,0 +1,26 @@
+# Does the location field still help after neural reranking?
+
+[Original frozen model and passage procedure](GUTEN-RANK.md) · [Analytic field](GUTEN-FIELD.md) · [Public score audit](GUTEN-AUDIT.md) · [Positional language model](https://www.cse.iitb.ac.in/~soumen/readings/papers/LvZ2009positional.pdf#page=3)
+
+**Exploratory attribution on all 3,000 known questions.** The previous 58.00% to 61.33% gain measured initial retrieval. Reranking reached 66.70%. Rerankers could have made the fifth signal unnecessary. Freeze the following comparisons before generating the new outputs. This is a review of that result. No prototype for another application is being introduced.
+
+## Same information, independent choices
+
+Preserve unmodified books, words, regions, local padding, question order, the shared BGE projections and BM25 scores. Keep the four initial passage ranks and two local ranks of the original method. Test the following arms.
+
+* **Original.** Add the analytic nearest-clue calculation at both scales with the original weights and pair products. Verify all ranks and both lists against their receipts from before the review. Repeat inference independently for the original arm within the new comparison.
+* **Four signals.** Omit the fifth passage rank and the corresponding third neighborhood rank. Rebuild all choices from that point onward. The initial result must equal the original `without` scorer.
+* **Additive.** Replace the fifth and third ranks with the same nearest-clue scores omitting the cross-products. This competitor shares the same distance kernels.
+* **Gaussian positional model.** Adapt [Lv and Zhai](https://www.cse.iitb.ac.in/~soumen/readings/papers/LvZ2009positional.pdf#page=4) to the same words and distinct non-stopword query stems. Propagate **all** occurrences with a Gaussian, using the original 96-word regions and allowing influence across boundaries. For every position, sum the query log probabilities with a Dirichlet prior of 1,000 and the book's background frequencies. Keep a maximum per region and then per passage. Use both a 175-word bandwidth from the paper's comparisons and a 36-word one for the shorter regions here. With both, calculate normalizers at book endpoints with the same kernel and truncate at nine bandwidths. The unit of position is a whitespace word. The total-count normalizer includes every alphanumeric stem, including repetitions, in that word. This is a published-method adaptation to books. It is not a replay of their TREC runs.
+* **Direct distance.** Score the same occurrences and weights as the original signal at the same candidate maxima with an independently programmed closed formula for the decay. This is an identity check. Once the equivalence of scores, ties and selected locations is established, do not claim independent deployments from the same observations.
+
+For every active policy keep the highest scoring neighborhood for each of its own top twenty passages plus its own next twelve neighborhoods by the registered rule. Pay for the same model families on these inputs. Never borrow a better shortlist from the field, supply a reference passage or supply precomputed answer scores to new policies. Verify the plans before inference. No comparison receives additional candidates. Use the original release weights of the MiniLM MS MARCO reranker, Ettin 32M (whole and local), and MiniLM SQuAD2 reader. The primary metric is the first complete literal hit after the existing four neural signals are combined with the first-stage rank. Grade every arm with the same controls at ranks 1, 2, 5, 10, 20. Keep candidate and call counts, real and padded tokens, splits and measured stage times. Testing retrieval here says nothing about total service time, especially with concurrent jobs.
+
+## Which difference answers which question?
+
+1. Compare the original with four signals after complete reranking, first preselected contrast. Compare against both Gaussian positional alternatives and the no-field control jointly, with per-draw reselection, second contrast. Also include the additive arm in a separate strongest-other comparison.
+2. Compare initial recall, recall if the same original neural observations are kept but the prior rank is changed, and full independent reranking. A comparison reusing evidence is a diagnostic of the final-stage prior only. It cannot establish the value of the field for searching.
+3. Report paired 95% intervals using 10,000 whole-book resamples, seed 120301. For the two primary contrasts at rank one also give a simultaneous Bonferroni check. Describe gains and losses at every rank. Prefer counts to imprecise general claims.
+4. A win at the first return would support a contribution from location scoring on this retrieval task. It cannot identify an advantage due to numerical integration, a second neural field generator or inference through compressed book attention. Those steps are absent. A loss specifically challenges taking credit for a final gain based on performance before reranking.
+
+All calculations are retrospective. Previously recorded full retrieval ratings are never used to choose a method or parameters for this comparison. The ungraded rankings and scoring inputs are pinned separately. A difference in numerical precision, candidate coverage or model input must be investigated before a quality comparison.

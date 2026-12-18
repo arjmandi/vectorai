@@ -1,6 +1,6 @@
 # Vectorai results since the first timed book experiments
 
-**18 December 2026** · [Acceptance tests](GOALS-UPDATE.md) · [Research gaps](GAPS.md) · [Detailed record](STATUS.md) · [Short report](output/pdf/Vectorai-Checkpoint.pdf)
+**18 December 2026** · [Decision review](../REVIEW.md) · [Illustrated review](output/pdf/Vectorai-Review.pdf) · [Acceptance tests](GOALS-UPDATE.md) · [Research gaps](GAPS.md) · [Detailed record](STATUS.md) · [Short report](output/pdf/Vectorai-Checkpoint.pdf)
 
 **The earlier recap stopped before the shortened reader, its actual timing and the new book tests.** [The last of the 17 linked results](evidence/HEMLOCK.md) timed a reader at 4.16 seconds for 1,024 questions, versus 6.95 for full reading. Each question came with the marked passage and a rival. Since then we have tested where evidence appears as a book comes into view, whether an answer survives a change of meaning, and what the measurement grid itself can hide.
 
@@ -8,11 +8,13 @@
 
 | Goal | Best relevant observation | Decision |
 |---|---|---|
-| 1. Semantic zoom | On [60 books](evidence/MARIGOLD.md), the new answer selector recovered 720, 1,071 and 1,252 of 1,800 complete phrases at 48, 112 and 224 words. Direct controls reached 727, 1,088 and 1,259. The [first continuous windows](evidence/GUTEN.md) had 675, 957 and 1,126. | Still open. Require gains at **every** width over strong direct choices, reliable meaning and negation protection. |
+| 1. Semantic zoom | On [60 books](evidence/ACACIA-BOOKS.md) the selected reader recovered 787, 1,137 and 1,298 of 1,800 complete phrases at 48, 112 and 224 words. Eligible controls reached 788, 1,157 and 1,302. [Keeping all sentences whole](evidence/SYCAMORE.md) gave 744, 1,127 and 1,277. The [first continuous windows](evidence/GUTEN.md) had 675, 957 and 1,126. | Still open. Require gains at **every** width over strong direct choices, reliable meaning and negation protection. |
 | 2. Drastically cheaper repeated inference | [Three runs of 10,000 fresh questions](evidence/QUEUE-LIVE.md) took 166.98 seconds in total against 166.80 for the cheapest qualifying alternative. [The later 1.67× result](evidence/HEMLOCK.md) measures the reader with supplied candidates. | Still open. At comparable quality, total time would have to be at most 83.40 seconds for that earlier three-run comparison. |
-| 3. Adaptive computation | [Fresh delivery on the familiar second queue](evidence/CASHEW.md) used 1,535 full reads for 2,048 questions. It beat the equal-work mixture by +3.71 F1 [2.63, 4.14]. The cheapest one-point mixture cost 2.0009× as many reads. | Partial. Only 86 of 10,000 article draws met all three conditions. Strict quality failed. The protection of 27 late cases and a controlled service advantage remain open. |
+| 3. Adaptive computation | [Fresh delivery on the familiar second queue](evidence/CASHEW.md) used 1,535 full reads for 2,048 questions. It beat the equal-work mixture by +3.71 F1 [2.63, 4.14]. The cheapest one-point mixture cost 2.0009× as many reads. | Partial. Only 86 of 10,000 article draws met all three conditions. Strict parity failed. [Clocked service](evidence/MACADAMIA-TIME.md) averaged 16.37 seconds, ahead of the four-limit fixed control at 20.72 but behind the two-limit control at 15.17. |
 
 ## 18 December, UTC
+
+**What happens when competing readers can also link sources?** On [19 full novels](evidence/NOVEL-CONTROLS.md) 54.27% at 4,096 words compared with 54.51% using a different ranker on the same 512 passages and 55.25% with extra checks. The earlier advantage against any single continuous view remains. At 48, 112 and 224 words the original averaged 9.95% complete paragraph sets, versus 11.61% for the best other fixed policy. These comparisons reuse familiar titles.
 
 **Can the model recover context from omitted words?** [Five new fits](evidence/LINDEN.md) trained on 37,273 questions. At quarter width on 1,024 held comparison pairs, distributing context by distance gave 86.91 F1 versus 86.81 without a new message. The strongest of 95 rivals within both arithmetic budgets reached 87.03. At half both budgets the best of 114 alternatives missed the strongest full readers by 2.11 points on the worse of answer and source accuracy. This measures a supplied-pair reader.
 
@@ -22,7 +24,7 @@
 
 **Can training separate a change of meaning from a preference for yes or no?** [A conditional loss](evidence/HIBISCUS.md) identified 834 of 1,107 relative changes, but only 286 pairs were fully right. It completed 533, 585 and 581 groups against 561, 609 and 608 for the strongest controls. The 112 and 224 leaders both used earlier observations.
 
-**Where does the new book experiment stand?** [Selection on 16 books](evidence/SYCAMORE-CHOICE.md) fixed a whole-sentence reader after training on 24 others. It recovered 182, 293 and 335 of 480 validation phrases versus 194, 297 and 338 for the best direct options. These are selection results. The 60 evaluation books stay separate.
+**How was the new book reader chosen?** [Selection on 16 books](evidence/SYCAMORE-CHOICE.md) fixed a whole-sentence reader after training on 24 others. It recovered 182, 293 and 335 of 480 validation phrases versus 194, 297 and 338 for the best direct options. These are selection results. [Results for the other 60 books](evidence/SYCAMORE.md) are reported separately.
 
 **What does earlier reading add?** [All 36 paired direct history models](evidence/BALSAM.md) beat their current-only refits at 224 words. Comparing the strongest in each family gave +1.07 points [0.10, 2.33] at that width only. The reader chosen on development never answered unknown at full width. It missed every one of the 157 supported scope changes involving that class.
 
@@ -107,6 +109,26 @@
 **Where does more resolution help?** [On 60 books](evidence/MIMOSA-BOOKS.md), at 224 words, using 16, 1,024 and all candidate spans yielded 1,200, 1,270 and 1,271 complete quotes. The same three resolutions gave 693, 700 and 700 at 48 words. The primary nested choice dropped zero earlier positions. The 480 alternatives include higher counts at every width.
 
 **Can the change be made safe for literal hits?** [A source test without the answer key](evidence/DOGWOOD.md) earned 198, 297 and 332 on the same development books. All previous hits survived at all budgets. Even using the marks, the same safety rule permitted only 0, 1 and 2 extra hits over the original in this menu. The direct leaders still reached 198, 300 and 336.
+
+**Is the menu too small?** [Allowing any words in the whole book](evidence/IRONWOOD.md), a perfect selector retaining all starting positions could reach 198, 297 and 334 quotes. The smallest replacement allowance that permitted matching all direct counts on these 480 development questions was six words per draft view [6, 20]. No word may be taken away during actual expansion. These figures require the answer key.
+
+**Can repeated text help?** [Allowing identical copies anywhere in the book](evidence/BANYAN.md) added no valid hit over preserving the original coordinates. The positions of required pieces alone ruled out 229 of the 232 remaining cases across development widths. All searches finished.
+
+**What changed on the clock?** [All 31 services](evidence/MACADAMIA-TIME.md) repeated the same texts and addresses for 2,048 questions. With 1,535 full reads the adaptive policy gained 3.82 F1 [2.95, 4.79] against the delivery at the same fixed read count. It took 16.37 seconds to the matching fixed schedule’s 14.36. [Who qualifies](evidence/CAPER.md) matters. The cheapest fixed service with one point of tolerance on answer and source took 15.17. It failed on late locations. Requiring both hard groups too raised the cheapest fixed price to 20.72. An earlier voting service passed in 16.68, and a different adaptive allowance passed in 16.24. Across both quality definitions zero of 10,000 article resamples gave a qualifying twofold win against all competitors.
+
+**Can we follow a word between two measurements of attention?** An [unmarked fitting pilot](evidence/HEATHER-PILOT.md) measured the frozen reader on the same passages followed by a question and a fixed neutral request. A mathematical path between them gave 98 interior maxima among 624 inspected coordinates. At 16 intervals the largest measured error in a peak was 0.000032. Whether these scores help choose support remains open.
+
+**Where did the next quotation gain come from?** [On 60 books](evidence/SYCAMORE.md), observing up to six opening tokens instead of one improved average complete quotation recovery by 1.83 points [1.00, 2.70]. Also measuring stopping points gave −0.13 [−0.63, 0.39]. With all observations the selected field reached 744, 1,127 and 1,277 of 1,800, versus 784, 1,139 and 1,283 for direct readers. The 48-word winner allowed some partial sentences. The strongest direct whole-sentence readers still led at every width.
+
+**Can we promise a better prediction?** [On 60 books](evidence/ACACIA-BOOKS.md) a certified correction guaranteed lower mean squared probability error on 1,799 of 1,800 questions. The same procedure with a secondary ridge forecast improved all 1,800. The selected policy changed 3,001 screens, but only 36 gained a quotation and 25 lost one. Its average difference against the strongest eligible controls was −0.46 [−1.11, −0.26] points.
+
+**What if we protect the entire opening?** On [60 novels](evidence/PROTECTION-BOOKS.md), a whole-book selector with the answer key could add at most three and four complete phrases at the first two widths while keeping all original draft positions. Relocating repeated fragments gave no further gain. A [finer grid](evidence/HOLLY-BOOKS.md) certified 1,765 of 1,800 paths before extra measurements. With construction, two-word resolution took 8.555 seconds against 0.608 seconds for a direct sweep choosing the same words. The repeat took 5.305 versus 0.573 seconds. This is placement after shared inputs.
+
+**How much of the result survives a fairer comparison?** [Rechecking 28 inputs](evidence/LINEAGE.md) gave the 28 nested competitors 787, 1,152 and 1,302 quotation hits. The primary tied at 48 and trailed at 112 and 224. With the 30,000 answers and observed times held fixed, the shared queue met the pooled one-point answer and source limits on 9,999 of 10,000 article resamples. None met those limits and halved time. These figures are retrospective.
+
+**Is 66.70% on books a semantic zoom result?** The [public grader audit](evidence/GUTEN-AUDIT.md) reconstructed all 2,001 literal first hits on 3,000 questions, with only 14 of those passages fitting whole in 48 words. The [distance calculation](evidence/GUTEN-CONTROLS-INPUTS.md) exactly reconstructed both scores and locations in 4,323,000 regions. Removing it changed the selected regions for 2,997 questions.
+
+**Can the original equation solve the wrong problem accurately?** [Rechecking both novels](../bookfield/ATTRIBUTION-RESULTS.md) showed that direct weighting found 43 marked passages, one nonlinear update 35, the equilibrium 33, and generation 33. All 72 sets agreed between generation at 33 nodes and the nonlinear equilibrium. Repeating the word fits in higher precision reversed the apparent advantage of training with a generated field.
 
 **Could the trained model pick complete lists?** [The revised reader](evidence/LUPINE.md) achieved 36.05 F1 against 41.74 for the earlier leader. On 198 requests requiring several answer components it chose zero complete lists. [Changing only the component count](evidence/CHICORY.md) could at most recover 49 with these scores. Giving the grader both outer endpoints too raises the limit to 109.
 

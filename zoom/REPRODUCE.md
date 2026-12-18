@@ -3134,6 +3134,13 @@ Keep the per-question orders local. The aggregate inventory separates native, ce
 
 ## DF. Rebuild the research report
 
+The [decision review](output/pdf/Vectorai-Review.pdf) uses the recorded tables in both this directory and the adjacent `bookfield` study. To rebuild it from `zoom` and check the bookmarks, links, fonts and text run
+
+```sh
+python -m reports.review
+python -c 'from reports.pdf_check import check, HOME; check(HOME/"Vectorai-Review.pdf")'
+```
+
 The [decision brief and research supplement](output/pdf/Vectorai-Research.pdf) and [short summary](output/pdf/Vectorai-Checkpoint.pdf) are already built. The first 21 pages of the full report give the decisions and worked examples. Page 22 links to the studies and the topic and page indexes. Each subsequent experiment page lists the supporting files. For the report build use the CPU installation and the plotting and PDF requirements listed in `requirements-macos.txt`. The source figures use the included numerical records, including the trained field and its harmonic inputs. No new training or generation is required.
 
 ```sh
@@ -11352,6 +11359,357 @@ python -um experiments.dogwood val graded verify
 python -um experiments.dogwood_report val export
 refresh_vectorai_receipt DOGWOOD-VAL-REPORT
 python -um experiments.dogwood_report val verify
+```
+
+## QJ. What would a perfect selector have to change in the earlier draft?
+
+[Whole-source limits](evidence/IRONWOOD.md) after QI. Reconstruct actual source words for every feasible price optimum. Compare to exhaustive enumeration in small examples and to the direct choices with all 10,000 paired book draws.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_ironwood*.py
+python -um experiments.ironwood val export
+refresh_vectorai_receipt IRONWOOD-VAL-PRICES
+python -um experiments.ironwood val verify
+python -um experiments.ironwood_report val export
+refresh_vectorai_receipt IRONWOOD-VAL-REPORT
+python -um experiments.ironwood_report val verify
+```
+
+## QK. Can duplicate source text lift the literal protection ceiling?
+
+[Complete-book duplicate search](evidence/BANYAN.md) after QJ. Confirm every physical witness, test the remaining disjunctions of source positions to completion, compare exact display contents and replay the numeric results.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_banyan*.py
+python -um experiments.banyan val export
+refresh_vectorai_receipt BANYAN-VAL-PRICES
+python -um experiments.banyan val verify
+python -um experiments.banyan_report val export
+refresh_vectorai_receipt BANYAN-VAL-REPORT
+python -um experiments.banyan_report val verify
+```
+
+## QL. How many document prefixes are actually shared?
+
+[Cost census](evidence/HEATHER-INPUTS.md) using the existing GUTEN ranked locations and checked Qwen tokenizer. The census does not require the device weights or any target marks.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_heather*.py
+python -um experiments.heather_inputs export
+refresh_vectorai_receipt HEATHER-INPUTS
+python -um experiments.heather_inputs verify
+```
+
+## QM. Which reader is fastest when every service starts from the book?
+
+[Outer and internal clocks](evidence/MACADAMIA-TIME.md) · [Plan](MACADAMIA-TIME.md) · [Grading](MACADAMIA-TIME-GRADE.md). Complete and verify the separate 17-question rehearsal first. Use a fresh private output directory for the two ordered runs. Keep other research compute idle until timing closes. Run the independent receipt audit before opening grades. The last replay needs the sealed article scores and CASHEW draws, with no accelerator work.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_macadamia_time*.py
+python -um experiments.macadamia_time check
+refresh_vectorai_receipt MACADAMIA-TIME-CHECK
+python -um experiments.macadamia_time_audit check export
+refresh_vectorai_receipt MACADAMIA-TIME-CHECK-AUDIT
+python -um experiments.macadamia_time_audit check verify
+python -um experiments.macadamia_time_grade export
+refresh_vectorai_receipt MACADAMIA-TIME-GRADED
+python -um experiments.macadamia_time_grade verify
+python -um experiments.macadamia_time_grade replay
+```
+
+## QN. Does the cheapest qualifying reader change with the quality rule?
+
+[Decision](evidence/CAPER.md) · [Prespecified follow-up](CAPER.md). Use the same public article scores and frozen clocks as QM. The two ordinary gates do not exclude an observation for missing a late group. Check the original four-measure totals before storing any additional comparisons.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_caper.py
+python -um experiments.caper export
+refresh_vectorai_receipt CAPER-RESULTS
+python -um experiments.caper verify
+```
+
+## QO. Can attention in a document be measured twice with different suffixes?
+
+[Pilot](evidence/HEATHER-PILOT.md) · [Storage law](HEATHER-READ.md) · [Bound](THEORY.md#1045-which-attention-choices-cannot-change-when-the-record-is-rounded). Use the same frozen model and separate CPU and MLX environments as HAZEL. Compute the unmarked fitting prompts at depth five. Repeat the numerical controls before constructing the three independent unmarked input tapes. The inputs are private and are compared by exact hash.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_heather*.py
+python -um experiments.heather_pack pilot 5 export
+refresh_vectorai_receipt HEATHER-PILOT-PACK
+python -um experiments.heather_pack pilot 5 verify
+/opt/homebrew/bin/python3.11 -um experiments.heather_pilot export
+refresh_vectorai_receipt HEATHER-PILOT-RESULT
+/opt/homebrew/bin/python3.11 -um experiments.heather_pilot verify
+python -um experiments.heather_pack train 5 export
+refresh_vectorai_receipt HEATHER-TRAIN-PACK
+python -um experiments.heather_pack train 5 verify
+python -um experiments.heather_pack val 5 export
+refresh_vectorai_receipt HEATHER-VAL-PACK
+python -um experiments.heather_pack val 5 verify
+python -um experiments.heather_pack test 5 export
+refresh_vectorai_receipt HEATHER-TEST-PACK
+python -um experiments.heather_pack test 5 verify
+```
+
+## QP. How much of a sentence interaction survives the cheaper reading?
+
+[Measured development outcomes](evidence/LANTANA-CHOICE.md) · [Frozen comparison](LANTANA-GRADE.md). Read every reachable subset for development only. The verification pass regenerates the logits. Preserve the two iteration-limit outcomes. All later comparison scores must use the policies fixed here.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_lantana*.py
+python -um experiments.lantana_read dev export
+refresh_vectorai_receipt LANTANA-DEV-READ
+python -um experiments.lantana_read dev verify
+python -um experiments.lantana_field dev export
+refresh_vectorai_receipt LANTANA-DEV-FIELD
+python -um experiments.lantana_field dev verify
+python -um experiments.lantana_fit dev export
+refresh_vectorai_receipt LANTANA-DEV-VOTES
+python -um experiments.lantana_fit dev verify
+python -um experiments.lantana_fit choose export
+refresh_vectorai_receipt LANTANA-CHOSEN
+python -um experiments.lantana_fit choose verify
+```
+
+## QQ. Which displays share the same worst and best legal quotation assignments?
+
+[Both finite enumerations](evidence/HOLLY.md) run on CPU with integer masses and no book data. The second reads the first table, checks every denominator and counts remaining slack.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_holly*.py
+python -um experiments.holly_check export
+refresh_vectorai_receipt HOLLY-EXHAUSTIVE
+python -um experiments.holly_check verify
+python -um experiments.holly_upper export
+refresh_vectorai_receipt HOLLY-UPPER-EXHAUSTIVE
+python -um experiments.holly_upper verify
+```
+
+## QR. Which part of reading the quotation opening helped on the 60 books?
+
+[Opening measurements and final displays](evidence/SYCAMORE.md) require the sealed prompts and fitted models for a new read. The final reporting commands use the saved aggregate books. Keep the 128-expansion limit, including the unresolved objective.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_sycamore*.py tests/test_hazel*.py
+/opt/homebrew/bin/python3.11 -um experiments.hazel_read test export
+refresh_vectorai_receipt HAZEL-TEST-READ
+/opt/homebrew/bin/python3.11 -um experiments.hazel_read test verify
+refresh_vectorai_receipt HAZEL-TEST-CONTROL
+python -um experiments.sycamore_predict test export
+refresh_vectorai_receipt SYCAMORE-TEST-VIEWS
+python -um experiments.sycamore_predict test verify
+python -um experiments.sycamore_grade test export
+refresh_vectorai_receipt SYCAMORE-TEST-GRADED
+python -um experiments.sycamore_grade test verify
+python -um experiments.sycamore_report export
+refresh_vectorai_receipt SYCAMORE-RESULTS
+python -um experiments.sycamore_report verify
+```
+
+## QS. Does using every span beat the readers with deeper openings?
+
+[Resolution and paired results](evidence/MIMOSA-PAIRED.md) include all earlier readings and the opening study above. Run after the MIMOSA placements and the SYCAMORE evaluation grades. These reporting commands need no new GPU reading.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_mimosa*.py
+python -um experiments.mimosa_report test export
+refresh_vectorai_receipt MIMOSA-TEST-REPORT
+python -um experiments.mimosa_report test replay
+```
+
+## QT. Does adaptive refinement return the same nested path as exhaustive enumeration?
+
+[Integer verification](evidence/HOLLY-PATH.md) compiles the small C++17 menu solver and compares it with exhaustive Python placement. All costs in the table are measurements of individual runs.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_holly_path.py
+python -um experiments.holly_path export
+refresh_vectorai_receipt HOLLY-PATH-CHECK
+python -um experiments.holly_path verify
+```
+
+## QU. Do the guaranteed probability improvements carry over to 60 novels?
+
+[Probability and quotation outcomes](evidence/ACACIA-BOOKS.md) use the development choice unchanged. Reconstruct the frozen menus, fit on development, place all candidates and only then grade the 60 books. Each stage has its separate replay.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_acacia*.py
+python -um experiments.acacia_inputs test export
+refresh_vectorai_receipt ACACIA-TEST-INPUTS
+python -um experiments.acacia_inputs test verify
+python -um experiments.acacia_fit test export
+refresh_vectorai_receipt ACACIA-TEST-FIT
+python -um experiments.acacia_fit test verify
+python -um experiments.acacia_decision test export
+refresh_vectorai_receipt ACACIA-TEST-PLACED
+python -um experiments.acacia_decision test verify
+python -um experiments.acacia_grade test export
+refresh_vectorai_receipt ACACIA-TEST-GRADED
+python -um experiments.acacia_grade test verify
+python -um experiments.acacia_report test export
+refresh_vectorai_receipt ACACIA-TEST-REPORT
+python -um experiments.acacia_report test verify
+```
+
+## QV. Can a protected rewrite catch up on 60 books?
+
+[Protected placements and two whole-book ceilings](evidence/PROTECTION-BOOKS.md) follow QU. Rebuild the protected placements before grading. The two oracle diagnostics require the answer key and cannot supply reader features.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_dogwood*.py tests/test_ironwood*.py tests/test_banyan*.py
+python -um experiments.dogwood test placed export
+refresh_vectorai_receipt DOGWOOD-TEST-PLACED
+python -um experiments.dogwood test placed verify
+python -um experiments.dogwood test graded export
+refresh_vectorai_receipt DOGWOOD-TEST-GRADED
+python -um experiments.dogwood test graded verify
+python -um experiments.dogwood_report test export
+refresh_vectorai_receipt DOGWOOD-TEST-REPORT
+python -um experiments.dogwood_report test verify
+python -um experiments.ironwood test export
+refresh_vectorai_receipt IRONWOOD-TEST-PRICES
+python -um experiments.ironwood test verify
+python -um experiments.ironwood_report test export
+refresh_vectorai_receipt IRONWOOD-TEST-REPORT
+python -um experiments.ironwood_report test verify
+python -um experiments.banyan test export
+refresh_vectorai_receipt BANYAN-TEST-PRICES
+python -um experiments.banyan test verify
+python -um experiments.banyan_report test export
+refresh_vectorai_receipt BANYAN-TEST-REPORT
+python -um experiments.banyan_report test verify
+```
+
+## QW. How much does a finer display grid buy after paying to build it?
+
+[Measured placement costs and outcomes](evidence/HOLLY-BOOKS.md) require the same MIMOSA input receipts and proposals as QU, the native path checks in QT and the outcomes from QV. Verify before grading each split. Timings are local, numerical decisions must reproduce.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs:$PWD/.venv/lib/python3.13/site-packages/torch/lib:/opt/homebrew/lib:/usr/local/lib:/usr/lib"
+
+python -m pytest -q tests/test_holly*.py
+python -um experiments.holly_books val export
+refresh_vectorai_receipt HOLLY-BOOKS-VAL-PLACED
+python -um experiments.holly_books val verify
+refresh_vectorai_receipt HOLLY-BOOKS-VAL-REPLAY
+python -um experiments.holly_grade val grade export
+refresh_vectorai_receipt HOLLY-GRADE-VAL-GRADED
+python -um experiments.holly_grade val grade verify
+python -um experiments.holly_grade val report export
+refresh_vectorai_receipt HOLLY-GRADE-VAL-REPORT
+python -um experiments.holly_grade val report verify
+python -um experiments.holly_books test export
+refresh_vectorai_receipt HOLLY-BOOKS-TEST-PLACED
+python -um experiments.holly_books test verify
+refresh_vectorai_receipt HOLLY-BOOKS-TEST-REPLAY
+python -um experiments.holly_grade test grade export
+refresh_vectorai_receipt HOLLY-GRADE-TEST-GRADED
+python -um experiments.holly_grade test grade verify
+python -um experiments.holly_grade test report export
+refresh_vectorai_receipt HOLLY-GRADE-TEST-REPORT
+python -um experiments.holly_grade test report verify
+```
+
+## QX. Which gains survive a change of comparator?
+
+[Retrospective audit](evidence/LINEAGE.md) starts with the published numerical outputs in [the input inventory](results/lineage_sources.csv), including the sibling bookfield study. It has no model or private cache dependency. Export checks existing output files before attempting any write. The original model timing studies are separate.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_lineage.py
+python -m experiments.lineage export
+refresh_vectorai_receipt LINEAGE-RESULTS
+python -m experiments.lineage verify
+```
+
+## QY. Does an independent implementation reproduce the published-release book scores?
+
+Use the two [pinned data files](https://huggingface.co/datasets/LumberChunker/GutenQA/tree/5f0f6f10d92a819f8efac7c10c0c983033bbe430) from §IL in `tmp/fable/sources`. With those files and the saved ranking tensor, the [score audit](evidence/GUTEN-AUDIT.md) requires NumPy and PyArrow only. The authors' workbook and embedding model are not required to check our ranking scores.
+
+```sh
+python -m pytest -q tests/test_guten_audit.py
+python -m experiments.guten_audit export
+refresh_vectorai_receipt GUTEN-AUDIT-RESULTS
+python -m experiments.guten_audit verify
+```
+
+## QZ. Does a direct evaluation preserve the decisions in every book region?
+
+Use a single numerical thread and the extension builder from §IL. Start with the ungraded locations, embeddings and score receipts for the original 100 books from §IL and §IW. Keep the private inputs and `tmp/guten_controls/plan_*.npz` out of version control. The [input checks](evidence/GUTEN-CONTROLS-INPUTS.md) use the old shortlists for verification after the new search. Repeat after export to rebuild the numeric arrays from their sources and compare them with the stored selections. The first clock is preserved.
+
+```sh
+python -m pytest -q tests/test_guten_controls.py
+python -m experiments.guten_control_inputs export
+refresh_vectorai_receipt GUTEN-CONTROLS-INPUTS
+python -m experiments.guten_control_inputs verify
+```
+
+## RA. Can other readers link evidence just as well?
+
+[Decisions and data](evidence/NOVEL-CONTROLS.md) · [Controls](NOVEL-CONTROLS.md) · [Schedules](NOVEL-CONTROLS-PLACEMENT.md) · [Follow-up](NOVEL-CONTROLS-TAIL.md)
+
+Recompute the grouped estimates and 10,000 paired title resamples from the anonymous counts and receipts. These commands do not require private editions, checkpoint weights or inference. Use one numerical thread throughout.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m experiments.novel_control_report replay
+python -m experiments.novel_control_extended replay
+```
+
+An independent placement rebuild needs the full-volume, ordered path, fragment, role, review and scatter inputs in their original cache locations. Recreate those from the earlier sections and check the title-panel manifest in `results/novel_controls_inputs.csv`. The small public tokenizer files are checked against the pinned model revision. No BGE-large-en weights are needed for this part. The reader runs complete nested schedules, verifies archived positions and records a digest before opening the annotations. Use the existing receipt helper for scratch runs. Do not mix freshly timed outputs with previously archived time records.
+
+```sh
+python -m experiments.novel_control_source small
+python -m pytest -q tests/test_novel_controls.py
+python -m experiments.novel_control_inputs export
+refresh_vectorai_receipt NOVEL-CONTROLS-INPUTS
+python -m experiments.novel_control_inputs verify
+python -m experiments.novel_control_place export
+python -m experiments.novel_control_place verify
+refresh_vectorai_receipt NOVEL-CONTROLS-LEGACY
+python -m experiments.novel_control_grade export
+python -m experiments.novel_control_grade verify
+refresh_vectorai_receipt NOVEL-CONTROLS-PANELS
+python -m experiments.novel_control_report export
+refresh_vectorai_receipt NOVEL-CONTROLS-RESULTS
+python -m experiments.novel_control_report verify
+python -m experiments.novel_control_tail place_export
+python -m experiments.novel_control_tail place_verify
+refresh_vectorai_receipt NOVEL-CONTROLS-TAIL-READY
+python -m experiments.novel_control_tail grade_export
+python -m experiments.novel_control_tail grade_verify
+refresh_vectorai_receipt NOVEL-CONTROLS-TAIL-PANELS
+python -m experiments.novel_control_extended export
+refresh_vectorai_receipt NOVEL-CONTROLS-CHECKS
+python -m experiments.novel_control_extended verify
 ```
 
 ## What counts as a replication?

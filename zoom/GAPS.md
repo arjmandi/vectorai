@@ -63,6 +63,22 @@ Three knobs have independent meanings. **Storage** determines which distinctions
 
 [The adaptive search](evidence/PAPAYA.md) used 855 repeat reads at 1,536 calls. Limiting each job to two calls lowered repeats to 352 and lifted F1 by 4.74 points at the same count. That preserved both hard-case averages on the second queue but one failed on the first. Compare the next call with the best unopened question. The opportunity to help changes after every reply.
 
+### When a better probability moves the wrong words
+
+[Calibrating 480 forecasts](evidence/ACACIA-DECISION.md) improved mean squared error for every question, yet the 48-word selection lost six complete quotations on balance. Protecting all quotations of the first draft then creates an impossibility. On the same development set even an [oracle](evidence/IRONWOOD.md) looking anywhere in the book while keeping every draft position reaches only 198, 297 and 334 hits. Direct choices reach 198, 300 and 336. [Moving duplicate strings](evidence/BANYAN.md) added nothing. A selector needs to recognize the small fraction of consequential changes *before* committing the first view. After that, every displayed word stays.
+
+The [60-book source](evidence/MIMOSA-FORECAST.md) also limits what numerical refinement can buy. Among 391 misses in the top 1,024 possible spans, 299 had no literal support anywhere, 78 had none in the five selected passages and 14 ranked lower. Using [all spans](evidence/MIMOSA-BOOKS.md) recovered one more complete quotation at 224 words and none at the two shorter widths. A useful revision needs to alter the ranking or what the reader observes. The [attention test](HEATHER.md) checks whether an interior peak, hidden from the simple difference between two observations, can supply that change. A direct method gets the same endpoints.
+
+### When reading more improves an answer but changes the comparison
+
+The [2026 supervised and prompting comparison on CondaQA, Table 3](https://aclanthology.org/2026.findings-acl.578.pdf#page=6) reports 43.3% group consistency for a few-shot Llama 3.1 70B reader and 34.3% for its best listed supervised RoBERTa-large run. The [original definition](https://aclanthology.org/2022.emnlp-main.598.pdf#page=6) requires answering the entire group correctly. The highest local direct results at 48, 112 and 224 words are [709, 823 and 835 of 2,057](evidence/PALMETTO.md), or 34.47%, 40.01% and 40.59%. These are per-width maxima across settings on known questions with supplied evidence and a restricted answer space. The reported external scores used a different input and model protocol. A matched comparison would need the same passages, question groups, answer handling and visible words at every allowance. Neither the published number nor a single successful group proves that a nested summary preserved every negation.
+
+### The twofold requirement depends on which rival is eligible
+
+In the [31-service comparison](evidence/MACADAMIA-TIME.md) on 2,048 questions, directing 1,535 full reads gained 3.82 F1 against the fixed assignment of those reads. The synchronized clock went from 14.36 to 16.37 seconds. A fixed reader met the two overall limits at 15.17 seconds. Requiring two late groups as well raised the cheapest qualifying fixed time to 20.72 and left an earlier adaptive rival at 16.68. [Reselecting who qualifies](evidence/CAPER.md) in each of 10,000 article draws gave zero joint twofold wins against all 30 rivals at either quality definition. These costs include a fresh index for every service.
+
+Keeping the same setup leaves 0.685 seconds for all answering under the two overall limits. Search alone took 2.747 seconds. Even the best possible scheduling of the existing full calls cannot close that difference. On the original 10,000-request panels use the separate [measured cost and quality bound](evidence/RUE.md). The common problem is the work that every request pays before the first full read.
+
 ## 1. Scientific work comes first
 
 | Obstacle | Testable idea | What would disprove its usefulness |
