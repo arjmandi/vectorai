@@ -33,6 +33,17 @@ python ask.py packets/context-ode.bin "Is John in the kitchen?" --prefix 3105
 python ask.py packets/context-edit-ode.bin "Is John in the kitchen?" --prefix 3105
 ```
 
+Try the six-way location test. Within a method all six original allocations have one digest. The revised records spend bits differently. Check both the returned answer and the room in the supporting fact. Replace `ode` with `stack` to run the same test with the direct reader.
+
+```sh
+shasum -a 256 packets/alias-*-ode.bin
+python ask.py packets/alias-0-ode.bin "Is Daniel in the garden?" --prefix 3934 --row 3933
+for packet in packets/reserve-*-ode.bin
+do
+  python ask.py "$packet" "Is Daniel in the garden?" --prefix 3934 --row 3933
+done
+```
+
 The interpreter recognizes the study's restricted English forms such as “Who gave the apple?”, “Is Mary in the kitchen?” and “Where is the football?”. An unsupported question may produce no answer or raise a format error. Querying the wrong type of corpus can give a misleading answer. This is a demonstration of reconstruction. Predictions are guesses, including the displayed wording. The output has no access to the source with which to certify them. The 1,536-channel contextual decoder uses the full paid window, even if a question asks about an earlier prefix. This is an offline memory study.
 
 Verify the kit's file hashes with `shasum -a 256 -c SHA256SUMS`. These hashes detect changes to the files relative to the manifest. They do not authenticate the publisher.

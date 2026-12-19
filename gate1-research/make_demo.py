@@ -37,6 +37,7 @@ def files():
         "window_model",
         "window_head",
         "window_wire",
+        "reserve_wire",
         "owner_code",
         "memory_code",
         "trellis",
@@ -86,6 +87,18 @@ def files():
                 f"packets/{prefix}-{m}.bin",
                 verify(PACKETS / "00" / v / k, doc[v]["results"][k]["sha256"]),
             )
+
+    cache = PACKETS.parent
+    meta = json.loads((ROOT / "reserve-train.json").read_text())
+    yield "public/reserve.npz", verify(cache / "reserve.npz", meta["sha256"])
+    old = json.loads((ROOT / "window-alias.json").read_text())["variants"]
+    new = json.loads((ROOT / "reserve-alias.json").read_text())
+    for i, room in enumerate(sorted(new)):
+        for m in ("ode", "stack"):
+            a = old[room]["methods"][m]["sha256"]
+            b = new[room]["results"][m]["sha256"]
+            yield f"packets/alias-{i}-{m}.bin", verify(cache / "alias" / f"{room}-{m}.bin", a)
+            yield f"packets/reserve-{i}-{m}.bin", verify(cache / "reserved" / "alias" / room / m, b)
 
 
 def put(kit, name, blob):
@@ -147,6 +160,22 @@ def create():
             ans = run(key + "-" + method, x["query"], x["prefix"])
             assert ans["answer"] == x["target"] and ans["evidence"] == x["support"]
             print(key, method, x["query"], ans["answer"], ans["evidence"])
+        question = "Is Daniel in the garden?"
+        for m in ("ode", "stack"):
+            old = {
+                hashlib.sha256((Path(work) / f"packets/alias-{i}-{m}.bin").read_bytes()).hexdigest()
+                for i in range(6)
+            }
+            assert len(old) == 1
+            base = run("alias-0-" + m, question, 3934, 3933)
+            assert base["packet_sha"] in old
+            rows = json.loads((ROOT / "reserve-alias.json").read_text())
+            for i, room in enumerate(sorted(rows)):
+                result = run(f"reserve-{i}-{m}", question, 3934, 3933)
+                assert result["answer"] == rows[room]["expected"]
+                assert result["evidence"] == [3933]
+                assert result["decoded"][0]["fact"]["room"] == room
+            print("alias", m, base["answer"], "checked six independent repairs")
     print("verified kit", len(sums), dest.stat().st_size)
 
 

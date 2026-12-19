@@ -12,20 +12,23 @@ export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
-test -f tmp/babi.tar.gz
 tool=${1:-quick}
 case "$tool" in
-    verify|test)
+    qa|qa-dev|test|qa-inputs) ;;
+    *) test -f tmp/babi.tar.gz ;;
+esac
+case "$tool" in
+    verify|test|qa-inputs)
         OUT="$src" ;;
-    quick|scenes|roles|window|books|kv|prose|all)
+    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|all)
         mkdir -p "$src/tmp"
         OUT=$(mktemp -d "$src/tmp/replay.XXXXXXXX")
         echo "Writing only to $OUT"
-        cp "$src"/*.py "$src"/*.md "$src/books.sh" "$OUT/"
+        cp "$src"/*.py "$src"/*.md "$src/books.sh" "$src/pier.txt" "$OUT/"
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -77,6 +80,24 @@ run_prose() {
     run_stage aligned_data aligned_fit aligned_score aligned_report
 }
 
+run_qa_dev() {
+    run_stage qa_inputs qa_data qa_encode qa_teacher qa_fit qa_pilot qa_bias qa_trial qa_active qa_compare
+    run_stage qa_train qa_direct_fit qa_smoke qa_audit
+    python "$OUT/qa_run.py" dev
+    python "$OUT/qa_run.py" freeze
+    run_stage pier_run pier_errors pier_diagnose make_pier
+}
+
+run_qa() {
+    run_qa_dev
+    for cohort in test transfer; do
+        for bytes in 2048 1280; do
+            python "$OUT/qa_run.py" "$cohort" --cap "$bytes"
+            python "$OUT/qa_report.py" "$cohort" "$bytes"
+        done
+    done
+}
+
 run_tests() {
     python -m pytest -q -p no:cacheprovider "$OUT"/test_*.py tests/test_factors.py
 }
@@ -91,6 +112,9 @@ case "$tool" in
     books) run_books ;;
     kv) run_kv ;;
     prose) run_books; run_prose ;;
+    qa-inputs) python "$OUT/qa_inputs.py" "${@:2}" ;;
+    qa-dev) run_qa_dev ;;
+    qa) run_qa ;;
     all)
         run_tests
         run_scenes
@@ -99,6 +123,7 @@ case "$tool" in
         run_books
         run_kv
         run_prose
+        run_qa
         run_stage make_demo verify_results
         ;;
 esac

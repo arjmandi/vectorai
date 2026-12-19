@@ -118,6 +118,31 @@ def cases():
                 if "sha256" in r:
                     yield "window", TMP / "window" / "packets" / src.stem / v / m, 2048, r["sha256"]
 
+    w = TMP / "window"
+    for room, row in get("window-alias.json")["variants"].items():
+        for m, r in row["methods"].items():
+            yield "alias", w / "alias" / f"{room}-{m}.bin", 2048, r["sha256"]
+    for room, row in get("reserve-alias.json").items():
+        for m, r in row["results"].items():
+            yield "reserve_alias", w / "reserved" / "alias" / room / m, 2048, r["sha256"]
+    for src in [ROOT / "reserve-dev.json", *sorted((ROOT / "reserve").glob("*.json"))]:
+        j = "dev" if src.stem == "reserve-dev" else str(int(src.stem))
+        for v, obj in get(src).items():
+            for m, r in obj["results"].items():
+                if "sha256" in r:
+                    yield (
+                        "reserve_" + ("dev" if j == "dev" else "seen"),
+                        w / "reserved" / j / v / m,
+                        2048,
+                        r["sha256"],
+                    )
+
+    for src in sorted((ROOT / "qa-dev").glob("*.json")):
+        row = get(src)
+        for method, case in row["outcomes"].items():
+            path = TMP / "qa" / "packets" / "dev" / src.stem / method
+            yield "qa_dev", path, row["cap"], case["sha256"]
+
 
 def inventory():
     seen = {}
@@ -176,6 +201,11 @@ def main():
         "prose": 1040,
         "aligned": 1536,
         "window": 1344,
+        "alias": 30,
+        "reserve_alias": 30,
+        "reserve_dev": 16,
+        "reserve_seen": 384,
+        "qa_dev": 39,
     }
     assert groups == counts, (groups, counts)
     checks = {"nonlocal": original()}
@@ -184,6 +214,7 @@ def main():
         ("exchange-comparisons.csv", 10),
         ("completion-comparisons.csv", 24),
         ("window-comparisons.csv", 9),
+        ("reserve-comparisons.csv", 9),
     ]:
         primary = [r for r in csv_rows(path) if int(r["primary"])]
         assert len(primary) == num
@@ -196,7 +227,15 @@ def main():
 
     validate([get(f"window/{i:02}.json") for i in range(24)])
     assert get("chain-audit.json")["checked"] == groups["chains"]
+    from qa_run import PROBES, lock, names, verify_case
+
+    assert (ROOT / "qa-lock.json").exists()
+    frozen = lock()
+    for i, cap in PROBES:
+        f, folder = names("dev", i, cap)
+        verify_case(get(f), folder)
     result = dict(
+        qa_lock=frozen,
         packets=len(seen),
         groups=dict(groups),
         bytes=sum(r["bytes"] for r in seen.values()),

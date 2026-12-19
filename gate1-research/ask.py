@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import owner_code
+import reserve_wire
 import window_head
 import window_model
 import window_wire
@@ -27,13 +28,19 @@ def restore(packet, shared):
     w = Path(packet).read_bytes()
     if len(w) != 2048:
         raise ValueError("This kit expects 2,048-byte records")
-    if w[:4] == window_wire.MAGIC:
+    if w[:4] in (window_wire.MAGIC, reserve_wire.MAGIC):
         frame = npz(shared / "frame.npz")
         p = npz(shared / "prior.npz")
         p.update(center=frame["center"], basis=frame["basis"])
-        method = window_wire.parse_wire(w)[0]
+        if w[:4] == reserve_wire.MAGIC:
+            p.update(npz(shared / "reserve.npz"))
+            method = reserve_wire.parse_wire(w)[0]
+            solve = reserve_wire.solve
+        else:
+            method = window_wire.parse_wire(w)[0]
+            solve = window_model.solve
         net = None if method == "mean" else npz(shared / f"net-{method}.npz")
-        z = window_model.solve(w, p, net)
+        z = solve(w, p, net)
         f, t = window_head.infer(z, frame)
         bank = frame
     else:

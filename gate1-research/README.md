@@ -2,6 +2,10 @@
 
 **No strict win so far.** Passing messages was necessary for one successful reader. A direct scan recovered all of the same missing actors from the same bytes. This is a result about the tested representations. A positive result requires both better reconstructed states and better evidenced answers under equal storage. The solver questions stay closed.
 
+[Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
+
+[Ask a new question](PIER-DEMO.md) · [Ferry office example](PIER.md) · [Download](pier-kit.zip)
+
 [Offline reader kit](reader-kit.zip) · [Examples and instructions](DEMO.md) · [Proofs and limits](THEORY.md) · [Recorded packet checks](verification.json)
 
 ## Running comparisons
@@ -41,6 +45,18 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Same, verified questions](window-scores.csv) | 23,040 benchmark questions | 22,887 | 22,891 | −0.017 [−0.052, −0.004] | All 3,829 denials kept, no exact 48-word suffixes |
 | [Same, edited pairs](window-changes.csv) | 4,608 matched requests | 4,566 | 4,567 | −0.022 [−0.130, 0] | Only location and polarity probes missed |
 | [Context changes at unedited rows](window-comparisons.csv) | 45,111 neighboring statements | 96.883% | 96.899% | +0.016 [−0.026, +0.050] | 0/9 adjusted wins. Separate local changes from messages |
+| [Lost location](window-alias.json) | Seen source 07, six variants, 2,048 B | 1/6 verified | 1/6 verified | Same bytes within each method | [Evidence](window-discordance.json) rules out credit for a correct guess |
+| [Protected locations](reserve-alias.json) | Same six variants, same cap | 6/6 verified | 6/6 verified | 0, single source | 220 movement actors omitted to keep all protected rooms |
+| [Allocation replay](reserve-results.md) | 24 seen sources, 2,048 B | 23,023/23,040 | 23,023/23,040 | 0 [0, 0] | ODE recovered 136 answers and 42 pairs, mean matched both |
+| [Same, reconstruction](reserve-comparisons.csv) | 91,798 original rows | 50.610% | 50.161% | −0.449 [−0.524, −0.373] | 0/9 adjusted wins. Test generalization outside typed events |
+| [Open QA ceiling](qa-teacher.json) | 15 development passages, 67 questions, unlimited | Full states 17/67 | Literal 17/67 | 0, diagnostic | The question reader loses answers even given exact words |
+| [First real-valued sketch](qa-pilot.json) | One 831-row passage, 2,048 B | 44.308% error, 2/7 verified | 42.687% local, 2/7 | −1.621 points, descriptive | Test trial-specific responses instead of a common bias |
+| [Trial-specific attention](qa-pilot.md) | Same passage, 2,048 B | 31.644% error, 704/831 | 31.192%, 705/831 | −0.452 points, descriptive | Most gain already at one direct update |
+| [Allocation in open QA](qa-compare.json) | 15 development passages, 2,048 B | 9,751/9,775 | 9,755/9,775 | −4 wordpieces, exploratory | Uniform allocation with a one-pass reader had 9,174 |
+| [Hard or soft lift](qa-development.md) | 831-row passage, 2,048 B | 0% error, 1/7 | 0% error, 1/7 | 0, one passage | Exact states still miss six answers |
+| [Same, another passage](qa-dev/014-1536.json) | 843 rows, 1,536 B | 3.608%, 1/5 | 3.823%, 1/5 | +0.215 points, one passage | One fewer wordpiece correct despite better states |
+| [Same, lower budget](qa-dev/005-1280.json) | 905 rows, 1,280 B | 30.639%, 2/11 | 30.599%, 2/11 | −0.040 points, one passage | [Freeze both rates](qa-registered.md) for whole passages |
+| [Ferry office](PIER.md) · [raw answers](pier-results.json) | 1 original and its edit, 2,048 B each | 6/6 changed pairs | 6/6 | 0, illustrative | Both miss “gone” and the direct update has lower state error |
 
 ## Initial development diagnostic
 
