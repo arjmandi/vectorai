@@ -4,7 +4,7 @@
 
 **The earlier recap stopped before the shortened reader, its actual timing and the new book tests.** [The last of the 17 linked results](evidence/HEMLOCK.md) timed a reader at 4.16 seconds for 1,024 questions, versus 6.95 for full reading. Each question came with the marked passage and a rival. Since then we have tested where evidence appears as a book comes into view, whether an answer survives a change of meaning, and what the measurement grid itself can hide.
 
-**The main scientific decision has changed.** In [the four-book transfer](evidence/RESPONSE-AUDIT.md) the original 184 compact rankings reached at most 14 of 406 questions with an answer key. The [extended resolution limit](evidence/GRID-LIMIT.md) is **16 of 406**, including arbitrarily fine spatial grids within the numerical contract. A hidden-state mean in the same four-bit format got 231. Retire this passage score. Keep the question of what else the equation might represent separate from the useful evidence reader.
+**The main scientific decision has changed.** In [the four-book transfer](evidence/RESPONSE-AUDIT.md) the original 184 compact rankings reached at most 14 of 406 questions with an answer key. The [extended resolution limit](evidence/GRID-LIMIT.md) is **16 of 406**, including arbitrarily fine spatial grids within the numerical contract. A hidden-state mean in the same four-bit format got 231. The [other original passage score](evidence/BOOK-ROOTS.md) found 447 of 1,953 across 20 books against 1,047 by direct similarity. Uniform grid refinement cannot add any top-three hits to those 447. Retire both scores. Keep the question of what else the equation might represent separate from the useful evidence reader.
 
 ## The three scoreboards
 
@@ -15,6 +15,12 @@
 | 3. Adaptive computation | [Fresh delivery on the familiar second queue](evidence/CASHEW.md) used 1,535 full reads for 2,048 questions. It beat the equal-work mixture by +3.71 F1 [2.63, 4.14]. The cheapest one-point mixture cost 2.0009× as many reads. | Partial. Only 86 of 10,000 article draws met all three conditions. Strict parity failed. [Clocked service](evidence/MACADAMIA-TIME.md) averaged 16.37 seconds, ahead of the four-limit fixed control at 20.72 but behind the two-limit control at 15.17. |
 
 ## 19 December, UTC
+
+**Did compression lose the evidence?** [With every book key and value restored](evidence/RESPONSE-FULL.md), mean attention found a marked paragraph among three for 4 of 406 questions. Averaging the hidden states found 231, a gain of 55.91 points [50.99, 60.59]. Unrounded addresses gave 10 against 232. Compressing the four sets of coefficients and addresses saved a factor of 248 but left them larger than the simpler reader's addresses.
+
+**Can finer evidence recover a negation?** [Every subset of the visible sentences](evidence/LANTANA.md) tied direct pooling over the three widths. The primary trailed the strongest rivals by 2.53 points on average. [Even the best possible global answer thresholds](LANTANA-LIMIT.md) yield at most 820 complete groups at 224 words, below 835 for a direct reader.
+
+**Did the stronger original book equation transfer?** [Twenty titles and 9.21 million question–paragraph pairs](evidence/BOOK-ROOTS.md) showed that four-bit vectors retained 1,000 of 1,861 primary hits in aggregate. Mixing neighbors, clipping, nonlinear weighting and iterating reduced that to 420. The generator recovered four. In the 48, 112 and 224 word displays it completed 7, 19 and 41 source sets versus 53, 105 and 190 using the same vectors directly. A [sign test](BOOK-ROOTS-CHECK.md) verified the top-three sets of the known equation for every question after the direct reader solved only 6,674 candidates.
 
 **Can we keep the early decisions and use a stronger reader for the rest?** [Replaying the published choices](evidence/PAIR-FALLBACK.md), one conservative setting kept all 7,204 correct pairs and gained seven more on HotpotQA. It used 2,820 of 7,384 full decisions but 7,261 small calls. A simpler score-gap rule achieved the same total with 3,075 and 3,982. Even the most aggressive of 50 settings could not halve full decisions on MuSiQue. This is counted work only.
 

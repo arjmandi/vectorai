@@ -1,0 +1,5 @@
+# Can we check every source token without saving a square matrix?
+
+[Question](RESPONSE-FULL.md) · [Block sizes](results/response_full_pilot.csv) · [Reversed benchmark](results/response_full_repeat.csv)
+
+The full computation has 874,547,378,040 source-token to source-token interactions across the four books and twelve heads, plus 17,939,941,176 question-token to source-token interactions. Each strength here is the original unamplified one. Run two complete passes, 64 rows at a time dividing after summing values, 96 rows at a time normalizing first. These block sizes were the best or close to the best in an ungraded 1,920-row rehearsal. Interleave the second pass at each book and head before discarding the token outputs. Compare every coordinate and every log-normalizer directly, reporting any maximum of at least $10^{-10}$. Stop for investigation on reaching $10^{-8}$. Retain both sets of paragraph means, question means and log-mass diagnostics privately so that both indexes and rankings can be checked. Compare the sum over heads to the original RAYS mass of the supplied title for every question. Keep unrelated work and export versus recheck times separate.

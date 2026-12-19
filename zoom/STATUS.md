@@ -667,6 +667,18 @@ On [96 reassessed papers](evidence/PAPER-TRACE.md), the 7.08-point lead over Qwe
 
 [The conservative early screen](evidence/PAIR-FALLBACK.md) preserved every correct released pair on HotpotQA. It needed 2,820 of 7,384 final decisions and 7,261 small-model calls. A simple gap policy got the same score with 3,075 final decisions and 3,982 small calls. On MuSiQue no mixture of the 50 choices could halve full decisions. These are replayed assignments.
 
+## Does the stronger nonlinear equation justify the generator?
+
+[The 20-book test](evidence/BOOK-ROOTS.md) recovered 424 supports in three for the 1,861 primary questions. Packed cosine found 1,000. The major losses were clipping and saturation. Solving only 6,674 of 9,212,068 candidates reproduced all exact top-three sets by [the threshold argument](BOOK-ROOTS-CHECK.md). The operation can be verified efficiently and still answer poorly.
+
+## Can the reader tell when a negation changes the meaning?
+
+With all sentence combinations and eleven streams, [the gradient method](evidence/LANTANA.md) recovered 665, 770 and 777 of 2,057 complete groups. The strongest comparison recovered 710, 823 and 835. Even a perfect common adjustment of answer preferences for the final view could only reach 820. At 224 words the primary scored 894 of 1,107 required changes in the right direction and answered both sides correctly in 426.
+
+## Would the original attention operation do better at full size?
+
+[Restoring both sides](evidence/RESPONSE-FULL.md) produced 4 top-three hits among 406 questions. Averaging hidden states found 231 at the same address precision. At higher precision the scores were 10 and 232. All four original successes were also successes of the packed hidden-state control. The error of fitted paragraph responses rose from 2.21% to 14.93% when measured against their within-book variation.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

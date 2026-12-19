@@ -11929,6 +11929,108 @@ shasum -c PAIR-FALLBACK*.sha256
 
 The replay counts a delegated question once. Replicating timings is a different experiment and requires complete live systems.
 
+## RL. Does nonlinear passage retrieval need a generated field?
+
+[Transfer](BOOK-ROOTS.md) · [Grading](BOOK-ROOTS-GRADE.md) · [Grid bound](BOOK-ROOTS-GRIDS.md) · [Direct shortlist](BOOK-ROOTS-DIRECT.md) · [Independent check](BOOK-ROOTS-CHECK.md) · [Findings](evidence/BOOK-ROOTS.md)
+
+From the committed anonymous outcomes, verify all denominators, both placement schedules, source counts, paired title resampling, oracle ceilings and the decomposition of the ranking. The neighboring [bookfield](../bookfield/README.md) directory supplies the pinned source code and model parameters. No book downloads are needed at this step.
+
+```sh
+python -m pytest -q tests/test_book_roots*.py
+python -m experiments.book_roots_report replay
+python -m experiments.book_roots_stages report replay
+python -m experiments.book_roots_overlap replay
+shasum -c BOOK-ROOTS-*.sha256
+```
+
+For the underlying calculation use the [MiniLM weights](results/book_roots_encoder.csv), all original [book inputs](results/novel_controls_inputs.csv) and earlier private ranking files. Run the writer in the original bookfield environment with two Torch threads. Use one numerical thread throughout these procedures unless the code overrides it. Use a separate output location for new receipts. Rebuilding real-valued embeddings across different BLAS libraries can alter the last bits. Preserve and investigate differences before scoring. The writer compares each complete vector against the first run. An extra check changes the block shape for nearest neighbors. On this host the latter disagreed only for one **exact tie** for a 64-paragraph group in book 33. The following commands preserve the original choice, check the tie by integer products and evaluate the alternate edge separately.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=../bookfield/.venv/bin/python
+"$p" -m experiments.book_roots_write export
+"$p" -m experiments.book_roots_tie verify
+"$p" -m experiments.book_roots_tie merge
+"$p" -m experiments.book_roots_tie check
+"$p" -m experiments.book_roots_write verify
+"$p" -m experiments.book_roots_write merge verify
+for stage in raw model direct check; do
+    for act in export verify; do
+        case "$stage" in
+            raw|model) python -m experiments.book_roots_read "$stage" "$act" ;;
+            direct|check) python -m "experiments.book_roots_$stage" "$act" ;;
+        esac
+    done
+done
+python -m experiments.book_roots_read merge verify
+python -m experiments.book_roots_direct merge verify
+python -m experiments.book_roots_grade verify
+python -m experiments.book_roots_stages panels verify
+```
+
+The last checks require the original private receipt times and file hashes. An independent run has new times. In a separate copy use `export` for each merge, then reseal that stage's files against the paths in its manifest before the next stage. Compare logical hashes and arrays before interpreting new times. Do not mix the alternate link into primary predictions or reuse a grade after changing predictions.
+
+## RM. How many negations can a sentence gradient recover?
+
+[Outcome](evidence/LANTANA.md) · [Evaluation contract](LANTANA-GRADE.md) · [Threshold proof](LANTANA-LIMIT.md). From a clean copy of the committed evidence, the following recomputes the original comparisons and all 60 post hoc optima without the original readings.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c LANTANA-*.sha256
+python -m pytest -q tests/test_lantana*.py
+python -um experiments.lantana_grade replay
+python -um experiments.lantana_limit replay
+```
+
+Full generation requires the private intermediate scores from QP, the historical panels and the grouped reader. Use QP's library environment. Generate in a separate reproduction copy with clean output locations. Preserve the plan, code and development pins. The read verification repeats every forward pass. Machine-specific timing fields must be refreshed locally before a downstream verification.
+
+```sh
+python -um experiments.lantana_read test export
+refresh_vectorai_receipt LANTANA-TEST-READ
+python -um experiments.lantana_read test verify
+python -um experiments.lantana_field test export
+refresh_vectorai_receipt LANTANA-TEST-FIELD
+python -um experiments.lantana_field test verify
+python -um experiments.lantana_fit test export
+refresh_vectorai_receipt LANTANA-TEST-VOTES
+python -um experiments.lantana_fit test verify
+python -um experiments.lantana_grade export
+refresh_vectorai_receipt LANTANA-GRADED
+python -um experiments.lantana_grade verify
+python -um experiments.lantana_limit export
+refresh_vectorai_receipt LANTANA-LIMIT-RESULTS
+python -um experiments.lantana_limit verify
+```
+
+## RN. Does restoring the original attention operation rescue retrieval?
+
+[Result](evidence/RESPONSE-FULL.md) · [Uncompressed reference](RESPONSE-FULL-RUN.md) · [Crossed conditions](RESPONSE-FULL-CROSS.md). Recompute the public tables and intervals from the archived anonymous outcomes in an unchanged copy.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c RESPONSE-FULL*.sha256
+python -m pytest -q tests/test_response_{full,full_score,cross}.py
+python -um experiments.response_full_report replay
+```
+
+Full generation uses the same book, projection and query caches as RE. Work in a separate reproduction copy. Keep the hardware pilot and the timing metadata of a new run separate. To repeat the optional pilot before making new receipts use `experiments.response_full_speed pilot` and `repeat` and refresh `RESPONSE-FULL-CODE`. An export calculates each missing head twice with different batch sizes and normalization orders. Verification reloads the completed heads and checks their content and log masses. The display verification repeats the entire comparison with the second set of outputs.
+
+```sh
+python -um experiments.response_full_run export
+refresh_vectorai_receipt RESPONSE-FULL-TEACHER
+python -um experiments.response_full_run verify
+python -um experiments.response_full_display export
+refresh_vectorai_receipt RESPONSE-FULL-DISPLAY
+python -um experiments.response_full_display verify
+refresh_vectorai_receipt RESPONSE-FULL-DISPLAY-AGAIN
+python -um experiments.response_full_grade export
+refresh_vectorai_receipt RESPONSE-FULL-GRADED
+python -um experiments.response_full_grade verify
+python -um experiments.response_full_report export
+refresh_vectorai_receipt RESPONSE-FULL-RESULTS
+python -um experiments.response_full_report verify
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

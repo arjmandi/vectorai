@@ -4,6 +4,8 @@
 
 The complete service took **166.98 seconds** to index three collections and return 30,000 answers. Reading eight candidates for every question took 769.875 seconds, a 4.61× difference. The fastest qualifying competitor needed only 166.80 seconds. Against it the ratio was **0.999×**. The twofold objective failed. The difference between the two fastest qualifying systems was much smaller than the variation between repeats.
 
+**Later clock audit.** The [original timer](../src/queue_live.py) included span validation while assembling replies. The independent recheck against the source string and the purchase trace ran after the timer. The [expanded comparison](../QUEUE-SWAP.md) measures through those checks. These historical figures retain their original scope.
+
 ## Testing the answer the reader actually delivered
 
 Ask 10,000 questions per collection. A method has an independent opportunity to read the passages, including the cost of making a proposal and looking at a second or third candidate. Rebuild and reopen the required index once per type and charge the full measured time to every user. Each run starts with raw question strings. The results include verification and formatting of the quotations with their offsets. Shared models were already loaded and warm. The compute device ran one service at a time. Some low-priority, single-thread host preparation for a separate experiment overlapped. There was no competing device trial. The order varied by collection.

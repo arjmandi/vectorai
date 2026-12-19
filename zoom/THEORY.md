@@ -16816,3 +16816,43 @@ $$
 with the empty maximum taken as zero. For these **observed** panels a direct rule $j$ satisfies $(1-p_0)(F_m-C_{jm})\le\varepsilon$ for every constrained measure. The [witness check](src/pair_fallback_scope.py) uses rational counts and establishes feasibility, hence equality of this lower bound and the minimum. The paired draws use the lower bound without requiring a witness in each draw. Among cases with no correct pair on the shortlist the cheap exact score must be zero, even for an oracle choosing separately per question. If the full reader has exact score $h>0$ there, the extra constraint alone forces $p\ge (1-\varepsilon/h)_+$.
 
 Finally, let $N$ cases require a real decision and let an adaptive policy make $D$ full decisions and $S>0$ small-model purchases. In units of one complete decision, it costs at least $D+uS$ if all additional costs are nonnegative. Against a reference cost of $N$, twofold savings require $u\le (N/2-D)/S$. With equal per-case overhead $v$ on both paths the ceiling decreases by $Nv/(2S)$. If one decides in advance which of several adaptive thresholds to deploy by a random choice independent of the question, expected $D$ cannot be below the smallest $D$ in the menu. None of these statements converts the decisions to measured seconds or to a number of individual passage reads.
+
+## 1062. Can we verify the top passages without solving every equilibrium?
+
+For one question let $T_i(x)=\sum_{j=1}^4 w_j\tanh(b_{ij}+0.45x)$. All weights are positive with sum at most one. Since $0\le T_i'\le0.45$, the map has a unique fixed point $z_i\in[-1,1]$ and $z_i>t$ precisely when $T_i(t)>t$. The sign of the velocity at **one common threshold** answers the same ordering question as a fully converged solve for each passage.
+
+We still have to find the threshold. Start with $u_i=T_i(1)$ and $l_i=1-(1-u_i)/0.55$. Monotonicity gives $z_i\le u_i$. The contraction inequality $u_i-z_i\le0.45(1-z_i)$ gives $z_i\ge l_i$. The [local derivative bound](BOOK-ROOTS-DIRECT.md) can tighten $l_i$. An upper bound below the $k$th largest lower bound excludes the passage. Direct solution of the survivors suffices. Each distinct transformed address contributes to several passages. At a shared input $x=1$ its hyperbolic tangent need only be computed once.
+
+**Independent check.** Let $j$ be the proposed final member of the returned set. A proposed bracket $[a,b]$ must satisfy $T_j(a)>a$ and $T_j(b)<b$. Every other selected member must lie above $b$ and every omitted member below $a$, unless it has an identical equation to $j$. For identical equations, verify address order. These comparisons certify the exact set even if the program proposing it had a defect. The [arithmetic check](BOOK-ROOTS-CHECK.md) uses positive Taylor terms, elementary operations, and strict slack, independent of the original hyperbolic tangent library. It is conditional on the specified stored biases and arithmetic. It does not certify the order within the chosen set or the relevance of the retrieved passages.
+
+**Generated scores are a separate problem.** A fixed number of updates of an approximate velocity need not preserve the exact equilibrium order. For the actual polynomial Euler map $g$ with derivative bounds $L,M$ on its first and second derivatives, replacing $g$ by an interpolant on a uniform grid of $r$ points on $[-1,1]$ changes the result of 16 clipped updates by at most
+
+$$
+\frac{M}{2(r-1)^2}\sum_{a=0}^{15} L^a
+$$
+
+in exact arithmetic. Add the sum of the two per-step error bounds inside the product with the geometric sum. Clipping is nonexpansive. The [all-grid proof](BOOK-ROOTS-GRIDS.md) uses a certified interval from each size onward. If the third best lower endpoint beats the upper endpoint of a passage, no such grid can bring that passage into the first three. Keeping every remaining possibility gives an optimistic limit on recovering *any* supporting paragraph. It gives no guarantee that one grid retrieves all of them at the same time.
+
+## 1063. How much can fixed answer preferences repair?
+
+[Question](LANTANA-LIMIT.md) · [Integer search](src/lantana_limit.py) · [Evidence](evidence/LANTANA.md)
+
+For a request with three logits $s_a$ choose the earliest maximizer of $s_a+b_a$. We want the largest number of *entire* groups correct. One fixed vector $b$ serves all requests and, in the joint test, all resolutions. The zero point is immaterial. Choose $b=(0,u,v)$ and write $d=v-u$. A target $a$ requires $b_c-b_a\le s_a-s_c$ for $c>a$ and a strict inequality for $c<a$. A target outside the three choices cannot win. For any one group the intersection of its requirements is exactly an interval on each of $u,v,d$ with the constraint $u+d=v$.
+
+**Discrete search is exact over real offsets.** Let $D$ clear the denominators of the recorded scores. Multiply everything by $3D$ and replace a strict upper bound by an inclusive bound one integer smaller. Consider any simultaneously satisfiable collection of groups and the associated difference constraints on the three vertices. A feasible real assignment excludes a negative cycle and a zero cycle with any strict edge. Each positive simple cycle in the scaled system has weight at least three. Shortening at most three edges by one therefore preserves feasibility, since every cycle decomposes into simple cycles. Shortest path distances from an auxiliary zero source give integer potentials. Subtract the potential at vertex zero. If $G$ is the greatest absolute scaled score gap, each potential before translation lies in $[-2(G+1),0]$. Each pairwise difference has magnitude at most $2G+2$. Conversely any such integer solution, divided by $3D$, satisfies the original inequalities including tie rules. Thus a bounded lattice contains a witness for every jointly achievable set of groups, including the optimum. The argument concerns the stored scores, with no numerical tolerance.
+
+**Upper bound and attainment.** For intervals $I,J,K$ on $u,v,d$, project $I$ onto $I\cap(J-K)$, $J$ onto $J\cap(I+K)$ and $K$ onto $K\cap(J-I)$. These integer projections are exact, since a sum or difference of two closed integer intervals has no holes. At each search region the count of groups intersecting it on all three projections bounds how many can be correct together. Count a feasible lattice point for a lower bound. If a gap remains, split an axis at an interval start or one past an end, keeping both halves. A region with no remaining internal event has constant membership on all three axes and cannot have a gap. Finite subdivision or pruning ends with an attained maximum. The [published inputs](results/lantana_limit_inequalities.npz) let another reader verify all 60 upper bounds. The private check separately evaluates rational offsets on the original logits.
+
+**Why direction can mislead.** For a pair requiring two distinct supported answers $a,b$, the $a$ versus $b$ margin must be greater on the first input than on the second. This is necessary even on ties because only one of the opposite desired decisions can win a tie. It is also sufficient *for the isolated pair*. Put the offset difference strictly between the two margin thresholds and suppress the third answer. With one offset vector for every pair those intervals may conflict. A correct direction establishes pair-specific feasibility. It does not demonstrate a usable common decoder.
+
+## 1064. How can an accurate memory fail to distinguish paragraphs?
+
+For a book with $n$ paragraph vectors $x_i$, set $\mu=n^{-1}\sum_i x_i$. The total squared norm satisfies
+
+$$
+ T=\sum_i\lVert x_i\rVert^2=n\lVert\mu\rVert^2+\sum_i\lVert x_i-\mu\rVert^2=M+V.
+$$
+
+The cross term vanishes because the deviations sum to zero. A predictor returning $\mu$ for every paragraph has squared error $V$, so its relative error is $\sqrt{1-M/T}$ for $T>0$. All its predictions are identical. Its score against a fixed query cannot distinguish any pair without side information. Adding a sufficiently large common vector makes this relative error arbitrarily small without giving the constant predictor any discrimination.
+
+For any other prediction with squared error $E$, changing only the denominator from total energy to variation multiplies the relative error by $\sqrt{T/V}$ when $V>0$. Compute this per book before averaging if reporting mean within-book ratios. The [four-book measurement](evidence/RESPONSE-FULL.md) uses both denominators. Subtracting the common vector changes cosine rankings and is a separate empirical intervention. The identity makes no claim that centering must improve retrieval.

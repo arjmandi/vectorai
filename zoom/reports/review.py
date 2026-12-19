@@ -41,7 +41,10 @@ PATHS = [
     ("writer", "The memory"),
     ("titles", "Which book?"),
     ("evidence", "Which passage?"),
+    ("restored", "Full attention"),
+    ("nonlinear", "Twenty novels"),
     ("zoom", "Semantic zoom"),
+    ("negation", "Negation"),
     ("papers", "The 7-point lead"),
     ("cost", "Repeated inference"),
     ("adaptive", "Adaptive reading"),
@@ -175,7 +178,7 @@ def decision(b):
     b.label(L, 145, "Yes, with a narrower scientific question.", 16.2, SER, LIME, limit=U)
     b.par(
         177,
-        "Retire the current way of ranking passages from the book equation. Give the evidence reader its own benchmarks. Test what a different book representation preserves before adding applications.",
+        "Retire both original passage scores. Give the evidence reader its own benchmarks. Test which distinctions the stored representation preserves before adding applications.",
         pt=11.35,
         leading=17.7,
         color=WHITE,
@@ -221,7 +224,7 @@ def decision(b):
         b,
         665,
         "The most important distinction",
-        "A simple average found evidence for 231 of 406 questions. Even an expert with the answers, every tested record and arbitrarily fine fields could recover only 16.",
+        "The stronger original field found a supporting passage for 447 of 1,953 questions. Direct similarity on the same stored vectors found 1,047. A perfect grid choice added zero hits.",
     )
     end(
         b,
@@ -758,6 +761,160 @@ def response_test(b):
     )
 
 
+def restored(b):
+    def score(code):
+        x = row(
+            "response_full_effects",
+            cluster="questions",
+            scope="all",
+            stage="rank",
+            outcome="any3",
+            part="hidden",
+            first=f"full__full__full__{code}",
+        )
+        a, b = [round(4.06 * float(x[s])) for s in ("first_pct", "second_pct")]
+        return a, b, -float(x["delta_pp"]), -float(x["hi_pp"]), -float(x["lo_pp"])
+
+    y = start(
+        b,
+        "restored",
+        "Four novels   /   remove the compression",
+        "What if we keep every key and value?",
+        "We restored the original projections on both sides of the search. Every question and source position could attend to every position in its book. We repeated all 892 billion attention scores in a second order.",
+    )
+    y = title(b, y, "A", "Support in the first three passages, out of 406")
+    rows = []
+    for label, code in (
+        ("Four bits", "packed"),
+        ("Float32", "means"),
+        ("Float32, centered", "center"),
+    ):
+        a, c, lead, lo, hi = score(code)
+        rows.append((label, str(a), str(c), f"{lead:.2f}  [{lo:.2f}, {hi:.2f}]"))
+    assert [t[1:3] for t in rows] == [("4", "231"), ("10", "232"), ("7", "212")]
+    y = table(
+        b,
+        y,
+        ["Paragraph vectors", "Attention", "Simple mean", "Mean lead, points"],
+        rows,
+        [152, 80, 103, 170],
+        (1,),
+        step=25,
+    )
+    y = b.note(
+        y,
+        "The simple mean uses the encoder’s hidden states. Intervals use 20,000 paired draws of questions within books. All four attention hits at four bits also worked with the simple mean.",
+    )
+    y = title(b, y + 24, "B", "The part of a book that every paragraph shares")
+    for label, share in [("Full attention", 97.81), ("Hidden states", 21.99)]:
+        b.label(L, y, label, 10.15, BOLD, INK)
+        x = L + 129
+        b.box(x, y - 9, 299, 11, PALE)
+        b.box(x, y - 9, 299 * share / 100, 11, SLATE)
+        b.label(R, y, f"{share:.2f}%", 10.15, MONO, SLATE, "right")
+        y += 23
+    y = b.par(
+        y + 1,
+        "The bars show how much of the squared vector length belongs to the book’s average paragraph. A reader returning just that average would preserve the entire dark region while giving every passage the same score. Removing it still left full attention far behind.",
+    )
+    y = title(b, y + 24, "C", "What did we actually save?")
+    y = b.par(
+        y,
+        "The original book coefficients and four-bit paragraph vectors used 826.87 MB in all. Fitting the compact memory reduced that to 3.34 MB. The simple mean used 1.74 MB. Each reader still needs the shared encoder and access to source words.",
+    )
+    y = note(
+        b,
+        y + 21,
+        "Decision",
+        "The memory shrank by a factor of 248. For this retrieval task, the cheaper alternative preserved more useful distinctions. Require a test of what changes when the answer changes.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Full test", evidence("RESPONSE-FULL")),
+            ("Rankings", REPO + "zoom/results/response_full_ranked.csv"),
+            ("Uncertainty", REPO + "zoom/results/response_full_effects.csv"),
+            ("Energy", REPO + "zoom/results/response_full_pooled.csv"),
+            ("Costs", REPO + "zoom/results/response_full_components.csv"),
+        ],
+    )
+
+
+def nonlinear(b):
+    def stage(name):
+        return row("book_roots_steps", part="primary", target="any3", step=name)
+
+    q = row("book_roots_oracle", part="all", opportunity="ideal_upper", comparison="generated33")
+    assert (q["success"], q["new"]) == ("447", "0")
+    assert (
+        row("book_roots_coverage", schedule="ranks", part="all", rule="cosine", cap=3)["any"]
+        == "1047"
+    )
+    y = start(
+        b,
+        "nonlinear",
+        "Twenty novels   /   second original passage score",
+        "Where did we lose the evidence?",
+        "The stronger original reader used local similarities and a second model trained to draw a nonlinear field. We kept each question and book fixed and changed one operation at a time.",
+    )
+    y = title(b, y, "A", "How often did a supporting passage reach the first three?")
+    steps = [
+        ("Four-bit similarity", "packing", TEAL),
+        ("Mix three neighbors", "neighbors", SLATE),
+        ("Cap scores before mixing", "clip_weighted", SLATE),
+        ("Apply the nonlinear map", "saturation", RUST),
+        ("Solve for the equilibrium", "iterate", RUST),
+        ("Use the generated field", "generator", RUST),
+    ]
+    b.label(L, y, "Ranking step", 9.05, BOLD, SLATE)
+    b.label(L + 170, y, "Hits out of 1,861", 9.05, BOLD, SLATE)
+    b.label(R, y, "Gained / lost", 9.05, BOLD, SLATE, "right")
+    for j, (label, k, c) in enumerate(steps):
+        t = stage(k)
+        n = int(t["after_count"])
+        assert n == [1000, 934, 763, 434, 420, 424][j]
+        y += 22
+        b.label(L, y, label, 9.95, BOLD if j in (0, 5) else SANS, INK, limit=166)
+        b.box(L + 170, y - 8, 181, 9, PALE)
+        b.box(L + 170, y - 8, 181 * n / 1100, 9, c)
+        b.label(L + 402, y, f"{n:,}", 10.1, MONO, c, "right")
+        b.label(R, y, f"+{t['won']} / -{t['lost']}", 9.7, MONO, MID, "right")
+    y = b.note(
+        y + 20,
+        "Primary panel of 19 books. The first row compares with full precision. All bars start at zero. The order of operations affects the breakdown. Each row keeps the same questions.",
+    )
+    y = b.par(
+        y + 10,
+        "Clipping and the nonlinear map together cost 500 net hits. The generated field recovered four over the exact equation. It still trailed direct similarity by 30.50 points [26.46, 34.51] in 10,000 paired title resamples.",
+    )
+    y = title(b, y + 21, "B", "Would an enormous grid bring them back?")
+    y = b.par(
+        y,
+        "Across all 20 novels, 447 of 1,953 questions had support in the top three, against 1,047 using direct similarity. Even choosing a separate grid with the answer key could add zero hits. The bound covers every uniform grid with at least two nodes for the frozen draw and solver.",
+    )
+    y = b.par(
+        y + 5,
+        "The largest probe had 65,537 nodes, equivalent to over 603 billion velocities. We evaluated only the entries needed for each trajectory. Changing the number of source addresses did matter. Finer grids and finer storage have different effects.",
+    )
+    y = note(
+        b,
+        y + 24,
+        "The diagnosis",
+        "The generator reproduced the equation accurately. The main loss came from which passages that equation favored. The numerical result alone cannot justify this score.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Full test", evidence("BOOK-ROOTS")),
+            ("Stage changes", REPO + "zoom/results/book_roots_steps.csv"),
+            ("All grids", REPO + "zoom/BOOK-ROOTS-GRIDS.md"),
+            ("Independent check", REPO + "zoom/BOOK-ROOTS-CHECK.md"),
+        ],
+    )
+
+
 def semantic(b):
     y = start(
         b,
@@ -802,7 +959,7 @@ def semantic(b):
     )
     y = b.par(
         y + 14,
-        "On a separate negation test with the passage supplied, the chosen model got 682, 801 and 806 of 2,057 groups completely right. The best direct controls got 709, 823 and 835. Earlier words can remain visible while an answer changes.",
+        "Earlier words can stay visible while the answer changes. The next test asks if a gradient can tell us when one sentence reverses the answer, even with the right passage supplied.",
     )
     y = note(
         b,
@@ -819,7 +976,82 @@ def semantic(b):
             ("Nested rivals", evidence("LINEAGE")),
             ("Linked passages", evidence("SCROLL")),
             ("Linked rivals", evidence("NOVEL-CONTROLS")),
-            ("Negation", evidence("PALMETTO")),
+            ("Negation", evidence("LANTANA")),
+        ],
+    )
+
+
+def negation(b):
+    a = row("lantana_limit", arm="many_energy", width=224, target="reversals")
+    assert [int(a[k]) for k in ("base", "optimum", "local", "n")] == [426, 469, 894, 1107]
+    assert row("lantana_limit", arm="many_energy", width=224, target="groups")["optimum"] == "820"
+    y = start(
+        b,
+        "negation",
+        "Goal 01   /   understanding an exception",
+        "The score moves. Is the answer right?",
+        "Read every combination of visible sentences. Measure how restoring a sentence changes the reader’s scores. Integrate its marginal effect as more sentences return. Here the equation describes a reader already shown the words.",
+    )
+    y = title(b, y, "A", "Every version of the question must be answered correctly")
+    y = table(
+        b,
+        y,
+        ["Complete groups out of 2,057", "48 words", "112 words", "224 words"],
+        [
+            ("Gradient of the reader response", "665", "770", "777"),
+            ("Direct pooling, same observations", "646", "778", "788"),
+            ("Best fixed rival on average", "710", "822", "831"),
+            ("Best rival at each width", "710", "823", "835"),
+        ],
+        [245, 84, 88, 88],
+        (1,),
+        step=24,
+    )
+    y = b.par(
+        y + 3,
+        "The first two methods tied on average. Each recovered 2,212 of 6,171 combinations of group and width. The gradient trailed the strongest alternatives by 2.53 points on average [1.68, 4.31] after adjusting for all four comparisons.",
+    )
+    y = b.note(
+        y + 3,
+        "Exploratory results from 7,240 items on 700 passages of CondaQA. The selected methods used the same eleven streams and 833,426 subset readings. We resampled whole passages 10,000 times.",
+    )
+    y = title(b, y + 20, "B", "Why 894 promising changes produced just 426 correct pairs")
+    for label, v, c in [
+        ("Both answers right", 426, RUST),
+        ("Best global adjustment", 469, TEAL),
+        ("Right direction", 894, SLATE),
+    ]:
+        b.label(L, y, label, 10.05, BOLD, INK)
+        b.box(L + 155, y - 9, 270, 11, GRAY)
+        b.box(L + 155, y - 9, 270 * v / 1107, 11, c)
+        b.label(R, y, f"{v:,} / 1,107", 9.85, MONO, c, "right")
+        y += 24
+    y = b.par(
+        y + 1,
+        "At 224 words, 1,107 edits required a different answer. In 894 pairs the correct margin improved. Even giving the system the answer key to set a common bias for yes, no and unknown raises complete pairs by at most 43. The intervals needed for different pairs conflict.",
+    )
+    y = b.par(
+        y + 6,
+        "A similar exact calculation gives a ceiling of 820 complete groups at 224 words, below 835 for a direct reader. Neither selected method ever answered unknown. The answer key required it 431 times.",
+    )
+    y = note(
+        b,
+        y + 23,
+        "What the experiment cost",
+        "Enumerating subsets required 43 times the ordinary reader’s input tokens. A short approximation changed 40 of 7,240 final answers and cost two complete groups.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Study", evidence("LANTANA")),
+            (
+                "Threshold proof",
+                REPO + "zoom/THEORY.md#1063-how-much-can-fixed-answer-preferences-repair",
+            ),
+            ("Exact bounds", REPO + "zoom/results/lantana_limit.csv"),
+            ("CondaQA", "https://aclanthology.org/2022.emnlp-main.598/"),
+            ("Published comparison", "https://aclanthology.org/2026.findings-acl.578.pdf#page=6"),
         ],
     )
 
@@ -912,7 +1144,7 @@ def inference(b):
         "cost",
         "Goal 02   /   cheaper repeated inference",
         "A large saving becomes a tie",
-        "The test charges for writing, retrieval, proposals, reading, verification and formatting. Each of three collections received 10,000 fresh questions with the shared models warm.",
+        "Each of three collections received 10,000 fresh questions. The earlier timer included index creation and span checks during formatting. A second source and purchase check ran after it.",
     )
     y = title(b, y, "A", "Total seconds across the three collections")
     for i, (name, v, c) in enumerate(
@@ -1330,7 +1562,10 @@ def main():
         writer,
         title_test,
         response_test,
+        restored,
+        nonlinear,
         semantic,
+        negation,
         papers,
         inference,
         adaptive,

@@ -579,6 +579,18 @@ No. The [published MuSiQue predictions](evidence/PAIR-RELEASE.md) reverse +8.71 
 
 The [stronger final reader test](evidence/PAIR-FALLBACK.md) isolates real value in the stopping decisions. With the conservative rule, matching the published reader on average and on difficult HotpotQA cases costs 2.62 times fewer full decisions. A small-model pass above 12.01% of a full decision would erase the twofold case even before overhead. The same choice saves a factor of 1.16 on MuSiQue. Require a live cost comparison and transfer before using it as a general result.
 
+## Retire the other original ranking as well
+
+Even an oracle choosing a uniform resolution per question cannot improve on the generated field's [447 of 1,953](evidence/BOOK-ROOTS.md). Preserve its direct solver check for future use. The compressed input already supports 1,047 hits with ordinary cosine, so changing only the numerical approximation is the wrong intervention.
+
+## Should we read every combination of visible sentences?
+
+No. [Every subset](evidence/LANTANA.md) cost 43.01 times the ordinary grouped reader's tokens. The gradient tied the selected direct use of the same observations on average and lost to the strongest alternatives at every allowance. [The exact bound](LANTANA-LIMIT.md) shows that a common preference for a different answer class cannot recover the missing distinctions. Preserve the deletion test as a diagnostic.
+
+## Did a smaller record cause the passage failure?
+
+[Restoring all original attention coefficients](evidence/RESPONSE-FULL.md) left only four hits among 406 questions at four bits and ten with unrounded addresses. The hidden-state average reached 231 and 232. Retire this ranking. Require a test of the answer-relevant differences before spending more compute approximating another one.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

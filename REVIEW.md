@@ -6,7 +6,7 @@
 
 ## My judgment
 
-**Retire the current book passage score. Give the evidence reader its own goals. Pause expansion into new applications.** The original generator works numerically, but even an ideal policy switching among its tested compact response rankings cannot catch a simple average of contextual features. A narrow question about what the equation should represent still merits testing. The stronger practical result is a way to find and present separated sources. **Zero of the three full application tests has passed.**
+**Retire both original passage scores. Give the evidence reader its own goals. Pause expansion into new applications.** The generator works numerically. On [20 novels](zoom/evidence/BOOK-ROOTS.md) it located support in the top three for 447 of 1,953 questions. Direct similarity using the same stored vectors found 1,047. Even choosing a perfect grid for each question could add zero hits. A narrow question about what the equation should represent still merits testing. The stronger practical result is a way to find and present separated sources. **Zero of the three full application tests has passed.**
 
 The project now answers two different questions.
 
@@ -52,6 +52,7 @@ Restoring words presents its own cost. The two three-bit contextual records occu
 
 | Matched passage test on 406 questions | Correct |
 |---|---:|
+| Full uncompressed attention, four-bit addresses | **4** |
 | Best single compact response ranking of 184, four-bit addresses | **7** |
 | Allow perfect selection per question among those 184 with the answer key | **14** |
 | Best response with unrounded passage vectors | **12** |
@@ -63,7 +64,35 @@ The best packed response trailed the simpler packed control by 55.17 percentage 
 
 **Could a much larger field rescue it?** [For this reader we can now rule that out](zoom/evidence/GRID-LIMIT.md). With one stored record and the learned field, even choosing the best resolution for each question with the answer key can recover only **12 of 406**. Allowing a different record, address calculation and velocity for each question raises the limit to **16**, against 231 for the simple average. We evaluated every uniform grid from 2 to 256 points. A [bound on interpolation and solver error](zoom/GRID-LIMIT-BOUND.md) covers every finer uniform grid within explicit tolerances. It keeps the coefficients, time steps, stored vectors and passage score fixed. We checked 170 million individual scores against that bound. The best single result used seven points and the known velocity.
 
-This [bound on adaptive selection](zoom/THEORY.md#1056-the-maximum-a-choice-among-saved-readers-can-achieve) is just the union of successes. Even a reader told which ranking would work cannot recover evidence missing from all of them. Combining multiple rankings or changing what they score is a different question. The packed response also needed 1.74 MB of paragraph addresses in addition to the 1.60 MB of fitted coefficients across those four titles. **Stop optimizing this passage score.** The uncompressed operation and the full vector contents need their own checks before blaming compression.
+This [bound on adaptive selection](zoom/THEORY.md#1056-the-maximum-a-choice-among-saved-readers-can-achieve) is just the union of successes. Even a reader told which ranking would work cannot recover evidence missing from all of them. Combining multiple rankings or changing what they score is a different question. The packed response also needed 1.74 MB of paragraph addresses in addition to the 1.60 MB of fitted coefficients across those four titles. **Stop optimizing this passage score.** We can now isolate what compression contributed.
+
+### Would restoring every key and value rescue it?
+
+[No, for the score we used.](zoom/evidence/RESPONSE-FULL.md) We restored the original keys and values both when writing each paragraph address and when reading a question. The exact virtual attention operation found support for **4 of 406**, all four also found by the hidden-state average. The average found **227 more**, a difference of 55.91 points [50.99, 60.59]. With unrounded passage vectors the comparison became 10 against 232. Removing the mean vector of the book before ranking gave 7 against 212. Neither compressing the memory nor rounding the addresses accounts for most of the gap.
+
+Why could a small numerical error have been so misleading? **97.81% of paragraph energy belonged to the average vector of the book** in the exact attention calculation. Repeating that average for every paragraph would preserve this part while giving every paragraph the same score. For the hidden-state control the fraction was 21.99%. [The calculation](zoom/results/response_full_pooled.csv) explains a weakness in our error measure. It cannot by itself explain the ranking failure, since removing the shared mean did little to rescue the score.
+
+The four books took **826.87 MB** for original coefficients and packed addresses or **3.34 MB** in compact form. That is a genuine 248-fold reduction in that part of memory. The simpler reader used only the **1.74 MB** of addresses. All three still need the same shared encoder and a way to recover the source words. The missing result is a useful answer that justifies storing the extra coefficients.
+
+### What about the stronger nonlinear equation?
+
+The pilot's other passage score deserved a separate test. Its inputs are four similarities. They describe the paragraph itself, its two neighbors and a related paragraph. A diffusion model draws one velocity for each candidate. We [ran the original model and its controls on all 20 novels](zoom/evidence/BOOK-ROOTS.md), rebuilding 92,372 paragraph addresses and testing 9,212,068 question–paragraph pairs. The mean score error was 0.000366 against a pilot target of 0.01.
+
+| Operation, in order | Primary questions with a hit in three, of 1,861 | Effect in title-weighted points |
+|---|---:|---:|
+| Direct cosine, uncompressed | 1,000 | Starting point |
+| Pack the addresses into four bits per coordinate | 1,000 | +0.12 |
+| Mix in the three other addresses | 934 | −3.40 |
+| Clip the four scores before mixing | 763 | **−9.40** |
+| Apply tanh to the four terms before averaging | 434 | **−17.20** |
+| Iterate to equilibrium | 420 | −0.77 |
+| Substitute the generated field | 424 | +0.27 |
+
+Packing preserved the overall count. Most of the loss came from suppressing very strong matches. The model approximated an equation that rewarded the wrong properties. Against direct cosine the gap was **−30.50 points [−34.51, −26.46]**. The generated grid recovered four more answers than exact solution, a small improvement that did not survive adjustment across the full set of comparisons.
+
+On all 1,953 questions including alignment failures, [every possible uniform grid](zoom/results/book_roots_oracle.csv) together could retrieve 447 supports, exactly the same questions as the original grid. At 48, 112 and 224 words the generated reader returned all necessary paragraphs for 7, 19 and 41 of the primary 1,861 requests. The same compact vectors read by cosine returned 53, 105 and 190. Finer *stored passages* helped both. Finer *numerical sampling* cannot rescue this top-three score.
+
+One result worth keeping is a [proof and independent test](zoom/BOOK-ROOTS-CHECK.md) that a threshold on the velocity can screen out passages without solving them. Solving only 6,674 of the 9.21 million candidate equations reproduced all the top-three choices of the exact solver. Five boundary ties were verified with the original address order. This saves calculation inside the equation. It preserves the same ranking errors.
 
 ## Where the original chain held and where it broke
 
@@ -113,7 +142,9 @@ For the actual short views we have made visible progress over our [first attempt
 
 [Selected procedure](zoom/evidence/ACACIA-BOOKS.md) · [New paired audit](zoom/evidence/LINEAGE.md) · [Uncertainty by width](zoom/results/lineage_nesting.csv)
 
-The mean deficit against the 28 nested choices was **−0.35 percentage points [−0.96, −0.17]**. Against one fixed direct method across all widths it was −0.24 [−0.72, +0.04]. A word remaining visible does not certify that the answer preserves its meaning. On [2,057 negation groups](zoom/evidence/PALMETTO.md), one trajectory model got 682, 801 and 806 wholly right versus 709, 823 and 835 for the best direct alternatives. A [three-level summary test](zoom/evidence/LADDER.md) on 1,044 scientific papers gave +0.07 ROUGE-L [−0.04, +0.18] against the matched direct comparison. The first level lost. No study satisfies the full combination of meaning, source identity, protected negation and positive paired gains at every width.
+The mean deficit against the 28 nested choices was **−0.35 percentage points [−0.96, −0.17]**. Against one fixed direct method across all widths it was −0.24 [−0.72, +0.04]. A word remaining visible does not certify that the answer preserves its meaning. On [2,057 negation groups](zoom/evidence/PALMETTO.md), one trajectory model got 682, 801 and 806 wholly right versus 709, 823 and 835 for the best direct alternatives. We then [read 833,426 combinations of sentences](zoom/evidence/LANTANA.md). Integrating the effect of restoring a sentence tied simple pooling on average, with both below the strongest rivals. At 224 words the scores moved in the right direction for 894 of 1,107 answer reversals. The reader got both sides right only 426 times. Even [perfect tuning of three global answer preferences](zoom/LANTANA-LIMIT.md) can raise that to at most 469. This later gradient describes a reader already shown the passage. It cannot replace that first reading.
+
+A [three-level summary test](zoom/evidence/LADDER.md) on 1,044 scientific papers gave +0.07 ROUGE-L [−0.04, +0.18] against the matched direct comparison. The first level lost. No study satisfies the full combination of meaning, source identity, protected negation and positive paired gains at every width.
 
 **The seven-point lead over a generative model was real, but it barely depended on solving.** On [the same 96 scientific papers](zoom/evidence/PAPER-TRACE.md), one weighted update retained **7.02 of the 7.08** ROUGE-L points over local Qwen3 4B. Solving contributed +0.06 [−0.26, +0.34]. At 112 words the lead over Qwen was +49.40 points on 32 references that reused at least half their wording from the source and −0.93 on the other 64. On a separate similarity measure the mean difference was only +0.32 [−1.05, +1.63]. Both readers matched 279 of 288 outputs to the right paper. On all 1,044 primary papers the solve changed 437 paths. It helped 215, hurt 209 and tied on the other 13, for −0.02 points [−0.12, +0.09] compared with one update.
 
@@ -121,7 +152,7 @@ The [breakdown of every miss](zoom/results/lineage_missed.csv) changes where to 
 
 ### 2 · Repeated inference is essentially tied with the cheapest eligible rival
 
-[Three full services](zoom/evidence/QUEUE-LIVE.md) each processed 10,000 fresh questions with setup, retrieval, proposals, reading, checks and formatting charged. The shared queue took **166.98 seconds** combined. Eight reads per request took 769.875 seconds. The cheapest qualifying alternative with a one-point allowance took **166.80 seconds**. The competitive ratio was **0.999×**. The twofold target required 83.40 seconds or less. That rival shares some field-based features with the queue.
+[Three full services](zoom/evidence/QUEUE-LIVE.md) each processed 10,000 fresh questions with setup, retrieval, proposals, reading, span checks and formatting charged. The [original clock](zoom/src/queue_live.py) stopped after constructing replies. It omitted a second comparison against source text and independent verification of the purchase record. I therefore treat the following as the earlier operating comparison. The [expanded audit](zoom/QUEUE-SWAP.md) charges for both checks. The shared queue took **166.98 seconds** combined. Eight reads per request took 769.875 seconds. The cheapest qualifying alternative with a one-point allowance took **166.80 seconds**. The competitive ratio was **0.999×**. The twofold target required 83.40 seconds or less. That rival shares some field-based features with the queue.
 
 **How much faster than a direct service?** An [earlier two-wave reader](zoom/evidence/SERVICE-TRACE.md) used a conventional locator and a direct ranking to decide what to read. It qualified at the one-point allowance in all three collections. It took **264.91 seconds**, so the queue was **1.586×** faster, losing 0.337 F1 points [−0.562, −0.106] and gaining 0.593 source points [+0.333, +0.860] against it. At unchanged quality and delivery rates, [spreading the setup across any number of fresh blocks](zoom/THEORY.md#1057-when-can-paying-for-the-same-index-only-once-change-the-decision) cannot lift the pooled ratio above **1.685×**. The price per delivered answer has to fall.
 
@@ -175,7 +206,7 @@ These are retrospective choices. If we must keep **one fixed record** and mix th
 | Area | Measured here | Published reference and remaining gap |
 |---|---|---|
 | Book attention compression | The [four-book comparison](zoom/evidence/MATCHING.md) tested the released highest-attention selector on 24 reference cases and compared whole-book adaptations. Both the simpler local writer and a derivative fit beat the new controls at ordinary strength. | [Attention Matching](https://proceedings.mlr.press/v306/zweiger26a.html) and [KV-Surgeon](https://arxiv.org/abs/2610.25933) address reducing caches. These are local adaptations to unmasked MiniLM projections at severe compression ratios. The paper tasks, head budgets and downstream models differ. |
-| Semantic zoom | The [GutenQA](zoom/evidence/GUTEN-RETRIEVAL.md) reader got 66.70% first-passage recall with 363 words on average. [Scientific summaries](zoom/evidence/LADDER.md) and [negation](zoom/evidence/PALMETTO.md) expose weaknesses. | [LumberChunker, Table 1](https://aclanthology.org/2024.findings-emnlp.377.pdf#page=4) reports 48.28% recall at one using a different retrieval pipeline. [SciZoom](https://arxiv.org/pdf/2603.16131#page=5) scores distinct summary targets. [ZoomRAG](https://aclanthology.org/2026.findings-acl.1643/) retrieves across scales. None of those paper scores establishes a matched win at 48, 112 and 224 words. |
+| Semantic zoom | The [GutenQA](zoom/evidence/GUTEN-RETRIEVAL.md) reader got 66.70% first-passage recall with 363 words on average. [Scientific summaries](zoom/evidence/LADDER.md) and [negation](zoom/evidence/LANTANA.md) expose weaknesses. | [LumberChunker, Table 1](https://aclanthology.org/2024.findings-emnlp.377.pdf#page=4) reports 48.28% recall at one using a different retrieval pipeline. [SciZoom](https://arxiv.org/pdf/2603.16131#page=5) scores distinct summary targets. [ZoomRAG](https://aclanthology.org/2026.findings-acl.1643/) retrieves across scales. None of those paper scores establishes a matched win at 48, 112 and 224 words. |
 | Repeated inference | We ran complete local services and isolated reader comparisons. The competitive total was a tie. | [Cartridges at Scale](https://arxiv.org/abs/2606.04557) reuses trained document caches. [WARP](https://arxiv.org/abs/2501.17788) optimizes multivector retrieval. Neither has been timed here as part of the same complete, quality-matched service. |
 | Adaptive computation | [Adaptive-k style](zoom/BEACON.md) alternatives, mixtures and stopping policies were tested. A published beam reader ran on the same pair selection task. | [Adaptive-k](https://aclanthology.org/2025.emnlp-main.1017/) and [Adaptive Re-Ranking](https://arxiv.org/abs/2606.25249) change reading or reranking work. They must be priced together with the downstream answerer. [Beam Retrieval](https://aclanthology.org/2024.naacl-long.96.pdf#page=7) provides a strong external check on **one stage**. |
 
