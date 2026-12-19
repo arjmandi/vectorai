@@ -1,0 +1,508 @@
+{
+  "after": {
+    "160": {
+      "checks": [
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.0014308750396594405,
+          "largest": 14.746538380407443,
+          "minimum_margin": 12.585029443655444,
+          "relative": 0.10648664558159966,
+          "steps": 4
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.002738458104431629,
+          "largest": 0.0035798573956995483,
+          "minimum_margin": 12.585029443655444,
+          "relative": 4.79810831752394e-05,
+          "steps": 8
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.005539290956221521,
+          "largest": 0.00014451218546440714,
+          "minimum_margin": 12.585029443655444,
+          "relative": 1.9815974387523817e-06,
+          "steps": 16
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.011163208982907236,
+          "largest": 1.3845814081037133e-05,
+          "minimum_margin": 12.585029443655444,
+          "relative": 1.2400565159314073e-07,
+          "steps": 32
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.022333957953378558,
+          "largest": 9.07933166871544e-07,
+          "minimum_margin": 12.585029443655444,
+          "relative": 8.548906560293684e-09,
+          "steps": 64
+        }
+      ],
+      "derivative": {
+        "column": [
+          0,
+          54
+        ],
+        "estimates": [
+          {
+            "forward": -0.7201535758692978,
+            "h": 0.001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.7201535938317072,
+            "h": 0.0001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.7201535939915792,
+            "h": 1e-05,
+            "reverse": 0.0
+          }
+        ],
+        "row": [
+          2,
+          671
+        ]
+      },
+      "ref_s": 0.04415033292025328,
+      "sparse": null
+    },
+    "32": {
+      "checks": [
+        {
+          "disagreements": 2,
+          "elapsed_s": 0.0018774589989334345,
+          "largest": 21.859876827623758,
+          "minimum_margin": 6.1216583044131925,
+          "relative": 0.35514518840373577,
+          "steps": 4
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.003298875060863793,
+          "largest": 0.05280943709760422,
+          "minimum_margin": 6.1216583044131925,
+          "relative": 0.00019446402199642369,
+          "steps": 8
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.007066583028063178,
+          "largest": 0.0023459084447559064,
+          "minimum_margin": 6.1216583044131925,
+          "relative": 7.699585336728811e-06,
+          "steps": 16
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.013552084099501371,
+          "largest": 0.00010328472962939372,
+          "minimum_margin": 6.1216583044131925,
+          "relative": 3.400434063505886e-07,
+          "steps": 32
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.026677582995034754,
+          "largest": 5.171634338552167e-06,
+          "minimum_margin": 6.1216583044131925,
+          "relative": 1.9825450561202614e-08,
+          "steps": 64
+        }
+      ],
+      "derivative": {
+        "column": [
+          0,
+          314
+        ],
+        "estimates": [
+          {
+            "forward": -0.4430291882816517,
+            "h": 0.001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.4430292146556658,
+            "h": 0.0001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.4430292149193437,
+            "h": 1e-05,
+            "reverse": 0.0
+          }
+        ],
+        "row": [
+          3,
+          35
+        ]
+      },
+      "ref_s": 0.054980834014713764,
+      "sparse": {
+        "best_prior": {
+          "mask": [
+            314,
+            340,
+            512,
+            675
+          ],
+          "score": -8.354682421383394
+        },
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          14
+        ],
+        "eligible": 23,
+        "first": [
+          3,
+          158,
+          171,
+          578
+        ],
+        "mandatory": 0,
+        "second": [
+          3,
+          171,
+          359,
+          578
+        ],
+        "through": 4
+      }
+    },
+    "64": {
+      "checks": [
+        {
+          "disagreements": 18,
+          "elapsed_s": 0.0018930420046672225,
+          "largest": 57.54721788432275,
+          "minimum_margin": 1.2064728988962203,
+          "relative": 0.6625370752944733,
+          "steps": 4
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.003462499938905239,
+          "largest": 0.0045863212213888005,
+          "minimum_margin": 1.2064728988962203,
+          "relative": 5.334983016581754e-05,
+          "steps": 8
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.006453209090977907,
+          "largest": 0.0002720911964129158,
+          "minimum_margin": 1.2064728988962203,
+          "relative": 2.13179092959833e-06,
+          "steps": 16
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.013614458031952381,
+          "largest": 5.308991893215875e-05,
+          "minimum_margin": 1.2064728988962203,
+          "relative": 3.86430459613405e-07,
+          "steps": 32
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.02792412496637553,
+          "largest": 2.7273857980958383e-06,
+          "minimum_margin": 1.2064728988962203,
+          "relative": 1.9106832737032596e-08,
+          "steps": 64
+        }
+      ],
+      "derivative": {
+        "column": [
+          0,
+          446
+        ],
+        "estimates": [
+          {
+            "forward": -0.606011737383394,
+            "h": 0.001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.6060117664763442,
+            "h": 0.0001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.6060117667905374,
+            "h": 1e-05,
+            "reverse": 0.0
+          }
+        ],
+        "row": [
+          3,
+          219
+        ]
+      },
+      "ref_s": 0.05641862493939698,
+      "sparse": null
+    }
+  },
+  "before": {
+    "160": {
+      "checks": [
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.001360250054858625,
+          "largest": 5.298302795056387,
+          "minimum_margin": 15.485151743047705,
+          "relative": 0.043793384087158084,
+          "steps": 4
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.002851041965186596,
+          "largest": 0.0036697917062227248,
+          "minimum_margin": 15.485151743047705,
+          "relative": 4.787388949973367e-05,
+          "steps": 8
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.005203041946515441,
+          "largest": 0.00014772078510105757,
+          "minimum_margin": 15.485151743047705,
+          "relative": 1.984298320104774e-06,
+          "steps": 16
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.01121612498536706,
+          "largest": 1.2953765804013528e-05,
+          "minimum_margin": 15.485151743047705,
+          "relative": 1.2538264397441755e-07,
+          "steps": 32
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.022986874915659428,
+          "largest": 9.791548265525307e-07,
+          "minimum_margin": 15.485151743047705,
+          "relative": 8.443048846086658e-09,
+          "steps": 64
+        }
+      ],
+      "derivative": {
+        "column": [
+          0,
+          54
+        ],
+        "estimates": [
+          {
+            "forward": -0.7201535758692978,
+            "h": 0.001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.7201535938317072,
+            "h": 0.0001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.7201535939915792,
+            "h": 1e-05,
+            "reverse": 0.0
+          }
+        ],
+        "row": [
+          2,
+          671
+        ]
+      },
+      "ref_s": 0.044830041006207466,
+      "sparse": null
+    },
+    "32": {
+      "checks": [
+        {
+          "disagreements": 3,
+          "elapsed_s": 0.002017374965362251,
+          "largest": 15.658895877285403,
+          "minimum_margin": 1.6352715957185229,
+          "relative": 0.249385184316589,
+          "steps": 4
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.003542250022292137,
+          "largest": 0.024549037697347842,
+          "minimum_margin": 1.6352715957185229,
+          "relative": 0.00022458357385304648,
+          "steps": 8
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.006935624987818301,
+          "largest": 0.0011450066857463526,
+          "minimum_margin": 1.6352715957185229,
+          "relative": 7.076036654339577e-06,
+          "steps": 16
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.013890041038393974,
+          "largest": 0.0002583359578522959,
+          "minimum_margin": 1.6352715957185229,
+          "relative": 1.988810947874518e-06,
+          "steps": 32
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.028190625016577542,
+          "largest": 3.6584220559632286e-05,
+          "minimum_margin": 1.6352715957185229,
+          "relative": 2.94374098282523e-07,
+          "steps": 64
+        }
+      ],
+      "derivative": {
+        "column": [
+          0,
+          675
+        ],
+        "estimates": [
+          {
+            "forward": -0.4138304825446748,
+            "h": 0.001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.41383051077537036,
+            "h": 0.0001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.4138305110590323,
+            "h": 1e-05,
+            "reverse": 0.0
+          }
+        ],
+        "row": [
+          1,
+          35
+        ]
+      },
+      "ref_s": 0.05683220806531608,
+      "sparse": {
+        "best_prior": {
+          "mask": [
+            306,
+            340,
+            512,
+            675
+          ],
+          "score": -8.354682421383394
+        },
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          22
+        ],
+        "eligible": 20,
+        "first": [
+          7,
+          158,
+          340,
+          616
+        ],
+        "mandatory": 0,
+        "second": [
+          7,
+          158,
+          590,
+          616
+        ],
+        "through": 4
+      }
+    },
+    "64": {
+      "checks": [
+        {
+          "disagreements": 103,
+          "elapsed_s": 0.001817332929931581,
+          "largest": 60.045822995163974,
+          "minimum_margin": 0.26412661978014373,
+          "relative": 0.8860348663977895,
+          "steps": 4
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.0035625830059871078,
+          "largest": 0.009915266834727987,
+          "minimum_margin": 0.26412661978014373,
+          "relative": 5.4472137353811026e-05,
+          "steps": 8
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.007008666987530887,
+          "largest": 0.0011105617198623463,
+          "minimum_margin": 0.26412661978014373,
+          "relative": 3.450417439394982e-06,
+          "steps": 16
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.014307667035609484,
+          "largest": 0.00010341940498648228,
+          "minimum_margin": 0.26412661978014373,
+          "relative": 3.0283012073207345e-07,
+          "steps": 32
+        },
+        {
+          "disagreements": 0,
+          "elapsed_s": 0.02829616703093052,
+          "largest": 5.05180686793949e-06,
+          "minimum_margin": 0.26412661978014373,
+          "relative": 1.436152401104295e-08,
+          "steps": 64
+        }
+      ],
+      "derivative": {
+        "column": [
+          0,
+          446
+        ],
+        "estimates": [
+          {
+            "forward": -0.6061030052197935,
+            "h": 0.001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.606103034308525,
+            "h": 0.0001,
+            "reverse": 0.0
+          },
+          {
+            "forward": -0.6061030345949625,
+            "h": 1e-05,
+            "reverse": 0.0
+          }
+        ],
+        "row": [
+          3,
+          219
+        ]
+      },
+      "ref_s": 0.057489666040055454,
+      "sparse": null
+    }
+  }
+}

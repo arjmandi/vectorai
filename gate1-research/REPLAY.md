@@ -16,7 +16,50 @@ bash gate1-research/replay.sh surface-inputs --fetch
 bash gate1-research/replay.sh surface
 ```
 
-[The case study](surface.md) reports limitations and costs. The kit rehearsal used already verified public model files. Live downloads were not tested.
+This path also rebuilds [the selective test](selective.md), [group tests](pool.md), the [DROP inventory](drop-split.json) and [development diagnostics](drop-development.md). It verifies the public tokenizer on two seen cases, reruns the angular and pooled experiments and tests the exchangeable model on development. The two teacher-side score caches are local to the new working directory and never enter the isolated reader. [The case study](surface.md) reports limitations and costs. The kit rehearsal used already verified public model files. Live downloads were not tested.
+
+## Recurrence study
+
+The [cased protocol](turn-registered.md) has its own [lock](turn-lock.json). Use the same pinned environment as below. Start in the repository root. The input check uses the two MRQA inputs and the frozen model only. Training from scratch is a fresh run. The two following commands check or fetch the inputs and refit the development comparison in a new directory.
+
+```sh
+bash gate1-research/replay.sh surface-inputs --fetch
+bash gate1-research/replay.sh turn-dev
+```
+
+The `turn-dev` launcher trains the calibrated and direct methods, replays the four isolated examples, checks the interaction and numerical precision, and locks its own version. The `turn` argument adds all three lengthy reserved panels. The `surface` command above is for the preceding diagnostics including the rotation sweep. A refit can differ through numerical libraries, thread scheduling and training. A different lock is not the submitted experiment.
+
+To **restore the original fits**, keep both [turn-shared.zip](turn-shared.zip) and [surface-kit.zip](surface-kit.zip) next to [the restore script](turn_restore.py). Neither contains third-party model weights or test corpora. Make sure the public inputs are available. The restore step checks each listed asset and prints a fresh directory. It copies no original results into that directory. The following commands run only the four development cases and check all 52 packet hashes against the original.
+
+```sh
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export SRC="$PWD/gate1-research" PYTHONPATH="$PWD/gate1-research:$PWD/gate1"
+cd gate1
+OUT=$(python "$SRC/turn_restore.py")
+PYTHONPATH="$OUT:$PWD" python "$OUT/turn_run.py" freeze
+PYTHONPATH="$OUT:$PWD" python "$OUT/turn_trial.py"
+python "$SRC/turn_fidelity.py" --restored "$OUT"
+```
+
+The last step writes a comparison receipt beside the script. Use a copy of the experiment for any replay. The model was prepared on an Apple M1 Pro. On a different processor rounding near thresholds may produce different records.
+
+For a **full panel** with the same environment and directory, repeat for 12, 13 and 16. The runner accepts interrupted work only after validating the protocol hash and local packets. To verify archived JSON alone, point `OUT` at a copy of the scored research directory and call only the reporter with `--archived`. It rejects partial panels.
+
+```sh
+PYTHONPATH="$OUT:$PWD" python "$OUT/turn_run.py" held --bits 12
+PYTHONPATH="$OUT:$PWD" python "$OUT/turn_report.py" 12
+```
+
+The follow-up on the 20 **seen** passages uses the same fixed options. It diagnoses whether changing the embedding loss alters the selected packet. With the new scratch directory still set, run the following. They will write only development evidence there. They are outside the registered comparison.
+
+```sh
+PYTHONPATH="$OUT:$PWD" python "$OUT/turn_lesion.py"
+PYTHONPATH="$OUT:$PWD" python "$OUT/confidence_probe.py"
+PYTHONPATH="$OUT:$PWD" python "$OUT/drop_ceiling.py"
+PYTHONPATH="$OUT:$PWD" python "$OUT/confidence_panel.py"
+PYTHONPATH="$OUT:$PWD" python "$OUT/confidence_report.py"
+```
 
 ## Environment
 

@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-19 20:55 UTC · Cased study frozen before scoring
+
+**Gate 1 remains open.** This checkpoint freezes the [cased protocol](turn-registered.md) and [lock `b1ca798`](turn-lock.json) before scoring 1,297 questions on 261 reserved passages at 12, 13 and 16 bits per position.
+
+On [20 development passages](turn.md), adaptive frequency coding saved 733 bytes. At 12 bits per position plus a 32-byte header, the field made 5,271 correct first-stage choices out of 5,451. The strongest direct reader made 5,274.
+
+On [one 377-byte example](turn-dev/001-13.json), the field verified 11 of 20 answers, the direct row reader 13 and the uncompressed model 12. In [all 16 repair trials](turn-audit.json), the field recovered the passing-yards answer exactly when both “yards” and “He” were restored. [Changing how the writer selected a packet](confidence-probe.json) rescued that answer for both the field and a direct reader.
+
+All 136 tests passed. [Restoring the archived weights](REPLAY.md#recurrence-study) reproduced [all 52 packets byte for byte](turn-replay-restored.json). The separate [textbook run](qa-test/) had 259 of 374 complete receipts at 20:53 UTC.
+
 ## 2026-12-19 19:55 UTC · Recovering exact wording
 
 **Gate 1 remains open.** [Correcting the writer and reader](bias-repair.md) restored “gone” in the ferry story. The uncased encoder still mapped [eight capitalization variants](bias-collision.json) to identical states, limiting exact recovery to 1 in 8 for equally likely variants. With a case-sensitive encoder, the evolving field and the direct reader each recovered [all eight](surface-cases.json).

@@ -67,7 +67,11 @@ def encode(tok, text):
 
 
 def parts(ids, n=24):
-    b = ids.tobytes()
+    # Encode every accepted integer array using the same two bytes per position.
+    raw = np.asarray(ids)
+    if raw.ndim != 1 or raw.dtype.kind not in "ui" or np.any((raw < 0) | (raw > 65535)):
+        raise ValueError("Noncanonical piece index")
+    b = raw.astype("<u2", copy=False).tobytes()
     for i in range(len(ids) - n + 1):
         yield b[2 * i : 2 * (i + n)]
 

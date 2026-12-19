@@ -1,0 +1,3849 @@
+{
+  "after": {
+    "cap": 1280,
+    "correct": 688,
+    "errors": [
+      {
+        "available": 12,
+        "different": 16,
+        "flags": 9,
+        "i": 340,
+        "predicted": " hours",
+        "seen_rival_mismatch": 2,
+        "seen_truth_mismatch": 2,
+        "target": " minutes",
+        "top_probability": 0.6321061849594116,
+        "truth_rank": 2,
+        "uncertainty_rank": 8,
+        "unused_rival_only": 3,
+        "unused_truth_only": 9
+      },
+      {
+        "available": 12,
+        "different": 14,
+        "flags": 10,
+        "i": 512,
+        "predicted": " across",
+        "seen_rival_mismatch": 0,
+        "seen_truth_mismatch": 2,
+        "target": " along",
+        "top_probability": 0.9978207349777222,
+        "truth_rank": 2,
+        "uncertainty_rank": 211,
+        "unused_rival_only": 5,
+        "unused_truth_only": 7
+      },
+      {
+        "available": 2,
+        "different": 3,
+        "flags": 7,
+        "i": 675,
+        "predicted": " Monday",
+        "seen_rival_mismatch": 1,
+        "seen_truth_mismatch": 0,
+        "target": " Tuesday",
+        "top_probability": 0.4656853973865509,
+        "truth_rank": 2,
+        "uncertainty_rank": 6,
+        "unused_rival_only": 1,
+        "unused_truth_only": 1
+      }
+    ],
+    "layouts": {
+      "128-1": {
+        "center_substitution": {
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 688,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0009482080349698663
+          },
+          "field": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.003901708056218922
+          },
+          "once": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 9.600003249943256e-05
+          }
+        },
+        "mixed_mismatch": 0,
+        "rate": {
+          "fit_s": 0.06642091704998165,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 12,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 6,
+          "unary": 4896
+        }
+      },
+      "128-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 688,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0009504579938948154
+          },
+          "field": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.003715375089086592
+          },
+          "once": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 9.650003630667925e-05
+          }
+        },
+        "mixed_mismatch": 1,
+        "rate": {
+          "fit_s": 0.06630325003061444,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 24,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 6,
+          "unary": 4888
+        }
+      },
+      "16-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 680,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 8,
+            "solve_s": 0.0013960839714854956
+          },
+          "field": {
+            "correct": 680,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 8,
+            "solve_s": 0.005412583006545901
+          },
+          "once": {
+            "correct": 680,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 8,
+            "solve_s": 0.0001469579292461276
+          }
+        },
+        "mixed_mismatch": 3,
+        "rate": {
+          "fit_s": 0.06726612499915063,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 88,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 44,
+          "unary": 4824
+        }
+      },
+      "16-2": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 2,
+            "favored": 2
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 625,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 3,
+            "solve_s": 0.001382709015160799
+          },
+          "field": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 625,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 3,
+            "solve_s": 0.0054636659333482385
+          },
+          "once": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 625,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 4,
+            "solve_s": 0.0001751250820234418
+          }
+        },
+        "mixed_mismatch": 8,
+        "rate": {
+          "fit_s": 0.06373770802747458,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 176,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 44,
+          "unary": 4736
+        }
+      },
+      "2-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "512": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          512,
+          675
+        ],
+        "different": 0,
+        "initial": 678,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 6,
+            "solve_s": 0.004625624977052212
+          },
+          "field": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 6,
+            "solve_s": 0.018801082973368466
+          },
+          "once": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 6,
+            "solve_s": 0.00035279104486107826
+          }
+        },
+        "mixed_mismatch": 42,
+        "rate": {
+          "fit_s": 0.049311582930386066,
+          "header": 32,
+          "maximum": 13,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 692,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 346,
+          "unary": 4216
+        }
+      },
+      "2-2": {
+        "center_substitution": {
+          "340": {
+            "changed": 1,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 660,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 675,
+            "errors": [
+              {
+                "i": 138,
+                "output": " have",
+                "target": " had"
+              },
+              {
+                "i": 277,
+                "output": " but",
+                "target": " if"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 397,
+                "output": " whale",
+                "target": " wind"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 14,
+            "solve_s": 0.004622083040885627
+          },
+          "field": {
+            "correct": 675,
+            "errors": [
+              {
+                "i": 138,
+                "output": " have",
+                "target": " had"
+              },
+              {
+                "i": 277,
+                "output": " but",
+                "target": " if"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 397,
+                "output": " whale",
+                "target": " wind"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 14,
+            "solve_s": 0.0189410001039505
+          },
+          "once": {
+            "correct": 674,
+            "errors": [
+              {
+                "i": 138,
+                "output": " have",
+                "target": " had"
+              },
+              {
+                "i": 277,
+                "output": " but",
+                "target": " if"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 378,
+                "output": " of",
+                "target": " through"
+              },
+              {
+                "i": 397,
+                "output": " whale",
+                "target": " wind"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 15,
+            "solve_s": 0.0003467920469120145
+          }
+        },
+        "mixed_mismatch": 63,
+        "rate": {
+          "fit_s": 0.0517260420601815,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 0,
+          "padding": 0,
+          "pair": 1384,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 346,
+          "unary": 3528
+        }
+      },
+      "32-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 686,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": " \u88cf",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 2,
+            "solve_s": 0.0010809170780703425
+          },
+          "field": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": " \u88cf",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 2,
+            "solve_s": 0.004461874952539802
+          },
+          "once": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": " \u88cf",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 2,
+            "solve_s": 0.00011116696987301111
+          }
+        },
+        "mixed_mismatch": 1,
+        "rate": {
+          "fit_s": 0.06548458395991474,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 44,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 22,
+          "unary": 4864
+        }
+      },
+      "32-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": "aditional",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 3,
+            "solve_s": 0.0011334579903632402
+          },
+          "field": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": "aditional",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 3,
+            "solve_s": 0.004614250035956502
+          },
+          "once": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": "aditional",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 3,
+            "solve_s": 0.00011529203038662672
+          }
+        },
+        "mixed_mismatch": 7,
+        "rate": {
+          "fit_s": 0.06481150002218783,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 88,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 22,
+          "unary": 4824
+        }
+      },
+      "4-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 684,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [],
+            "hurt": 4,
+            "solve_s": 0.003102125017903745
+          },
+          "field": {
+            "correct": 684,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [],
+            "hurt": 4,
+            "solve_s": 0.010787916951812804
+          },
+          "once": {
+            "correct": 684,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [],
+            "hurt": 4,
+            "solve_s": 0.00024304201360791922
+          }
+        },
+        "mixed_mismatch": 6,
+        "rate": {
+          "fit_s": 0.06065283401403576,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 346,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 6,
+          "sites": 173,
+          "unary": 4560
+        }
+      },
+      "4-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 678,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 644,
+                "output": " He",
+                "target": " She"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.002826542011462152
+          },
+          "field": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 644,
+                "output": " He",
+                "target": " She"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.011295833974145353
+          },
+          "once": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 644,
+                "output": " He",
+                "target": " She"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.00023137498646974564
+          }
+        },
+        "mixed_mismatch": 22,
+        "rate": {
+          "fit_s": 0.05843045900110155,
+          "header": 32,
+          "maximum": 13,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 692,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 173,
+          "unary": 4216
+        }
+      },
+      "64-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 688,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0010310839861631393
+          },
+          "field": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.003777792095206678
+          },
+          "once": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.00011479097884148359
+          }
+        },
+        "mixed_mismatch": 0,
+        "rate": {
+          "fit_s": 0.06458025006577373,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 22,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 2,
+          "sites": 11,
+          "unary": 4888
+        }
+      },
+      "64-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 686,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 1,
+            "solve_s": 0.0010137079516425729
+          },
+          "field": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 1,
+            "solve_s": 0.003948417026549578
+          },
+          "once": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 1,
+            "solve_s": 0.00011262495536357164
+          }
+        },
+        "mixed_mismatch": 1,
+        "rate": {
+          "fit_s": 0.06698120897635818,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 44,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 11,
+          "unary": 4864
+        }
+      },
+      "8-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.001891499967314303
+          },
+          "field": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.007559749996289611
+          },
+          "once": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.00021312502212822437
+          }
+        },
+        "mixed_mismatch": 10,
+        "rate": {
+          "fit_s": 0.06073354196269065,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 174,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 2,
+          "sites": 87,
+          "unary": 4736
+        }
+      },
+      "8-2": {
+        "center_substitution": {
+          "340": {
+            "changed": 1,
+            "favored": 1
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.001918666996061802
+          },
+          "field": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.0075144999427720904
+          },
+          "once": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.00017454102635383606
+          }
+        },
+        "mixed_mismatch": 19,
+        "rate": {
+          "fit_s": 0.06383387499954551,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 348,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 87,
+          "unary": 4560
+        }
+      }
+    },
+    "n": 691,
+    "rate": {
+      "header": 32,
+      "maximum": 14,
+      "minimum": 1,
+      "padding": 0,
+      "pair": 0,
+      "raw": 0,
+      "regions": 634,
+      "rounding": 0,
+      "unary": 4912
+    }
+  },
+  "before": {
+    "cap": 1280,
+    "correct": 688,
+    "errors": [
+      {
+        "available": 12,
+        "different": 16,
+        "flags": 9,
+        "i": 340,
+        "predicted": " hours",
+        "seen_rival_mismatch": 2,
+        "seen_truth_mismatch": 2,
+        "target": " minutes",
+        "top_probability": 0.6321061849594116,
+        "truth_rank": 2,
+        "uncertainty_rank": 8,
+        "unused_rival_only": 3,
+        "unused_truth_only": 9
+      },
+      {
+        "available": 12,
+        "different": 14,
+        "flags": 10,
+        "i": 512,
+        "predicted": " across",
+        "seen_rival_mismatch": 0,
+        "seen_truth_mismatch": 2,
+        "target": " along",
+        "top_probability": 0.9978207349777222,
+        "truth_rank": 2,
+        "uncertainty_rank": 211,
+        "unused_rival_only": 5,
+        "unused_truth_only": 7
+      },
+      {
+        "available": 2,
+        "different": 3,
+        "flags": 7,
+        "i": 675,
+        "predicted": " Monday",
+        "seen_rival_mismatch": 1,
+        "seen_truth_mismatch": 0,
+        "target": " Tuesday",
+        "top_probability": 0.4656853973865509,
+        "truth_rank": 2,
+        "uncertainty_rank": 6,
+        "unused_rival_only": 1,
+        "unused_truth_only": 1
+      }
+    ],
+    "layouts": {
+      "128-1": {
+        "center_substitution": {
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 688,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0009319590171799064
+          },
+          "field": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0037559999618679285
+          },
+          "once": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.00010125001426786184
+          }
+        },
+        "mixed_mismatch": 0,
+        "rate": {
+          "fit_s": 0.06245108402799815,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 12,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 6,
+          "unary": 4896
+        }
+      },
+      "128-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 688,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0009068750077858567
+          },
+          "field": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.00371225003618747
+          },
+          "once": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.00010004197247326374
+          }
+        },
+        "mixed_mismatch": 1,
+        "rate": {
+          "fit_s": 0.06065174995455891,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 24,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 6,
+          "unary": 4888
+        }
+      },
+      "16-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 680,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 8,
+            "solve_s": 0.0013810420641675591
+          },
+          "field": {
+            "correct": 680,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 8,
+            "solve_s": 0.005613750079646707
+          },
+          "once": {
+            "correct": 680,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 8,
+            "solve_s": 0.00013837497681379318
+          }
+        },
+        "mixed_mismatch": 3,
+        "rate": {
+          "fit_s": 0.06075154198333621,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 88,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 44,
+          "unary": 4824
+        }
+      },
+      "16-2": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 2,
+            "favored": 2
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 625,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 3,
+            "solve_s": 0.0014638749416917562
+          },
+          "field": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 625,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 3,
+            "solve_s": 0.00546795898117125
+          },
+          "once": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 625,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 4,
+            "solve_s": 0.00014116603415459394
+          }
+        },
+        "mixed_mismatch": 9,
+        "rate": {
+          "fit_s": 0.06428499997127801,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 176,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 44,
+          "unary": 4736
+        }
+      },
+      "2-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "512": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          512,
+          675
+        ],
+        "different": 0,
+        "initial": 678,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 6,
+            "solve_s": 0.004825750016607344
+          },
+          "field": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 6,
+            "solve_s": 0.019135667011141777
+          },
+          "once": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 105,
+                "output": " nearly",
+                "target": " almost"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 420,
+                "output": " anybody",
+                "target": " nobody"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 6,
+            "solve_s": 0.00037879205774515867
+          }
+        },
+        "mixed_mismatch": 31,
+        "rate": {
+          "fit_s": 0.055922542000189424,
+          "header": 32,
+          "maximum": 13,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 692,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 346,
+          "unary": 4216
+        }
+      },
+      "2-2": {
+        "center_substitution": {
+          "340": {
+            "changed": 1,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 660,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 671,
+            "errors": [
+              {
+                "i": 138,
+                "output": " have",
+                "target": " had"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 397,
+                "output": " whale",
+                "target": " wind"
+              },
+              {
+                "i": 416,
+                "output": " own",
+                "target": " opening"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 18,
+            "solve_s": 0.004938208963721991
+          },
+          "field": {
+            "correct": 671,
+            "errors": [
+              {
+                "i": 138,
+                "output": " have",
+                "target": " had"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 397,
+                "output": " whale",
+                "target": " wind"
+              },
+              {
+                "i": 416,
+                "output": " own",
+                "target": " opening"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 18,
+            "solve_s": 0.018941042013466358
+          },
+          "once": {
+            "correct": 672,
+            "errors": [
+              {
+                "i": 138,
+                "output": " have",
+                "target": " had"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 314,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 397,
+                "output": " whale",
+                "target": " wind"
+              },
+              {
+                "i": 416,
+                "output": " own",
+                "target": " opening"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 17,
+            "solve_s": 0.00038004200905561447
+          }
+        },
+        "mixed_mismatch": 68,
+        "rate": {
+          "fit_s": 0.04973087494727224,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 0,
+          "padding": 0,
+          "pair": 1384,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 346,
+          "unary": 3528
+        }
+      },
+      "32-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 686,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": " \u88cf",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 2,
+            "solve_s": 0.0011495419312268496
+          },
+          "field": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": " \u88cf",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 2,
+            "solve_s": 0.00444816704839468
+          },
+          "once": {
+            "correct": 686,
+            "errors": [
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 496,
+                "output": " \u88cf",
+                "target": "\n"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 2,
+            "solve_s": 0.00011850008741021156
+          }
+        },
+        "mixed_mismatch": 2,
+        "rate": {
+          "fit_s": 0.06591645791195333,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 44,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 22,
+          "unary": 4864
+        }
+      },
+      "32-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 496,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [],
+            "hurt": 5,
+            "solve_s": 0.0010730830254033208
+          },
+          "field": {
+            "correct": 683,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 496,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [],
+            "hurt": 5,
+            "solve_s": 0.004484291886910796
+          },
+          "once": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 496,
+                "output": "aditional",
+                "target": "\n"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.00011316698510199785
+          }
+        },
+        "mixed_mismatch": 8,
+        "rate": {
+          "fit_s": 0.06475879205390811,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 88,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 0,
+          "sites": 22,
+          "unary": 4824
+        }
+      },
+      "4-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 3,
+            "solve_s": 0.002803708892315626
+          },
+          "field": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 3,
+            "solve_s": 0.011446292046457529
+          },
+          "once": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 446,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 3,
+            "solve_s": 0.00025104195810854435
+          }
+        },
+        "mixed_mismatch": 6,
+        "rate": {
+          "fit_s": 0.06150012498255819,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 346,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 6,
+          "sites": 173,
+          "unary": 4560
+        }
+      },
+      "4-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 678,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 314,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 644,
+                "output": " He",
+                "target": " She"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 4,
+            "solve_s": 0.0028070000698789954
+          },
+          "field": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 314,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 644,
+                "output": " He",
+                "target": " She"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 4,
+            "solve_s": 0.011291207978501916
+          },
+          "once": {
+            "correct": 685,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 314,
+                "output": " east",
+                "target": " west"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 644,
+                "output": " He",
+                "target": " She"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 4,
+            "solve_s": 0.0002460830146446824
+          }
+        },
+        "mixed_mismatch": 23,
+        "rate": {
+          "fit_s": 0.056961958995088935,
+          "header": 32,
+          "maximum": 13,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 692,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 173,
+          "unary": 4216
+        }
+      },
+      "64-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 688,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.0010169580345973372
+          },
+          "field": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.003923207987099886
+          },
+          "once": {
+            "correct": 688,
+            "errors": [
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 0,
+            "solve_s": 0.00011104100849479437
+          }
+        },
+        "mixed_mismatch": 0,
+        "rate": {
+          "fit_s": 0.06729816598817706,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 22,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 2,
+          "sites": 11,
+          "unary": 4888
+        }
+      },
+      "64-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 0,
+            "favored": 0
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 686,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 1,
+            "solve_s": 0.0009979999158531427
+          },
+          "field": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 1,
+            "solve_s": 0.004011292010545731
+          },
+          "once": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              },
+              {
+                "i": 675,
+                "output": " Monday",
+                "target": " Tuesday"
+              }
+            ],
+            "fixed": [],
+            "hurt": 1,
+            "solve_s": 0.00010945799294859171
+          }
+        },
+        "mixed_mismatch": 1,
+        "rate": {
+          "fit_s": 0.06636258296202868,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 44,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 11,
+          "unary": 4864
+        }
+      },
+      "8-1": {
+        "center_substitution": {
+          "340": {
+            "changed": 0,
+            "favored": 0
+          },
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          340,
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.0020496249198913574
+          },
+          "field": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.00760329095646739
+          },
+          "once": {
+            "correct": 682,
+            "errors": [
+              {
+                "i": 54,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 78,
+                "output": "\n\n",
+                "target": "\n"
+              },
+              {
+                "i": 95,
+                "output": " luck",
+                "target": " room"
+              },
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              }
+            ],
+            "fixed": [],
+            "hurt": 6,
+            "solve_s": 0.00019154103938490152
+          }
+        },
+        "mixed_mismatch": 11,
+        "rate": {
+          "fit_s": 0.0667612919351086,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 174,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 2,
+          "sites": 87,
+          "unary": 4736
+        }
+      },
+      "8-2": {
+        "center_substitution": {
+          "675": {
+            "changed": 1,
+            "favored": 1
+          }
+        },
+        "covered": [
+          675
+        ],
+        "different": 0,
+        "initial": 681,
+        "listed": 691,
+        "methods": {
+          "bp": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.0019013750134035945
+          },
+          "field": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.0073897079564630985
+          },
+          "once": {
+            "correct": 687,
+            "errors": [
+              {
+                "i": 288,
+                "output": " after",
+                "target": " before"
+              },
+              {
+                "i": 306,
+                "output": " west",
+                "target": " east"
+              },
+              {
+                "i": 340,
+                "output": " hours",
+                "target": " minutes"
+              },
+              {
+                "i": 512,
+                "output": " across",
+                "target": " along"
+              }
+            ],
+            "fixed": [
+              675
+            ],
+            "hurt": 2,
+            "solve_s": 0.00018024991732090712
+          }
+        },
+        "mixed_mismatch": 20,
+        "rate": {
+          "fit_s": 0.0660665420582518,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 1,
+          "padding": 0,
+          "pair": 348,
+          "raw": 0,
+          "regions": 634,
+          "rounding": 4,
+          "sites": 87,
+          "unary": 4560
+        }
+      }
+    },
+    "n": 691,
+    "rate": {
+      "header": 32,
+      "maximum": 14,
+      "minimum": 1,
+      "padding": 0,
+      "pair": 0,
+      "raw": 0,
+      "regions": 634,
+      "rounding": 0,
+      "unary": 4912
+    }
+  }
+}

@@ -14,13 +14,13 @@ cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
 tool=${1:-quick}
 case "$tool" in
-    qa|qa-dev|test|qa-inputs|surface-inputs|surface) ;;
+    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev) ;;
     *) test -f tmp/babi.tar.gz ;;
 esac
 case "$tool" in
     verify|test|qa-inputs|surface-inputs)
         OUT="$src" ;;
-    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|surface|all)
+    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|surface|turn|turn-dev|all)
         mkdir -p "$src/tmp"
         OUT=$(mktemp -d "$src/tmp/replay.XXXXXXXX")
         echo "Writing only to $OUT"
@@ -28,7 +28,7 @@ case "$tool" in
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -104,6 +104,24 @@ run_surface() {
     python "$OUT/surface_demo.py" write
     python "$OUT/surface_demo.py" read
     run_stage surface_diagnose surface_cases surface_kit
+    run_stage selective_pilot pool_pilot
+    python "$OUT/pool_trial.py" write
+    python "$OUT/pool_trial.py" read
+    run_stage pool_audit drop_data drop_pilot drop_ceiling drop_teacher drop_planes drop_refit
+    run_stage angular_pilot angular_diagnostic drop_summary repeat_pilot turn_pilot
+    run_stage turn_range_pilot turn_summary
+}
+
+run_turn_dev() {
+    run_stage turn_public turn_train turn_neural_fit turn_trial turn_audit turn_rehearse turn_lesion
+    python "$OUT/turn_run.py" freeze
+}
+
+run_turn_held() {
+    for bits in 12 13 16; do
+        python "$OUT/turn_run.py" held --bits "$bits"
+        python "$OUT/turn_report.py" "$bits"
+    done
 }
 
 run_tests() {
@@ -123,6 +141,11 @@ case "$tool" in
     qa-inputs) python "$OUT/qa_inputs.py" "${@:2}" ;;
     surface-inputs) python "$OUT/surface_inputs.py" "${@:2}" ;;
     surface) run_qa_dev; run_surface ;;
+    turn-dev|turn)
+        run_stage surface_inputs surface_fit surface_regions drop_data
+        run_turn_dev
+        if [[ "$tool" = turn ]]; then run_turn_held; fi
+        ;;
     qa-dev) run_qa_dev ;;
     qa) run_qa ;;
     all)
@@ -135,6 +158,8 @@ case "$tool" in
         run_prose
         run_qa
         run_surface
+        run_turn_dev
+        run_turn_held
         run_stage make_demo verify_results
         ;;
 esac

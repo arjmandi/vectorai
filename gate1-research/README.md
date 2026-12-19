@@ -4,6 +4,8 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Cased study](turn-registered.md) · [Why two words mattered](turn.md) · [Controlled replays](REPLAY.md#recurrence-study)
+
 [Try literal wording](SURFACE-DEMO.md) · [Cased records](surface-kit.zip) · [Two rates](surface.md)
 
 [Ask a new question](PIER-DEMO.md) · [Ferry office example](PIER.md) · [Download](pier-kit.zip)
@@ -63,6 +65,18 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Capitalization](bias-collision.json) | 8 case variants of one story, 2,048 B | 1 distinct record | 1 distinct record | Ceiling 1/8 | [Changing the encoder](surface-cases.json) restores all eight for both |
 | [Literal zoom](surface.md) · [answers](surface-demo.json) | 1 story and edit, 2,048 B each | 16/16 literal at each width | 16/16 | 0, illustrative | The direct reader also reconstructs both arrays exactly |
 | [Same, 1,280 B](surface-diagnosis.json) | 6 changed pairs | 2/6 | 6/6 | −4 pairs, one source | The field repeats “east gate” under a denial. Direct BP ties the field |
+| [Selective mixed signs](selective.md) · [all choices](selective-pilot.json) | Same source, 1,280 B, 14 layouts | Best 688/691 per version | 688/691 | 0, development | Overconfident “across” is 211th in uncertainty |
+| [32 group tests](pool.md) · [deployments](pool-trial.json) | Same source, 1,280 B, 16 questions | 16/16 literal at 224 words | 16/16 | 0, development | A direct cover also restores “along” |
+| [64 group tests](pool-pilot.json) | Same source and cap | 3.203% error | 1.651% | −1.552 points, descriptive | A larger pool budget changes the prefix and can hurt |
+| [160 group tests](pool-audit.json) | Same source and cap | 1,382/1,382 pieces | 1,382/1,382 | 0, development | All ten contrasts per version are forced, so a direct scan succeeds |
+| [First external pooled bits](drop-development.md) | 20 development passages, 13 bits per position + 32 B | 4,839/5,451 | 4,962/5,451 | −2.26 [−3.36, −1.08] | First two slots exclude 436 targets after diverting half a bit per site |
+| [Whitened measurements](drop-development.csv) | Same 16 source groups and budgets | 5,210/5,451 | 5,254/5,451 | −0.81 [−1.35, −0.38] | Both recover all 5,451 at 16 bits plus header |
+| [Cased QA reference](drop-teacher.json) | 206 questions, uncompressed | Full states 44/206 | [Literal check](drop-ceiling.json) | 30/30 span choices reproduced on two passages | Both directions of a census comparison got 9.9% |
+| [Position-dependent planes](turn-development.csv) | 20 development passages, 12 bits per position + 32 B | 4,774/5,451 | 4,773/5,451 | +0.018 [−0.097, +0.158] | Euler got 4,775. Independent rows alone got 4,569 |
+| [Adaptive region coding](turn-range.json) | Same population and total 8,819 B | 5,271/5,451 | 5,274/5,451 | −0.055 [−0.62, 0] | 733 B saved for extra measurements, one direct update ties or beats the field |
+| [Two-word intervention](turn-audit.json) | One 212-piece development passage, 377 B | 11/20 verified | 13/20 | −2 answers, single source | One answer required two repairs. A false verb triggered a second accidental correct answer |
+| [Exact states, difficult questions](turn-dev/004-16.json) | One development passage, 508 B | 0/25 verified | 0/25 | 0, single source | Both had zero state error. More accurate integration cannot recover these answers with this readout |
+| [Selection test at 377 B](turn-lesion.json) | Same seen example and six options per reader | 13/20 using state loss | 13/20 | 0, single source | Changing the writer fixed the comparison for both. [Old and proposed penalties](confidence-probe.json) remain visible |
 
 ## Initial development diagnostic
 
