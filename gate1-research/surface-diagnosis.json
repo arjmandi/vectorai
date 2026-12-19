@@ -1,0 +1,668 @@
+{
+  "after": {
+    "1280": {
+      "cases": [
+        {
+          "bp": " winter",
+          "field": " winter",
+          "i": 28,
+          "ideal": " winter",
+          "initial": " season",
+          "once": " air",
+          "row": " winter",
+          "truth": " winter"
+        },
+        {
+          "bp": " can",
+          "field": " can",
+          "i": 29,
+          "ideal": " in",
+          "initial": " in",
+          "once": " in",
+          "row": " in",
+          "truth": " in"
+        },
+        {
+          "bp": " of",
+          "field": " of",
+          "i": 131,
+          "ideal": " to",
+          "initial": " of",
+          "once": " to",
+          "row": " to",
+          "truth": " to"
+        },
+        {
+          "bp": " had",
+          "field": " had",
+          "i": 138,
+          "ideal": " had",
+          "initial": " of",
+          "once": " of",
+          "row": " had",
+          "truth": " had"
+        },
+        {
+          "bp": ",",
+          "field": ",",
+          "i": 150,
+          "ideal": ",",
+          "initial": " the",
+          "once": " the",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " wrapped",
+          "field": " wrapped",
+          "i": 234,
+          "ideal": " wrapped",
+          "initial": " going",
+          "once": " went",
+          "row": " wrapped",
+          "truth": " wrapped"
+        },
+        {
+          "bp": " a",
+          "field": " a",
+          "i": 238,
+          "ideal": " a",
+          "initial": " a",
+          "once": " it",
+          "row": " a",
+          "truth": " a"
+        },
+        {
+          "bp": " of",
+          "field": " of",
+          "i": 298,
+          "ideal": " of",
+          "initial": " of",
+          "once": " with",
+          "row": " of",
+          "truth": " of"
+        },
+        {
+          "bp": " the",
+          "field": " the",
+          "i": 313,
+          "ideal": " the",
+          "initial": " the",
+          "once": " and",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " the",
+          "field": " the",
+          "i": 323,
+          "ideal": " the",
+          "initial": " the",
+          "once": ",",
+          "row": ",",
+          "truth": ","
+        },
+        {
+          "bp": " hours",
+          "field": " hours",
+          "i": 340,
+          "ideal": " hours",
+          "initial": " hours",
+          "once": " hours",
+          "row": " hours",
+          "truth": " minutes"
+        },
+        {
+          "bp": " fast",
+          "field": " fast",
+          "i": 341,
+          "ideal": " fast",
+          "initial": " weekend",
+          "once": " street",
+          "row": " fast",
+          "truth": " fast"
+        },
+        {
+          "bp": " to",
+          "field": " to",
+          "i": 451,
+          "ideal": " to",
+          "initial": " of",
+          "once": " of",
+          "row": " of",
+          "truth": " of"
+        },
+        {
+          "bp": " table",
+          "field": " table",
+          "i": 458,
+          "ideal": " table",
+          "initial": " day",
+          "once": " air",
+          "row": " table",
+          "truth": " table"
+        },
+        {
+          "bp": " along",
+          "field": " along",
+          "i": 512,
+          "ideal": " along",
+          "initial": " across",
+          "once": " along",
+          "row": " across",
+          "truth": " along"
+        },
+        {
+          "bp": " the",
+          "field": " the",
+          "i": 513,
+          "ideal": " the",
+          "initial": " the",
+          "once": ",",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " Two",
+          "field": " Two",
+          "i": 576,
+          "ideal": " One",
+          "initial": " Two",
+          "once": " One",
+          "row": " Two",
+          "truth": " Two"
+        },
+        {
+          "bp": ",",
+          "field": ",",
+          "i": 602,
+          "ideal": ",",
+          "initial": " the",
+          "once": " the",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " She",
+          "field": " She",
+          "i": 644,
+          "ideal": " She",
+          "initial": " the",
+          "once": ",",
+          "row": " She",
+          "truth": " She"
+        },
+        {
+          "bp": ",",
+          "field": ",",
+          "i": 665,
+          "ideal": ",",
+          "initial": " the",
+          "once": " the",
+          "row": " the",
+          "truth": " the"
+        }
+      ],
+      "jacobian": {
+        "channel": 9,
+        "i": 563,
+        "pairs": [
+          {
+            "forward": -0.9940006125042089,
+            "reverse": 0.0,
+            "step": 0.001
+          },
+          {
+            "forward": -0.994000613490087,
+            "reverse": 0.0,
+            "step": 0.0001
+          },
+          {
+            "forward": -0.9940006134634415,
+            "reverse": 0.0,
+            "step": 1e-05
+          }
+        ]
+      },
+      "mean_entropy": 0.9739714219142402,
+      "missing": 28,
+      "overlap": {
+        "bp": {
+          "correct": 556,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "field": {
+          "correct": 556,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "ideal": {
+          "correct": 580,
+          "different": 57,
+          "field_only": 9,
+          "rival_only": 33
+        },
+        "initial": {
+          "correct": 489,
+          "different": 186,
+          "field_only": 98,
+          "rival_only": 31
+        },
+        "once": {
+          "correct": 552,
+          "different": 30,
+          "field_only": 11,
+          "rival_only": 7
+        },
+        "row": {
+          "correct": 688,
+          "different": 136,
+          "field_only": 2,
+          "rival_only": 134
+        }
+      },
+      "uniform_prior_entropy": 2.3025850929940455
+    },
+    "2048": {
+      "cases": [],
+      "jacobian": {
+        "channel": 7,
+        "i": 78,
+        "pairs": [
+          {
+            "forward": -0.7041615879099794,
+            "reverse": 0.0,
+            "step": 0.001
+          },
+          {
+            "forward": -0.7041616023117925,
+            "reverse": 0.0,
+            "step": 0.0001
+          },
+          {
+            "forward": -0.7041616024938689,
+            "reverse": 0.0,
+            "step": 1e-05
+          }
+        ]
+      },
+      "mean_entropy": 0.004163220881107149,
+      "missing": 0,
+      "overlap": {
+        "bp": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "field": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "ideal": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "initial": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "once": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "row": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        }
+      },
+      "uniform_prior_entropy": 2.3025850929940455
+    }
+  },
+  "before": {
+    "1280": {
+      "cases": [
+        {
+          "bp": " winter",
+          "field": " winter",
+          "i": 28,
+          "ideal": " winter",
+          "initial": " season",
+          "once": " air",
+          "row": " winter",
+          "truth": " winter"
+        },
+        {
+          "bp": " can",
+          "field": " can",
+          "i": 29,
+          "ideal": " in",
+          "initial": " in",
+          "once": " in",
+          "row": " in",
+          "truth": " in"
+        },
+        {
+          "bp": " of",
+          "field": " of",
+          "i": 131,
+          "ideal": " to",
+          "initial": " of",
+          "once": " to",
+          "row": " to",
+          "truth": " to"
+        },
+        {
+          "bp": " had",
+          "field": " had",
+          "i": 138,
+          "ideal": " had",
+          "initial": " of",
+          "once": " of",
+          "row": " had",
+          "truth": " had"
+        },
+        {
+          "bp": ",",
+          "field": ",",
+          "i": 150,
+          "ideal": ",",
+          "initial": " the",
+          "once": " the",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " wrapped",
+          "field": " wrapped",
+          "i": 234,
+          "ideal": " wrapped",
+          "initial": " going",
+          "once": " went",
+          "row": " wrapped",
+          "truth": " wrapped"
+        },
+        {
+          "bp": " a",
+          "field": " a",
+          "i": 238,
+          "ideal": " a",
+          "initial": " a",
+          "once": " it",
+          "row": " a",
+          "truth": " a"
+        },
+        {
+          "bp": " of",
+          "field": " of",
+          "i": 298,
+          "ideal": " of",
+          "initial": " of",
+          "once": " with",
+          "row": " of",
+          "truth": " of"
+        },
+        {
+          "bp": " the",
+          "field": " the",
+          "i": 313,
+          "ideal": ",",
+          "initial": " the",
+          "once": " and",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " the",
+          "field": " the",
+          "i": 323,
+          "ideal": " the",
+          "initial": " the",
+          "once": ",",
+          "row": ",",
+          "truth": ","
+        },
+        {
+          "bp": " hours",
+          "field": " hours",
+          "i": 340,
+          "ideal": " hours",
+          "initial": " hours",
+          "once": " hours",
+          "row": " hours",
+          "truth": " minutes"
+        },
+        {
+          "bp": " fast",
+          "field": " fast",
+          "i": 341,
+          "ideal": " fast",
+          "initial": " weekend",
+          "once": " street",
+          "row": " fast",
+          "truth": " fast"
+        },
+        {
+          "bp": " to",
+          "field": " to",
+          "i": 451,
+          "ideal": " of",
+          "initial": " of",
+          "once": " of",
+          "row": " of",
+          "truth": " of"
+        },
+        {
+          "bp": " table",
+          "field": " table",
+          "i": 458,
+          "ideal": " table",
+          "initial": " day",
+          "once": " air",
+          "row": " table",
+          "truth": " table"
+        },
+        {
+          "bp": " along",
+          "field": " along",
+          "i": 512,
+          "ideal": " along",
+          "initial": " across",
+          "once": " along",
+          "row": " across",
+          "truth": " along"
+        },
+        {
+          "bp": " the",
+          "field": " the",
+          "i": 513,
+          "ideal": " the",
+          "initial": " the",
+          "once": ",",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " Two",
+          "field": " Two",
+          "i": 576,
+          "ideal": " One",
+          "initial": " Two",
+          "once": " One",
+          "row": " Two",
+          "truth": " Two"
+        },
+        {
+          "bp": ",",
+          "field": ",",
+          "i": 602,
+          "ideal": ",",
+          "initial": " the",
+          "once": " the",
+          "row": " the",
+          "truth": " the"
+        },
+        {
+          "bp": " She",
+          "field": " She",
+          "i": 644,
+          "ideal": " She",
+          "initial": " the",
+          "once": ",",
+          "row": " She",
+          "truth": " She"
+        },
+        {
+          "bp": ",",
+          "field": ",",
+          "i": 665,
+          "ideal": ",",
+          "initial": " the",
+          "once": " the",
+          "row": " the",
+          "truth": " the"
+        }
+      ],
+      "jacobian": {
+        "channel": 9,
+        "i": 563,
+        "pairs": [
+          {
+            "forward": -0.9940006125042089,
+            "reverse": 0.0,
+            "step": 0.001
+          },
+          {
+            "forward": -0.994000613490087,
+            "reverse": 0.0,
+            "step": 0.0001
+          },
+          {
+            "forward": -0.9940006134634415,
+            "reverse": 0.0,
+            "step": 1e-05
+          }
+        ]
+      },
+      "mean_entropy": 0.975573990524235,
+      "missing": 27,
+      "overlap": {
+        "bp": {
+          "correct": 555,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "field": {
+          "correct": 555,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "ideal": {
+          "correct": 582,
+          "different": 58,
+          "field_only": 9,
+          "rival_only": 36
+        },
+        "initial": {
+          "correct": 488,
+          "different": 185,
+          "field_only": 97,
+          "rival_only": 30
+        },
+        "once": {
+          "correct": 551,
+          "different": 30,
+          "field_only": 11,
+          "rival_only": 7
+        },
+        "row": {
+          "correct": 688,
+          "different": 137,
+          "field_only": 2,
+          "rival_only": 135
+        }
+      },
+      "uniform_prior_entropy": 2.3025850929940455
+    },
+    "2048": {
+      "cases": [],
+      "jacobian": {
+        "channel": 7,
+        "i": 78,
+        "pairs": [
+          {
+            "forward": -0.7041615879099794,
+            "reverse": 0.0,
+            "step": 0.001
+          },
+          {
+            "forward": -0.7041616023117925,
+            "reverse": 0.0,
+            "step": 0.0001
+          },
+          {
+            "forward": -0.7041616024938689,
+            "reverse": 0.0,
+            "step": 1e-05
+          }
+        ]
+      },
+      "mean_entropy": 0.004180920431995272,
+      "missing": 0,
+      "overlap": {
+        "bp": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "field": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "ideal": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "initial": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "once": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        },
+        "row": {
+          "correct": 691,
+          "different": 0,
+          "field_only": 0,
+          "rival_only": 0
+        }
+      },
+      "uniform_prior_entropy": 2.3025850929940455
+    }
+  }
+}

@@ -6,6 +6,18 @@ Download [reader-kit.zip](reader-kit.zip) from this branch. The [examples](DEMO.
 
 For open questions try [pier-kit.zip](pier-kit.zip) with [these instructions](PIER-DEMO.md). This second kit uses the public QA model, ten packets, a shared calibration and a free-form question. The [example](PIER.md) reports exactly what changed.
 
+## Literal words
+
+Download the [cased archive](surface-kit.zip) and follow [the examples](SURFACE-DEMO.md) for a standalone read. To rebuild both ferry experiments, first verify or fetch the original inputs and the additional public weights and data. This replays the development calibration, with no textbook or film evaluation. The launcher writes to a new directory.
+
+```sh
+bash gate1-research/replay.sh qa-inputs --fetch
+bash gate1-research/replay.sh surface-inputs --fetch
+bash gate1-research/replay.sh surface
+```
+
+[The case study](surface.md) reports limitations and costs. The kit rehearsal used already verified public model files. Live downloads were not tested.
+
 ## Environment
 
 The working research baseline is [5635d3a](https://github.com/arjmandi/vectorai/tree/5635d3a82f9884e3e1d0cd82e4748966badc9842). The research branch preserves the checkpoint's `gate1/` code and reference outputs. Use a full clone with that commit and the `bookfield` and `zoom` symlinks. Run the following in the repository root. Runs used Python 3.13 on an Apple M1 Pro. MLX is used by some earlier fits. Use the [pinned packages](../gate1/requirements.txt) on a compatible machine. Set `VECTORAI_BASE` to an independent checkout of the baseline with its own inputs if needed.

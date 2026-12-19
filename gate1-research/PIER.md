@@ -40,4 +40,4 @@ Would exact neighbors help, or did the writer exclude the answer? The [trace](pi
 
 In fact the field's discrete maximum at row 25 was “spending”, while the inverse applied to the soft output returned the correct “spent”. In the original sentence about chairs the correct “nine” remained on the list. Given perfect neighbors, the candidate “seven” violates two paid signs and “nine” violates none. Both a single update and the field recovered it without access to those perfect neighbors. This separates a recoverable context error from a failure before evolution begins.
 
-Next test whether subtracting the bias predicted by the public encoder can correct both the initial measurements and the final public head at the same cap. Apply this to both readers outside the frozen study.
+A [separate follow-up](bias-repair.md) corrects the initial grouping and the final public head at the same cap. Both readers received the correction. The frozen study stays unchanged.

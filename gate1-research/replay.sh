@@ -14,13 +14,13 @@ cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
 tool=${1:-quick}
 case "$tool" in
-    qa|qa-dev|test|qa-inputs) ;;
+    qa|qa-dev|test|qa-inputs|surface-inputs|surface) ;;
     *) test -f tmp/babi.tar.gz ;;
 esac
 case "$tool" in
-    verify|test|qa-inputs)
+    verify|test|qa-inputs|surface-inputs)
         OUT="$src" ;;
-    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|all)
+    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|surface|all)
         mkdir -p "$src/tmp"
         OUT=$(mktemp -d "$src/tmp/replay.XXXXXXXX")
         echo "Writing only to $OUT"
@@ -28,7 +28,7 @@ case "$tool" in
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -86,6 +86,7 @@ run_qa_dev() {
     python "$OUT/qa_run.py" dev
     python "$OUT/qa_run.py" freeze
     run_stage pier_run pier_errors pier_diagnose make_pier
+    run_stage bias_pilot bias_trial bias_collision
 }
 
 run_qa() {
@@ -98,8 +99,15 @@ run_qa() {
     done
 }
 
+run_surface() {
+    run_stage surface_inputs surface_fit surface_check surface_regions surface_pilot surface_vote
+    python "$OUT/surface_demo.py" write
+    python "$OUT/surface_demo.py" read
+    run_stage surface_diagnose surface_cases surface_kit
+}
+
 run_tests() {
-    python -m pytest -q -p no:cacheprovider "$OUT"/test_*.py tests/test_factors.py
+    python -m pytest -q -p no:cacheprovider "$OUT"/test_*.py "$OUT"/bias_tests.py tests/test_factors.py
 }
 
 case "$tool" in
@@ -113,6 +121,8 @@ case "$tool" in
     kv) run_kv ;;
     prose) run_books; run_prose ;;
     qa-inputs) python "$OUT/qa_inputs.py" "${@:2}" ;;
+    surface-inputs) python "$OUT/surface_inputs.py" "${@:2}" ;;
+    surface) run_qa_dev; run_surface ;;
     qa-dev) run_qa_dev ;;
     qa) run_qa ;;
     all)
@@ -124,6 +134,7 @@ case "$tool" in
         run_kv
         run_prose
         run_qa
+        run_surface
         run_stage make_demo verify_results
         ;;
 esac

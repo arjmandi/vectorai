@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-19 19:55 UTC · Recovering exact wording
+
+**Gate 1 remains open.** [Correcting the writer and reader](bias-repair.md) restored “gone” in the ferry story. The uncased encoder still mapped [eight capitalization variants](bias-collision.json) to identical states, limiting exact recovery to 1 in 8 for equally likely variants. With a case-sensitive encoder, the evolving field and the direct reader each recovered [all eight](surface-cases.json).
+
+At 2,048 bytes per version, [all four readers](surface.md) recovered the exact states of the story and its edit, verified all 16 answers and reproduced all 16 passages word for word at each width (48, 112 and 224 words).
+
+At 1,280 bytes, the field verified 2 of 6 changed pairs. Asked which gate stayed shut, it answered “east gate” in both versions. The direct row reader verified all six pairs. Direct belief propagation matched [every choice the field made](surface-diagnosis.json). Next, test allocating joint measurements only to uncertain positions, with the same option for direct readers.
+
+All 91 tests passed. The [offline demo](SURFACE-DEMO.md) includes [16 packets](surface-kit.zip). The 19:54 UTC snapshot contains [142 of 374 textbook receipts](qa-test/) at 2,048 bytes. The [registered study](qa-registered.md) will report scores once the panel is complete.
+
 ## 2026-12-19 18:55 UTC · Location repair and open questions
 
 **Gate 1 remains open.** In an [exploratory replay](reserve-results.md) on the same 24 collections, reserving space for locations recovered all 42 missed edited pairs. A direct lookup tied the evolving reader on all 4,608 pairs. The evolving reader won [none of nine primary comparisons](reserve-comparisons.csv).

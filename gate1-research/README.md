@@ -4,6 +4,8 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Try literal wording](SURFACE-DEMO.md) · [Cased records](surface-kit.zip) · [Two rates](surface.md)
+
 [Ask a new question](PIER-DEMO.md) · [Ferry office example](PIER.md) · [Download](pier-kit.zip)
 
 [Offline reader kit](reader-kit.zip) · [Examples and instructions](DEMO.md) · [Proofs and limits](THEORY.md) · [Recorded packet checks](verification.json)
@@ -57,6 +59,10 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Same, another passage](qa-dev/014-1536.json) | 843 rows, 1,536 B | 3.608%, 1/5 | 3.823%, 1/5 | +0.215 points, one passage | One fewer wordpiece correct despite better states |
 | [Same, lower budget](qa-dev/005-1280.json) | 905 rows, 1,280 B | 30.639%, 2/11 | 30.599%, 2/11 | −0.040 points, one passage | [Freeze both rates](qa-registered.md) for whole passages |
 | [Ferry office](PIER.md) · [raw answers](pier-results.json) | 1 original and its edit, 2,048 B each | 6/6 changed pairs | 6/6 | 0, illustrative | Both miss “gone” and the direct update has lower state error |
+| [Inverse correction](bias-repair.md) · [raw scores](bias-trial.json) | Same illustrative versions, 2,048 B each | 666/666 pieces twice | 666/666 twice | 0, one source | The direct update reconstructs exact states both times. Raw text still fails |
+| [Capitalization](bias-collision.json) | 8 case variants of one story, 2,048 B | 1 distinct record | 1 distinct record | Ceiling 1/8 | [Changing the encoder](surface-cases.json) restores all eight for both |
+| [Literal zoom](surface.md) · [answers](surface-demo.json) | 1 story and edit, 2,048 B each | 16/16 literal at each width | 16/16 | 0, illustrative | The direct reader also reconstructs both arrays exactly |
+| [Same, 1,280 B](surface-diagnosis.json) | 6 changed pairs | 2/6 | 6/6 | −4 pairs, one source | The field repeats “east gate” under a denial. Direct BP ties the field |
 
 ## Initial development diagnostic
 
