@@ -6,6 +6,10 @@
 
 [Natural relations](relation-registered.md) · [What changed the answer](relation-examples.md) · [Cost of the reader](RELATED.md#natural-relation-collections)
 
+[Counterfactual dates](counter-data.md) · [Same words, different years](counter-screen.md) · [All-depth comparison](margin.md) · [Reserved protocol](counter-registered.md)
+
+[Why “each” became “not”](polarity.md) · [Changed denials](scope-pilot.md) · [When depth cannot change the whole hard readout](reach.md)
+
 [Cased study](turn-registered.md) · [Why two words mattered](turn.md) · [Controlled replays](REPLAY.md#recurrence-study)
 
 [Try literal wording](SURFACE-DEMO.md) · [Cased records](surface-kit.zip) · [Two rates](surface.md)
@@ -94,6 +98,18 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Moving the planes](angular-grade-1792.json) · [gains and regressions](angular-change.json) | Seen collection 1, 1,792 B | 26/53, 24.988% | 30/53, best state 24.729% | −4, descriptive | Correcting Naches restores Yakima. Three answers gained and eight lost vs earlier field |
 | [Three observations on four sites](relative.md) · [raw counts](relative-pilot.json) | Collection 1, 1,792 B, 240 relative bits | 1,222/1,255 first choices | 1,223/1,255 | −1 position, descriptive | A direct conditional solution sums the two orientations |
 | [Frequency of allocation](angular-batch.json) | Same source, cap and axes, ten sites per update | 1,234/1,255 | 1,235/1,255 | −1 position, descriptive | Individual observations beat every relative layout tried here. Test whether this transfers |
+| [Faster allocation updates](relative-development.md) · [uncertainty](relative-checks.csv) | 14 seen collections, 1,792 B | 17,073/17,716 | 17,090/17,716 | −0.096 [−0.226, −0.011] | Both gain about two points from smaller batches. No exact collection |
+| [Same wordpiece counts, dates transposed](counter-screen.md) · [paired checks](counter-screen-tests.csv) | 7 new development pairs, 768 B each | 7,180/7,288 first choices | 7,189/7,288 | −0.123 [−0.442, −0.082] | Every reader gets all 62 changed positions right in both versions |
+| [Same at 896 B](counter-screen.csv) · [bound](margin-result.json) | Same 7 pairs | 7,288/7,288 | 7,288/7,288 | 0 [0, 0] | 103 of 124 edited occurrences pass the sufficient all-depth comparison |
+| [First complete date swap](counter-pilot.md) | 1 development pair, 768 B per order | 6/7 both answers, 20.308% error | 6/7, 14.443% error | 0 answers, −5.865 points, one pair | Exact states at 896 B still give too long a span for the NBA question |
+| [Textbook questions](qa-test-2048.md) · [intervals](qa-test-2048-comparisons.csv) | 374 held passages, 2,048 B each | 1.938% error | 1.880% selector | −0.058 [−0.075, −0.042] | 0/2 simultaneous wins. Literal views impossible on these annotations under the uncased protocol |
+| [Textbook answers with evidence](qa-test-2048-cross.json) | Same records, 1,436 questions | 346 | 346 one | 0 [−0.289, 0] | A [wrong year](qa-test-2048-year.json) gave both readers their one extra answer over full states |
+| [Cased questions](turn-held-12.md) · [intervals](turn-held-12-comparisons.csv) | 261 held DROP passages, 12 bits per position + 32 B each | 22.811% error | 22.348% selector | −0.463 [−0.581, −0.352] | 0/6 simultaneous wins. One exchange already recovers the gain over independent rows |
+| [Answer, words and position](turn-held-12-cross.json) | Same records, 1,297 questions | 337 | 338 fast | −0.077 [−0.757, +0.080] | 80, 10, 2 literal windows vs 87, 15, 3. Check both higher rates |
+| [Expanded date comparison](counter-modes.md) · [checks](counter-stage-checks.csv) | Same 7 development pairs, 768 B per order | 7,180/7,288 first choices | 7,203/7,288 six recurrence updates | −0.316 [−0.771, −0.096] | All dates recovered. A recurrence rule changed “each” to “not”. One attention update also fixed it |
+| [Paid negation repair](polarity.md) · [changed words](polarity-changes.json) | Same 7 pairs, 768 B each, 8 signs reassigned across 14 records | 7,180/7,288 | 7,205/7,288 six recurrence updates | −0.343 [−0.794, −0.096] | Two false “not” insertions repaired. One joint direct update had kept “each” already |
+| [All-depth comparison](reach.md) · [all records](reach-results.json) | Same seven date pairs, 768 and 896 B | 5,080 and 7,164 of 7,288 first choices protected | Local rule agrees at every protected site | Deterministic float64 sufficient test, no sampling inference | Both [491-position records](reach-complete.json) of one pair are covered in full. A hard lift cannot distinguish their trajectories under these bounds |
+| [Binding a changed denial](scope-pilot.md) · [intervals](scope-dev-checks.csv) | 5 new development sources × 4 versions, 448 B apiece | 14/20 fragment pairs, then 16/20 | 20/20 recurrence both times | −30 [−70, 0] then −20 [−40, 0] | Both preserved marker status after reallocation. “Not” became “never”. Both reached 20/20 with 512 B |
 
 ## Initial development diagnostic
 

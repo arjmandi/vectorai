@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-19 22:55 UTC · Two held results and a test of dates
+
+**Gate 1 remains open.** On [374 textbook passages at 2,048 bytes](qa-test-2048.md), the field and a direct reader verified the same 346 of 1,436 answers. Their only gain over the uncompressed model came from [changing 2004 to 2002](qa-test-2048-year.json). The field had higher state error than the best direct method (1.938% versus 1.880%) and passed neither primary test.
+
+On [261 cased passages at 12 bits per position](turn-held-12.md), the field verified 337 of 1,297 answers and the strongest direct reader verified 338. The field passed none of the six primary tests.
+
+The [next study](counter-registered.md) asks whether readers follow the same event when two dates trade places. We [froze the protocol](counter-lock.json) before reserved scoring. On two development records, a [conditional bound](reach.md) indicates that more time cannot change any discrete choice. The checks used float64 arithmetic, so rounding remains a caveat.
+
+All 213 tests passed and all four locks verified. At 22:54 UTC, complete receipts covered [66/374 textbooks](qa-test/) at 1,280 bytes, [135/261 cased passages](turn-held/) at 13 bits per position and [14/52 relation collections](relation-held/) at 2,048 bytes.
+
 ## 2026-12-19 21:55 UTC · Natural relations frozen before scoring
 
 **Gate 1 remains open.** This checkpoint freezes the [natural-relation protocol](relation-registered.md) and [lock `777a7c9`](relation-lock.json) before scoring 2,362 prompts across 52 reserved collections at 2,048 and 1,792 bytes each.

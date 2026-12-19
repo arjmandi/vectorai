@@ -1,0 +1,560 @@
+{
+  "best": "fast",
+  "cases": {
+    "all_failed": {
+      "cap": 317,
+      "expected": "Mtel",
+      "fast": {
+        "arm": "fast",
+        "at_reference": " Mtel",
+        "errors": 6,
+        "near": 142,
+        "original": "\u2014",
+        "replacement": ".",
+        "response": " Telenor",
+        "sha256": "d4c90078b9add8a8326c0dfe0708d42d4f95043141b928c34891d039b5abde7c",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+          "range": [
+            147,
+            150
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Mtel"
+      },
+      "field": {
+        "arm": "field",
+        "at_reference": " Mtel",
+        "errors": 6,
+        "near": 142,
+        "original": "\u2014",
+        "replacement": ".",
+        "response": " Telenor",
+        "sha256": "ff3b3b83964bb605570497c5b1789dee6ecfb2bb2725212813aa839f4bcca9aa",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+          "range": [
+            147,
+            150
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Mtel"
+      },
+      "i": 0,
+      "j": 0,
+      "other_success": [],
+      "positions": [
+        [
+          155,
+          157
+        ]
+      ],
+      "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+      "question": "Which mobile phone operator has more users, Mtel or Vivacom?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+        "range": [
+          147,
+          150
+        ],
+        "verified": 0
+      }
+    },
+    "direct": {
+      "cap": 337,
+      "expected": "Rian Lindell",
+      "fast": {
+        "arm": "fast",
+        "at_reference": " Rian Lindell",
+        "errors": 15,
+        "near": 98,
+        "original": " getting",
+        "replacement": " in",
+        "response": " Rian Lindell",
+        "sha256": "b19d94ad535d3db3957928fd9bc9f5f9104a5e6db42ee21f56d5dcf79ebe4646",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a32111828d5c4e33a513485b3e0bc65b",
+          "range": [
+            94,
+            98
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Rian Lindell"
+      },
+      "field": {
+        "arm": "field",
+        "at_reference": " Rian Lindell",
+        "errors": 15,
+        "near": 98,
+        "original": " getting",
+        "replacement": " in",
+        "response": " Olindo Kee",
+        "sha256": "e03d388267e6afb55200f746745eb4f0250102f55578070473d7d6d28b868cac",
+        "trace": {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "a32111828d5c4e33a513485b3e0bc65b",
+          "range": [
+            122,
+            126
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Rian Lindell"
+      },
+      "i": 90,
+      "j": 8,
+      "other_success": [
+        "once",
+        "fast",
+        "selector"
+      ],
+      "positions": [
+        [
+          94,
+          98
+        ]
+      ],
+      "qid": "a32111828d5c4e33a513485b3e0bc65b",
+      "question": "Which player scored more field goals, Rian Lindell or Olindo Mare?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          0
+        ],
+        "located": 1,
+        "qid": "a32111828d5c4e33a513485b3e0bc65b",
+        "range": [
+          94,
+          98
+        ],
+        "verified": 1
+      }
+    },
+    "field": {
+      "cap": 239,
+      "expected": "Sophia",
+      "fast": {
+        "arm": "fast",
+        "at_reference": " Sophia",
+        "errors": 13,
+        "near": 87,
+        "original": " related",
+        "replacement": " took",
+        "response": " Sophia died two months before Brenda",
+        "sha256": "000b4ecd7d8e02bf08ff1ce4958f0ef1c401da834311a04bdb868cf30dbf13c3",
+        "trace": {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "6d8dfcc8889a46b6832627160ddff27b",
+          "range": [
+            105,
+            111
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Sophia"
+      },
+      "field": {
+        "arm": "field",
+        "at_reference": " Sophia",
+        "errors": 13,
+        "near": 102,
+        "original": " Francis",
+        "replacement": " Cruz",
+        "response": " Sophia",
+        "sha256": "734b08c78184c43596ef1dcfd82eb85e485fd2b05132e6748f00cd59d40f039d",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "6d8dfcc8889a46b6832627160ddff27b",
+          "range": [
+            105,
+            106
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Sophia"
+      },
+      "i": 118,
+      "j": 4,
+      "other_success": [
+        "row",
+        "direct",
+        "damped"
+      ],
+      "positions": [
+        [
+          90,
+          91
+        ],
+        [
+          105,
+          106
+        ]
+      ],
+      "qid": "6d8dfcc8889a46b6832627160ddff27b",
+      "question": "Who died first, Sophia or Anne?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          0
+        ],
+        "located": 1,
+        "qid": "6d8dfcc8889a46b6832627160ddff27b",
+        "range": [
+          105,
+          106
+        ],
+        "verified": 1
+      }
+    },
+    "same": {
+      "cap": 352,
+      "expected": "The Saints",
+      "fast": {
+        "arm": "fast",
+        "at_reference": " Saints",
+        "errors": 10,
+        "near": 49,
+        "original": " New",
+        "replacement": " 9",
+        "response": " Saints",
+        "sha256": "f7a9102a4c9a5f7afbbe24f966802a145e91d0f61424b5a284df0a53ee55b3a2",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+          "range": [
+            96,
+            97
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Saints"
+      },
+      "field": {
+        "arm": "field",
+        "at_reference": " Saints",
+        "errors": 10,
+        "near": 49,
+        "original": " New",
+        "replacement": " 9",
+        "response": " Saints",
+        "sha256": "75a09acd6b3adfc051d2f786d1edc3116178bf5c3c853c97c91810ff78f60779",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+          "range": [
+            96,
+            97
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Saints"
+      },
+      "i": 5,
+      "j": 0,
+      "other_success": [
+        "fast",
+        "direct",
+        "damped"
+      ],
+      "positions": [
+        [
+          51,
+          52
+        ],
+        [
+          81,
+          82
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          188,
+          189
+        ]
+      ],
+      "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+      "question": "Which team scored the most points in the third quarter?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+        "range": [
+          49,
+          52
+        ],
+        "verified": 0
+      }
+    },
+    "teacher_gained": {
+      "cap": 352,
+      "expected": "The Saints",
+      "fast": {
+        "arm": "fast",
+        "at_reference": " Saints",
+        "errors": 10,
+        "near": 49,
+        "original": " New",
+        "replacement": " 9",
+        "response": " Saints",
+        "sha256": "f7a9102a4c9a5f7afbbe24f966802a145e91d0f61424b5a284df0a53ee55b3a2",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+          "range": [
+            96,
+            97
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Saints"
+      },
+      "field": {
+        "arm": "field",
+        "at_reference": " Saints",
+        "errors": 10,
+        "near": 49,
+        "original": " New",
+        "replacement": " 9",
+        "response": " Saints",
+        "sha256": "75a09acd6b3adfc051d2f786d1edc3116178bf5c3c853c97c91810ff78f60779",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+          "range": [
+            96,
+            97
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Saints"
+      },
+      "i": 5,
+      "j": 0,
+      "other_success": [
+        "fast",
+        "direct",
+        "damped"
+      ],
+      "positions": [
+        [
+          51,
+          52
+        ],
+        [
+          81,
+          82
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          188,
+          189
+        ]
+      ],
+      "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+      "question": "Which team scored the most points in the third quarter?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "6ff75c5b59534b1dbd7655c52e26ed53",
+        "range": [
+          49,
+          52
+        ],
+        "verified": 0
+      }
+    },
+    "teacher_lost": {
+      "cap": 257,
+      "expected": "Gao Dai's Hong you lu",
+      "fast": {
+        "arm": "fast",
+        "at_reference": " Gio Dai's Hong you lu",
+        "errors": 9,
+        "near": 48,
+        "original": "ao",
+        "replacement": "io",
+        "response": " Cao Qin's coup and the events us up to it up covered in Gio Dai'",
+        "sha256": "ed52a127c05648b0c5387a75896fe742b6bfef1ca2009d6618c8d90f2f61648e",
+        "trace": {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "8ce7619d44004a6cafef02188a22e582",
+          "range": [
+            33,
+            55
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Gao Dai's Hong you lu"
+      },
+      "field": {
+        "arm": "field",
+        "at_reference": " Gio Dai's Hong you lu",
+        "errors": 9,
+        "near": 48,
+        "original": "ao",
+        "replacement": "io",
+        "response": " Cao Qin's coup and the events us up to it up covered in Gio Dai'",
+        "sha256": "972dd0761e20e9d4a1a1aa5d5d646820e60b7daf93bf59933562307952448c0d",
+        "trace": {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "8ce7619d44004a6cafef02188a22e582",
+          "range": [
+            33,
+            55
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Gao Dai's Hong you lu"
+      },
+      "i": 1,
+      "j": 1,
+      "other_success": [],
+      "positions": [
+        [
+          47,
+          55
+        ]
+      ],
+      "qid": "8ce7619d44004a6cafef02188a22e582",
+      "question": "What happened second: Cao Qin's failed coup or Gao Dai's Hong you lu?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          0,
+          0
+        ],
+        "located": 1,
+        "qid": "8ce7619d44004a6cafef02188a22e582",
+        "range": [
+          47,
+          55
+        ],
+        "verified": 1
+      }
+    }
+  },
+  "elapsed_s": 19.197996458038688
+}

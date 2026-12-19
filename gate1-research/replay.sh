@@ -14,12 +14,17 @@ cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
 tool=${1:-quick}
 case "$tool" in
-    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev) ;;
+    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev|counter-inputs|counter-dev|counter) ;;
     *) test -f tmp/babi.tar.gz ;;
 esac
 case "$tool" in
-    verify|test|qa-inputs|surface-inputs|relation-inputs)
+    verify|test|qa-inputs|surface-inputs|relation-inputs|counter-inputs)
         OUT="$src" ;;
+    counter-dev|counter)
+        export PYTHONPATH="$src:$BASE/gate1"
+        python "$src/counter_restore.py" --verify
+        OUT=$(python "$src/counter_restore.py")
+        echo "Writing only to $OUT" ;;
     quick|scenes|roles|window|books|kv|prose|qa-dev|qa|surface|turn|turn-dev|relation|relation-dev|all)
         mkdir -p "$src/tmp"
         OUT=$(mktemp -d "$src/tmp/replay.XXXXXXXX")
@@ -28,7 +33,7 @@ case "$tool" in
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation, counter-inputs, counter-dev, counter or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -89,12 +94,19 @@ run_qa_dev() {
     run_stage bias_pilot bias_trial bias_collision
 }
 
+run_panel_checks() {
+    python "$OUT/panel_account.py" "$1" "$2"
+    python "$OUT/evidence_bound.py" "$1" "$2"
+    python "$OUT/panel_examples.py" "$1" "$2"
+}
+
 run_qa() {
     run_qa_dev
     for cohort in test transfer; do
         for bytes in 2048 1280; do
             python "$OUT/qa_run.py" "$cohort" --cap "$bytes"
             python "$OUT/qa_report.py" "$cohort" "$bytes"
+            run_panel_checks "$cohort" "$bytes"
         done
     done
 }
@@ -121,6 +133,7 @@ run_turn_held() {
     for bits in 12 13 16; do
         python "$OUT/turn_run.py" held --bits "$bits"
         python "$OUT/turn_report.py" "$bits"
+        run_panel_checks held "$bits"
     done
 }
 
@@ -146,6 +159,23 @@ run_relation_held() {
     done
 }
 
+run_counter_dev() {
+    python "$OUT/counter_run.py" freeze
+    run_stage counter_screen counter_packets counter_pilot counter_examples
+    run_stage margin_report counter_precision counter_check_modes
+    run_stage counter_trial
+    for cap in 768 896; do
+        python "$OUT/counter_report.py" "$cap" --dev
+    done
+}
+
+run_counter_held() {
+    for cap in 768 896; do
+        python "$OUT/counter_run.py" held --cap "$cap"
+        python "$OUT/counter_report.py" "$cap"
+    done
+}
+
 run_tests() {
     python -m pytest -q -p no:cacheprovider "$OUT"/test_*.py "$OUT"/bias_tests.py tests/test_factors.py
 }
@@ -163,6 +193,17 @@ case "$tool" in
     qa-inputs) python "$OUT/qa_inputs.py" "${@:2}" ;;
     surface-inputs) python "$OUT/surface_inputs.py" "${@:2}" ;;
     relation-inputs) python "$OUT/relation_inputs.py" "${@:2}" ;;
+    counter-inputs)
+        if [[ "${2:-}" = --fetch ]]; then
+            python "$OUT/counter_restore.py" --fetch
+        else
+            python "$OUT/counter_restore.py" --verify
+        fi
+        ;;
+    counter-dev|counter)
+        run_counter_dev
+        if [[ "$tool" = counter ]]; then run_counter_held; fi
+        ;;
     surface) run_qa_dev; run_surface ;;
     relation-dev|relation)
         run_relation_dev

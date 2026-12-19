@@ -18,6 +18,56 @@ bash gate1-research/replay.sh surface
 
 This path also rebuilds [the selective test](selective.md), [group tests](pool.md), the [DROP inventory](drop-split.json) and [development diagnostics](drop-development.md). It verifies the public tokenizer on two seen cases, reruns the angular and pooled experiments and tests the exchangeable model on development. The two teacher-side score caches are local to the new working directory and never enter the isolated reader. [The case study](surface.md) reports limitations and costs. The kit rehearsal used already verified public model files. Live downloads were not tested.
 
+## Paired dates
+
+Run the [registered transposition study](counter-registered.md) on the same Apple Silicon setup as the natural relations experiment. The [restorer](counter_restore.py) first checks the three published bundles and creates a fresh working directory with the two locks. This uses exactly the published public calibrations. The [source inventory](counter-data.md) identifies the additional MRQA short-answer development file. From the repository root use the following commands. Add `--fetch` to the input check to fetch missing inputs. Local verification has been tested. A live download has not been tested.
+
+```sh
+bash gate1-research/replay.sh counter-inputs
+bash gate1-research/replay.sh counter-dev
+```
+
+The development replay checks the frozen protocol, repeats the same-observation pilot and forward audit, checks the expanded first-choice comparison and applies the complete writer to development pair zero only. The new directory is printed at launch. With that path in `OUT`, from the baseline `gate1` directory and the research Python environment, run `python ../gate1-research/counter_restore.py --audit "$OUT"` once the original development receipts are available. Run `counter` instead of `counter-dev` to include both reserved panels in a fresh directory. Nothing is written into an existing score directory. The corresponding `counter_report.py` accepts `768` or `896` and audits all packets by default. The `--archived` flag reaggregates existing JSON receipts without file checks on the omitted binary packets.
+
+From a counter development replay with `OUT` and `PYTHONPATH` set as above, the following reproduce the separate negation and all-depth checks. They use first choices, without the QA head. The position-specific comparison can take several minutes. Only the original seven development pairs are read.
+
+```sh
+python "$OUT/polarity_probe.py"
+python "$OUT/polarity_fit.py"
+python "$OUT/polarity_grade.py"
+python "$OUT/reach_pilot.py"
+python "$OUT/reach_local.py"
+python "$OUT/reach_sweep.py"
+python "$OUT/reach_complete.py"
+```
+
+## Swapped left words and adverbs
+
+The [scope pilot](scope-pilot.md) requires the same cased public bundles and [one additional MRQA file](scope-data.md) at `zoom/tmp/TriviaQA-web.jsonl.gz`. The loader checks its digest. Use a fresh directory from `counter_restore.py` as above. These commands create only the split, overlap audit and development comparisons. The stage script consumes checksummed binary packets written by the preceding command.
+
+```sh
+python "$OUT/scope_inventory.py"
+python "$OUT/scope_census.py"
+python "$OUT/scope_sources.py"
+python "$OUT/scope_audit.py"
+python "$OUT/scope_pilot.py"
+python "$OUT/scope_stage.py"
+python "$OUT/scope_signal.py"
+```
+
+## Checking completed panels
+
+From the same Python environment with `OUT` and `PYTHONPATH` set to the fresh working copy, the following commands are available **after** a complete matching report. The open-question and cased launchers include the first three. For film substitute `transfer` for `test`. For the cased corpus substitute `held 12`, `held 13` or `held 16`. The final command is specific to the textbook panel shown and its recorded disagreement.
+
+```sh
+python "$OUT/panel_account.py" test 2048
+python "$OUT/evidence_bound.py" test 2048
+python "$OUT/panel_examples.py" test 2048
+python "$OUT/panel_year.py"  # only on a matching reproduction of the published case
+```
+
+The [byte ledger](panel_account.py) and [annotation check](evidence_bound.py) use complete receipts. The [example check](panel_examples.py) verifies the relevant packet hashes and reruns the isolated reader. The [year intervention](panel_year.py) changes a single input to the grader's copy of the QA head and tests lexical fidelity separately from state error. It checks original traces before reporting. Never use it to select a packet.
+
 ## Natural relations
 
 Run the [new panel](relation-registered.md) on the same Apple Silicon environment, including MLX. The [lock](relation-lock.json) lists pinned package versions and the hashes of all local source dependencies. The input command verifies each public file. Add `--fetch` to obtain missing files. The check was done with local copies. Run from the repository root.

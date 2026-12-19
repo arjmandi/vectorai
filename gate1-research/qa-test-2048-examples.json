@@ -1,0 +1,301 @@
+{
+  "best": "one",
+  "cases": {
+    "all_failed": {
+      "cap": 2048,
+      "expected": "plants",
+      "field": {
+        "arm": "field",
+        "at_reference": "plants",
+        "errors": 1,
+        "near": 224,
+        "original": "makes",
+        "replacement": "made",
+        "response": "scientists classified fungi as members of the plant kingdom",
+        "sha256": "da416f16052fe77a89804f60d0a7e8501278ea6121192bbafc1ab015bbc98eae",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+          "range": [
+            109,
+            118
+          ],
+          "verified": 0
+        },
+        "true_lexical": "plants"
+      },
+      "i": 0,
+      "j": 0,
+      "one": {
+        "arm": "one",
+        "at_reference": "plants",
+        "errors": 1,
+        "near": 224,
+        "original": "makes",
+        "replacement": "made",
+        "response": "scientists classified fungi as members of the plant kingdom",
+        "sha256": "f1e61dd8f9a212afdffa7e55ab5b5966ae4b7542effe0e7cb86e26ce196e4905",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+          "range": [
+            109,
+            118
+          ],
+          "verified": 0
+        },
+        "true_lexical": "plants"
+      },
+      "other_success": [],
+      "positions": [
+        [
+          125,
+          126
+        ],
+        [
+          133,
+          134
+        ],
+        [
+          156,
+          157
+        ],
+        [
+          166,
+          167
+        ]
+      ],
+      "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+      "question": "Fungi were originally classified as",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+        "range": [
+          109,
+          118
+        ],
+        "verified": 0
+      }
+    },
+    "same": {
+      "cap": 2048,
+      "expected": "600 million years ago",
+      "field": {
+        "arm": "field",
+        "at_reference": "600 million years ago",
+        "errors": 1,
+        "near": 224,
+        "original": "makes",
+        "replacement": "made",
+        "response": "600 million years ago",
+        "sha256": "da416f16052fe77a89804f60d0a7e8501278ea6121192bbafc1ab015bbc98eae",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+          "range": [
+            304,
+            308
+          ],
+          "verified": 1
+        },
+        "true_lexical": "600 million years ago"
+      },
+      "i": 0,
+      "j": 2,
+      "one": {
+        "arm": "one",
+        "at_reference": "600 million years ago",
+        "errors": 1,
+        "near": 224,
+        "original": "makes",
+        "replacement": "made",
+        "response": "600 million years ago",
+        "sha256": "f1e61dd8f9a212afdffa7e55ab5b5966ae4b7542effe0e7cb86e26ce196e4905",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+          "range": [
+            304,
+            308
+          ],
+          "verified": 1
+        },
+        "true_lexical": "600 million years ago"
+      },
+      "other_success": [
+        "local",
+        "once",
+        "one",
+        "fixed",
+        "stack",
+        "tied",
+        "deep",
+        "iter16",
+        "selector"
+      ],
+      "positions": [
+        [
+          304,
+          308
+        ]
+      ],
+      "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+      "question": "When did the earliest fungi evolve?",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+        "range": [
+          304,
+          308
+        ],
+        "verified": 1
+      }
+    },
+    "teacher_gained": {
+      "cap": 2048,
+      "expected": "indian ocean",
+      "field": {
+        "arm": "field",
+        "at_reference": "indian ocean",
+        "errors": 1,
+        "near": 45,
+        "original": "2004",
+        "replacement": "2002",
+        "response": "indian ocean",
+        "sha256": "c967d8187f8604765976b59506c39bf29535df4352a8ab5b0fc6105ff8221aa1",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "46eec7fdf8e2451391404f6c630f0c28",
+          "range": [
+            164,
+            166
+          ],
+          "verified": 1
+        },
+        "true_lexical": "indian ocean"
+      },
+      "i": 5,
+      "j": 0,
+      "one": {
+        "arm": "one",
+        "at_reference": "indian ocean",
+        "errors": 1,
+        "near": 45,
+        "original": "2004",
+        "replacement": "2002",
+        "response": "indian ocean",
+        "sha256": "c7cfdbf68eb76b34eaa5727dfafbcac8dfc0cc5071d6f6a1fd2744d205b72300",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "46eec7fdf8e2451391404f6c630f0c28",
+          "range": [
+            164,
+            166
+          ],
+          "verified": 1
+        },
+        "true_lexical": "indian ocean"
+      },
+      "other_success": [
+        "one",
+        "stack",
+        "tied",
+        "deep",
+        "iter16"
+      ],
+      "positions": [
+        [
+          46,
+          48
+        ],
+        [
+          164,
+          166
+        ],
+        [
+          397,
+          399
+        ],
+        [
+          424,
+          426
+        ]
+      ],
+      "qid": "46eec7fdf8e2451391404f6c630f0c28",
+      "question": "the 2004 boxing day tsunami killed people all around this ocean basin",
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "46eec7fdf8e2451391404f6c630f0c28",
+        "range": [
+          14,
+          38
+        ],
+        "verified": 0
+      }
+    }
+  },
+  "elapsed_s": 26.565318417036906
+}
