@@ -1,6 +1,7 @@
 """Decision review. Rebuild with python -m reports.review from zoom."""
 
 import csv
+import math
 
 from .layout import (
     BOLD,
@@ -34,13 +35,19 @@ REPO = "https://github.com/arjmandi/vectorai/blob/main/"
 PATHS = [
     ("review", "The decision"),
     ("map", "What changed"),
+    ("formula", "How the field works"),
     ("question", "A passage"),
     ("resolution", "Resolution"),
     ("writer", "The memory"),
+    ("titles", "Which book?"),
+    ("evidence", "Which passage?"),
     ("zoom", "Semantic zoom"),
+    ("papers", "The 7-point lead"),
     ("cost", "Repeated inference"),
     ("adaptive", "Adaptive reading"),
-    ("benchmark", "Comparisons"),
+    ("benchmark", "Public comparisons"),
+    ("stopping", "Early decisions"),
+    ("books", "Book benchmarks"),
     ("choice", "What to fund"),
 ]
 
@@ -107,7 +114,7 @@ def end(b, y, sources):
         tag, title = PATHS[b.p - 2]
         b.label(L, 815, "Back   /   " + title, 8.55, BOLD, TEAL, link=tag)
     else:
-        b.label(L, 815, "18 DECEMBER   /   EVIDENCE REVIEW", 8.1, MONO, SLATE)
+        b.label(L, 815, "19 DECEMBER   /   EVIDENCE REVIEW", 8.1, MONO, SLATE)
     tag, title = PATHS[b.p % len(PATHS)]
     b.label(R - 66, 815, "Next   /   " + title, 8.55, BOLD, TEAL, "right", link=tag)
     b.label(R, 815, f"{b.p:02d} / {len(PATHS)}", 9.1, MONO, MID, "right")
@@ -168,7 +175,7 @@ def decision(b):
     b.label(L, 145, "Yes, with a narrower scientific question.", 16.2, SER, LIME, limit=U)
     b.par(
         177,
-        "Keep testing what a book equation preserves. Give the evidence reader its own benchmarks. Defer new applications until we know which gains depend on solving the equation.",
+        "Retire the current way of ranking passages from the book equation. Give the evidence reader its own benchmarks. Test what a different book representation preserves before adding applications.",
         pt=11.35,
         leading=17.7,
         color=WHITE,
@@ -199,13 +206,22 @@ def decision(b):
         b.line(L, y, R, y)
         b.label(L, y + 30, f"0{i + 1}", 16.6, SER, TEAL, link=tag)
         b.label(L + 42, y + 29, h, 13.3, BOLD, INK, link=tag)
-        b.label(R, y + 29, "SEE P. " + str(i + 6), 8.65, MONO, TEAL, "right", link=tag)
+        b.label(
+            R,
+            y + 29,
+            "SEE P. " + str(1 + [name for name, _ in PATHS].index(tag)),
+            8.65,
+            MONO,
+            TEAL,
+            "right",
+            link=tag,
+        )
         b.par(y + 51, body, L + 42, U - 42, 10.5, 15.2, color=MID)
     y = note(
         b,
         665,
         "The most important distinction",
-        "We can reproduce the equation’s decisions and still choose poor evidence. Solving it more accurately cannot fix what the equation rewards.",
+        "A simple average found evidence for 231 of 406 questions. Even an expert with the answers, every tested record and arbitrarily fine fields could recover only 16.",
     )
     end(
         b,
@@ -240,12 +256,12 @@ def route(b):
         x += w
     y = b.par(
         y + 48,
-        "The prototype connected these steps in miniature. The fitted memory approximated a numerical attention response. Its direct reader had lower error and lower latency. The strongest passage reader used a separate index.",
+        "The prototype connected these steps in miniature. A second diffusion model predicted velocities from score gaps. The same field table served different novels. The fitted keys and values carried the book’s information.",
     )
     y = title(b, y + 21, "B", "The reading system that emerged")
     y = b.par(
         y,
-        "Source addresses, ordinary distance formulas, neural reranking and selective verification improved practical decisions. These can be useful with no second field generator. Once we stopped removing that generator as a control, the two projects became easy to confuse.",
+        "The first 25 application releases contained 3,712 distinct versions of implementation files. We found no explicit call to the original field generator. Other equations, passage indexes and selective verification drove later results. We brought the generator back for this review.",
     )
     y = title(b, y + 23, "C", "Four different meanings of resolution")
     for knob, meaning in [
@@ -261,18 +277,107 @@ def route(b):
     y += 27
     b.label(L, y, "IN THIS REVIEW", 9.1, MONO, TEAL)
     for i, (key, name) in enumerate(PATHS[2:]):
-        x = L + (i // 4) * 259
-        yy = y + 24 + (i % 4) * 22
+        length = (len(PATHS) - 2 + 2) // 3
+        assert length <= 7
+        x = L + (i // length) * 173
+        yy = y + 23 + (i % length) * min(20, 102 / length)
         b.label(x, yy, f"{i + 3:02d}", 9.8, MONO, SLATE)
-        b.label(x + 27, yy, name, 10.2, BOLD, TEAL, link=key)
+        b.label(x + 23, yy, name, 9.7, BOLD, TEAL, link=key, limit=135)
     end(
         b,
-        y + 107,
+        y + 115,
         [
             ("First pilot", REPO + "PILOT.md"),
             ("Book design", REPO + "bookfield/THEORY.md"),
             ("Three goals", REPO + "zoom/PROTOCOL.md"),
-            ("What changed", REPO + "REVIEW.md"),
+            ("Release history", evidence("HISTORY-TRACE")),
+        ],
+    )
+
+
+def formula(b):
+    y = start(
+        b,
+        "formula",
+        "The original equation   /   a worked example",
+        "How does a book become a field?",
+        "Imagine two sentences. Noor sends Jon a key. Jon sends Noor a key. The words are the same. A useful memory must retain who did what, so the same question can have a different answer.",
+    )
+    y = title(b, y, "A", "What goes into the equation")
+    y = b.par(
+        y,
+        "In the book study, an encoder reads short blocks. A writer fits a smaller set of keys, values and weights for each attention head. A new question supplies a query. Its match to each stored key produces a score. A large gap below the best score means that entry should count less.",
+    )
+    y = title(b, y + 21, "B", "The field for one score gap")
+    left, bottom, width, height = L + 31, y + 129, 218, 122
+    b.box(L, y - 8, 269, 170, PALE)
+    for i in range(3):
+        q = i * 0.5
+        yy = bottom - q * height
+        b.line(left, yy, left + width, yy, LINE, 0.55)
+        b.label(left - 8, yy + 3, f"{q:g}", 8.35, MONO, SLATE, "right")
+        xx = left + width * q
+        b.line(xx, bottom, xx, bottom - height, LINE, 0.55)
+        b.label(xx, bottom + 15, f"{q:g}", 8.35, MONO, SLATE, "center")
+    for j in range(8):
+        v = (j + 0.5) / 8
+        dy = height * (1 - v * v) / width
+        dx = 5.8 / math.hypot(1, dy)
+        for i in range(12):
+            xx = left + width * (i + 0.5) / 12
+            yy = bottom - height * v
+            b.arrow(xx - dx, yy + dy * dx, xx + dx, yy - dy * dx, "#709894", 0.8, 2.1)
+    b.polyline(
+        [(left + width * i / 120, bottom - height * math.tanh(i / 120)) for i in range(121)],
+        TEAL,
+        2.15,
+    )
+    for t in (0, 1):
+        b.dot(left + width * t, bottom - height * math.tanh(t), 3.7, RUST)
+    a = L + 287
+    b.label(a, y + 6, "GAP OF EIGHT SCORE UNITS", 8.65, MONO, TEAL)
+    b.label(a, y + 33, "dz/dt = 1 - z²", 14.4, SER, INK)
+    b.par(
+        y + 55,
+        "The arrows give the slope for a state z at time t. Starting from zero, the solution is tanh(t). At t = 1 it reaches 0.7616.",
+        a,
+        U - 287,
+        10.05,
+        14.4,
+    )
+    b.par(
+        y + 124,
+        "The drawing uses the known velocity. The second model learned to approximate it.",
+        a,
+        U - 287,
+        9.55,
+        13.6,
+        color=MID,
+    )
+    b.label(left + width / 2, bottom + 28, "TIME   t", 8.2, MONO, SLATE, "center")
+    y = b.par(
+        y + 191,
+        "Raise (1 - z) / (1 + z) to the fourth power at the endpoint. The exact relative weight is exp(-8), about 0.000335. For any gap d, multiplying the slope above by d / 8 gives exp(-d) after the same transformation.",
+    )
+    y = title(b, y + 20, "C", "What comes back")
+    y = b.par(
+        y,
+        "Normalize the weights and average the stored values. That gives the numerical attention response of the fitted record. A separate rule still has to find a passage or choose a word. We must test each transition, especially whether roles and negation survive it.",
+    )
+    y = note(
+        b,
+        y + 24,
+        "The test the second model faces",
+        "Direct exponentiation gives this same weight without drawing a field. A generator has to preserve the answer and save time or memory to justify its role here.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Attention and flow", REPO + "bookfield/THEORY.md"),
+            ("Model comparison", REPO + "bookfield/results/field_comparison.csv"),
+            ("Role reversal", REPO + "bookfield/ATTRIBUTION-ROLES-RESULTS.md"),
+            ("First study", REPO + "bookfield/README.md"),
         ],
     )
 
@@ -384,7 +489,7 @@ def resolution(b):
     )
     y = b.note(
         y,
-        "Response error covers 847 query rows versus full attention. A hit finds a marked passage in the first three. This is a separate reader from page 3.",
+        "Response error covers 847 query rows versus full attention. A hit finds a marked passage in the first three. This reader differs from the one on page 4.",
     )
     y = title(b, y + 24, "B", "Word reconstruction on a second stored record")
     y = b.par(
@@ -453,7 +558,7 @@ def writer(b):
     y = title(b, y + 24, "01", "Can we train a better book memory?")
     y = b.par(
         y,
-        "Fitting how attention changes with the question helped on four further titles. Ordinary response error fell from 7.14% to 5.62%. With twice the query magnitude, 13.42% rose to 14.45%. Mixing squared errors erases the measured benefit at a 16.68% share of stronger probes. That share in actual use is unknown.",
+        "On four more novels, we compared 72 records of 399,360 bytes each. The best derivative fit had 4.55% error on ordinary queries. Two adapted published selectors reached 5.78% at best. A simple direct fit won with 3.08%. The derivative fit led only in part of an artificial mix of ordinary and amplified queries.",
     )
     y = title(b, y + 24, "02", "Can we trust the word decoder?")
     y = b.par(
@@ -476,8 +581,179 @@ def writer(b):
         [
             ("Layer comparison", REPO + "zoom/results/lineage_solver.csv"),
             ("Derivatives", evidence("RAYS")),
-            ("Mixture", evidence("LINEAGE")),
+            ("72 records", evidence("MATCHING")),
             ("Precision", REPO + "bookfield/results/attribution_rayleigh.csv"),
+        ],
+    )
+
+
+def title_test(b):
+    def entry(name, strength="1.0"):
+        return row("matching_title_exact", record=name, strength=strength, rule="first")
+
+    y = start(
+        b,
+        "titles",
+        "Four novels   /   a limit we can prove",
+        "Did the reader favor one book?",
+        "The attention score sent every question to This Side of Paradise. Correcting a preference for a title helps. We can calculate exactly how much.",
+    )
+    y = title(b, y, "A", "Two questions and two books")
+    y = b.par(
+        y,
+        "Imagine two questions. One comes from Sherlock Holmes and the other from Sense and Sensibility. Which is which? Give each book the same bonus for every question. Each assignment uses each bonus once, so they cancel. Only the relationship to the question matters.",
+    )
+    y = table(
+        b,
+        y + 18,
+        ["Match each question to its title", "Success", "95% interval"],
+        [
+            ("Chance with two assignments", "50.00%", ""),
+            ("Uncompressed attention score", "67.27%", "62.72 to 71.66"),
+            ("Mean hidden-state cosine", "99.35%", "98.96 to 99.65"),
+        ],
+        [269, 91, 145],
+        (3,),
+        step=23,
+    )
+    y = b.note(
+        y,
+        "Average of six book pairs. The 61,093 combinations come from only 406 questions. The intervals resample questions within each title 20,000 times.",
+    )
+    y = title(b, y + 24, "B", "One question at a time, with all four books available")
+    values = []
+    for label, record, scale in (
+        ("Full attention, ordinary strength", "original", "1.0"),
+        ("Full attention, double strength", "original", "2.0"),
+        ("Compact derivative fit, ordinary", "fixed_slope256", "1.0"),
+        ("Mean hidden-state cosine", "centroid", ""),
+        ("Best paragraph by hidden-state cosine", "nearest", ""),
+    ):
+        r = entry(record, scale)
+        values.append((label, r["first"], r["correct"]))
+    assert [int(r[2]) for r in values] == [182, 193, 174, 375, 400]
+    y = table(
+        b,
+        y,
+        ["Correct titles out of 406", "Observed", "Best with key"],
+        values,
+        [289, 90, 126],
+        (1, 4),
+        step=23,
+    )
+    y = b.par(
+        y,
+        "We gave each reader the correct answers and searched for the best constant bonus per title. A correct answer imposes three inequalities on those bonuses. We proved the maximum by ruling out incompatible choices and checked the winning numbers with exact fractions.",
+    )
+    y = note(
+        b,
+        y + 23,
+        "Where this leaves the equation",
+        "Even perfect calibration of the scalar score falls well short of the simpler reader. A different part of the stored response might still be useful.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Pair test", evidence("TITLE-PAIR")),
+            (
+                "Proof",
+                REPO + "zoom/THEORY.md#1055-exact-oracle-calibration-of-one-offset-per-title",
+            ),
+            ("All offsets", REPO + "zoom/results/matching_title_exact.csv"),
+            ("Earlier study", evidence("RAYS")),
+        ],
+    )
+
+
+def response_test(b):
+    def hits(name):
+        return int(float(row("response_ranked", record=name, part="all")["any3"]))
+
+    def menu(count):
+        r = row(
+            "response_oracle", menu="all_packed_response", part="all", stage="rank", outcome="any3"
+        )
+        assert int(r["choices"]) == 184
+        return int(r[count])
+
+    y = start(
+        b,
+        "evidence",
+        "Four novels   /   the original method at work",
+        "What does the field actually retrieve?",
+        "Give the reader the right book. Ask it to find a supporting paragraph in the first three. We tested all 406 questions with the original second model and the same projection used to write the passage addresses.",
+    )
+    y = title(b, y, "A", "How many questions had a hit?")
+    rows = [
+        ("Best single choice of 184", menu("best"), RUST),
+        ("Perfect routing among 184", menu("possible"), RUST),
+        (
+            "All resolutions, with key",
+            int(
+                row("response_grid_menu", book="pooled", part="all", choices="all_with_direct")[
+                    "upper"
+                ]
+            ),
+            RUST,
+        ),
+        ("Mean of hidden states", hits("hidden__hidden__hidden__packed"), TEAL),
+        ("BM25", hits("bm25"), SLATE),
+        ("Trained reranker", hits("old_local"), SLATE),
+    ]
+    assert [r[1] for r in rows] == [7, 14, 16, 231, 285, 368]
+    for name, value, color in rows:
+        b.label(L, y, name, 9.95, BOLD if color in (RUST, TEAL) else SANS, INK, limit=172)
+        x = L + 180
+        b.box(x, y - 8, 267, 9, PALE)
+        b.box(x, y - 8, 267 * value / 406, 9, color)
+        b.label(R, y, f"{value:3}", 10, MONO, color, "right")
+        y += 20
+    y = b.note(
+        y + 4,
+        "The compact response and hidden-state mean use four bits per address coordinate. BM25 and the reranker use different indexes. The allowance here is three passages, whose lengths vary.",
+    )
+    y = title(b, y + 24, "B", "The cost of choosing the wrong score")
+    y = b.par(
+        y,
+        "Then we tested every grid from 2 to 256 nodes and bounded the effects of all finer grids. Even picking the best grid for each question with one fixed record and the learned velocity reached only 12. Allow different records and the true velocity too, and the limit is 16. The average found 220 cases that none of them did.",
+    )
+    y = table(
+        b,
+        y + 16,
+        ["All marked paragraphs, out of 406", "48 words", "112 words", "224 words"],
+        [
+            ("Possible with locations supplied", "24", "81", "176"),
+            ("Best packed response", "0", "0", "1"),
+            ("Mean of hidden states, four bits", "13", "26", "47"),
+            ("Best archived direct reader", "23", "48", "92"),
+        ],
+        [248, 80, 87, 90],
+        (2, 4),
+        step=23,
+    )
+    y = b.note(
+        y,
+        "The three budgets use nested paragraphs. We show the best single method per allowance across the four titles, including alternatives with additional reading. This tests evidence coverage.",
+    )
+    y = note(
+        b,
+        y + 22,
+        "Decision",
+        "Retire this score. The bound fixes the query, passage vectors, time steps and ranking rule. It covers the four books under stated numerical tolerances.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Reader test", evidence("RESPONSE-AUDIT")),
+            ("Every resolution", evidence("GRID-LIMIT")),
+            ("Numerical proof", REPO + "zoom/GRID-LIMIT-BOUND.md"),
+            (
+                "Routing proof",
+                REPO + "zoom/THEORY.md#1056-the-maximum-a-choice-among-saved-readers-can-achieve",
+            ),
+            ("Earlier rankings", evidence("BEARINGS")),
         ],
     )
 
@@ -531,8 +807,8 @@ def semantic(b):
     y = note(
         b,
         y + 22,
-        "What the comparison needs next",
-        "Multiple excerpts can show far-apart evidence. A fair next competitor also gets to select multiple excerpts. It must preserve meaning across views.",
+        "A stronger comparison",
+        "When every reader could link passages, the original scored 54.27%, a direct alternative scored 54.51% and another reader with extra review scored 55.25%.",
     )
     end(
         b,
@@ -542,7 +818,90 @@ def semantic(b):
             ("Latest selector", evidence("ACACIA-BOOKS")),
             ("Nested rivals", evidence("LINEAGE")),
             ("Linked passages", evidence("SCROLL")),
+            ("Linked rivals", evidence("NOVEL-CONTROLS")),
             ("Negation", evidence("PALMETTO")),
+        ],
+    )
+
+
+def papers(b):
+    original = row(
+        "ladder_trace_breakdown",
+        group="primary96",
+        subset="all",
+        middle="similar_avg",
+        control="qwen_length",
+        level="macro",
+    )
+    assert [round(float(original[k]), 2) for k in ("total", "remaining", "solver")] == [
+        7.08,
+        7.02,
+        0.06,
+    ]
+    y = start(
+        b,
+        "papers",
+        "Goal 01   /   attribution on scientific papers",
+        "What produced the seven-point lead?",
+        "The supervised reader selects nested quotations. Qwen3 4B generated summaries from the same 96 scientific papers. We measured ordered word overlap with three different reference summaries using ROUGE-L.",
+    )
+    y = title(b, y, "A", "Keep the reader and remove its graph solve")
+    y = table(
+        b,
+        y,
+        ["Reader", "48 words", "112 words", "224 words", "Mean"],
+        [
+            ("Qwen, length prompt", "28.89", "25.85", "22.05", "25.60"),
+            ("One weighted update", "30.08", "41.70", "26.09", "32.62"),
+            ("Solved ratings", "30.31", "41.70", "26.03", "32.68"),
+        ],
+        [168, 85, 90, 90, 72],
+        (2, 3),
+    )
+    y = b.par(
+        y + 2,
+        "The reader predicted how much better one quotation would be than another. We kept the predictions, weights and search fixed. Replacing the complete graph solution with one weighted update retained 7.02 of the 7.08 points over Qwen. Solving contributed +0.06 points [-0.26, +0.34].",
+    )
+    y = title(b, y + 21, "B", "Why the middle answer made such a difference")
+    y = table(
+        b,
+        y,
+        ["Wording shared with source", "Papers", "Reader", "Qwen", "Difference"],
+        [
+            ("At least half", "32", "77.23", "27.82", "+49.40"),
+            ("Less than half", "64", "23.93", "24.86", "-0.93"),
+        ],
+        [202, 63, 76, 71, 93],
+        (1,),
+    )
+    y = b.note(
+        y + 2,
+        "A reference word counts if it belongs to a run of eight or more matching normalized words. This split also tracks how the reference was produced. The effects cannot be separated here. Changes use unrounded values.",
+    )
+    y = b.par(
+        y + 13,
+        "An independent sentence encoder gave a mean similarity advantage of +0.32 points [-1.05, +1.63]. Neither word overlap nor this similarity can establish whether a summary is faithful.",
+    )
+    y = title(b, y + 19, "C", "Does solving help on the full panel?")
+    y = b.par(
+        y,
+        "On all 1,044 main papers the solve changed 437 paths. It helped 215, hurt 209 and tied on 13. The mean gain over one update was -0.02 points [-0.12, +0.09].",
+    )
+    y = note(
+        b,
+        y + 21,
+        "What survives",
+        "The reader finds useful quotations, especially when the reference shares the source wording. The graph solve adds little. This test never used the original generated field.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Attribution", evidence("PAPER-TRACE")),
+            ("Original run", evidence("LADDER")),
+            ("Cache fix", evidence("TRIANGLE")),
+            ("SciZoom paper", "https://arxiv.org/pdf/2603.16131#page=5"),
+            ("Similarity", REPO + "zoom/results/ladder_trace_similarity_paired.csv"),
         ],
     )
 
@@ -559,6 +918,7 @@ def inference(b):
     for i, (name, v, c) in enumerate(
         [
             ("Eight reads per request", 769.875, SLATE),
+            ("Earlier direct reader", 264.905367, SLATE),
             ("Selected queue", 166.978, TEAL),
             ("Cheapest eligible rival", 166.803, DARK),
             ("Time needed for 2×", 83.401, RUST),
@@ -570,8 +930,8 @@ def inference(b):
         b.box(L + 150, t - 10, 278 * v / 800, 12, c)
         b.label(R, t, "769.875 s" if i == 0 else f"{v:.2f} s", 10.6, MONO, c, "right")
     y = b.par(
-        y + 131,
-        "Eight full reads cost 4.61 times as much as the queue. The cheapest rival that met the one-point floors cost virtually the same as the queue. The ratio was 0.999×. The gap was smaller than the variation across repeats.",
+        y + 158,
+        "The queue reached 4.61× against eight reads, 1.586× against a direct two-wave reader and 0.999× against the cheapest qualifying rival. That rival shares some field features with the queue.",
     )
     y = title(b, y + 24, "B", "The quality rule changes who qualifies")
     y = b.par(
@@ -590,14 +950,15 @@ def inference(b):
     y = note(
         b,
         y + 24,
-        "Why the later 1.67× result is a separate measurement",
-        "That reader started with two supplied passages. It did not pay for the complete service. Some eligible rivals also share field features with the queue.",
+        "Would more reuse get us to twice the speed?",
+        "At today’s delivery rates and quality, spreading setup across more requests still limits the pooled ratio against the earlier direct reader to 1.685×.",
     )
     end(
         b,
         y,
         [
             ("Service clock", evidence("QUEUE-LIVE")),
+            ("Direct rival", evidence("SERVICE-TRACE")),
             ("Quality checks", REPO + "zoom/results/lineage_service.csv"),
             ("Cost bound", evidence("RUE")),
             ("Supplied pairs", evidence("HEMLOCK")),
@@ -668,71 +1029,227 @@ def adaptive(b):
 
 
 def benchmark(b):
+    def contrast(panel, reference="authors"):
+        e = row(
+            "pair_release_comparisons",
+            panel=panel,
+            group="all",
+            cluster="questions",
+            first="local_2wiki" if panel == "twowiki" else "gate_10",
+            second=reference,
+            metric="index_exact" if panel == "twowiki" else "exact",
+        )
+        return f"{float(e['delta']):+.2f} [{float(e['lo']):+.2f}, {float(e['hi']):+.2f}]"
+
     y = start(
         b,
         "benchmark",
-        "Independent comparisons",
-        "Which outside results count?",
-        "One released model provides a close comparison for finding two source passages. Other published methods remain useful reference points. None supplies a matched test of all three goals.",
+        "Independent comparisons   /   passage selection",
+        "The comparison that changed sign",
+        "On MuSiQue we beat a transferred HotpotQA model by 8.71 points. Against the authors’ MuSiQue predictions on the same questions, we trailed by 23.88.",
     )
-    y = title(b, y, "A", "A released competitor on the same inputs")
+    y = title(b, y, "A", "Did we select the complete set of sources?")
     y = table(
         b,
         y,
-        ["Correct source pairs", "Beam", "Ours", "Difference in points"],
+        ["Question set", "Published", "Ours", "Our gain in points, 95%"],
         [
-            ("HotpotQA, 7,405", "7,220", "7,231", "+0.15 [-0.07, 0.36]"),
-            ("MuSiQue, 1,252", "643", "752", "+8.71 [6.63, 10.78]"),
+            ("HotpotQA, 7,405", "7,204", "7,231", contrast("test")),
+            ("MuSiQue, 1,252", "1,051", "752", contrast("musique")),
+            ("2Wiki, 12,576", "12,569", "12,496", contrast("twowiki")),
         ],
-        [165, 73, 71, 196],
+        [146, 83, 74, 202],
         (2,),
     )
-    y = b.par(
-        y,
-        "Beam Retrieval reached 97.50% locally against 97.52% in its paper on HotpotQA. A simple score-gap rule also found 752 pairs on MuSiQue. It deserves equal billing for the transfer result.",
+    y = b.note(
+        y + 1,
+        "The table scores published predictions. MuSiQue covers two-hop items. On 2Wiki our reader predicts the count of sources. The published procedure uses question type.",
     )
+    y = b.par(
+        y + 12,
+        "The local wider Beam got 7,220 HotpotQA pairs. Our gain was +0.15 points [-0.07, +0.36]. Its 643 on MuSiQue reflects transfer. The released file reproduced both paper scores on all 2,417 questions.",
+    )
+    y = title(b, y + 22, "B", "The speed comparison used the model running here")
     y = table(
         b,
-        y + 18,
-        ["Timed separately on 768 requests", "Seconds", "Speed ratio"],
+        y,
+        ["768 HotpotQA questions", "Correct", "Seconds", "Time ratio"],
         [
-            ("Released Beam, width two", "817.31", "13.02×"),
-            ("Simple gap rule, same allowance", "67.51", "1.08×"),
-            ("Selected adaptive reader", "62.78", "1.00×"),
-            ("Another setting, same 752 correct", "54.57", "0.87×"),
+            ("Beam, width two", "748", "817.31", "13.02×"),
+            ("Simple gap, same allowance", "752", "67.51", "1.08×"),
+            ("Our primary rule", "752", "62.78", "1.00×"),
+            ("Our rule, higher allowance", "752", "54.57", "0.87×"),
+            ("Simple gap, higher allowance", "751", "44.62", "0.71×"),
         ],
-        [285, 100, 120],
+        [247, 75, 92, 91],
         (3,),
         step=23,
     )
     y = b.note(
-        y,
-        "Ratio = row time divided by the selected reader’s time. The timed sample and MuSiQue each yielded 752 successes for the selected policy, on different questions. Neither clock measures answer generation.",
-    )
-    y = title(b, y + 23, "B", "The public book benchmark")
-    y = b.par(
-        y,
-        "Independent scoring found 2,001 literal first-passage hits on 3,000 GutenQA questions. Just 14 of those passages fit whole in 48 words. The average first result contained 363 words.",
+        y + 2,
+        "Ratio = row time divided by the primary rule’s time. The higher allowances change the error policy. The task starts with a supplied set of candidates. It ends with two passages, before generating an answer.",
     )
     y = b.par(
-        y + 5,
-        "LumberChunker reports 48.28% recall at one. Its published mean cannot be a rounded count of binary hits on this precise 3,000-question release. The original aggregation and rankings remain unresolved. Subtracting these scores would overstate what we know.",
+        y + 11,
+        "Keeping observed quality and time together, zero of 10,000 paired block draws gave us both adequate quality and twice the speed of the cheapest qualifying alternative.",
     )
     y = note(
         b,
-        y + 23,
-        "Attribution",
-        "Direct distance arithmetic also matched the analytic book signal at all 4,323,000 regions. This ranking cannot establish an AI field-generation benefit.",
+        y + 22,
+        "Decision",
+        "The live advantage over one search model is real. It shrinks to 1.075× against a simple stopping rule at the same allowance. We have no general lead.",
     )
     end(
         b,
         y,
         [
             ("Beam paper", "https://aclanthology.org/2024.naacl-long.96.pdf#page=7"),
-            ("Local runs", REPO + "zoom/results/lineage_external.csv"),
+            (
+                "Published files",
+                "https://github.com/canghongjian/beam_retriever/tree/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval",
+            ),
+            ("Score audit", evidence("PAIR-RELEASE")),
+            ("Local clocks", REPO + "zoom/results/pair_release_clocks.csv"),
+            ("2Wiki", evidence("TWOWIKI")),
+        ],
+    )
+
+
+def stopping(b):
+    for group, n, paid in (("test", 7211, 2820), ("musique", 1051, 1076)):
+        v = row("pair_release_swap_panels", group=group, rule="gate_5_safe", final="authors")
+        assert int(v["correct"]) == n and int(v["delegated"]) == paid and int(v["losses"]) == 0
+    y = start(
+        b,
+        "stopping",
+        "Adaptive work   /   changing only the final reader",
+        "Should we keep the early decisions?",
+        "On MuSiQue, our reader stopped early on 250 questions. It got 249 right against 247 for the release. On the other 1,002 it got only 503 against 804. Almost the entire deficit came after the decision to keep reading.",
+    )
+    y = title(b, y, "A", "Keep the screen and substitute the published result")
+    y = table(
+        b,
+        y,
+        ["Supplied pool and rule", "Correct", "Small calls", "Full decisions"],
+        [
+            ("HotpotQA, release", "7,204", "0", "7,384"),
+            ("Primary screen", "7,212", "4,264", "1,937"),
+            ("Conservative screen", "7,211", "7,261", "2,820"),
+            ("Conservative gap rule", "7,211", "3,982", "3,075"),
+            ("MuSiQue, release", "1,051", "0", "1,252"),
+            ("Primary screen", "1,053", "1,187", "1,002"),
+            ("Conservative screen", "1,051", "1,252", "1,076"),
+        ],
+        [201, 77, 102, 125],
+        (3, 7),
+        step=22,
+    )
+    y = b.note(
+        y + 1,
+        "Every early choice stays fixed. Only deferred cases receive the archived final result. All 7,405 HotpotQA questions count. For 21 there is only one possible pair. Neither side pays for a full decision there.",
+    )
+    y = title(b, y + 17, "B", "The hard cases change the picture")
+    y = b.par(
+        y,
+        "On 88 HotpotQA cases whose correct pair was missing from the proposals, the primary rule loses two correct pairs. An existing conservative rule lost none. We singled it out after seeing the results. It beat the best fixed mixture at equal full calls by 0.95 points [0.54, 1.37] in a check spanning all 50 rules.",
+    )
+    y = b.par(
+        y + 6,
+        "Its 2.62-fold reduction against calling every time hides 7,261 small calls. The simpler conservative gap rule is cheaper if a small pass costs more than 7.78% of a full one. Even the full-pass comparison loses its twofold advantage above 12.01%.",
+    )
+    y = b.par(
+        y + 6,
+        "On MuSiQue, even the most aggressive rule needed 678 full decisions. The twofold target allows at most 626. This rules out the entire menu and any fixed lottery over it.",
+    )
+    y = note(
+        b,
+        y + 23,
+        "Evidence boundary",
+        "These counts refer to whole pair decisions. The reduction assumes each costs the same. We have no measured time for a service making the substitutions.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Replayed decisions", evidence("PAIR-FALLBACK")),
+            ("50 settings", REPO + "zoom/results/pair_release_swap_scope.csv"),
+            (
+                "Work proof",
+                REPO
+                + "zoom/THEORY.md#1061-what-does-the-best-query-independent-mix-of-early-decisions-cost",
+            ),
+            ("Historical rules", REPO + "zoom/TICKET.md"),
+        ],
+    )
+
+
+def books(b):
+    y = start(
+        b,
+        "books",
+        "Independent comparisons   /   evidence in books",
+        "How strong is the book result?",
+        "Three different tests ask whether the first result contains a quotation, whether a longer display covers it and whether a whole answer fits the desired word budget. Each needs its own denominator.",
+    )
+    y = title(b, y, "A", "GutenQA on 100 books and 3,000 questions")
+    y = table(
+        b,
+        y,
+        ["First retrieved passage", "Passages", "Share of 3,000"],
+        [
+            ("Contains the literal evidence", "2,001", "66.70%"),
+            ("Also fits within 48 words", "14", "0.47%"),
+            ("Also fits within 112 words", "93", "3.10%"),
+            ("Also fits within 224 words", "449", "14.97%"),
+        ],
+        [275, 103, 127],
+        (1,),
+        step=23,
+    )
+    y = b.par(
+        y + 1,
+        "The average first result had 363 words. A short exact phrase might fit without the rest of the passage. LumberChunker reports 48.28% recall at one, but that mean cannot come from rounding a binary hit count out of these 3,000 questions. We cannot infer a lead from the two numbers.",
+    )
+    y = title(b, y + 21, "B", "One set of contexts, three evaluation rules")
+    for j, (k, r, c) in enumerate(
+        [
+            ("Planned comparison", 55.70, TEAL),
+            ("Full literal quote", 79.37, SLATE),
+            ("Normalize both sides", 86.63, SLATE),
+        ]
+    ):
+        t = y + j * 25
+        b.label(L, t + 2, k, 10.05, BOLD, INK)
+        b.box(L + 143, t - 8, 292, 11, GRAY)
+        b.box(L + 143, t - 8, 292 * r / 100, 11, c)
+        b.label(R, t + 2, f"{r:.2f}%", 10.25, MONO, c, "right")
+    y = b.note(
+        y + 72,
+        "All bars use a 0 to 100% scale. Each uses the identical 3,000 returned contexts at a budget of 4,096 tokens. Those limits use the comparison tokenizer. They are different from the 4,096 words used for the novels.",
+    )
+    y = b.par(
+        y + 13,
+        "The HiChunk paper reports 65.53% against our planned 55.70%. The comparison evaluator changes one side of the match. The reported lengths of the books also differ. We keep the original score and flag the mismatch.",
+    )
+    y = b.par(
+        y + 6,
+        "On the shortlist, ordinary distance arithmetic reproduced the analytic field’s peak and location in all 4,323,000 book regions tested.",
+    )
+    y = note(
+        b,
+        y + 22,
+        "Next test",
+        "Use the same books, candidate allowances, reader, scoring rule and word costs. Compare with a direct alternative that can also choose separated evidence.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Data audit", evidence("GUTEN-AUDIT")),
             ("LumberChunker", "https://aclanthology.org/2024.findings-emnlp.377.pdf#page=4"),
-            ("Scoring", evidence("GUTEN-AUDIT")),
-            ("Signal", evidence("GUTEN-CONTROLS-INPUTS")),
+            ("HiChunk", "https://aclanthology.org/2026.acl-long.1372.pdf#page=7"),
+            ("Replay", evidence("WISTERIA")),
+            ("Field check", evidence("GUTEN-CONTROLS-INPUTS")),
         ],
     )
 
@@ -771,7 +1288,7 @@ def funding(b):
         ),
         (
             "Split the project",
-            "The evidence reader succeeds without the mechanism. Give it its own performance claims and budget.",
+            "The evidence reader produces useful results independently. Give it its own claims and budget.",
         ),
     ]:
         b.line(L, y - 8, R, y - 8)
@@ -779,7 +1296,7 @@ def funding(b):
         y = b.par(y + 10, desc, L + 137, U - 137, 10.0, 14.4, color=INK) + 15
     y = b.note(
         y + 5,
-        "Evidence boundary. The rechecks use familiar data and 10,000 paired book or article resamples. Two-title ranges describe those titles only. No pending result or unmeasured public comparison earns credit.",
+        "Most rechecks use familiar data and 10,000 paired draws of questions, books or articles. Intervals describe sample variation. They cannot capture every development choice. We count only completed tests.",
     )
     y = note(
         b,
@@ -807,13 +1324,19 @@ def main():
     for f in (
         decision,
         route,
+        formula,
         example,
         resolution,
         writer,
+        title_test,
+        response_test,
         semantic,
+        papers,
         inference,
         adaptive,
         benchmark,
+        stopping,
+        books,
         funding,
     ):
         f(b)

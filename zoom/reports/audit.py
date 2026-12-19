@@ -16,6 +16,7 @@ from . import publication
 
 ROOT = Path(__file__).resolve().parents[1]
 OPTIONAL = {
+    "PAPER-MEANING-MODEL.sha256": "tmp/sentencecheck/",
     "WIDTHS-READY.sha256": "tmp/widths/",
     "CARRIERS-READY.sha256": "tmp/carriers/",
     "CARRIERS-DEV.sha256": "tmp/carriers/",

@@ -16640,3 +16640,179 @@ $$
 The second term allows padding and storing a corner twice. It need not be smaller than storing the input logits. The original construction can stream the full band of length $W$ one row at a time, keeping only these boundaries and running sums. Every legal atom still costs one evaluation at write time.
 
 **Rounding.** Let $N$ be the number of legal intervals. Compared with the binary64 weights given to the integer conversion, the lost mass per screen is strictly less than $N2^{-45}+2^{-23}$ for $N>0$. Each included atom loses less than one unit before summing, then the total loses less than one screen unit. The same bound with a factor three holds for the sum over three views. A gap larger than this latter bound between the true best and runner-up on the same menu suffices for an unchanged best path since all rounding errors are downward. This excludes floating-point error before conversion, variations in the neural reader and changes in the menu.
+
+## 1054. How many answers could a fixed title preference repair?
+
+[Study](TITLE-PAIR.md) · [Exact rank calculation](src/title_pair.py)
+
+Let $s_{ia}$ be the score of title $a$ for question $i$ after dividing its saved log mass by the number of question tokens. For controls already defined at the question level take the score as given. The four-way reader selects an index maximizing $s_{ia}+u_a$, where $u$ is any fixed vector, even one chosen with the labels. Consider two titles $a,b$ and questions $i,j$ from them respectively. Write $d_k=s_{ka}-s_{kb}$. If exactly one question belongs to each book, the true assignment beats the swap precisely when
+
+$$
+(s_{ia}+u_a)+(s_{jb}+u_b)-(s_{ib}+u_b)-(s_{ja}+u_a)=d_i-d_j>0.
+$$
+
+This diagnostic is invariant to arbitrary offsets per title and also to arbitrary offsets per question. If the differences are all tied it gives one half. It gives the reader information missing from the one-question task. A pair can be assigned correctly even when neither four-way winner is correct.
+
+**Upper bound.** Let $c_a$ be the number of individually correct decisions from title $a$. Write $D_a(r)$ for the $r$-th largest value of $d_i$ among all questions whose title is $a$, taking $D_a(0)=+\infty$. The entire choice of offsets induces one threshold $t=u_b-u_a$. Every correct decision for $a$ requires $d_i\ge t$. Every correct decision for $b$ requires $d_j\le t$. Consequently
+
+$$
+c_b\le F_{ab}(c_a),\qquad F_{ab}(r)=\#\{j\text{ from }b:d_j\le D_a(r)\}.
+$$
+
+Favor ties on **both** sides in the bound. A different offset or even a different set of the credited questions for each pair can only enlarge the feasible region. Every real four-way count vector still satisfies all six inequalities. The constraint uses only ranks of exact rational expressions in the supplied scores. It makes no claim that the observed scores themselves are exact measurements of physical quantities.
+
+For four titles, maximize the sum of counts under this relaxation exactly. Index the titles by $0,1,2,3$. For fixed $c_0,c_1$ satisfying their pair constraint, the counts of titles 2 and 3 cannot exceed $U=\min(F_{02}(c_0),F_{12}(c_1))$ and $V=\min(F_{03}(c_0),F_{13}(c_1))$. They can contribute at most
+
+$$
+T(U,V)=\max_{0\le k\le U}\{k+\min(V,F_{23}(k))\}.
+$$
+
+For each $V$ precompute the prefix maxima over $k$. Taking the largest $c_0+c_1+T(U,V)$ gives the exact maximum of the count relaxation. It is an upper bound on the true task because it need not correspond to consistent offsets or subsets. The [tests](tests/test_title_pair.py) use direct enumeration of counts, threshold choices and actual offsets on small examples.
+
+**Numerical stability corollary.** Suppose another solver returns $s_{ia}+e_{ia}$, with every $|e_{ia}|\le\epsilon$ on the same per-question scale. For a correct answer from $a$ one needs $d_i\ge t-2\epsilon$ and for one from $b$ one needs $d_j\le t+2\epsilon$. Thus replacing $D_a(r)$ by $D_a(r)+4\epsilon$ inside $F_{ab}$ gives an upper bound even when the solver errors depend on the question and on its correct answer. This is a necessary condition, not a way to recover more information from erroneous scores. A mean error in response vectors is insufficient. The bound requires a uniform error on these specific scalar scores.
+
+## 1055. Exact oracle calibration of one offset per title
+
+[Question](TITLE-OFFSET.md) · [Integer search](src/title_offset.py) · [Independent witness check](experiments/title_offset.py)
+
+Section 1054 permits pairwise corrections that cannot coexist. The following finite computation enforces a single offset for each book. For every question of class $a$ credited as correct, impose three inequalities
+
+$$
+u_b-u_a\le s_{ia}-s_{ib}\quad (b\ne a).
+$$
+
+For the smallest-index rule, inequalities with $b<a$ must be strict. For the optimistic rule, all are weak. Ties can then be credited to whichever answer is actually correct.
+
+**A finite domain with no approximation.** Multiply scores by a common denominator $D$. Multiply by four again and subtract one from every strict upper bound. Any feasible resulting integer assignment gives admissible real offsets by division by $4D$. Conversely, in the unrounded system with scale $D$, every simple directed cycle has nonnegative integer sum, strictly positive if it contains a strict edge. A simple cycle has length at most four. Multiplying by four and subtracting one on strict edges thus leaves every cycle nonnegative. Add a dummy source with zero edges to all vertices. Shortest path distances are feasible integer offsets for the credited questions, since no negative cycle exists. If $B$ is the largest absolute integer edge bound, each such shortest path can be chosen with at most three edges after the dummy. All distances lie in $[-3B,0]$. Restricting every pair difference to $[-3B,3B]$ therefore preserves the optimal count. We can enlarge this interval if $B=0$.
+
+**Search.** At a node let $Z_{ab}$ be the tight upper bound on $u_b-u_a$ under all branch choices so far. The initial matrix has diagonal zero and the bound above elsewhere. A question of class $a$ can remain eligible only if each of its upper bounds is at least $-Z_{ba}$, the lowest difference still possible. Count all such questions as an optimistic upper bound. Conversely $(Z_{0i})_i$ and $(-Z_{i0})_i$ are feasible by the triangle inequalities. Their componentwise midpoint is feasible and flooring its entries preserves every integer difference bound. A decision count at these offsets is attained. If the upper bound is no larger than the largest attained count, this node is finished.
+
+Otherwise some still eligible question has a threshold inside a nonconstant interval that can change its eligibility. Split on $u_b-u_a\le h$ versus $u_a-u_b\le-h-1$ with $-Z_{ba}\le h<Z_{ab}$. These two integer domains are disjoint and exhaustive. For the first branch update every $Z_{ij}$ to
+
+$$
+\min\{Z_{ij},Z_{ia}+h+Z_{bj}\}.
+$$
+
+The formula follows because a shortest path either avoids the new edge or needs it just once. The second update is symmetric. Each branch reduces at least one finite range. If no eligible test can change, every eligible question is correct at the feasible midpoint, so no unresolved leaf remains. This proves termination and exactness of the maximum. The proof uses the same offsets and the same credited questions across all six pairs.
+
+[Tests](tests/test_title_offset.py) independently enumerate all question subsets on small cases. They check strict paths directly using rational edge lengths and a secondary coordinate for strictness. The production calculation also replays each winning offset on the original binary64 values as fractions. For the §1054 stability bound one only needs the finite, sorted list of nonnegative differences $d_j-d_i$. The relaxed maximum is a nondecreasing step function in $4\epsilon$ with possible jumps only there. Test both sides of the first jump reaching the required count.
+
+## 1056. The maximum a choice among saved readers can achieve
+
+[Four-book test](RESPONSE-AUDIT.md) · [Diagnostic](RESPONSE-FULL.md) · [Outcomes](results/response_oracle.csv)
+
+For a fixed question $i$ and finite set of actions $A$, let $h_{ia}$ be the credit already established for action $a$. Let an adaptive policy choose one such action with probability $p_{ia}$ conditional on everything it observed. For any nonnegative question weights $w_i$ summing to one,
+
+$$
+\max_{a\in A}\sum_i w_i h_{ia}
+\le \sum_i w_i\max_{a\in A} h_{ia},
+\qquad
+\sum_i w_i\sum_a p_{ia}h_{ia}
+\le\sum_i w_i\max_{a\in A} h_{ia}.
+$$
+
+The first inequality follows by replacing every term of a fixed action by a pointwise upper bound. The second follows because a weighted average lies below its maximum. The right side is attained by choosing a maximizing action separately for every question, with access to the labels and no restrictions on work. With binary credit this is the weight of the **union** of successful requests, including a request only once however many readers solve it. An explicit [enumeration](tests/test_response_oracle.py) checks this on small panels.
+
+The result also bounds any special case in which work is capped, one reader must be used for every question or one setting must serve all views. We even allow a new choice at each view when reporting the separate ceilings. It need not be possible to achieve all those upper limits in one nested display. The proof does not cover constructing a new set of passages by combining several actions, an untested numerical resolution, a new model or different input features. It says nothing about an unseen question beyond this panel.
+
+
+## 1057. When can paying for the same index only once change the decision?
+
+[Direct and shared alternatives](evidence/SERVICE-TRACE.md) · [Measured prices](results/service_trace_clocks.csv) · [Calculation](src/service_trace.py)
+
+Let a trial have strictly positive setup and delivery times $A,B$. A competitor has corresponding times $C,D$. Delivery is measured for one block of fresh requests. Assume the distribution of requests, qualification under the specified quality rule and time per block remain fixed as more fresh requests are processed. Each system writes the index once. Then the speed ratio at $m>0$ blocks is
+
+$$
+R(m)=\frac{C+mD}{A+mB}
+ =\frac{A}{A+mB}\frac{C}{A}
+ +\frac{mB}{A+mB}\frac{D}{B}.
+$$
+
+This convex combination stays between $C/A$ and $D/B$. Its derivative has the sign of $AD-BC$. For $m\geq1$ the sharp upper limit is therefore $\max(R(1),D/B)$. Paid writes and delivery both have to be considered when judging a change in the ratio.
+
+For any family of eligible policies containing that competitor, the cheapest has a price no larger than $C+mD$. Consequently its ratio to the trial is no larger than $R(m)$, even if a different policy wins at each number of requests. A single qualified witness with both ratios below the target rules out reaching it **by amortization alone** under these assumptions. If the trial's own writing cost vanishes, its ratio becomes $D/B+C/(mB)$ for this competitor. This more permissive sensitivity check is largest at the first whole block.
+
+The inequality concerns a fixed throughput model. A change to the marginal work, batching, hardware utilization, book size, model quality, or the requests themselves requires new measurements. It cannot turn a measured time on one machine into an unconditional limit on other services.
+
+## 1058. What part of an external lead can be credited to a solve?
+
+[Same-reader intervention](PAPER-TRACE.md) · [Results](evidence/PAPER-TRACE.md) · [Implementation](src/paper_trace.py)
+
+On a connected graph of feasible excerpts at a single width, orient each edge once. Let $B$ be the signed incidence matrix with one row per edge, $W$ diagonal with positive entries, and $d$ the predicted gains of moving along those edges. Put $L=B^\top W B$, $b=B^\top W d$ and $D=\operatorname{diag}(L)$. A weighted projection seeks a mean-zero vector that minimizes $\lVert W^{1/2}(Bx-d)\rVert^2$. The normal equations have the unique mean-zero solution $s=(L+\mathbf1\mathbf1^\top/n)^{-1}b$. Indeed the kernel of $L$ consists of constant vectors by connectivity, and $\mathbf1^\top b=0$. A direct alternative uses the same $b$ with $u=D^{-1}b$ centered by its mean. For a singleton both outputs are defined to be zero.
+
+This is also the first simultaneous update of the equations $Dx=b+(D-L)x$ from zero, followed by centering. Both calculations feed the same outer procedure. It maximizes a weighted sum of three local ratings over the same feasible nested paths. The learned score for a quotation is mixed with its projected or single-update value in the same proportion. Constants per width cancel from every path comparison. Centering cannot be credited with a gain. This intervention isolates the effect of replacing the one-step estimate by the solution **at inference**. It does not isolate a training effect or the effect of using the same edge data instead of a different representation.
+
+For paper $i$ and width $w$ let $S_{iw},U_{iw},G_{iw}$ be the three output scores of the projected, single-update and external systems. For any common nonnegative weights $p_{iw}$ summing to one,
+
+$$
+\sum p_{iw}(S_{iw}-G_{iw})
+=\sum p_{iw}(S_{iw}-U_{iw})+\sum p_{iw}(U_{iw}-G_{iw}).
+$$
+
+The identity also holds in every paired resample, without assuming independent widths. Quantiles of the sums need not add. The first term is the contrast under that particular substitution. The second includes **all** other differences such as supervision, source selection, extraction versus generation and the dependence of the evaluation on copied language. It is not a causal allocation among those factors. A ratio of contrasts can be unstable for a small denominator. Report both differences in score units.
+
+For example, for the medium reference on 96 papers the group weights are $32/96$ and $64/96$. The mean advantage of 15.85 points is compatible with differences of +49.40 in the first group and −0.93 in the second. No one of those numbers alone describes the expected gain in a collection with another reference mix.
+
+## 1059. A limit across every resolution for one frozen reader
+
+[Full derivation and tolerances](GRID-LIMIT-BOUND.md) · [Results](evidence/GRID-LIMIT.md) · [Basis](src/grid_limit.py) · [Rank enclosures](src/grid_limit_question.py)
+
+Let $w$ name the record and how its addresses were written, $v$ the velocity model, $r$ the grid size and $i$ the question. Let $G_i$ be the set of valid passages. Define $H_{iwvr}$ as the indicator of at least one valid passage in the three highest scores. For $r$ from 2 through 256 enumerate the actual implementation. For finer interpolation let $L_{iwvj}$ and $U_{iwvj}$ bound the score of passage $j$ uniformly over all admitted interpolants and numerical errors. Use a common affine transformation with a positive scale for all passages at a given query. Let $t_{iwv}$ be the third largest lower bound. Put
+
+$$
+B_{iwv}=\mathbf1\{\max_{j\in G_i} U_{iwvj}\ge t_{iwv}\}.
+$$
+
+If $B_{iwv}=0$, at least three other passages have scores strictly higher than every valid passage. Thus $H_{iwvr}\le B_{iwv}$ at every admissible fine resolution. This test permits ties and ignores any inconsistency between worst-case perturbations for different passages. Both choices make the bound more permissive.
+
+For one fixed choice of record, velocity and grid the total number correct is bounded above by
+
+$$
+\max_{w,v}\max\left(\max_{2\le r\le256}\sum_i H_{iwvr},\ \sum_i B_{iwv}\right).
+$$
+
+If only the resolution can differ by question, the corresponding upper limit is
+
+$$
+\max_{w,v}\sum_i\max\left(\max_{2\le r\le256}H_{iwvr},B_{iwv}\right).
+$$
+
+Letting every decision change with the question moves the outer maximum inside the sum. The exact direct action can be included as another alternative. A matching observed lower bound makes a limit sharp, despite the relaxation for individual passages. The [fixed-record calculation](results/response_grid_fixed.csv) evaluates the first two bounds. The [fully adaptive calculation](results/response_grid_menu.csv) evaluates the third. All bounds concern choosing **one ranking** per question. A union of successes bounds that choice, without claiming that the rule that attains the union can be learned.
+
+## 1060. Are two reported retrieval scores compatible with choosing a pair?
+
+[External audit](evidence/PAIR-RELEASE.md) · [Integer calculation](src/pair_release.py) · [Comparison](results/pair_release_figures.csv)
+
+Suppose a panel of $N$ questions asks for exactly two distinct items on each question. Every prediction also returns two distinct items. Let $E$ questions have the exact set and $J$ have one correct item. If $T$ is the total number of correct items then $T=2E+J$ and $0\le J\le N-E$. The mean set F1 and exact match are $F=T/(2N)$ and $A=E/N$. Thus
+
+$$
+A\le F\le\frac{1+A}{2}.
+$$
+
+Conversely any integer pair $E,T$ obeying $0\le E\le N$ and $2E\le T\le N+E$ can occur under the two-set scoring convention given enough alternatives. Take $J=T-2E$ one-item matches and give every remaining error zero correct items. This existence statement ignores any additional restrictions on particular questions.
+
+When a percentage is printed as an integer $p$ in hundredths of a percentage point, a count $k$ out of $n$ must satisfy $|20000k-2np|\le n$. This includes both half-way boundaries. Enumerate at denominators $N$ and $2N$, then apply the joint inequality. The comparison is conditional on a common denominator and weighting. Variable output sizes, averages across runs or different evaluation subsets can break the integer test. Set-level F1 in this argument is distinct from answer-string F1.
+
+## 1061. What does the best query-independent mix of early decisions cost?
+
+[Replayed comparisons](evidence/PAIR-FALLBACK.md) · [Thresholds](src/pair_fallback.py) · [Paired envelope](src/pair_fallback_report.py) · [Common fixed-policy witnesses](results/pair_release_swap_limits.csv)
+
+On each question $i$ there are at most four proposed pairs. A direct rule takes the item with maximum $a_{ij}+\lambda b_{ij}$ for one nonnegative global coefficient $\lambda$. Items are in nonincreasing order of $a$. Keep the earlier item on ties. The winning item is constant between pairwise line intersections. At a positive intersection where the winner changes, a line with higher intercept wins on the left. It has the earlier index. Any equal-intercept tie there would require identical slopes. Therefore the exact value at an intersection is already represented by the winner on its left. At zero include the first item plus the right limit. At infinity the largest $b$ with the earliest index is eventually the winner. Sorting the rational intersections computed from stored binary numbers and processing **simultaneous** changes together enumerates every possible vector of decisions. Retain the same events when resampling the questions.
+
+Suppose the full reader is called with probability $p$ independently of the question on nontrivial cases. All policies agree on the forced cases. Write $F_m$ for its mean score on measure $m$ and $C_{jm}$ for the score of cheap rule $j$, including forced cases. A measure may also be the mean within a fixed subset. At most $p$ calls per nontrivial request buys the following upper envelope on each measure when the preliminary stages have zero cost
+
+$$
+B_m(p)=c_m+p(F_m-c_m)_+,\qquad c_m=\max_j C_{jm}.
+$$
+
+Indeed any randomization over the cheap decisions is a convex combination. Spend the whole allowance on the full reader exactly when it improves that measure. This envelope can be more favorable to the control than a single common policy. At a nonzero small-model price $u$, the fixed options have coordinates $(0,L_m)$, $(u,c_m)$ and $(1,F_m)$ where $L_m$ is lexical quality. A linear optimum subject to one mean-cost limit and unit total probability uses at most two points. Take the best single affordable point or the best affordable interpolation between two points. The tests compare the resulting formula to independent linear programs.
+
+To be within $\varepsilon$ of every $F_m$, one common mixture must use at least
+
+$$
+p_0=\max_{m:\ F_m>c_m}\left(1-\frac{\varepsilon}{F_m-c_m}\right)_+
+$$
+
+with the empty maximum taken as zero. For these **observed** panels a direct rule $j$ satisfies $(1-p_0)(F_m-C_{jm})\le\varepsilon$ for every constrained measure. The [witness check](src/pair_fallback_scope.py) uses rational counts and establishes feasibility, hence equality of this lower bound and the minimum. The paired draws use the lower bound without requiring a witness in each draw. Among cases with no correct pair on the shortlist the cheap exact score must be zero, even for an oracle choosing separately per question. If the full reader has exact score $h>0$ there, the extra constraint alone forces $p\ge (1-\varepsilon/h)_+$.
+
+Finally, let $N$ cases require a real decision and let an adaptive policy make $D$ full decisions and $S>0$ small-model purchases. In units of one complete decision, it costs at least $D+uS$ if all additional costs are nonnegative. Against a reference cost of $N$, twofold savings require $u\le (N/2-D)/S$. With equal per-case overhead $v$ on both paths the ceiling decreases by $Nv/(2S)$. If one decides in advance which of several adaptive thresholds to deploy by a random choice independent of the question, expected $D$ cannot be below the smallest $D$ in the menu. None of these statements converts the decisions to measured seconds or to a number of individual passage reads.

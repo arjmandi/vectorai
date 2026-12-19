@@ -15,6 +15,7 @@ TORCH_AT_IMPORT = frozenset(
         "junction_bound",
         "lead",
         "magnolia",
+        "matching",
         "occlusion",
         "occlusion_field",
         "occlusion_limits",

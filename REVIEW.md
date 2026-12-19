@@ -1,11 +1,12 @@
 # Is VectorAI still testing its original idea?
 
-**Decision review · 18 December 2026**  
-[Ten-page decision brief](zoom/output/pdf/Vectorai-Review.pdf) · [What we set out to build](resources/book-field-design.png) · [Decision criteria](zoom/GOALS-UPDATE.md) · [Recomputed comparisons](zoom/evidence/LINEAGE.md) · [Results and limitations](zoom/LATEST.md)
+**Decision review · updated 19 December 2026**
+
+[Illustrated decision brief](zoom/output/pdf/Vectorai-Review.pdf) · [What we set out to build](resources/book-field-design.png) · [Decision criteria](zoom/GOALS-UPDATE.md) · [Recomputed comparisons](zoom/evidence/LINEAGE.md) · [Results and limitations](zoom/LATEST.md)
 
 ## My judgment
 
-**Continue a focused test of the book representation. Pause expansion into new applications. Give the reading system its own goals.** We have enough scientific evidence to justify testing one remaining link. We have much stronger evidence for a useful way to find and present sources. We have no evidence yet of a general advantage from generating a field to solve the equation. **Zero of the three full application tests has passed.**
+**Retire the current book passage score. Give the evidence reader its own goals. Pause expansion into new applications.** The original generator works numerically, but even an ideal policy switching among its tested compact response rankings cannot catch a simple average of contextual features. A narrow question about what the equation should represent still merits testing. The stronger practical result is a way to find and present separated sources. **Zero of the three full application tests has passed.**
 
 The project now answers two different questions.
 
@@ -42,6 +43,27 @@ I [replayed the original two novels](bookfield/ATTRIBUTION-RESULTS.md). Three di
 * **Did training on fields help?** With the solver bypassed, field training initially appeared to recover 3,003 more tokens. In exact arithmetic a ridge matrix must have every eigenvalue at least as large as its positive penalty. All three [single-precision training matrices](bookfield/results/attribution_rayleigh.csv) violated that lower bound. After fitting the same objective in higher precision, field training **lost 128** tokens. A [diagnostic change to the decoder offset](bookfield/results/attribution_precision.csv) reached about 93.3% with all three training signals. Just 22 of 1,063 passages were entirely intact in each case.
 
 Restoring words presents its own cost. The two three-bit contextual records occupy 12.21 MB. Compressed normalized token IDs and boundaries occupy **0.13 MB** with exact recovery. These records support different operations. We have no case for replacing a word archive with the tested field memory.
+
+**One apparent success was built into the test.** In the [role reversal task](bookfield/ATTRIBUTION-ROLES-RESULTS.md), each pair named only two people. A reader given an unordered set of names could answer all 256 questions by returning the person absent from the question. Choosing the supporting sentence was harder. The projected reader chose 195 correctly. Weighting, exact equilibrium and field generation kept all 256 of its choices, including the 61 mistakes. For this two-sentence graph we can prove the equation must preserve the initial order. Explicit sender matching raised the result to 256, and direct sender lookup did the same. A useful test should change the record under the **same question** and require a correct source.
+
+### Did it improve on longer books?
+
+[Transferring the original reader](zoom/evidence/RESPONSE-AUDIT.md) to four longer novels exposed the largest gap. We gave the reader the right book and asked it to find a marked paragraph in the first three. We tested four existing attention records, two ways to write the passage addresses and 23 ways to compute the response. Both runs reproduced all rankings.
+
+| Matched passage test on 406 questions | Correct |
+|---|---:|
+| Best single compact response ranking of 184, four-bit addresses | **7** |
+| Allow perfect selection per question among those 184 with the answer key | **14** |
+| Best response with unrounded passage vectors | **12** |
+| Simple mean of hidden states, same four-bit address precision | **231** |
+| BM25, a lexical control | **285** |
+| Earlier trained reranker with a separate retrieval index | **368** |
+
+The best packed response trailed the simpler packed control by 55.17 percentage points [50.00, 59.61]. Moving from 33 to 65,537 generated nodes changed 51 top-three sets across four writers. It gained **no** additional successes and lost none. At 48, 112 and 224 words the best packed response returned all marked paragraphs for **0, 0 and 1** question versus **23, 48 and 92** with the best archived direct reader at each allowance. Paragraphs can cost different numbers of words. These tests complement each other.
+
+**Could a much larger field rescue it?** [For this reader we can now rule that out](zoom/evidence/GRID-LIMIT.md). With one stored record and the learned field, even choosing the best resolution for each question with the answer key can recover only **12 of 406**. Allowing a different record, address calculation and velocity for each question raises the limit to **16**, against 231 for the simple average. We evaluated every uniform grid from 2 to 256 points. A [bound on interpolation and solver error](zoom/GRID-LIMIT-BOUND.md) covers every finer uniform grid within explicit tolerances. It keeps the coefficients, time steps, stored vectors and passage score fixed. We checked 170 million individual scores against that bound. The best single result used seven points and the known velocity.
+
+This [bound on adaptive selection](zoom/THEORY.md#1056-the-maximum-a-choice-among-saved-readers-can-achieve) is just the union of successes. Even a reader told which ranking would work cannot recover evidence missing from all of them. Combining multiple rankings or changing what they score is a different question. The packed response also needed 1.74 MB of paragraph addresses in addition to the 1.60 MB of fitted coefficients across those four titles. **Stop optimizing this passage score.** The uncompressed operation and the full vector contents need their own checks before blaming compression.
 
 ## Where the original chain held and where it broke
 
@@ -93,15 +115,21 @@ For the actual short views we have made visible progress over our [first attempt
 
 The mean deficit against the 28 nested choices was **−0.35 percentage points [−0.96, −0.17]**. Against one fixed direct method across all widths it was −0.24 [−0.72, +0.04]. A word remaining visible does not certify that the answer preserves its meaning. On [2,057 negation groups](zoom/evidence/PALMETTO.md), one trajectory model got 682, 801 and 806 wholly right versus 709, 823 and 835 for the best direct alternatives. A [three-level summary test](zoom/evidence/LADDER.md) on 1,044 scientific papers gave +0.07 ROUGE-L [−0.04, +0.18] against the matched direct comparison. The first level lost. No study satisfies the full combination of meaning, source identity, protected negation and positive paired gains at every width.
 
+**The seven-point lead over a generative model was real, but it barely depended on solving.** On [the same 96 scientific papers](zoom/evidence/PAPER-TRACE.md), one weighted update retained **7.02 of the 7.08** ROUGE-L points over local Qwen3 4B. Solving contributed +0.06 [−0.26, +0.34]. At 112 words the lead over Qwen was +49.40 points on 32 references that reused at least half their wording from the source and −0.93 on the other 64. On a separate similarity measure the mean difference was only +0.32 [−1.05, +1.63]. Both readers matched 279 of 288 outputs to the right paper. On all 1,044 primary papers the solve changed 437 paths. It helped 215, hurt 209 and tied on the other 13, for −0.02 points [−0.12, +0.09] compared with one update.
+
 The [breakdown of every miss](zoom/results/lineage_missed.csv) changes where to invest. At 224 words, 299 of 502 misses have no literal match in the supplied text, three are infeasible under the cue protection, 101 are outside the offered choices, and **99 were available but skipped**. At 48 words the reader skipped 221 feasible hits. We kept the impossible cases in the denominator. Perfect selection from the present choices still leaves other bottlenecks.
 
 ### 2 · Repeated inference is essentially tied with the cheapest eligible rival
 
-[Three full services](zoom/evidence/QUEUE-LIVE.md) each processed 10,000 fresh questions with setup, retrieval, proposals, reading, checks and formatting charged. The shared queue took **166.98 seconds** combined. Eight reads per request took 769.875 seconds. The cheapest qualifying alternative with a one-point allowance took **166.80 seconds**. The competitive ratio was **0.999×**. The twofold target required 83.40 seconds or less. That rival shares some field-based features, so this measures competition among services without isolating the field.
+[Three full services](zoom/evidence/QUEUE-LIVE.md) each processed 10,000 fresh questions with setup, retrieval, proposals, reading, checks and formatting charged. The shared queue took **166.98 seconds** combined. Eight reads per request took 769.875 seconds. The cheapest qualifying alternative with a one-point allowance took **166.80 seconds**. The competitive ratio was **0.999×**. The twofold target required 83.40 seconds or less. That rival shares some field-based features with the queue.
+
+**How much faster than a direct service?** An [earlier two-wave reader](zoom/evidence/SERVICE-TRACE.md) used a conventional locator and a direct ranking to decide what to read. It qualified at the one-point allowance in all three collections. It took **264.91 seconds**, so the queue was **1.586×** faster, losing 0.337 F1 points [−0.562, −0.106] and gaining 0.593 source points [+0.333, +0.860] against it. At unchanged quality and delivery rates, [spreading the setup across any number of fresh blocks](zoom/THEORY.md#1057-when-can-paying-for-the-same-index-only-once-change-the-decision) cannot lift the pooled ratio above **1.685×**. The price per delivered answer has to fall.
 
 * Under **strict parity**, the queue lost 0.573 F1 points against eight reads and gained 0.270 source points. It failed even though only eight reads qualified among the recorded controls.
 * With **one point allowed**, it qualified. The ratios by collection were 0.995×, 1.016× and 0.982×. Reselecting the cheapest qualifying rival in 10,000 paired article resamples gave **zero** pooled draws meeting both quality limits and twofold speed at the recorded prices. These draws vary the quality sample and hold clocks fixed.
 * The queue spent 75.97 seconds outside the full reader. Keeping that cost fixed leaves 7.43 seconds for 91.01 seconds of reading. That would require roughly **12.25×** faster reading even before considering new overhead. [The later 1.67× result](zoom/evidence/HEMLOCK.md) began with two supplied candidate passages and falls outside this service test.
+
+One later [24-book capture](zoom/evidence/HEATHER-TRAIN.md) makes the cost issue tangible. It spent 7,993 seconds preparing source passages and 108 seconds calculating the path between two measured attention distributions. Holding every other stage fixed, removing all 108 seconds would improve throughput by only 1.011×. These were training measurements under shared load, separate from the 10,000-request service.
 
 [Rebuilt price comparisons](zoom/results/lineage_service.csv) · [Necessary cost reductions](zoom/evidence/RUE.md)
 
@@ -113,7 +141,7 @@ The [clock](zoom/results/lineage_adaptive_time.csv) matters. The adaptive reader
 
 ## How far have we drifted?
 
-**The turning point was when we could remove the second model and keep the headline improvement.** The date of the [move to application tests](https://github.com/arjmandi/vectorai/commit/c996747) marks a useful change in focus. Work after that point contains both kinds of result.
+**The split is already visible in the [first application release](https://github.com/arjmandi/vectorai/commit/c996747).** I [traced all 25 releases before this review](zoom/evidence/HISTORY-TRACE.md). The application code reused the books, encoder and fitted attention records. I found no explicit call to the original generator or copy of its weights. That check can miss indirect dependencies, so I also followed ten headline results through their actual code. The key distinction is whether changing only the way we solve the equation changes the result.
 
 | Work to keep | What caused the gain | What it can support |
 |---|---|---|
@@ -124,26 +152,58 @@ The [clock](zoom/results/lineage_adaptive_time.csv) matters. The adaptive reader
 | [Large field solvers](zoom/evidence/STRIDE.md) and [adaptive grid](zoom/evidence/HOLLY-BOOKS.md) | The numerical study traversed 68.7 billion sites and queried a much larger implicit domain. On actual books, two-word cells certified 1,765 of 1,800 placements before extra lookups, but took 8.55 s versus 0.61 s directly. | **Numerical work.** Count existing observations, time construction, and distinguish a generated test signal from book meaning. |
 | [Linked evidence](zoom/evidence/SCROLL.md), [quotation boundaries](zoom/evidence/PUNCT.md) and [adaptive verification](zoom/evidence/SERVICE.md) | Disjoint windows, compact offsets and well-placed additional calls. The quotation index fell from 583 to 271 MB with the original words still available. | **Separate reading system.** Keep its practical value even if the original hypothesis fails. |
 
-The most promising scientific result is conditional. In a [new reweighting](zoom/evidence/LINEAGE.md), the selected derivative writer's advantage disappears if **16.68%** [15.94, 17.49] of the probes have double magnitude. This exact tie for the recorded workloads follows by mixing squared errors before taking their root. It does not estimate how often real questions are strong. Keeping the same training directions on both sides still favors derivatives at both strengths. Direct training with more directions is a tougher competitor. None of these changes improved title identification.
+### What survived the strongest check on the scientific idea?
+
+Consider **one identical storage budget**, 399,360 bytes per book for a single attention operation. A [new comparison of 72 records](zoom/evidence/MATCHING.md) puts the original scientific result in perspective. A derivative can teach the writer what changes when attention becomes more concentrated. A direct writer can spend the same teacher-value budget observing more answers at the strength it expects to see.
+
+| Relative attention error, smaller is better | Ordinary queries | Doubled queries |
+|---|---:|---:|
+| Best derivative fit at each endpoint | 4.55% | 14.45% |
+| Best new adaptation of two published selectors | 5.78% | 16.00% |
+| Best local direct fit at each endpoint | **3.08%** | **13.37%** |
+
+These are retrospective choices. If we must keep **one fixed record** and mix those two query distributions, the derivative fit wins from 0.81% to 18.10% doubled queries. At a 5% share it cuts response error from 8.15% to 7.11%, +1.04 points [1.03, 1.05]. The earlier [16.68% crossover](zoom/evidence/LINEAGE.md) compared just two selected readers. The new comparison takes the best of every eligible method at each mixture. This is a result about training a compact attention approximation. We have no measured reason to expect the winning artificial mixture in a reading service.
+
+**What did we get back about the books?** The full attention-mass score and all three winning compact records always picked *This Side of Paradise*, giving **77 of 406** correct titles at each strength. A simple mean of contextual vectors found **360** and a nearest-paragraph score found **390**. The first score throws away most coordinates.
+
+**Could a fixed bonus for each book repair it?** [An exact search](zoom/evidence/TITLE-PAIR.md) gave the reader all 406 correct labels and let it choose those bonuses. That raises 77 to at most **182** at ordinary strength and **193** at doubled strength. Across all 72 same-size records, even the most favorable result was 200. A less demanding test revealed some information. Give the reader two questions and tell it their two titles, one each. It assigned them correctly 67.27% of the time [62.72, 71.66], against 99.35% for the simple centroid. This is a limit on reading that particular scalar. It tells us to test the output we want before investing further in how accurately we solve for it.
 
 ## How we stand against published systems
 
-**There is one particularly informative run of a released competitor, several adaptations and several comparisons that remain unmade.** A thorough local sweep can expose a false win. It cannot certify a world ranking.
+**We have made direct comparisons on individual operations, adaptations of published methods, and paper-only comparisons.** That is enough to challenge several of our claims. The full application benchmarks remain open.
 
 | Area | Measured here | Published reference and remaining gap |
 |---|---|---|
-| Book attention compression | At 128 entries per head the [local comparison](zoom/evidence/TANGENTS.md) reached 6.64% ordinary error against 15.87% and 13.44% for two adapted recipes. | [Attention Matching](https://arxiv.org/abs/2602.16284) and [KV-Surgeon](https://arxiv.org/abs/2610.25933) address reducing caches. These are local adaptations to unmasked MiniLM projections, without the authors' full answer tasks. |
+| Book attention compression | The [four-book comparison](zoom/evidence/MATCHING.md) tested the released highest-attention selector on 24 reference cases and compared whole-book adaptations. Both the simpler local writer and a derivative fit beat the new controls at ordinary strength. | [Attention Matching](https://proceedings.mlr.press/v306/zweiger26a.html) and [KV-Surgeon](https://arxiv.org/abs/2610.25933) address reducing caches. These are local adaptations to unmasked MiniLM projections at severe compression ratios. The paper tasks, head budgets and downstream models differ. |
 | Semantic zoom | The [GutenQA](zoom/evidence/GUTEN-RETRIEVAL.md) reader got 66.70% first-passage recall with 363 words on average. [Scientific summaries](zoom/evidence/LADDER.md) and [negation](zoom/evidence/PALMETTO.md) expose weaknesses. | [LumberChunker, Table 1](https://aclanthology.org/2024.findings-emnlp.377.pdf#page=4) reports 48.28% recall at one using a different retrieval pipeline. [SciZoom](https://arxiv.org/pdf/2603.16131#page=5) scores distinct summary targets. [ZoomRAG](https://aclanthology.org/2026.findings-acl.1643/) retrieves across scales. None of those paper scores establishes a matched win at 48, 112 and 224 words. |
 | Repeated inference | We ran complete local services and isolated reader comparisons. The competitive total was a tie. | [Cartridges at Scale](https://arxiv.org/abs/2606.04557) reuses trained document caches. [WARP](https://arxiv.org/abs/2501.17788) optimizes multivector retrieval. Neither has been timed here as part of the same complete, quality-matched service. |
 | Adaptive computation | [Adaptive-k style](zoom/BEACON.md) alternatives, mixtures and stopping policies were tested. A published beam reader ran on the same pair selection task. | [Adaptive-k](https://aclanthology.org/2025.emnlp-main.1017/) and [Adaptive Re-Ranking](https://arxiv.org/abs/2606.25249) change reading or reranking work. They must be priced together with the downstream answerer. [Beam Retrieval](https://aclanthology.org/2024.naacl-long.96.pdf#page=7) provides a strong external check on **one stage**. |
 
 A [fresh audit of the published GutenQA data and scoring code](zoom/evidence/GUTEN-AUDIT.md) reproduced all our 10,000 book-level rows. The reported paper and notebook means cannot be obtained by counting hits on this exact release with 30 questions per book. Without the original rankings and denominator, the difference remains unexplained. Of 2,001 correct first passages here, only **14** fit whole at 48 words. [Recomputing with distances alone](zoom/evidence/GUTEN-CONTROLS-INPUTS.md) reproduced every analytic peak and location across 4,323,000 regions. That identity leaves room for a useful location signal, but gives no reason to credit AI generation with producing it.
 
-### The most defensible external success
+The [HiChunk comparison](zoom/evidence/WISTERIA.md) shows why the evaluator matters. At 4,096 **tokens**, our reader reached **55.70%** under the comparison procedure, below the [paper's 65.53%](https://aclanthology.org/2026.acl-long.1372.pdf#page=7). On exactly the same 3,000 returned contexts we found 79.37% complete literal quotes or 86.63% matches with symmetric normalization. The evaluator's one-sided edit and a discrepancy in average book lengths prevent a clean matched claim. We retain 55.70% for the planned comparison.
 
-The [released Beam Retrieval comparison](zoom/BEAM.md) is much closer to a fair contest than paper-to-paper arithmetic. Local width-two Beam reached **97.50%** versus the paper's **97.52%** on 7,405 HotpotQA cases. Our calibrated policy located 7,231 pairs versus 7,220, a difference of +0.15 points [−0.07, +0.36]. On 1,252 two-hop MuSiQue cases, it found 752 versus 643, +8.71 [6.63, 10.78]. A simple gap policy also found 752.
+### The external comparison that changed my judgment
 
-On the [768 timed cases](zoom/results/lineage_external.csv) the calibrated reader took **62.78 seconds** versus 817.31 for Beam and 67.51 for the same-allowance gap rule. That is **13.02×** against the released reader and **1.08×** against the nearby control. Another risk setting reached the same 752 correct in 54.57 seconds. These results justify benchmarking verification further. They concern two supporting passages supplied among candidates. They do not prove answer generation, whole-book compression, or the 10,000-question claim.
+We [rescored the authors' actual passage selections](zoom/evidence/PAIR-RELEASE.md) alongside the locally run model. This changed the conclusion on MuSiQue. The task was to find the support set in a supplied pool. On 2Wiki our reader predicted the hop count while the public procedure used the question type.
+
+| Questions | Our system | Authors' answers | Our difference [95%], points |
+|---|---:|---:|---:|
+| [HotpotQA](https://github.com/canghongjian/beam_retriever/blob/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval/hotpot_pred_best_retr.json), 7,405 | 7,231 | 7,204 | +0.36 [+0.08, +0.65] |
+| [Two-hop MuSiQue](https://github.com/canghongjian/beam_retriever/blob/902980bfb5bd47a963569ab9c3621fd5ae81204a/results/retrieval/musique_pred_best.json), 1,252 | 752 | 1,051 | **−23.88 [−26.68, −21.09]** |
+| [2Wiki](zoom/evidence/TWOWIKI.md), 12,576 | 12,496 | 12,569 | −0.58 [−0.72, −0.45] |
+
+The earlier MuSiQue gain of **+8.71** was over a HotpotQA checkpoint transferred to another dataset, which got 643 correct. The authors' MuSiQue file reproduces both reported scores over all 2,417 questions. On the two-hop subset our 250 early exits got **249 versus 247** correct. The other 1,002 cases got **503 versus 804**. Even an expert with the answer key could select at most 1,025 correct sets among 81 local policy outputs and the four preliminary pairs. The most pressing weakness here is the final reader and what it can retrieve.
+
+On HotpotQA the released scores coincide with [Beam's width-one row](https://aclanthology.org/2024.naacl-long.96.pdf#page=7). Local **width two** reached 97.50% against the paper's 97.52%. Our lead over the port was +0.15 points [−0.07, +0.36]. A simple gap policy got one fewer pair than we did. [GenDec](https://arxiv.org/pdf/2402.11166#page=7) reports 98.02% exact but its reported pair of metrics does not fit [our fixed two-item scoring convention](zoom/evidence/PAIR-RELEASE.md). We cannot claim leadership.
+
+On the [768 timed cases](zoom/results/pair_release_clocks.csv) our primary rule took **62.78 seconds** versus 817.31 for the locally running Beam and 67.51 for a same-allowance gap rule. That is **13.02×** and **1.075×** respectively. With a larger risk allowance, a gap rule took 44.62 seconds and lost one pair relative to us, still beating the local port. Charging for loads and jointly resampling quality and time gave **zero of 10,000** draws meeting both quality limits and twofold speed over the cheapest eligible rival, under either tolerance. There are no timings for the authors' saved outputs.
+
+### Does the stopping rule survive a better final reader?
+
+[Keep each decision to stop and swap only the deferred results](zoom/evidence/PAIR-FALLBACK.md). On MuSiQue this raises our 752 to 1,053, two ahead of just using the released predictions. Yet the primary rule needs 1,002 full decisions. The **least** any of our 50 existing rules needs is **678**. Halving the cost in full decisions allows at most **626**, even before we pay for deciding when to stop.
+
+HotpotQA is more encouraging. An existing conservative rule, examined after seeing the results, preserved every one of the released reader's 7,204 correct pairs and gained seven more. It needed **2,820 of 7,384** full decisions and scored +0.95 points [0.54, 1.37] over the best fixed mixture at that many calls. But it used **7,261** small-model checks. A simple gap rule got the same total correct with 3,075 full decisions and just 3,982 small checks. If a small pass costs more than **7.78%** of a full decision, the simpler rule is cheaper at constant prices. We have useful evidence for selective work here. These are replayed choices without a new service time.
 
 ## What I would fund next
 

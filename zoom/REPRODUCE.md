@@ -11712,6 +11712,223 @@ refresh_vectorai_receipt NOVEL-CONTROLS-CHECKS
 python -m experiments.novel_control_extended verify
 ```
 
+## RB. Do the compact book equations survive the new comparisons?
+
+Use [MATCHING](evidence/MATCHING.md) to interpret the experiments. The paired intervals, rank summary and exact intersections can be regenerated from the published numerical panels. No source matrix, private model or third-party compaction code is required for this replay.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m experiments.matching_grade replay
+```
+
+For the optional full calculation, use a scratch copy, the sources and calibration from §DD and the same CPU backend. Preserve the published clocks. Remove only the new MATCHING result copies in the scratch output directory before a new export. The source command retrieves the three pinned MIT modules and their license in the ignored `tmp/matching/original/` folder and checks the content hashes before use. The full fits use one numerical thread throughout. Renew the indicated checksums from your own run in the scratch copy.
+
+```sh
+python -m experiments.matching_source
+python -m pytest -q tests/test_matching.py tests/test_matching_score.py tests/test_rays.py
+for stage in parity fit storage
+do
+    python -m "experiments.matching_$stage" export
+    python -m "experiments.matching_$stage" verify
+done
+refresh_vectorai_receipt MATCHING-READY
+python -m experiments.matching_rank export
+python -m experiments.matching_rank verify
+refresh_vectorai_receipt MATCHING-ANALYSIS
+python -m experiments.matching_read export
+refresh_vectorai_receipt MATCHING-READ
+python -m experiments.matching_read verify
+python -m experiments.matching_grade export
+refresh_vectorai_receipt MATCHING-RESULTS
+python -m experiments.matching_grade verify
+```
+
+The original role-swap check uses the separate [bookfield](../bookfield/ATTRIBUTION-ROLES-RESULTS.md) environment. From `bookfield/` run `python -S -m experiments.attribution_roles` for the published choices. Add the original weights and use `python -m experiments.attribution_roles --encode` for the candidate-order intervention.
+
+## RC. Does rounding change the choice of evidence?
+
+[HEATHER training measurements](evidence/HEATHER-TRAIN.md) use the fitting inputs of §QO. Public receipts are sufficient for the recount. Full measurement needs the matching source records, model, MLX version and a clean copy of the scratch directory. The repeat reads every record and recomputes one pair per book. Retain the elapsed times separately when comparing machines.
+
+```sh
+shasum -c HEATHER-*.sha256
+python -S -m experiments.heather_round
+```
+
+In a fresh local reproduction after §QO run these commands to regenerate the underlying records.
+
+```sh
+/opt/homebrew/bin/python3.11 -um experiments.heather_read train capture
+refresh_vectorai_receipt HEATHER-TRAIN-READ
+/opt/homebrew/bin/python3.11 -um experiments.heather_read train repeat
+refresh_vectorai_receipt HEATHER-TRAIN-REPEAT
+python -S -m experiments.heather_round
+```
+
+## RD. Can a fixed title preference explain the attention failure?
+
+[Paired book assignments and exact correction limits](evidence/TITLE-PAIR.md) use the saved §RB and RAYS panels and no model weights. The first command checks the exact-rank and integer optimization tests. The replay verifies all score and interval tables, exact maxima, rational offsets and numerical cutoffs. Use `verify` in place of `replay` for byte comparisons in the original environment.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_title_pair.py tests/test_title_offset.py
+shasum -c TITLE-PAIR-*.sha256 TITLE-OFFSET-*.sha256
+python -um experiments.title_pair replay
+python -um experiments.title_offset replay
+```
+
+## RE. Can the original generated solver find passages in four longer books?
+
+[Four-book results](evidence/RESPONSE-AUDIT.md) use the earlier study's frozen generator, §DD and BEARINGS inputs, and the same archived comparisons as §RA. A public CPU replay reads the population costs, word schedules and anonymous outcomes. It requires the public manifests and numerical packages. No encoder or book downloads.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m pytest -q tests/test_response_{audit,display,score,oracle}.py
+shasum -c RESPONSE-{AUDIT,WRITE,READ,GRADE,ORACLE}*.sha256 RESPONSE-{WRITTEN,REWRITE,REPLAY,GRADED,REPORT,RESULTS,FULL-PLAN}.sha256
+python -um experiments.response_report replay
+python -um experiments.response_oracle replay
+```
+
+For the optional refresh, use a fresh scratch copy with §RA, the original private RAYS fitted arrays, BEARINGS projections, the exact gate weights and the source packages in the adjacent `bookfield/` directory. Keep timing artifacts separate. Recompute the receipts from your run inside the scratch copy. Verification of the gate and all projections requires the original Torch backend. The two query passes require only prepared question inputs and paragraph records, with the C++ word placement and shared solver tables.
+
+```sh
+python -um experiments.response_tables export
+python -um experiments.response_tables verify
+refresh_vectorai_receipt RESPONSE-AUDIT-TABLES
+python -um experiments.response_write export
+refresh_vectorai_receipt RESPONSE-WRITTEN
+python -um experiments.response_write verify
+refresh_vectorai_receipt RESPONSE-REWRITE
+python -um experiments.response_read export
+refresh_vectorai_receipt RESPONSE-READ
+python -um experiments.response_read verify
+refresh_vectorai_receipt RESPONSE-REPLAY
+python -um experiments.response_grade export
+refresh_vectorai_receipt RESPONSE-GRADED
+python -um experiments.response_grade verify
+python -um experiments.response_report export
+refresh_vectorai_receipt RESPONSE-RESULTS
+python -um experiments.response_report verify
+python -um experiments.response_oracle export
+refresh_vectorai_receipt RESPONSE-ORACLE
+python -um experiments.response_oracle verify
+```
+
+## RF. How did the application experiments diverge from the original mechanism?
+
+Read [the historical scope](HISTORY-TRACE.md) and [the paths checked by hand](evidence/HISTORY-TRACE.md). Use a repository containing the original Git commits, including the first 26 application releases. A shallow checkout or source-only snapshot can read the tables but cannot verify that history. The scanner reads immutable Git blobs. It neither checks out old versions nor changes the worktree.
+
+```sh
+shasum -c HISTORY-TRACE-PLAN.sha256
+shasum -c HISTORY-TRACE-CODE.sha256
+shasum -c HISTORY-TRACE-RESULTS.sha256
+python -m pytest -q tests/test_history_trace.py
+python -m experiments.history_trace verify
+```
+
+## RG. How much does the direct comparison change the speed ratio?
+
+Read [the direct service definition](SERVICE-TRACE.md) and [the results](evidence/SERVICE-TRACE.md). Replay all 10,000 paired article draws from the recorded service tables. The calculation reads no private input, does no model inference and holds the measured clocks fixed.
+
+```sh
+shasum -c SERVICE-TRACE-PLAN.sha256
+shasum -c SERVICE-TRACE-CODE.sha256
+shasum -c SERVICE-TRACE-SOURCES.sha256
+shasum -c SERVICE-TRACE-RESULTS.sha256
+python -m pytest -q tests/test_lineage.py tests/test_service_trace.py
+python -m experiments.service_trace replay
+```
+
+## RH. Which part of the scientific summary comparison requires the solver?
+
+Read [the placement plan](PAPER-TRACE.md), the [follow-up similarity test](PAPER-MEANING.md) and [the results](evidence/PAPER-TRACE.md). The numeric replay below requires no papers, text generations, model files or acceleration. Python and NumPy run the two reports. The tests also need pytest.
+
+```sh
+python -m pytest -q tests/test_paper_trace.py tests/test_paper_trace_report.py tests/test_paper_meaning.py
+python -m experiments.paper_trace_report replay
+python -m experiments.paper_meaning_report replay
+```
+
+For the more demanding reconstruction use the original LADDER and TRIANGLE inputs, the same word and graph placements, all original predictions, the 24 affected generations and the encoder at the revision in [the source record](experiments/fetch.py). The archived inputs and model files remain private. Commands assume the matching numerical environment, including CPU libraries. Verify the receipts and model separately.
+
+```sh
+shasum -c PAPER-MEANING-MODEL.sha256
+python -m experiments.paper_trace_read verify
+python -m experiments.paper_trace_grade verify
+python -m experiments.paper_meaning_read export
+python -m experiments.paper_meaning_read verify
+python -m experiments.paper_trace_report verify
+python -m experiments.paper_meaning_report verify
+```
+
+The two meaning passes correspond to the original and changed batch orders. Neither command replaces existing outputs. A different processor can change very small floating-point values. The saved-panel replay tolerates roundoff, while local reconstruction tests equality to the signed numerical files.
+
+## RI. Can a larger grid change the conclusion on four novels?
+
+Read [the plan](GRID-LIMIT.md), [the mathematical contract](GRID-LIMIT-BOUND.md) and [the resolution limits](evidence/GRID-LIMIT.md). Recompute the mass envelopes and results from the public numerical panel. The §RE results are required.
+
+```sh
+python -m pytest -q tests/test_grid_limit*.py
+python -m experiments.grid_limit_tables replay
+python -m experiments.grid_limit_report replay
+python -m experiments.grid_limit_fixed replay
+```
+
+Complete reconstruction requires the original training and formula assets in the book study, the linked four-book response data of §RE and the same numerical environment. Compare the stored predictions against the original overlap and the fine-grid enclosures before opening answers.
+
+```sh
+python -m experiments.grid_limit_tables verify
+python -m experiments.grid_limit_read verify
+python -m experiments.grid_limit_grade verify
+python -m experiments.grid_limit_report verify
+python -m experiments.grid_limit_fixed verify
+```
+
+The public table replay rebuilds the envelope calculations from the frozen coefficients. Rebuilding the full private grid sweep is separate. A report-only replay checks counts, uncertainty calculations and overlap and does not repeat the field generator.
+
+## RJ. What did the released passage decisions actually get right?
+
+Read [the paired comparison plan](PAIR-RELEASE.md) and [the reversal on MuSiQue](evidence/PAIR-RELEASE.md). The public NPZ contains small integer score and agreement arrays only. Replay all 10,000 paired uncertainty draws without downloading either dataset.
+
+```sh
+python -m pytest -q tests/test_pair_release.py tests/test_pair_release_report.py
+python -m experiments.pair_release_report replay
+```
+
+To reconstruct the joins, use the SHA-256 verified public inputs listed [here](results/pair_release_sources.csv), plus the [original local predictions](results/pair_release_local_inputs.csv) from the earlier HotpotQA, MuSiQue and TICKET runs. The source command fetches only missing data files, approximately 160 MB in total. The grade command reads prior model outputs and independently recomputes labels from source records. It never uses the label to choose a candidate permutation. It also checks the paid calls and the live sample against the offline table.
+
+```sh
+python -m experiments.pair_release_source fetch
+python -m experiments.pair_release_source verify
+python -m experiments.pair_release_grade verify
+python -m experiments.pair_release_report verify
+```
+
+For the December 2Wiki alignment follow the [earlier study](evidence/TWOWIKI.md). Its paired decision table is an input to this replay. Timings refer to the original local port and its competitors, never to the authors' saved predictions.
+
+## RK. Does the early decision help a strong final reader?
+
+[Historical rules](TICKET.md) · [Replacement study](PAIR-FALLBACK.md) · [Post hoc comparison of all 50 choices](PAIR-FALLBACK-SCOPE.md) · [Results and break-even point](evidence/PAIR-FALLBACK.md)
+
+From the committed integer outcomes, proposed ranks, routes and exact change points, recompute the direct continuum, both sets of 10,000 paired draws and all fixed-mixture witnesses. This requires NumPy. The tests additionally use SciPy to verify the cost envelope independently.
+
+```sh
+python -m pytest -q tests/test_pair_fallback*.py
+python -m experiments.pair_fallback_report replay
+python -m experiments.pair_fallback_scope replay
+```
+
+To verify the earlier parts, retain the original [TICKET](TICKET.md) model, the four [proposal score files](results/pair_release_proposals.csv) and the evidence inputs from RJ. The first step permits only the four proposal files under the temporary and results roots before sealing decisions. The second verifies [all original routes](results/pair_release_routes.csv) and attaches reference scores. Neither step runs the published final model.
+
+```sh
+python -m experiments.pair_fallback_read verify
+python -m experiments.pair_fallback_grade verify
+python -m experiments.pair_fallback_report verify
+python -m experiments.pair_fallback_scope verify
+shasum -c PAIR-FALLBACK*.sha256
+```
+
+The replay counts a delegated question once. Replicating timings is a different experiment and requires complete live systems.
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

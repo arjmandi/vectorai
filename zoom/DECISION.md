@@ -539,6 +539,46 @@ The [score](evidence/GUTEN-AUDIT.md) describes finding a passage, averaging 363 
 
 [Matched displays](evidence/NOVEL-CONTROLS.md) give the 54.27% result a narrower interpretation. Directly ranking the same 512 proposals also passed the 33.25% single-window ceiling and reached 54.51%. Preserve the linked display and benchmark the reader independently. No generated book equation was required in either case.
 
+## Does a more accurate attention memory imply better reading?
+
+On [four complete titles](evidence/MATCHING.md), the strongest tested adaptations of two published selectors lost to the derivative writer. A direct writer at the same storage beat the derivative fit on ordinary questions. The mixed-regime gain supports a conditional training result. It cannot establish an advantage for generation or understanding.
+
+## What did a high-resolution attention path cost?
+
+[The existing capture](evidence/HEATHER-TRAIN.md) observed real questions and a neutral instruction. Its interior followed by analytic interpolation. It is worth distinguishing the stability of 5,759 out of 5,760 winners under rounding from whether any of them are semantically correct. Any large speed improvement here would have to address the source reads.
+
+## Would more accurate title calibration resolve the failure?
+
+[Even perfect additive calibration](evidence/TITLE-PAIR.md) falls short on the ordinary attention score, with 182 correct of 406 against 360 uncorrected for a hidden-state centroid. The proof applies to fixed per-title bonuses. Do not equate preservation of a response with preservation of the answers a reader needs.
+
+## Should we develop a better router for the original passage reader?
+
+[No choice among 184 rankings](evidence/RESPONSE-AUDIT.md) can rescue more than 14 of 406 requests at three. A simpler four-bit mean finds 231. Retire this scoring rule as the basis for semantic zoom. Retain the scientific question of whether an alternative operation can preserve the required distinctions.
+
+## Should the reading application have its own goals?
+
+[The original generator](evidence/HISTORY-TRACE.md) was absent from the ten highlighted application comparisons. Keep those results available as evidence about reading. Require a separate comparison that holds the record fixed and changes only the solver for any scientific claim about generation.
+
+## Is the writing cost the whole problem?
+
+[The earlier direct service](evidence/SERVICE-TRACE.md) took 264.91 s compared with 166.98 s for the queue. At unchanged throughput and quality, no number of fresh blocks after one write reaches 2×. The limiting ratio is 1.685×. Any new approach must reduce the price of delivery as well as setup.
+
+## Should we count the lead over Qwen as a win for solving?
+
+No. In a [fixed-reader substitution](evidence/PAPER-TRACE.md) a single update retained 7.02 of the 7.08 points. Keep the ability to quote exact text. Require a separate comparison of factual accuracy before claiming an advantage in meaning.
+
+## Should we put more compute into larger grids?
+
+No for this book score. [Exhausting the small grids and bounding all finer interpolants](evidence/GRID-LIMIT.md) gives at most 16 of 406 hits even with ideal choice of record and grid per question. That leaves representation and readout as the remaining scientific questions.
+
+## Does the lead over the transferred model justify expanding?
+
+No. The [published MuSiQue predictions](evidence/PAIR-RELEASE.md) reverse +8.71 points to −23.88. The 250 early decisions scored 249 versus 247, but the other 1,002 scored 503 versus 804. Benchmark the final reader separately. The local 13.02× speed ratio is a timing comparison against one running port.
+
+## Should we rely on the current screen in other collections?
+
+The [stronger final reader test](evidence/PAIR-FALLBACK.md) isolates real value in the stopping decisions. With the conservative rule, matching the published reader on average and on difficult HotpotQA cases costs 2.62 times fewer full decisions. A small-model pass above 12.01% of a full decision would erase the twofold case even before overhead. The same choice saves a factor of 1.16 on MuSiQue. Require a live cost comparison and transfer before using it as a general result.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

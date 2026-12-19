@@ -627,6 +627,46 @@ The [independent grader](evidence/GUTEN-AUDIT.md) reproduced every saved retriev
 
 [Opening separate passages](evidence/NOVEL-CONTROLS.md) still overcomes the geometric limit of one window. The original 54.27% at 4,096 words compares with 54.51% on identical proposals and 55.25% using more checks. Both differences include zero. On the 48, 112 and 224 schedule one competing rule averaged 11.61% complete source sets against 9.95% for the original. Complete paragraphs often cannot fit. This metric cannot certify an answer or its negation.
 
+## How much of the attention gain belongs to derivatives?
+
+The [new comparison](evidence/MATCHING.md) holds 399,360 bytes per book constant. A derivative fit led from 0.81% to 18.10% doubled questions in a two-distribution mixture. The best value-only writer led at both endpoints. All three winning records and the full log-mass rule still identified only 77 of 406 titles. A [role reversal check](../bookfield/ATTRIBUTION-ROLES-RESULTS.md) proves why a perfect equilibrium cannot correct the projected order of the two source sentences.
+
+## Would a faster field make the full reader cheap?
+
+[On 24 fitting books](evidence/HEATHER-TRAIN.md), the field used 107.72 of 10,028.52 measured seconds. Holding the other costs fixed, removing that stage entirely would give at most 1.011×. Of 5,760 top words only one changed with rounding. These numbers account for the capture phase under concurrent load. No evidence labels were used.
+
+## Would one fixed correction per book suffice?
+
+[All 154 score tables](evidence/TITLE-PAIR.md) support exact optimization of four biases on the evaluation labels. Even with this advantage the full operation only reaches 182/406 correct titles at ordinary strength and 193/406 at doubled strength. The best of the 72 same-size records gets at most 200 at either strength. Pairing two questions with their two true titles reveals some useful signal. This is a property of the saved scalar, leaving the full vector untested by this particular diagnostic.
+
+## What can the second model recover on longer books?
+
+[The four-novel transfer](evidence/RESPONSE-AUDIT.md) used the original generated velocity solver at eleven grid sizes. Replacing the 33-node query read with 65,537 nodes changed 51 top-three sets across four writers with no change in success. The best packed reader got 7 of 406 hits. The three short displays recovered at most 0, 0 and 1 complete evidence sets against 23, 48 and 92 for archived direct policies.
+
+## Did the later applications still run the original solver?
+
+[The history trace](evidence/HISTORY-TRACE.md) found no explicit call or copy of the original solver in the 25 pre-review application releases. It distinguishes the original coefficients retained as a control from the model that generated the lookup table. Other trained equations remained in use. Ten headline comparisons have been traced from the fitting or service code.
+
+## Which alternative sets the limit on repeated inference?
+
+[An earlier direct policy](evidence/SERVICE-TRACE.md) qualified in all three 10,000-request collections at a one-point allowance. Against it the queue reached 1.586× at a cost of 0.337 F1 points and a gain of 0.593 source points. Against the cheapest service sharing some learned features the ratio remained 0.999×. Strict parity failed. The primary combination of speed and quality failed in every pooled draw under either menu.
+
+## Which operation mattered in scientific summary selection?
+
+On [96 reassessed papers](evidence/PAPER-TRACE.md), the 7.08-point lead over Qwen became 7.02 with one weighted update. The mean advantage in independent reference similarity was +0.32 cosine points [−1.05, +1.63]. Across all 1,044 main papers solving instead of taking one update changed 437 paths but moved mean ROUGE-L by −0.02 [−0.12, +0.09].
+
+## Could the previous experiment have missed the useful resolution?
+
+[No larger spatial grid](evidence/GRID-LIMIT.md) can close the gap for this reader under the [numerical assumptions](GRID-LIMIT-BOUND.md). The best single generated resolution recovers any relevant passage in the first three for seven of 406 questions. Perfect per-question choice reaches 12 for a fixed memory, or 16 when free also to change writers, address construction and velocity model. The same address format with a simple mean gets 231.
+
+## Are the external two-hop results still positive?
+
+[HotpotQA is positive against one released file](evidence/PAIR-RELEASE.md) by +0.36 points [0.08, 0.65]. The local width-two comparison was +0.15 [−0.07, +0.36]. On the same MuSiQue questions, scoring against the authors' choices instead of our transfer changes +8.71 to −23.88 [−26.68, −21.09]. On 2Wiki the published output leads by 0.58. These are quality comparisons with published indices.
+
+## Would a better final reader preserve the adaptive savings?
+
+[The conservative early screen](evidence/PAIR-FALLBACK.md) preserved every correct released pair on HotpotQA. It needed 2,820 of 7,384 final decisions and 7,261 small-model calls. A simple gap policy got the same score with 3,075 final decisions and 3,982 small calls. On MuSiQue no mixture of the 50 choices could halve full decisions. These are replayed assignments.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

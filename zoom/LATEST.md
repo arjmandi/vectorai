@@ -1,16 +1,28 @@
 # Vectorai results since the first timed book experiments
 
-**18 December 2026** · [Decision review](../REVIEW.md) · [Illustrated review](output/pdf/Vectorai-Review.pdf) · [Acceptance tests](GOALS-UPDATE.md) · [Research gaps](GAPS.md) · [Detailed record](STATUS.md) · [Short report](output/pdf/Vectorai-Checkpoint.pdf)
+**19 December 2026 · Berlin** · [Decision review](../REVIEW.md) · [Illustrated review](output/pdf/Vectorai-Review.pdf) · [How the work diverged](evidence/HISTORY-TRACE.md) · [Acceptance tests](GOALS-UPDATE.md) · [Research gaps](GAPS.md) · [Detailed record](STATUS.md) · [Short report](output/pdf/Vectorai-Checkpoint.pdf)
 
 **The earlier recap stopped before the shortened reader, its actual timing and the new book tests.** [The last of the 17 linked results](evidence/HEMLOCK.md) timed a reader at 4.16 seconds for 1,024 questions, versus 6.95 for full reading. Each question came with the marked passage and a rival. Since then we have tested where evidence appears as a book comes into view, whether an answer survives a change of meaning, and what the measurement grid itself can hide.
+
+**The main scientific decision has changed.** In [the four-book transfer](evidence/RESPONSE-AUDIT.md) the original 184 compact rankings reached at most 14 of 406 questions with an answer key. The [extended resolution limit](evidence/GRID-LIMIT.md) is **16 of 406**, including arbitrarily fine spatial grids within the numerical contract. A hidden-state mean in the same four-bit format got 231. Retire this passage score. Keep the question of what else the equation might represent separate from the useful evidence reader.
 
 ## The three scoreboards
 
 | Goal | Best relevant observation | Decision |
 |---|---|---|
 | 1. Semantic zoom | On [60 books](evidence/ACACIA-BOOKS.md) the selected reader recovered 787, 1,137 and 1,298 of 1,800 complete phrases at 48, 112 and 224 words. Eligible controls reached 788, 1,157 and 1,302. [Keeping all sentences whole](evidence/SYCAMORE.md) gave 744, 1,127 and 1,277. The [first continuous windows](evidence/GUTEN.md) had 675, 957 and 1,126. | Still open. Require gains at **every** width over strong direct choices, reliable meaning and negation protection. |
-| 2. Drastically cheaper repeated inference | [Three runs of 10,000 fresh questions](evidence/QUEUE-LIVE.md) took 166.98 seconds in total against 166.80 for the cheapest qualifying alternative. [The later 1.67× result](evidence/HEMLOCK.md) measures the reader with supplied candidates. | Still open. At comparable quality, total time would have to be at most 83.40 seconds for that earlier three-run comparison. |
+| 2. Drastically cheaper repeated inference | [Three runs of 10,000 fresh questions](evidence/QUEUE-LIVE.md) took 166.98 seconds in total against 166.80 for the cheapest qualifying alternative. An [earlier direct policy](evidence/SERVICE-TRACE.md) took 264.91 s, giving 1.586× at one point of tolerance. [The later 1.67× result](evidence/HEMLOCK.md) measures the reader with supplied candidates. | Still open. Strict quality failed. At fixed per-request prices, greater reuse alone cannot raise 1.586× above 1.685×. |
 | 3. Adaptive computation | [Fresh delivery on the familiar second queue](evidence/CASHEW.md) used 1,535 full reads for 2,048 questions. It beat the equal-work mixture by +3.71 F1 [2.63, 4.14]. The cheapest one-point mixture cost 2.0009× as many reads. | Partial. Only 86 of 10,000 article draws met all three conditions. Strict parity failed. [Clocked service](evidence/MACADAMIA-TIME.md) averaged 16.37 seconds, ahead of the four-limit fixed control at 20.72 but behind the two-limit control at 15.17. |
+
+## 19 December, UTC
+
+**Can we keep the early decisions and use a stronger reader for the rest?** [Replaying the published choices](evidence/PAIR-FALLBACK.md), one conservative setting kept all 7,204 correct pairs and gained seven more on HotpotQA. It used 2,820 of 7,384 full decisions but 7,261 small calls. A simpler score-gap rule achieved the same total with 3,075 and 3,982. Even the most aggressive of 50 settings could not halve full decisions on MuSiQue. This is counted work only.
+
+**How did we compare to the authors' actual results?** The [released passage lists](evidence/PAIR-RELEASE.md) change the MuSiQue comparison from +8.71 over a local HotpotQA transfer to **−23.88** [−26.68, −21.09] on the same 1,252 questions. On HotpotQA we beat the released list by 27 pairs but had no clear lead over locally run width-two Beam. On 2Wiki the authors led by 73. The 13.02× time ratio holds for one timed port. The same-allowance gap control took only 1.075× as long.
+
+**Was the useful grid larger than the ones tested?** [Every size from 2 to 256 and a bound on all finer grids](evidence/GRID-LIMIT.md) show that the best fixed record and generated field retrieves any marked paragraph in the first three on seven of 406 questions. If an expert could see the answer and change resolution per question, the best fixed record reaches 12. The limit of 16 requires freedom to choose among records and include the known velocity. The simpler reader gets 231 with no answer key.
+
+**Why did the scientific reader beat Qwen by seven points?** The [same 96 papers](evidence/PAPER-TRACE.md) showed +7.08 ROUGE-L points for the solved reader and +7.02 after replacing the solve with one weighted update. At 112 words the difference versus Qwen was +49.40 for references that reused at least half their wording from the source and −0.93 for the rest. The mean gain on an independent similarity measure was +0.32 points [−1.05, +1.63]. Across the full 1,044 primary papers, the change from one weighted update to the solve moved 437 paths and scored −0.02 [−0.12, +0.09].
 
 ## 18 December, UTC
 
@@ -129,6 +141,10 @@
 **Is 66.70% on books a semantic zoom result?** The [public grader audit](evidence/GUTEN-AUDIT.md) reconstructed all 2,001 literal first hits on 3,000 questions, with only 14 of those passages fitting whole in 48 words. The [distance calculation](evidence/GUTEN-CONTROLS-INPUTS.md) exactly reconstructed both scores and locations in 4,323,000 regions. Removing it changed the selected regions for 2,997 questions.
 
 **Can the original equation solve the wrong problem accurately?** [Rechecking both novels](../bookfield/ATTRIBUTION-RESULTS.md) showed that direct weighting found 43 marked passages, one nonlinear update 35, the equilibrium 33, and generation 33. All 72 sets agreed between generation at 33 nodes and the nonlinear equilibrium. Repeating the word fits in higher precision reversed the apparent advantage of training with a generated field.
+
+**Where does fitting the derivative help?** [72 records](evidence/MATCHING.md) use the same coefficient budget. At ordinary strength the best derivative fit scored 4.55% error, versus 5.78% for the two newly adapted methods and 3.08% for a simpler local fit. At a 5% share of artificially amplified questions, derivatives led by 1.04 points. All three winning records located the right book just 77 times out of 406 using total attention mass.
+
+**Did the book score simply favor one title?** The [exact answer-key calculation](evidence/TITLE-PAIR.md) lets a reader choose one bonus per book. Even the best such bonuses raise the original score from 77 to only 182 correct out of 406. The mean hidden-state control reached 360 without them.
 
 **Could the trained model pick complete lists?** [The revised reader](evidence/LUPINE.md) achieved 36.05 F1 against 41.74 for the earlier leader. On 198 requests requiring several answer components it chose zero complete lists. [Changing only the component count](evidence/CHICORY.md) could at most recover 49 with these scores. Giving the grader both outer endpoints too raises the limit to 109.
 
