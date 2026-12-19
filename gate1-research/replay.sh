@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Place fresh runs below a new directory. No output goes to a previous score directory.
+set -euo pipefail
+
+src=$(cd "$(dirname "$0")" && pwd)
+default_base="$src/.."
+if [[ ! -f "$default_base/gate1/spectral.py" ]]; then default_base="$src/../../vectorai-impl"; fi
+base=${VECTORAI_BASE:-"$default_base"}
+export BASE="$(cd "$base" && pwd)"
+export PATH="$BASE/zoom/.venv/bin:$PATH"
+export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd "$BASE/gate1"
+git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
+test -f tmp/babi.tar.gz
+tool=${1:-quick}
+case "$tool" in
+    verify|test)
+        OUT="$src" ;;
+    quick|scenes|roles|window|books|kv|prose|all)
+        mkdir -p "$src/tmp"
+        OUT=$(mktemp -d "$src/tmp/replay.XXXXXXXX")
+        echo "Writing only to $OUT"
+        cp "$src"/*.py "$src"/*.md "$src/books.sh" "$OUT/"
+        mkdir -p "$OUT/tmp"
+        ;;
+    *)
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose or all" >&2
+        exit 2 ;;
+esac
+export OUT PYTHONPATH="$OUT:$BASE/gate1"
+run_stage() {
+    for entry in "$@"; do
+        printf '%s  %s\n' "$(date -u '+%FT%TZ')" "$entry"
+        python "$OUT/$entry.py"
+    done
+}
+
+run_initial() {
+    run_stage first pilot train_scene diagnose product
+}
+
+run_scenes() {
+    run_initial
+    run_stage panel held summary precision_check margin_pilot separator certificate exchange exchange_run exchange_report rate_limit
+    python "$OUT/style.py" pilot
+    run_stage style completion_pilot completion_audit completion_run completion_report
+}
+
+run_roles() {
+    run_stage context_fit context_score memory_fit owner trace_owner trellis_test chains chain_audit
+}
+
+run_window() {
+    run_stage window_data window_encode window_basis window_fit window_pilot window_train window_static_fit window_audit window_check
+    run_stage window_score window_report window_examples window_failures window_disagree window_alias window_transfer
+    if [[ -f "$OUT/reserve_report.py" ]]; then
+        run_stage reserve_fit
+        python "$OUT/reserve_run.py" pilot
+        run_stage reserve_run reserve_report
+    fi
+}
+
+run_books() {
+    bash "$OUT/books.sh"
+    mkdir -p "$OUT/books"
+    cp "$OUT/tmp/books/results"/full-*.csv "$OUT/books/"
+    cp "$OUT/tmp/books/tmp/history"/whole-oz-16605-particle_{frozen,scheduled}.json "$OUT/books/"
+}
+
+run_kv() {
+    run_stage kv_targets kv_replay matching_fit matching_score
+}
+
+run_prose() {
+    run_stage natural_fit natural_score prose_data prose_score prose_report contrast_check
+    run_stage aligned_data aligned_fit aligned_score aligned_report
+}
+
+run_tests() {
+    python -m pytest -q -p no:cacheprovider "$OUT"/test_*.py tests/test_factors.py
+}
+
+case "$tool" in
+    quick) run_initial ;;
+    test) run_tests ;;
+    verify) run_stage verify_results ;;
+    scenes) run_scenes ;;
+    roles) run_roles ;;
+    window) run_window ;;
+    books) run_books ;;
+    kv) run_kv ;;
+    prose) run_books; run_prose ;;
+    all)
+        run_tests
+        run_scenes
+        run_roles
+        run_window
+        run_books
+        run_kv
+        run_prose
+        run_stage make_demo verify_results
+        ;;
+esac
+echo "Finished $tool in $OUT"

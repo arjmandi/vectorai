@@ -1,0 +1,127 @@
+{
+  "benchmark": {
+    "both": 939,
+    "direct_examples": [
+      {
+        "index": 943,
+        "rows": [
+          {
+            "answer": "no",
+            "mean": {
+              "answer": "no",
+              "choice": "mean_priority",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "kitchen",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                3973
+              ]
+            },
+            "ode": {
+              "answer": "yes",
+              "choice": "ode_priority",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                3973
+              ]
+            },
+            "prefix": 3974,
+            "question": "Is Daniel in the garden?",
+            "source": [
+              "Daniel went back to the kitchen."
+            ],
+            "support": [
+              3973
+            ],
+            "version": "original"
+          }
+        ]
+      }
+    ],
+    "direct_only": 1,
+    "neither": 19,
+    "ode_examples": [
+      {
+        "index": 932,
+        "other_direct": "deep",
+        "rows": [
+          {
+            "answer": "yes",
+            "mean": {
+              "answer": "no",
+              "choice": "mean_priority",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "kitchen",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                3951
+              ]
+            },
+            "ode": {
+              "answer": "yes",
+              "choice": "ode_priority",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                3951
+              ]
+            },
+            "prefix": 3952,
+            "question": "Is Daniel in the garden?",
+            "source": [
+              "Daniel is in the garden."
+            ],
+            "support": [
+              3951
+            ],
+            "version": "original"
+          }
+        ]
+      }
+    ],
+    "ode_only": 1,
+    "rival": "mean",
+    "unwitnessed": 0
+  },
+  "pair": {
+    "both": 185,
+    "direct_examples": [],
+    "direct_only": 0,
+    "neither": 7,
+    "ode_examples": [],
+    "ode_only": 0,
+    "rival": "point",
+    "unwitnessed": 0
+  }
+}

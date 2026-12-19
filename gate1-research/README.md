@@ -1,0 +1,66 @@
+# Gate 1 • Can evolution recover a missing relationship?
+
+**No strict win so far.** Passing messages was necessary for one successful reader. A direct scan recovered all of the same missing actors from the same bytes. This is a result about the tested representations. A positive result requires both better reconstructed states and better evidenced answers under equal storage. The solver questions stay closed.
+
+[Offline reader kit](reader-kit.zip) · [Examples and instructions](DEMO.md) · [Proofs and limits](THEORY.md) · [Recorded packet checks](verification.json)
+
+## Running comparisons
+
+Positive differences favor evolution. Brackets give paired 95% limits in percentage points, with the strongest eligible direct method reselected within each of 10,000 resamples. Errors are relative root sum of squares in percent, so smaller is better. Each row has its own comparison set. The linked tables also report simultaneous limits for their prespecified families. Exact ties at a ceiling describe the sample.
+
+| Evidence | Population and bytes per document | Coupled | Strongest direct | Difference | Decision |
+|---|---|---:|---:|---:|---|
+| [Held shuffled scenes](contrasts.csv) | 16 × 420 scenes, 2,048 B | 40,320/40,320 | 40,320/40,320 | 0 [0, 0] | Paid memberships remove all forced fact errors |
+| [Same shuffled states](scores.csv) | 60,480 rows | 11.430% | 0.589% | −10.84 [−11.14, −10.46] | Test grammar-aware data with either reader |
+| [Held changed pairs](contrasts.csv) | 16 sources, 2,048 B per version | 4,029/4,032 | 4,032/4,032 | −0.074 [−0.149, 0] | Three polarity errors |
+| [Shuffle plus edits](checks.csv) | 16 sources, 2,048 B | 40,235/40,320 | 40,320/40,320 | −0.211 [−0.335, −0.104] | Zero forced fact errors still leaves 85 wrong |
+| [Independent scenes](lengths.csv) | 16 sources, 2,048 B | 144/40,320 | 40,320/40,320 | −99.64 [−99.71, −99.57] | Direct wording first fails at 350 scenes |
+| [Contextual dequantization](context-comparisons.csv) | 200 seen bAbI stories, 2,613 B total | 228/1,000 | 275/1,000 | −4.70 [−9.30, −0.50] | Encode the event structure |
+| [Predictive ownership](owner-comparisons.csv) | Same stories and rate | 1,000/1,000 | 1,000/1,000 | 0 [0, 0] | Check longer chains |
+| [Transfers](owner.csv) | 200 seen bAbI stories, 3,073 B total | 998/1,000 | 998/1,000 | 0 [0, 0] | A single message gets only 575 |
+| [New interleaved chains](chain-comparisons.csv) | 32 paired sources, 2,048 B each | 6,144/6,144 | 6,144/6,144 | 0 [0, 0] | A prefix scan suffices |
+| [Broken chains](chain-audit.json) | Same, no exceptions | 3,030/6,144 | 3,030/6,144 | 0 [0, 0] | Different texts yield identical records |
+| [Paid exceptions](chain-scores.csv) | Same, 146 B mean patch within cap | 6,144/6,144 | 6,144/6,144 | 0 [0, 0] | Changes survive both ways |
+| [Full attention](books/full-comparisons.csv) | Alice and Oz, 11,802 and 16,605 B | 1,531/84,765 | 7,913/84,765 | −7.53 [−7.92, −7.21] | Four more failed tests complete the original 0/18 |
+| [Attention response error](kv-scores.csv) | Four other novels, 32,768 B each, 10,912 queries | 8.722% | 5.324% | −3.40 [−3.45, −3.34] | Optimized KV wins this separate task |
+| [Contextual book decoder](natural-comparisons.csv) | Same Alice and Oz rates, marker profile | 11,777/84,765 | 12,178/84,765 | −0.47 [−0.54, −0.40] | Zero exact passages |
+| [Cross-title originals](prose-comparisons.csv) | 40 excerpts, 2,048 B each | 25,989/245,760 | 26,630/245,760 | −0.26 [−0.32, −0.20] | No exact 48-word span |
+| [Both now/not identities](prose-pairs.csv) | Same with independent edits | 0/1,697 | 0/1,697 | 0 [0, 0] | [No initial “now” center](contrast-check.json) |
+| [New domain and metric](aligned-comparisons.csv) | 32 collections, 2,048 B each | 592/720 now/not | 592/720 | 0 [0, 0] | Stronger writing fixes a lexical distinction |
+| [Same, temporal words](aligned-pairs.csv) | 445 before/after pairs | 310/445 | 310/445 | 0 [0, 0] | The initial vectors suffice |
+| [Same, pronouns](aligned-pairs.csv) | 1,340 he/she pairs | 532/1,340 | 837/1,340 | −22.76 [−25.52, −19.98] | Untargeted words suffered |
+| [Attention matching added](matching-scores.csv) | 10,912 queries, 32,768 B/novel | 8.722% | 5.324% | −3.40 [−3.45, −3.34] | New best matching control had 14.45% error |
+| [Trellis for independent wording](style-comparisons.csv) | 16 fresh sources, 2,048 B | 184/60,480 | 49,793/60,480 | −82.03 [−82.11, −81.94] | Direct code reaches 82.33% vs [83.87% ceiling](THEORY.md) for the residual budget |
+| [Margin and mode repair](exchange-comparisons.csv) | 16 new collections, 2,048 B | 4,032/4,032 changed pairs | 4,032/4,032 | 0 [0, 0] | ODE gained 65 pairs and lost 585 clauses on shuffled edits |
+| [Projected dynamics](completion-pilot.json) | Seen source 16, 2,048 B, regular | 76.56 SSE | 70.14 SSE within initialization | −6.42 SSE, descriptive | Ideal linear projection had 88.80 SSE |
+| [Attention with exact coefficients](completion-geometry.csv) | 16 fresh originals, diagnostic only | 2.218% | 4.173% ideal projection | +1.96 [1.51, 2.69] | All 64 recurring versions improved before rounding |
+| [Same, serialized](completion-comparisons.csv) | 16 originals, 2,048 B | 5.820% | 0.592% product | −5.23 [−6.13, −4.63] | Rounding alone rules out beating projection on 14 originals |
+| [Relaxed constraint](completion-scores.csv) | 16 originals, 2,048 B | 2.732% | 0.592% product | −2.14 [−3.19, −1.03] | A row update with identical payload has 2.452% error |
+| [Relaxed on shuffled edits](completion-comparisons.csv) | 16 sources, 2,048 B | 3,944/4,032 changed pairs | 4,032/4,032 | −2.18 [−3.45, −1.12] | 0/24 primary wins across both laws |
+| [Joint-context reconstruction](window-comparisons.csv) | 24 new collections of 192 stories, 2,048 B | 50.616% | 50.161% | −0.455 [−0.524, −0.384] | A direct stack with state-prioritized bits wins |
+| [Same, verified questions](window-scores.csv) | 23,040 benchmark questions | 22,887 | 22,891 | −0.017 [−0.052, −0.004] | All 3,829 denials kept, no exact 48-word suffixes |
+| [Same, edited pairs](window-changes.csv) | 4,608 matched requests | 4,566 | 4,567 | −0.022 [−0.130, 0] | Only location and polarity probes missed |
+| [Context changes at unedited rows](window-comparisons.csv) | 45,111 neighboring statements | 96.883% | 96.899% | +0.016 [−0.026, +0.050] | 0/9 adjusted wins. Separate local changes from messages |
+
+## Initial development diagnostic
+
+Baseline [5635d3a](https://github.com/arjmandi/vectorai/tree/5635d3a82f9884e3e1d0cd82e4748966badc9842). The sibling checkout acquired the handoff-only commit 70ce61f after startup. All new runs use separate output. Counts below require an answer, exact supporting positions and correct supporting facts, unless specified. Each version has a separate 2,048-byte record.
+
+| Test and evidence | Population | Coupled | Strongest direct | Paired difference | Decision |
+|---|---|---:|---:|---:|---|
+| [Prior 10% changes](https://github.com/arjmandi/vectorai/blob/5635d3a/gate1/EXCEPTION-RESULTS.md) | 16 sources, changed pairs | 4,032/4,032 | 4,032/4,032 | 0 pp | Saturated |
+| [Prior local, restored](first.json) | Seen 16, original and edit42 separately | 2,520/2,520 each | 2,520/2,520 each | 0 pp | Check permutation |
+| [Prior local, restored](first.json) | Seen 16, shuffled | 478/2,520 | 971/2,520 period | −19.56 pp | 53 conflicting groups |
+| [Paid factors](pilot.json) | Same shuffled | 2,520/2,520 | 2,520/2,520 linear and direct | 0 pp | 471 B membership, 0 conflicting groups |
+| [Paid factors](pilot.json) | Same shuffled, exact wording | 2,492/3,780 | 2,988/3,780 linear | −13.12 pp | Check common precision |
+| [Factors alone](pilot.json) | Seen 16 independent, within family | 3/2,520 | 5/2,520 linear | −0.08 pp | Only constant layout. Test grammar bound |
+
+Single-source contrasts are descriptive. No resampling within a source. The raw teacher scores 3,780/3,780 facts and clauses and 2,520/2,520 verified answers on each of the three diagnostic versions.
+
+## One tracked statement
+
+Before and after the edit, zero-based row 41 reads “Sandra is in the hallway.” and “Sandra is not in the hallway.” The old ODE preserved both, answering yes then no. The same original at shuffled row 716 yielded the typed fact Sandra in bathroom and wording “Sandra is not in the”. The period control recovered Mary in hallway. Both answered no. The paid factor packet restored the original wording, fact and answer with both types of reader.
+
+The old drive groups before and after rounding force 2,044 of 2,895 observed shuffled fact errors, 2,551 of 3,521 clause errors and at least 7,929.43 of 11,399.72 squared error. The ideal positional projection has 11,273.63 squared error. Unrounded evolution slightly improved that one projection to 11,272.91. The old regular and edited fact bounds are both zero. Equality uses exact numeric row values. Identical drives and identical zero starts evolve identically under the same offset means by uniqueness. For each group the optimal common label loses the group size minus its modal count and the optimal common state is its mean. These are row-level bounds only. No conclusion follows for nearly equal drives or a decoder with extra positional input.
+
+The factor pilot prescreens both pair-product and main effect modes using the checkpoint Grid, fitted separately in factor coordinates. Its two final candidates per family use the same risk function. It still fails on independent material. This research concerns pooled attention and projected, separately contextualized statements. Whole-book full attention is a separate experiment.

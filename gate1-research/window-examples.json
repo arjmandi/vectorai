@@ -1,0 +1,258 @@
+[
+  {
+    "answer": "bedroom",
+    "decoded": [
+      "Sandra got the milk there.",
+      "Sandra went to the bedroom."
+    ],
+    "method": "ode_priority",
+    "prefix": 16,
+    "query": "Where is the milk?",
+    "rows": [
+      7,
+      15
+    ],
+    "source": [
+      "Sandra got the milk there.",
+      "Sandra journeyed to the bedroom."
+    ],
+    "support": [
+      7,
+      15
+    ],
+    "target": "bedroom",
+    "version": "original"
+  },
+  {
+    "answer": "Fred",
+    "decoded": [
+      "Fred gave the apple to Mary."
+    ],
+    "method": "ode_priority",
+    "prefix": 1311,
+    "query": "Who gave the apple?",
+    "rows": [
+      1310
+    ],
+    "source": [
+      "Fred passed the apple to Mary."
+    ],
+    "support": [
+      1310
+    ],
+    "target": "Fred",
+    "version": "original"
+  },
+  {
+    "answer": "yes",
+    "decoded": [
+      "John went to the kitchen."
+    ],
+    "method": "ode_priority",
+    "prefix": 3105,
+    "query": "Is John in the kitchen?",
+    "rows": [
+      3104
+    ],
+    "source": [
+      "John is in the kitchen."
+    ],
+    "support": [
+      3104
+    ],
+    "target": "yes",
+    "version": "original"
+  },
+  {
+    "answer": "bedroom",
+    "decoded": [
+      "Sandra got the milk there.",
+      "Sandra went to the bedroom."
+    ],
+    "method": "stack_priority",
+    "prefix": 16,
+    "query": "Where is the milk?",
+    "rows": [
+      7,
+      15
+    ],
+    "source": [
+      "Sandra got the milk there.",
+      "Sandra journeyed to the bedroom."
+    ],
+    "support": [
+      7,
+      15
+    ],
+    "target": "bedroom",
+    "version": "original"
+  },
+  {
+    "answer": "Fred",
+    "decoded": [
+      "Fred gave the apple to Mary."
+    ],
+    "method": "stack_priority",
+    "prefix": 1311,
+    "query": "Who gave the apple?",
+    "rows": [
+      1310
+    ],
+    "source": [
+      "Fred passed the apple to Mary."
+    ],
+    "support": [
+      1310
+    ],
+    "target": "Fred",
+    "version": "original"
+  },
+  {
+    "answer": "yes",
+    "decoded": [
+      "John went to the kitchen."
+    ],
+    "method": "stack_priority",
+    "prefix": 3105,
+    "query": "Is John in the kitchen?",
+    "rows": [
+      3104
+    ],
+    "source": [
+      "John is in the kitchen."
+    ],
+    "support": [
+      3104
+    ],
+    "target": "yes",
+    "version": "original"
+  },
+  {
+    "answer": "bathroom",
+    "decoded": [
+      "Sandra got the milk there.",
+      "Sandra went to the bathroom."
+    ],
+    "method": "ode_priority",
+    "prefix": 16,
+    "query": "Where is the milk?",
+    "rows": [
+      7,
+      15
+    ],
+    "source": [
+      "Sandra got the milk there.",
+      "Sandra journeyed to the bathroom."
+    ],
+    "support": [
+      7,
+      15
+    ],
+    "target": "bathroom",
+    "version": "edited"
+  },
+  {
+    "answer": "Mary",
+    "decoded": [
+      "Mary handed the apple to Fred."
+    ],
+    "method": "ode_priority",
+    "prefix": 1311,
+    "query": "Who gave the apple?",
+    "rows": [
+      1310
+    ],
+    "source": [
+      "Mary passed the apple to Fred."
+    ],
+    "support": [
+      1310
+    ],
+    "target": "Mary",
+    "version": "edited"
+  },
+  {
+    "answer": "no",
+    "decoded": [
+      "John is not in the kitchen."
+    ],
+    "method": "ode_priority",
+    "prefix": 3105,
+    "query": "Is John in the kitchen?",
+    "rows": [
+      3104
+    ],
+    "source": [
+      "John is not in the kitchen."
+    ],
+    "support": [
+      3104
+    ],
+    "target": "no",
+    "version": "edited"
+  },
+  {
+    "answer": "bathroom",
+    "decoded": [
+      "Sandra got the milk there.",
+      "Sandra went to the bathroom."
+    ],
+    "method": "stack_priority",
+    "prefix": 16,
+    "query": "Where is the milk?",
+    "rows": [
+      7,
+      15
+    ],
+    "source": [
+      "Sandra got the milk there.",
+      "Sandra journeyed to the bathroom."
+    ],
+    "support": [
+      7,
+      15
+    ],
+    "target": "bathroom",
+    "version": "edited"
+  },
+  {
+    "answer": "Mary",
+    "decoded": [
+      "Mary handed the apple to Fred."
+    ],
+    "method": "stack_priority",
+    "prefix": 1311,
+    "query": "Who gave the apple?",
+    "rows": [
+      1310
+    ],
+    "source": [
+      "Mary passed the apple to Fred."
+    ],
+    "support": [
+      1310
+    ],
+    "target": "Mary",
+    "version": "edited"
+  },
+  {
+    "answer": "no",
+    "decoded": [
+      "John is not in the kitchen."
+    ],
+    "method": "stack_priority",
+    "prefix": 3105,
+    "query": "Is John in the kitchen?",
+    "rows": [
+      3104
+    ],
+    "source": [
+      "John is not in the kitchen."
+    ],
+    "support": [
+      3104
+    ],
+    "target": "no",
+    "version": "edited"
+  }
+]

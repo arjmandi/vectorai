@@ -1,0 +1,74 @@
+{
+  "benchmark": {
+    "both": 953,
+    "direct_examples": [
+      {
+        "index": 955,
+        "rows": [
+          {
+            "answer": "no",
+            "mean": {
+              "answer": "no",
+              "choice": "mean_priority",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "kitchen",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4026
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_priority",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4026
+              ]
+            },
+            "prefix": 4028,
+            "question": "Is Daniel in the bathroom?",
+            "source": [
+              "Daniel went back to the kitchen."
+            ],
+            "support": [
+              4026
+            ],
+            "version": "original"
+          }
+        ]
+      }
+    ],
+    "direct_only": 1,
+    "neither": 6,
+    "ode_examples": [],
+    "ode_only": 0,
+    "rival": "mean",
+    "unwitnessed": 0
+  },
+  "pair": {
+    "both": 190,
+    "direct_examples": [],
+    "direct_only": 0,
+    "neither": 2,
+    "ode_examples": [],
+    "ode_only": 0,
+    "rival": "point",
+    "unwitnessed": 0
+  }
+}

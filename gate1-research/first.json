@@ -1,0 +1,326 @@
+{
+  "structured": {
+    "local_ode": {
+      "facts": 3780,
+      "clauses": 3213,
+      "words": 20340,
+      "occupied": 20502,
+      "matches": 19272,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840,
+      "example": {
+        "row": 41,
+        "source": "Sandra is in the hallway.",
+        "decoded": "Sandra is in the hallway.",
+        "fact": [
+          "place",
+          "Sandra",
+          "hallway",
+          "",
+          ""
+        ],
+        "question": "Is Sandra in the hallway?",
+        "expected": "yes",
+        "actual": "yes",
+        "verified": true
+      }
+    },
+    "before": {
+      "distinct": 3055,
+      "repeated": 125,
+      "sse_floor": 7.647804464218564e-29,
+      "facts": {
+        "conflicts": 0,
+        "forced": 0
+      },
+      "wording": {
+        "conflicts": 0,
+        "forced": 0
+      }
+    },
+    "after": {
+      "distinct": 2980,
+      "repeated": 189,
+      "sse_floor": 7.678340083486823e-29,
+      "facts": {
+        "conflicts": 0,
+        "forced": 0
+      },
+      "wording": {
+        "conflicts": 0,
+        "forced": 0
+      }
+    },
+    "projection_sse": 27.6730924357606,
+    "real_sse": 28.801055039203362,
+    "final_sse": 281.1932623530113,
+    "teacher": {
+      "facts": 3780,
+      "clauses": 3780,
+      "words": 20340,
+      "occupied": 20340,
+      "matches": 20340,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840
+    },
+    "period": {
+      "facts": 3780,
+      "clauses": 716,
+      "words": 20340,
+      "occupied": 20676,
+      "matches": 13637,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840,
+      "example": {
+        "row": 41,
+        "source": "Sandra is in the hallway.",
+        "decoded": "Sandra moved to the hallway.",
+        "fact": [
+          "place",
+          "Sandra",
+          "hallway",
+          "",
+          ""
+        ],
+        "question": "Is Sandra in the hallway?",
+        "expected": "yes",
+        "actual": "yes",
+        "verified": true
+      }
+    }
+  },
+  "edit42": {
+    "local_ode": {
+      "facts": 3780,
+      "clauses": 3157,
+      "words": 20340,
+      "occupied": 20485,
+      "matches": 19262,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840,
+      "example": {
+        "row": 41,
+        "source": "Sandra is not in the hallway.",
+        "decoded": "Sandra is not in the hallway.",
+        "fact": [
+          "deny",
+          "Sandra",
+          "hallway",
+          "",
+          ""
+        ],
+        "question": "Is Sandra in the hallway?",
+        "expected": "no",
+        "actual": "no",
+        "verified": true
+      }
+    },
+    "before": {
+      "distinct": 3779,
+      "repeated": 1,
+      "sse_floor": 0.0,
+      "facts": {
+        "conflicts": 0,
+        "forced": 0
+      },
+      "wording": {
+        "conflicts": 0,
+        "forced": 0
+      }
+    },
+    "after": {
+      "distinct": 3773,
+      "repeated": 6,
+      "sse_floor": 8.623351325993849e-32,
+      "facts": {
+        "conflicts": 0,
+        "forced": 0
+      },
+      "wording": {
+        "conflicts": 0,
+        "forced": 0
+      }
+    },
+    "projection_sse": 56.119496544495235,
+    "real_sse": 57.21070544390153,
+    "final_sse": 310.95230729700927,
+    "teacher": {
+      "facts": 3780,
+      "clauses": 3780,
+      "words": 20340,
+      "occupied": 20340,
+      "matches": 20340,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840
+    },
+    "period": {
+      "facts": 3780,
+      "clauses": 724,
+      "words": 20340,
+      "occupied": 20671,
+      "matches": 13655,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840,
+      "example": {
+        "row": 41,
+        "source": "Sandra is not in the hallway.",
+        "decoded": "Sandra is no longer in the hallway.",
+        "fact": [
+          "deny",
+          "Sandra",
+          "hallway",
+          "",
+          ""
+        ],
+        "question": "Is Sandra in the hallway?",
+        "expected": "no",
+        "actual": "no",
+        "verified": true
+      }
+    }
+  },
+  "reordered": {
+    "local_ode": {
+      "facts": 885,
+      "clauses": 259,
+      "words": 20340,
+      "occupied": 20449,
+      "matches": 11156,
+      "denials": 420,
+      "kept": 259,
+      "added": 138,
+      "answers": 969,
+      "strict": 478,
+      "roles": 306,
+      "negation": 123,
+      "composition": 49,
+      "example": {
+        "row": 716,
+        "source": "Sandra is in the hallway.",
+        "decoded": "Sandra is not in the",
+        "fact": [
+          "place",
+          "Sandra",
+          "bathroom",
+          "",
+          ""
+        ],
+        "question": "Is Sandra in the hallway?",
+        "expected": "yes",
+        "actual": "no",
+        "verified": false
+      }
+    },
+    "before": {
+      "distinct": 898,
+      "repeated": 58,
+      "sse_floor": 7929.428160352378,
+      "facts": {
+        "conflicts": 53,
+        "forced": 2044
+      },
+      "wording": {
+        "conflicts": 58,
+        "forced": 2551
+      }
+    },
+    "after": {
+      "distinct": 898,
+      "repeated": 58,
+      "sse_floor": 7929.428160352378,
+      "facts": {
+        "conflicts": 53,
+        "forced": 2044
+      },
+      "wording": {
+        "conflicts": 58,
+        "forced": 2551
+      }
+    },
+    "projection_sse": 11273.630339163441,
+    "real_sse": 11272.908759683669,
+    "final_sse": 11399.722349403324,
+    "teacher": {
+      "facts": 3780,
+      "clauses": 3780,
+      "words": 20340,
+      "occupied": 20340,
+      "matches": 20340,
+      "denials": 420,
+      "kept": 420,
+      "added": 0,
+      "answers": 2520,
+      "strict": 2520,
+      "roles": 840,
+      "negation": 840,
+      "composition": 840
+    },
+    "period": {
+      "facts": 2254,
+      "clauses": 375,
+      "words": 20340,
+      "occupied": 20893,
+      "matches": 11686,
+      "denials": 420,
+      "kept": 261,
+      "added": 159,
+      "answers": 1468,
+      "strict": 971,
+      "roles": 494,
+      "negation": 258,
+      "composition": 219,
+      "example": {
+        "row": 716,
+        "source": "Sandra is in the hallway.",
+        "decoded": "Mary moved to the hallway.",
+        "fact": [
+          "place",
+          "Mary",
+          "hallway",
+          "",
+          ""
+        ],
+        "question": "Is Sandra in the hallway?",
+        "expected": "yes",
+        "actual": "no",
+        "verified": false
+      }
+    }
+  }
+}

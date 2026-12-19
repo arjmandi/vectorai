@@ -1,0 +1,333 @@
+{
+  "benchmark": {
+    "both": 918,
+    "direct_examples": [
+      {
+        "index": 906,
+        "rows": [
+          {
+            "answer": "yes",
+            "mean": {
+              "answer": "yes",
+              "choice": "mean_priority",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "kitchen",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                3967
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_meaning",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Daniel",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                3967
+              ]
+            },
+            "prefix": 3968,
+            "question": "Is Daniel in the kitchen?",
+            "source": [
+              "Daniel moved to the kitchen."
+            ],
+            "support": [
+              3967
+            ],
+            "version": "original"
+          }
+        ]
+      },
+      {
+        "index": 947,
+        "rows": [
+          {
+            "answer": "yes",
+            "mean": {
+              "answer": "yes",
+              "choice": "mean_priority",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Sandra",
+                  "bedroom",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4049
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_meaning",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Sandra",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4049
+              ]
+            },
+            "prefix": 4050,
+            "question": "Is Sandra in the bedroom?",
+            "source": [
+              "Sandra is in the bedroom."
+            ],
+            "support": [
+              4049
+            ],
+            "version": "original"
+          }
+        ]
+      },
+      {
+        "index": 948,
+        "rows": [
+          {
+            "answer": "yes",
+            "mean": {
+              "answer": "yes",
+              "choice": "mean_priority",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Sandra",
+                  "bedroom",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4049
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_meaning",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Sandra",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4049
+              ]
+            },
+            "prefix": 4052,
+            "question": "Is Sandra in the bedroom?",
+            "source": [
+              "Sandra is in the bedroom."
+            ],
+            "support": [
+              4049
+            ],
+            "version": "original"
+          }
+        ]
+      }
+    ],
+    "direct_only": 3,
+    "neither": 36,
+    "ode_examples": [
+      {
+        "index": 934,
+        "other_direct": "deep",
+        "rows": [
+          {
+            "answer": "no",
+            "mean": {
+              "answer": "no",
+              "choice": "mean_priority",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Mary",
+                  "bedroom",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4020
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_meaning",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Mary",
+                  "bathroom",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4020
+              ]
+            },
+            "prefix": 4024,
+            "question": "Is Mary in the hallway?",
+            "source": [
+              "Mary is in the bathroom."
+            ],
+            "support": [
+              4020
+            ],
+            "version": "original"
+          }
+        ]
+      },
+      {
+        "index": 941,
+        "other_direct": "deep",
+        "rows": [
+          {
+            "answer": "no",
+            "mean": {
+              "answer": "no",
+              "choice": "mean_priority",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "John",
+                  "bedroom",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4037
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_meaning",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "John",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4037
+              ]
+            },
+            "prefix": 4038,
+            "question": "Is John in the kitchen?",
+            "source": [
+              "John travelled to the garden."
+            ],
+            "support": [
+              4037
+            ],
+            "version": "original"
+          }
+        ]
+      },
+      {
+        "index": 958,
+        "other_direct": "deep",
+        "rows": [
+          {
+            "answer": "no",
+            "mean": {
+              "answer": "no",
+              "choice": "mean_priority",
+              "correct": false,
+              "facts": [
+                [
+                  "place",
+                  "Sandra",
+                  "bedroom",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4069
+              ]
+            },
+            "ode": {
+              "answer": "no",
+              "choice": "ode_meaning",
+              "correct": true,
+              "facts": [
+                [
+                  "place",
+                  "Sandra",
+                  "garden",
+                  "",
+                  ""
+                ]
+              ],
+              "rows": [
+                4069
+              ]
+            },
+            "prefix": 4072,
+            "question": "Is Sandra in the hallway?",
+            "source": [
+              "Sandra is in the garden."
+            ],
+            "support": [
+              4069
+            ],
+            "version": "original"
+          }
+        ]
+      }
+    ],
+    "ode_only": 3,
+    "rival": "mean",
+    "unwitnessed": 0
+  },
+  "pair": {
+    "both": 180,
+    "direct_examples": [],
+    "direct_only": 0,
+    "neither": 12,
+    "ode_examples": [],
+    "ode_only": 0,
+    "rival": "point",
+    "unwitnessed": 0
+  }
+}

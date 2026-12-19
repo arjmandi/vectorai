@@ -1,0 +1,536 @@
+{
+  "2": {
+    "denied_rows": 0,
+    "false_denials": 0,
+    "identical_states": true,
+    "links_crossing_story": 0,
+    "longest": [
+      [
+        4,
+        "John got the football there.",
+        [
+          "get",
+          "John",
+          "",
+          "football",
+          ""
+        ],
+        [
+          "get",
+          "John",
+          "",
+          "football",
+          ""
+        ]
+      ],
+      [
+        6,
+        "John put down the football.",
+        [
+          "drop",
+          "John",
+          "",
+          "football",
+          ""
+        ],
+        [
+          "drop",
+          "John",
+          "",
+          "football",
+          ""
+        ]
+      ]
+    ],
+    "lost_denials": 0,
+    "scan_failures": [],
+    "teacher_failures": [],
+    "teacher_strict": 1000
+  },
+  "5": {
+    "denied_rows": 0,
+    "false_denials": 0,
+    "identical_states": true,
+    "links_crossing_story": 0,
+    "longest": [
+      [
+        3895,
+        "Fred got the apple there.",
+        [
+          "get",
+          "Fred",
+          "",
+          "apple",
+          ""
+        ],
+        [
+          "get",
+          "Fred",
+          "",
+          "apple",
+          ""
+        ]
+      ],
+      [
+        3898,
+        "Fred passed the apple to Jeff.",
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Jeff"
+        ],
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Jeff"
+        ]
+      ],
+      [
+        3900,
+        "Jeff handed the apple to Mary.",
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Jeff"
+        ],
+        [
+          "give",
+          "Jeff",
+          "",
+          "apple",
+          "Mary"
+        ]
+      ],
+      [
+        3901,
+        "Mary handed the apple to Jeff.",
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Bill"
+        ],
+        [
+          "give",
+          "Mary",
+          "",
+          "apple",
+          "Jeff"
+        ]
+      ],
+      [
+        3902,
+        "Jeff handed the apple to Mary.",
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Jeff"
+        ],
+        [
+          "give",
+          "Jeff",
+          "",
+          "apple",
+          "Mary"
+        ]
+      ],
+      [
+        3903,
+        "Mary passed the apple to Jeff.",
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Bill"
+        ],
+        [
+          "give",
+          "Mary",
+          "",
+          "apple",
+          "Jeff"
+        ]
+      ],
+      [
+        3904,
+        "Jeff handed the apple to Mary.",
+        [
+          "give",
+          "Fred",
+          "",
+          "apple",
+          "Jeff"
+        ],
+        [
+          "give",
+          "Jeff",
+          "",
+          "apple",
+          "Mary"
+        ]
+      ],
+      [
+        3905,
+        "Mary handed the apple to Jeff.",
+        [
+          "give",
+          "Bill",
+          "",
+          "apple",
+          "Mary"
+        ],
+        [
+          "give",
+          "Mary",
+          "",
+          "apple",
+          "Jeff"
+        ]
+      ],
+      [
+        3906,
+        "Jeff passed the apple to Mary.",
+        [
+          "give",
+          "Bill",
+          "",
+          "apple",
+          "Fred"
+        ],
+        [
+          "give",
+          "Jeff",
+          "",
+          "apple",
+          "Mary"
+        ]
+      ],
+      [
+        3907,
+        "Mary gave the apple to Jeff.",
+        [
+          "give",
+          "Bill",
+          "",
+          "apple",
+          "Mary"
+        ],
+        [
+          "give",
+          "Mary",
+          "",
+          "apple",
+          "Jeff"
+        ]
+      ]
+    ],
+    "lost_denials": 0,
+    "one_failure": [
+      {
+        "answer": "Fred",
+        "prefix": 10,
+        "question": "Who did Jeff give the football to?",
+        "story": 0,
+        "support": [
+          8
+        ]
+      },
+      [
+        "",
+        []
+      ],
+      [
+        "Fred",
+        [
+          8
+        ]
+      ],
+      "Jeff gave the football to Fred."
+    ],
+    "scan_failures": [
+      [
+        312,
+        {
+          "answer": "football",
+          "prefix": 1748,
+          "question": "What did Bill give to Mary?",
+          "story": 62,
+          "support": [
+            1744
+          ]
+        },
+        [
+          "apple",
+          [
+            1746
+          ]
+        ],
+        [
+          [
+            1744,
+            "Bill passed the football to Mary.",
+            [
+              "give",
+              "Bill",
+              "",
+              "football",
+              "Mary"
+            ]
+          ],
+          [
+            1746,
+            "Bill gave the apple to Mary.",
+            [
+              "give",
+              "Bill",
+              "",
+              "apple",
+              "Mary"
+            ]
+          ]
+        ]
+      ],
+      [
+        928,
+        {
+          "answer": "milk",
+          "prefix": 4924,
+          "question": "What did Fred give to Bill?",
+          "story": 185,
+          "support": [
+            4919
+          ]
+        },
+        [
+          "apple",
+          [
+            4921
+          ]
+        ],
+        [
+          [
+            4919,
+            "Fred passed the milk to Bill.",
+            [
+              "give",
+              "Fred",
+              "",
+              "milk",
+              "Bill"
+            ]
+          ],
+          [
+            4921,
+            "Fred gave the apple to Bill.",
+            [
+              "give",
+              "Fred",
+              "",
+              "apple",
+              "Bill"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "teacher_failures": [
+      [
+        312,
+        {
+          "answer": "football",
+          "prefix": 1748,
+          "question": "What did Bill give to Mary?",
+          "story": 62,
+          "support": [
+            1744
+          ]
+        },
+        [
+          "apple",
+          [
+            1746
+          ]
+        ],
+        [
+          [
+            1744,
+            "Bill passed the football to Mary.",
+            [
+              "give",
+              "Bill",
+              "",
+              "football",
+              "Mary"
+            ]
+          ],
+          [
+            1746,
+            "Bill gave the apple to Mary.",
+            [
+              "give",
+              "Bill",
+              "",
+              "apple",
+              "Mary"
+            ]
+          ]
+        ]
+      ],
+      [
+        928,
+        {
+          "answer": "milk",
+          "prefix": 4924,
+          "question": "What did Fred give to Bill?",
+          "story": 185,
+          "support": [
+            4919
+          ]
+        },
+        [
+          "apple",
+          [
+            4921
+          ]
+        ],
+        [
+          [
+            4919,
+            "Fred passed the milk to Bill.",
+            [
+              "give",
+              "Fred",
+              "",
+              "milk",
+              "Bill"
+            ]
+          ],
+          [
+            4921,
+            "Fred gave the apple to Bill.",
+            [
+              "give",
+              "Fred",
+              "",
+              "apple",
+              "Bill"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "teacher_strict": 998
+  },
+  "9": {
+    "denied_rows": 515,
+    "false_denials": 0,
+    "lost_denials": 0,
+    "scan_failures": [
+      [
+        545,
+        {
+          "answer": "no",
+          "prefix": 1092,
+          "question": "Is Daniel in the bathroom?",
+          "story": 109,
+          "support": [
+            1091
+          ]
+        },
+        [
+          "no",
+          [
+            1091
+          ]
+        ],
+        [
+          [
+            1091,
+            "Daniel moved to the garden.",
+            [
+              "place",
+              "Daniel",
+              "hallway",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ],
+      [
+        547,
+        {
+          "answer": "yes",
+          "prefix": 1096,
+          "question": "Is Daniel in the bedroom?",
+          "story": 109,
+          "support": [
+            1095
+          ]
+        },
+        [
+          "no",
+          [
+            1095
+          ]
+        ],
+        [
+          [
+            1095,
+            "Daniel is in the bedroom.",
+            [
+              "place",
+              "Daniel",
+              "hallway",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ],
+      [
+        549,
+        {
+          "answer": "yes",
+          "prefix": 1100,
+          "question": "Is Daniel in the kitchen?",
+          "story": 109,
+          "support": [
+            1099
+          ]
+        },
+        [
+          "no",
+          [
+            1099
+          ]
+        ],
+        [
+          [
+            1099,
+            "Daniel is in the kitchen.",
+            [
+              "place",
+              "Daniel",
+              "hallway",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    ],
+    "teacher_failures": [],
+    "teacher_strict": 1000
+  }
+}

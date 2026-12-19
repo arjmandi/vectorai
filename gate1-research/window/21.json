@@ -1,0 +1,8013 @@
+{
+  "edited": {
+    "chosen": {
+      "deep": "deep_meaning",
+      "frozen": "frozen_priority",
+      "mean": "mean_priority",
+      "ode": "ode_meaning",
+      "one": "one_priority",
+      "point": "point_priority",
+      "stack": "stack_priority",
+      "tied": "tied_meaning"
+    },
+    "encoder_s": 1.411777333007194,
+    "offsets": [
+      0,
+      1382,
+      3396,
+      4036
+    ],
+    "results": {
+      "deep_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 3.930396333216135
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2356.033434049554
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7525.149203343927
+          }
+        },
+        "clauses": 408,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.31611383298877627,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2550,
+        "fit_s": 1.2731309999944642,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2338.9314318904762
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7523.756546246246
+          }
+        },
+        "geometry": 0.26996859178840243,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.28985426670894954,
+        "method": "deep",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.3125366249587387,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.00904392764857881,
+        "setup_s": 0.21182149997912347,
+        "sha256": "0d20f0d75c2c90c700cc7785bf93f37c04c6afa696990f37c66bb72a446e2ff9",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.3084518340183422,
+        "sse": 144345.36333944017,
+        "wall_s": 0.326130208093673,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8989098116947473,
+        "writer_peak": 2802450432
+      },
+      "deep_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 411,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.33913587499409914,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2559,
+        "fit_s": 1.2731309999944642,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2343.377665476667
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7520.866604080804
+          }
+        },
+        "geometry": 0.26993029236369165,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.2906758071065443,
+        "method": "deep",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.3013211250072345,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "689d5d6234fa9f611bbc8e04806fd61d7548aa62e71f98e338baa86a5ad22329",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2971621250035241,
+        "sse": 144324.8856077939,
+        "wall_s": 0.31440445804037154,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8981665014866204,
+        "writer_peak": 2802450432
+      },
+      "deep_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 576,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.40605979203246534,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.2731309999944642,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 2026.892022597848
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 10084.41588595485
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 12403.455810128084
+          }
+        },
+        "geometry": 0.2676569968079226,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.49073246146750227,
+        "method": "deep",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.3280527499737218,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "ca1029070d24d4688bf2a6b76408edc6e5278d65e6453a771bcb280e33fc1f4b",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.32399508403614163,
+        "sse": 143109.41209362817,
+        "wall_s": 0.3410167909460142,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8572844400396432,
+        "writer_peak": 2802450432
+      },
+      "frozen_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 412,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.25514416594523937,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2559,
+        "fit_s": 1.0811894999351352,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2347.429110776018
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7551.546220716299
+          }
+        },
+        "geometry": 0.26995799632493395,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.2915643419703697,
+        "method": "frozen",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.2429968339856714,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009905254091300603,
+        "setup_s": 0.21182149997912347,
+        "sha256": "41281abe604f2cf0ad89f01e970de5d74e6d695219e0c01ac9bb87cfe09a0319",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2386918340343982,
+        "sse": 144339.69821367878,
+        "wall_s": 0.2558361670235172,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8979187314172448,
+        "writer_peak": 2802450432
+      },
+      "frozen_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2352.776580825151
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7550.765000449455
+          }
+        },
+        "clauses": 409,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.2674775420455262,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2557,
+        "fit_s": 1.0811894999351352,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2352.776580825151
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7550.765000449455
+          }
+        },
+        "geometry": 0.26991841725891413,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.2915262495247661,
+        "method": "frozen",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.2542857499793172,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.009905254091300603,
+        "setup_s": 0.21182149997912347,
+        "sha256": "0f03c14f5c26ad5006175f6990255c320db14fc36915a09513d18e21f26ca3e3",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2498275829711929,
+        "sse": 144318.53629025866,
+        "wall_s": 0.26733816601336,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8986620416253717,
+        "writer_peak": 2802450432
+      },
+      "frozen_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 578,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.3467462919652462,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.0811894999351352,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 2015.9988344074911
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 10071.02665347342
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 12417.91761228819
+          }
+        },
+        "geometry": 0.26771048611053533,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.49078495968983754,
+        "method": "frozen",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.26848995801992714,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "924eea093997525c36cdefcb2b99aeaa133e3da6cdd6c0c73fdbf83fcdbb7267",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.26422570808790624,
+        "sse": 143138.0114679823,
+        "wall_s": 0.28146583307534456,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.856788899900892,
+        "writer_peak": 2802450432
+      },
+      "mean_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 411,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.23155458294786513,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2598,
+        "fit_s": 1.003470915951766,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2778.2717244993487
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 13137.595387311289
+          }
+        },
+        "geometry": 0.340425132171658,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.3611706469145106,
+        "method": "mean",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.2128547909669578,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "fdee5a9d1aae278fca073d285f9bcf16f41e6089306417c72de03c24ff278ad8",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.20860929100308567,
+        "sse": 182016.68967369807,
+        "wall_s": 0.2257810829905793,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8981665014866204,
+        "writer_peak": 2802450432
+      },
+      "mean_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2778.2717244993487
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 13137.595387311289
+          }
+        },
+        "clauses": 411,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.24278462503571063,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2598,
+        "fit_s": 1.003470915951766,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2778.2717244993487
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 13137.595387311289
+          }
+        },
+        "geometry": 0.340425132171658,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.3611706469145106,
+        "method": "mean",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.21609941602218896,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "486538ff04ac29f9eb1ab41ce835d0cc3583b1231fdae733772a63673c4173c4",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2118633750360459,
+        "sse": 182016.68967369807,
+        "wall_s": 0.22906075010541826,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8981665014866204,
+        "writer_peak": 2802450432
+      },
+      "mean_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 582,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.31731020798906684,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.003470915951766,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 2366.012655725336
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 11898.939610755666
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 19167.81460529176
+          }
+        },
+        "geometry": 0.3390354358524943,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.5621079272712416,
+        "method": "mean",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.23364904103800654,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "5191647042457bb6d5a1c7699a8f2425d95c009864c2ff192e418c5aebdfce17",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.22938220796640962,
+        "sse": 181273.65427542332,
+        "wall_s": 0.24651662493124604,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8557978196233895,
+        "writer_peak": 2802450432
+      },
+      "ode_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 4.063125906591058
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2358.2535735410875
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7521.447451553614
+          }
+        },
+        "clauses": 407,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.3179409159347415,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2551,
+        "fit_s": 1.2703678328543901,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2340.346579940767
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7519.830302064943
+          }
+        },
+        "geometry": 0.26999907645274673,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.2898852469134326,
+        "method": "ode",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.3070020000450313,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.00904392764857881,
+        "setup_s": 0.21182149997912347,
+        "sha256": "ac48ad6fe2c034d8a3f0cc0febab13fcc145962f98a3f26fe4000f1e050de4a0",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.3026714170118794,
+        "sse": 144361.66271679333,
+        "wall_s": 0.3201462080469355,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8991575817641229,
+        "writer_peak": 2802450432
+      },
+      "ode_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 410,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.3310398330213502,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2557,
+        "fit_s": 1.2703678328543901,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2344.941925697873
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7517.454901449868
+          }
+        },
+        "geometry": 0.26995773813068696,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.29070374841367835,
+        "method": "ode",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.31891608296427876,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "dcc3d5e9ff9b8168438b6563d998995ed1a71be61885918aa44a17be82e8db6f",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.31449883291497827,
+        "sse": 144339.56016375916,
+        "wall_s": 0.3317205000203103,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8984142715559961,
+        "writer_peak": 2802450432
+      },
+      "ode_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 574,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.40956558391917497,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.2703678328543901,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 2024.4114020530758
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 10089.089665541687
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 12401.434070113657
+          }
+        },
+        "geometry": 0.26766967164954536,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.4907461273894026,
+        "method": "ode",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.32000087504275143,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "c24308f93c939a118e2ab8f7315b9859ef5fdc9781e8f29e8de5789344d099ae",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.31574774999171495,
+        "sse": 143116.18901018423,
+        "wall_s": 0.3333836250239983,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8577799801783944,
+        "writer_peak": 2802450432
+      },
+      "one_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 406,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.23864320805296302,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2571,
+        "fit_s": 1.0312570829410106,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2380.4716449424864
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7702.965695289288
+          }
+        },
+        "geometry": 0.27051490615860796,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.2912628986021544,
+        "method": "one",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.2397263339953497,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "e5e980315a839ecf1da59a918d0041a5ae426e451cb6670965797e0d52c6a68d",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23552966699935496,
+        "sse": 144637.46378617172,
+        "wall_s": 0.2527291659498587,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8994053518334986,
+        "writer_peak": 2802450432
+      },
+      "one_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2381.251405081099
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7699.974721714957
+          }
+        },
+        "clauses": 405,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.2510415830183774,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2575,
+        "fit_s": 1.0312570829410106,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2381.251405081099
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7699.974721714957
+          }
+        },
+        "geometry": 0.27047751010009224,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.2912259980837774,
+        "method": "one",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.22572450002189726,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "06b4b1923be7df976be161e6d98e896993132a210e4c0b46571cad8ecb79b176",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.22146741696633399,
+        "sse": 144617.469061533,
+        "wall_s": 0.23861962498631328,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8996531219028742,
+        "writer_peak": 2802450432
+      },
+      "one_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 571,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.3297507918905467,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.0312570829410106,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 1999.8160928667025
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 9998.165445685026
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 12554.567417669532
+          }
+        },
+        "geometry": 0.268412123656489,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.49149006601676243,
+        "method": "one",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.2412071250146255,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "06aed1538019df9867baaf1cb796bc0f8082bcebdaea1724b4adaf10501d2f36",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.23693699995055795,
+        "sse": 143513.1592799272,
+        "wall_s": 0.25404899998102337,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8585232903865213,
+        "writer_peak": 2802450432
+      },
+      "point_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 427,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.2344482080079615,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2566,
+        "fit_s": 1.0196354589425027,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2754.5044160923744
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 10022.759180802035
+          }
+        },
+        "geometry": 0.29838782424481863,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.3199867367881731,
+        "method": "point",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.23449220799375325,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009905254091300603,
+        "setup_s": 0.21182149997912347,
+        "sha256": "dc1004178314ef04b87bfcca75295be7cb580135aa70ced4559b269b39e95d46",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23028641706332564,
+        "sse": 159540.40661308382,
+        "wall_s": 0.24801350000780076,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8942021803766105,
+        "writer_peak": 2802450432
+      },
+      "point_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2757.096103705097
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 10024.736710475883
+          }
+        },
+        "clauses": 426,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.24698704201728106,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2573,
+        "fit_s": 1.0196354589425027,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2757.096103705097
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 10024.736710475883
+          }
+        },
+        "geometry": 0.29836494647173856,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.31996435455523176,
+        "method": "point",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.22137087502051145,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.009905254091300603,
+        "setup_s": 0.21182149997912347,
+        "sha256": "2f4c0a6f5245b72eaa1aee4bde493d169a5a3a35ef173969300bafc636729f2e",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.21716312505304813,
+        "sse": 159528.1744476835,
+        "wall_s": 0.23464316595345736,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8944499504459861,
+        "writer_peak": 2802450432
+      },
+      "point_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 585,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.3263787089381367,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.0196354589425027,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 1810.5791560017374
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 9738.497199968098
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 14415.648692488554
+          }
+        },
+        "geometry": 0.29580230372066607,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.518873308518997,
+        "method": "point",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.23609712498728186,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "76a9c2e213618e080038094dea0e67c4e0bf60ea5f0d583b2eff790e00cade4c",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.23186870804056525,
+        "sse": 158157.99432205368,
+        "wall_s": 0.24953837506473064,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8550545094152626,
+        "writer_peak": 2802450432
+      },
+      "projection": {
+        "center": 355435.14555636444,
+        "clauses": 4036,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 4036,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 703.0050129048695
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 2495.3652560254895
+          }
+        },
+        "inserted": 0,
+        "retained": 179,
+        "rows": 4036,
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ]
+        ],
+        "sse": 12483.281607364312
+      },
+      "reference": {
+        "center": 355435.14555636444,
+        "clauses": 407,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 2551,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 4.06506329339253
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2358.4409041840136
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7521.463138639161
+          }
+        },
+        "inserted": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "ref_clauses": 1,
+        "ref_error": 0.00019854069000631473,
+        "ref_facts": 1,
+        "retained": 179,
+        "rows": 4036,
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "sse": 144361.7699046227,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ]
+      },
+      "scalar": {
+        "bits": 3,
+        "body": 1514,
+        "center": 355435.14555636444,
+        "clauses": 36,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 314,
+        "fit_s": 0.002878583036363125,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 3399.726772297582
+          },
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 55725.29152943577
+          }
+        },
+        "header": 32,
+        "inserted": 0,
+        "method": "scalar",
+        "padding": 502,
+        "pair_failure": {
+          "actual": "garden",
+          "expected": "office",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [
+            [
+              "get",
+              "Daniel",
+              "",
+              "milk",
+              ""
+            ],
+            [
+              "place",
+              "Daniel",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            13,
+            9
+          ],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the office."
+          ]
+        },
+        "profile": "scalar",
+        "read_s": 0.006052582990378141,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "c60d2ec492ecb7436060c1c1ba75cdfe5bbe2dc5f07aa411d59470557fb90a36",
+        "side": [
+          [
+            7,
+            1,
+            19
+          ],
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            15,
+            1,
+            33
+          ]
+        ],
+        "solve_s": 0.001991707948036492,
+        "sse": 295269.4063065765,
+        "wall_s": 0.01908674999140203,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Daniel went to the garden."
+        ],
+        "writer_peak": 2802450432
+      },
+      "stack_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 408,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.25347508303821087,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2581,
+        "fit_s": 1.0769885419867933,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2470.4110193044485
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7745.180492437341
+          }
+        },
+        "geometry": 0.26904697468188865,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.28979397604515755,
+        "method": "stack",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.2415305000031367,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "dd52cdce4fb0861470c57af40ef256d2b8dfb73b202b29c8cb0775dd6bfd546b",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2371550410753116,
+        "sse": 143852.5980321194,
+        "wall_s": 0.2545167920179665,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8989098116947473,
+        "writer_peak": 2802450432
+      },
+      "stack_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2473.2889423688544
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              63,
+              63
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7747.974272394192
+          }
+        },
+        "clauses": 411,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.2660834590205923,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2583,
+        "fit_s": 1.0769885419867933,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2473.2889423688544
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              63,
+              63
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7747.974272394192
+          }
+        },
+        "geometry": 0.26901282851565017,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.288897016815781,
+        "method": "stack",
+        "overflow": 0,
+        "padding": 0,
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.2548091249773279,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.00904392764857881,
+        "setup_s": 0.21182149997912347,
+        "sha256": "657e1aa797ef7d72cf25dd68530de44ffb7c2989e86f22959cfb14a31a782286",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ]
+        ],
+        "solve_s": 0.2505434579215944,
+        "sse": 143834.34094250872,
+        "wall_s": 0.26805729197803885,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8981665014866204,
+        "writer_peak": 2802450432
+      },
+      "stack_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 573,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.34560849994886667,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.0769885419867933,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 1975.9087143625052
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 9979.687588654184
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 12468.42505758236
+          }
+        },
+        "geometry": 0.26675993938621057,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.48983689066620656,
+        "method": "stack",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.2663310000207275,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "ac97d46711a54b1ee9c6350a93be68355647ed540668e5c4a51769c178138423",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.26207683398388326,
+        "sse": 142629.77822727512,
+        "wall_s": 0.2795791249955073,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8580277502477701,
+        "writer_peak": 2802450432
+      },
+      "svd": {
+        "bits": 3,
+        "body": 1648,
+        "center": 355435.14555636444,
+        "clauses": 6,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 205,
+        "fit_s": 0.004870584001764655,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 614.8019489330719
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 3923.0196668082176
+          },
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 51585.42888232807
+          }
+        },
+        "header": 32,
+        "inserted": 0,
+        "method": "svd",
+        "padding": 368,
+        "pair_failure": {
+          "actual": "bathroom",
+          "expected": "office",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [
+            [
+              "get",
+              "Mary",
+              "",
+              "milk",
+              ""
+            ],
+            [
+              "place",
+              "Mary",
+              "bathroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            10,
+            12
+          ],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the office."
+          ]
+        },
+        "profile": "svd",
+        "read_s": 0.006792915984988213,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "80fffbfb2be8be2ab3251171dd7b0513c03511451672725f23d6b35ccaa2b6fa",
+        "side": [
+          [
+            10,
+            2,
+            20
+          ],
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            17,
+            0,
+            33
+          ]
+        ],
+        "solve_s": 0.002705708029679954,
+        "sse": 316944.0633993309,
+        "wall_s": 0.0197952080052346,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Mary went to the the"
+        ],
+        "writer_peak": 2802450432
+      },
+      "teacher": {
+        "center": 355435.14555636444,
+        "clauses": 4036,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 4036,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 0.0
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 0.0
+          }
+        },
+        "inserted": 0,
+        "retained": 179,
+        "rows": 4036,
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ]
+        ],
+        "sse": 0.0
+      },
+      "tied_meaning": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "chosen": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 3.482913627077266
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2373.098952665064
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7556.892643942236
+          }
+        },
+        "clauses": 396,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.2616837079403922,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2555,
+        "fit_s": 1.0875962089048699,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2359.1666818549606
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7554.524295843169
+          }
+        },
+        "geometry": 0.27012285078268805,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.290875798627622,
+        "method": "tied",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "meaning",
+        "protected": 1021,
+        "read_s": 0.24205854209139943,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.009474590869939707,
+        "setup_s": 0.21182149997912347,
+        "sha256": "9cf1511adadb77048055c6897d37be0c722eab71c00414af8027adecb4193cd4",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23778137506451458,
+        "sse": 144427.84171379858,
+        "wall_s": 0.2553279589628801,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9018830525272548,
+        "writer_peak": 2802450432
+      },
+      "tied_priority": {
+        "adjusted": 0,
+        "bits": 0,
+        "center": 355435.14555636444,
+        "clauses": 399,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.2661461670650169,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2561,
+        "fit_s": 1.0875962089048699,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2362.6838072617525
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              62,
+              62
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 7552.5935581495005
+          }
+        },
+        "geometry": 0.2701026154039029,
+        "header": 32,
+        "inserted": 0,
+        "locations": 330,
+        "loss": 0.29171540307114235,
+        "method": "tied",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4014
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4014
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d588b0964a3027c19897ab309bbcafecf531733c0925ad84f0fcc96cd56fce67",
+        "profile": "priority",
+        "protected": 1021,
+        "read_s": 0.24229670804925263,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.009905254091300603,
+        "setup_s": 0.21182149997912347,
+        "sha256": "b06216003f3cb27f8872312646c8e8918d7b0c89ee6177507eecad8291907e8c",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23798458301462233,
+        "sse": 144417.02236965302,
+        "wall_s": 0.25533508392982185,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9011397423191279,
+        "writer_peak": 2802450432
+      },
+      "tied_state": {
+        "adjusted": 0,
+        "bits": 1128,
+        "center": 355435.14555636444,
+        "clauses": 564,
+        "denials": 179,
+        "empty": 0,
+        "energy": 534674.6537559304,
+        "evaluate_s": 0.34794483392033726,
+        "events": [
+          570,
+          884,
+          232
+        ],
+        "facts": 2892,
+        "fit_s": 1.0875962089048699,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 2028.9420938391243
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 10091.10686664632
+          },
+          "pairs": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 12442.425663544023
+          }
+        },
+        "geometry": 0.2678744901105273,
+        "header": 32,
+        "inserted": 0,
+        "locations": 189,
+        "loss": 0.49095590125177196,
+        "method": "tied",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3555
+          ],
+          "observed": [
+            [
+              "place",
+              "Daniel",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3555
+          ],
+          "question": "Is Daniel in the bedroom?",
+          "source": [
+            "Daniel is in the bedroom."
+          ]
+        },
+        "patch": 0,
+        "payload": "07595bcda29393c095141cc2681db977208eab3960146726ebed286a3bfe707f",
+        "profile": "state",
+        "protected": 584,
+        "read_s": 0.25608725007623434,
+        "reader_peak": 683114496,
+        "residual": 141,
+        "retained": 179,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.21182149997912347,
+        "sha256": "5d93062e4dbe671b9965e65e5a571108e4666fbd9f47f6e6bcef39ab904b5b18",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            57,
+            57,
+            0
+          ]
+        ],
+        "solve_s": 0.25185150001198053,
+        "sse": 143225.70024989257,
+        "wall_s": 0.2690466670319438,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the office."
+        ],
+        "wording": 0.8602576808721506,
+        "writer_peak": 2802450432
+      },
+      "vq": {
+        "bits": 3,
+        "body": 1514,
+        "center": 355435.14555636444,
+        "clauses": 57,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 494,
+        "fit_s": 0.00242937495931983,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 3238.9336264092076
+          },
+          "pairs": [
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 50053.57472768007
+          }
+        },
+        "header": 32,
+        "inserted": 0,
+        "method": "vq",
+        "padding": 502,
+        "pair_failure": {
+          "actual": "bedroom",
+          "expected": "office",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [
+            [
+              "get",
+              "Mary",
+              "",
+              "milk",
+              ""
+            ],
+            [
+              "place",
+              "Mary",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            10,
+            12
+          ],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the office."
+          ]
+        },
+        "profile": "vq",
+        "read_s": 0.005312332999892533,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "8f567c2b52c41b28e909d4bd798831a36dc8590747753fbfff3b493a718f0bb7",
+        "side": [
+          [
+            9,
+            2,
+            19
+          ],
+          [
+            4,
+            0,
+            34
+          ],
+          [
+            26,
+            3,
+            15
+          ]
+        ],
+        "solve_s": 0.0012260000221431255,
+        "sse": 241496.82096724934,
+        "wall_s": 0.018376957974396646,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Mary went to the the"
+        ],
+        "writer_peak": 2802450432
+      },
+      "zero": {
+        "bits": 0,
+        "body": 0,
+        "center": 355435.14555636444,
+        "clauses": 0,
+        "denials": 179,
+        "energy": 534674.6537559304,
+        "facts": 103,
+        "fit_s": 1.4582998119294643e-05,
+        "fixed": {
+          "distant": {
+            "energy": 0.0,
+            "rows": 724,
+            "sse": 0.0
+          },
+          "neighbor": {
+            "energy": 2439.8341254003526,
+            "rows": 2002,
+            "sse": 2439.8341254003526
+          },
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "word_changed": {
+            "energy": 51130.281343899005,
+            "rows": 1310,
+            "sse": 51130.281343899005
+          }
+        },
+        "header": 32,
+        "inserted": 0,
+        "method": "zero",
+        "padding": 2016,
+        "pair_failure": {
+          "actual": "",
+          "expected": "office",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the office."
+          ]
+        },
+        "profile": "zero",
+        "read_s": 0.004431416979059577,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "46b7c4a1068fdeeefc509a91a3e9baa7bc9387bce8cb09e1ec821fec401e4396",
+        "side": [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            5,
+            0,
+            51
+          ]
+        ],
+        "solve_s": 0.0004872919525951147,
+        "sse": 355806.51586506516,
+        "wall_s": 0.017483624978922307,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Mary went to the the"
+        ],
+        "writer_peak": 2802450432
+      }
+    },
+    "source": "e771a49f753dfb3308b89214a3352d6b353559b822d3d9329b8ac33673b3af96",
+    "source_bytes": 118151,
+    "target": "caa7bbc419efd7e14a9b5b6109ee06e577c60c803481e86baab6b2db8b84b574",
+    "versions": 192
+  },
+  "original": {
+    "chosen": {
+      "deep": "deep_priority",
+      "frozen": "frozen_priority",
+      "mean": "mean_priority",
+      "ode": "ode_priority",
+      "one": "one_priority",
+      "point": "point_priority",
+      "stack": "stack_priority",
+      "tied": "tied_priority"
+    },
+    "encoder_s": 1.4231055000564083,
+    "offsets": [
+      0,
+      1382,
+      3396,
+      4036
+    ],
+    "results": {
+      "deep_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 391,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.31381958292331547,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2576,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.2657119169598445,
+        "geometry": 0.2705140744305682,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.278349603335369,
+        "method": "deep",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.30282758292742074,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0030146425495262705,
+        "setup_s": 0.22478954202961177,
+        "sha256": "dc398a9f66b24d2d7c8d24598510c6cf75464e553b5122448ec3088d21e8f207",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.29857120802626014,
+        "sse": 144198.77695310136,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.3177646250696853,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9031219028741329,
+        "writer_peak": 2802450432
+      },
+      "deep_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 392,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.313893000013195,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2586,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.2657119169598445,
+        "geometry": 0.2704769619740464,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.2783119953387085,
+        "method": "deep",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.31256679096259177,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0030146425495262705,
+        "setup_s": 0.22478954202961177,
+        "sha256": "d48ef87b337da5ebc75880224ff97cbbc59c599ac9f585d625caa2f50c7f75b4",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.30842400004621595,
+        "sse": 144178.99398671993,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.3270116669591516,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9028741328047571,
+        "writer_peak": 2802450432
+      },
+      "deep_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 554,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.4132097919937223,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.2657119169598445,
+        "geometry": 0.26827168818101055,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.4913580547236428,
+        "method": "deep",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.3271836250787601,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "6e70776cef7e1c75a3b659f5debc693df8114325ac87a93d7d89a31d644644af",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.32303412503097206,
+        "sse": 143003.46260458432,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.34193137497641146,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8627353815659068,
+        "writer_peak": 2802450432
+      },
+      "frozen_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 395,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.25416812498588115,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2602,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0860454159555957,
+        "geometry": 0.2703992866583635,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.2790941598453311,
+        "method": "frozen",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.25487887498456985,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "c0fe579479cbd7516512b20a7a32a5ed03038942ae84f80d49d1488683819444",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2503296249778941,
+        "sse": 144137.5888008918,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2679706660564989,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9021308225966304,
+        "writer_peak": 2802450432
+      },
+      "frozen_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 397,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.2540239159716293,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2607,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0860454159555957,
+        "geometry": 0.27036746374175574,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.27906134584844583,
+        "method": "frozen",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.24325337505433708,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "9d48d25be73f4e2e65b2044fe37954dd72cdab616755acd1b7b3803a72670628",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23903220798820257,
+        "sse": 144120.62544819535,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2562597090145573,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.901635282457879,
+        "writer_peak": 2802450432
+      },
+      "frozen_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 562,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.35306383296847343,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0860454159555957,
+        "geometry": 0.2682884829564666,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.4913708851779888,
+        "method": "frozen",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.25615179201122373,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "197c9c397fdbd58036b0f17f5ac98e02c7dbcbd7e21db6ef0838ff766719b9d9",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.2519580830121413,
+        "sse": 143012.4151372208,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2692342499503866,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8607532210109019,
+        "writer_peak": 2802450432
+      },
+      "mean_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            315,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 397,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.22425237495917827,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2614,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 0.9972260420909151,
+        "geometry": 0.3411560777283237,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.34898863339229197,
+        "method": "mean",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.22524141694884747,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0030146425495262705,
+        "setup_s": 0.22478954202961177,
+        "sha256": "a7f2167c34599dc3a93b20785f1c1b76d3e078e2898b60d07741102f70a4882a",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2210833749268204,
+        "sse": 181854.82312554485,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2392115000402555,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.901635282457879,
+        "writer_peak": 2802450432
+      },
+      "mean_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            315,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 397,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.22456812497694045,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2614,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 0.9972260420909151,
+        "geometry": 0.3411560777283237,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.34898863339229197,
+        "method": "mean",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.21799633302725852,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0030146425495262705,
+        "setup_s": 0.22478954202961177,
+        "sha256": "6e3527fc880e7085bd3743f3a6a5668ee3e454e575b2aa0ccf2abb8d72cd2de9",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.21288700005970895,
+        "sse": 181854.82312554485,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.231949457898736,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.901635282457879,
+        "writer_peak": 2802450432
+      },
+      "mean_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 565,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.32361600012518466,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 0.9972260420909151,
+        "geometry": 0.3398216277884718,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.5629025433895778,
+        "method": "mean",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.24271358305122703,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "227d4eef831b56070d57112da864012e01323a33141470034b8a3d108617168d",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.23840637505054474,
+        "sse": 181143.48842092056,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2556837910087779,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.860009910802775,
+        "writer_peak": 2802450432
+      },
+      "ode_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 388,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.31755916692782193,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2574,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.2771419170312583,
+        "geometry": 0.27052982098948797,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.278366836514705,
+        "method": "ode",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.31680729205254465,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0030146425495262705,
+        "setup_s": 0.22478954202961177,
+        "sha256": "5f8eff1556d4527ad922e7988834112d577c9a4ba380ba3c761968ad86717e1e",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.3125559580512345,
+        "sse": 144207.17072907116,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.32981604197993875,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9038652130822596,
+        "writer_peak": 2802450432
+      },
+      "ode_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 391,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.31817333307117224,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2574,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.2771419170312583,
+        "geometry": 0.27049198674852176,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.2783275156533226,
+        "method": "ode",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.3182829169090837,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0030146425495262705,
+        "setup_s": 0.22478954202961177,
+        "sha256": "51bbfc2fc9b2002f3d0265a75fc30cafd57c5430ccb79d4b9496f2f5ba98d575",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.3139358329353854,
+        "sse": 144187.0030121575,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.33319050003774464,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9031219028741329,
+        "writer_peak": 2802450432
+      },
+      "ode_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 553,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.4166198750026524,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.2771419170312583,
+        "geometry": 0.26827578437847976,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.4913626464612508,
+        "method": "ode",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.33181450003758073,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "8688c46429fd5841e977374e467394d913f783b829fcbd7279bef37ebc22517a",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.32760704099200666,
+        "sse": 143005.64610156673,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.34699120896402746,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8629831516352825,
+        "writer_peak": 2802450432
+      },
+      "one_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            318,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 400,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.23760833300184458,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2601,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0368734989315271,
+        "geometry": 0.27104515740081153,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.27973755288708535,
+        "method": "one",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.22642154106870294,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "8f538c8c3ede68a88eee7cc9781f1cc9dcf08590d79e775a393e0208fcb65b28",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.22214566601905972,
+        "sse": 144481.87318360587,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.23983370896894485,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9008919722497523,
+        "writer_peak": 2802450432
+      },
+      "one_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            318,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 399,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.23772074992302805,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2602,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0368734989315271,
+        "geometry": 0.2710152489360723,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.2797081399624849,
+        "method": "one",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.2393822498852387,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "2df16d1f943253fdabcfdbe1c5cb90f31380b33df6cc6c9781f43c6c4cba3271",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23524366691708565,
+        "sse": 144465.9303383213,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.25250924995634705,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9011397423191279,
+        "writer_peak": 2802450432
+      },
+      "one_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 570,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.33675487397704273,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0368734989315271,
+        "geometry": 0.2691089215039085,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.4921873594043208,
+        "method": "one",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.2515870420029387,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "2d6fdbee21496af3565a7c609d40e051b612ea4665e93e9e98c5be1f63eeba51",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.24738633399829268,
+        "sse": 143449.7536947629,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2645620839903131,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8587710604558969,
+        "writer_peak": 2802450432
+      },
+      "point_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 404,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.23355999996419996,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2602,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0251662080409005,
+        "geometry": 0.29929886762282554,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.3079892809485444,
+        "method": "point",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.22271170804742724,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "4bcc33eca08b64d29ab0bb27da90610cea229d009b9839e7ce50e30f2c471ec5",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.21848779101856053,
+        "sse": 159542.6439290018,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.235857916995883,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8999008919722498,
+        "writer_peak": 2802450432
+      },
+      "point_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 405,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.23399145796429366,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2606,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0251662080409005,
+        "geometry": 0.29929506521031307,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.30798498299589316,
+        "method": "point",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.2294875419465825,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "67fddb2d8de68df1a7dd33f07cc6989f25c38c2a5fb25bf6061ce4164fe981e6",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.2252665419364348,
+        "sse": 159540.61703544765,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.24274429201614112,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.8996531219028742,
+        "writer_peak": 2802450432
+      },
+      "point_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 560,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.33282520808279514,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.0251662080409005,
+        "geometry": 0.2965012548106198,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.5195846481124196,
+        "method": "point",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.24820987496059388,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "7005ef603e762df24cf6556ed10f69a4ea5440616a8c7906ae68927d96c8eb27",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.24390024994499981,
+        "sse": 158051.3634965231,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2614286249736324,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8612487611496531,
+        "writer_peak": 2802450432
+      },
+      "projection": {
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            320,
+            320,
+            0
+          ]
+        ],
+        "center": 353965.31576148426,
+        "clauses": 4036,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 4036,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "inserted": 0,
+        "retained": 147,
+        "rows": 4036,
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ]
+        ],
+        "sse": 12453.733081473165,
+        "suffix": [
+          [
+            0,
+            960,
+            959
+          ],
+          [
+            2,
+            958,
+            957
+          ],
+          [
+            9,
+            951,
+            950
+          ]
+        ]
+      },
+      "reference": {
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "center": 353965.31576148426,
+        "clauses": 391,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 2574,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "inserted": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "ref_clauses": 0,
+        "ref_error": 0.00020301061058205038,
+        "ref_facts": 0,
+        "retained": 147,
+        "rows": 4036,
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "sse": 144186.9309143898,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ]
+      },
+      "scalar": {
+        "bench": [
+          [
+            62,
+            3,
+            95
+          ],
+          [
+            0,
+            0,
+            320
+          ],
+          [
+            99,
+            22,
+            150
+          ]
+        ],
+        "bits": 3,
+        "body": 1514,
+        "center": 353965.31576148426,
+        "clauses": 28,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 315,
+        "failure": {
+          "actual": "",
+          "expected": "kitchen",
+          "expected_rows": [
+            16,
+            9
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the apple?",
+          "source": [
+            "John dropped the apple.",
+            "John went to the kitchen."
+          ]
+        },
+        "fit_s": 0.0028420829912647605,
+        "header": 32,
+        "inserted": 0,
+        "method": "scalar",
+        "padding": 502,
+        "pair_failure": {
+          "actual": "garden",
+          "expected": "hallway",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [
+            [
+              "get",
+              "Daniel",
+              "",
+              "milk",
+              ""
+            ],
+            [
+              "place",
+              "Daniel",
+              "garden",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            13,
+            9
+          ],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the hallway."
+          ]
+        },
+        "profile": "scalar",
+        "read_s": 0.006242582923732698,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "0c7df830b221a0a07b66f16a4cc076ad2043f91599f12639f69d942af2d5d92e",
+        "side": [
+          [
+            11,
+            2,
+            19
+          ],
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            16,
+            7,
+            33
+          ]
+        ],
+        "solve_s": 0.0020675419364124537,
+        "sse": 293843.3167746595,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.020746042020618916,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Daniel went to the garden."
+        ],
+        "writer_peak": 2802450432
+      },
+      "stack_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 396,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.2530575830023736,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2600,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.083160791080445,
+        "geometry": 0.26984620709536156,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.2785405847421904,
+        "method": "stack",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bathroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.24063262494746596,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "b769fc5b31b3c206b686dd127fc613167db9bafb94a593ca2a72df59da2c6c20",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.23633174994029105,
+        "sse": 143842.76718500908,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.25536045897752047,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9018830525272548,
+        "writer_peak": 2802450432
+      },
+      "stack_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 395,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.2534207080025226,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2597,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.083160791080445,
+        "geometry": 0.26982114655225553,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.27851601973922313,
+        "method": "stack",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bathroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.25324066693428904,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "c90212d23667fe9e46facd21d325decf49164cb92107171cd58298897257447b",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.24885912495665252,
+        "sse": 143829.40854674496,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.26798424997832626,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9021308225966304,
+        "writer_peak": 2802450432
+      },
+      "stack_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 562,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.3518929580459371,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.083160791080445,
+        "geometry": 0.2676979736617958,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.4907803758833181,
+        "method": "stack",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.2671674999874085,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "fdce37b14b97c6079855d5a7725c55a750f7e0499c866a9913b35d0ccc21f0e7",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.26293333305511624,
+        "sse": 142697.6414299739,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.28149004199076444,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8607532210109019,
+        "writer_peak": 2802450432
+      },
+      "svd": {
+        "bench": [
+          [
+            29,
+            3,
+            225
+          ],
+          [
+            0,
+            0,
+            320
+          ],
+          [
+            98,
+            20,
+            150
+          ]
+        ],
+        "bits": 3,
+        "body": 1648,
+        "center": 353965.31576148426,
+        "clauses": 16,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 240,
+        "failure": {
+          "actual": "",
+          "expected": "kitchen",
+          "expected_rows": [
+            16,
+            9
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the apple?",
+          "source": [
+            "John dropped the apple.",
+            "John went to the kitchen."
+          ]
+        },
+        "fit_s": 0.0047649170737713575,
+        "header": 32,
+        "inserted": 0,
+        "method": "svd",
+        "padding": 368,
+        "pair_failure": {
+          "actual": "",
+          "expected": "hallway",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the hallway."
+          ]
+        },
+        "profile": "svd",
+        "read_s": 0.006831708014942706,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "7749c9bbb24b4b1350e4e4af389dc93d6fc37bd7c035c160fa325e768186bd77",
+        "side": [
+          [
+            7,
+            2,
+            47
+          ],
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            13,
+            3,
+            33
+          ]
+        ],
+        "solve_s": 0.0027422920102253556,
+        "sse": 315765.3962689568,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.021925040986388922,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Mary went to the the"
+        ],
+        "writer_peak": 2802450432
+      },
+      "teacher": {
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            320,
+            320,
+            0
+          ]
+        ],
+        "center": 353965.31576148426,
+        "clauses": 4036,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 4036,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "inserted": 0,
+        "retained": 147,
+        "rows": 4036,
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ]
+        ],
+        "sse": 0.0,
+        "suffix": [
+          [
+            0,
+            960,
+            959
+          ],
+          [
+            2,
+            958,
+            957
+          ],
+          [
+            9,
+            951,
+            950
+          ]
+        ]
+      },
+      "tied_meaning": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 381,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.2527553749969229,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2581,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.082304417155683,
+        "geometry": 0.2706237207877242,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.2793255315366343,
+        "method": "tied",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "meaning",
+        "protected": 1036,
+        "read_s": 0.2527848749887198,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "2bc5bb744e516760c21c686340c026efc9b430042e52594ac4c12997f9b1c7ce",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.24864341598004103,
+        "sse": 144257.22445026963,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.267204915988259,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.905599603567889,
+        "writer_peak": 2802450432
+      },
+      "tied_priority": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            317,
+            314,
+            0
+          ]
+        ],
+        "bits": 0,
+        "center": 353965.31576148426,
+        "clauses": 382,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.253214625059627,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2582,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.082304417155683,
+        "geometry": 0.2706055075507889,
+        "header": 32,
+        "inserted": 0,
+        "locations": 335,
+        "loss": 0.27930682275956026,
+        "method": "tied",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            4031
+          ],
+          "observed": [
+            [
+              "place",
+              "John",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            4031
+          ],
+          "question": "Is John in the hallway?",
+          "source": [
+            "John is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "d1b0d1ead323beb6fe2ca21e56f77720b24d3f22e54371ac13a3c0c4a0d87210",
+        "profile": "priority",
+        "protected": 1036,
+        "read_s": 0.2415442910278216,
+        "reader_peak": 683114496,
+        "residual": 0,
+        "retained": 147,
+        "rows": 4036,
+        "selected": true,
+        "sem": 0.0034453057708871662,
+        "setup_s": 0.22478954202961177,
+        "sha256": "4abac96d6f84b25315fd153adaea589e291849495eb246094608f82701593ed7",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            63,
+            63,
+            0
+          ]
+        ],
+        "solve_s": 0.237336291000247,
+        "sse": 144247.51580018937,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.25468437501695007,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the the"
+        ],
+        "wording": 0.9053518334985133,
+        "writer_peak": 2802450432
+      },
+      "tied_state": {
+        "adjusted": 0,
+        "bench": [
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            319,
+            319,
+            0
+          ],
+          [
+            237,
+            180,
+            0
+          ]
+        ],
+        "bits": 1248,
+        "center": 353965.31576148426,
+        "clauses": 546,
+        "denials": 147,
+        "empty": 0,
+        "energy": 533054.6192712509,
+        "evaluate_s": 0.35154487506952137,
+        "events": [
+          570,
+          884,
+          227
+        ],
+        "facts": 2921,
+        "failure": {
+          "actual": "apple",
+          "expected": "milk",
+          "expected_rows": [
+            1896
+          ],
+          "observed": [
+            [
+              "give",
+              "Mary",
+              "",
+              "apple",
+              "Fred"
+            ]
+          ],
+          "observed_rows": [
+            1898
+          ],
+          "question": "What did Mary give to Fred?",
+          "source": [
+            "Mary gave the milk to Fred."
+          ]
+        },
+        "fit_s": 1.082304417155683,
+        "geometry": 0.2684767750789622,
+        "header": 32,
+        "inserted": 0,
+        "locations": 179,
+        "loss": 0.4915671059427045,
+        "method": "tied",
+        "overflow": 0,
+        "padding": 0,
+        "pair_failure": {
+          "actual": "no",
+          "expected": "yes",
+          "expected_rows": [
+            3410
+          ],
+          "observed": [
+            [
+              "place",
+              "Sandra",
+              "kitchen",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            3410
+          ],
+          "question": "Is Sandra in the hallway?",
+          "source": [
+            "Sandra is in the hallway."
+          ]
+        },
+        "patch": 0,
+        "payload": "5db2421c798eeae035e88db34d13675a0cf8c4b89b7efdae283b1a55a8e67b2e",
+        "profile": "state",
+        "protected": 552,
+        "read_s": 0.2567439579870552,
+        "reader_peak": 683114496,
+        "residual": 156,
+        "retained": 147,
+        "rows": 4036,
+        "selected": false,
+        "sem": 0.11068044788975022,
+        "setup_s": 0.22478954202961177,
+        "sha256": "284189e23c78413b8696fb17475f087908dc3b32278f4971d8eef239fb3c7989",
+        "side": [
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ],
+          [
+            35,
+            35,
+            0
+          ]
+        ],
+        "solve_s": 0.2524989580269903,
+        "sse": 143112.78512288947,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.2711208750260994,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "John went to the kitchen."
+        ],
+        "wording": 0.8647175421209118,
+        "writer_peak": 2802450432
+      },
+      "vq": {
+        "bench": [
+          [
+            84,
+            11,
+            95
+          ],
+          [
+            11,
+            0,
+            259
+          ],
+          [
+            149,
+            41,
+            67
+          ]
+        ],
+        "bits": 3,
+        "body": 1514,
+        "center": 353965.31576148426,
+        "clauses": 59,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 502,
+        "failure": {
+          "actual": "",
+          "expected": "kitchen",
+          "expected_rows": [
+            16,
+            9
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the apple?",
+          "source": [
+            "John dropped the apple.",
+            "John went to the kitchen."
+          ]
+        },
+        "fit_s": 0.0028045830549672246,
+        "header": 32,
+        "inserted": 0,
+        "method": "vq",
+        "padding": 502,
+        "pair_failure": {
+          "actual": "bedroom",
+          "expected": "hallway",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [
+            [
+              "get",
+              "Mary",
+              "",
+              "milk",
+              ""
+            ],
+            [
+              "place",
+              "Mary",
+              "bedroom",
+              "",
+              ""
+            ]
+          ],
+          "observed_rows": [
+            10,
+            12
+          ],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the hallway."
+          ]
+        },
+        "profile": "vq",
+        "read_s": 0.005482000065967441,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "405f7e9564e584144bd9999eda53115d27e47851f5bd30bce59cbe8e100d1704",
+        "side": [
+          [
+            17,
+            4,
+            19
+          ],
+          [
+            10,
+            0,
+            34
+          ],
+          [
+            23,
+            14,
+            15
+          ]
+        ],
+        "solve_s": 0.0013368750223889947,
+        "sse": 240621.9407240013,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.021044042077846825,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Mary went to the the"
+        ],
+        "writer_peak": 2802450432
+      },
+      "zero": {
+        "bench": [
+          [
+            0,
+            0,
+            320
+          ],
+          [
+            0,
+            0,
+            320
+          ],
+          [
+            44,
+            4,
+            241
+          ]
+        ],
+        "bits": 0,
+        "body": 0,
+        "center": 353965.31576148426,
+        "clauses": 0,
+        "denials": 147,
+        "energy": 533054.6192712509,
+        "facts": 99,
+        "failure": {
+          "actual": "",
+          "expected": "kitchen",
+          "expected_rows": [
+            16,
+            9
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the apple?",
+          "source": [
+            "John dropped the apple.",
+            "John went to the kitchen."
+          ]
+        },
+        "fit_s": 1.3666925951838493e-05,
+        "header": 32,
+        "inserted": 0,
+        "method": "zero",
+        "padding": 2016,
+        "pair_failure": {
+          "actual": "",
+          "expected": "hallway",
+          "expected_rows": [
+            13,
+            5
+          ],
+          "observed": [],
+          "observed_rows": [],
+          "question": "Where is the milk?",
+          "source": [
+            "Sandra picked up the milk there.",
+            "Sandra went back to the hallway."
+          ]
+        },
+        "profile": "zero",
+        "read_s": 0.004404000006616116,
+        "reader_peak": 683114496,
+        "retained": 0,
+        "rows": 4036,
+        "selected": true,
+        "sha256": "46b7c4a1068fdeeefc509a91a3e9baa7bc9387bce8cb09e1ec821fec401e4396",
+        "side": [
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            0,
+            0,
+            64
+          ],
+          [
+            8,
+            2,
+            51
+          ]
+        ],
+        "solve_s": 0.00044724997133016586,
+        "sse": 354365.3148933527,
+        "suffix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ]
+        ],
+        "wall_s": 0.01873345801141113,
+        "word_failure": [
+          0,
+          "John went back to the kitchen.",
+          "Mary went to the the"
+        ],
+        "writer_peak": 2802450432
+      }
+    },
+    "source": "3e33cf31eb09aa044f25411891f64f5f86c51e459584ac6487f86143192d911e",
+    "source_bytes": 118208,
+    "target": "dcba1f6ce4b5e750860039176d63755b32f6e391942cbf663f69351dc2c9e6c5",
+    "versions": 192
+  }
+}

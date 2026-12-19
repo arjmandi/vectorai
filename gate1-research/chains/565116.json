@@ -1,0 +1,1214 @@
+{
+  "0-0": {
+    "ode": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.0420015420531854,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.12745279201772064,
+        "reader_peak": 42418176,
+        "sha256": "7365d98af005c2ce24beb61c0716c1b6c9705eb29f76a26a5512f4d6bfbcdf77",
+        "solve_s": 0.1263445420190692,
+        "sse": 117.45775892516113,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03598725004121661,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.1264970829943195,
+        "reader_peak": 42418176,
+        "sha256": "15e1ab47a64afe9867da8384bbdd321693ad75a9d038cdd5369bffbb2b89520d",
+        "solve_s": 0.12540754105430096,
+        "sse": 116.2630327979179,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "both": 192,
+      "changed": 192
+    },
+    "off": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 252,
+        "failure": [
+          "Fred handed the apple to Jeff.",
+          {
+            "answer": "Fred",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03635025001130998,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.0386235419427976,
+        "reader_peak": 42418176,
+        "sha256": "35fe3077d9c970c3c5da3c21085b8d44cd7c1b57579944e605551c6d03adf925",
+        "solve_s": 0.03752658294979483,
+        "sse": 4157.641322256159,
+        "strict": 50,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 253,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03613520902581513,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03820604202337563,
+        "reader_peak": 42418176,
+        "sha256": "2a84cca9f8bee089ce70aa62a0c3723a83f676d60de6c59d1fd888ebe9262ca5",
+        "solve_s": 0.03710695798508823,
+        "sse": 4179.284715598219,
+        "strict": 56,
+        "writer_peak": 552583168
+      },
+      "both": 0,
+      "changed": 0
+    },
+    "one": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 303,
+        "failure": [
+          "Fred handed the apple to Jeff.",
+          {
+            "answer": "Fred",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.036330125061795115,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03796533297281712,
+        "reader_peak": 42418176,
+        "sha256": "c3edaf3b0187b61efac172be2746af527e4a7a4e7ad4e7d7632a06ab5e4115c4",
+        "solve_s": 0.036872582975775,
+        "sse": 3770.9036462726804,
+        "strict": 54,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 301,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Fred",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Fred",
+            "",
+            "apple",
+            "Jeff"
+          ]
+        ],
+        "fit_s": 0.035795875010080636,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03840658301487565,
+        "reader_peak": 42418176,
+        "sha256": "77c93e306d1772788161b848d395c99fb0f56cdd99c5f3284d8f81b80e7e5f09",
+        "solve_s": 0.0373444160213694,
+        "sse": 3808.8401715394148,
+        "strict": 56,
+        "writer_peak": 552583168
+      },
+      "both": 28,
+      "changed": 102
+    },
+    "scan": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03816645801998675,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.04005924996454269,
+        "reader_peak": 42418176,
+        "sha256": "37909a7180437c4e906b50ed4da03047c10df8bfa53fe371d93bfd38ae84ab5a",
+        "solve_s": 0.03880441701039672,
+        "sse": 117.45775892516113,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03592495806515217,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03966641705483198,
+        "reader_peak": 42418176,
+        "sha256": "0f618c3032db6a6835ab26803a441653cbaed023e8fec24aed33cbac42202fcb",
+        "solve_s": 0.03856220899615437,
+        "sse": 116.2630327979179,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "both": 192,
+      "changed": 192
+    }
+  },
+  "0-1": {
+    "ode": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.035659207962453365,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.12537958391476423,
+        "reader_peak": 42418176,
+        "sha256": "b59c848cdb8daffe73dc72d19fa8f48cf98336d0bc5440635433e2f2317262b5",
+        "solve_s": 0.12427170900627971,
+        "sse": 117.45775892516113,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.047159124980680645,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.12676550005562603,
+        "reader_peak": 42418176,
+        "sha256": "047f1500ded54cce9beca93a3975a51e8cb2b52439d53c039ba1eeac5ff6e921",
+        "solve_s": 0.12560883397236466,
+        "sse": 116.2630327979179,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "both": 192,
+      "changed": 192
+    },
+    "off": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 252,
+        "failure": [
+          "Fred handed the apple to Jeff.",
+          {
+            "answer": "Fred",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.037130624987185,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03783087502233684,
+        "reader_peak": 42418176,
+        "sha256": "8ebabca40e198556d06accec157efbe8a5231a2318cec8c90b0234de523cf451",
+        "solve_s": 0.03676616703160107,
+        "sse": 4157.641322256159,
+        "strict": 50,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 253,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03692508302628994,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03825145901646465,
+        "reader_peak": 42418176,
+        "sha256": "74809579fca7faa46b6a123f3393e007076f44ace2f5d63ad2fd0bd624f5a7e2",
+        "solve_s": 0.03715495904907584,
+        "sse": 4179.284715598219,
+        "strict": 56,
+        "writer_peak": 552583168
+      },
+      "both": 0,
+      "changed": 0
+    },
+    "one": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 303,
+        "failure": [
+          "Fred handed the apple to Jeff.",
+          {
+            "answer": "Fred",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.036941500031389296,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.047909292043186724,
+        "reader_peak": 42418176,
+        "sha256": "09b62aa74d7513eba44cfc881818ef5583f383438bd3d4e2639d8d67d60193dd",
+        "solve_s": 0.04613387503195554,
+        "sse": 3770.9036462726804,
+        "strict": 54,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 301,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Fred",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Fred",
+            "",
+            "apple",
+            "Jeff"
+          ]
+        ],
+        "fit_s": 0.035792832961305976,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03807145799510181,
+        "reader_peak": 42418176,
+        "sha256": "e0fe0fafe4d7a477e339ce1904f40196cbdf226abb4597d32a6a2fcfb956784a",
+        "solve_s": 0.036984457983635366,
+        "sse": 3808.8401715394148,
+        "strict": 56,
+        "writer_peak": 552583168
+      },
+      "both": 28,
+      "changed": 102
+    },
+    "scan": {
+      "0": {
+        "energy": 4830.537481103507,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.037884707911871374,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03864579100627452,
+        "reader_peak": 42418176,
+        "sha256": "ffc85dcda8e7a97ca42902e54e2af87b737bafcd20fd7f5fbb812af898371ddf",
+        "solve_s": 0.03740812500473112,
+        "sse": 117.45775892516113,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4833.2669585217445,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03550354193430394,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03927770908921957,
+        "reader_peak": 42418176,
+        "sha256": "d11819c1e935e8651e778c4f09546cfa54c6c832105ea7ebc94e87d9a1f7c1be",
+        "solve_s": 0.03814620908815414,
+        "sse": 116.2630327979179,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "both": 192,
+      "changed": 192
+    }
+  },
+  "1-0": {
+    "ode": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 535,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Fred",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Fred",
+            "",
+            "apple",
+            "Jeff"
+          ]
+        ],
+        "fit_s": 0.03626291698310524,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.12520483403932303,
+        "reader_peak": 42418176,
+        "sha256": "7365d98af005c2ce24beb61c0716c1b6c9705eb29f76a26a5512f4d6bfbcdf77",
+        "solve_s": 0.12394300010055304,
+        "sse": 1634.3003397578577,
+        "strict": 98,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 535,
+        "failure": [
+          "Mary handed the apple to Bill.",
+          {
+            "answer": "Mary",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Jeff",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Jeff",
+            "",
+            "apple",
+            "Mary"
+          ]
+        ],
+        "fit_s": 0.04165870801080018,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.12617425003554672,
+        "reader_peak": 42418176,
+        "sha256": "15e1ab47a64afe9867da8384bbdd321693ad75a9d038cdd5369bffbb2b89520d",
+        "solve_s": 0.12507266597822309,
+        "sse": 1658.9410309873113,
+        "strict": 98,
+        "writer_peak": 552583168
+      },
+      "both": 98,
+      "changed": 192
+    },
+    "off": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 250,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03639445803128183,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.0381025830283761,
+        "reader_peak": 42418176,
+        "sha256": "35fe3077d9c970c3c5da3c21085b8d44cd7c1b57579944e605551c6d03adf925",
+        "solve_s": 0.03700750006828457,
+        "sse": 4167.405993305356,
+        "strict": 54,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 259,
+        "failure": [
+          "Mary handed the apple to Bill.",
+          {
+            "answer": "Mary",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03672049997840077,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03772124997340143,
+        "reader_peak": 42418176,
+        "sha256": "2a84cca9f8bee089ce70aa62a0c3723a83f676d60de6c59d1fd888ebe9262ca5",
+        "solve_s": 0.03666041698306799,
+        "sse": 4130.471648968163,
+        "strict": 62,
+        "writer_peak": 552583168
+      },
+      "both": 0,
+      "changed": 0
+    },
+    "one": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 294,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03562208393123001,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.05317741702310741,
+        "reader_peak": 42418176,
+        "sha256": "c3edaf3b0187b61efac172be2746af527e4a7a4e7ad4e7d7632a06ab5e4115c4",
+        "solve_s": 0.05206783302128315,
+        "sse": 3840.098112378388,
+        "strict": 60,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 294,
+        "failure": [
+          "Mary handed the apple to Bill.",
+          {
+            "answer": "Mary",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Fred",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Fred",
+            "",
+            "apple",
+            "Jeff"
+          ]
+        ],
+        "fit_s": 0.035477375029586256,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03875141707248986,
+        "reader_peak": 42418176,
+        "sha256": "77c93e306d1772788161b848d395c99fb0f56cdd99c5f3284d8f81b80e7e5f09",
+        "solve_s": 0.0376601250609383,
+        "sse": 3869.877873773371,
+        "strict": 62,
+        "writer_peak": 552583168
+      },
+      "both": 30,
+      "changed": 102
+    },
+    "scan": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 535,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Fred",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Fred",
+            "",
+            "apple",
+            "Jeff"
+          ]
+        ],
+        "fit_s": 0.03586395794991404,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.03866800002288073,
+        "reader_peak": 42418176,
+        "sha256": "37909a7180437c4e906b50ed4da03047c10df8bfa53fe371d93bfd38ae84ab5a",
+        "solve_s": 0.0375619160477072,
+        "sse": 1634.3003397578577,
+        "strict": 98,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 535,
+        "failure": [
+          "Mary handed the apple to Bill.",
+          {
+            "answer": "Mary",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Jeff",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Jeff",
+            "",
+            "apple",
+            "Mary"
+          ]
+        ],
+        "fit_s": 0.03594950004480779,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1563,
+        "patch_bytes": 0,
+        "read_s": 0.04032670799642801,
+        "reader_peak": 42418176,
+        "sha256": "0f618c3032db6a6835ab26803a441653cbaed023e8fec24aed33cbac42202fcb",
+        "solve_s": 0.038266582996584475,
+        "sse": 1658.9410309873113,
+        "strict": 98,
+        "writer_peak": 552583168
+      },
+      "both": 98,
+      "changed": 192
+    }
+  },
+  "1-1": {
+    "ode": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03715716698206961,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.11987499997485429,
+        "reader_peak": 42418176,
+        "sha256": "bd41ad61c4e4bc3e28ae16b5b679bf928136915d9bf1de7ccfdc638a20124781",
+        "solve_s": 0.11865249997936189,
+        "sse": 115.39637822995873,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.036721207899972796,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.12014062504749745,
+        "reader_peak": 42418176,
+        "sha256": "c21986875e976f0e371ef2d635c47307b11bcba3cc1b5a4fc5810914c097a4e4",
+        "solve_s": 0.11903429205995053,
+        "sse": 119.48433424935688,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "both": 192,
+      "changed": 192
+    },
+    "off": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 286,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.03599750006105751,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.0378055420005694,
+        "reader_peak": 42418176,
+        "sha256": "ec8d1a05283810a3cc72bf9f1aa2300070fe5f2f522e343a17104eb3deddb8c4",
+        "solve_s": 0.0367322500096634,
+        "sse": 3839.5036412162094,
+        "strict": 68,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 290,
+        "failure": [
+          "Mary handed the apple to Bill.",
+          {
+            "answer": "Mary",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Bill",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Bill",
+            "",
+            "apple",
+            "Fred"
+          ]
+        ],
+        "fit_s": 0.036849417025223374,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.03785029205027968,
+        "reader_peak": 42418176,
+        "sha256": "09148e285b5adf85dfe2950cdeeb12c96c98fdeb96560e1cacfb4381a208f44f",
+        "solve_s": 0.036746042082086205,
+        "sse": 3836.101096255795,
+        "strict": 68,
+        "writer_peak": 552583168
+      },
+      "both": 16,
+      "changed": 16
+    },
+    "one": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 360,
+        "failure": [
+          "Jeff handed the apple to Mary.",
+          {
+            "answer": "Jeff",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Fred",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Fred",
+            "",
+            "apple",
+            "Jeff"
+          ]
+        ],
+        "fit_s": 0.03644629195332527,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.03880316601134837,
+        "reader_peak": 42418176,
+        "sha256": "0b67e60693472694547257f5ed8500442dceb5d191c3ff22cd171c3b564dcbcb",
+        "solve_s": 0.0376766660483554,
+        "sse": 3236.5550351389447,
+        "strict": 80,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 357,
+        "failure": [
+          "Mary handed the apple to Bill.",
+          {
+            "answer": "Mary",
+            "prefix": 18,
+            "question": "Who gave the apple?",
+            "story": 0,
+            "support": [
+              15
+            ]
+          },
+          [
+            "Jeff",
+            [
+              15
+            ]
+          ],
+          [
+            "give",
+            "Jeff",
+            "",
+            "apple",
+            "Mary"
+          ]
+        ],
+        "fit_s": 0.04490804101806134,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.04189295892138034,
+        "reader_peak": 42418176,
+        "sha256": "58014dcf4281ae184f04c019d998af13bf855e8bf40a118ab5b5379e4600decf",
+        "solve_s": 0.040778374997898936,
+        "sse": 3289.2349519200634,
+        "strict": 74,
+        "writer_peak": 552583168
+      },
+      "both": 58,
+      "changed": 138
+    },
+    "scan": {
+      "0": {
+        "energy": 4822.518843011844,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03778775001410395,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.03850795794278383,
+        "reader_peak": 42418176,
+        "sha256": "e2a225199efa3407797f925f880b5ff95ec43b8863c52a1b70f27b7d97d38439",
+        "solve_s": 0.037409707903862,
+        "sse": 115.39637822995873,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "1": {
+        "energy": 4825.558751750719,
+        "events": 453,
+        "facts": 699,
+        "fit_s": 0.03687237505801022,
+        "header": 32,
+        "location_bytes": 0,
+        "locations": 0,
+        "n": 699,
+        "omitted": 0,
+        "pad": 1422,
+        "patch_bytes": 141,
+        "read_s": 0.0393490829737857,
+        "reader_peak": 42418176,
+        "sha256": "93b60ae3a35fa0e5c586f1a50fdeb95c10a21f85b49d15de1c3b9fefdfec3d4d",
+        "solve_s": 0.03824104194063693,
+        "sse": 119.48433424935688,
+        "strict": 192,
+        "writer_peak": 552583168
+      },
+      "both": 192,
+      "changed": 192
+    }
+  }
+}

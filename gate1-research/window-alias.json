@@ -1,0 +1,337 @@
+{
+  "prefix": 3934,
+  "question": "Is Daniel in the garden?",
+  "records": {
+    "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45": {
+      "answer": "yes",
+      "confidence": 0.0,
+      "evidence": [
+        3933
+      ],
+      "fact": [
+        "place",
+        "Daniel",
+        "garden",
+        "",
+        ""
+      ],
+      "method": "ode",
+      "profile": "priority"
+    },
+    "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604": {
+      "answer": "yes",
+      "confidence": 0.0,
+      "evidence": [
+        3933
+      ],
+      "fact": [
+        "place",
+        "Daniel",
+        "garden",
+        "",
+        ""
+      ],
+      "method": "deep",
+      "profile": "priority"
+    },
+    "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5": {
+      "answer": "no",
+      "confidence": 0.0,
+      "evidence": [
+        3933
+      ],
+      "fact": [
+        "place",
+        "Daniel",
+        "kitchen",
+        "",
+        ""
+      ],
+      "method": "mean",
+      "profile": "priority"
+    },
+    "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc": {
+      "answer": "no",
+      "confidence": 0.0,
+      "evidence": [
+        3933
+      ],
+      "fact": [
+        "place",
+        "Daniel",
+        "bedroom",
+        "",
+        ""
+      ],
+      "method": "stack",
+      "profile": "priority"
+    },
+    "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba": {
+      "answer": "no",
+      "confidence": 0.0,
+      "evidence": [
+        3933
+      ],
+      "fact": [
+        "place",
+        "Daniel",
+        "bedroom",
+        "",
+        ""
+      ],
+      "method": "point",
+      "profile": "priority"
+    }
+  },
+  "row": 3933,
+  "source": 7,
+  "summary": {
+    "deep": {
+      "correct": 1,
+      "forced_answers": 1,
+      "forced_evidence": 5,
+      "records": 1,
+      "verified": 1
+    },
+    "mean": {
+      "correct": 5,
+      "forced_answers": 1,
+      "forced_evidence": 5,
+      "records": 1,
+      "verified": 1
+    },
+    "ode": {
+      "correct": 1,
+      "forced_answers": 1,
+      "forced_evidence": 5,
+      "records": 1,
+      "verified": 1
+    },
+    "point": {
+      "correct": 5,
+      "forced_answers": 1,
+      "forced_evidence": 5,
+      "records": 1,
+      "verified": 1
+    },
+    "stack": {
+      "correct": 5,
+      "forced_answers": 1,
+      "forced_evidence": 5,
+      "records": 1,
+      "verified": 1
+    }
+  },
+  "variants": {
+    "bathroom": {
+      "methods": {
+        "deep": {
+          "correct": false,
+          "sha256": "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604",
+          "verified": false
+        },
+        "mean": {
+          "correct": true,
+          "sha256": "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5",
+          "verified": false
+        },
+        "ode": {
+          "correct": false,
+          "sha256": "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45",
+          "verified": false
+        },
+        "point": {
+          "correct": true,
+          "sha256": "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba",
+          "verified": false
+        },
+        "stack": {
+          "correct": true,
+          "sha256": "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc",
+          "verified": false
+        }
+      },
+      "target": "Daniel moved to the bathroom.",
+      "target_sha": "feecfc0e45d189a8cb99167beda9c89cdee2017db0c3f8f037d98178d30bb1f1",
+      "teacher": "no",
+      "teacher_rows": [
+        3933
+      ]
+    },
+    "bedroom": {
+      "methods": {
+        "deep": {
+          "correct": false,
+          "sha256": "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604",
+          "verified": false
+        },
+        "mean": {
+          "correct": true,
+          "sha256": "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5",
+          "verified": false
+        },
+        "ode": {
+          "correct": false,
+          "sha256": "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45",
+          "verified": false
+        },
+        "point": {
+          "correct": true,
+          "sha256": "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba",
+          "verified": true
+        },
+        "stack": {
+          "correct": true,
+          "sha256": "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc",
+          "verified": true
+        }
+      },
+      "target": "Daniel moved to the bedroom.",
+      "target_sha": "5a4c81887ffe3ecf4a4b144f537d6457e721a2bc90c8c7d4dcd39c06f7516eef",
+      "teacher": "no",
+      "teacher_rows": [
+        3933
+      ]
+    },
+    "garden": {
+      "methods": {
+        "deep": {
+          "correct": true,
+          "sha256": "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604",
+          "verified": true
+        },
+        "mean": {
+          "correct": false,
+          "sha256": "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5",
+          "verified": false
+        },
+        "ode": {
+          "correct": true,
+          "sha256": "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45",
+          "verified": true
+        },
+        "point": {
+          "correct": false,
+          "sha256": "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba",
+          "verified": false
+        },
+        "stack": {
+          "correct": false,
+          "sha256": "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc",
+          "verified": false
+        }
+      },
+      "target": "Daniel moved to the garden.",
+      "target_sha": "b799db1e6f7a5074273c64cf6117b9f8fd31215c1a2bf9d7dcbfafd1bb88ac93",
+      "teacher": "yes",
+      "teacher_rows": [
+        3933
+      ]
+    },
+    "hallway": {
+      "methods": {
+        "deep": {
+          "correct": false,
+          "sha256": "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604",
+          "verified": false
+        },
+        "mean": {
+          "correct": true,
+          "sha256": "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5",
+          "verified": false
+        },
+        "ode": {
+          "correct": false,
+          "sha256": "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45",
+          "verified": false
+        },
+        "point": {
+          "correct": true,
+          "sha256": "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba",
+          "verified": false
+        },
+        "stack": {
+          "correct": true,
+          "sha256": "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc",
+          "verified": false
+        }
+      },
+      "target": "Daniel moved to the hallway.",
+      "target_sha": "a788b1920f003816949b0a155e18efcfcd17d66bd0870b0fc231e71b55f297af",
+      "teacher": "no",
+      "teacher_rows": [
+        3933
+      ]
+    },
+    "kitchen": {
+      "methods": {
+        "deep": {
+          "correct": false,
+          "sha256": "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604",
+          "verified": false
+        },
+        "mean": {
+          "correct": true,
+          "sha256": "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5",
+          "verified": true
+        },
+        "ode": {
+          "correct": false,
+          "sha256": "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45",
+          "verified": false
+        },
+        "point": {
+          "correct": true,
+          "sha256": "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba",
+          "verified": false
+        },
+        "stack": {
+          "correct": true,
+          "sha256": "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc",
+          "verified": false
+        }
+      },
+      "target": "Daniel moved to the kitchen.",
+      "target_sha": "eeefc41e286cbb9bf7d87cd8d52ff88c59094f58168108601e9478c5076efffe",
+      "teacher": "no",
+      "teacher_rows": [
+        3933
+      ]
+    },
+    "office": {
+      "methods": {
+        "deep": {
+          "correct": false,
+          "sha256": "14948ec99a6b4a9d600f49d1146adb8db6866b48888aed6f60c80815751bc604",
+          "verified": false
+        },
+        "mean": {
+          "correct": true,
+          "sha256": "1ca91a078993aead4ee10252e61a4a1b4ed3870260ccc7382cab5fc1cba151b5",
+          "verified": false
+        },
+        "ode": {
+          "correct": false,
+          "sha256": "11a62d90c1feb6a8098b1afeb1cec56baaeb20024461a039123e69b66d797b45",
+          "verified": false
+        },
+        "point": {
+          "correct": true,
+          "sha256": "ab32af74f4fc0e4c1fecebd7e88b0384dc3e6a38b10fb3858374b909289aeeba",
+          "verified": false
+        },
+        "stack": {
+          "correct": true,
+          "sha256": "aaa030ce1ac3fc1609595987d9e83b05227f252a69217688d73b049f64858dbc",
+          "verified": false
+        }
+      },
+      "target": "Daniel moved to the office.",
+      "target_sha": "f5256db0f17eebb93d727743760322250df3acb6826ec3ebefee8f8851b121c2",
+      "teacher": "no",
+      "teacher_rows": [
+        3933
+      ]
+    }
+  }
+}
