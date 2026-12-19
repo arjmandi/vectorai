@@ -1,0 +1,7 @@
+# Storage and timing for the pursuit comparison
+
+[Plan](PURSUIT.md) · [Earlier fixed comparison](MATCHING-STORAGE.md)
+
+Before any full-size fit, the parity checks on the two smaller shapes showed the released fast reader can stop while many weights are still below the intended cutoff. Preserve that behavior. Run the fixed BF16 fits from the declared code. Give the same keys the [previously tested refits](src/matching.py). Preserve FP32 before BF16 for the original released fit. As in MATCHING, store separately adjusted 256-row alternatives in FP16. Use the same candidate list, including rescaled, relative and uniform weights and four regularizers. Pick the best viable FP16 adjustment within each head on Through the Looking-Glass by ordinary response, doubled response, or the pre-existing joint loss. Besides the original BF16 fits, evaluate their mass-offset controls separately. Never silently replace a failed solution. No mixing of formats within a record.
+
+Primary memory budget is still 399,360 bytes. The fast variant has priority. Run the single-key version if feasible after timing a full-shape calibration case. Fit inputs are only the training directions, the validation directions and the four books' source matrices. Save a fingerprint, ordered support, multiplier estimates, and numerical checks for every head. Verify refits independently of support search. Report support reruns separately. Take no timing advantage from charging other model searches or replay checks to one side.

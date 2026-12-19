@@ -1,0 +1,19 @@
+# What was the right comparison for a two-bit punctuation index?
+
+[Original claim](evidence/PUNCT.md) · [Earlier experiment](PUNCT.md) · [Decision review](../REVIEW.md)
+
+The earlier comparison replaced explicit interval endpoints with two bit planes and periodic counts. The 60-book source and word offsets remained available in every arm. Thus every punctuation code and every legal interval is already determined by other paid data. A missing comparator is **zero additional retained punctuation data**, with the actual regeneration cost. This exploratory audit measures the original interface on the old workload, without changing any selection or answer.
+
+## Keep the denominator
+
+Use the 60 test books, 7,891,523 words, 94,291 regions and all 30,376,621 intervals. Verify the supplied word offsets and text against the earlier books. Keep every byte of the 268,447,424 common payload for text, offsets, dictionary and contextual vectors. Keep the 276 literal request groups, 7,461 requested regions with repeats and 2,316,533 resulting intervals. Each lookup must return the original order, grouping, exact global endpoints, number of intervals, both endpoint classes and counts of internal hard and soft breaks. Compare **every array** on all regions and on every request. Use the complete earlier explicit library as the reference. Never use an answer or saved output to deliver a timed lookup.
+
+1. Rebuild and time the original explicit library, one-byte classes with full prefix counts, and two-bit planes with counts every 256 positions.
+2. Keep one compressed buffer per book and no extra persistent counters. Compare [zlib](https://docs.python.org/3/library/zlib.html) level 6 on the packed planes, [Zstandard](https://github.com/meta/zstd) level 3 on those planes, and level 3 on the one-byte classes alone. For each request include decompression, rebuilding the missing counts and every lookup operation. Use no custom compression dictionary or disk reads. These are stored byte counts with transient reconstruction costs, not the resident working memory of a query.
+3. For each request group reconstruct the byte-class reader directly from all existing book words. Also rebuild it from only the distinct requested **passages** within that group. Do not retain any newly derived data across groups. Use the old native code and restore the actual global addresses. Prove why removal of an unrequested passage cannot change a legal interval or an internal count. Compare the number of source words processed.
+
+## Price
+
+Use a single CPU thread. Warm up on the first fitting book with no test addresses. Build each representation independently from the common input. For every book, rotate a deterministic permutation of the eight arms through eight slots, then reverse all eight orders. Do two entire passes, reversing book order on the second. Retain all clocks. Use the median time per book and arm over its 16 rotations for access to all the book's groups within a pass. Sum those medians and report both passes and their mean. Include build plus access separately. Give 10,000 paired whole-book resamples with seed 681400 of differences in total lookup seconds against the packed arm. These descriptive intervals for this set of books exclude runtime changes between sessions.
+
+Validate the receipts against the earlier counts, byte totals, committed digests and schedule. Report any variation in order, labels or values, and any machine contention. No claim of an inference speedup from a subroutine clock. The smallest possible payload for this component is zero bytes, so holding the common payload fixed, its deletion is a sharp limit on further size savings. The original searchable index and a file of text deliver different services. Keep their sizes separate. A positive result is evidence about the engineering of this interface. The original differential-equation solver does not run in it.
