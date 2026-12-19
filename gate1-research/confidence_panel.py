@@ -41,14 +41,14 @@ def fit(h, base, m, p, mode):
     return trials, picked, clock() - elapsed
 
 
-def trial(i, doc, bank, reader, reference):
+def trial(i, doc, bank, reader, reference, *, generate=prepare, study="confidence"):
     start = clock()
     m, tok, p, d, _, _ = bank
-    folder = CACHE / "confidence" / str(i)
+    folder = CACHE / study / str(i)
     folder.mkdir(parents=True, exist_ok=True)
     cap = capacity(len(doc.ids), RATE)
     h = context(m, embeddings(m)[doc.ids])
-    base = prepare(h, m, p, d, cap, RATE)
+    base = generate(h, m, p, d, cap, RATE)
     records = {}
     for mode in MODES:
         trials, picks, dt = fit(h, base, m, p, mode)
@@ -88,17 +88,17 @@ def trial(i, doc, bank, reader, reference):
         records=records,
         elapsed_s=clock() - start,
     )
-    save_json(ROOT / "confidence-dev" / f"{i:02}.json", result)
+    save_json(ROOT / f"{study}-dev" / f"{i:02}.json", result)
     return result
 
 
-def main():
+def run(generate=prepare, study="confidence"):
     bank = shared()
     dev = split(bank[1])[0]["dev"]
     index = json.loads((ROOT / "drop-ceiling.json").read_text())
     with worker() as reader:
         for i, doc in enumerate(dev):
-            r = trial(i, doc, bank, reader, index[i])
+            r = trial(i, doc, bank, reader, index[i], generate=generate, study=study)
             print(
                 i + 1,
                 len(dev),
@@ -109,4 +109,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()

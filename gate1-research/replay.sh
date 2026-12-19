@@ -14,13 +14,13 @@ cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
 tool=${1:-quick}
 case "$tool" in
-    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev) ;;
+    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev) ;;
     *) test -f tmp/babi.tar.gz ;;
 esac
 case "$tool" in
-    verify|test|qa-inputs|surface-inputs)
+    verify|test|qa-inputs|surface-inputs|relation-inputs)
         OUT="$src" ;;
-    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|surface|turn|turn-dev|all)
+    quick|scenes|roles|window|books|kv|prose|qa-dev|qa|surface|turn|turn-dev|relation|relation-dev|all)
         mkdir -p "$src/tmp"
         OUT=$(mktemp -d "$src/tmp/replay.XXXXXXXX")
         echo "Writing only to $OUT"
@@ -28,7 +28,7 @@ case "$tool" in
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -124,6 +124,28 @@ run_turn_held() {
     done
 }
 
+run_relation_dev() {
+    run_stage relation_inputs surface_fit surface_regions drop_data
+    run_stage turn_public turn_train turn_neural_fit
+    python "$OUT/turn_run.py" freeze
+    run_stage relation_data relation_blocks relation_pilot relation_error relation_news
+    run_stage relation_fit relation_probe relation_audit relation_head_test
+    run_stage relation_order_fit relation_measure relation_balance relation_static_fit
+    run_stage relation_smoke relation_development relation_dev_report relation_paths relation_memory
+    run_stage relation_trial relation_rehearse relation_lesion relation_river relation_price
+    python "$OUT/relation_run.py" freeze
+    run_stage angular_probe angular_bias angular_trial angular_grade angular_change
+    run_stage relative_pilot relative_audit angular_batch
+    run_stage relative_development relative_report
+}
+
+run_relation_held() {
+    for cap in 2048 1792; do
+        python "$OUT/relation_run.py" held --cap "$cap"
+        python "$OUT/relation_report.py" "$cap"
+    done
+}
+
 run_tests() {
     python -m pytest -q -p no:cacheprovider "$OUT"/test_*.py "$OUT"/bias_tests.py tests/test_factors.py
 }
@@ -140,7 +162,12 @@ case "$tool" in
     prose) run_books; run_prose ;;
     qa-inputs) python "$OUT/qa_inputs.py" "${@:2}" ;;
     surface-inputs) python "$OUT/surface_inputs.py" "${@:2}" ;;
+    relation-inputs) python "$OUT/relation_inputs.py" "${@:2}" ;;
     surface) run_qa_dev; run_surface ;;
+    relation-dev|relation)
+        run_relation_dev
+        if [[ "$tool" = relation ]]; then run_relation_held; fi
+        ;;
     turn-dev|turn)
         run_stage surface_inputs surface_fit surface_regions drop_data
         run_turn_dev

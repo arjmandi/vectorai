@@ -4,6 +4,8 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Natural relations](relation-registered.md) · [What changed the answer](relation-examples.md) · [Cost of the reader](RELATED.md#natural-relation-collections)
+
 [Cased study](turn-registered.md) · [Why two words mattered](turn.md) · [Controlled replays](REPLAY.md#recurrence-study)
 
 [Try literal wording](SURFACE-DEMO.md) · [Cased records](surface-kit.zip) · [Two rates](surface.md)
@@ -77,6 +79,21 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Two-word intervention](turn-audit.json) | One 212-piece development passage, 377 B | 11/20 verified | 13/20 | −2 answers, single source | One answer required two repairs. A false verb triggered a second accidental correct answer |
 | [Exact states, difficult questions](turn-dev/004-16.json) | One development passage, 508 B | 0/25 verified | 0/25 | 0, single source | Both had zero state error. More accurate integration cannot recover these answers with this readout |
 | [Selection test at 377 B](turn-lesion.json) | Same seen example and six options per reader | 13/20 using state loss | 13/20 | 0, single source | Changing the writer fixed the comparison for both. [Old and proposed penalties](confidence-probe.json) remain visible |
+| [Selection beyond one example](confidence.md) · [intervals](confidence-comparisons.csv) | 20 seen passages in 16 groups, 9,506 B | 46/206 verified, maximum penalty | 46/206 | 0 [0, 0] | Only 42 of 44 full-state successes kept. The best setting for answers lost three 48-word views |
+| [More continuous correction](confidence.md#correction-fixes-the-name-for-both) · [intervals](blend-change.csv) | Same 20 passages, 9,506 B | 44/206 verified, 43 literal at 112 words | 44/206 and 43 at the same setting | 0 [0, 0] | Both recover two Mark Sanchez answers. Strongest earlier answer count remains 46 |
+| [Natural relations](relation-pilot.md) · [raw scores](relation-pilot.json) | One 1,275-position development collection, 2,048 B | Recurrence 27/45 verified | Independent 28/45 | −1 answer, descriptive | All four lose all literal windows. “Hodder & Stalfton” matches the right positions |
+| [Cross-region attention](relation-law.md) · [raw scores](relation-probe.json) | Same 2,048-byte development packet, before lift | 1,233/1,275 | 1,234/1,275 | −1 position, descriptive | Stronger attention recovers “Stoughton” but sacrifices 14 other net correct positions |
+| [Causal region encoding](relation-development.md) · [measurements](relation-measure.json) | First collection, 2,048 B, one geometry | 1,264/1,275 | 1,264/1,275 | 0, descriptive | Saving 143 B for signs restores the publisher name for all four readers |
+| [First choices on all relation development bundles](relation-development.csv) | 14 records, 2,048 B each | 17,610/17,716 | 17,620 | −0.056 [−0.102, −0.017] | Frozen forcing leads. No exact bundle |
+| [Same, tighter cap](relation-development-checks.csv) | 14 records, 1,792 B each | 16,687/17,716 | 16,680 | +0.040 [−0.107, +0.091] | One apparent unique letter also recovered by stronger direct updates |
+| [Slower feedback](relation-paths.md) · [checks](relation-memory-checks.csv) | 14 fixed development payloads at 2,048 B | Best 17,620/17,716 | 17,621 | −0.006 [−0.034, +0.011] | Frozen counts recover ten choices, still lose to one direct evaluation |
+| [Same, 1,792 B](relation-memory.csv) | 14 fixed development payloads | 16,687/17,716 | 16,688 | −0.006 [−0.152, +0.017] | Sixteen direct updates overturn the preliminary seven-position lead |
+| [Full relation development read](relation-examples.md) · [all scores](relation-examples.csv) | Collection 0, 2,048 B | 30/45, 1.848% state error | 31/45, best state 0.786% | −1, descriptive | An extra newline changes the answer to the NMZ question |
+| [Same protocol on another collection](relation-rehearsal.json) | Collection 1, 1,792 B | 31/53, 26.553% | 31/53, 26.544% | 0, descriptive | Both lose 7 of 38 full-state successes. Check why the river changed |
+| [Sharpening the inverse](angular.md) · [states](angular-grade-2048.json) | Seen collection 0, 2,048 B | 30/45, 1.419% | 30/45, 0% | 0, descriptive | The stronger prior and frozen readers recover all states. The earlier uncorrected row reader still scores 31 |
+| [Moving the planes](angular-grade-1792.json) · [gains and regressions](angular-change.json) | Seen collection 1, 1,792 B | 26/53, 24.988% | 30/53, best state 24.729% | −4, descriptive | Correcting Naches restores Yakima. Three answers gained and eight lost vs earlier field |
+| [Three observations on four sites](relative.md) · [raw counts](relative-pilot.json) | Collection 1, 1,792 B, 240 relative bits | 1,222/1,255 first choices | 1,223/1,255 | −1 position, descriptive | A direct conditional solution sums the two orientations |
+| [Frequency of allocation](angular-batch.json) | Same source, cap and axes, ten sites per update | 1,234/1,255 | 1,235/1,255 | −1 position, descriptive | Individual observations beat every relative layout tried here. Test whether this transfers |
 
 ## Initial development diagnostic
 

@@ -1,0 +1,7 @@
+# Does more frequent allocation help across collections?
+
+This follow-up includes all fourteen seen [natural relation collections](relation-blocks.json) at 1,792 B. It keeps all 17,716 cased positions, including any whose true public direction is outside the chosen region. The [screen](relative_development.py) compares initial winners on these observations. It excludes the final contextual lift, question head and fresh prompts. Treat it as exploratory even where the intervals exclude zero.
+
+Use the [previous example](relative.md) to fix a common geometry. Cross two batch sizes, the ceiling of the length divided by two or 128, with three final designs. The plain design uses that batch size to the end. The individual design reserves 240 bits and assigns them once to the highest remaining individual plane tests. The spread design uses those same 240 bits for four-way groups covering 320 sites. The region cost, inverse and sign count are identical between designs within a collection.
+
+The [analysis](relative_report.py) includes the same independent frequency prior, one update, frozen forcing, four full steps, sixteen fractional steps and the field in every cell. Each selector uses first-choice disagreement with the public inverse, breaking ties by mean negative log probability of that inverse. The best direct result can also select among methods. The paired draws resample all fourteen collections with replacement 10,000 times and reselect the best rival in each draw. Intervals for the full set of contrasts also use Bonferroni limits over eighteen checks.

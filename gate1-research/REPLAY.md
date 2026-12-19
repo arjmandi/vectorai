@@ -18,6 +18,51 @@ bash gate1-research/replay.sh surface
 
 This path also rebuilds [the selective test](selective.md), [group tests](pool.md), the [DROP inventory](drop-split.json) and [development diagnostics](drop-development.md). It verifies the public tokenizer on two seen cases, reruns the angular and pooled experiments and tests the exchangeable model on development. The two teacher-side score caches are local to the new working directory and never enter the isolated reader. [The case study](surface.md) reports limitations and costs. The kit rehearsal used already verified public model files. Live downloads were not tested.
 
+## Natural relations
+
+Run the [new panel](relation-registered.md) on the same Apple Silicon environment, including MLX. The [lock](relation-lock.json) lists pinned package versions and the hashes of all local source dependencies. The input command verifies each public file. Add `--fetch` to obtain missing files. The check was done with local copies. Run from the repository root.
+
+```sh
+bash gate1-research/replay.sh relation-inputs
+bash gate1-research/replay.sh relation-dev
+```
+
+The second command refits all controls and the shared attention model, writes a new development directory, replays the measurement and path diagnostics and freezes a new trial. Use `relation` in place of `relation-dev` to include both lengthy scored panels in the new directory. Training and platform differences can lead to different fits. For the submitted weights, use the three checked bundles [surface-kit.zip](surface-kit.zip), [turn-shared.zip](turn-shared.zip) and [relation-shared.zip](relation-shared.zip). They include locally fitted assets and code, with public model and external text files supplied separately. The [restorer](relation_restore.py) verifies the archive hashes and makes a separate scratch directory. The following commands replay **only the two development cases**, then audit every independent packet hash, answer trace and total state error against the archived outputs.
+
+```sh
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export SRC="$PWD/gate1-research" PYTHONPATH="$PWD/gate1-research:$PWD/gate1"
+cd gate1
+OUT=$(python "$SRC/relation_restore.py")
+export PYTHONPATH="$OUT:$PWD"
+python "$OUT/relation_run.py" freeze
+python "$OUT/relation_trial.py"
+python "$SRC/relation_restore.py" --audit "$OUT"
+python "$OUT/relation_rehearse.py"
+python "$OUT/relation_lesion.py"
+python "$OUT/relation_river.py"
+python "$OUT/angular_probe.py"
+python "$OUT/angular_bias.py"
+python "$OUT/angular_trial.py"
+python "$OUT/angular_grade.py"
+python "$OUT/angular_change.py"
+python "$OUT/relative_pilot.py"
+python "$OUT/relative_audit.py"
+python "$OUT/angular_batch.py"
+python "$OUT/relative_development.py"
+python "$OUT/relative_report.py"
+```
+
+For the reserved packets and paired comparisons, continue in the same shell. The commands resume after complete verified records. The reporter requires all 52 collections at the chosen rate. To recompute from committed JSON on a compatible installation, set `OUT` to a **copy** of the scored research directory, update `PYTHONPATH` accordingly and run only the reporter with `--archived`. That mode skips packet-file verification and the environment identity check. It still checks the lock and recorded data.
+
+```sh
+for cap in 2048 1792; do
+    python "$OUT/relation_run.py" held --cap "$cap"
+    python "$OUT/relation_report.py" "$cap"
+done
+```
+
 ## Recurrence study
 
 The [cased protocol](turn-registered.md) has its own [lock](turn-lock.json). Use the same pinned environment as below. Start in the repository root. The input check uses the two MRQA inputs and the frozen model only. Training from scratch is a fresh run. The two following commands check or fetch the inputs and refit the development comparison in a new directory.
@@ -43,6 +88,18 @@ python "$SRC/turn_fidelity.py" --restored "$OUT"
 ```
 
 The last step writes a comparison receipt beside the script. Use a copy of the experiment for any replay. The model was prepared on an Apple M1 Pro. On a different processor rounding near thresholds may produce different records.
+
+For the [confidence and mixture follow-ups](confidence.md), run the following in a fresh copy prepared with the same environment. The full development readout in `drop_ceiling.py` creates a local cache for the diagnostic. Only the public assets and each new packet and questions enter the worker. Use `PYTHONPATH="$OUT:$PWD"` for all commands. Preserve the baseline training files in the new directory.
+
+```sh
+export PYTHONPATH="$OUT:$PWD"
+python "$OUT/drop_ceiling.py"
+python "$OUT/confidence_panel.py"
+python "$OUT/confidence_report.py"
+python "$OUT/confidence_names.py"
+python "$OUT/confidence_blend.py"
+python "$OUT/confidence_change.py"
+```
 
 For a **full panel** with the same environment and directory, repeat for 12, 13 and 16. The runner accepts interrupted work only after validating the protocol hash and local packets. To verify archived JSON alone, point `OUT` at a copy of the scored research directory and call only the reporter with `--archived`. It rejects partial panels.
 

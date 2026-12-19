@@ -1,0 +1,126 @@
+{
+  "coupling": {
+    "autodiff": 1.5299515452781913,
+    "first": 66,
+    "group": [
+      660,
+      420
+    ],
+    "measurements": [
+      {
+        "epsilon": 1e-05,
+        "forward": 1.5299515444185727,
+        "gap": 1.5299515459650117,
+        "other_rows": 1.53552448257684,
+        "reverse": -1.5464390099638988e-09,
+        "without_attention": 0.0
+      },
+      {
+        "epsilon": 1e-06,
+        "forward": 1.5299515453233385,
+        "gap": 1.5299515468716949,
+        "other_rows": 1.5355244834740442,
+        "reverse": -1.5483562722791042e-09,
+        "without_attention": 0.0
+      }
+    ],
+    "second": 65
+  },
+  "elapsed_s": 28.15797375002876,
+  "frozen": {
+    "changed": 17,
+    "correct": 1227,
+    "mass_error": 2.525440059297779e-07,
+    "maximum": 0.6503230175642349,
+    "minimum": 0.0,
+    "nll": 0.11672100293546397,
+    "relative": 0.07184837142208862
+  },
+  "integration": [
+    {
+      "changed": 67,
+      "correct": 1187,
+      "dtype": "torch.float32",
+      "mass_error": 8.744727080234327e-07,
+      "maximum": 1.5959413862024272,
+      "minimum": -0.8702446818351746,
+      "nll": 1.8564425955907327,
+      "relative": 0.2693196642710412,
+      "seconds": 0.12711300002411008,
+      "steps": 1
+    },
+    {
+      "changed": 2,
+      "correct": 1233,
+      "dtype": "torch.float32",
+      "mass_error": 1.6038263805917552e-07,
+      "maximum": 0.06437506325111253,
+      "minimum": 0.0,
+      "nll": 0.11282710280244385,
+      "relative": 0.006336338862328959,
+      "seconds": 0.19408183300402015,
+      "steps": 2
+    },
+    {
+      "changed": 0,
+      "correct": 1233,
+      "dtype": "torch.float32",
+      "mass_error": 1.8672286017373807e-07,
+      "maximum": 0.004369194674677446,
+      "minimum": 0.0,
+      "nll": 0.11251620262326807,
+      "relative": 0.00038521719462890255,
+      "seconds": 0.41029370797332376,
+      "steps": 4
+    },
+    {
+      "changed": 0,
+      "correct": 1233,
+      "dtype": "torch.float32",
+      "mass_error": 1.686233292996775e-07,
+      "maximum": 0.0007098271133371137,
+      "minimum": 0.0,
+      "nll": 0.11252439175263304,
+      "relative": 5.2698412412473335e-05,
+      "seconds": 0.8035069580655545,
+      "steps": 8
+    },
+    {
+      "changed": 0,
+      "correct": 1233,
+      "dtype": "torch.float32",
+      "mass_error": 1.945820091719952e-07,
+      "maximum": 7.485883254487735e-05,
+      "minimum": 0.0,
+      "nll": 0.11252639099567813,
+      "relative": 5.237892814769295e-06,
+      "seconds": 1.5810792919946834,
+      "steps": 16
+    },
+    {
+      "changed": 0,
+      "correct": 1233,
+      "dtype": "torch.float32",
+      "mass_error": 3.191494094556546e-07,
+      "maximum": 5.538630671098055e-06,
+      "minimum": 0.0,
+      "nll": 0.1125266258673491,
+      "relative": 3.91118002336014e-07,
+      "seconds": 3.145183083950542,
+      "steps": 32
+    },
+    {
+      "changed": 0,
+      "correct": 1233,
+      "dtype": "torch.float64",
+      "mass_error": 4.440892098500626e-16,
+      "maximum": 5.599620844121134e-06,
+      "minimum": 0.0,
+      "nll": 0.11252662796695183,
+      "relative": 3.8522354811513794e-07,
+      "seconds": 6.589980541029945,
+      "steps": 32
+    }
+  ],
+  "reference_steps": 64
+}

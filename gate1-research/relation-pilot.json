@@ -1,0 +1,4819 @@
+{
+  "bytes": 4689,
+  "cap": 2048,
+  "center": 226686.51542287762,
+  "elapsed_s": 231.49191783298738,
+  "encoded_s": 0.20405479206237942,
+  "energy": 606945.1155750955,
+  "n": 1275,
+  "nq": 45,
+  "outcomes": {
+    "fast": {
+      "audit": {
+        "counts": [
+          4,
+          5,
+          58,
+          4,
+          58,
+          18,
+          28,
+          1,
+          4,
+          28,
+          58,
+          3,
+          4,
+          4,
+          7,
+          148,
+          18,
+          58,
+          15,
+          42,
+          4,
+          1,
+          2,
+          3,
+          148,
+          58,
+          2,
+          28,
+          1,
+          5,
+          28,
+          28,
+          1,
+          58,
+          1,
+          1,
+          28,
+          22,
+          28,
+          25,
+          28,
+          25,
+          28,
+          1,
+          28,
+          25,
+          28,
+          22,
+          28,
+          28,
+          22,
+          148,
+          1,
+          7,
+          58,
+          20,
+          28
+        ],
+        "err_low_rank": 24,
+        "err_singleton": 8,
+        "err_strong": 2,
+        "errors": 57,
+        "local_correct": 1205,
+        "mean_mass": 0.9430191757941662,
+        "missing": 0,
+        "ranks": [
+          2,
+          3,
+          18,
+          2,
+          1,
+          4,
+          6,
+          1,
+          1,
+          5,
+          5,
+          2,
+          1,
+          2,
+          3,
+          2,
+          4,
+          7,
+          2,
+          20,
+          4,
+          2,
+          2,
+          2,
+          2,
+          12,
+          2,
+          6,
+          7,
+          2,
+          10,
+          8,
+          2,
+          7,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          3,
+          4,
+          3,
+          2,
+          2,
+          6,
+          4,
+          7,
+          4,
+          2,
+          2,
+          2,
+          2,
+          9,
+          2,
+          7
+        ],
+        "singleton": 158,
+        "wrong_sites": [
+          50,
+          66,
+          122,
+          143,
+          155,
+          187,
+          210,
+          219,
+          236,
+          238,
+          291,
+          304,
+          309,
+          328,
+          354,
+          379,
+          383,
+          470,
+          474,
+          524,
+          585,
+          618,
+          628,
+          629,
+          739,
+          751,
+          769,
+          799,
+          834,
+          891,
+          908,
+          912,
+          947,
+          978,
+          1022,
+          1035,
+          1082,
+          1095,
+          1104,
+          1113,
+          1114,
+          1134,
+          1136,
+          1141,
+          1155,
+          1168,
+          1188,
+          1192,
+          1193,
+          1202,
+          1206,
+          1223,
+          1230,
+          1236,
+          1242,
+          1259,
+          1263
+        ]
+      },
+      "calls": 6,
+      "exact": 29,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " character",
+          "i": 50,
+          "target": " novel"
+        },
+        {
+          "got": "alf",
+          "i": 66,
+          "target": "ough"
+        }
+      ],
+      "f1": 31.916666666666668,
+      "failures": [
+        {
+          "proposed": " Hodder & Stalfton",
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "required": " Hodder & Stoughton",
+          "restored": " Hodder & Stalfton"
+        },
+        {
+          "proposed": "Forbidden Love",
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "required": " Verbotene Liebe",
+          "restored": " Verbotene Liebe"
+        },
+        {
+          "proposed": " Nina's Adventures in Wonderland",
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "required": " Alice's Adventures in Wonderland",
+          "restored": " Nina's Adventures in Wonderland"
+        }
+      ],
+      "gained": 0,
+      "initial_correct": 1219,
+      "lex_s": 1.4631137079559267,
+      "located": 29,
+      "lost": 3,
+      "missing": 0,
+      "nq": 45,
+      "peak": 1549303808,
+      "preserved": 27,
+      "qa_s": 40.85011358303018,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 42.73100295802578,
+      "sha256": "7c7d0dd4cd606cbb635b96e40d6b8cfb80fc3bfd03105d2cdf419974b54df179",
+      "solve_s": 0.4177756670396775,
+      "sse": 13411.330245551757,
+      "tokens": 1275,
+      "top1": 1218,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "92981f8bfbba4d5dbf23774f20905292",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "14bc418731ff4d95b0b1798a0afddd34",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c67f87747be8429fa198231542889067",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b5034e8987a147b8982ac5c5a400208f",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b0f55e316dc54f8a8881d2f115da800e",
+          "range": [
+            105,
+            106
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "e7494013b85a44e19474e61af80139a0",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a8de348b45ab4a45b803a1a50da17e0f",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "bff2fc1290b94cbdba7e3021bd7559d1",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "01b1977f31d84177ab54d4f55e0cc327",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "16de4b2dcf56445e83365cc0be0c1b72",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a9953e678d404af78f1ab2beb2842368",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b4514ba0d24743cfa456734be3c80988",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21d99e51ab4b4248894fb9083a0bb8a8",
+          "range": [
+            258,
+            260
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "860b9334e2834c26841789305f9c348d",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d9997b7512bf4ff6aa8e12f5d20985ec",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a62e143c819f4476b869f86773ee17e9",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "aa2b70e212fa4801918697fe1cd28ff6",
+          "range": [
+            340,
+            342
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d347c7f91d3e449c93913d2977a4f996",
+          "range": [
+            348,
+            349
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "665d6e143f3a4b5095af1e2811db62f7",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "49771ec2fd6446c4a4aa0d4cadc0c704",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "394ac42134a14878a264058fba829441",
+          "range": [
+            481,
+            483
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "range": [
+            636,
+            639
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "2bd2df6a80324ecbab1b1f941667b72b",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "6d36732a95024575b4c6fc93f707cd94",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9866e82f9a2346c8b0115d1ae0d7b25e",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21e8969ba78e4c19875febe23e7b916c",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c9720a618d0e48f1903d8e5034eaf5e4",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ca5711f08c794b6fb7040bebe3cd2068",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "range": [
+            834,
+            839
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "be9cf45612454aaca9e4471f7e7de17c",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "03f81863010e49a1b61659a20ef2f73d",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ae1da5deced24b9d85f362d083e20ba8",
+          "range": [
+            715,
+            716
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "df527f4530634c3da3407d83e43f09eb",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9fcac8cb774b40e7bdd8f8ce992c55fd",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "7af75b8225c0421688bd6445d2a67df7",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "de698ca14827467ba74803dc0a5f131f",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "dafc60486b294e59bf8f9852994e9af7",
+          "range": [
+            986,
+            987
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a042dd453d6b450fa6d7e7aa6454c25c",
+          "range": [
+            1013,
+            1015
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4075eec2eaf84f43806f2080e8601f9d",
+          "range": [
+            281,
+            284
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "276f3b4d44164911ac93994ed19d8ebf",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "928aea9760734f4ba52403d7352609e4",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "24778e69f9d64778a83d670406579fef",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "922f31f9611b4917826cdecc5b28a29a",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "88d9b8230e3b44f4851d651cb993079c",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 42,
+      "verified": 27,
+      "write": {
+        "alpha": 4.0,
+        "calls": 6,
+        "choices": [
+          0.1442965807039039,
+          0.14403130350945414,
+          0.11218335990725273,
+          0.11639338750892556,
+          0.10632731495691838,
+          0.10308402132355987
+        ],
+        "fit_s": 1.4415648750727996,
+        "gain": 12,
+        "index": 5,
+        "level": 1,
+        "loss": 0.10308402132355987,
+        "mismatch": 56,
+        "pre_s": 2.2872063749236986,
+        "rate": {
+          "concentration": 512,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1220,
+          "rounding": 0,
+          "signs": 6368
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 13411.330245551757,
+        "write_s": 3.7287712499964982
+      }
+    },
+    "once": {
+      "audit": {
+        "counts": [
+          4,
+          5,
+          58,
+          6,
+          4,
+          18,
+          28,
+          4,
+          3,
+          4,
+          7,
+          148,
+          18,
+          58,
+          15,
+          42,
+          4,
+          1,
+          2,
+          3,
+          2,
+          1,
+          148,
+          58,
+          2,
+          1,
+          5,
+          28,
+          28,
+          1,
+          58,
+          1,
+          1,
+          28,
+          22,
+          28,
+          25,
+          28,
+          25,
+          28,
+          1,
+          28,
+          28,
+          25,
+          28,
+          22,
+          28,
+          28,
+          148,
+          1,
+          7,
+          58,
+          20,
+          28
+        ],
+        "err_low_rank": 18,
+        "err_singleton": 8,
+        "err_strong": 1,
+        "errors": 54,
+        "local_correct": 1205,
+        "mean_mass": 0.9447146125333936,
+        "missing": 0,
+        "ranks": [
+          2,
+          3,
+          18,
+          2,
+          2,
+          3,
+          7,
+          2,
+          2,
+          2,
+          3,
+          2,
+          4,
+          7,
+          2,
+          22,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          16,
+          2,
+          7,
+          2,
+          8,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          2,
+          6,
+          2,
+          5,
+          3,
+          8,
+          3,
+          3,
+          2,
+          2,
+          7,
+          3,
+          9,
+          8,
+          2,
+          2,
+          2,
+          8,
+          2,
+          5
+        ],
+        "singleton": 158,
+        "wrong_sites": [
+          50,
+          66,
+          122,
+          140,
+          143,
+          187,
+          210,
+          236,
+          304,
+          328,
+          354,
+          379,
+          383,
+          470,
+          474,
+          524,
+          585,
+          618,
+          628,
+          629,
+          706,
+          733,
+          739,
+          751,
+          769,
+          834,
+          891,
+          908,
+          912,
+          947,
+          978,
+          1022,
+          1035,
+          1082,
+          1095,
+          1104,
+          1113,
+          1114,
+          1134,
+          1136,
+          1141,
+          1155,
+          1166,
+          1168,
+          1188,
+          1192,
+          1193,
+          1202,
+          1223,
+          1230,
+          1236,
+          1242,
+          1259,
+          1263
+        ]
+      },
+      "calls": 0,
+      "exact": 29,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " character",
+          "i": 50,
+          "target": " novel"
+        },
+        {
+          "got": "alf",
+          "i": 66,
+          "target": "ough"
+        }
+      ],
+      "f1": 31.916666666666668,
+      "failures": [
+        {
+          "proposed": " Hodder & Stalfton",
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "required": " Hodder & Stoughton",
+          "restored": " Hodder & Stalfton"
+        },
+        {
+          "proposed": "Forbidden Love",
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "required": " Verbotene Liebe",
+          "restored": " Verbotene Liebe"
+        },
+        {
+          "proposed": " Paula's Adventures in Wonderland",
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "required": " Alice's Adventures in Wonderland",
+          "restored": " Paula's Adventures in Wonderland"
+        }
+      ],
+      "gained": 0,
+      "initial_correct": 1221,
+      "lex_s": 1.3799237499479204,
+      "located": 29,
+      "lost": 3,
+      "missing": 0,
+      "nq": 45,
+      "peak": 1549303808,
+      "preserved": 27,
+      "qa_s": 38.86685600003693,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 40.55674941604957,
+      "sha256": "ecdc708a7a631e2101abf984361bb613528a7399897dcb97063283ee605c7901",
+      "solve_s": 0.3099696660647169,
+      "sse": 14184.334973098918,
+      "tokens": 1275,
+      "top1": 1221,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "92981f8bfbba4d5dbf23774f20905292",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "14bc418731ff4d95b0b1798a0afddd34",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c67f87747be8429fa198231542889067",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b5034e8987a147b8982ac5c5a400208f",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b0f55e316dc54f8a8881d2f115da800e",
+          "range": [
+            105,
+            106
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "e7494013b85a44e19474e61af80139a0",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a8de348b45ab4a45b803a1a50da17e0f",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "bff2fc1290b94cbdba7e3021bd7559d1",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "01b1977f31d84177ab54d4f55e0cc327",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "16de4b2dcf56445e83365cc0be0c1b72",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a9953e678d404af78f1ab2beb2842368",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b4514ba0d24743cfa456734be3c80988",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21d99e51ab4b4248894fb9083a0bb8a8",
+          "range": [
+            258,
+            260
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "860b9334e2834c26841789305f9c348d",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d9997b7512bf4ff6aa8e12f5d20985ec",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a62e143c819f4476b869f86773ee17e9",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "aa2b70e212fa4801918697fe1cd28ff6",
+          "range": [
+            340,
+            342
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d347c7f91d3e449c93913d2977a4f996",
+          "range": [
+            348,
+            349
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "665d6e143f3a4b5095af1e2811db62f7",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "49771ec2fd6446c4a4aa0d4cadc0c704",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "394ac42134a14878a264058fba829441",
+          "range": [
+            481,
+            483
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "range": [
+            636,
+            639
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "2bd2df6a80324ecbab1b1f941667b72b",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "6d36732a95024575b4c6fc93f707cd94",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9866e82f9a2346c8b0115d1ae0d7b25e",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21e8969ba78e4c19875febe23e7b916c",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c9720a618d0e48f1903d8e5034eaf5e4",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ca5711f08c794b6fb7040bebe3cd2068",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "range": [
+            834,
+            839
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "be9cf45612454aaca9e4471f7e7de17c",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "03f81863010e49a1b61659a20ef2f73d",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ae1da5deced24b9d85f362d083e20ba8",
+          "range": [
+            715,
+            716
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "df527f4530634c3da3407d83e43f09eb",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9fcac8cb774b40e7bdd8f8ce992c55fd",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "7af75b8225c0421688bd6445d2a67df7",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "de698ca14827467ba74803dc0a5f131f",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "dafc60486b294e59bf8f9852994e9af7",
+          "range": [
+            986,
+            987
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a042dd453d6b450fa6d7e7aa6454c25c",
+          "range": [
+            1013,
+            1015
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4075eec2eaf84f43806f2080e8601f9d",
+          "range": [
+            281,
+            282
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "276f3b4d44164911ac93994ed19d8ebf",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "928aea9760734f4ba52403d7352609e4",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "24778e69f9d64778a83d670406579fef",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "922f31f9611b4917826cdecc5b28a29a",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "88d9b8230e3b44f4851d651cb993079c",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 40,
+      "verified": 27,
+      "write": {
+        "alpha": 4.0,
+        "calls": 0,
+        "choices": [
+          0.1364066063565889,
+          0.1379905428383857,
+          0.10978394663172016,
+          0.11529941432035998,
+          0.10492541023859553,
+          0.10591902570175812
+        ],
+        "fit_s": 1.138917624950409,
+        "gain": 12,
+        "index": 4,
+        "level": 1,
+        "loss": 0.10492541023859553,
+        "mismatch": 54,
+        "pre_s": 2.2872063749236986,
+        "rate": {
+          "concentration": 512,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1220,
+          "rounding": 0,
+          "signs": 6368
+        },
+        "slope": 12.0,
+        "soft": false,
+        "sse": 14184.334973098918,
+        "write_s": 3.4261239998741075
+      }
+    },
+    "repeat": {
+      "audit": {
+        "counts": [
+          4,
+          5,
+          58,
+          4,
+          58,
+          18,
+          28,
+          1,
+          4,
+          28,
+          58,
+          3,
+          4,
+          4,
+          7,
+          148,
+          18,
+          58,
+          15,
+          42,
+          4,
+          1,
+          2,
+          3,
+          148,
+          58,
+          2,
+          28,
+          1,
+          5,
+          28,
+          28,
+          1,
+          58,
+          1,
+          1,
+          28,
+          22,
+          28,
+          25,
+          28,
+          25,
+          28,
+          1,
+          28,
+          25,
+          28,
+          22,
+          28,
+          28,
+          22,
+          148,
+          1,
+          7,
+          58,
+          20,
+          28
+        ],
+        "err_low_rank": 23,
+        "err_singleton": 8,
+        "err_strong": 2,
+        "errors": 57,
+        "local_correct": 1205,
+        "mean_mass": 0.9428499519379245,
+        "missing": 0,
+        "ranks": [
+          2,
+          3,
+          18,
+          2,
+          1,
+          4,
+          6,
+          1,
+          1,
+          5,
+          5,
+          2,
+          1,
+          2,
+          3,
+          2,
+          4,
+          6,
+          2,
+          20,
+          4,
+          2,
+          2,
+          2,
+          2,
+          12,
+          2,
+          5,
+          7,
+          2,
+          9,
+          8,
+          2,
+          7,
+          2,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          3,
+          4,
+          3,
+          2,
+          2,
+          6,
+          4,
+          6,
+          3,
+          2,
+          2,
+          2,
+          2,
+          8,
+          2,
+          7
+        ],
+        "singleton": 158,
+        "wrong_sites": [
+          50,
+          66,
+          122,
+          143,
+          155,
+          187,
+          210,
+          219,
+          236,
+          238,
+          291,
+          304,
+          309,
+          328,
+          354,
+          379,
+          383,
+          470,
+          474,
+          524,
+          585,
+          618,
+          628,
+          629,
+          739,
+          751,
+          769,
+          799,
+          834,
+          891,
+          908,
+          912,
+          947,
+          978,
+          1022,
+          1035,
+          1082,
+          1095,
+          1104,
+          1113,
+          1114,
+          1134,
+          1136,
+          1141,
+          1155,
+          1168,
+          1188,
+          1192,
+          1193,
+          1202,
+          1206,
+          1223,
+          1230,
+          1236,
+          1242,
+          1259,
+          1263
+        ]
+      },
+      "calls": 48,
+      "exact": 29,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " character",
+          "i": 50,
+          "target": " novel"
+        },
+        {
+          "got": "alf",
+          "i": 66,
+          "target": "ough"
+        }
+      ],
+      "f1": 31.916666666666668,
+      "failures": [
+        {
+          "proposed": " Hodder & Stalfton",
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "required": " Hodder & Stoughton",
+          "restored": " Hodder & Stalfton"
+        },
+        {
+          "proposed": "Forbidden Love",
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "required": " Verbotene Liebe",
+          "restored": " Verbotene Liebe"
+        },
+        {
+          "proposed": " Nina's Adventures in Wonderland",
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "required": " Alice's Adventures in Wonderland",
+          "restored": " Nina's Adventures in Wonderland"
+        }
+      ],
+      "gained": 0,
+      "initial_correct": 1219,
+      "lex_s": 1.4933535419404507,
+      "located": 29,
+      "lost": 3,
+      "missing": 0,
+      "nq": 45,
+      "peak": 1549303808,
+      "preserved": 27,
+      "qa_s": 39.84977470804006,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 42.713963750051335,
+      "sha256": "60ca2c93a706e4463bc22db8162df50f74e5fef00769c896cd1e46d4dfb76cea",
+      "solve_s": 1.3708355000708252,
+      "sse": 13402.64210179828,
+      "tokens": 1275,
+      "top1": 1218,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "92981f8bfbba4d5dbf23774f20905292",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "14bc418731ff4d95b0b1798a0afddd34",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c67f87747be8429fa198231542889067",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b5034e8987a147b8982ac5c5a400208f",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b0f55e316dc54f8a8881d2f115da800e",
+          "range": [
+            105,
+            106
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "e7494013b85a44e19474e61af80139a0",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a8de348b45ab4a45b803a1a50da17e0f",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "bff2fc1290b94cbdba7e3021bd7559d1",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "01b1977f31d84177ab54d4f55e0cc327",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "16de4b2dcf56445e83365cc0be0c1b72",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a9953e678d404af78f1ab2beb2842368",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b4514ba0d24743cfa456734be3c80988",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21d99e51ab4b4248894fb9083a0bb8a8",
+          "range": [
+            258,
+            260
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "860b9334e2834c26841789305f9c348d",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d9997b7512bf4ff6aa8e12f5d20985ec",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a62e143c819f4476b869f86773ee17e9",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "aa2b70e212fa4801918697fe1cd28ff6",
+          "range": [
+            340,
+            342
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d347c7f91d3e449c93913d2977a4f996",
+          "range": [
+            348,
+            349
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "665d6e143f3a4b5095af1e2811db62f7",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "49771ec2fd6446c4a4aa0d4cadc0c704",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "394ac42134a14878a264058fba829441",
+          "range": [
+            481,
+            483
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "range": [
+            636,
+            639
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "2bd2df6a80324ecbab1b1f941667b72b",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "6d36732a95024575b4c6fc93f707cd94",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9866e82f9a2346c8b0115d1ae0d7b25e",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21e8969ba78e4c19875febe23e7b916c",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c9720a618d0e48f1903d8e5034eaf5e4",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ca5711f08c794b6fb7040bebe3cd2068",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "range": [
+            834,
+            839
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "be9cf45612454aaca9e4471f7e7de17c",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "03f81863010e49a1b61659a20ef2f73d",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ae1da5deced24b9d85f362d083e20ba8",
+          "range": [
+            715,
+            716
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "df527f4530634c3da3407d83e43f09eb",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9fcac8cb774b40e7bdd8f8ce992c55fd",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "7af75b8225c0421688bd6445d2a67df7",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "de698ca14827467ba74803dc0a5f131f",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "dafc60486b294e59bf8f9852994e9af7",
+          "range": [
+            986,
+            987
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a042dd453d6b450fa6d7e7aa6454c25c",
+          "range": [
+            1013,
+            1015
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4075eec2eaf84f43806f2080e8601f9d",
+          "range": [
+            281,
+            284
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "276f3b4d44164911ac93994ed19d8ebf",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "928aea9760734f4ba52403d7352609e4",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "24778e69f9d64778a83d670406579fef",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "922f31f9611b4917826cdecc5b28a29a",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "88d9b8230e3b44f4851d651cb993079c",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 42,
+      "verified": 27,
+      "write": {
+        "alpha": 4.0,
+        "calls": 48,
+        "choices": [
+          0.1421531267445591,
+          0.1432044413266888,
+          0.11262596833974503,
+          0.11614137533038457,
+          0.10630393674453004,
+          0.10304569463378184
+        ],
+        "fit_s": 4.147651582956314,
+        "gain": 12,
+        "index": 5,
+        "level": 1,
+        "loss": 0.10304569463378184,
+        "mismatch": 56,
+        "pre_s": 2.2872063749236986,
+        "rate": {
+          "concentration": 512,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1220,
+          "rounding": 0,
+          "signs": 6368
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 13402.64210179828,
+        "write_s": 6.434857957880013
+      }
+    },
+    "row": {
+      "audit": {
+        "counts": [
+          3,
+          2,
+          58,
+          58,
+          4,
+          58,
+          1,
+          1,
+          58,
+          58,
+          18,
+          28,
+          58,
+          1,
+          21,
+          58,
+          7,
+          18,
+          18,
+          58,
+          58,
+          2,
+          2,
+          42,
+          4,
+          21,
+          3,
+          1,
+          2,
+          1,
+          1,
+          58,
+          6,
+          5,
+          6,
+          6,
+          2,
+          58,
+          21,
+          21,
+          2,
+          28,
+          21,
+          58,
+          1,
+          58,
+          58,
+          28,
+          8,
+          21,
+          58,
+          8,
+          58,
+          58,
+          58,
+          58,
+          3,
+          58,
+          28,
+          1,
+          2,
+          22,
+          28,
+          25,
+          28,
+          28,
+          1,
+          2,
+          28,
+          28,
+          25,
+          28,
+          22,
+          28,
+          28,
+          22,
+          18,
+          8,
+          58,
+          28
+        ],
+        "err_low_rank": 38,
+        "err_singleton": 9,
+        "err_strong": 1,
+        "errors": 80,
+        "local_correct": 1196,
+        "mean_mass": 0.9198595760313,
+        "missing": 0,
+        "ranks": [
+          2,
+          2,
+          35,
+          35,
+          2,
+          35,
+          2,
+          2,
+          35,
+          1,
+          2,
+          5,
+          35,
+          2,
+          2,
+          35,
+          2,
+          4,
+          3,
+          35,
+          35,
+          2,
+          2,
+          19,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          35,
+          2,
+          3,
+          2,
+          2,
+          2,
+          35,
+          2,
+          2,
+          2,
+          2,
+          2,
+          35,
+          5,
+          35,
+          35,
+          10,
+          3,
+          2,
+          35,
+          4,
+          35,
+          35,
+          35,
+          35,
+          2,
+          35,
+          2,
+          2,
+          2,
+          4,
+          15,
+          3,
+          7,
+          15,
+          5,
+          2,
+          7,
+          7,
+          3,
+          15,
+          4,
+          15,
+          15,
+          2,
+          2,
+          2,
+          35,
+          13
+        ],
+        "singleton": 158,
+        "wrong_sites": [
+          23,
+          24,
+          84,
+          122,
+          143,
+          155,
+          157,
+          165,
+          183,
+          184,
+          187,
+          210,
+          217,
+          219,
+          270,
+          343,
+          354,
+          383,
+          396,
+          416,
+          470,
+          478,
+          482,
+          524,
+          585,
+          595,
+          608,
+          618,
+          621,
+          633,
+          637,
+          648,
+          653,
+          665,
+          668,
+          702,
+          748,
+          750,
+          757,
+          765,
+          769,
+          799,
+          809,
+          820,
+          834,
+          861,
+          893,
+          908,
+          924,
+          940,
+          954,
+          965,
+          978,
+          999,
+          1018,
+          1041,
+          1054,
+          1073,
+          1082,
+          1084,
+          1089,
+          1095,
+          1104,
+          1108,
+          1114,
+          1136,
+          1141,
+          1144,
+          1155,
+          1166,
+          1175,
+          1188,
+          1192,
+          1193,
+          1202,
+          1206,
+          1210,
+          1237,
+          1242,
+          1263
+        ]
+      },
+      "calls": 0,
+      "exact": 30,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " twitter",
+          "i": 23,
+          "target": " nun"
+        },
+        {
+          "got": "runner",
+          "i": 24,
+          "target": "nery"
+        }
+      ],
+      "f1": 34.31666666666666,
+      "failures": [
+        {
+          "proposed": " Verbotene Wittbe",
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "required": " Verbotene Liebe",
+          "restored": " Verbotene Wittbe"
+        },
+        {
+          "proposed": " Frances's Adventures in Wonderland",
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "required": " Alice's Adventures in Wonderland",
+          "restored": " Frances's Adventures in Wonderland"
+        }
+      ],
+      "gained": 0,
+      "initial_correct": 1196,
+      "lex_s": 1.6075471669901162,
+      "located": 30,
+      "lost": 2,
+      "missing": 0,
+      "nq": 45,
+      "peak": 1549303808,
+      "preserved": 28,
+      "qa_s": 38.419065583031625,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 40.25548133300617,
+      "sha256": "9b4f3463e550c47d790de3c149e0724c949c765a080fcf8303993c9887d8c5b1",
+      "solve_s": 0.22886858298443258,
+      "sse": 16747.253337734463,
+      "tokens": 1275,
+      "top1": 1195,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "92981f8bfbba4d5dbf23774f20905292",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "14bc418731ff4d95b0b1798a0afddd34",
+          "range": [
+            36,
+            38
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ce751d17e1f941068112b1edc7133117",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c67f87747be8429fa198231542889067",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b5034e8987a147b8982ac5c5a400208f",
+          "range": [
+            82,
+            83
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b0f55e316dc54f8a8881d2f115da800e",
+          "range": [
+            105,
+            106
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "e7494013b85a44e19474e61af80139a0",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a8de348b45ab4a45b803a1a50da17e0f",
+          "range": [
+            150,
+            154
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "bff2fc1290b94cbdba7e3021bd7559d1",
+          "range": [
+            62,
+            68
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "01b1977f31d84177ab54d4f55e0cc327",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "16de4b2dcf56445e83365cc0be0c1b72",
+          "range": [
+            190,
+            191
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a9953e678d404af78f1ab2beb2842368",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b4514ba0d24743cfa456734be3c80988",
+          "range": [
+            224,
+            226
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21d99e51ab4b4248894fb9083a0bb8a8",
+          "range": [
+            256,
+            260
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "860b9334e2834c26841789305f9c348d",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d9997b7512bf4ff6aa8e12f5d20985ec",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a62e143c819f4476b869f86773ee17e9",
+          "range": [
+            322,
+            323
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "aa2b70e212fa4801918697fe1cd28ff6",
+          "range": [
+            340,
+            342
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "d347c7f91d3e449c93913d2977a4f996",
+          "range": [
+            348,
+            349
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "665d6e143f3a4b5095af1e2811db62f7",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "49771ec2fd6446c4a4aa0d4cadc0c704",
+          "range": [
+            466,
+            467
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "394ac42134a14878a264058fba829441",
+          "range": [
+            604,
+            612
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+          "range": [
+            630,
+            635
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "2bd2df6a80324ecbab1b1f941667b72b",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "6d36732a95024575b4c6fc93f707cd94",
+          "range": [
+            700,
+            707
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9866e82f9a2346c8b0115d1ae0d7b25e",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "21e8969ba78e4c19875febe23e7b916c",
+          "range": [
+            722,
+            725
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "c9720a618d0e48f1903d8e5034eaf5e4",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "ca5711f08c794b6fb7040bebe3cd2068",
+          "range": [
+            784,
+            786
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+          "range": [
+            834,
+            839
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "be9cf45612454aaca9e4471f7e7de17c",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "03f81863010e49a1b61659a20ef2f73d",
+          "range": [
+            848,
+            850
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ae1da5deced24b9d85f362d083e20ba8",
+          "range": [
+            715,
+            716
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "df527f4530634c3da3407d83e43f09eb",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9fcac8cb774b40e7bdd8f8ce992c55fd",
+          "range": [
+            932,
+            935
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "7af75b8225c0421688bd6445d2a67df7",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "de698ca14827467ba74803dc0a5f131f",
+          "range": [
+            972,
+            973
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "dafc60486b294e59bf8f9852994e9af7",
+          "range": [
+            986,
+            987
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "a042dd453d6b450fa6d7e7aa6454c25c",
+          "range": [
+            1013,
+            1015
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4075eec2eaf84f43806f2080e8601f9d",
+          "range": [
+            1031,
+            1034
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "276f3b4d44164911ac93994ed19d8ebf",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "928aea9760734f4ba52403d7352609e4",
+          "range": [
+            1065,
+            1069
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "24778e69f9d64778a83d670406579fef",
+          "range": [
+            286,
+            289
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "922f31f9611b4917826cdecc5b28a29a",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "88d9b8230e3b44f4851d651cb993079c",
+          "range": [
+            1269,
+            1273
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 40,
+      "verified": 28,
+      "write": {
+        "alpha": 4.0,
+        "calls": 0,
+        "choices": [
+          0.13583925611648318,
+          0.13945398990328656,
+          0.14724162872432203,
+          0.14944105058032378,
+          0.14531191271806543,
+          0.1391426057941465
+        ],
+        "fit_s": 1.1496644999133423,
+        "gain": 6,
+        "index": 0,
+        "level": 0,
+        "loss": 0.13583925611648318,
+        "mismatch": 79,
+        "pre_s": 2.2872063749236986,
+        "rate": {
+          "concentration": 512,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1220,
+          "rounding": 0,
+          "signs": 6368
+        },
+        "slope": 12.0,
+        "soft": false,
+        "sse": 16747.253337734463,
+        "write_s": 3.436870874837041
+      }
+    }
+  },
+  "peak": 1405288448,
+  "target": "7750d84ccba39d5315eabe7d7759cd1a90c878422cc9f1e69edea674df1f2c20",
+  "teacher": {
+    "exact": 32,
+    "exact_document": 1,
+    "exact_string": 1,
+    "examples": [],
+    "f1": 34.733333333333334,
+    "initial_correct": 1275,
+    "located": 30,
+    "missing": 0,
+    "nq": 45,
+    "raw_112": 30,
+    "raw_224": 30,
+    "raw_48": 30,
+    "read_s": 42.83025691693183,
+    "sse": 0.0,
+    "tokens": 1275,
+    "top1": 1275,
+    "trace": [
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "92981f8bfbba4d5dbf23774f20905292",
+        "range": [
+          36,
+          38
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "14bc418731ff4d95b0b1798a0afddd34",
+        "range": [
+          36,
+          38
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "ce751d17e1f941068112b1edc7133117",
+        "range": [
+          62,
+          68
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "c67f87747be8429fa198231542889067",
+        "range": [
+          82,
+          83
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "b5034e8987a147b8982ac5c5a400208f",
+        "range": [
+          82,
+          83
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "b0f55e316dc54f8a8881d2f115da800e",
+        "range": [
+          105,
+          106
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "e7494013b85a44e19474e61af80139a0",
+        "range": [
+          150,
+          154
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "a8de348b45ab4a45b803a1a50da17e0f",
+        "range": [
+          150,
+          154
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "bff2fc1290b94cbdba7e3021bd7559d1",
+        "range": [
+          62,
+          68
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "01b1977f31d84177ab54d4f55e0cc327",
+        "range": [
+          190,
+          191
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "16de4b2dcf56445e83365cc0be0c1b72",
+        "range": [
+          190,
+          191
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "a9953e678d404af78f1ab2beb2842368",
+        "range": [
+          224,
+          226
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "b4514ba0d24743cfa456734be3c80988",
+        "range": [
+          224,
+          226
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "21d99e51ab4b4248894fb9083a0bb8a8",
+        "range": [
+          256,
+          260
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "860b9334e2834c26841789305f9c348d",
+        "range": [
+          286,
+          289
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "d9997b7512bf4ff6aa8e12f5d20985ec",
+        "range": [
+          322,
+          323
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "a62e143c819f4476b869f86773ee17e9",
+        "range": [
+          322,
+          323
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "aa2b70e212fa4801918697fe1cd28ff6",
+        "range": [
+          340,
+          342
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "d347c7f91d3e449c93913d2977a4f996",
+        "range": [
+          348,
+          349
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "665d6e143f3a4b5095af1e2811db62f7",
+        "range": [
+          466,
+          467
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "49771ec2fd6446c4a4aa0d4cadc0c704",
+        "range": [
+          466,
+          467
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "394ac42134a14878a264058fba829441",
+        "range": [
+          481,
+          483
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "9ec01d20ba5946c79a8cadb2ed766d9d",
+        "range": [
+          630,
+          635
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "2bd2df6a80324ecbab1b1f941667b72b",
+        "range": [
+          700,
+          707
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "6d36732a95024575b4c6fc93f707cd94",
+        "range": [
+          700,
+          707
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "9866e82f9a2346c8b0115d1ae0d7b25e",
+        "range": [
+          722,
+          725
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "21e8969ba78e4c19875febe23e7b916c",
+        "range": [
+          722,
+          725
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "c9720a618d0e48f1903d8e5034eaf5e4",
+        "range": [
+          784,
+          786
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "ca5711f08c794b6fb7040bebe3cd2068",
+        "range": [
+          784,
+          786
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "b7a437d11a3e42bc9b8073c3098efa2b",
+        "range": [
+          834,
+          839
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "be9cf45612454aaca9e4471f7e7de17c",
+        "range": [
+          848,
+          850
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "03f81863010e49a1b61659a20ef2f73d",
+        "range": [
+          848,
+          850
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "ae1da5deced24b9d85f362d083e20ba8",
+        "range": [
+          715,
+          716
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "df527f4530634c3da3407d83e43f09eb",
+        "range": [
+          932,
+          935
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "9fcac8cb774b40e7bdd8f8ce992c55fd",
+        "range": [
+          932,
+          935
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "7af75b8225c0421688bd6445d2a67df7",
+        "range": [
+          972,
+          973
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "de698ca14827467ba74803dc0a5f131f",
+        "range": [
+          972,
+          973
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "dafc60486b294e59bf8f9852994e9af7",
+        "range": [
+          986,
+          987
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "a042dd453d6b450fa6d7e7aa6454c25c",
+        "range": [
+          1013,
+          1015
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "4075eec2eaf84f43806f2080e8601f9d",
+        "range": [
+          1031,
+          1034
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "276f3b4d44164911ac93994ed19d8ebf",
+        "range": [
+          1065,
+          1069
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "928aea9760734f4ba52403d7352609e4",
+        "range": [
+          1065,
+          1069
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "24778e69f9d64778a83d670406579fef",
+        "range": [
+          286,
+          289
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "922f31f9611b4917826cdecc5b28a29a",
+        "range": [
+          1269,
+          1273
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "88d9b8230e3b44f4851d651cb993079c",
+        "range": [
+          1269,
+          1273
+        ],
+        "verified": 0
+      }
+    ],
+    "verbatim": 45,
+    "verified": 30
+  },
+  "uid": "30a0723b52b5df41a4ae956633140e9d2491b9d6daecf89bf1b3c7f7b004bef6"
+}

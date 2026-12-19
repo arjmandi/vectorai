@@ -1,0 +1,87 @@
+{
+  "coupling": {
+    "autodiff": 0.2707015042594453,
+    "first": 189,
+    "group": [
+      327,
+      342
+    ],
+    "measurements": [
+      {
+        "epsilon": 1e-05,
+        "forward": 0.2707015042560911,
+        "gap": 0.2727909826666686,
+        "other_rows": 0.5445889900458131,
+        "reverse": -0.002089478410577567,
+        "without_attention": 0.0
+      },
+      {
+        "epsilon": 1e-06,
+        "forward": 0.27070150415796035,
+        "gap": 0.27279098265043533,
+        "other_rows": 0.5445889897793693,
+        "reverse": -0.002089478492474961,
+        "without_attention": 0.0
+      }
+    ],
+    "second": 188
+  },
+  "elapsed_s": 17.72345845797099,
+  "frozen": {
+    "changed": 8,
+    "correct": 1223,
+    "mass_error": 3.0376566728662624e-07,
+    "maximum": 0.41086425360724166,
+    "minimum": 0.0,
+    "nll": 0.07335579185248871,
+    "relative": 0.05345414818779768
+  },
+  "group": 75,
+  "records": [
+    {
+      "changed": 0,
+      "correct": 1222,
+      "dtype": "torch.float32",
+      "mass_error": 1.6375666489487628e-07,
+      "maximum": 0.0022178488640470784,
+      "minimum": 0.0,
+      "nll": 0.08081799784376405,
+      "relative": 0.00020587279455427503,
+      "seconds": 0.3934307500021532,
+      "steps": 4
+    },
+    {
+      "changed": 0,
+      "correct": 1222,
+      "dtype": "torch.float32",
+      "mass_error": 1.4009229643008325e-07,
+      "maximum": 0.00025524672552779126,
+      "minimum": 0.0,
+      "nll": 0.08078890020141678,
+      "relative": 1.6229289468004606e-05,
+      "seconds": 0.7712450419785455,
+      "steps": 8
+    },
+    {
+      "changed": 0,
+      "correct": 1222,
+      "dtype": "torch.float64",
+      "mass_error": 4.440892098500626e-16,
+      "maximum": 2.163157007717409e-05,
+      "minimum": 0.0,
+      "nll": 0.0807887319885166,
+      "relative": 1.2382952191439526e-06,
+      "seconds": 3.156311124912463,
+      "steps": 16
+    }
+  ],
+  "reference": 32,
+  "reference_s": 6.503469499992207,
+  "sha256": "c04efbbe2287c90f2d1a749710ae870cf1dbca673887d85c4befb69dd71ca8fa",
+  "sites": [
+    189,
+    821,
+    929,
+    699
+  ]
+}

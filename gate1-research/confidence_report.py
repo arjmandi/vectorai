@@ -12,11 +12,11 @@ from common import save_csv, save_json
 KEYS = ("rrse", "verified", "preserved", "raw_48", "raw_112", "raw_224", "top1")
 
 
-def collect():
+def collect(study="confidence"):
     manifest = json.loads((ROOT / "drop-split.json").read_text())["dev"]["rows"]
     result = []
     for i, source in enumerate(manifest):
-        path = ROOT / "confidence-dev" / f"{i:02}.json"
+        path = ROOT / f"{study}-dev" / f"{i:02}.json"
         entry = json.loads(path.read_text())
         assert (entry["uid"], entry["n"], entry["group"]) == (
             source["uid"],
@@ -98,12 +98,24 @@ def aggregate(rows):
     return summary, contrasts
 
 
-def main():
-    rows = collect()
+def main(study="confidence"):
+    rows = collect(study)
     summary, contrasts = aggregate(rows)
-    save_csv(ROOT / "confidence-development.csv", summary)
-    save_csv(ROOT / "confidence-comparisons.csv", contrasts)
+    save_csv(ROOT / f"{study}-development.csv", summary)
+    save_csv(ROOT / f"{study}-comparisons.csv", contrasts)
+    identical = {}
+    for loss in rows[0]["records"]["field"]["selection"]:
+        diff = 0
+        for row in rows:
+
+            def trace(mode, rec=row["records"], obj=loss):
+                r = rec[mode]
+                return r["outcomes"][str(r["selection"][obj])]["trace"]
+
+            diff += sum(a != b for a, b in zip(trace("field"), trace("fast"), strict=True))
+        identical[loss] = diff
     record = dict(
+        unequal_question_traces_fast=identical,
         questions=sum(x["teacher"]["nq"] for x in rows),
         verified=sum(x["teacher"]["verified"] for x in rows),
         caps=sum(x["cap"] for x in rows),
@@ -111,7 +123,7 @@ def main():
         fits=sum(len(r["options"]) for x in rows for r in x["records"].values()),
         packets=sum(len(r["outcomes"]) for x in rows for r in x["records"].values()),
     )
-    save_json(ROOT / "confidence-summary.json", record)
+    save_json(ROOT / f"{study}-summary.json", record)
     print(record)
 
 

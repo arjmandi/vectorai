@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-19 21:55 UTC · Natural relations frozen before scoring
+
+**Gate 1 remains open.** This checkpoint freezes the [natural-relation protocol](relation-registered.md) and [lock `777a7c9`](relation-lock.json) before scoring 2,362 prompts across 52 reserved collections at 2,048 and 1,792 bytes each.
+
+In [two development examples](relation-examples.md), an extra newline gave the direct reader one more verified answer at 2,048 bytes (31/45 versus 30/45). On the other collection at 1,792 bytes, both scored 31/53. Of 66 individual repairs, only [changing “Vaches” back to “Naches”](relation-river.json) restored the answer “Yakima River.” A [follow-up](angular.md) recovered that answer but lost eight and gained three overall, leaving the field at 26/53 and the best new direct reader at 30/53.
+
+Across [14 development collections](relative-development.md), more frequent allocation updates improved first-choice accuracy by 1.99 percentage points for the field and 1.95 for the direct selector. [Overall accuracy](relative-checks.csv) was 96.37% and 96.47%, respectively.
+
+All 181 tests passed. [Restoring the archive](REPLAY.md#natural-relations) reproduced [all 38 packets, state errors and answer traces](relation-replay-restored.json). At 21:54 UTC, the [textbook run](qa-test/) had 352 of 374 receipts and the [cased run](turn-held/) had 198 of 261 at 12 bits per position.
+
 ## 2026-12-19 20:55 UTC · Cased study frozen before scoring
 
 **Gate 1 remains open.** This checkpoint freezes the [cased protocol](turn-registered.md) and [lock `b1ca798`](turn-lock.json) before scoring 1,297 questions on 261 reserved passages at 12, 13 and 16 bits per position.
