@@ -1,0 +1,13 @@
+# Full-dimensional comparison for wordpiece trajectories
+
+These controls are fixed after seeing the earlier projected-wordpiece and position results and the first negation writer. The nonlocal natural-language writers have not run. Use the same [public projection](particles_data.py) and wordpiece head for every 64-channel arm. Compare in all 384 channels on the actual MiniLM hidden trajectory. Count the training-only lifting basis, mean and scalar, and output head separately. Let $\mu,U,s$ be the common mean, orthonormal frame and scale, $z=(h-\mu)U/s$, and $\hat h=\mu+s\hat z U^\top$. Then for every wordpiece
+
+$$
+\|h-\hat h\|^2=\|(h-\mu)(I-UU^\top)\|^2+s^2\|z-\hat z\|^2.
+$$
+
+The first component cannot be reduced by any dynamics confined to this output frame. The evaluator checks the identity for both books and reports both terms. Include a static variable-length competitor directly quantizing all 384 dimensions. Its reconstructed states are passed through the same shared projection for word prediction only. It can reduce the first component and remains fully eligible as a rival.
+
+For each book use the very same cap in [the nonlocal study](NONLOCAL-TEST.md). Refit mean, scalar, quantized truncated SVD and locally priced VQ on the common coordinates. Include the largest 64-symbol-block fixed-radix training-only quantizer, and the 32-center public variable-length quantizer trained at 2.65 bits per site. Fit the same variable-length control directly in 384 dimensions. Use all training positions for each public dictionary. Give the direct sine and tanh networks both 4- and 8-bit candidates and the same 3,600-update protocol as the [previous study](WORDS-STATIC.md). Use 24 common Fourier inputs to those static networks and 64 outputs. The direct full softmax attention model uses all positions.
+
+Score a no-information predictor returning the most frequent training label. It can compete for top-one accuracy, with no claim of semantic preservation. For geometry use the separately stored mean, and report a no-document predictor returning the training mean. Include the raw projection and an uncompressed full-state reference. Inspect identities only in the evaluator. Check isolated restoration and pass all 84,765 position estimates to the grade. Report strict wordpiece matches, seven lexical markers and false positives, exact passages, projection error, full error, centered full error and the [principal paired tests](NONLOCAL-SCORE.md). Keep all books and all positions in every applicable comparison. The main question is the benefit of the evolving attention **inside** the ODE.

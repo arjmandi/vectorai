@@ -1,0 +1,23 @@
+# Fresh test of locally supported coefficients
+
+**Exploratory.** Before specifying this follow-up I inspected the first structured and exception outcomes and ran a four-collection development check on the earlier exception trajectories. The combined basis restored every predicted typed attribute on those four with the ODE and also with a linear static map. These were embedding-observer comparisons, with no external grade. They motivate an independent, more difficult panel.
+
+## What is frozen
+
+Use [the same generator](CAPACITY.md) for collection indices 16–31. These seeds were absent from the previous panel. Use all nine statements and all six questions in each of 420 scenes. Alongside the original, reordered, reworded, independent and 42-edited-scene versions, produce versions with 4, 21, 84 and 168 edited scenes. Nest the changed locations using seed 913817 plus index. Keep exactly the prior 42 scene locations for that version. Verify that every original question and the multiset of words and punctuation stay fixed in each modified scene and that every answer there changes. The interpreter, embedding projection and word predictors remain frozen.
+
+There are **16 collections per condition**. Use **2,048 padded bytes** for each. The 42-edit version is the main test. Its original and modified records are fitted independently. The altered scenes contribute 4,032 paired questions. The rest contribute 36,288. Require correct answers, evidence addresses and all facts on both sides. Count misses on unaffected scenes, response changes on rewordings, state error, literal wording, all-clause facts, and full-set question scores. Include every failed trial and compare to the uncompressed ceiling. Additional frequencies are stress tests.
+
+## How the writer decides
+
+From the embedding array, compute the same spectral priority as in [the previous fit](PHASE-FIT.md). The writer can estimate which of its own observations would be lost in a projection using up to 126, 96 or 72 modes. Identify disagreement by complete typed attributes under the public linear observer. Represent each difference as the difference between two one-hot attribute vectors, including absent entries. Group the disagreements using their distinct directions if few, otherwise k-means with fixed seed 95342 and up to 8, 14, 20 or 28 groups. The numbers are capacities. Actual counts and sites are reconstructed from the transmitted map. There is no supplied list of edited positions and no partner at writing.
+
+Try each resulting projected subspace and the original global-only choice. Estimate risk on the input using a four-bit linear projection as a cheap surrogate. Give 72% weight to differing fact tuples, 18% to denial differences, 7% to word slot loss and 3% to bounded state error. This engineering objective targets precise exceptions. It is an alternative to the earlier ten selection weights. Choose one subspace before fitting the ODE. Corrections enter the differential equation through its spatial coefficients. They do not overwrite any decoded answer.
+
+The 32-byte header charges dimensions, algorithm, purpose and checksums. Store the map of group assignments including zero for inactive sites as a zlib-compressed unsigned-byte sequence. A pure global record omits the map. A global Fourier coefficient costs 16 bytes including its two-byte mode ID. A local coefficient costs 14 bytes plus the map. Both use a two-byte scale and 24 four-bit components. Only the rank and locations that fit after counting the **actual compressed bytes** are eligible. The [orthogonality argument](EXCEPTIONS.md) applies to these stored choices. Quantize after nine inverse updates with the previous fixed forward evaluation.
+
+## Alternatives and uncertainty
+
+Give the same subspaces, assignments, byte counts and pre-fit choice to the linear and direct nonlinear comparators, then fit their coefficients independently. Compare all three to the global spectral forms, the public eight-level vector trees and the strong period-sensitive static code. The period code is allowed to exploit the grammar at the expense of wording. Include a high-accuracy numerical verification for the first new collection and its 42-edit version. No classifier, solver or generator is refitted from the new scores.
+
+Pair 10,000 resamples of the 16 complete collections with seed 582910. Show descriptive 95% limits for the gain over the global-only ODE, the difference to the corresponding direct nonlinear model and the difference to the strongest static control, selected again on each draw. Do not mix the existing 16 collections with these. The main scientific distinction is between adaptive allocation as a mechanism and any benefit specific to the DE.

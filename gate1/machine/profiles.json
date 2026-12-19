@@ -1,0 +1,102 @@
+[
+  {
+    "key": "semantic_zoom",
+    "name": "Semantic zoom",
+    "purpose": "Expand a short answer into context and exact source wording while keeping its meaning.",
+    "protect": ["role assignments", "negation", "supporting locations", "nested source words"],
+    "weights": {"facts": 22, "polarity": 15, "wording": 25, "scales": 20, "early": 10, "state": 8},
+    "evaluation": "Check the same question at 48, 112 and 224 words. Require nested spans, preserved polarity and positive paired margins at each budget.",
+    "failure": "An expanded answer reverses a fact or invents the quotation.",
+    "extra_input": "A requested span budget and an external question at read time."
+  },
+  {
+    "key": "repeated_inference",
+    "name": "Cheaper repeated inference",
+    "purpose": "Trade a one-time fit for lower cost across many fresh requests.",
+    "protect": ["answer quality", "source accuracy", "total service cost"],
+    "weights": {"facts": 25, "polarity": 10, "wording": 15, "state": 10, "links": 10, "work": 30},
+    "evaluation": "Charge fitting, selection, reading, verification and formatting across 10,000 fresh requests. Require at least 2× against the cheapest qualifying direct policy at zero and one-point loss tolerances.",
+    "failure": "The savings disappear when writing or the fastest matched rival is counted.",
+    "extra_input": "Expected request count, service hardware and the quality floor."
+  },
+  {
+    "key": "adaptive_computing",
+    "name": "Adaptive computing",
+    "purpose": "Make a safe early commitment possible and preserve the detail needed for uncertain cases.",
+    "protect": ["early answer reliability", "rare reversals", "hard cases", "full-read quality"],
+    "weights": {"early": 27, "unsafe": 24, "facts": 19, "polarity": 10, "links": 10, "work": 10},
+    "evaluation": "Compare against fixed depths and query-independent mixtures at matched work. Require a positive paired gain, at least 2× fewer expensive reads at the floor and measured service time.",
+    "failure": "Easy examples conceal incorrect early commitments on difficult examples.",
+    "extra_input": "A risk tolerance and the allowed read stages."
+  },
+  {
+    "key": "long_range_reasoning",
+    "name": "Long-range reasoning",
+    "purpose": "Keep the links required to compose facts separated by long stretches of text.",
+    "protect": ["distant dependencies", "entity identity", "argument direction", "causal order"],
+    "weights": {"links": 42, "facts": 23, "polarity": 15, "scales": 10, "state": 10},
+    "evaluation": "Measure the answer and every required supporting span, stratified by separation up to hundreds of pages. Swap distant premises to test causality.",
+    "failure": "The answer is plausible but fails when one distant premise is changed.",
+    "extra_input": "A target separation range and a definition of evidence completeness."
+  },
+  {
+    "key": "memory_compression",
+    "name": "Long-context memory compression",
+    "purpose": "Preserve the largest useful context under a device storage limit.",
+    "protect": ["centered hidden states", "rare facts", "capacity per byte", "peak working memory"],
+    "weights": {"state": 45, "facts": 15, "polarity": 10, "scales": 10, "rate": 20},
+    "evaluation": "Vary source length and total deployed bytes. Measure the longest text meeting both fidelity and peak-memory limits on the target device.",
+    "failure": "A small record needs a public decoder or live state too large for the device.",
+    "extra_input": "Device capacity, number of collections sharing a decoder and minimum acceptable quality."
+  },
+  {
+    "key": "traceable_generation",
+    "name": "Traceable knowledge generation",
+    "purpose": "Recover the exact language and source behind an answer.",
+    "protect": ["source identity", "original wording", "argument roles", "qualifiers"],
+    "weights": {"wording": 48, "facts": 22, "polarity": 20, "links": 10},
+    "evaluation": "Verify source identity, byte or word offsets, literal span match, and entailment of each claim. Count unsupported answers and abstentions separately.",
+    "failure": "A paraphrase is presented as an exact quote or source offsets cannot be verified.",
+    "extra_input": "Source boundaries and provenance must be charged if text-specific. Without exact recovery, do not label generated words as quotations."
+  },
+  {
+    "key": "progressive_transmission",
+    "name": "Progressive information transmission",
+    "purpose": "Make every delivered prefix useful and permit finer detail without retransmitting it.",
+    "protect": ["decodable prefixes", "consistent refinements", "quality per transmitted bit"],
+    "weights": {"prefix": 32, "revision": 14, "state": 15, "facts": 15, "scales": 14, "rate": 10},
+    "evaluation": "Transmit actual packet prefixes. Measure fidelity at each cumulative byte total, including headers and additional shared assets, against independent encodings.",
+    "failure": "The prefix depends on an undelivered suffix or silently changes an important claim.",
+    "extra_input": "Packet sizes, order and permitted public assets."
+  },
+  {
+    "key": "version_comparison",
+    "name": "Semantic version comparison",
+    "purpose": "Preserve changes in meaning even when vocabulary and wording are extensively revised.",
+    "protect": ["negation flips", "reassigned roles", "new and withdrawn claims", "paraphrase invariance"],
+    "weights": {"changes": 40, "polarity": 25, "facts": 25, "links": 10},
+    "evaluation": "Distinguish semantic edits from paraphrases and report precise changed claims and paired locations in independently encoded versions.",
+    "failure": "Cosmetic rewriting triggers a change or an actual reversal is missed.",
+    "extra_input": "If a previous version is present at the writer, declare and price that side information. Independent encoding is the default."
+  },
+  {
+    "key": "persistent_memory",
+    "name": "Persistent AI memory",
+    "purpose": "Retain the current decision and the history of earlier decisions and exceptions.",
+    "protect": ["recent updates", "superseded facts", "speaker identity", "chronology"],
+    "weights": {"recent": 30, "changes": 20, "facts": 20, "polarity": 15, "links": 15},
+    "evaluation": "Measure latest and as-of query accuracy, stale-memory errors, write amplification and deletion effects across a stream of sessions.",
+    "failure": "An earlier decision overrides its correction or a withdrawn fact remains active.",
+    "extra_input": "Time ordering, update operations and a policy for forgetting."
+  },
+  {
+    "key": "knowledge_synthesis",
+    "name": "Large-scale knowledge synthesis",
+    "purpose": "Preserve collection-level patterns, exceptions and disagreements, with a path back to each source.",
+    "protect": ["per-source attribution", "cross-source agreement", "minority claims", "contradictions"],
+    "weights": {"aggregate": 28, "links": 20, "polarity": 18, "facts": 14, "scales": 10, "wording": 10},
+    "evaluation": "Using many independently encoded sources, count agreements and disagreements, verify cited findings, and measure cost as the collection approaches thousands of documents.",
+    "failure": "A majority estimate erases a dissenting source or invents consensus.",
+    "extra_input": "Source identifiers, document boundaries and aggregation weights. Any private directory counts against storage."
+  }
+]

@@ -1,0 +1,23 @@
+# Can an equation return the source words of a real book?
+
+**Gate 1 diagnostic after the controlled studies.** This is a separate, deliberately harder target. The original book-attention test measures preservation of an input-output function. Many permutations of the contextual key/value rows have the same function. Successful attention reconstruction alone cannot imply recovery of order or wording. Here measure a positional hidden trajectory over two entire books. Neither estimated meanings nor approximate characters count as exact wordpiece matches.
+
+Use the frozen natural [encoder](../bookfield/src/encoder.py) outputs at all 36,219 positions of *Alice's Adventures in Wonderland* and all 48,546 of *The Wonderful Wizard of Oz*. Exclude only the encoder's special rows as in the original projection. Compare the 24-dimensional state recovered at **every position**, not a selection of spans. A common classifier has a row for each of the public vocabulary coordinates and no book-specific lexicon. Its classifier parameters are fixed before word recovery. The reader receives only the declared record, shared algorithm and public decoder. The raw token identities stay exclusively with the evaluator for these two books. They must never be embedded as indices in a DE record.
+
+## Projection and decoder
+
+To decide the axes, train on *The Call of the Wild* and validate on *Through the Looking-Glass*. Three linear reductions gave validation top-one accuracy of 44.39% (PCA), 60.23% (discriminant axes) and 70.76% (reduced-rank regression from frozen MiniLM hidden states to normalized public word embeddings). Choose the last and refit on the two training books. The target coordinate of each held wordpiece is a continuous projection of its 384-channel contextual state. Its exact word identity is unnecessary for this projection. A pooled-covariance linear discriminant recovers a candidate wordpiece from the state. The head can only return vocabulary types present in the two training books. Charge the public matrices separately. Report the resulting ceiling and unknown-token counts.
+
+This uses documents previously seen by the old [inversion study](../bookfield/ATTRIBUTION-RESULTS.md). Those earlier representations used different rates. None of their per-position codes, teacher tokens or passage addresses enters these DE records. The test focuses on the current inverse problem and cannot be called fresh external validation.
+
+## Rates and controls
+
+Allow **8%** of normalized passage UTF-8 bytes before separators, rounded up, counting a 32-byte header and all text-specific coefficients. This gives 11,802 and 16,605 bytes, about 2.61 and 2.74 bits per position before the header. The motivation for the separate 8% diagnostic is that the original 2% sentence budget gives less than one bit per wordpiece on these books. Keep every 2% result on the original panel exactly as scored.
+
+Test the original coupled equation with the common Fourier positions and the two independent coordinate networks. Fit the shared binary-interaction field and matched direct decoder from the two training trajectories only, using the original state loss and a sign mask tailored to 10 or 11 available bits per four positions. Preserve all common state and coefficients within the declared costs. Include local and training-only quantization, a truncated SVD and direct scalar quantization. The position-specific codes belong exclusively to the static competitors.
+
+Use a 32-site halo when fitting a window of the eight-step nearest-neighbor ring. A single RK4 update composes at most four nearest-neighbor dependencies, so a crop padded by 32 on either side has exactly the full discrete endpoint and objective gradient on its interior. Verify this equality and keep actual positions and periodic wrap. Allow 33 when the initial coefficients mix adjacent sites. This is a memory-saving writer implementation of the specified evaluator, with no speed claim.
+
+## Metrics
+
+Report root relative squared error, top-one accuracy, exact whole passages, out-of-training support, and recovery and false additions of the seven negative wordpieces from the earlier study (*no, never, not, nothing, nobody, neither, none*). These seven words provide a lexical diagnostic. They do not measure semantic polarity or contractions. Show an uncompressed reference, the best rival in each comparison and paired 95% intervals from 10,000 resamples of whole chapters within each book, seed 54092. The paired resampling measures conditional variation among those chapters. Keep these exploratory scores separate from the primary seven tests.

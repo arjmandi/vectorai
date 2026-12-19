@@ -1,0 +1,12 @@
+# Does the range of interaction matter?
+
+**Exploratory mechanism study, 19 Dec 2026 UTC.** Motivated by the [locality bound](THEORY.md#why-a-large-ring-can-remain-local). Before inspecting first-study test grades, I knew the calibration fits and independent numerical discrepancies. This separately charged follow-up cannot change the primary verdict.
+
+The primary equations transmit position information across neighboring sites at unit time. Compare them to two **refitted** controls on the identical collections, primary budgets, physical widths, fitting and selection rules. Keep the channel mixing, input, global parameter sharing, nonlinear feedback, teacher and readout fixed.
+
+1. Delete the two spatial terms entirely. Each site still has a nonlinear multivariate ODE with skew channel coupling. This quantifies whether tying nonlinear equations across positions already suffices without position-to-position communication.
+2. Use a dense skew operator. Let $M$ be the next power of two at least $J$. Embed the sites into the first $J$ coordinates of $\mathbb R^M$ with zero padding $E$. Use orthonormal Walsh-Hadamard $H$, alternating signs $D_{jj}=(-1)^j$, and $K=E^\top(DH-HD)E/2$. Replace $0.09(S-S^\top)h$ with $0.18 Kh$ and the tanh argument with $h+0.375 Kh$. This preserves the same Lipschitz upper bound. Each site now directly interacts with every opposite-parity site at magnitude $1/\sqrt M$, including distant sites.
+
+Since $D$ and $H$ are symmetric and both have norm 1, $K^\top=-K$ and $\|K\|_2\le1$. The upper bound on the solution perturbation remains valid, and the same large-state argument proves nonconservativity. Indeed $\|(I+0.375K)^{-1}\|_2\le1$, so take a state sending the tanh argument to $r\mathbf1$ as $r$ grows. Nonlocal interactions become possible. Whether they help represent a text is an experimental question. A global positional operator chosen without reference to the document may mix unrelated statements, just as local coupling may mix unrelated attention heads.
+
+Evaluate every primary outcome, compare with the original strongest static policies and the refitted independent-site system, and report paired 95% intervals conditional on the fitted records. Use the high-accuracy verifier on the stored systems. Keep the original frozen readers and writers intact. A method-specific header distinguishes the models within the same 32-byte allowance. No alternate solver is trained.

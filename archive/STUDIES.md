@@ -1,0 +1,1157 @@
+# All 1,072 study documents
+
+[Contributions and corrections](CONTRIBUTIONS.md) · [Study register](STUDIES.md) · [Evidence reports](EVIDENCE.md) · [Foundations and history](HISTORY.md)
+
+This register includes experimental designs, protocols, implementation notes, proof documents, reports and unfinished proposals. An additional link opens a same-named evidence report when one exists. The absence of this link says only that the names differ or a report is absent.
+
+[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
+
+## A
+
+- [ABSENCE-CAP](zoom/ABSENCE-CAP.md) — Reserve a batch budget for what we have not read
+- [ABSENCE-DECIDE](zoom/ABSENCE-DECIDE.md) — Decide when to answer, including an unseen kind of question
+- [ABSENCE-DEPTH](zoom/ABSENCE-DEPTH.md) — Can we stop in the middle of a read without losing a needed fact?
+- [ABSENCE-FIELD](zoom/ABSENCE-FIELD.md) — Let the equation choose an empty set
+- [ABSENCE-GATE-FIX](zoom/ABSENCE-GATE-FIX.md) — Empty bins in a probability distribution
+- [ABSENCE-IDENTITY](zoom/ABSENCE-IDENTITY.md) — Tests of repetition, transfer and conflicting answers
+- [ABSENCE-PRICE](zoom/ABSENCE-PRICE.md) — Can we price the opportunity to read another four layers?
+- [ABSENCE-SERVE](zoom/ABSENCE-SERVE.md) — Can we save elapsed time on new questions?
+- [ABSENCE](zoom/ABSENCE.md) — Can an article tell us that a fact is missing? · [Evidence](zoom/evidence/ABSENCE.md)
+- [ACACIA-DECISION](zoom/ACACIA-DECISION.md) — Can a more reliable forecast buy a better sequence of quotations? · [Evidence](zoom/evidence/ACACIA-DECISION.md)
+- [ACACIA-FLOW](zoom/ACACIA-FLOW.md) — Can we stop an update with a guarantee on the actual numbers?
+- [ACACIA-FORECAST](zoom/ACACIA-FORECAST.md) — Can we predict the probability that a display contains the quotation? · [Evidence](zoom/evidence/ACACIA-FORECAST.md)
+- [ACACIA-INPUTS](zoom/ACACIA-INPUTS.md) — Can we enumerate all success patterns before opening the marks? · [Evidence](zoom/evidence/ACACIA-INPUTS.md)
+- [ACACIA](zoom/ACACIA.md) — Can we correct a book reader's confidence without seeing a single answer?
+- [ACCORD](zoom/ACCORD.md) — Can we afford one full read on average? · [Evidence](zoom/evidence/ACCORD.md)
+- [ACCOUNTS](zoom/ACCOUNTS.md) — Can we zoom through expert-written text?
+- [ACCOUNT_PRICES](zoom/ACCOUNT_PRICES.md) — Can one field handle an editor who changes priorities?
+- [ACORN](zoom/ACORN.md) — Can the word field compress a probability law on real quotations? · [Evidence](zoom/evidence/ACORN.md)
+- [ACTION_COST](zoom/ACTION_COST.md) — Can we afford a correct first read?
+- [ADAPTER-FIT](zoom/ADAPTER-FIT.md) — Selection before scoring the projected queries
+- [ADAPTER-LIVE](zoom/ADAPTER-LIVE.md) — Fresh comparison with cheaper controls
+- [ADAPTER-ROUTE](zoom/ADAPTER-ROUTE.md) — Decide when to call the recurrently used contextual encoder
+- [ADAPTER-SCORE](zoom/ADAPTER-SCORE.md) — Reuse the same encoder once
+- [ADAPTER](zoom/ADAPTER.md) — Can we afford to encode fewer questions? · [Evidence](zoom/evidence/ADAPTER.md)
+- [ADDRESSES](zoom/ADDRESSES.md) — Can short views keep the clues that separate neighboring chapters?
+- [ADMISSIONS-GRID](zoom/ADMISSIONS-GRID.md) — Freeze the word-limited certificate comparisons
+- [ADMISSIONS-READOUT](zoom/ADMISSIONS-READOUT.md) — Freeze the verification policies after the law grid
+- [ADMISSIONS](zoom/ADMISSIONS.md) — Can an adaptive reader guarantee every level with a minimum set of reviews? · [Evidence](zoom/evidence/ADMISSIONS.md)
+- [ALDER](zoom/ALDER.md) — Can we choose a reading budget without drawing the whole field of possible observations? · [Evidence](zoom/evidence/ALDER.md)
+- [ALIGNMENT-COST](zoom/ALIGNMENT-COST.md) — Can we choose a reading without computing every slot?
+- [ALIGNMENT-DICTIONARY](zoom/ALIGNMENT-DICTIONARY.md) — Can the shared model carry the error checks?
+- [ALIGNMENT-FIT](zoom/ALIGNMENT-FIT.md) — Preserve conservation when learning on source sentences
+- [ALIGNMENT-GRAPH](zoom/ALIGNMENT-GRAPH.md) — Freeze the sentence choices before testing utility
+- [ALIGNMENT-INVENTORY](zoom/ALIGNMENT-INVENTORY.md) — Fresh stock after the 34 exclusion sets
+- [ALIGNMENT-MATH](zoom/ALIGNMENT-MATH.md) — Summarization with an unknown reference
+- [ALIGNMENT-SELECTION](zoom/ALIGNMENT-SELECTION.md) — Tests for what the position field adds
+- [ALIGNMENT](zoom/ALIGNMENT.md) — Can we keep whole sentences and still improve the three views? · [Evidence](zoom/evidence/ALIGNMENT.md)
+- [ALLOTMENT-AUDIT](zoom/ALLOTMENT-AUDIT.md) — Audit of the selected word contracts
+- [ALLOTMENT-GRID](zoom/ALLOTMENT-GRID.md) — Freeze the reading contracts and the candidate grid
+- [ALLOTMENT-PRICE](zoom/ALLOTMENT-PRICE.md) — What if the competing reader could choose its best price after seeing the answers?
+- [ALLOTMENT-REPAIR](zoom/ALLOTMENT-REPAIR.md) — Can we guarantee that a reading list opens?
+- [ALLOTMENT](zoom/ALLOTMENT.md) — Can we move spare reading from an easy question to a hard one? · [Evidence](zoom/evidence/ALLOTMENT.md)
+- [ALMOND-FIT](zoom/ALMOND-FIT.md) — Can repeated appearances of one position distort recruitment of evidence?
+- [ALMOND-READ](zoom/ALMOND-READ.md) — Can a reader trained across locations decide what to put first?
+- [ALMOND](zoom/ALMOND.md) — Can a reader learn to reject misleading passages on a full page? · [Evidence](zoom/evidence/ALMOND.md)
+- [ALTER-SCORE](zoom/ALTER-SCORE.md) — Verify the perturbed reading service
+- [ALTER](zoom/ALTER.md) — Does the evidence still point to the answer after a change? · [Evidence](zoom/evidence/ALTER.md)
+- [AMARANTH](zoom/AMARANTH.md) — Can we batch an adaptive reader before knowing what it will read next? · [Evidence](zoom/evidence/AMARANTH.md)
+- [ANCHORS-VIEWS](zoom/ANCHORS-VIEWS.md) — Making a large price jump inspectable
+- [ANCHORS](zoom/ANCHORS.md) — Can we compile an expandable answer without enumerating all its word limits? · [Evidence](zoom/evidence/ANCHORS.md)
+- [ANEMONE-REPEATS](zoom/ANEMONE-REPEATS.md) — Can we drop the assumption of a unique quotation?
+- [ANEMONE](zoom/ANEMONE.md) — Can coarse observations identify which display is better? · [Evidence](zoom/evidence/ANEMONE.md)
+- [ANISE-PATH](zoom/ANISE-PATH.md) — Can a better order recover short text at the same cost in visible words?
+- [ANISE](zoom/ANISE.md) — Can planning all three views recover the words lost by one-step expansion? · [Evidence](zoom/evidence/ANISE.md)
+- [APERTURE-DEPTH](zoom/APERTURE-DEPTH.md) — Can we afford to locate a span in every passage?
+- [APERTURE](zoom/APERTURE.md) — Can we afford to read the first passage?
+- [APRICOT-RULES](zoom/APRICOT-RULES.md) — Freeze the reference policies and the next-test calculation
+- [APRICOT](zoom/APRICOT.md) — Can we afford to insure an unlikely source? · [Evidence](zoom/evidence/APRICOT.md)
+- [ARGUMENT](zoom/ARGUMENT.md) — Can irrelevant coordinates help on a public retrieval task? · [Evidence](zoom/evidence/ARGUMENT.md)
+- [ASH](zoom/ASH.md) — Can a field restore answer positions that received no final layer? · [Evidence](zoom/evidence/ASH.md)
+- [ASPEN](zoom/ASPEN.md) — Can words that leave the active reader still supply context? · [Evidence](zoom/evidence/ASPEN.md)
+- [ASSETS](zoom/ASSETS.md) — What travels with the reader
+- [ASTER](zoom/ASTER.md) — Can we measure exactly what changes without locating the quotation? · [Evidence](zoom/evidence/ASTER.md)
+- [AZALEA-CHECKS](zoom/AZALEA-CHECKS.md) — Can we trust the word measurements?
+- [AZALEA-DECISION](zoom/AZALEA-DECISION.md) — Freeze the comparison for nested book quotations
+- [AZALEA-FIT](zoom/AZALEA-FIT.md) — Can we infer both ends of a quotation?
+- [AZALEA-PATH](zoom/AZALEA-PATH.md) — Can we certify a complete three-level reading plan?
+- [AZALEA-SCOPE](zoom/AZALEA-SCOPE.md) — Can we keep a negative sentence intact?
+- [AZALEA-WORDS](zoom/AZALEA-WORDS.md) — Can an attention measurement locate the right word?
+- [AZALEA](zoom/AZALEA.md) — Can a reader locate the words it would miss? · [Evidence](zoom/evidence/AZALEA.md)
+
+## B
+
+- [BALANCE-EVAL](zoom/BALANCE-EVAL.md) — Numerical checks for the share equation
+- [BALANCE-REPAIR](zoom/BALANCE-REPAIR.md) — Can a constant numerical depth match the adaptive guarantee?
+- [BALANCE](zoom/BALANCE.md) — Can an equation preserve the strength of the evidence while learning relations? · [Evidence](zoom/evidence/BALANCE.md)
+- [BALSAM](zoom/BALSAM.md) — Does remembering earlier responses actually help? · [Evidence](zoom/evidence/BALSAM.md)
+- [BANYAN](zoom/BANYAN.md) — Can repeated text lift the ceiling if earlier quotations move? · [Evidence](zoom/evidence/BANYAN.md)
+- [BAOBAB](zoom/BAOBAB.md) — Can changing only the number of purchases rescue adaptive reading? · [Evidence](zoom/evidence/BAOBAB.md)
+- [BARY-CHECK](zoom/BARY-CHECK.md) — Does finer integration preserve more information?
+- [BARY-REFINE](zoom/BARY-REFINE.md) — Can we keep the conserved part at every resolution?
+- [BARY-TRIAL](zoom/BARY-TRIAL.md) — Can a bounded value fit recover a new question? · [Evidence](zoom/evidence/BARY-TRIAL.md)
+- [BARY](zoom/BARY.md) — Can we fit an attention field without inventing extreme values? · [Evidence](zoom/evidence/BARY.md)
+- [BASIL](zoom/BASIL.md) — Can a new excerpt generator overcome the passage-preservation limit? · [Evidence](zoom/evidence/BASIL.md)
+- [BEACON-CORRECTION](zoom/BEACON-CORRECTION.md) — Correct a document count in the capture report
+- [BEACON-FIT](zoom/BEACON-FIT.md) — Can we learn the value of reading a different passage first?
+- [BEACON](zoom/BEACON.md) — Can we predict where to spend a read before seeing the full reader's outputs? · [Evidence](zoom/evidence/BEACON.md)
+- [BEAM](zoom/BEAM.md) — Published model and adaptive verification of pairs
+- [BEAM_SERVICE](zoom/BEAM_SERVICE.md) — Timing the two-hop service
+- [BEARINGS](zoom/BEARINGS.md) — Can we recover where a claim came from by changing what attention returns? · [Evidence](zoom/evidence/BEARINGS.md)
+- [BEECH](zoom/BEECH.md) — Can we decode an exact expected overlap without an index of all quotations? · [Evidence](zoom/evidence/BEECH.md)
+- [BEGONIA](zoom/BEGONIA.md) — Can an independent passage test tell when to withhold a binary verdict? · [Evidence](zoom/evidence/BEGONIA.md)
+- [BEND-TEST](zoom/BEND-TEST.md) — Tests of a continuous control
+- [BEND](zoom/BEND.md) — Can we certify a chapter throughout an interval of attention settings? · [Evidence](zoom/evidence/BEND.md)
+- [BID-DECISIONS](zoom/BID-DECISIONS.md) — Selection for the two-budget study
+- [BIND-DISPLAY](zoom/BIND-DISPLAY.md) — Freeze the comparison of one and several quotations
+- [BIND-TRIAL](zoom/BIND-TRIAL.md) — Scaling a field of possible phrases
+- [BIND](zoom/BIND.md) — Can we afford a second quotation? · [Evidence](zoom/evidence/BIND.md)
+- [BIRCH-CROSS](zoom/BIRCH-CROSS.md) — Can changing a batch perturb later training? · [Evidence](zoom/evidence/BIRCH-CROSS.md)
+- [BIRCH-LIVE](zoom/BIRCH-LIVE.md) — Can a smaller joint reader save time after compilation and batching? · [Evidence](zoom/evidence/BIRCH-LIVE.md)
+- [BIRCH-VIEWS](zoom/BIRCH-VIEWS.md) — Can a coarse answer guide the right excerpt?
+- [BIRCH](zoom/BIRCH.md) — Can a shorter neural path still locate a complete quotation? · [Evidence](zoom/evidence/BIRCH.md)
+- [BLUEBELL-DEVICE](zoom/BLUEBELL-DEVICE.md) — Reuse one encoding to score all the candidate replies
+- [BLUEBELL-FIT](zoom/BLUEBELL-FIT.md) — Does the small reader have more usable evidence than its raw reply reveals?
+- [BLUEBELL](zoom/BLUEBELL.md) — Can we assign the answer without assuming two people or one action? · [Evidence](zoom/evidence/BLUEBELL.md)
+- [BOOK-ROOTS-CHECK](zoom/BOOK-ROOTS-CHECK.md) — Can we certify the returned paragraphs without trusting the numerical root finder?
+- [BOOK-ROOTS-DIRECT](zoom/BOOK-ROOTS-DIRECT.md) — Can we identify the bottleneck without changing the model?
+- [BOOK-ROOTS-GRADE](zoom/BOOK-ROOTS-GRADE.md) — Preserve the original comparisons and separate sources of uncertainty
+- [BOOK-ROOTS-GRIDS](zoom/BOOK-ROOTS-GRIDS.md) — Can there be an unseen improvement between two tested grids?
+- [BOOK-ROOTS](zoom/BOOK-ROOTS.md) — Does the original nonlinear field help select evidence in long books? · [Evidence](zoom/evidence/BOOK-ROOTS.md)
+- [BOOK_SERVICE](zoom/BOOK_SERVICE.md) — Fresh deployment for the rereading experiment
+- [BORAGE-PAIR](zoom/BORAGE-PAIR.md) — Account for progress induced by training and by the field separately
+- [BORAGE](zoom/BORAGE.md) — Does supervised reading transfer to a long page with distractors? · [Evidence](zoom/evidence/BORAGE.md)
+- [BOUNDARIES](zoom/BOUNDARIES.md) — Can we buy the right *addresses* as well as the right number of checks?
+- [BREADTH](zoom/BREADTH.md) — At what reading depth do the extra links help? · [Evidence](zoom/evidence/BREADTH.md)
+- [BRIDGE-PLAN](zoom/BRIDGE-PLAN.md) — Can a generator guide a literal reading?
+- [BRIDGE](zoom/BRIDGE.md) — Can a generator guide a literal reading?
+- [BRUSH-MATCH](zoom/BRUSH-MATCH.md) — Does observing the derivative help a network of the same size?
+- [BRUSH](zoom/BRUSH.md) — Can an AI draw a useful numerical gradient field in a single pass? · [Evidence](zoom/evidence/BRUSH.md)
+- [BUILD_SERVICE](zoom/BUILD_SERVICE.md) — Fresh deployment with deferred document work
+- [BUNDLES](zoom/BUNDLES.md) — A budget for complete support, measured in words
+
+## C
+
+- [CALENDULA](zoom/CALENDULA.md) — Can we restore “don't know” with one shared threshold? · [Evidence](zoom/evidence/CALENDULA.md)
+- [CAMELLIA](zoom/CAMELLIA.md) — Why do complete quotations still go missing? · [Evidence](zoom/evidence/CAMELLIA.md)
+- [CANOPY](zoom/CANOPY.md) — Can we price the human value of a second read? · [Evidence](zoom/evidence/CANOPY.md)
+- [CAPACITY](zoom/CAPACITY.md) — Can a shared budget buy enough evidence? · [Evidence](zoom/evidence/CAPACITY.md)
+- [CAPER](zoom/CAPER.md) — Can speed and quality survive a change in which reader qualifies? · [Evidence](zoom/evidence/CAPER.md)
+- [CARAWAY-LOCATE](zoom/CARAWAY-LOCATE.md) — Can we locate a human answer with a single pass over a full article? · [Evidence](zoom/evidence/CARAWAY-LOCATE.md)
+- [CARAWAY-LOCK](zoom/CARAWAY-LOCK.md) — Freeze the full-page test
+- [CARAWAY-PRECISION](zoom/CARAWAY-PRECISION.md) — Freeze the common numerical reader
+- [CARAWAY-READ](zoom/CARAWAY-READ.md) — From full articles to a common neural reading test
+- [CARAWAY-SCOPE](zoom/CARAWAY-SCOPE.md) — Freeze the source boundaries and retrieval diagnostic
+- [CARAWAY](zoom/CARAWAY.md) — Can we zoom to the correct human answer in an entire article? · [Evidence](zoom/evidence/CARAWAY.md)
+- [CARRIERS-FIT](zoom/CARRIERS-FIT.md) — Can we change the dictionary and the fitting directions separately?
+- [CARRIERS](zoom/CARRIERS.md) — Can a shared encoder fill the holes in a book's dictionary? · [Evidence](zoom/evidence/CARRIERS.md)
+- [CARRY](zoom/CARRY.md) — Can we guarantee that an expanding display keeps everything a second model would show? · [Evidence](zoom/evidence/CARRY.md)
+- [CASCADE](zoom/CASCADE.md) — A read or a stronger reader?
+- [CASHEW-CHECK](zoom/CASHEW-CHECK.md) — Can we reproduce the adaptive policy on 2,048 questions from raw strings?
+- [CASHEW-GRADE](zoom/CASHEW-GRADE.md) — Did the live reader keep the measured quality at the same bill?
+- [CASHEW](zoom/CASHEW.md) — Can the counted-read result survive a real, independent service? · [Evidence](zoom/evidence/CASHEW.md)
+- [CATALOG](zoom/CATALOG.md) — Find the chapter, then grow a quotation around a word
+- [CATNIP-FIT](zoom/CATNIP-FIT.md) — Freeze the comparison before learning which sentences to reveal
+- [CATNIP-GRADE](zoom/CATNIP-GRADE.md) — Freeze sentence decisions and ceilings before evaluating a new screen
+- [CATNIP](zoom/CATNIP.md) — Can training on edits teach an isolated reader which sentence to reveal? · [Evidence](zoom/evidence/CATNIP.md)
+- [CEDAR-LIVE](zoom/CEDAR-LIVE.md) — Can an estimate of the next passage pay for itself? · [Evidence](zoom/evidence/CEDAR-LIVE.md)
+- [CEDAR-PRECISION](zoom/CEDAR-PRECISION.md) — Can we choose the precision of the planner itself?
+- [CEDAR](zoom/CEDAR.md) — Can a field of possible replies decide whether a question is worth another read? · [Evidence](zoom/evidence/CEDAR.md)
+- [CEILING-PROOF](zoom/CEILING-PROOF.md) — An upper bound for the value of reading again
+- [CEILING-TEST](zoom/CEILING-TEST.md) — Tests of the additional inspection bound
+- [CEILING](zoom/CEILING.md) — Can any sequence of further observations pay for itself? · [Evidence](zoom/evidence/CEILING.md)
+- [CENSUS-COMPACT](zoom/CENSUS-COMPACT.md) — Can we keep a small table after a perturbation?
+- [CENSUS-DEFECT](zoom/CENSUS-DEFECT.md) — Can we handle a perturbation close to the start as well?
+- [CENSUS-SCALE](zoom/CENSUS-SCALE.md) — Can a count-conditioned field remain small on a million positions?
+- [CENSUS](zoom/CENSUS.md) — Can a count prediction make a reader worth consulting? · [Evidence](zoom/evidence/CENSUS.md)
+- [CHAMPION-PRICES](zoom/CHAMPION-PRICES.md) — Ordered checks and their prices
+- [CHAMPION](zoom/CHAMPION.md) — Can an unanswered check change which source wins? · [Evidence](zoom/evidence/CHAMPION.md)
+- [CHANNEL](zoom/CHANNEL.md) — How much must a reader know to decide when to read more? · [Evidence](zoom/evidence/CHANNEL.md)
+- [CHAPTER_RETRIEVAL](zoom/CHAPTER_RETRIEVAL.md) — Which chapter did the reader mean?
+- [CHERRY-CHECK](zoom/CHERRY-CHECK.md) — Correct the compact work denominator before evaluation
+- [CHERRY](zoom/CHERRY.md) — Can we select the expensive calls after reading just one compact passage? · [Evidence](zoom/evidence/CHERRY.md)
+- [CHERVIL-DECISIONS](zoom/CHERVIL-DECISIONS.md) — Freeze answer and abstention policies
+- [CHERVIL-FIT](zoom/CHERVIL-FIT.md) — Fix reader features before training
+- [CHERVIL](zoom/CHERVIL.md) — Can a short answer and its longer source constrain one another? · [Evidence](zoom/evidence/CHERVIL.md)
+- [CHESTNUT](zoom/CHESTNUT.md) — How much should one attention head trust its stored words? · [Evidence](zoom/evidence/CHESTNUT.md)
+- [CHICORY](zoom/CHICORY.md) — Can knowing the number of parts fix the reader? · [Evidence](zoom/evidence/CHICORY.md)
+- [CHIME](zoom/CHIME.md) — Can we replace a tree of reply patterns by the time of one event? · [Evidence](zoom/evidence/CHIME.md)
+- [CHORD](zoom/CHORD.md) — Can we rule out a leading address by looking at its two neighbors? · [Evidence](zoom/evidence/CHORD.md)
+- [CILANTRO](zoom/CILANTRO.md) — Can the answer even be highlighted? · [Evidence](zoom/evidence/CILANTRO.md)
+- [CLARIFICATIONS](zoom/CLARIFICATIONS.md) — Notes on the study plan
+- [CLAUSES-CHOICE](zoom/CLAUSES-CHOICE.md) — Freeze calibration, display rules and extra controls
+- [CLAUSES-DEPTH](zoom/CLAUSES-DEPTH.md) — Can the shared pass stop halfway through some windows?
+- [CLAUSES-FIT](zoom/CLAUSES-FIT.md) — Freeze the first compact readers
+- [CLAUSES-MESH](zoom/CLAUSES-MESH.md) — Does finer integration improve a document answer?
+- [CLAUSES-SERVICE](zoom/CLAUSES-SERVICE.md) — Measure a reusable document reader
+- [CLAUSES](zoom/CLAUSES.md) — Can a single read answer several questions without hiding a qualification? · [Evidence](zoom/evidence/CLAUSES.md)
+- [CLEAN-LIVE](zoom/CLEAN-LIVE.md) — Can we make the same evidence service faster than a modern packed encoder?
+- [CLEAN](zoom/CLEAN.md) — Can we compete with another reader that already shares work across claims? · [Evidence](zoom/evidence/CLEAN.md)
+- [CLERK-CHECK](zoom/CLERK-CHECK.md) — What if the same service returns different answers across timing passes?
+- [CLERK](zoom/CLERK.md) — Does the saving in transformer arithmetic survive a complete run? · [Evidence](zoom/evidence/CLERK.md)
+- [CLOCK-TEST](zoom/CLOCK-TEST.md) — Freeze the observation and timing comparison
+- [CLOCK](zoom/CLOCK.md) — Can we read at a million resolutions without drawing a million images? · [Evidence](zoom/evidence/CLOCK.md)
+- [CLOVER](zoom/CLOVER.md) — Can training on differences teach a reader to change its mind?
+- [CLUE-STABILITY](zoom/CLUE-STABILITY.md) — Can refinement ever fix the sign of a cancellation error?
+- [CLUES-FIT](zoom/CLUES-FIT.md) — Freeze matched local and global readers
+- [CLUES](zoom/CLUES.md) — Can separate clues be recovered as one event? · [Evidence](zoom/evidence/CLUES.md)
+- [COHERENT](zoom/COHERENT.md) — Can zoom keep a single unbroken context at every level?
+- [COINCIDENCE-FIT](zoom/COINCIDENCE-FIT.md) — Freeze the comparison of positional signals
+- [COINCIDENCE-LIVE](zoom/COINCIDENCE-LIVE.md) — Test the selected readers as a service
+- [COINCIDENCE](zoom/COINCIDENCE.md) — Which question terms belong to one event? · [Evidence](zoom/evidence/COINCIDENCE.md)
+- [COMMITMENT](zoom/COMMITMENT.md) — Can an editor preserve every word and still match two expert views?
+- [COMPASS-FIT](zoom/COMPASS-FIT.md) — How to fit a compact address function
+- [COMPASS](zoom/COMPASS.md) — Can we keep the passage function in the space of the small attention equation? · [Evidence](zoom/evidence/COMPASS.md)
+- [COMPLETION-WORDS](zoom/COMPLETION-WORDS.md) — Can extra coverage survive a word limit?
+- [COMPLETION](zoom/COMPLETION.md) — Can we choose a whole explanation and tell when further search will not help?
+- [CONDA-FOUR](zoom/CONDA-FOUR.md) — Correct the denominator of the external negation comparison
+- [CONDA-SPLITS-LIMIT](zoom/CONDA-SPLITS-LIMIT.md) — Can averaging the five files explain a large score difference?
+- [CONDA-SPLITS](zoom/CONDA-SPLITS.md) — Can we compare our negation scores with the published percentages? · [Evidence](zoom/evidence/CONDA-SPLITS.md)
+- [CONDITIONAL-READOUT](zoom/CONDITIONAL-READOUT.md) — Selection after the imputation grid
+- [CONDITIONAL](zoom/CONDITIONAL.md) — Can an incomplete review still use the full reader?
+- [CONDUIT-FIT](zoom/CONDUIT-FIT.md) — Can we tell when the two words marking an answer are uncertain?
+- [CONDUIT-READ](zoom/CONDUIT-READ.md) — Can the better word equation save expensive decisions?
+- [CONDUIT](zoom/CONDUIT.md) — Can uncertainty about a phrase tell us which question to read? · [Evidence](zoom/evidence/CONDUIT.md)
+- [CONE-TEST](zoom/CONE-TEST.md) — A timing contract for the two-stage reader
+- [CONE](zoom/CONE.md) — Can we afford to prove which chapter wins? · [Evidence](zoom/evidence/CONE.md)
+- [CONNECTIONS](zoom/CONNECTIONS.md) — Can an inferred connection recover multiple distant passages?
+- [CONSERVE-PLAN](zoom/CONSERVE-PLAN.md) — Freeze the observation and correction choices
+- [CONSERVE](zoom/CONSERVE.md) — Can an AI field recover the right total at every reading depth? · [Evidence](zoom/evidence/CONSERVE.md)
+- [CONSISTENCY](zoom/CONSISTENCY.md) — Can a reader tell when a proposed summary needs review?
+- [CONTEXT-DEVICE](zoom/CONTEXT-DEVICE.md) — Can we accelerate the contextual writer itself?
+- [CONTEXT-DRIFT](zoom/CONTEXT-DRIFT.md) — Why did the same reader return different passages?
+- [CONTINUATION-FIT](zoom/CONTINUATION-FIT.md) — Freeze stopping estimators
+- [CONTINUATION](zoom/CONTINUATION.md) — Can we learn the value of continuing a search? · [Evidence](zoom/evidence/CONTINUATION.md)
+- [CONTRAST](zoom/CONTRAST.md) — How much evidence does a challenger need to overturn a leader?
+- [COORDINATES](zoom/COORDINATES.md) — Can we carry a quotation between editions without reading it again? · [Evidence](zoom/evidence/COORDINATES.md)
+- [CORE](zoom/CORE.md) — Can we keep a particular phrase in each selected sentence?
+- [COUNCIL](zoom/COUNCIL.md) — Can we choose the right early forecast without knowing the answer? · [Evidence](zoom/evidence/COUNCIL.md)
+- [COUPLED-VIEWS](zoom/COUPLED-VIEWS.md) — Can we resolve conflicts between zoom levels?
+- [COURIER](zoom/COURIER.md) — Can a different opening make the whole service twice as fast? · [Evidence](zoom/evidence/COURIER.md)
+- [CRESS-CHECK](zoom/CRESS-CHECK.md) — Can we anticipate what will change at alternatives we have not read? · [Evidence](zoom/evidence/CRESS-CHECK.md)
+- [CRESS-FINISH](zoom/CRESS-FINISH.md) — Freeze the last purchases and every alternative path
+- [CRESS-FIT](zoom/CRESS-FIT.md) — Freeze a prior and an individually observed response
+- [CRESS-GRADE](zoom/CRESS-GRADE.md) — Freeze development selection, direct alternatives and the price comparison
+- [CRESS-KG](zoom/CRESS-KG.md) — Can one observation change a whole nested choice?
+- [CRESS-ORDER](zoom/CRESS-ORDER.md) — Freeze the observation sequences before buying paths
+- [CRESS-SOURCE](zoom/CRESS-SOURCE.md) — Freeze what can be known without buying an answer
+- [CRESS](zoom/CRESS.md) — Can we choose a useful reply by measuring only the informative alternatives? · [Evidence](zoom/evidence/CRESS.md)
+- [CREST](zoom/CREST.md) — Can a better stopping rule ever halve this model's question work? · [Evidence](zoom/evidence/CREST.md)
+- [CROCUS-ORDERS](zoom/CROCUS-ORDERS.md) — Freeze an expanded direct comparison before testing any book
+- [CROCUS](zoom/CROCUS.md) — Can an exact check over several excerpts escape the single-interval lower bound? · [Evidence](zoom/evidence/CROCUS.md)
+- [CROSSING-COST](zoom/CROSSING-COST.md) — Why do the same prices buy a different amount of work?
+- [CROSSING](zoom/CROSSING.md) — Can the price of reading transfer between collections? · [Evidence](zoom/evidence/CROSSING.md)
+- [CROSS_DOMAIN](zoom/CROSS_DOMAIN.md) — Can a two-hop verifier handle a different collection?
+- [CROWN-PRECISION](zoom/CROWN-PRECISION.md) — Can an apparent tie hide a unique quotation?
+- [CROWN](zoom/CROWN.md) — Can we always find the best exact quotation without trying every pair? · [Evidence](zoom/evidence/CROWN.md)
+- [CUBE-COST](zoom/CUBE-COST.md) — Scheduling and verifying the answer chooser
+- [CUBE-PRECISION](zoom/CUBE-PRECISION.md) — Can we stop increasing the precision once the purchase is settled?
+- [CUBE-READ](zoom/CUBE-READ.md) — Can a learned field tell us which evidence to send?
+- [CUBE](zoom/CUBE.md) — Does better evidence always make a better answer? · [Evidence](zoom/evidence/CUBE.md)
+- [CUMIN-PAIR](zoom/CUMIN-PAIR.md) — Recheck identical answers and pair by title
+- [CUMIN-READ](zoom/CUMIN-READ.md) — Freeze the adapted source observations
+- [CUMIN-TRAIN](zoom/CUMIN-TRAIN.md) — Freeze adaptation to positive human answer spans
+- [CUMIN](zoom/CUMIN.md) — Can a reader learn the source boundaries that were missing? · [Evidence](zoom/evidence/CUMIN.md)
+- [CURTAIN](zoom/CURTAIN.md) — Can an unseen last answer rule out large savings? · [Evidence](zoom/evidence/CURTAIN.md)
+- [CYPRESS](zoom/CYPRESS.md) — Can we keep the speed of overlapping stages and every original number? · [Evidence](zoom/evidence/CYPRESS.md)
+
+## D
+
+- [DAHLIA-SCOPE](zoom/DAHLIA-SCOPE.md) — Account for mixed eligibility rules
+- [DAHLIA](zoom/DAHLIA.md) — Can we ever show the four marked passages at these widths? · [Evidence](zoom/evidence/DAHLIA.md)
+- [DAISY-DEVICE](zoom/DAISY-DEVICE.md) — Freeze the larger answer reader before using labels
+- [DAISY-FIT](zoom/DAISY-FIT.md) — Does unlearning the question-only preference help the larger reader?
+- [DAISY-PILOT](zoom/DAISY-PILOT.md) — Can we reuse a larger reader's history safely?
+- [DAISY](zoom/DAISY.md) — Can a larger ordinary reader follow the change in meaning? · [Evidence](zoom/evidence/DAISY.md)
+- [DAMAGE](zoom/DAMAGE.md) — Can we guarantee that an expanded answer will not get worse? · [Evidence](zoom/evidence/DAMAGE.md)
+- [DECISION](zoom/DECISION.md) — What Vectorai can do today
+- [DEFER-LIVE](zoom/DEFER-LIVE.md) — Can late expansion reduce actual service time? · [Evidence](zoom/evidence/DEFER-LIVE.md)
+- [DEFER-PRICES](zoom/DEFER-PRICES.md) — Can the adaptive rule beat a random mix of fixed readers? · [Evidence](zoom/evidence/DEFER-PRICES.md)
+- [DEFER](zoom/DEFER.md) — Can we afford a prediction for every unread passage? · [Evidence](zoom/evidence/DEFER.md)
+- [DENSITY](zoom/DENSITY.md) — How many distinct questions must revisit the same sources? · [Evidence](zoom/evidence/DENSITY.md)
+- [DESIGN](zoom/DESIGN.md) — From a book to a field you can query
+- [DIAGONAL-TEST](zoom/DIAGONAL-TEST.md) — Can we accelerate a public model without changing its answers?
+- [DIAGONAL](zoom/DIAGONAL.md) — Which entries of a published neural field must actually be computed? · [Evidence](zoom/evidence/DIAGONAL.md)
+- [DICE-NUMERIC](zoom/DICE-NUMERIC.md) — Numerical choices for the interval comparison
+- [DICE](zoom/DICE.md) — Can a field choose the best words, and know when to stop refining? · [Evidence](zoom/evidence/DICE.md)
+- [DICTIONARY-FIT](zoom/DICTIONARY-FIT.md) — Freeze the static reader comparisons
+- [DICTIONARY-OFFERS](zoom/DICTIONARY-OFFERS.md) — Can we calculate the value of a check before paying for it?
+- [DICTIONARY-READ](zoom/DICTIONARY-READ.md) — Can cheap search followed by a few checks replace the expensive writer?
+- [DICTIONARY](zoom/DICTIONARY.md) — Can we afford to start a new book? · [Evidence](zoom/evidence/DICTIONARY.md)
+- [DILL](zoom/DILL.md) — Can we point to the answer without adding any words? · [Evidence](zoom/evidence/DILL.md)
+- [DISPLACEMENT-LOCK](zoom/DISPLACEMENT-LOCK.md) — Frozen comparison of signed intervention prices
+- [DISPLACEMENT-PRICE](zoom/DISPLACEMENT-PRICE.md) — Decide what to spend before looking at ordinary or adversarial answers
+- [DISPLACEMENT](zoom/DISPLACEMENT.md) — Can a reader foresee when extra evidence will make it worse? · [Evidence](zoom/evidence/DISPLACEMENT.md)
+- [DISTILL](zoom/DISTILL.md) — Can we eliminate the first expensive span read?
+- [DISTINCTION-MENU](zoom/DISTINCTION-MENU.md) — Selection rule for the chapter experiment
+- [DISTINCTION](zoom/DISTINCTION.md) — Can we identify a chapter from an account that also reads like a summary? · [Evidence](zoom/evidence/DISTINCTION.md)
+- [DIVIDEND-FIT](zoom/DIVIDEND-FIT.md) — Can one cheap quotation tell us whether to buy a fuller reading?
+- [DIVIDEND](zoom/DIVIDEND.md) — Can we afford a second look without paying for a full read? · [Evidence](zoom/evidence/DIVIDEND.md)
+- [DOGWOOD](zoom/DOGWOOD.md) — Can we improve a quotation without ever taking away a possible hit? · [Evidence](zoom/evidence/DOGWOOD.md)
+- [DUEL](zoom/DUEL.md) — Can we resolve a nearly tied answer without another full scan? · [Evidence](zoom/evidence/DUEL.md)
+- [DYADIC-PRICE](zoom/DYADIC-PRICE.md) — Can users land on the wrong side of an exact change?
+- [DYADIC](zoom/DYADIC.md) — Can we certify every change of display when probabilities are tiny? · [Evidence](zoom/evidence/DYADIC.md)
+
+## E
+
+- [EARLY-ROUTE](zoom/EARLY-ROUTE.md) — Can we reuse the same layers and skip losing alternatives?
+- [ECHO](zoom/ECHO.md) — Can we distinguish the same request in new words from a different question? · [Evidence](zoom/evidence/ECHO.md)
+- [EDELWEISS-DEVICE](zoom/EDELWEISS-DEVICE.md) — Can a deterministic input shape remove the observed discrepancy? · [Evidence](zoom/evidence/EDELWEISS-DEVICE.md)
+- [EDELWEISS-PAD](zoom/EDELWEISS-PAD.md) — Can repeated identical questions acquire different preferences?
+- [EDELWEISS](zoom/EDELWEISS.md) — Can changing the reader's initial answer preference resolve missed edits? · [Evidence](zoom/evidence/EDELWEISS.md)
+- [EDGES-PLAN](zoom/EDGES-PLAN.md) — Can we make every magnification consistent with the others?
+- [EDGES-SENTENCE](zoom/EDGES-SENTENCE.md) — Does the stored table of properties work on new articles?
+- [EDGES](zoom/EDGES.md) — Can we ask about every relationship in an article? · [Evidence](zoom/evidence/EDGES.md)
+- [EDIT-COST](zoom/EDIT-COST.md) — Can cheap bounds pay for themselves?
+- [EDIT-MODELS](zoom/EDIT-MODELS.md) — Freeze the comparison estimators
+- [EDIT-PATHS](zoom/EDIT-PATHS.md) — Solve a field whose arrows are changes to a quotation
+- [EDITION-SERVICE](zoom/EDITION-SERVICE.md) — Can we replace two expensive book encoders with a static table and a few checks?
+- [EDITS-AVAILABILITY](zoom/EDITS-AVAILABILITY.md) — Corrected fit inventory before training the edit estimator
+- [EDITS](zoom/EDITS.md) — Can predicted edits form a useful gradient?
+- [ELASTIC-FIT](zoom/ELASTIC-FIT.md) — Freeze the document comparison before rendering it
+- [ELASTIC-LIVE](zoom/ELASTIC-LIVE.md) — Can we deliver these source views at the measured cost?
+- [ELASTIC](zoom/ELASTIC.md) — Can we transfer words between answers without spending more? · [Evidence](zoom/evidence/ELASTIC.md)
+- [ELM-BASELINES](zoom/ELM-BASELINES.md) — Transfer implementation correction
+- [ELM](zoom/ELM.md) — Can we keep a whole article available while spending less on the next question? · [Evidence](zoom/evidence/ELM.md)
+- [EMPHASIS](zoom/EMPHASIS.md) — Can we keep a chapter recognizable without losing its main account? · [Evidence](zoom/evidence/EMPHASIS.md)
+- [ENUMERATION-FIT](zoom/ENUMERATION-FIT.md) — Training the three list readers
+- [ENUMERATION-PRICE](zoom/ENUMERATION-PRICE.md) — Selection and prices for distinct answers
+- [ENUMERATION](zoom/ENUMERATION.md) — Can a reader list distinct answers at several levels? · [Evidence](zoom/evidence/ENUMERATION.md)
+- [ENVELOPE](zoom/ENVELOPE.md) — A fixed global budget for query-dependent zoom
+- [EVENTS](zoom/EVENTS.md) — Recovering more than the maximum without a scan
+- [EXCERPTS](zoom/EXCERPTS.md) — Conditional short excerpts with adaptive computation
+- [EXTENSION](zoom/EXTENSION.md) — Independent questions and the cost of visual coverage
+- [EXTENT-FIT](zoom/EXTENT-FIT.md) — Freeze the allocation experiment
+- [EXTENT](zoom/EXTENT.md) — Can we cut the number of passages sent on for review by half? · [Evidence](zoom/evidence/EXTENT.md)
+
+## F
+
+- [FABLE-FIT](zoom/FABLE-FIT.md) — Can a complete evidence forecast beat a good ranking?
+- [FABLE-READ](zoom/FABLE-READ.md) — What does a story reader have to recompute?
+- [FABLE-TEST](zoom/FABLE-TEST.md) — Freeze the story comparisons
+- [FABLE](zoom/FABLE.md) — Can we tell which pieces of a story belong together? · [Evidence](zoom/evidence/FABLE.md)
+- [FACETS](zoom/FACETS.md) — Can several parts of a question pull in different pieces of a novel?
+- [FANS-MENU](zoom/FANS-MENU.md) — Buying enough of the question to shortlist eight passages
+- [FANS](zoom/FANS.md) — Can we read at low resolution on the question side too? · [Evidence](zoom/evidence/FANS.md)
+- [FAST-QUOTE](zoom/FAST-QUOTE.md) — Can we compute the first proposal more cheaply? · [Evidence](zoom/evidence/FAST-QUOTE.md)
+- [FEATHER-FIT](zoom/FEATHER-FIT.md) — Two training runs with one change in the transport equation
+- [FEATHER-QUOTE](zoom/FEATHER-QUOTE.md) — Can we afford to answer from the index?
+- [FEATHER](zoom/FEATHER.md) — Can a learned equation improve a quotation before a full read? · [Evidence](zoom/evidence/FEATHER.md)
+- [FENNEL-PLACEMENT](zoom/FENNEL-PLACEMENT.md) — Can we show the right source words before choosing the exact answer?
+- [FENNEL](zoom/FENNEL.md) — Can calibrated answer uncertainty guide a nested source display? · [Evidence](zoom/evidence/FENNEL.md)
+- [FIG](zoom/FIG.md) — Can we close the quality gap without buying any more full reads? · [Evidence](zoom/evidence/FIG.md)
+- [FINISH-FIT](zoom/FINISH-FIT.md) — Selection for the two sentence readers
+- [FINISH-ISSUE](zoom/FINISH-ISSUE.md) — Does the last source change a new answer?
+- [FINISH-PAID](zoom/FINISH-PAID.md) — Restore a purchase by the words it paid for
+- [FINISH-RATES](zoom/FINISH-RATES.md) — What does one answer cost?
+- [FINISH-VERIFY](zoom/FINISH-VERIFY.md) — Can we rule out a better selection of text?
+- [FINISH-WINDOWS](zoom/FINISH-WINDOWS.md) — How much of each paragraph does an answer need?
+- [FINISH](zoom/FINISH.md) — Can we tell when an extra read will help? · [Evidence](zoom/evidence/FINISH.md)
+- [FIR](zoom/FIR.md) — Can we hide part of the cost of deciding where to read? · [Evidence](zoom/evidence/FIR.md)
+- [FIRST-POLICY](zoom/FIRST-POLICY.md) — Decide what to show with the first-position evidence
+- [FIRST-READOUT](zoom/FIRST-READOUT.md) — Freeze the first-position decisions
+- [FIRST-SERVICE](zoom/FIRST-SERVICE.md) — Can we choose when a title is worth generating?
+- [FIRST](zoom/FIRST.md) — Can we stop the summarizer before it writes a word? · [Evidence](zoom/evidence/FIRST.md)
+- [FLIPS](zoom/FLIPS.md) — Can we make the exact teacher faster?
+- [FLOCK-COMPARE](zoom/FLOCK-COMPARE.md) — Can we protect the opening and keep the savings?
+- [FLOCK-FIT](zoom/FLOCK-FIT.md) — A fixed record for repeated passage use
+- [FLOCK](zoom/FLOCK.md) — Can evidence accumulate across questions about the same book? · [Evidence](zoom/evidence/FLOCK.md)
+- [FLOW-CUTS](zoom/FLOW-CUTS.md) — Can evidence get narrower *during* a verification?
+- [FLOWS-ARCHIVE](zoom/FLOWS-ARCHIVE.md) — Can we turn the flow into a book of reusable answers?
+- [FLOWS-CONTRASTS](zoom/FLOWS-CONTRASTS.md) — Which comparisons will we report?
+- [FLOWS-CONTROL](zoom/FLOWS-CONTROL.md) — Tests of solving and reading a reusable article field
+- [FLOWS-FIT](zoom/FLOWS-FIT.md) — Matched widths and fitting cost
+- [FLOWS-READ](zoom/FLOWS-READ.md) — Can a small flow decide when a larger reader is worth the wait?
+- [FLOWS-REUSE](zoom/FLOWS-REUSE.md) — Can we afford to retain the winning phrase of every property?
+- [FLOWS-SERVE](zoom/FLOWS-SERVE.md) — Can we afford to ask 10,000 different questions?
+- [FLOWS](zoom/FLOWS.md) — Can we replace attention inside the writer?
+- [FOCUS-CHOICE](zoom/FOCUS-CHOICE.md) — Selection of cuts inside a paid reading
+- [FOCUS-LIVE](zoom/FOCUS-LIVE.md) — Live test of the price of an answer
+- [FOLIO-PILOT](zoom/FOLIO-PILOT.md) — Can we fit an entire prefix without a test query?
+- [FOLIO-TRIAL](zoom/FOLIO-TRIAL.md) — Can we afford calibration and repeated use?
+- [FOLIO](zoom/FOLIO.md) — Can we replace a story's attention memory before seeing any questions? · [Evidence](zoom/evidence/FOLIO.md)
+- [FOLLOW-GRAMMAR](zoom/FOLLOW-GRAMMAR.md) — Correct two vocabulary boundaries before reading any new grades
+- [FOLLOW](zoom/FOLLOW.md) — Let a question stop at any supported fact in a chain
+- [FOLLOWUP](zoom/FOLLOWUP.md) — Follow-up tests after the primary QA results
+- [FOLLOWUPS](zoom/FOLLOWUPS.md) — Can we reserve verification for the answer and still give good follow-up reading?
+- [FORUM-A](zoom/FORUM-A.md) — Can price rules learned elsewhere transfer to duplicate search?
+- [FORUM-ACCESS-FIT](zoom/FORUM-ACCESS-FIT.md) — Freeze candidate selection and matching controls
+- [FORUM-ACCESS](zoom/FORUM-ACCESS.md) — Let any of the 32 passages compete for another read
+- [FORUM-B](zoom/FORUM-B.md) — Can we tell which questions deserve a closer view?
+- [FORUM-FIT](zoom/FORUM-FIT.md) — Can past changes in evidence scores help predict the next change?
+- [FORUM-SERVICE](zoom/FORUM-SERVICE.md) — Charge for the actual posts the buyer opens
+- [FORUM](zoom/FORUM.md) — Fresh comparison on 12 collections of related questions · [Evidence](zoom/evidence/FORUM.md)
+- [FRAGMENT-MODELS](zoom/FRAGMENT-MODELS.md) — Fragment experiment, fixed controls
+- [FRAGMENTS](zoom/FRAGMENTS.md) — Can small pieces of a question find the missing parts of a book? · [Evidence](zoom/evidence/FRAGMENTS.md)
+- [FREESIA-GRADE](zoom/FREESIA-GRADE.md) — Freeze evaluation of the book answers
+- [FREESIA-PAIRS](zoom/FREESIA-PAIRS.md) — Can a reader tell who did what when every word is still present?
+- [FREESIA-RECORD](zoom/FREESIA-RECORD.md) — Freeze the answer reader and the cost of the comparison
+- [FREESIA](zoom/FREESIA.md) — Can a reader actually answer from the quotations? · [Evidence](zoom/evidence/FREESIA.md)
+- [FRONTIER](zoom/FRONTIER.md) — Can rearranging the existing readers halve the cost? · [Evidence](zoom/evidence/FRONTIER.md)
+- [FUSION](zoom/FUSION.md) — Can we keep a single probability after each answer? · [Evidence](zoom/evidence/FUSION.md)
+
+## G
+
+- [GALLERY-DETAILS](zoom/GALLERY-DETAILS.md) — Freeze the linked-view timing and hard-budget rules
+- [GALLERY](zoom/GALLERY.md) — Can an expanding answer join nearby evidence and still reach distant chapters? · [Evidence](zoom/evidence/GALLERY.md)
+- [GAPS](zoom/GAPS.md) — What still separates Vectorai from its three goals?
+- [GARDENIA-DECISION](zoom/GARDENIA-DECISION.md) — Can coherent probabilities improve all three screens?
+- [GARDENIA-FIT](zoom/GARDENIA-FIT.md) — Forecasts for overlapping evidence
+- [GARDENIA-FLOW](zoom/GARDENIA-FLOW.md) — Can we reconcile scores at overlapping intervals?
+- [GARDENIA-READ](zoom/GARDENIA-READ.md) — Freeze the overlapping probes
+- [GARDENIA-SIGNED](zoom/GARDENIA-SIGNED.md) — Can we compete fairly with inconsistent utilities?
+- [GARDENIA](zoom/GARDENIA.md) — Can we infer a distribution of complete quotations from overlapping questions? · [Evidence](zoom/evidence/GARDENIA.md)
+- [GATHER-FIELD](zoom/GATHER-FIELD.md) — Can we isolate the information in joint word locations?
+- [GATHER](zoom/GATHER.md) — Can we recognize the right source by where the words meet? · [Evidence](zoom/evidence/GATHER.md)
+- [GAUGE-CHECK](zoom/GAUGE-CHECK.md) — Can we isolate packing from dropping a passage?
+- [GAUGE](zoom/GAUGE.md) — Can an irrelevant coordinate restore information in a published reader? · [Evidence](zoom/evidence/GAUGE.md)
+- [GENERATION](zoom/GENERATION.md) — Generative control and prefix reuse
+- [GENERATORS](zoom/GENERATORS.md) — Released comparison for human-written summaries
+- [GINGER-ASSOCIATION](zoom/GINGER-ASSOCIATION.md) — Preserve both the independent answer and the screen's own pointer
+- [GINGER-DECIDE](zoom/GINGER-DECIDE.md) — Freeze English transfer without tuning
+- [GINGER-LOCK](zoom/GINGER-LOCK.md) — Freeze English answers and views
+- [GINGER-READ](zoom/GINGER-READ.md) — Freeze transferred neural observations
+- [GINGER-SOURCE](zoom/GINGER-SOURCE.md) — Freeze English primary-task byte and word coordinates
+- [GINGER](zoom/GINGER.md) — Can we transfer a reader beyond the familiar Natural Questions panel? · [Evidence](zoom/evidence/GINGER.md)
+- [GINKGO](zoom/GINKGO.md) — Can stronger reading alone close the gap at each width? · [Evidence](zoom/evidence/GINKGO.md)
+- [GLIDE-FAST](zoom/GLIDE-FAST.md) — Can we turn fewer words into less time? · [Evidence](zoom/evidence/GLIDE-FAST.md)
+- [GLIDE](zoom/GLIDE.md) — When an early decision has already seen the end · [Evidence](zoom/evidence/GLIDE.md)
+- [GLIMPSE-FIT](zoom/GLIMPSE-FIT.md) — Can the order of hints buy a shorter request?
+- [GLIMPSE-LIVE](zoom/GLIMPSE-LIVE.md) — Measure from the first word
+- [GLIMPSE-WRITE](zoom/GLIMPSE-WRITE.md) — A numerical chapter index for first mentions
+- [GLIMPSE](zoom/GLIMPSE.md) — Can we recognize a chapter as the description arrives? · [Evidence](zoom/evidence/GLIMPSE.md)
+- [GLINT-STEMS](zoom/GLINT-STEMS.md) — Which words count as stop words?
+- [GLINT](zoom/GLINT.md) — Can we change the resolution of the index while the question is coming in? · [Evidence](zoom/evidence/GLINT.md)
+- [GOALS-UPDATE](zoom/GOALS-UPDATE.md) — Acceptance tests going forward
+- [GRAFT](zoom/GRAFT.md) — Can we afford a complete small reader before buying a larger one? · [Evidence](zoom/evidence/GRAFT.md)
+- [GRID-LIMIT-BOUND](zoom/GRID-LIMIT-BOUND.md) — Can we bound a velocity table without specifying a largest grid?
+- [GRID-LIMIT](zoom/GRID-LIMIT.md) — Can an untested resolution rescue the original generator? · [Evidence](zoom/evidence/GRID-LIMIT.md)
+- [GROVE-VIEWS](zoom/GROVE-VIEWS.md) — Does refinement improve the words that are shown? · [Evidence](zoom/evidence/GROVE-VIEWS.md)
+- [GROVE](zoom/GROVE.md) — Can we refine a book's directions a few bits at a time? · [Evidence](zoom/evidence/GROVE.md)
+- [GUARD](zoom/GUARD.md) — Preserve the option to leave the shortlist
+- [GUAVA](zoom/GUAVA.md) — Rebuild the reading queue in every paired sample · [Evidence](zoom/evidence/GUAVA.md)
+- [GUIDES](zoom/GUIDES.md) — Can a few observed passages calibrate the rest of the book?
+- [GUTEN-AUDIT](zoom/GUTEN-AUDIT.md) — Can we reconstruct the public retrieval comparison from the published release? · [Evidence](zoom/evidence/GUTEN-AUDIT.md)
+- [GUTEN-CONTROLS](zoom/GUTEN-CONTROLS.md) — Does the location field still help after neural reranking? · [Evidence](zoom/evidence/GUTEN-CONTROLS.md)
+- [GUTEN-DISPLAY](zoom/GUTEN-DISPLAY.md) — Freeze the short evidence reader
+- [GUTEN-FIELD](zoom/GUTEN-FIELD.md) — Solve a location field at its possible maxima · [Evidence](zoom/evidence/GUTEN-FIELD.md)
+- [GUTEN-FORECAST](zoom/GUTEN-FORECAST.md) — Can we predict where a supporting phrase begins and ends?
+- [GUTEN-INSPECTION](zoom/GUTEN-INSPECTION.md) — Can we choose a passage before reading every candidate? · [Evidence](zoom/evidence/GUTEN-INSPECTION.md)
+- [GUTEN-LABELS](zoom/GUTEN-LABELS.md) — Can published book retrieval numbers mean the same thing?
+- [GUTEN-PARTITION](zoom/GUTEN-PARTITION.md) — Correct a duplicated column in the capture receipt
+- [GUTEN-RANK](zoom/GUTEN-RANK.md) — Find the passage before learning what the answer looks like
+- [GUTEN-READ](zoom/GUTEN-READ.md) — Freeze the book writer before scoring new quotations
+- [GUTEN-TIMING](zoom/GUTEN-TIMING.md) — How costly is a different view?
+- [GUTEN-WINDOWS](zoom/GUTEN-WINDOWS.md) — Can we plan a continuous zoom without checking every display?
+- [GUTEN](zoom/GUTEN.md) — Can a small view preserve a complete passage of evidence? · [Evidence](zoom/evidence/GUTEN.md)
+
+## H
+
+- [HALF](zoom/HALF.md) — Can a reader trained for six layers close the quality gap? · [Evidence](zoom/evidence/HALF.md)
+- [HALO-ERRORS](zoom/HALO-ERRORS.md) — What is wrong with the quotations we leave alone?
+- [HALO](zoom/HALO.md) — Can the shape of the first answer save a second read? · [Evidence](zoom/evidence/HALO.md)
+- [HARD_BATCH](zoom/HARD_BATCH.md) — Can a queue of requests share a fixed budget for reading?
+- [HARD_READ](zoom/HARD_READ.md) — Does the second forecast have to solve a field?
+- [HARMONIC-CHECK](zoom/HARMONIC-CHECK.md) — Freeze the selection and comparisons for the Fourier price solver
+- [HARMONIC-INTEGER](zoom/HARMONIC-INTEGER.md) — Can we certify every numerical purchase without floating-point assumptions?
+- [HARMONIC](zoom/HARMONIC.md) — Can we make exact evaluation competitive with the neural model? · [Evidence](zoom/evidence/HARMONIC.md)
+- [HAZEL-FIRST](zoom/HAZEL-FIRST.md) — Can we tell which proposed quotation could help before fitting a model? · [Evidence](zoom/evidence/HAZEL-FIRST.md)
+- [HAZEL-PILOT](zoom/HAZEL-PILOT.md) — Can we measure ambiguous quote branches with one common reading?
+- [HAZEL-READ](zoom/HAZEL-READ.md) — Freeze the quotation measurements
+- [HAZEL](zoom/HAZEL.md) — Can a model point to a complete quotation by beginning to copy it?
+- [HEADLINE](zoom/HEADLINE.md) — Can a headline survive the next reading level?
+- [HEATHER-PILOT](zoom/HEATHER-PILOT.md) — Can we measure attention to a document independently of the other queries? · [Evidence](zoom/evidence/HEATHER-PILOT.md)
+- [HEATHER-READ](zoom/HEATHER-READ.md) — Can we store model attention and still identify which word would win?
+- [HEATHER](zoom/HEATHER.md) — Can we tell which words briefly attract attention on the way to a question?
+- [HEMLOCK](zoom/HEMLOCK.md) — Can we cut reader time in half after paying for the field? · [Evidence](zoom/evidence/HEMLOCK.md)
+- [HIBISCUS](zoom/HIBISCUS.md) — Can we learn to act on an edit without seeing its counterpart? · [Evidence](zoom/evidence/HIBISCUS.md)
+- [HICKORY-FIT](zoom/HICKORY-FIT.md) — Can training on differences between complete reading paths improve the words?
+- [HICKORY](zoom/HICKORY.md) — Can we protect uncommon ways of expanding an excerpt? · [Evidence](zoom/evidence/HICKORY.md)
+- [HINGE-FIT](zoom/HINGE-FIT.md) — Freeze the window groups and delivery rules
+- [HINGE](zoom/HINGE.md) — Can we tell which second opinion will improve a zoomed answer? · [Evidence](zoom/evidence/HINGE.md)
+- [HISTORY-TRACE](zoom/HISTORY-TRACE.md) — When did the application tests stop depending on the original generator? · [Evidence](zoom/evidence/HISTORY-TRACE.md)
+- [HISTORY_FIELD](zoom/HISTORY_FIELD.md) — Can the next question benefit from the questions before it?
+- [HOLLY-BOOKS](zoom/HOLLY-BOOKS.md) — Can we certify a book choice before reading every proposed interval? · [Evidence](zoom/evidence/HOLLY-BOOKS.md)
+- [HOLLY-PATH](zoom/HOLLY-PATH.md) — Can uncertainty about shared excerpts stop us reading the rest? · [Evidence](zoom/evidence/HOLLY-PATH.md)
+- [HOLLY-UPPER](zoom/HOLLY-UPPER.md) — Can we make both ends of a quotation guarantee exact?
+- [HOLLY](zoom/HOLLY.md) — Can a coarse field guarantee which exact quotation to show? · [Evidence](zoom/evidence/HOLLY.md)
+- [HORIZON-GRADE](zoom/HORIZON-GRADE.md) — Reading the results of the 86-story test
+- [HORIZON](zoom/HORIZON.md) — Can we store what a new reader will ask about? · [Evidence](zoom/evidence/HORIZON.md)
+- [HORNBEAM-GRADE](zoom/HORNBEAM-GRADE.md) — Can one restored message win at matched work?
+- [HORNBEAM-READ](zoom/HORNBEAM-READ.md) — Restore one interaction in the sparse reader
+- [HORNBEAM](zoom/HORNBEAM.md) — Can we infer what an omitted word would have sent? · [Evidence](zoom/evidence/HORNBEAM.md)
+- [HYACINTH](zoom/HYACINTH.md) — Can identifying the actor repair a yes-or-no answer? · [Evidence](zoom/evidence/HYACINTH.md)
+
+## I
+
+- [INDEXED](zoom/INDEXED.md) — New end-to-end event comparison
+- [INFLUENCE-FIT](zoom/INFLUENCE-FIT.md) — Can a paid observation travel beyond its own source?
+- [INFLUENCE-SOURCES](zoom/INFLUENCE-SOURCES.md) — Numerical calibration inputs
+- [INFLUENCE](zoom/INFLUENCE.md) — Can inspecting one passage help us read a different one? · [Evidence](zoom/evidence/INFLUENCE.md)
+- [INSIDE-FIT](zoom/INSIDE-FIT.md) — Distill the future location of a complete answer
+- [INSIDE-SCHEDULE](zoom/INSIDE-SCHEDULE.md) — Can an internal forecast change how much the remaining layers read?
+- [INSIDE](zoom/INSIDE.md) — Let the verifier revise the field
+- [INTENT-READ](zoom/INTENT-READ.md) — Freeze the new operations
+- [INTENT](zoom/INTENT.md) — Can a reader recognize a genuinely new request? · [Evidence](zoom/evidence/INTENT.md)
+- [INTERVALS](zoom/INTERVALS.md) — Recovering a full quote is a different objective from separating windows
+- [INVOICE](zoom/INVOICE.md) — What if every question could choose its own reader? · [Evidence](zoom/evidence/INVOICE.md)
+- [IRIS](zoom/IRIS.md) — Can we choose a useful spatial resolution without the right address? · [Evidence](zoom/evidence/IRIS.md)
+- [IRONWOOD](zoom/IRONWOOD.md) — How many words in the first decision would a perfect reader have to reconsider? · [Evidence](zoom/evidence/IRONWOOD.md)
+
+## J
+
+- [JASMINE-CONTROL](zoom/JASMINE-CONTROL.md) — A stronger sampling control
+- [JASMINE-MATH](zoom/JASMINE-MATH.md) — An optimal way to sample a field of attention responses
+- [JASMINE](zoom/JASMINE.md) — How many observations describe every visibility of the same words? · [Evidence](zoom/evidence/JASMINE.md)
+- [JOINT](zoom/JOINT.md) — Follow-up overview experiments
+- [JOINT_ANSWER](zoom/JOINT_ANSWER.md) — Can an exact solver skip the first reader call?
+- [JONQUIL-GRADE](zoom/JONQUIL-GRADE.md) — Freeze comparisons of wording and the answer that follows
+- [JONQUIL-READ](zoom/JONQUIL-READ.md) — Scoring the new sentences
+- [JONQUIL](zoom/JONQUIL.md) — Does showing the deciding phrase lead to the right answer? · [Evidence](zoom/evidence/JONQUIL.md)
+- [JUNCTION-READ](zoom/JUNCTION-READ.md) — Can we tell when the word-level solution is precise enough?
+- [JUNCTION](zoom/JUNCTION.md) — Can the same question connect distant parts of a passage? · [Evidence](zoom/evidence/JUNCTION.md)
+- [JUNIPER](zoom/JUNIPER.md) — Can we improve a whole distribution of reading paths in a larger step? · [Evidence](zoom/evidence/JUNIPER.md)
+- [JURY](zoom/JURY.md) — Can we tell which changes are improvements? · [Evidence](zoom/evidence/JURY.md)
+- [JUTE](zoom/JUTE.md) — Can we recover missing answers by changing how strongly the reader prefers a list? · [Evidence](zoom/evidence/JUTE.md)
+
+## K
+
+- [KAPOK-BANK](zoom/KAPOK-BANK.md) — Freeze the candidate locations for whole-page competition · [Evidence](zoom/evidence/KAPOK-BANK.md)
+- [KAPOK-DECIDE](zoom/KAPOK-DECIDE.md) — Freeze the answer before grading a screen
+- [KAPOK-GRID](zoom/KAPOK-GRID.md) — Can finer placement actually rescue a correct quotation? · [Evidence](zoom/evidence/KAPOK-GRID.md)
+- [KAPOK-INPUTS](zoom/KAPOK-INPUTS.md) — Common observations for the page-wide learner · [Evidence](zoom/evidence/KAPOK-INPUTS.md)
+- [KAPOK-LEARN](zoom/KAPOK-LEARN.md) — Can the placement field improve a prediction?
+- [KAPOK-RESPONSE](zoom/KAPOK-RESPONSE.md) — Can we learn from a probability field over placements?
+- [KAPOK](zoom/KAPOK.md) — Can we learn which window to trust?
+
+## L
+
+- [LADDER-GENERATION](zoom/LADDER-GENERATION.md) — Can an independent generator carry the same three levels?
+- [LADDER-GRADIENT](zoom/LADDER-GRADIENT.md) — Can we learn a resolution-dependent target for each word?
+- [LADDER-MODELS](zoom/LADDER-MODELS.md) — Fit word estimates before selecting a reader
+- [LADDER-READOUT](zoom/LADDER-READOUT.md) — Score the two progressive readers
+- [LADDER-SEARCH](zoom/LADDER-SEARCH.md) — Decide what to show under a hard length limit
+- [LADDER-WORDS](zoom/LADDER-WORDS.md) — Localizing evidence inside sentences
+- [LADDER](zoom/LADDER.md) — Can a single reading order improve all three scientific views? · [Evidence](zoom/evidence/LADDER.md)
+- [LANTANA-FIELD](zoom/LANTANA-FIELD.md) — Can we compress the readings without losing the interaction signal?
+- [LANTANA-FIT](zoom/LANTANA-FIT.md) — Can an interaction field improve a prediction from the same words?
+- [LANTANA-GRADE](zoom/LANTANA-GRADE.md) — Can the gradient outperform direct use of the same observations?
+- [LANTANA-LIMIT](zoom/LANTANA-LIMIT.md) — Can answer thresholds explain the failures on negation?
+- [LANTANA-READ](zoom/LANTANA-READ.md) — Can we measure every local change in the answer?
+- [LANTANA](zoom/LANTANA.md) — Can an answer survive the removal of one sentence? · [Evidence](zoom/evidence/LANTANA.md)
+- [LANTERN](zoom/LANTERN.md) — Can one new observation tell us which other passages to buy? · [Evidence](zoom/evidence/LANTERN.md)
+- [LARCH-VIEWS](zoom/LARCH-VIEWS.md) — Can a field learned from signed changes tell us when to read again?
+- [LARCH](zoom/LARCH.md) — Can another model learn which observations change the displayed words? · [Evidence](zoom/evidence/LARCH.md)
+- [LAST-CLOCK](zoom/LAST-CLOCK.md) — Fresh question to eight verified paragraphs
+- [LAST-LIVE](zoom/LAST-LIVE.md) — Can we afford to follow the last winner on real questions?
+- [LAST](zoom/LAST.md) — How many paragraphs do we need to open to keep every level of detail? · [Evidence](zoom/evidence/LAST.md)
+- [LATCH](zoom/LATCH.md) — Can we compile the easy and hard quotations separately? · [Evidence](zoom/evidence/LATCH.md)
+- [LATEST](zoom/LATEST.md) — Vectorai results since the first timed book experiments
+- [LAUREL](zoom/LAUREL.md) — Can training on legal answers make a last message more useful? · [Evidence](zoom/evidence/LAUREL.md)
+- [LAVENDER-FIT](zoom/LAVENDER-FIT.md) — Decide what complete-group success should cost
+- [LAVENDER-STABILITY](zoom/LAVENDER-STABILITY.md) — Can an optimizer limit move the result?
+- [LAVENDER](zoom/LAVENDER.md) — Can evidence from two readers make a verdict survive a change in meaning? · [Evidence](zoom/evidence/LAVENDER.md)
+- [LEAD-FIT](zoom/LEAD-FIT.md) — Training the preface classifier
+- [LEAD](zoom/LEAD.md) — Can a reader find the beginning of an article after a preface is added? · [Evidence](zoom/evidence/LEAD.md)
+- [LENS_SERVICE](zoom/LENS_SERVICE.md) — Fresh comparison after the token forecasts
+- [LEVELS](zoom/LEVELS.md) — Can one equation specify a whole sequence of evidence views?
+- [LEVER](zoom/LEVER.md) — Where would a better prediction save the most work? · [Evidence](zoom/evidence/LEVER.md)
+- [LEXICON-FIT](zoom/LEXICON-FIT.md) — Freeze the term response
+- [LEXICON-LIVE](zoom/LEXICON-LIVE.md) — Fresh queries over title dictionaries
+- [LEXICON-READER](zoom/LEXICON-READER.md) — Can term-only queries retain contextual evidence?
+- [LEXICON](zoom/LEXICON.md) — Can the book itself teach its cheap reader? · [Evidence](zoom/evidence/LEXICON.md)
+- [LIBRARY-CHOICE](zoom/LIBRARY-CHOICE.md) — Can complete-set search beat routing to one book?
+- [LIBRARY-DIRECT](zoom/LIBRARY-DIRECT.md) — Can a simpler additive ranking make the same gain?
+- [LIBRARY-SERVICE](zoom/LIBRARY-SERVICE.md) — Library service and controls
+- [LIBRARY](zoom/LIBRARY.md) — Can an overview of books safely choose which paragraphs to inspect? · [Evidence](zoom/evidence/LIBRARY.md)
+- [LILAC](zoom/LILAC.md) — Does the two-person repair apply to independently written negations? · [Evidence](zoom/evidence/LILAC.md)
+- [LILY-FIT](zoom/LILY-FIT.md) — Decide when to retain a reply using only answers paid for so far
+- [LILY-NUMERICAL](zoom/LILY-NUMERICAL.md) — Can we compute posterior F1 for every answer length from a short record?
+- [LILY](zoom/LILY.md) — Can we monitor the value of an answer by predicting its words? · [Evidence](zoom/evidence/LILY.md)
+- [LIME](zoom/LIME.md) — Can we prove the best quotation with just its overlaps? · [Evidence](zoom/evidence/LIME.md)
+- [LINDEN-CHECK](zoom/LINDEN-CHECK.md) — Can learned gap messages recover actual words?
+- [LINDEN-FIT](zoom/LINDEN-FIT.md) — Freeze the gap experiment and its direct controls
+- [LINDEN-REPLAY](zoom/LINDEN-REPLAY.md) — Distinguish optimization arithmetic from delivery arithmetic
+- [LINDEN-WORK](zoom/LINDEN-WORK.md) — Does limiting the answer positions also limit the work?
+- [LINDEN](zoom/LINDEN.md) — Can skipped words still explain what survives? · [Evidence](zoom/evidence/LINDEN.md)
+- [LINEAGE](zoom/LINEAGE.md) — Can we credit the original mechanism for the strongest results? · [Evidence](zoom/evidence/LINEAGE.md)
+- [LITERARY_LEARNING](zoom/LITERARY_LEARNING.md) — Learning the query-to-novel relation
+- [LOBELIA-FIT](zoom/LOBELIA-FIT.md) — Can training the final attention path improve the delivered answers? · [Evidence](zoom/evidence/LOBELIA-FIT.md)
+- [LOBELIA-GRADE](zoom/LOBELIA-GRADE.md) — Can we separate evidence of direction from actual complete answers?
+- [LOBELIA](zoom/LOBELIA.md) — Can we teach the reader where a change of meaning happens? · [Evidence](zoom/evidence/LOBELIA.md)
+- [LOCATION](zoom/LOCATION.md) — Can we read half the tokens and preserve the answer?
+- [LONG](zoom/LONG.md) — Independent scale check for the probability record
+- [LOTUS](zoom/LOTUS.md) — Can an exact quotation fail the evidence test?
+- [LUPINE-ANSWER](zoom/LUPINE-ANSWER.md) — Can complete-answer likelihood replace the old proposal ranking?
+- [LUPINE-CHECK](zoom/LUPINE-CHECK.md) — Can the stopping rule change the conclusion?
+- [LUPINE-FIT](zoom/LUPINE-FIT.md) — Freeze a learnable distribution of exact answers
+- [LUPINE](zoom/LUPINE.md) — Can we choose a whole answer from the field? · [Evidence](zoom/evidence/LUPINE.md)
+- [LYCHEE](zoom/LYCHEE.md) — Can a second purchase justify its place ahead of a first? · [Evidence](zoom/evidence/LYCHEE.md)
+
+## M
+
+- [MACADAMIA-READ](zoom/MACADAMIA-READ.md) — Can we issue each direct policy without hidden work?
+- [MACADAMIA-TIME-AUDIT](zoom/MACADAMIA-TIME-AUDIT.md) — Can we reconstruct every service receipt independently?
+- [MACADAMIA-TIME-GRADE](zoom/MACADAMIA-TIME-GRADE.md) — Can repeated service maintain the archived adaptive result and beat every qualifying alternative?
+- [MACADAMIA-TIME](zoom/MACADAMIA-TIME.md) — Can the adaptive reader beat the cheapest complete service? · [Evidence](zoom/evidence/MACADAMIA-TIME.md)
+- [MACADAMIA](zoom/MACADAMIA.md) — Can the strongest counted-read controls actually be deployed? · [Evidence](zoom/evidence/MACADAMIA.md)
+- [MAGNOLIA-AUDIT](zoom/MAGNOLIA-AUDIT.md) — Can protection and nesting change the verdict?
+- [MAGNOLIA-DECISION](zoom/MAGNOLIA-DECISION.md) — Can an integrated field beat both ordinary attention and the derivative at full visibility?
+- [MAGNOLIA-FIT](zoom/MAGNOLIA-FIT.md) — Can token-by-token explanation localize an entire quotation?
+- [MAGNOLIA-RECORD](zoom/MAGNOLIA-RECORD.md) — Record a likelihood field without the source words
+- [MAGNOLIA](zoom/MAGNOLIA.md) — Can we locate evidence by explaining why a question was asked? · [Evidence](zoom/evidence/MAGNOLIA.md)
+- [MANGO-RISK](zoom/MANGO-RISK.md) — Can we tell when two cheap readers justify the same answer?
+- [MANGO-WORK](zoom/MANGO-WORK.md) — Decide what to buy before any full answer is available
+- [MANGO](zoom/MANGO.md) — Can a user stop on a cheap answer after an actual search? · [Evidence](zoom/evidence/MANGO.md)
+- [MAPLE](zoom/MAPLE.md) — Can a small model predict the context field before paying for the large reader? · [Evidence](zoom/evidence/MAPLE.md)
+- [MARGIN](zoom/MARGIN.md) — Can we predict how much context an answer needs? · [Evidence](zoom/evidence/MARGIN.md)
+- [MARIGOLD-DECISION](zoom/MARIGOLD-DECISION.md) — Freeze what counts as an improvement in the answer
+- [MARIGOLD-FIT](zoom/MARIGOLD-FIT.md) — Freeze word prediction before examining any new grade
+- [MARIGOLD](zoom/MARIGOLD.md) — Can we predict the value of a literal answer before generating one? · [Evidence](zoom/evidence/MARIGOLD.md)
+- [MARKERS-FIT](zoom/MARKERS-FIT.md) — Freeze the window offer
+- [MARKERS-LIVE](zoom/MARKERS-LIVE.md) — Can buying fewer windows change the service bill?
+- [MARKERS](zoom/MARKERS.md) — Can we afford a specialist exactly where a decision might change? · [Evidence](zoom/evidence/MARKERS.md)
+- [MASS-CENTER](zoom/MASS-CENTER.md) — Can an identical attention response give a different book or answer?
+- [MATCH-DRIFT](zoom/MATCH-DRIFT.md) — Can we regroup the same numerical field safely? · [Evidence](zoom/evidence/MATCH-DRIFT.md)
+- [MATCH-TRIAL](zoom/MATCH-TRIAL.md) — Can we save work after measuring the full model?
+- [MATCH](zoom/MATCH.md) — Is the competing attention memory strong enough? · [Evidence](zoom/evidence/MATCH.md)
+- [MATCHING-STORAGE](zoom/MATCHING-STORAGE.md) — Storage control for the published recipes
+- [MATCHING](zoom/MATCHING.md) — Does the remaining book memory result survive stronger reference methods? · [Evidence](zoom/evidence/MATCHING.md)
+- [MIMOSA-CHOICE](zoom/MIMOSA-CHOICE.md) — Can we choose a model without seeing the evaluation questions' targets? · [Evidence](zoom/evidence/MIMOSA-CHOICE.md)
+- [MIMOSA-FIT](zoom/MIMOSA-FIT.md) — Can the interior of a quotation improve both ends? · [Evidence](zoom/evidence/MIMOSA-FIT.md)
+- [MIMOSA-SPANS](zoom/MIMOSA-SPANS.md) — Can an internal evidence field distinguish intervals with the same ends held marginally?
+- [MIMOSA-TEACH](zoom/MIMOSA-TEACH.md) — Can training labels teach a frozen reader to identify both ends of a quotation?
+- [MIMOSA-VIEWS](zoom/MIMOSA-VIEWS.md) — Can an entire distribution help decide which words to show? · [Evidence](zoom/evidence/MIMOSA-VIEWS.md)
+- [MIMOSA](zoom/MIMOSA.md) — Can we infer a quotation as a field over the source words?
+- [MINT-RULES](zoom/MINT-RULES.md) — Freeze the last-choice rules
+- [MINT](zoom/MINT.md) — Can we change the answer after a purchase without changing how we read? · [Evidence](zoom/evidence/MINT.md)
+- [MORINGA-LAYOUT](zoom/MORINGA-LAYOUT.md) — Can coupled optimization change what a reader sees?
+- [MORINGA-PILOT](zoom/MORINGA-PILOT.md) — Can we afford to bound the complete predicted layout? · [Evidence](zoom/evidence/MORINGA-PILOT.md)
+- [MORINGA-SOLVE](zoom/MORINGA-SOLVE.md) — Solve a nested problem with multi-component answers
+- [MORINGA-ZOOM](zoom/MORINGA-ZOOM.md) — Does the numerical solution yield better quotations? · [Evidence](zoom/evidence/MORINGA-ZOOM.md)
+- [MORINGA](zoom/MORINGA.md) — Can we tell whether the predictions or the layout are responsible?
+- [MOTIFS-CHOICE](zoom/MOTIFS-CHOICE.md) — Freeze the reading policies
+- [MOTIFS-WALK](zoom/MOTIFS-WALK.md) — Can we infer a second connection within a shared theme?
+- [MOTIFS](zoom/MOTIFS.md) — Can a shared clue point to the last missing source? · [Evidence](zoom/evidence/MOTIFS.md)
+- [MULBERRY](zoom/MULBERRY.md) — Can we represent all the answer sets inside overlapping passages? · [Evidence](zoom/evidence/MULBERRY.md)
+- [MYRTLE-CHECK](zoom/MYRTLE-CHECK.md) — Can we tell whether the edit group is doing useful work?
+- [MYRTLE-COUNTS](zoom/MYRTLE-COUNTS.md) — Account for every out-of-vocabulary training answer
+- [MYRTLE-FIT](zoom/MYRTLE-FIT.md) — Freeze adaptation and ordinary controls before fitting
+- [MYRTLE-PULLBACK](zoom/MYRTLE-PULLBACK.md) — Deterministic gradients for repeated position buckets
+- [MYRTLE-STABILITY](zoom/MYRTLE-STABILITY.md) — Numerical correction before the first full fit
+- [MYRTLE](zoom/MYRTLE.md) — Can training the reader itself make it respond to a change in meaning? · [Evidence](zoom/evidence/MYRTLE.md)
+
+## N
+
+- [NANO-CASCADE](zoom/NANO-CASCADE.md) — Can an extra review earn its cost beyond an already strong ranking?
+- [NANO-ORDER](zoom/NANO-ORDER.md) — Where did the ordering lose value?
+- [NANO-PURCHASE](zoom/NANO-PURCHASE.md) — Conditional review protocol for NanoBEIR
+- [NANOBEIR-RULES](zoom/NANOBEIR-RULES.md) — Transfer scoring commitments
+- [NANOBEIR](zoom/NANOBEIR.md) — Can a frozen book reader compete on public retrieval tasks? · [Evidence](zoom/evidence/NANOBEIR.md)
+- [NEARBY](zoom/NEARBY.md) — Can words near a quotation tell us when to read? · [Evidence](zoom/evidence/NEARBY.md)
+- [NECTARINE-COUNTS](zoom/NECTARINE-COUNTS.md) — Correct a false equality for repeated words before computing any new grade
+- [NECTARINE-RULES](zoom/NECTARINE-RULES.md) — Freeze an opening rule based on answer stability
+- [NECTARINE](zoom/NECTARINE.md) — Can we save first calls by recognizing stable answers? · [Evidence](zoom/evidence/NECTARINE.md)
+- [NEIGHBORS-LIVE](zoom/NEIGHBORS-LIVE.md) — Can we save elapsed time by opening part of a word match?
+- [NEIGHBORS-MENU](zoom/NEIGHBORS-MENU.md) — Can we afford to separate the next best passage?
+- [NEIGHBORS](zoom/NEIGHBORS.md) — Can we open one word in a passage and skip the ones beside it? · [Evidence](zoom/evidence/NEIGHBORS.md)
+- [NEST-PRICE](zoom/NEST-PRICE.md) — Change a hard word limit into a priced constraint
+- [NEST-REPAIR](zoom/NEST-REPAIR.md) — Can we close the single failed bound on the shared display?
+- [NONEMPTY-FIT](zoom/NONEMPTY-FIT.md) — Freeze the nonempty-support comparison
+- [NONEMPTY](zoom/NONEMPTY.md) — Can we learn a law of the *required* text given that a statement is discussed? · [Evidence](zoom/evidence/NONEMPTY.md)
+- [NOVEL-BGE](zoom/NOVEL-BGE.md) — Can we recover the same sources with the published dense retriever?
+- [NOVEL-CONTROLS-PLACEMENT](zoom/NOVEL-CONTROLS-PLACEMENT.md) — Making the display comparison fair
+- [NOVEL-CONTROLS-TAIL](zoom/NOVEL-CONTROLS-TAIL.md) — Can a longer list explain the remaining book result?
+- [NOVEL-CONTROLS](zoom/NOVEL-CONTROLS.md) — Can another reader link evidence just as well? · [Evidence](zoom/evidence/NOVEL-CONTROLS.md)
+- [NOVEL](zoom/NOVEL.md) — Widening the novel search
+- [NOVELHOP](zoom/NOVELHOP.md) — Can a reader locate the separate pieces of evidence for a new question about a novel?
+- [NOVEL_REVIEW](zoom/NOVEL_REVIEW.md) — Can a reader release several views after checking just a few passages?
+- [NUTMEG-PLACE](zoom/NUTMEG-PLACE.md) — Can we turn block boundaries into useful displays?
+- [NUTMEG-REFERENCE](zoom/NUTMEG-REFERENCE.md) — Preserve the strict historical comparison across changes to the guard
+- [NUTMEG](zoom/NUTMEG.md) — Can source structure protect negation at a lower word cost? · [Evidence](zoom/evidence/NUTMEG.md)
+
+## O
+
+- [OAK](zoom/OAK.md) — Can we solve every reading budget in one sweep? · [Evidence](zoom/evidence/OAK.md)
+- [OCCLUSION-PLAN](zoom/OCCLUSION-PLAN.md) — Can attention forecast the effect of hiding a sentence?
+- [OCCLUSION](zoom/OCCLUSION.md) — Can we tell which sentence the reader must keep? · [Evidence](zoom/evidence/OCCLUSION.md)
+- [OLIVE](zoom/OLIVE.md) — Can we decode an answer before constructing the whole field? · [Evidence](zoom/evidence/OLIVE.md)
+- [ORBIT-DEVICE](zoom/ORBIT-DEVICE.md) — Which physical rotation are we testing?
+- [ORBIT-FIRST](zoom/ORBIT-FIRST.md) — Can we change the head width calculation without changing the answer it computes?
+- [ORBIT](zoom/ORBIT.md) — Can we build the memory in one pass and read it without a separate bias mask? · [Evidence](zoom/evidence/ORBIT.md)
+- [ORCHID-FIT](zoom/ORCHID-FIT.md) — Can model-generated numerical fields improve three nested summaries?
+- [ORCHID](zoom/ORCHID.md) — Can one language-model pass generate a field for three different kinds of summary? · [Evidence](zoom/evidence/ORCHID.md)
+- [ORDER](zoom/ORDER.md) — One calendar of releases for both a book and its chapters
+- [OREGANO-ANSWER](zoom/OREGANO-ANSWER.md) — Can training on whole answers change which words the reader names? · [Evidence](zoom/evidence/OREGANO-ANSWER.md)
+- [OREGANO-READ](zoom/OREGANO-READ.md) — Can learned exterior and internal roles recover complete lists?
+- [OREGANO-ZOOM](zoom/OREGANO-ZOOM.md) — Can complete-answer probability guide a progressive display? · [Evidence](zoom/evidence/OREGANO-ZOOM.md)
+- [OREGANO](zoom/OREGANO.md) — Can we learn the outside and inside of a quotation separately?
+- [ORIENT](zoom/ORIENT.md) — Can we turn the attention of a chapter into a small, continuously queryable memory? · [Evidence](zoom/evidence/ORIENT.md)
+- [ORIGIN-LAW](zoom/ORIGIN-LAW.md) — An expandable conditional forecast
+- [ORIGIN-LIVE](zoom/ORIGIN-LIVE.md) — Active prediction all the way to 512 starts
+- [ORIGIN-PRICE](zoom/ORIGIN-PRICE.md) — Can we refuse individual computations safely?
+- [ORIGIN](zoom/ORIGIN.md) — Find the first supporting passage, then predict the rest · [Evidence](zoom/evidence/ORIGIN.md)
+- [OUTSIDE-CPU](zoom/OUTSIDE-CPU.md) — Precision of the preparation audit
+- [OUTSIDE-LEARN](zoom/OUTSIDE-LEARN.md) — Matched short-reader training and evaluation
+- [OUTSIDE-MEMORY](zoom/OUTSIDE-MEMORY.md) — Keep unused buffers small
+- [OUTSIDE-PRICE](zoom/OUTSIDE-PRICE.md) — Can extra context buy a better answer at the same cropped length?
+- [OUTSIDE](zoom/OUTSIDE.md) — Can a small extractive reader use context beyond its window? · [Evidence](zoom/evidence/OUTSIDE.md)
+- [OVERTAKE](zoom/OVERTAKE.md) — Can an unread answer still win? · [Evidence](zoom/evidence/OVERTAKE.md)
+- [OVERVIEW](zoom/OVERVIEW.md) — Overview study selection record
+
+## P
+
+- [PACKAGE_COST](zoom/PACKAGE_COST.md) — Can we decide when wider evidence search is worth paying for?
+- [PACKAGE_ORDERS](zoom/PACKAGE_ORDERS.md) — Solve for joint evidence at integer zoom levels
+- [PAIR-FALLBACK-SCOPE](zoom/PAIR-FALLBACK-SCOPE.md) — Can another existing threshold satisfy the rare-case check?
+- [PAIR-FALLBACK](zoom/PAIR-FALLBACK.md) — Does the early-exit decision still help with a competitive final reader? · [Evidence](zoom/evidence/PAIR-FALLBACK.md)
+- [PAIR-RELEASE](zoom/PAIR-RELEASE.md) — Can we repeat our strongest external comparison with the authors' own outputs? · [Evidence](zoom/evidence/PAIR-RELEASE.md)
+- [PAIRS](zoom/PAIRS.md) — A relationship test on HotpotQA
+- [PAIR_FOLLOWUP](zoom/PAIR_FOLLOWUP.md) — Can an expensive reader be skipped altogether?
+- [PALMETTO-FIT](zoom/PALMETTO-FIT.md) — Can an ordered interaction outperform its direct controls?
+- [PALMETTO-GRADE](zoom/PALMETTO-GRADE.md) — Tests of ordered interactions
+- [PALMETTO](zoom/PALMETTO.md) — Can the order in which readers change their minds help resolve a negation? · [Evidence](zoom/evidence/PALMETTO.md)
+- [PANSY-FIT](zoom/PANSY-FIT.md) — Freeze calibration of the unpaid proposal
+- [PANSY-RULES](zoom/PANSY-RULES.md) — Freeze first-call choices and payment tests
+- [PANSY](zoom/PANSY.md) — Can we price the risk of accepting the *current* words? · [Evidence](zoom/evidence/PANSY.md)
+- [PAPAYA-ORDER](zoom/PAPAYA-ORDER.md) — Interrupt a question only when the shared budget is exhausted
+- [PAPAYA-PRECISION](zoom/PAPAYA-PRECISION.md) — Correct a probability sum before ranking the queue
+- [PAPAYA](zoom/PAPAYA.md) — Can we protect rare witnesses before spending the first read? · [Evidence](zoom/evidence/PAPAYA.md)
+- [PAPER-MEANING](zoom/PAPER-MEANING.md) — Does the apparent advantage depend on exact words?
+- [PAPER-TRACE](zoom/PAPER-TRACE.md) — Did solving the equation explain a seven-point lead on scientific articles? · [Evidence](zoom/evidence/PAPER-TRACE.md)
+- [PARTNERS-FIT](zoom/PARTNERS-FIT.md) — Freeze the partner test
+- [PARTNERS-REPAIR](zoom/PARTNERS-REPAIR.md) — Correct a type error in the resampler
+- [PARTNERS](zoom/PARTNERS.md) — Can we identify a missing partner? · [Evidence](zoom/evidence/PARTNERS.md)
+- [PASSAGE_PATHS](zoom/PASSAGE_PATHS.md) — Can explaining pieces of a question find the missing passage?
+- [PATHS](zoom/PATHS.md) — A fixed cumulative budget for semantic zoom · [Evidence](zoom/evidence/PATHS.md)
+- [PATH_PRICES](zoom/PATH_PRICES.md) — Can a price certificate survive near ties?
+- [PATH_PROJECT](zoom/PATH_PROJECT.md) — Can we close the tightest remaining gaps?
+- [PAUSE](zoom/PAUSE.md) — Can we know that generating a longer answer cannot help? · [Evidence](zoom/evidence/PAUSE.md)
+- [PEAR](zoom/PEAR.md) — Can we choose a different amount of context for each paid passage? · [Evidence](zoom/evidence/PEAR.md)
+- [PECAN](zoom/PECAN.md) — How many new reads does an exact statistical audit actually require? · [Evidence](zoom/evidence/PECAN.md)
+- [PEER-FIT](zoom/PEER-FIT.md) — Selection and audit of peer-based schedules
+- [PEER](zoom/PEER.md) — Can we schedule later reviews without guessing the next answer?
+- [PEONY](zoom/PEONY.md) — Can the same evidence choices improve both quotation coverage and the generated answer? · [Evidence](zoom/evidence/PEONY.md)
+- [PEPPER-PATH](zoom/PEPPER-PATH.md) — Freeze event order, scale and comparison
+- [PEPPER](zoom/PEPPER.md) — Can we build new source layouts by testing reachability before accepting each clue? · [Evidence](zoom/evidence/PEPPER.md)
+- [PERCENTILE](zoom/PERCENTILE.md) — Can a resampling seed decide whether a longer view passes?
+- [PERMUTATION](zoom/PERMUTATION.md) — Does the same question receive the same evidence in a different batch?
+- [PETAL-LAYOUT](zoom/PETAL-LAYOUT.md) — Can we preserve the arithmetic order within a path?
+- [PETAL-OWNER](zoom/PETAL-OWNER.md) — Can we avoid the duplicated queries as well?
+- [PETAL](zoom/PETAL.md) — Can a single causal pass evaluate many exact prefixes? · [Evidence](zoom/evidence/PETAL.md)
+- [PHRASE_ZOOM](zoom/PHRASE_ZOOM.md) — Can finer semantic units escape the sentence ceiling?
+- [PINE](zoom/PINE.md) — Can we decide which words need twelve layers, six layers or none? · [Evidence](zoom/evidence/PINE.md)
+- [PIVOT-BOUND](zoom/PIVOT-BOUND.md) — Can we avoid counting all groups of four?
+- [PIVOT-FIT](zoom/PIVOT-FIT.md) — Comparing conditional laws with exactly the same observations
+- [PIVOT](zoom/PIVOT.md) — Can we infer which distant passages complete each other? · [Evidence](zoom/evidence/PIVOT.md)
+- [PLEDGE](zoom/PLEDGE.md) — Can we avoid paying for a quotation we will throw away? · [Evidence](zoom/evidence/PLEDGE.md)
+- [PLUM-TIME](zoom/PLUM-TIME.md) — Does the exact stopping proof reduce the time required to choose words?
+- [PLUM](zoom/PLUM.md) — Can we choose a better quotation from the same uncertain reader? · [Evidence](zoom/evidence/PLUM.md)
+- [PLURAL](zoom/PLURAL.md) — Can we identify a missing second answer? · [Evidence](zoom/evidence/PLURAL.md)
+- [POLICY](zoom/POLICY.md) — Fixed answer policies
+- [POOL-LIVE](zoom/POOL-LIVE.md) — Can we prepare a book much faster without slowing the next answer? · [Evidence](zoom/evidence/POOL-LIVE.md)
+- [POOL-VIEWS](zoom/POOL-VIEWS.md) — Can a single pass match the contextual reader's evidence? · [Evidence](zoom/evidence/POOL-VIEWS.md)
+- [POOL](zoom/POOL.md) — Can we contextualize each part of the book only once? · [Evidence](zoom/evidence/POOL.md)
+- [POPLAR](zoom/POPLAR.md) — Can a word say one last thing before it leaves? · [Evidence](zoom/evidence/POPLAR.md)
+- [POPPY-FIELD](zoom/POPPY-FIELD.md) — Freeze an evidence intervention that changes the distribution of replies
+- [POPPY-FIT](zoom/POPPY-FIT.md) — Decide what counts as an improvement before reading development grades
+- [POPPY](zoom/POPPY.md) — Can we choose a better reply without an answer key? · [Evidence](zoom/evidence/POPPY.md)
+- [PORTABLE-VIEWS](zoom/PORTABLE-VIEWS.md) — Correct use of the chapter guarantee
+- [PORTABLE](zoom/PORTABLE.md) — Can another person compile a new book with no learned weights? · [Evidence](zoom/evidence/PORTABLE.md)
+- [PORTRAIT](zoom/PORTRAIT.md) — Can a short view tell two chapters apart? · [Evidence](zoom/evidence/PORTRAIT.md)
+- [POSITION](zoom/POSITION.md) — Can we keep a headline on screen by moving it?
+- [POTENTIAL](zoom/POTENTIAL.md) — Can an entire reading path be optimized for quality?
+- [PREDICATES-ANSWERS](zoom/PREDICATES-ANSWERS.md) — Can we turn the retrieved evidence into words?
+- [PREDICATES-FIT](zoom/PREDICATES-FIT.md) — Freeze the article writers before opening their public grades
+- [PREDICATES-SETS](zoom/PREDICATES-SETS.md) — Can a single article contribute more than one fact?
+- [PREDICATES](zoom/PREDICATES.md) — Can we open a book at a fact, before we know the question? · [Evidence](zoom/evidence/PREDICATES.md)
+- [PRESERVE](zoom/PRESERVE.md) — Preserve witnesses when qualifications do not fit
+- [PRICES](zoom/PRICES.md) — Can an entire novel stay eligible for every level of reading?
+- [PRICE_ROUNDS](zoom/PRICE_ROUNDS.md) — Can we save rounds without spending much more than the minimum?
+- [PRISM](zoom/PRISM.md) — Can we solve a 15-way decision tree by refining a single number? · [Evidence](zoom/evidence/PRISM.md)
+- [PROBES](zoom/PROBES.md) — Can we reconstruct every level from four measurements of a field? · [Evidence](zoom/evidence/PROBES.md)
+- [PROGRESSIVE_CHECKS](zoom/PROGRESSIVE_CHECKS.md) — Can verifying the first view make later views cheaper?
+- [PROMISE](zoom/PROMISE.md) — Can a reader promise that changing focus will fit?
+- [PROTECT_EVIDENCE](zoom/PROTECT_EVIDENCE.md) — Can we guarantee that an initially weak candidate is never lost from a later view?
+- [PROTOCOL](zoom/PROTOCOL.md) — Vectorai • decision criteria for the third study
+- [PUNCT-PRICE](zoom/PUNCT-PRICE.md) — What was the right comparison for a two-bit punctuation index?
+- [PUNCT](zoom/PUNCT.md) — Can we regenerate every possible quotation on request? · [Evidence](zoom/evidence/PUNCT.md)
+- [PUPIL-LEARN](zoom/PUPIL-LEARN.md) — Training the three small count readers
+- [PUPIL-TEST](zoom/PUPIL-TEST.md) — Can we transfer the choice of evidence under a changed count?
+- [PUPIL](zoom/PUPIL.md) — Can a small reader learn the answers to questions about evidence counts that we did not ask? · [Evidence](zoom/evidence/PUPIL.md)
+- [PURSUIT-FIT](zoom/PURSUIT-FIT.md) — Storage and timing for the pursuit comparison
+- [PURSUIT](zoom/PURSUIT.md) — Can a stronger published attention writer change the decision?
+
+## Q
+
+- [QUADRATURE](zoom/QUADRATURE.md) — A small set of measurements for the whole zoom path
+- [QUESTION_FIELD](zoom/QUESTION_FIELD.md) — Can we solve a passage-sized interaction through the question alone?
+- [QUEUE-LIVE](zoom/QUEUE-LIVE.md) — Can the new queue halve total answering time? · [Evidence](zoom/evidence/QUEUE-LIVE.md)
+- [QUEUE-SWAP](zoom/QUEUE-SWAP.md) — What did the field calculations buy at the scale of the actual service?
+- [QUINCE-METRICS](zoom/QUINCE-METRICS.md) — Distinguish the name of a source estimator from source accuracy
+- [QUINCE](zoom/QUINCE.md) — Can we afford to stop early against a much stronger fixed reader? · [Evidence](zoom/evidence/QUINCE.md)
+
+## R
+
+- [RACE-CALIBRATION](zoom/RACE-CALIBRATION.md) — Can we afford to train on the whole candidate list?
+- [RACE-GRID](zoom/RACE-GRID.md) — Can useful resolution get cheaper as a field grows?
+- [RACE-MOMENTS](zoom/RACE-MOMENTS.md) — Can we remove even the one-dimensional grid?
+- [RACE-PURCHASE](zoom/RACE-PURCHASE.md) — Can we predict the value of reading more, before doing so?
+- [RACE-REVIEW](zoom/RACE-REVIEW.md) — Selection and new-request audit of the 32M reader
+- [RACE-SERVICE](zoom/RACE-SERVICE.md) — Fresh deployment with the smaller reviewer
+- [RACE](zoom/RACE.md) — Can we learn to bring the last piece of evidence forward? · [Evidence](zoom/evidence/RACE.md)
+- [RADIAL-VIEWS](zoom/RADIAL-VIEWS.md) — Which resolution earns the next neural read? · [Evidence](zoom/evidence/RADIAL-VIEWS.md)
+- [RADIAL](zoom/RADIAL.md) — Can a shared vocabulary carry the meaning needed to zoom? · [Evidence](zoom/evidence/RADIAL.md)
+- [RADIUS-CHOICE](zoom/RADIUS-CHOICE.md) — Freeze the decisions at each width
+- [RADIUS-FIT](zoom/RADIUS-FIT.md) — Freeze the observation and pricing models
+- [RADIUS](zoom/RADIUS.md) — Can a shorter second look admit more of the right answers? · [Evidence](zoom/evidence/RADIUS.md)
+- [RANK-BOUNDS](zoom/RANK-BOUNDS.md) — Can we prove the same set of purchases without solving every row?
+- [RANK-REFINE](zoom/RANK-REFINE.md) — Reuse probability calculations while narrowing the price interval
+- [RAPID-FIT](zoom/RAPID-FIT.md) — Can relative evidence pay for the smaller encoder?
+- [RAPID](zoom/RAPID.md) — Can we replace both encoders and finish a request in 4.82 ms? · [Evidence](zoom/evidence/RAPID.md)
+- [RATES-CLOCK](zoom/RATES-CLOCK.md) — Cost of changing the quotation price
+- [RATES](zoom/RATES.md) — Can we compile **every** level of a quotation without reading the passage again? · [Evidence](zoom/evidence/RATES.md)
+- [RAYS-FIT](zoom/RAYS-FIT.md) — Does observing a derivative buy more than the equivalent extra outputs?
+- [RAYS](zoom/RAYS.md) — Can we transfer a more precise attention equation to four different books? · [Evidence](zoom/evidence/RAYS.md)
+- [READING](zoom/READING.md) — What happens when words can be folded but never lost?
+- [READING_COST](zoom/READING_COST.md) — Budget the text actually read and estimate which requests can benefit
+- [READING_WORDS](zoom/READING_WORDS.md) — How much evidence does a reader obtain at the same cost in words?
+- [README](zoom/README.md) — Can one book support many levels of reading?
+- [RECALL-INDEX](zoom/RECALL-INDEX.md) — Correct a display count before scoring
+- [RECALL](zoom/RECALL.md) — Can we change the answer after paying for another read? · [Evidence](zoom/evidence/RECALL.md)
+- [RECHECK-TEST](zoom/RECHECK-TEST.md) — Can revealing a competitor justify one last read?
+- [RECHECK](zoom/RECHECK.md) — Can we save the most expensive decision until last? · [Evidence](zoom/evidence/RECHECK.md)
+- [RECIPROCAL-COMPARE](zoom/RECIPROCAL-COMPARE.md) — Can we recover missing paragraphs without breaking the existing reading?
+- [RECIPROCAL-FIT](zoom/RECIPROCAL-FIT.md) — Predicting a link in both directions
+- [RECIPROCAL](zoom/RECIPROCAL.md) — Can a passage lead to missing evidence in the rest of the book? · [Evidence](zoom/evidence/RECIPROCAL.md)
+- [RECOVERY-FIT](zoom/RECOVERY-FIT.md) — Freeze the short-first training and comparison
+- [RECOVERY-LIVE](zoom/RECOVERY-LIVE.md) — Can short openings save time without losing hard answers?
+- [RECOVERY-PRICE](zoom/RECOVERY-PRICE.md) — Selection before new score tables
+- [RECOVERY](zoom/RECOVERY.md) — Can we keep a short first glance and still recover difficult answers? · [Evidence](zoom/evidence/RECOVERY.md)
+- [REDLINE](zoom/REDLINE.md) — Can we keep a verified quotation when the document changes?
+- [REDWOOD](zoom/REDWOOD.md) — Does the improvement survive a more stable comparison? · [Evidence](zoom/evidence/REDWOOD.md)
+- [REFERRAL-TIES](zoom/REFERRAL-TIES.md) — Can the order of the file look like a model improvement?
+- [REFERRAL](zoom/REFERRAL.md) — Can a small reader recognize when to ask a specialist? · [Evidence](zoom/evidence/REFERRAL.md)
+- [REFRACTION](zoom/REFRACTION.md) — Learning how information changes with the reader's level of detail
+- [REFUSAL](zoom/REFUSAL.md) — Can the solver stop earlier when it should decline to answer?
+- [RELAY-CHECK](zoom/RELAY-CHECK.md) — Can we speed up the decisions without changing the displays?
+- [RELAY-SERVICE](zoom/RELAY-SERVICE.md) — Can we save time on a full reading request by sharing the repeated-name work?
+- [RELAY](zoom/RELAY.md) — Can repeated names share a single pass through the evidence? · [Evidence](zoom/evidence/RELAY.md)
+- [RELEASE](zoom/RELEASE.md) — Can we reach the same reading decision in fewer rounds? · [Evidence](zoom/evidence/RELEASE.md)
+- [RELIC](zoom/RELIC.md) — Recovering a quotation from a whole novel
+- [REOPENING-FIT](zoom/REOPENING-FIT.md) — Freeze the comparison for reopening
+- [REOPENING-LIVE](zoom/REOPENING-LIVE.md) — Can we actually reproduce the eight checks with four?
+- [REOPENING](zoom/REOPENING.md) — Can we afford to keep a low-ranked source alive? · [Evidence](zoom/evidence/REOPENING.md)
+- [REPRODUCE](zoom/REPRODUCE.md) — Run Vectorai's third study
+- [RERANK](zoom/RERANK.md) — Larger teacher and hard examples
+- [REREAD](zoom/REREAD.md) — Can a reader predict which review would complete a source set?
+- [RESCUE-FIT](zoom/RESCUE-FIT.md) — Can we recover when the first locator points the wrong way?
+- [RESCUE](zoom/RESCUE.md) — When should the system forget its first guess? · [Evidence](zoom/evidence/RESCUE.md)
+- [RESEARCH](zoom/RESEARCH.md) — What would have to change for Vectorai to win?
+- [RESERVE](zoom/RESERVE.md) — Can we keep a route to the last answer open? · [Evidence](zoom/evidence/RESERVE.md)
+- [RESPONSE-AUDIT](zoom/RESPONSE-AUDIT.md) — Does the original generated book reader recover evidence on four longer novels? · [Evidence](zoom/evidence/RESPONSE-AUDIT.md)
+- [RESPONSE-FULL-CROSS](zoom/RESPONSE-FULL-CROSS.md) — Can we separate source loss, query loss and unsuitable scores?
+- [RESPONSE-FULL-RUN](zoom/RESPONSE-FULL-RUN.md) — Can we check every source token without saving a square matrix?
+- [RESPONSE-FULL](zoom/RESPONSE-FULL.md) — Can we blame the small record for missing evidence? · [Evidence](zoom/evidence/RESPONSE-FULL.md)
+- [RESPONSE-GRADE](zoom/RESPONSE-GRADE.md) — Attribute any change in evidence to the step that moved it
+- [RESPONSE-WRITE](zoom/RESPONSE-WRITE.md) — Freeze the four-book addresses before checking the labels
+- [RESPONSE_RESOLUTION](zoom/RESPONSE_RESOLUTION.md) — Can we stop drawing the response field?
+- [RESUME](zoom/RESUME.md) — Can we resume early answers after finding mistakes? · [Evidence](zoom/evidence/RESUME.md)
+- [RETAIN-FIT](zoom/RETAIN-FIT.md) — Freeze the protected menu
+- [RETAIN](zoom/RETAIN.md) — Can we keep a useful first quotation without giving up the larger gains? · [Evidence](zoom/evidence/RETAIN.md)
+- [RETURN-CONTROL](zoom/RETURN-CONTROL.md) — Matched controls for the second batch
+- [RETURN-PRICES](zoom/RETURN-PRICES.md) — Selection of contingent policies
+- [RETURN](zoom/RETURN.md) — Let the first answer change where the budget goes
+- [REVEAL-AUDIT](zoom/REVEAL-AUDIT.md) — Can equally good reading plans disagree on the words?
+- [REVEAL-BOUNDS](zoom/REVEAL-BOUNDS.md) — Can we control the worst case?
+- [REVEAL-GRID](zoom/REVEAL-GRID.md) — Can a much cheaper discretization catch up?
+- [REVEAL-TEST](zoom/REVEAL-TEST.md) — Can an exact session help a reader?
+- [REVEAL](zoom/REVEAL.md) — An optimal reveal at every point of a reading session · [Evidence](zoom/evidence/REVEAL.md)
+- [REVIEW-WORDS](zoom/REVIEW-WORDS.md) — Can we buy only reviews that would change the explanation?
+- [REVISION-AUDIT](zoom/REVISION-AUDIT.md) — Where did the estimated improvement go?
+- [REVISION](zoom/REVISION.md) — Can we predict when the next read will change a useful answer? · [Evidence](zoom/evidence/REVISION.md)
+- [RIBBON](zoom/RIBBON.md) — Can several excerpts share one question and one answer pass?
+- [RISK_BUDGET](zoom/RISK_BUDGET.md) — Decide when to stop checking a summary
+- [RIVALS-FIT](zoom/RIVALS-FIT.md) — Scoring observations under competition
+- [RIVALS](zoom/RIVALS.md) — Can we choose the right reply when several widths compete? · [Evidence](zoom/evidence/RIVALS.md)
+- [RIVER-MENU](zoom/RIVER-MENU.md) — Two decisions sharing one deeper look
+- [RIVER](zoom/RIVER.md) — Can we afford to ask for a different part of a book? · [Evidence](zoom/evidence/RIVER.md)
+- [ROBUST_READING](zoom/ROBUST_READING.md) — Solve for the reading order, then decide when to stop checking
+- [ROLES-FIT](zoom/ROLES-FIT.md) — Can distinct question clues improve the first read?
+- [ROLES-MENU](zoom/ROLES-MENU.md) — Can we distinguish recovering a source from repeating a clue?
+- [ROLES-SOURCES](zoom/ROLES-SOURCES.md) — Attribution and scope of the ranking models
+- [ROLES](zoom/ROLES.md) — Can we tell which piece of an explanation is missing? · [Evidence](zoom/evidence/ROLES.md)
+- [ROOTED-COST](zoom/ROOTED-COST.md) — When would three judgments be worth buying?
+- [ROOTED-FIT](zoom/ROOTED-FIT.md) — Conditioning on hypothetical judgments
+- [ROOTED](zoom/ROOTED.md) — Can the first three passages tell us where to look next? · [Evidence](zoom/evidence/ROOTED.md)
+- [ROUTING](zoom/ROUTING.md) — Can we keep off-list evidence without forcing an inside decision?
+- [ROWAN](zoom/ROWAN.md) — Can we tell which words a short reader will still need? · [Evidence](zoom/evidence/ROWAN.md)
+- [RUE](zoom/RUE.md) — Can a better stopping rule alone halve the cost? · [Evidence](zoom/evidence/RUE.md)
+- [RUNGS](zoom/RUNGS.md) — Can we make a sequential reading decision in a few parallel rounds? · [Evidence](zoom/evidence/RUNGS.md)
+
+## S
+
+- [SAFFRON-PATH](zoom/SAFFRON-PATH.md) — Freeze a three-step choice with source preservation
+- [SAFFRON](zoom/SAFFRON.md) — Can we guarantee that a better zoom retains the earlier supporting passage? · [Evidence](zoom/evidence/SAFFRON.md)
+- [SALVIA](zoom/SALVIA.md) — Does the reply supply anything beyond the words of the question? · [Evidence](zoom/evidence/SALVIA.md)
+- [SCATTER-FIT](zoom/SCATTER-FIT.md) — An experiment in the value of one more passage
+- [SCATTER](zoom/SCATTER.md) — Can we afford to inspect the long tail? · [Evidence](zoom/evidence/SCATTER.md)
+- [SCOPE-PAIR-GRADE](zoom/SCOPE-PAIR-GRADE.md) — Can a reader tell which answer belongs to which edition?
+- [SCOPE-PAIR-READ](zoom/SCOPE-PAIR-READ.md) — Can we isolate the contribution of the passage that changed?
+- [SCOPE-PAIR](zoom/SCOPE-PAIR.md) — Can our stored equation carry an answer-changing edit? · [Evidence](zoom/evidence/SCOPE-PAIR.md)
+- [SCOPE-SIZE](zoom/SCOPE-SIZE.md) — Does the decisive passage keep its influence as a book grows?
+- [SCOPE-SWAP](zoom/SCOPE-SWAP.md) — Can we attribute a correct assignment to the passage that changed?
+- [SCOPE-VALUE](zoom/SCOPE-VALUE.md) — Can we read an answer-changing distinction from the response vector itself?
+- [SCOPE](zoom/SCOPE.md) — Can we keep a qualification without reopening every sentence?
+- [SCOUT-PREP](zoom/SCOUT-PREP.md) — Can the new observations be reconstructed before paying for an answer?
+- [SCOUT](zoom/SCOUT.md) — Can stronger word matches make a second read unnecessary on average? · [Evidence](zoom/evidence/SCOUT.md)
+- [SEAM-CHECK](zoom/SEAM-CHECK.md) — Can a denser field compensate for a smaller set of possible answers?
+- [SEAM-FIRST](zoom/SEAM-FIRST.md) — Can we change only the values and reduce real attention error? · [Evidence](zoom/evidence/SEAM-FIRST.md)
+- [SEAM](zoom/SEAM.md) — Can we fit a memory for what happens when the user starts typing? · [Evidence](zoom/evidence/SEAM.md)
+- [SECOND-OPINION-FIT](zoom/SECOND-OPINION-FIT.md) — Freeze the second-opinion comparison
+- [SECOND-OPINION](zoom/SECOND-OPINION.md) — Can we buy the second reading only where the evidence can still help?
+- [SECOND-SCAN](zoom/SECOND-SCAN.md) — Can uncertainty in the first few locations protect low-ranked evidence?
+- [SECOND](zoom/SECOND.md) — Two real questions, one bill · [Evidence](zoom/evidence/SECOND.md)
+- [SECONDARY](zoom/SECONDARY.md) — Can token forecasts recover an initially weak passage without reading everything?
+- [SELECTIVE_READ](zoom/SELECTIVE_READ.md) — Can estimating the value of one more read beat a confidence threshold?
+- [SENSITIVITY](zoom/SENSITIVITY.md) — Can we price every potential review with one small optimization?
+- [SENTRY-STREAM](zoom/SENTRY-STREAM.md) — Freeze the comparison in arrival order
+- [SENTRY](zoom/SENTRY.md) — Can we protect the answers on a new stream without seeing tomorrow's questions? · [Evidence](zoom/evidence/SENTRY.md)
+- [SEPARATOR-PROOF](zoom/SEPARATOR-PROOF.md) — A scalar stopping test with a changing fallback
+- [SEPARATOR](zoom/SEPARATOR.md) — Can we price the risk of losing a good answer? · [Evidence](zoom/evidence/SEPARATOR.md)
+- [SEQUOIA](zoom/SEQUOIA.md) — Can we recover the arithmetic lost to padding? · [Evidence](zoom/evidence/SEQUOIA.md)
+- [SERVICE-TRACE](zoom/SERVICE-TRACE.md) — Does the price comparison change if we require a direct alternative? · [Evidence](zoom/evidence/SERVICE-TRACE.md)
+- [SERVICE](zoom/SERVICE.md) — Timing on distinct requests · [Evidence](zoom/evidence/SERVICE.md)
+- [SHARED-EVIDENCE](zoom/SHARED-EVIDENCE.md) — Can seventeen questions share one expandable set of quotations?
+- [SHARED-PLAN](zoom/SHARED-PLAN.md) — Can several questions pay for one passage?
+- [SHARED](zoom/SHARED.md) — Can several questions pay for one passage? · [Evidence](zoom/evidence/SHARED.md)
+- [SHEET-BOUND](zoom/SHEET-BOUND.md) — Can we resolve many shared decisions at once?
+- [SHEET-CHOICE](zoom/SHEET-CHOICE.md) — Freeze the common evidence display
+- [SHEET-EXTREMES](zoom/SHEET-EXTREMES.md) — Can underflow hide an optimal view?
+- [SHEET-NEST-CHOICE](zoom/SHEET-NEST-CHOICE.md) — Freeze optimization of the three shared views
+- [SHEET-NEST](zoom/SHEET-NEST.md) — Can we choose the three views together?
+- [SHEET-PRICE](zoom/SHEET-PRICE.md) — Solve a price field without enumerating the latent sets
+- [SHEET-WEIGHTS](zoom/SHEET-WEIGHTS.md) — Can we choose a definition of evidence that supports useful zoom?
+- [SHELF](zoom/SHELF.md) — Does the price certificate pay for the book?
+- [SHELF_SERVICE](zoom/SHELF_SERVICE.md) — New-question service for the novel reader
+- [SHELVES](zoom/SHELVES.md) — Does the compact reader transfer to the larger books? · [Evidence](zoom/evidence/SHELVES.md)
+- [SHIELD](zoom/SHIELD.md) — Can we protect the hard questions before we know which ones they are? · [Evidence](zoom/evidence/SHIELD.md)
+- [SHIFT](zoom/SHIFT.md) — Fresh transfer of answer and stopping rules
+- [SHORE-PLAN](zoom/SHORE-PLAN.md) — Can we choose a short grid before seeing the scores?
+- [SHORE](zoom/SHORE.md) — Can we guarantee accuracy for the entire field? · [Evidence](zoom/evidence/SHORE.md)
+- [SHORTCUT-FIT](zoom/SHORTCUT-FIT.md) — Training and initialization of the shorter verifier
+- [SHORTCUT-REPAIR](zoom/SHORTCUT-REPAIR.md) — Can selective full-depth repairs rescue a short student?
+- [SHORTCUTS](zoom/SHORTCUTS.md) — Can fewer layers preserve the answer when a competing passage appears?
+- [SIGNAL](zoom/SIGNAL.md) — Can a single yes/no decision tell us how far to read? · [Evidence](zoom/evidence/SIGNAL.md)
+- [SLIDER](zoom/SLIDER.md) — Can we choose a reading depth after looking at the audit? · [Evidence](zoom/evidence/SLIDER.md)
+- [SLIM](zoom/SLIM.md) — Can a smaller independent reader beat a sophisticated exit policy?
+- [SNELL](zoom/SNELL.md) — Can we learn the value of continuing directly? · [Evidence](zoom/evidence/SNELL.md)
+- [SOLE-CHECK](zoom/SOLE-CHECK.md) — Can a simpler law win at lower cost?
+- [SOLE](zoom/SOLE.md) — Can we keep evidence needed by just one question? · [Evidence](zoom/evidence/SOLE.md)
+- [SORREL-GUARD](zoom/SORREL-GUARD.md) — Correct a comparison between different guards
+- [SORREL-LIMITS](zoom/SORREL-LIMITS.md) — Freeze source opportunity measurements · [Evidence](zoom/evidence/SORREL-LIMITS.md)
+- [SORREL-ORDER](zoom/SORREL-ORDER.md) — Can we guarantee that a probability repair helps? · [Evidence](zoom/evidence/SORREL-ORDER.md)
+- [SORREL](zoom/SORREL.md) — Can an answer measure over several lengths recover the missing evidence?
+- [SPACING](zoom/SPACING.md) — Distinct evidence for a fixed number of windows
+- [SPARSE-LIVE](zoom/SPARSE-LIVE.md) — Does faster book preparation survive the actual request? · [Evidence](zoom/evidence/SPARSE-LIVE.md)
+- [SPARSE-VIEWS](zoom/SPARSE-VIEWS.md) — Can a reader with no book embeddings meet the evidence floor? · [Evidence](zoom/evidence/SPARSE-VIEWS.md)
+- [SPARSE-WRITE](zoom/SPARSE-WRITE.md) — Can we afford to prepare a book for 30 questions? · [Evidence](zoom/evidence/SPARSE-WRITE.md)
+- [SPARSE](zoom/SPARSE.md) — Can we locate a quotation before embedding a book? · [Evidence](zoom/evidence/SPARSE.md)
+- [SPECTRUM-AUDIT](zoom/SPECTRUM-AUDIT.md) — Can we check a queue by paying for a random sample?
+- [SPECTRUM-COST](zoom/SPECTRUM-COST.md) — Freeze the comparison before test service
+- [SPECTRUM](zoom/SPECTRUM.md) — Can we read only a few paragraphs and still compare them with the whole book? · [Evidence](zoom/evidence/SPECTRUM.md)
+- [SPINE](zoom/SPINE.md) — Can we keep working on the answer while stopping work on most of the question?
+- [SPLICE](zoom/SPLICE.md) — How costly is it to score every change to a reading view? · [Evidence](zoom/evidence/SPLICE.md)
+- [SPLIT](zoom/SPLIT.md) — The first expensive passage read
+- [SPRUCE-LIVE](zoom/SPRUCE-LIVE.md) — Does faster search still matter after paying for both neural encoders? · [Evidence](zoom/evidence/SPRUCE-LIVE.md)
+- [SPRUCE](zoom/SPRUCE.md) — Can we accelerate the existing reader without changing a single excerpt? · [Evidence](zoom/evidence/SPRUCE.md)
+- [SQUADSHIFTS](zoom/SQUADSHIFTS.md) — Can the one-read queue generalize to new collections? · [Evidence](zoom/evidence/SQUADSHIFTS.md)
+- [STABLE-CASE-REPAIR](zoom/STABLE-CASE-REPAIR.md) — Correct the outer split before replaying the forced boundaries
+- [STABLE-LIVE](zoom/STABLE-LIVE.md) — Can we explain the last different reply? · [Evidence](zoom/evidence/STABLE-LIVE.md)
+- [STABLE-ONLINE](zoom/STABLE-ONLINE.md) — Reuse with no advance knowledge of the next view · [Evidence](zoom/evidence/STABLE-ONLINE.md)
+- [STABLE-RISK](zoom/STABLE-RISK.md) — Does the correction work when a prompt really changes class? · [Evidence](zoom/evidence/STABLE-RISK.md)
+- [STABLE-TAIL](zoom/STABLE-TAIL.md) — Can we reuse most of a prompt and preserve the original fresh answer? · [Evidence](zoom/evidence/STABLE-TAIL.md)
+- [STABLE](zoom/STABLE.md) — Can zoom levels share an exactly reproducible computation? · [Evidence](zoom/evidence/STABLE.md)
+- [STATUS](zoom/STATUS.md) — Vectorai research results and open questions
+- [STITCH-DECISIONS](zoom/STITCH-DECISIONS.md) — Decide when to reuse an encoder
+- [STITCH](zoom/STITCH.md) — Can the retrieval encoder do most of a span reader's work?
+- [STOPPING](zoom/STOPPING.md) — The value of the next passage
+- [STORY](zoom/STORY.md) — A book, its chapters and one persistent order
+- [STREAM-CLOCK](zoom/STREAM-CLOCK.md) — Time the reader from an actual question
+- [STREAM](zoom/STREAM.md) — Can we make exact passage selection pay for the rest of the question?
+- [STRIDE-BLOCKS](zoom/STRIDE-BLOCKS.md) — Can minimal access also be quick?
+- [STRIDE-OPTIMAL](zoom/STRIDE-OPTIMAL.md) — Can we attain the minimum number of input values?
+- [STRIDE-TEST](zoom/STRIDE-TEST.md) — Tests of full traversal and local access
+- [STRIDE](zoom/STRIDE.md) — Must we draw the entire field to read one coordinate? · [Evidence](zoom/evidence/STRIDE.md)
+- [STRIPS-CLOCK](zoom/STRIPS-CLOCK.md) — Can we choose a resolution in advance?
+- [STRIPS](zoom/STRIPS.md) — Can we integrate a large field without sampling every possible precision? · [Evidence](zoom/evidence/STRIPS.md)
+- [SUBJECTS-FIT](zoom/SUBJECTS-FIT.md) — Can we infer the recurring term from one book and one question?
+- [SUBJECTS-HISTORY](zoom/SUBJECTS-HISTORY.md) — An online test without earlier answers
+- [SUBJECTS-ORACLE](zoom/SUBJECTS-ORACLE.md) — Can perfect knowledge of a subject repair a bad order?
+- [SUBJECTS-SAMPLE](zoom/SUBJECTS-SAMPLE.md) — Common observations for the three predictors
+- [SUBJECTS](zoom/SUBJECTS.md) — Can repeated questions teach the reader a book's recurring subjects? · [Evidence](zoom/evidence/SUBJECTS.md)
+- [SUBVIEW-CHECK](zoom/SUBVIEW-CHECK.md) — Can another person check the interval predictions?
+- [SUBVIEW-CLOSURE](zoom/SUBVIEW-CLOSURE.md) — Can we keep protected words together at every intermediate stop?
+- [SUBVIEW-FIT](zoom/SUBVIEW-FIT.md) — Can learned interval responses choose a better expanding summary?
+- [SUBVIEW-QUOTES](zoom/SUBVIEW-QUOTES.md) — Restore an entire quotation at its actual word boundary
+- [SUBVIEW-ROUTE-CONTROLS](zoom/SUBVIEW-ROUTE-CONTROLS.md) — Fixed choices for comparing expanding sublists
+- [SUBVIEW-ROUTE](zoom/SUBVIEW-ROUTE.md) — Can an internal gradient determine what to show next?
+- [SUBVIEW-SETS](zoom/SUBVIEW-SETS.md) — Can another model learn the whole quotation set directly?
+- [SUBVIEW-WINDOWS-ADDRESS](zoom/SUBVIEW-WINDOWS-ADDRESS.md) — Correct the name of the cached score and check the nested solver
+- [SUBVIEW-WINDOWS-FIT](zoom/SUBVIEW-WINDOWS-FIT.md) — Workload for exact reuse of a known request
+- [SUBVIEW-WINDOWS-INPUTS](zoom/SUBVIEW-WINDOWS-INPUTS.md) — Input audit before timing
+- [SUBVIEW-WINDOWS](zoom/SUBVIEW-WINDOWS.md) — Can we keep every word as a reader zooms and stay optimal at every length?
+- [SUBVIEW](zoom/SUBVIEW.md) — Can a field model how much of an explanation survives a change of window? · [Evidence](zoom/evidence/SUBVIEW.md)
+- [SUMAC-CHECK](zoom/SUMAC-CHECK.md) — Can the shared compact code replace a full answer proposal?
+- [SUMAC-FIELD](zoom/SUMAC-FIELD.md) — Solve a question-conditioned diffusion over neighboring words
+- [SUMAC-FIT](zoom/SUMAC-FIT.md) — Freeze the first compact joint reader
+- [SUMAC](zoom/SUMAC.md) — Can one field locate the right passage and answer the easy questions? · [Evidence](zoom/evidence/SUMAC.md)
+- [SUNDEW](zoom/SUNDEW.md) — Does the twofold comparison survive repricing on each collection? · [Evidence](zoom/evidence/SUNDEW.md)
+- [SUPPORT](zoom/SUPPORT.md) — A probabilistic zoom path with verifiable resolution
+- [SURPLUS-PRICE](zoom/SURPLUS-PRICE.md) — Tests of a decision made in stages
+- [SURPLUS-RESTART](zoom/SURPLUS-RESTART.md) — Reopen the checksum list for each work
+- [SURPLUS](zoom/SURPLUS.md) — Can we decide which answers are worth generating? · [Evidence](zoom/evidence/SURPLUS.md)
+- [SURPRISE](zoom/SURPRISE.md) — Can allowing a reader to see less improve discrimination?
+- [SURVEY-SERVICE](zoom/SURVEY-SERVICE.md) — Can an audited reader beat a fully timed alternative?
+- [SWEEP](zoom/SWEEP.md) — Can an untested price or a better final answer reach one read? · [Evidence](zoom/evidence/SWEEP.md)
+- [SWIFT-LIVE](zoom/SWIFT-LIVE.md) — Matched timing for two types of book preparation
+- [SWIFT](zoom/SWIFT.md) — Can we remove the contextual preparation cost? · [Evidence](zoom/evidence/SWIFT.md)
+- [SWITCH-ACCESS](zoom/SWITCH-ACCESS.md) — Can we locate the bottleneck in the 27 late questions? · [Evidence](zoom/evidence/SWITCH-ACCESS.md)
+- [SWITCH-LIMIT](zoom/SWITCH-LIMIT.md) — Can changing only the stopping point rescue the counted-read result? · [Evidence](zoom/evidence/SWITCH-LIMIT.md)
+- [SWITCH-PATHS](zoom/SWITCH-PATHS.md) — Does the equilibrium change which answers we propose, or which answers we check? · [Evidence](zoom/evidence/SWITCH-PATHS.md)
+- [SWITCH-SUPPORT-REPLAY](zoom/SWITCH-SUPPORT-REPLAY.md) — Correct a validation check before grading the available answers
+- [SWITCH-SUPPORT](zoom/SWITCH-SUPPORT.md) — Can an ideal selector find the required answers among the actual purchases? · [Evidence](zoom/evidence/SWITCH-SUPPORT.md)
+- [SWITCH](zoom/SWITCH.md) — Does the live allocation result depend on the differential equation? · [Evidence](zoom/evidence/SWITCH.md)
+- [SYCAMORE-CHECK](zoom/SYCAMORE-CHECK.md) — Can the reader's proposed intervals cover the target? · [Evidence](zoom/evidence/SYCAMORE-CHECK.md)
+- [SYCAMORE-DECISION](zoom/SYCAMORE-DECISION.md) — Decide what to show without looking at the evaluation answers
+- [SYCAMORE-FIT](zoom/SYCAMORE-FIT.md) — Freeze the measurements and fits for the book experiment
+- [SYCAMORE](zoom/SYCAMORE.md) — Can we learn what a screen contains? · [Evidence](zoom/evidence/SYCAMORE.md)
+
+## T
+
+- [TAILS](zoom/TAILS.md) — What if the baseline also uses sparsity?
+- [TALLY-CHOICE](zoom/TALLY-CHOICE.md) — Does the learned count help on the same endpoint field?
+- [TALLY-LEARN](zoom/TALLY-LEARN.md) — Can we learn a forecast of the number of sources from the same reading?
+- [TALLY](zoom/TALLY.md) — Can a reader learn to count evidence before displaying it? · [Evidence](zoom/evidence/TALLY.md)
+- [TAMARIND-READ](zoom/TAMARIND-READ.md) — Record the frozen reader's summaries before fitting the search rule · [Evidence](zoom/evidence/TAMARIND-READ.md)
+- [TAMARIND-RESIDUAL](zoom/TAMARIND-RESIDUAL.md) — Can we teach the answer reader the search decisions that lexical matching misses? · [Evidence](zoom/evidence/TAMARIND-RESIDUAL.md)
+- [TAMARIND-SEARCH](zoom/TAMARIND-SEARCH.md) — Can an operator on frozen answer states recover search addresses?
+- [TAMARIND](zoom/TAMARIND.md) — Can the answer reader take over retrieval? · [Evidence](zoom/evidence/TAMARIND.md)
+- [TANGENTS-FIT](zoom/TANGENTS-FIT.md) — Fitting the response, the normalization and the direction of change
+- [TANGENTS-PINS](zoom/TANGENTS-PINS.md) — Can retaining 32 directions exactly replace fitting a response?
+- [TANGENTS-READ](zoom/TANGENTS-READ.md) — Can we choose numerical resolution without rereading the book?
+- [TANGENTS](zoom/TANGENTS.md) — Can an attention equation retain the differences between two books? · [Evidence](zoom/evidence/TANGENTS.md)
+- [TARIFF-LIMIT](zoom/TARIFF-LIMIT.md) — Can any scheduler do twice as well at the same retention guarantee?
+- [TARIFF](zoom/TARIFF.md) — Decide when to review and when to show both possibilities · [Evidence](zoom/evidence/TARIFF.md)
+- [TARRAGON-CONTROLS](zoom/TARRAGON-CONTROLS.md) — Let the adapted direct controls plan too
+- [TARRAGON-GRADE](zoom/TARRAGON-GRADE.md) — Freeze matched measurements on 1,040 display rules
+- [TARRAGON-PLACE](zoom/TARRAGON-PLACE.md) — Freeze an interval competition at fixed word budgets
+- [TARRAGON-RESOLUTION](zoom/TARRAGON-RESOLUTION.md) — Freeze the numerical resolution comparison · [Evidence](zoom/evidence/TARRAGON-RESOLUTION.md)
+- [TARRAGON-SPACE](zoom/TARRAGON-SPACE.md) — Freeze fine support and the multiresolution solve
+- [TARRAGON-TRANSFER](zoom/TARRAGON-TRANSFER.md) — Reserve a second domain for the field over every legal interval
+- [TARRAGON](zoom/TARRAGON.md) — Can a field recover a joint distribution on source intervals? · [Evidence](zoom/evidence/TARRAGON.md)
+- [TEAK](zoom/TEAK.md) — Can rectangular batches alone reach half the arithmetic? · [Evidence](zoom/evidence/TEAK.md)
+- [TEXT_CHECK](zoom/TEXT_CHECK.md) — Can an entailment model recover the consistency gap?
+- [TEXT_SERVICE](zoom/TEXT_SERVICE.md) — Can complete-evidence prices replace another read of the novels?
+- [THEORY](zoom/THEORY.md) — What a field can certify
+- [THISTLE](zoom/THISTLE.md) — Can a reader see the difference it is being asked to understand? · [Evidence](zoom/evidence/THISTLE.md)
+- [THYME](zoom/THYME.md) — Does preferring a longer reply explain the answer gains? · [Evidence](zoom/evidence/THYME.md)
+- [TICKET](zoom/TICKET.md) — Can an error allowance buy an exit before the first large reader?
+- [TIERS](zoom/TIERS.md) — Can we bound the error when the network fails on unusual probabilities?
+- [TILT-DIAGNOSTIC](zoom/TILT-DIAGNOSTIC.md) — What if the design selects a zero bonus?
+- [TILT](zoom/TILT.md) — Can we separate the decision to buy from the decision to trust? · [Evidence](zoom/evidence/TILT.md)
+- [TITLE-OFFSET](zoom/TITLE-OFFSET.md) — How many title decisions can an oracle correct at once?
+- [TITLE-PAIR](zoom/TITLE-PAIR.md) — Can a constant preference for a title explain the failed identification test? · [Evidence](zoom/evidence/TITLE-PAIR.md)
+- [TRAIL](zoom/TRAIL.md) — Can we replace one large second batch by a sequence of small decisions? · [Evidence](zoom/evidence/TRAIL.md)
+- [TRANSFER-ZOOM-FIT](zoom/TRANSFER-ZOOM-FIT.md) — Freeze the evidence predictors before evaluation
+- [TRANSFER-ZOOM](zoom/TRANSFER-ZOOM.md) — Can short and long questions share a word budget on new documents? · [Evidence](zoom/evidence/TRANSFER-ZOOM.md)
+- [TRANSFER](zoom/TRANSFER.md) — Transfer decisions
+- [TRIANGLE-REPLAY](zoom/TRIANGLE-REPLAY.md) — Rerun the affected language-model requests
+- [TRIANGLE-SCORE](zoom/TRIANGLE-SCORE.md) — Scoring the counterfactual mask
+- [TRIANGLE](zoom/TRIANGLE.md) — Can a position inside a question see later words? · [Evidence](zoom/evidence/TRIANGLE.md)
+- [TULIP-DECISION](zoom/TULIP-DECISION.md) — Freeze what each profile is allowed to show
+- [TULIP-DEVICE](zoom/TULIP-DEVICE.md) — Freeze prefix execution after training-only numerical checks
+- [TULIP-FIT](zoom/TULIP-FIT.md) — Freeze the comparison of relevance profiles before fitting
+- [TULIP-RESOLUTION](zoom/TULIP-RESOLUTION.md) — How much changes inside one eight-word interval?
+- [TULIP-SCOPE](zoom/TULIP-SCOPE.md) — Audit statements outside the protected dictionary
+- [TULIP-SIGNAL](zoom/TULIP-SIGNAL.md) — Can we infer where evidence starts and ends from the shape of the response?
+- [TULIP](zoom/TULIP.md) — Does the evidence arrive before the last word of the excerpt? · [Evidence](zoom/evidence/TULIP.md)
+- [TURN-BRIEF](zoom/TURN-BRIEF.md) — Does the reader use what zoom reveals?
+- [TURN-CACHE](zoom/TURN-CACHE.md) — Can a different reading order avoid extra attention computation?
+- [TURN-MEANING](zoom/TURN-MEANING.md) — Can we tell whether the longer answer improved?
+- [TURN](zoom/TURN.md) — Can a reader give a better answer when a user asks for more? · [Evidence](zoom/evidence/TURN.md)
+- [TWINS-FIT](zoom/TWINS-FIT.md) — Can we teach a small reader which match will win?
+- [TWINS](zoom/TWINS.md) — Can we replace both sides of the reader? · [Evidence](zoom/evidence/TWINS.md)
+- [TWOWIKI-CONTROL](zoom/TWOWIKI-CONTROL.md) — Freeze the candidate readers before selection
+- [TWOWIKI-FIT](zoom/TWOWIKI-FIT.md) — Freeze the public development evaluation
+- [TWOWIKI-VERSIONS](zoom/TWOWIKI-VERSIONS.md) — Can a correct address stop pointing at its sentence?
+- [TWOWIKI](zoom/TWOWIKI.md) — Can we recover the actual set of supporting sentences? · [Evidence](zoom/evidence/TWOWIKI.md)
+- [TWO_READERS](zoom/TWO_READERS.md) — Can an inexpensive verifier and an expensive one corroborate each other?
+
+## U
+
+- [UNION](zoom/UNION.md) — Can speeding up one shared operation ever double our lead? · [Evidence](zoom/evidence/UNION.md)
+
+## V
+
+- [VALUE-CHOICE](zoom/VALUE-CHOICE.md) — Selection before assessing the held-out response prices
+- [VALUE-DUAL](zoom/VALUE-DUAL.md) — Compute multiple payoffs at the same answer
+- [VALUE-FIT](zoom/VALUE-FIT.md) — Freeze the observation and acquisition choices
+- [VALUE-GRID](zoom/VALUE-GRID.md) — What does more numerical resolution buy for the verification decision?
+- [VALUE-RISK](zoom/VALUE-RISK.md) — Can we protect a difficult question without knowing it is difficult?
+- [VALUE](zoom/VALUE.md) — Can we price the answer before reading the evidence? · [Evidence](zoom/evidence/VALUE.md)
+- [VANTAGE](zoom/VANTAGE.md) — Can we stop preparing the article before the last layer? · [Evidence](zoom/evidence/VANTAGE.md)
+- [VELOCITY-LIVE](zoom/VELOCITY-LIVE.md) — Can we afford to wait for the full answer?
+- [VELOCITY-RULES](zoom/VELOCITY-RULES.md) — Decide when an answer can leave the model
+- [VELOCITY-TRAIN](zoom/VELOCITY-TRAIN.md) — Record the trajectory of a four-letter answer
+- [VELOCITY](zoom/VELOCITY.md) — Can we read the answer before the last layers? · [Evidence](zoom/evidence/VELOCITY.md)
+- [VERBENA-COVER](zoom/VERBENA-COVER.md) — Can useful conflicts between rival answers tighten the price floor?
+- [VERBENA-GRADE](zoom/VERBENA-GRADE.md) — Decide what comparison with a correct answer means
+- [VERBENA-LIMIT](zoom/VERBENA-LIMIT.md) — Can another ordering of the same observations get to half the cost?
+- [VERBENA-ORDER](zoom/VERBENA-ORDER.md) — Decide when to measure an additional response
+- [VERBENA](zoom/VERBENA.md) — Can we stop buying answers before the vote is complete? · [Evidence](zoom/evidence/VERBENA.md)
+- [VERDICT](zoom/VERDICT.md) — Can we price the answer that will actually be returned? · [Evidence](zoom/evidence/VERDICT.md)
+- [VERIFY](zoom/VERIFY.md) — Testing a different way to call the released Beam model
+- [VERTICES-MENU](zoom/VERTICES-MENU.md) — Can we keep a stronger reader's responses at three bytes per position?
+- [VERTICES](zoom/VERTICES.md) — Can we compress the stronger token reader at the same rate? · [Evidence](zoom/evidence/VERTICES.md)
+- [VETO](zoom/VETO.md) — Can we guarantee the visible words without knowing their scores? · [Evidence](zoom/evidence/VETO.md)
+- [VIOLET](zoom/VIOLET.md) — Can we plan verification with the reader's own forecast? · [Evidence](zoom/evidence/VIOLET.md)
+- [VOICE-FIT](zoom/VOICE-FIT.md) — Predicting a description from several hundred excerpts
+- [VOICE-MENU](zoom/VOICE-MENU.md) — Can we plan the long view first?
+- [VOICE](zoom/VOICE.md) — Can we anticipate how a reader will describe a chapter? · [Evidence](zoom/evidence/VOICE.md)
+- [VOLUMES](zoom/VOLUMES.md) — Can most books be skipped without changing any retrieved sentence?
+- [VOLUME_SELECTION](zoom/VOLUME_SELECTION.md) — Selection on the complete editions
+- [VOLUME_TEST](zoom/VOLUME_TEST.md) — Can the same evidence search work against complete books?
+
+## W
+
+- [WALNUT](zoom/WALNUT.md) — What must a field remember about the words of a possible answer? · [Evidence](zoom/evidence/WALNUT.md)
+- [WATER-LIVE](zoom/WATER-LIVE.md) — Can we return the same eight passages before finishing the read?
+- [WATER](zoom/WATER.md) — Can we rule out a passage by reading one number per word? · [Evidence](zoom/evidence/WATER.md)
+- [WIDTHS](zoom/WIDTHS.md) — Can we choose precision for the size of the book? · [Evidence](zoom/evidence/WIDTHS.md)
+- [WILLOW-TEST](zoom/WILLOW-TEST.md) — Record the inspected payload and the actual cost of certification
+- [WILLOW](zoom/WILLOW.md) — Can we certify a detail without paying twice for it? · [Evidence](zoom/evidence/WILLOW.md)
+- [WISTERIA](zoom/WISTERIA.md) — Can we compare retrieval at the same context sizes as HiChunk? · [Evidence](zoom/evidence/WISTERIA.md)
+- [WITNESS-FIT](zoom/WITNESS-FIT.md) — Freeze order prediction before grading the six new collections
+- [WITNESS-PATH](zoom/WITNESS-PATH.md) — Freeze the audit calculation
+- [WITNESS](zoom/WITNESS.md) — Can we afford a real agreement guarantee under a change of topic? · [Evidence](zoom/evidence/WITNESS.md)
+- [WORDS-SERVICE](zoom/WORDS-SERVICE.md) — Fresh deployment under two cost constraints
+
+## X
+
+- [XPROVENCE-ANALYSIS](zoom/XPROVENCE-ANALYSIS.md) — Freeze comparisons before observing the external model
+- [XPROVENCE-BOUNDARIES](zoom/XPROVENCE-BOUNDARIES.md) — Preserve the earlier book-level sentence policy
+- [XPROVENCE-CHECK](zoom/XPROVENCE-CHECK.md) — Numerical checks for the external sentence pruner
+- [XPROVENCE-WORDS](zoom/XPROVENCE-WORDS.md) — How to translate a pruning score into a fixed number of source words
+- [XPROVENCE](zoom/XPROVENCE.md) — Can an external question-aware sentence pruner match our short views?
+
+## Y
+
+- [YARDSTICK](zoom/YARDSTICK.md) — Does the advantage depend on which fixed orders we tried? · [Evidence](zoom/evidence/YARDSTICK.md)
+- [YARROW-VIEWS](zoom/YARROW-VIEWS.md) — Can the actual views show what the retriever found? · [Evidence](zoom/evidence/YARROW-VIEWS.md)
+- [YARROW](zoom/YARROW.md) — Can finer search recover the quotations the benchmark asks for? · [Evidence](zoom/evidence/YARROW.md)
+- [YEW](zoom/YEW.md) — Can we shorten a paid verification in an open collection? · [Evidence](zoom/evidence/YEW.md)
+
+## Z
+
+- [ZINNIA](zoom/ZINNIA.md) — Can we check only the parts that could change the winner? · [Evidence](zoom/evidence/ZINNIA.md)
