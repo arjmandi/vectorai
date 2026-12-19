@@ -14,13 +14,18 @@ cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
 tool=${1:-quick}
 case "$tool" in
-    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev|counter-inputs|counter-dev|counter) ;;
+    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev|counter-inputs|counter-dev|counter|proof|scope-inputs|scope-dev|scope) ;;
     *) test -f tmp/babi.tar.gz ;;
 esac
 case "$tool" in
-    verify|test|qa-inputs|surface-inputs|relation-inputs|counter-inputs)
+    verify|test|qa-inputs|surface-inputs|relation-inputs|counter-inputs|scope-inputs)
         OUT="$src" ;;
-    counter-dev|counter)
+    scope-dev|scope)
+        export PYTHONPATH="$src:$BASE/gate1"
+        python "$src/scope_restore.py" --verify
+        OUT=$(python "$src/scope_restore.py")
+        echo "Writing only to $OUT" ;;
+    proof|counter-dev|counter)
         export PYTHONPATH="$src:$BASE/gate1"
         python "$src/counter_restore.py" --verify
         OUT=$(python "$src/counter_restore.py")
@@ -33,7 +38,7 @@ case "$tool" in
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation, counter-inputs, counter-dev, counter or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation, counter-inputs, counter-dev, counter, proof, scope-inputs, scope-dev, scope or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -198,6 +203,30 @@ case "$tool" in
             python "$OUT/counter_restore.py" --fetch
         else
             python "$OUT/counter_restore.py" --verify
+        fi
+        ;;
+    proof)
+        cp "$src/counter-screen.json" "$src/int-witness.json" "$OUT/"
+        run_stage counter_packets int_check
+        ;;
+    scope-inputs)
+        if [[ "${2:-}" = --fetch ]]; then
+            python "$OUT/scope_restore.py" --fetch
+        else
+            python "$OUT/scope_restore.py" --verify
+        fi
+        ;;
+    scope-dev|scope)
+        python "$OUT/scope_run.py" freeze
+        for cap in 448 512; do
+            python "$OUT/scope_trial.py" --cap "$cap"
+            python "$OUT/scope_report.py" "$cap" --dev
+        done
+        if [[ "$tool" = scope ]]; then
+            for cap in 448 512; do
+                python "$OUT/scope_run.py" held --cap "$cap"
+                python "$OUT/scope_report.py" "$cap"
+            done
         fi
         ;;
     counter-dev|counter)

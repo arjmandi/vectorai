@@ -1,0 +1,2273 @@
+{
+  "bits": 13,
+  "cap": 715,
+  "center": 75328.78353668762,
+  "elapsed_s": 35.301967708044685,
+  "encoded_s": 0.05979133304208517,
+  "energy": 196596.84460442804,
+  "group": 165,
+  "i": 148,
+  "lock": "b1ca798934e34b30f0c051ea44f065693aad021e2dc15c8340e972af406559d3",
+  "n": 420,
+  "outcomes": {
+    "damped": {
+      "calls": 24,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.5450997919542715,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.5809616250917315,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.264494875096716,
+      "sha256": "3d260f2699836a7d1be8fc51f660fa2f60388c3c7c1ab60e2b89b3cae882db5b",
+      "solve_s": 0.13843345805071294,
+      "sse": 239.14482298530936,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.2663110829889774,
+      "write": {
+        "alpha": 4.0,
+        "calls": 24,
+        "choices": [
+          0.0231306783107423,
+          0.016709753849509776,
+          0.008518321424048401,
+          0.007936585299110541,
+          0.03246018381387657,
+          0.03109877045186485
+        ],
+        "fit_s": 0.42757387505844235,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.007936585299110541,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.14482298530936,
+        "write_s": 1.257067833095789
+      }
+    },
+    "direct": {
+      "calls": 12,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.5359674169449136,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.6976925419876352,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.3593080838909373,
+      "sha256": "a8d20b8672f438aba894577b9334670c665d301bf039acfbe31320140bf5aede",
+      "solve_s": 0.1256481249583885,
+      "sse": 239.14455679075076,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.361073000007309,
+      "write": {
+        "alpha": 4.0,
+        "calls": 12,
+        "choices": [
+          0.0231306783107423,
+          0.016706104884819457,
+          0.008518321424048401,
+          0.00793658176534103,
+          0.03246018381387657,
+          0.03109876968952751
+        ],
+        "fit_s": 0.37395262508653104,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.00793658176534103,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.14455679075076,
+        "write_s": 1.2034465831238776
+      }
+    },
+    "euler": {
+      "calls": 48,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.5172867500223219,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.5564262080006301,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.241113458061591,
+      "sha256": "7a65c203c3f9b88773c1ab72b5aa5947728b9c7a9eed7d52c469c1317bc30802",
+      "solve_s": 0.1674005000386387,
+      "sse": 239.1504089271299,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.2468004160327837,
+      "write": {
+        "alpha": 4.0,
+        "calls": 48,
+        "choices": [
+          0.0231306783107423,
+          0.016934832431301963,
+          0.008518321424048401,
+          0.007936659453259306,
+          0.03246018381387657,
+          0.031099132441474095
+        ],
+        "fit_s": 0.6216570830438286,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.007936659453259306,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.1504089271299,
+        "write_s": 1.4511510410811752
+      }
+    },
+    "exact": {
+      "calls": 24,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.5248930420493707,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.6257312080124393,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.287923000054434,
+      "sha256": "6883fa94b536aa7aebdc79f6434554809903b014a7ac97bb9c54db55218aae0e",
+      "solve_s": 0.13729874999262393,
+      "sse": 239.16307132766926,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.2905207499861717,
+      "write": {
+        "alpha": 4.0,
+        "calls": 24,
+        "choices": [
+          0.0231306783107423,
+          0.017338187648519632,
+          0.008518321424048401,
+          0.00793682754837441,
+          0.03246018381387657,
+          0.031098770194242897
+        ],
+        "fit_s": 0.414207375026308,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.00793682754837441,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.16307132766926,
+        "write_s": 1.2437013330636546
+      }
+    },
+    "fast": {
+      "calls": 6,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.508515416062437,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.7065732500050217,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.3152984579792246,
+      "sha256": "4fee485478051ee8a2a4c9a58f68a418454b37da94ae61034af51b5849401cda",
+      "solve_s": 0.10020979191176593,
+      "sse": 239.14874880160644,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.317833333974704,
+      "write": {
+        "alpha": 4.0,
+        "calls": 6,
+        "choices": [
+          0.0231306783107423,
+          0.016897896317919135,
+          0.008518321424048401,
+          0.007936637414863813,
+          0.03246018381387657,
+          0.031098768593810187
+        ],
+        "fit_s": 0.36431708303280175,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.007936637414863813,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.14874880160644,
+        "write_s": 1.1938110410701483
+      }
+    },
+    "field": {
+      "calls": 48,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.46694720908999443,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.8413994159782305,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.4572580830426887,
+      "sha256": "db9029e63b312b7e28009db959d6cf6cc0305d919aca3fb5318996dbe7d1d134",
+      "solve_s": 0.1489114579744637,
+      "sse": 239.15073254336565,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.459270666935481,
+      "write": {
+        "alpha": 4.0,
+        "calls": 48,
+        "choices": [
+          0.0231306783107423,
+          0.016940267175611506,
+          0.008518321424048401,
+          0.007936663749309507,
+          0.03246018381387657,
+          0.031099292342192386
+        ],
+        "fit_s": 0.6338537910487503,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.007936663749309507,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.15073254336565,
+        "write_s": 1.4633477490860969
+      }
+    },
+    "neural": {
+      "calls": 0,
+      "exact": 0,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " his",
+          "i": 1,
+          "target": " their"
+        },
+        {
+          "got": " months",
+          "i": 2,
+          "target": " season"
+        }
+      ],
+      "f1": 0.0,
+      "gained": 0,
+      "lex_s": 0.5068879580358043,
+      "located": 1,
+      "lost": 3,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 0,
+      "qa_s": 1.581318833050318,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 2.091550625045784,
+      "sha256": "9d066803a68a945635cf7f3cdcc4552a00a421f98c1ac2caede1f8ea796f03dd",
+      "solve_s": 0.003343833959661424,
+      "sse": 57967.65213062236,
+      "tokens": 420,
+      "top1": 132,
+      "trace": [
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            253,
+            254
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            164,
+            165
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 0,
+      "verified": 0,
+      "wall_s": 2.0932491250569,
+      "write": {
+        "fit_s": 0.07611016603186727,
+        "pre_s": 0.0,
+        "rate": {
+          "body": 683,
+          "channels": 0,
+          "header": 32,
+          "padding": 0,
+          "rank": 2,
+          "width": 13
+        },
+        "sse": 57967.65213062236,
+        "write_s": 0.07611016603186727
+      }
+    },
+    "once": {
+      "calls": 0,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " Bengals",
+          "i": 52,
+          "target": " Bears"
+        },
+        {
+          "got": " 9",
+          "i": 380,
+          "target": " 8"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.5150093750562519,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.5724359579617158,
+      "raw_112": 2,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.1914752080338076,
+      "sha256": "e07c21fd227736e8c5ff5305d0004532852b4fc35e924a4d53d2bd26229036a6",
+      "solve_s": 0.10402987501583993,
+      "sse": 239.27596143839142,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.1932202910538763,
+      "write": {
+        "alpha": 4.0,
+        "calls": 0,
+        "choices": [
+          0.0231306783107423,
+          0.024728841846382767,
+          0.008518321424048401,
+          0.007938326180177846,
+          0.03246018381387657,
+          0.03127242478094306
+        ],
+        "fit_s": 0.3258695419644937,
+        "gain": 6,
+        "index": 3,
+        "level": 1,
+        "loss": 0.007938326180177846,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": true,
+        "sse": 239.27596143839142,
+        "write_s": 1.1553635000018403
+      }
+    },
+    "opq": {
+      "calls": 0,
+      "exact": 0,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " but",
+          "i": 0,
+          "target": "After"
+        },
+        {
+          "got": " his",
+          "i": 1,
+          "target": " their"
+        }
+      ],
+      "f1": 0.0,
+      "gained": 0,
+      "lex_s": 0.470835458021611,
+      "located": 1,
+      "lost": 3,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 0,
+      "qa_s": 1.531178000033833,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 2.003629249986261,
+      "sha256": "188653663a269b42e9ded216aed38eb9c999aa6e0349e604f6b27138cae86c2a",
+      "solve_s": 0.0016157919308170676,
+      "sse": 64768.409017665,
+      "tokens": 420,
+      "top1": 63,
+      "trace": [
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            170,
+            174
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            25,
+            28
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            233,
+            243
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            242,
+            243
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 0,
+      "verified": 0,
+      "wall_s": 2.0051255839644,
+      "write": {
+        "fit_s": 0.0017172499792650342,
+        "pre_s": 0.0,
+        "rate": {
+          "body": 630,
+          "header": 32,
+          "padding": 53,
+          "rank": 3,
+          "width": 4
+        },
+        "sse": 64768.409017665,
+        "write_s": 0.0017172499792650342
+      }
+    },
+    "pca": {
+      "calls": 0,
+      "exact": 0,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " is",
+          "i": 0,
+          "target": "After"
+        },
+        {
+          "got": " the",
+          "i": 1,
+          "target": " their"
+        }
+      ],
+      "f1": 0.0,
+      "gained": 0,
+      "lex_s": 0.4963543330086395,
+      "located": 0,
+      "lost": 3,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 0,
+      "qa_s": 1.5569049579789862,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 2.0541471659671515,
+      "sha256": "256b334c0c1e95165bac9cf6707c68fc4d2d7a3bdb35d2463f847365d9ef616a",
+      "solve_s": 0.0008878749795258045,
+      "sse": 69203.15436705497,
+      "tokens": 420,
+      "top1": 27,
+      "trace": [
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            285,
+            289
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            270,
+            271
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            285,
+            289
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            285,
+            286
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            282,
+            286
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            270,
+            271
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 0,
+      "verified": 0,
+      "wall_s": 2.0557286250405014,
+      "write": {
+        "fit_s": 0.0010393330594524741,
+        "pre_s": 0.0,
+        "rate": {
+          "body": 683,
+          "header": 32,
+          "padding": 0,
+          "rank": 0,
+          "width": 13
+        },
+        "sse": 69203.15436705497,
+        "write_s": 0.0010393330594524741
+      }
+    },
+    "row": {
+      "calls": 0,
+      "exact": 3,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " retirement",
+          "i": 152,
+          "target": " charity"
+        },
+        {
+          "got": " only",
+          "i": 201,
+          "target": " each"
+        }
+      ],
+      "f1": 3.0,
+      "gained": 0,
+      "initial_correct": 418,
+      "lex_s": 0.5304042920470238,
+      "located": 3,
+      "lost": 0,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 3,
+      "qa_s": 1.6616651669610292,
+      "raw_112": 1,
+      "raw_224": 0,
+      "raw_48": 2,
+      "read_s": 2.2724336249521,
+      "sha256": "b9cb5cd2ed0ce4e295a8005628d1fce572e913b68129ca771ff180de9ec51cec",
+      "solve_s": 0.08036416594404727,
+      "sse": 574.9812523705988,
+      "tokens": 420,
+      "top1": 418,
+      "trace": [
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            272,
+            275
+          ],
+          "verified": 1
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            294,
+            297
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            297,
+            301
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            297,
+            298
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            134,
+            138
+          ],
+          "verified": 1
+        }
+      ],
+      "verbatim": 6,
+      "verified": 3,
+      "wall_s": 2.274346875026822,
+      "write": {
+        "alpha": 4.0,
+        "calls": 0,
+        "choices": [
+          0.012394860258797444,
+          0.022990272611872784,
+          0.03037967892357099,
+          0.025848782060990054,
+          0.053190640140043544,
+          0.053065134218551475
+        ],
+        "fit_s": 0.32968750002328306,
+        "gain": 6,
+        "index": 0,
+        "level": 0,
+        "loss": 0.012394860258797444,
+        "mismatch": 2,
+        "pre_s": 0.8294939580373466,
+        "rate": {
+          "concentration": 128,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 385,
+          "rounding": 0,
+          "signs": 2384
+        },
+        "slope": 12.0,
+        "soft": false,
+        "sse": 574.9812523705988,
+        "write_s": 1.1591814580606297
+      }
+    },
+    "rvq": {
+      "calls": 0,
+      "exact": 0,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " his",
+          "i": 1,
+          "target": " their"
+        },
+        {
+          "got": " months",
+          "i": 2,
+          "target": " season"
+        }
+      ],
+      "f1": 0.0,
+      "gained": 0,
+      "lex_s": 0.47568708402104676,
+      "located": 1,
+      "lost": 3,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 0,
+      "qa_s": 1.6111118328990415,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 2.087431624997407,
+      "sha256": "cf364d14c568bbc380b3cf17a9070adcf38008ad2221fa31e6d0c28cf042298a",
+      "solve_s": 0.0006327080773189664,
+      "sse": 59113.23892229773,
+      "tokens": 420,
+      "top1": 131,
+      "trace": [
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            8,
+            9
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            290,
+            293
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            327,
+            328
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            325,
+            327
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 0,
+      "verified": 0,
+      "wall_s": 2.092574957991019,
+      "write": {
+        "fit_s": 0.0038182089338079095,
+        "pre_s": 0.0,
+        "rate": {
+          "body": 683,
+          "channels": 0,
+          "header": 32,
+          "padding": 0,
+          "rank": 2,
+          "width": 13
+        },
+        "sse": 59113.23892229773,
+        "write_s": 0.0038182089338079095
+      }
+    },
+    "svd": {
+      "calls": 0,
+      "exact": 0,
+      "exact_document": 0,
+      "exact_string": 0,
+      "examples": [
+        {
+          "got": " the",
+          "i": 0,
+          "target": "After"
+        },
+        {
+          "got": " the",
+          "i": 1,
+          "target": " their"
+        }
+      ],
+      "f1": 0.0,
+      "gained": 0,
+      "lex_s": 0.4736884169979021,
+      "located": 0,
+      "lost": 3,
+      "missing": 0,
+      "nq": 6,
+      "peak": 1398095872,
+      "preserved": 0,
+      "qa_s": 1.5478754999348894,
+      "raw_112": 0,
+      "raw_224": 0,
+      "raw_48": 0,
+      "read_s": 2.0219967500306666,
+      "sha256": "8a663ecbcd8a26e740f4ec0301588ea179af302ef7f4858d0189421c2b26dbd6",
+      "solve_s": 0.00043283309787511826,
+      "sse": 72327.20280947964,
+      "tokens": 420,
+      "top1": 28,
+      "trace": [
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+          "range": [
+            233,
+            236
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "ace999ba0d074b44bba51b099d102498",
+          "range": [
+            109,
+            112
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+          "range": [
+            233,
+            236
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+          "range": [
+            233,
+            236
+          ],
+          "verified": 0
+        },
+        {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "5d8527d26e16491b84a05b474d55c485",
+          "range": [
+            59,
+            61
+          ],
+          "verified": 0
+        }
+      ],
+      "verbatim": 0,
+      "verified": 0,
+      "wall_s": 2.0236636250047013,
+      "write": {
+        "fit_s": 0.007189166033640504,
+        "pre_s": 0.0,
+        "rate": {
+          "body": 678,
+          "channels": 64,
+          "header": 32,
+          "padding": 5,
+          "rank": 3,
+          "width": 3
+        },
+        "sse": 72327.20280947964,
+        "write_s": 0.007189166033640504
+      }
+    }
+  },
+  "questions": 6,
+  "scope": "held",
+  "selected": "direct",
+  "source_bytes": 1616,
+  "target": "bb15c1b580ec155cd17bc745e858aba8c5ff9a2be5810b6e03731b542aea4b91",
+  "teacher": {
+    "exact": 3,
+    "exact_document": 1,
+    "exact_string": 1,
+    "examples": [],
+    "f1": 3.0,
+    "initial_correct": 420,
+    "located": 3,
+    "missing": 0,
+    "nq": 6,
+    "raw_112": 3,
+    "raw_224": 3,
+    "raw_48": 3,
+    "read_s": 2.1154180830344558,
+    "sse": 0.0,
+    "tokens": 420,
+    "top1": 420,
+    "trace": [
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "9d448a3c4eb441fbbecd0b93b40f3870",
+        "range": [
+          8,
+          9
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "fbb52c1bec0f44eb8f5d82fb736b9a11",
+        "range": [
+          272,
+          275
+        ],
+        "verified": 1
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "ace999ba0d074b44bba51b099d102498",
+        "range": [
+          294,
+          297
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "4e3aa628d4f64006a223ebadf13ae8d1",
+        "range": [
+          297,
+          301
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "c5f0d6150f034c1c9585146ea42fac3f",
+        "range": [
+          297,
+          298
+        ],
+        "verified": 0
+      },
+      {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "5d8527d26e16491b84a05b474d55c485",
+        "range": [
+          134,
+          138
+        ],
+        "verified": 1
+      }
+    ],
+    "verbatim": 6,
+    "verified": 3
+  },
+  "uid": "fa9a9caa048a3452ed273f6bb2aae6f1afe6d5028d23adfadbe20e5f31368b0d",
+  "writer_peak": 1429078016
+}

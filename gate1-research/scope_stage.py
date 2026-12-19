@@ -37,14 +37,14 @@ def examples(doc, y, tok, info):
     ]
 
 
-def contrast(rows, n):
+def contrast(rows, n, *, modes=MODES, kinds=KINDS, rates=RATES):
     table = []
     checks = []
     w = draws(np.arange(n), 198805)
-    for cap in RATES:
-        for style in KINDS:
+    for cap in rates:
+        for style in kinds:
             scores = {k: {} for k in ("correct", "relation", "support", "four")}
-            for method in MODES:
+            for method in modes:
                 senses = [
                     r
                     for r in rows
@@ -90,7 +90,12 @@ def contrast(rows, n):
                 )
             for k, metric in scores.items():
                 checks.append(
-                    dict(cap=cap, kind=style, metric=k, **gain(metric, "field", MODES[:-1], 1, 16))
+                    dict(
+                        cap=cap,
+                        kind=style,
+                        metric=k,
+                        **gain(metric, "field", modes[:-1], 1, 4 * len(kinds) * len(rates)),
+                    )
                 )
     return table, checks
 

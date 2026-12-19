@@ -1,5 +1,17 @@
 # Gate 1 research status
 
+## 2026-12-19 23:55 UTC · More bits helped both readers
+
+**Gate 1 remains open.** On [261 held DROP passages](turn-held-13.md), increasing the budget from 12 to 13 bits per position raised the field’s verified answers from 337 to 396 of 1,297. The strongest direct reader reached 399. State error was 8.842% for the field and 7.995% for the best direct method. The field passed none of six primary tests.
+
+The field made fewer errors on [one passage](rates-hester.md) but changed “Devin Hester” to “Devin Hilk” at the higher rate. Flipping one bit restored the name for both the field and a local reader. This diagnostic required knowing the error in advance.
+
+An [independent integer check](int-proof.md) proved that all 7,288 first choices stay fixed at every depth on 14 development date packets of 896 bytes each. [All 80 pilot packets and answer traces](counter-trial.md) replayed exactly. The 34 reserved date pairs remain pending.
+
+In the [scope pilot](scope-trial.md), both readers located all eight target words across four versions of one excerpt. Both reconstructed the states exactly at 512 bytes, yet the neural reader scored 0/8 even on full states. We froze the [scope protocol](scope-registered.md) before reserved scoring. The [lock](scope-lock.json) has SHA-256 `322486bb6c82ef548cbeca4901c1403ddb1c57ae81cfb424109030e6f608bfb8`.
+
+All 288 tests passed and all five locks verified. The 23:53 UTC snapshot includes [155/374 textbooks](qa-test/) at 1,280 bytes, [30/52 relation collections](relation-held/) at 2,048 bytes and [7/261 DROP passages](turn-held/) at 16 bits per position.
+
 ## 2026-12-19 22:55 UTC · Two held results and a test of dates
 
 **Gate 1 remains open.** On [374 textbook passages at 2,048 bytes](qa-test-2048.md), the field and a direct reader verified the same 346 of 1,436 answers. Their only gain over the uncompressed model came from [changing 2004 to 2002](qa-test-2048-year.json). The field had higher state error than the best direct method (1.938% versus 1.880%) and passed neither primary test.

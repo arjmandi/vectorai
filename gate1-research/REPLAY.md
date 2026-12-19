@@ -41,6 +41,8 @@ python "$OUT/reach_sweep.py"
 python "$OUT/reach_complete.py"
 ```
 
+To reproduce the [integer all-depth check](int-proof.md) from the public kits, use `bash gate1-research/replay.sh proof`. It regenerates and checks the development packets and tests the witness against the newly decoded coefficients. [The independent run](int-restored.json) includes a per-packet comparison.
+
 ## Swapped left words and adverbs
 
 The [scope pilot](scope-pilot.md) requires the same cased public bundles and [one additional MRQA file](scope-data.md) at `zoom/tmp/TriviaQA-web.jsonl.gz`. The loader checks its digest. Use a fresh directory from `counter_restore.py` as above. These commands create only the split, overlap audit and development comparisons. The stage script consumes checksummed binary packets written by the preceding command.
@@ -53,6 +55,23 @@ python "$OUT/scope_audit.py"
 python "$OUT/scope_pilot.py"
 python "$OUT/scope_stage.py"
 python "$OUT/scope_signal.py"
+```
+
+Use the following for the [registered comparison](scope-registered.md). The first command checks the cased weights and TriviaQA input. With `--fetch` it can retrieve missing files. The second restores the shared calibration from the three kits, verifies the frozen protocol and replays just source zero at both caps in a fresh directory. The first script checks source hashes locally. Fetching the new input over the network has not been tested.
+
+```sh
+bash gate1-research/replay.sh scope-inputs
+bash gate1-research/replay.sh scope-dev
+```
+
+With the printed path in `OUT`, from the prepared baseline `gate1` directory use `python ../gate1-research/scope_restore.py --audit "$OUT" --cap 448` to compare a replay with the local original development packets. Use 512 for the other rate. The original binary packets live only in the local research cache. Use `scope` instead of `scope-dev` to include all reserved sources. One cap takes several hours. For a completed published cap, run the corresponding `scope_report.py 448 --archived` on a copy of the scored research directory to reaggregate without omitted packets. The archived path cannot verify the omitted binary data.
+
+The [candidate census](cone.md) compares the earlier sign measurements on the development dates and swapped adverbs. In a directory with `counter_packets.py` and the preceding scope pilot already run, use the following. They are post hoc diagnostics. The census radii use grading information, so they cannot be used to select a deployable method.
+
+```sh
+python "$OUT/cone_census.py"
+python "$OUT/region_ceiling.py"
+python "$OUT/region_probe.py"
 ```
 
 ## Checking completed panels
@@ -166,6 +185,15 @@ PYTHONPATH="$OUT:$PWD" python "$OUT/confidence_probe.py"
 PYTHONPATH="$OUT:$PWD" python "$OUT/drop_ceiling.py"
 PYTHONPATH="$OUT:$PWD" python "$OUT/confidence_panel.py"
 PYTHONPATH="$OUT:$PWD" python "$OUT/confidence_report.py"
+```
+
+After **both** cased panels have finished, the following commands reproduce the [rate transitions](turn-held-13.md#what-changed-between-the-two-rates) and [one-bit intervention](rates-hester.md). The latter expects the same recorded loss in the same example as the original run. Transition tables also support the complete panel pairs `held 13 16`, `held 12 16`, `test 1280 2048` or `transfer 1280 2048`. Use `--archived` on the transition command only to omit local packet checks in a complete scored copy.
+
+```sh
+python "$OUT/rate_transition.py" held 12 13
+python "$OUT/rate_signs.py"
+python "$OUT/rate_reverse.py"
+python "$OUT/rate_reverse.py" --full
 ```
 
 ## Environment
