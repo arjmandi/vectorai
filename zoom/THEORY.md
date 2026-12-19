@@ -16856,3 +16856,114 @@ $$
 The cross term vanishes because the deviations sum to zero. A predictor returning $\mu$ for every paragraph has squared error $V$, so its relative error is $\sqrt{1-M/T}$ for $T>0$. All its predictions are identical. Its score against a fixed query cannot distinguish any pair without side information. Adding a sufficiently large common vector makes this relative error arbitrarily small without giving the constant predictor any discrimination.
 
 For any other prediction with squared error $E$, changing only the denominator from total energy to variation multiplies the relative error by $\sqrt{T/V}$ when $V>0$. Compute this per book before averaging if reporting mean within-book ratios. The [four-book measurement](evidence/RESPONSE-FULL.md) uses both denominators. Subtracting the common vector changes cosine rankings and is a separate empirical intervention. The identity makes no claim that centering must improve retrieval.
+
+## 1065. When can averaging test files change a published comparison?
+
+[Plan](CONDA-SPLITS-LIMIT.md) · [Test](evidence/CONDA-SPLITS.md) · [Exact file sizes](results/conda_split_bound.csv)
+
+For $J$ disjoint files let $n_j$ count eligible units, $n=\sum_j n_j$ and $0\le r_j\le1$ be one reader's rate in file $j$. Assume every unit belongs entirely to one file and $n_j>0$. Put $c_j=1/J-n_j/n$. The difference between equal-file and pooled accuracy is $\sum_j c_j r_j$. Because $\sum_j c_j=0$, its largest possible magnitude is
+
+$$
+B=\sum_{c_j>0} c_j=\tfrac12\sum_j |c_j|.
+$$
+
+Choose each rate as one on the positive coefficients and zero on the negative coefficients, or reverse all choices. Thus integer counts permit equality. The same bound holds for the change in the **maximum** over a fixed menu of readers, because every rate in one convention lies within $B$ of its counterpart in the other. The difference between two readers can shift by at most $2B$. It would be invalid to promote an independently chosen winner for each file to a single reader.
+
+For the 1,402 complete CondaQA groups the five counts are 287, 291, 279, 276 and 269. Here $B=43/3505$, or 1.227 percentage points. For the 7,240 items $B=9/7240$, or 0.1244 points rounded upward. This reasoning requires a fixed population. The original 2,057-group score mixes complete and incomplete groups, so changing to the complete population lies outside this bound.
+
+## 1066. Can we distinguish the proposed answer from the decision to check it?
+
+[Intervention](SWITCH-PATHS.md) · [Measured contrast](evidence/SWITCH-PATHS.md) · [Allocation rule](src/amaranth.py)
+
+Suppose two policies share the retriever and full reader. One compact model supplies a first bid $b$ and later a proposed answer $p$ with a validity bit and similarity scores. Assume the answer cannot affect the full checks after the bid is set. For fixed full observations on a request, let $G_j$ be the state after $j$ full checks. Each next address, posterior and bid depends only on $G_j$ and the new observation. In the actual dispatch code the running ceiling also depends on the opening bid. That ceiling restricts which batches may run early. It does not enter the calculation of the next raw bid or address. Thus induction on $j$ shows we may change the first bid and reuse the raw continuation for a fixed sequence of observations. We must reallocate the prefix over all requests. A previously unseen full check would invalidate the replay. To detect it, insert the next known bid at the end of each observed prefix and verify every purchased step against a priority queue including those first unseen bids. No deeper missing event can occur before its predecessor.
+
+Let $F(i,j)$ be the resulting mean score with schedule $i$ and final proposal $j$. For arms $s,c$ abbreviate it as $F_{ij}$. Averaging both possible substitution orders gives
+
+$$
+A=\tfrac12[(F_{sc}-F_{cc})+(F_{ss}-F_{cs})],\quad
+P=\tfrac12[(F_{cs}-F_{cc})+(F_{ss}-F_{sc})].
+$$
+
+Adding cancels both crossed terms, giving $A+P=F_{ss}-F_{cc}$ exactly. This identity holds for any common weighted population with positive denominator, including each paired article draw. The two orders differ by the interaction $F_{ss}+F_{cc}-F_{sc}-F_{cs}$. Reporting both paths avoids assuming zero interaction. When a scheduler changes the physical batch, $A$ includes changes to full-reader observations. Holding an entire trajectory fixed separately for each question makes this dependency explicit.
+
+## 1067. Can a different stopping point rescue the same adaptive queue?
+
+[Search contract](SWITCH-LIMIT.md) · [Earlier prices](evidence/SUNDEW.md) · [Fixed observations](SWITCH-PATHS.md)
+
+Hold the full replies and the candidate policy fixed. Its replicated queue has $n$ questions and a total order of checks by first bid and subsequent bids with deterministic tie breaking. The [prefix audit](evidence/PECAN.md) verifies that this order reproduces each assignment. Let $S_j(k)$ be the sum of outcome $j$ after $k$ checks, $n_j$ its denominator, $r_j$ the reference mean and $e$ the allowed loss. Keep all four outcomes, including the two hard groups. Define $C_e$ as the cheapest qualifying fixed mixture in checks per question. Passing the cost test requires $2k\le n C_e$.
+
+**Equal work below one call.** Write $f_i$ for the best fixed F1 at $i$ checks. For $0\le x\le1$ the maximum over mixtures costing at most $x$ is exactly
+
+$$
+f_0+x\max\left(0,\max_{i\ge1}\frac{f_i-f_0}{i}\right).
+$$
+
+Each positive-depth increment is bounded by the largest nonnegative slope times its cost. If the slope is positive, mixing its maximizing depth $i$ with depth zero using weight $x/i$ attains the bound. Otherwise use zero. This includes every query-independent mixture in the reference menu. Below the measured allowance we can now test a positive gain and the four floors at **every** integer prefix. No monotonic improvement assumption is needed.
+
+**Beyond the recorded allowance.** Let $b$ be the last measured call on the replicated path. Extra checks can raise each numerator by at most one per check. This uses the fixed question-local terminal rule and assumes an extra purchase cannot change another question's answer. Thus success at any later stopping point requires
+
+$$
+b+\max\left(1,\left\lceil\max_j \big[(r_j-e)n_j-S_j(b)\big]\right\rceil\right)
+\ \le\ \left\lfloor nC_e/2\right\rfloor.
+$$
+
+This is a necessary condition. It gives the reader the benefit of every unknown future check without assuming which question could actually be improved. We increase both the tolerance and the competitor price by $10^{-8}$ for the numerical upper bound, and relax the equal-work test when counting potential earlier successes. A draw with neither a feasible earlier prefix nor this necessary condition cannot be rescued by choosing a different stopping point. This remains true if an oracle chooses the budget separately for each draw. The upper bound for choosing a pairing as well is the union of possible successes in the same draws.
+
+**Common quotas.** For a quota $q$ per 2,048 requests use $k=\lfloor nq/2048\rfloor$. A successful run of prefixes $[a,b]$ is reached by precisely those integer quotas in $[\lceil2048a/n\rceil,\lceil2048(b+1)/n\rceil)$. The interval can be empty. Summing these ranges gives every fixed quota's joint count. This test preserves integer work even when the resampled size changes. A different ranking, a different fallback decoder or batch-dependent changes to measured outputs can all invalidate a bound on a fixed path.
+
+## 1068. What if the words needed to answer a question were never purchased?
+
+[Question](SWITCH-SUPPORT.md) · [Results](evidence/SWITCH-SUPPORT.md)
+
+Let $\mathcal A_i$ contain the replies actually available for request $i$. They can be terminal answers after any of its measured prefixes or all literal spans from its paid checks and its compact suggestion. For criterion $j$, let $r_{ij}(a)\in[0,1]$ be the credit of answer $a$, zero outside the predeclared population for that criterion. A replication of the articles gives request $i$ multiplicity $w_i$ and a fixed positive denominator $N_j$ for that criterion. Then for any rule choosing a single answer per copy,
+
+$$
+\frac{\sum_i\sum_{c=1}^{w_i} r_{ij}(a_{ic})}{N_j}
+\ \le\ \frac{\sum_i w_i\max_{a\in\mathcal A_i}r_{ij}(a)}{N_j}.
+$$
+
+The pointwise inequality proves the claim without independence. It still holds in expectation for randomized selectors or for a selector given the answer key. A maximum on each coordinate may require incompatible answers. Requiring all four maxima to clear their floors is therefore a necessary condition, even after dropping work and equal-work comparisons. If a concrete selection passes the joint test on as many draws as this ceiling, it witnesses tightness of the ceiling on these observations under label access. It does not identify a real-time policy.
+
+The calculation holds each question's available replies fixed. Replanning an allocation on a different population can add new replies. Those are outside the bound. Measuring what happens when such replies are added to the sets is a separate intervention.
+
+## 1069. What can one more check on the right passage change?
+
+[Question](SWITCH-ACCESS.md) · [Evidence](evidence/SWITCH-ACCESS.md)
+
+For a fixed prefix choice let $B_i$ be the set of checked addresses for question $i$, $s_i$ the address of the marked passage when present and $H$ a fixed target population with that passage present. Reserve one additional check per question in $D=\{i\in H:s_i\notin B_i\}$. An existing correct citation need not come from a full check. In particular it need not remove a question from $D$.
+
+Suppose the old answer has F1 $f_i$ and source credit $c_i\in\{0,1\}$. The one additional reply has F1 $g_i$ and source credit one. Choosing by F1 and then citation gives simultaneous changes
+
+$$
+\Delta f_i=(g_i-f_i)_+,\qquad
+\Delta c_i=(1-c_i)\,\mathbf 1\{g_i\ge f_i\}
+\quad (i\in D).
+$$
+
+All other changes are zero. When $g_i<f_i$ and $c_i=0$, keeping the first answer's F1 and the second answer's citation could look better on paper. This combination is ineligible. For article multiplicities $w_i$ the change in overall F1 is the change on $H$ times its prevalence, and the extra work is exactly $\sum_{i\in D}w_i$, even if every extra check fails. In particular, adding checks for a small group can decisively change its floor while leaving overall F1 almost unchanged.
+
+For a fixed pre-read ordering the number of openings needed to see at least fraction $p>0$ of a nonempty target set of size $m$ is the position of its $\lceil pm\rceil$-th member. An allowance $B$ permits at most $\lfloor B/8\rfloor$ fully examined questions. This simple counting bound applies to full coverage of the eight passages. It says nothing about a method that buys only some of them.
+
+## 1070. How much does an accurate response tell us about a small change?
+
+[Original experiment](SCOPE-PAIR.md) · [Measures and evidence](evidence/SCOPE-PAIR.md)
+
+For two editions, concatenate the output rows over the same plain questions and heads into vectors $A$ and $B$. Suppose a compact operation returns $\widehat A$ and $\widehat B$. Define the ordinary relative error $r$, the relative size of a change $h$ and the relative error of that change $e$ by
+
+$$
+r^2=\frac{\|\widehat A-A\|^2+\|\widehat B-B\|^2}{\|A\|^2+\|B\|^2},\qquad
+h^2=\frac{2\|A-B\|^2}{\|A\|^2+\|B\|^2},\qquad
+e=\frac{\|(\widehat A-\widehat B)-(A-B)\|}{\|A-B\|}.
+$$
+
+With positive denominators, $0\le e\le 2r/h$. Indeed the numerator of $e$ is the norm of the difference of the two error vectors. Its square is at most twice their summed squares. Equal errors cancel, while opposite errors attain the bound. Taking both forecasts equal to $(A+B)/2$ gives $r=h/2$ and $e=1$. Thus a small pooled error can coincide with losing the entire change.
+
+Let $D=A-B$ and $P=\widehat A-\widehat B$. If $P\ne0$, write $a=\|P\|/\|D\|$ and $c=\langle D,P\rangle/(\|D\|\|P\|)$. Expansion gives $e^2=1+a^2-2ac$. Even a change pointing in the right direction is worse than predicting zero if $a>2c$. The best nonnegative scalar multiplier on $P$ **after** seeing $D$ is $\max(0,c)/a$ with squared residual $1-\max(0,c)^2$. If $P=0$, the residual is always one. This separates mistakes in magnitude from a failure to recover the right direction. Neither test supplies an answer decoder.
+
+For two possible answers, writing $s_X(u)$ for the score of completion $u$ on edition $X$, the margin of the correct assignment is
+
+$$
+D_s=s_A(u)+s_B(v)-s_A(v)-s_B(u).
+$$
+
+It is unchanged by offsets depending solely on the edition or solely on the completion. A common shift of one label can make both individual decisions correct only inside the half-open interval fixed by the two score differences, using the original tie order. A nonpositive margin leaves that interval empty. A positive margin opens an interval, but choices for other questions may require disjoint intervals. Sweeping endpoints gives an exact binary maximum. Summing maxima for each pair of labels ignores compatibility and interference from a third label, so gives an upper bound. This statement concerns fixed offsets on these scores.

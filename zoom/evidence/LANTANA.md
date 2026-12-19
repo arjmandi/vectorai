@@ -36,7 +36,7 @@ The last row reselects from 2,757 earlier alternatives and 300 new direct fits, 
 
 Even requiring one rival across all widths gave −2.45 [−3.98, −1.28] on the mean. Against only the 300 new direct fits, it was −2.51 [−4.08, −1.44]. The [420 new forecasts](../results/lantana_test_votes.csv) contain 390 fits and 30 substitutions. No test refit reached the iteration cap. See [all results](../results/lantana_summary.csv) and [losses](../results/lantana_cross.csv).
 
-For external scale, [a published full-passage comparison, Table 3](https://aclanthology.org/2026.findings-acl.578.pdf#page=6) reports 43.3% group consistency for few-shot Llama 3.1 70B and 34.3% for a supervised RoBERTa-large variant. Our primary reached 37.77% at 224 words and the highest local score was 40.59%. The external readers had different prompts, training, input and answer handling. This comparison cannot rank the systems under equal budgets.
+**External comparison corrected 19 December.** The 37.77% result for the primary and 40.59% best local result describe 2,057 groups of all sizes. The [original consistency rule](https://aclanthology.org/2022.emnlp-main.598.pdf#page=6) counts only 1,402 complete groups. [Regrading every control](CONDA-SPLITS.md) gives 34.38% for the gradient reader at 224 words, 35.38% for the selected direct reader and 38.16% for the local maximum. [Table 3 of the external study](https://aclanthology.org/2026.findings-acl.578.pdf#page=6) reports 43.3% for few-shot Llama 3.1 70B and 34.3% for a supervised RoBERTa-large variant. Training, input budgets, prompts and answer handling differ. We cannot rank these readers under equal budgets.
 
 ## What did the additional work buy?
 

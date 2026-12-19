@@ -28,6 +28,7 @@ TORCH_AT_IMPORT = frozenset(
         "rates_view",
         "recall",
         "river_grade",
+        "scope_pair_fit",
         "second",
         "twins_fit",
         "twins_read",

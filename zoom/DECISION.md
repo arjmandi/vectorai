@@ -591,6 +591,24 @@ No. [Every subset](evidence/LANTANA.md) cost 43.01 times the ordinary grouped re
 
 [Restoring all original attention coefficients](evidence/RESPONSE-FULL.md) left only four hits among 406 questions at four bits and ten with unrounded addresses. The hidden-state average reached 231 and 232. Retire this ranking. Require a test of the answer-relevant differences before spending more compute approximating another one.
 
+## Should we keep the location score?
+
+[Against removal](evidence/GUTEN-CONTROLS.md), it helped after neural reranking by +0.73 points. Against the 36-word Gaussian it tied, with 31 wins and 31 losses. Keep the signal available, give direct positioning equal status and do not credit the original AI generator.
+
+**Keep the adaptive scheduler as an independent result.** A [one-update replacement](evidence/SWITCH.md) delivered +3.48 F1 over a fixed mixture against +3.71 for the equilibrium reader at the same 1,535 full calls. The equilibrium's paired edge over the stronger alternative included zero. All three versions failed strict quality. The experiment retains positions and operates on the second queue of training articles.
+
+**Use complete groups in comparisons to published negation scores.** The [corrected test](evidence/CONDA-SPLITS.md) moves the 224-word gradient score from 37.77% on all 2,057 groups to 34.38% on the 1,402 with all versions. Its deficit against the strongest local method persists at every width, even giving the gradient reader perfect choice of three common answer offsets. The external study's 43.3% remains descriptive.
+
+**Separate the schedule and the proposed words.** At the 1,535-call budget the [crossed comparison](evidence/SWITCH-PATHS.md) finds no measured advantage for equilibrium proposals against one update. Their contribution was −0.005 [−0.075, +0.029] F1. The schedule accounts for +0.237 [−0.093, +0.559]. The much larger advantage over shuffled assignments survives either compact reader.
+
+**Changing only the spending limit cannot fix the adaptive result.** The [all-budget upper bound](evidence/SWITCH-LIMIT.md) allows a different schedule, compact proposal and spending limit per draw. At most 4,011 of 10,000 paired article draws could pass jointly at one point. The 583-call comparison uses answer labels on individual requests and has no deployment interpretation.
+
+**Better choice among the same bought answers has a limit.** [The 27 late-locator cases](evidence/SWITCH-SUPPORT.md) account for most failures in a favorable upper bound. Even choosing among three policies' purchased spans with the labels can clear all four one-point quality floors in at most 6,614 draws out of 10,000. Extra passages for just those 27 raise the ceiling to 9,992. Identifying them early and pricing the additional observations remain open.
+
+**Separate the decision to start from the decision to continue.** [The stage audit](evidence/SWITCH-ACCESS.md) found all 27 difficult questions got a check. Ten failed to reach the right source. Low confidence identifies more such questions than the opening bid among the first 191, but does not choose the right next passage.
+
+**Retire the book log-mass rule as an answer decoder.** On [1,107 real answer reversals](evidence/SCOPE-PAIR.md) correctness on both versions never exceeded two for any single compact variant. Permitting an arbitrary constant preference per answer can give the 33-node reader at most 19 on the fixed derivative record. The scalar and the full vector answer different questions. A universal limit on all uses of the latter does not follow.
+
 ## Where the evidence is strongest
 
 | Goal | What worked | What still fails |

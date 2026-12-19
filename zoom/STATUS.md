@@ -679,6 +679,38 @@ With all sentence combinations and eleven streams, [the gradient method](evidenc
 
 [Restoring both sides](evidence/RESPONSE-FULL.md) produced 4 top-three hits among 406 questions. Averaging hidden states found 231 at the same address precision. At higher precision the scores were 10 and 232. All four original successes were also successes of the packed hidden-state control. The error of fitted paragraph responses rose from 2.21% to 14.93% when measured against their within-book variation.
 
+## How much of the first-passage score came from locations?
+
+[Rebuilding all choices independently](evidence/GUTEN-CONTROLS.md) reduced the 100-question advantage over omitting the fifth score to 22 after reranking. The field and a Gaussian positional alternative each reached 2,001 of 3,000. The paired interval against the strongest direct choice includes zero.
+
+## Did the equilibrium reader cause the adaptive gain?
+
+[Replacing the second compact reader](evidence/SWITCH.md) retained +3.48 and +3.44 of the original +3.71 points over an equal-work mixture. At 1,535 full calls for 2,048 requests the original led the stronger replacement by +0.23 [−0.15, +0.41]. Joint one-point passes numbered 86, 45 and 38 in 10,000 article draws. All three kept the same initial locations. Only 38 answers moved after switching to one update. The two clocks per service varied with order.
+
+## Did the correct negation benchmark change the result?
+
+[The consistency rule](evidence/CONDA-SPLITS.md) requires all four versions to be present. The 2,057-group score remains a separate local measure. We matched the five public files to all 7,240 items and restored 3,177 archived settings. At 224 words the selected gradient reader answered all four versions correctly for 482 of 1,402 groups, versus 496 for the selected direct and 535 for the highest control. Gradient deficits against the highest control were 2.92, 3.92 and 3.78 points across the three widths. All simultaneous intervals exclude zero.
+
+## Which decision moved the adaptive score?
+
+[Exchanging the proposals and the assignment of checks](evidence/SWITCH-PATHS.md) attributed +0.237 F1 to allocation and −0.005 to the compact suggestions against one update. Both intervals include zero. Holding full-model observations fixed preserved the point estimates. Each of the 18 allocations had full coverage over all 10,000 paired article draws and the actual queue.
+
+## Would a better stopping point be enough?
+
+[Replaying every available prefix](evidence/SWITCH-LIMIT.md) exposed 63 passing equilibrium budgets on the original queue, from 1,473 through 1,535. The best common quota within that expenditure passed only 119 of 10,000 draws. Even granting perfect selection of any budget, later opportunities and any of nine pairings leaves at least 5,989 draws without a joint one-point solution. Individual labels let an evaluator retain 583 checks and reach 87.31 F1, a diagnostic excluded from deployment.
+
+## Where can better selection stop helping?
+
+[The measured reply sets](evidence/SWITCH-SUPPORT.md) permit a quality-only ceiling of 5,605 of 10,000 draws for equilibrium terminal answers and 6,614 for every actual span bought by all three services, with the one-point allowance. Opening additional candidates for the 27 cases with late locator ranks raises the latter ceiling to 9,992. Those queries come from 17 articles and overlap late retrieval in 21 cases. The diagnostic requires labels and ignores cost.
+
+## Which checks were missing?
+
+[The purchase trace](evidence/SWITCH-ACCESS.md) shows that each service opened all 27 late-locator questions and checked the correct passage for 17. On the 583-check prefix diagnostic, paying for 13 further calls to the marked passages raised difficult-group F1 by +29.82 points [13.12, 47.48] and the one-point joint count to 9,972. The evaluator needed answer labels. Before reading, the lowest 191 maximum source probabilities flagged 23 of the 27, leaving four out.
+
+## Does the book score follow the edit?
+
+[The two-edition diagnostic](evidence/SCOPE-PAIR.md) asked the same 1,568 questions of two collections of 700 passages. On 1,107 required changes, full log mass gave no correct pairs. The fixed derivative memory gave two directly and two with a 33-node generated grid. Even given both answers, assignment via the grid scored 50.32% [47.45, 53.18]. A neutral guess earned 49.46%. The generated solve took 17.05 seconds on prepared projections compared with 10.61 directly. The fitted coefficients took 399,360 bytes, about 403 times smaller than full keys and values.
+
 ## Did the one-read queue cut total time in half?
 
 [The live test](evidence/QUEUE-LIVE.md) cost 166.98 seconds across three collections of 10,000 requests, including index construction and all new question inference. Eight reads took 769.875 seconds. The fastest qualifying alternative took 166.80 seconds. The queue met all four quality criteria on the observed sample but saved no time against that competitor. The queue spent 91.01 seconds on full reading and 75.97 on everything else. If only full reading changed it would have to get 12.24× faster to meet the 83.40-second budget.

@@ -12031,6 +12031,244 @@ refresh_vectorai_receipt RESPONSE-FULL-RESULTS
 python -um experiments.response_full_report verify
 ```
 
+## RO. What did positions buy after independent reranking?
+
+[All results](evidence/GUTEN-CONTROLS.md) · [Prior plan](GUTEN-CONTROLS.md). Use the two verified source data files and the original ranks from QY. The published tensors suffice for regrading. There is no model requirement for grading.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c GUTEN-CONTROLS*.sha256
+python -m pytest -q tests/test_guten_control{_read,s}.py
+python -um experiments.guten_control_grade verify
+```
+
+For an independent run in a separate reproduction copy first generate the sealed QZ choices and the historical neural observations. The first command processes unscored plans only, writing a fresh record for each method and book. Export reopens completed observations after an interruption. Verification rereads all records, checks their hashes and recalculates ranks. It does not repeat the four alternative neural passes. The original arm must also agree with the historical ranks. Keep raw source text and measurements in private caches. Replace stage-specific prices only in this reproduction copy.
+
+```sh
+python -um experiments.guten_control_read export
+python -um experiments.guten_control_read verify
+refresh_vectorai_receipt GUTEN-CONTROLS-READ
+python -um experiments.guten_control_grade export
+python -um experiments.guten_control_grade verify
+refresh_vectorai_receipt GUTEN-CONTROLS-GRADE
+```
+
+## RP. How much does the adaptive service depend on the equilibrium reader?
+
+[Result](evidence/SWITCH.md) · [Intervention](SWITCH.md). Replay needs only the public summaries from CASHEW and SWITCH. Check the original article counts and competitor frontier and all six new deliveries. The replay file has article-draw totals. It cannot regenerate individual text or predictions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SWITCH*.sha256
+python -m pytest -q tests/test_switch.py
+python -um experiments.switch_grade replay
+```
+
+Run the following only in a reproduction copy with newly generated CASHEW and PECAN inputs and private SUMAC weights, no SWITCH caches or pre-existing result files. Refresh only that copy's receipts after saving each stage. The first call uses the original calibration inputs. The 12 service executions load general assets, start from raw strings, alternate order and verify identical private traces. The separate audit buys only missing calls required for resampling. Use an otherwise idle device and retain both clocks. Calibration, audit and grading expenses are separate from the identical service boundary across the three policies.
+
+```sh
+python -um experiments.switch_fit export
+refresh_vectorai_receipt SWITCH-FIT
+python -um experiments.switch_fit verify
+for stage in service audit
+do
+  for pass in 1 2
+  do
+    for slot in 0 1 2 3 4 5
+    do
+      python -um experiments.switch_live "$stage" "$pass" "$slot"
+    done
+  done
+  if test "$stage" = service
+  then refresh_vectorai_receipt SWITCH-SERVED
+  else refresh_vectorai_receipt SWITCH-AUDITED
+  fi
+done
+python -um experiments.switch_grade export
+refresh_vectorai_receipt SWITCH-RESULTS
+python -um experiments.switch_grade verify
+python -um experiments.switch_grade replay
+```
+
+## RQ. Which negation groups belong in published consistency scores?
+
+[Corrected comparison](evidence/CONDA-SPLITS.md) · [File weighting](CONDA-SPLITS-LIMIT.md) · [Original membership](CONDA-FOUR.md). With the public numerical archives through RM, verify the local and redefined scores and all paired draws. The second verification reselects competitors for five complete-group comparisons and uses no private model predictions.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c CONDA-*.sha256
+python -m pytest -q tests/test_conda_split.py tests/test_conda_four.py
+python -um experiments.conda_split_grade report verify
+python -um experiments.conda_four_grade report verify
+```
+
+To regenerate the panels, reproduce all earlier vote archives, including test, development and supplied-source inputs from the LANTANA workflow. Use a separate reproduction copy and remove only its generated CONDA outputs before exporting. Fetch requires the existing original test file. It downloads the five public files at the revision and hashes recorded in the source verifier. Export and verify compare the complete test file against each split. The restoration of individual votes stays local.
+
+```sh
+python -um experiments.conda_split_source fetch
+python -um experiments.conda_split_source verify
+python -um experiments.conda_split_grade inputs export
+python -um experiments.conda_split_grade inputs verify
+refresh_vectorai_receipt CONDA-SPLITS-MAPPED
+python -um experiments.conda_split_grade report export
+refresh_vectorai_receipt CONDA-SPLITS-SCORED
+python -um experiments.conda_split_grade report verify
+python -um experiments.conda_four_grade measure export
+python -um experiments.conda_four_grade measure verify
+refresh_vectorai_receipt CONDA-FOUR-PANELS
+python -um experiments.conda_four_grade report export
+refresh_vectorai_receipt CONDA-FOUR-RESULTS
+python -um experiments.conda_four_grade report verify
+```
+
+## RR. What did the changed bids and proposed answers each contribute?
+
+[Results](evidence/SWITCH-PATHS.md) · [Requirements](SWITCH-PATHS.md). The public replay loads the numerical results from CASHEW and RP. It verifies all four original outcomes and splits each difference in both orders of substitution.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SWITCH-PATHS*.sha256
+python -m pytest -q tests/test_switch_paths.py
+python -um experiments.switch_paths grade replay
+```
+
+In a fresh reproduction copy after RP, use the actual six private delivery and audit trajectories. The first pair of commands verifies coverage with a C++ priority queue before reading the outcomes. Each later step keeps all original caps and compares the six actual combinations against the earlier results.
+
+```sh
+python -um experiments.switch_paths cover export
+refresh_vectorai_receipt SWITCH-PATHS-COVER
+python -um experiments.switch_paths cover verify
+python -um experiments.switch_paths grade export
+refresh_vectorai_receipt SWITCH-PATHS-RESULTS
+python -um experiments.switch_paths grade verify
+python -um experiments.switch_paths grade replay
+```
+
+## RS. Would another stopping point rescue the same adaptive schedule?
+
+[Question](SWITCH-LIMIT.md) · [Proof](THEORY.md#1067-can-a-different-stopping-point-rescue-the-same-adaptive-queue). Use the numerical public records from CASHEW, SUNDEW, RP and RR. Public replay checks the original endpoints, rebuilds every common quota from runs of the six failure indicators, and verifies both optimistic limits on longer trajectories and the separate individual-label calculation.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SWITCH-LIMIT*.sha256
+python -m pytest -q tests/test_switch_limit.py
+python -um experiments.switch_limit report verify
+```
+
+For the full check reproduce RR first, keeping all private service and audit records. In a reproduction copy in which only the new numerical outputs are absent, recompute the prefixes twice with different batch sizes. The repeated-priority calculation is checked against the earlier full-queue results on every draw and an independent serial order at every prefix on four prespecified draws.
+
+```sh
+python -um experiments.switch_limit measure export
+refresh_vectorai_receipt SWITCH-LIMIT-RUNS
+python -um experiments.switch_limit measure verify
+python -um experiments.switch_limit report export
+refresh_vectorai_receipt SWITCH-LIMIT-RESULTS
+python -um experiments.switch_limit report verify
+```
+
+## RT. Did the selector ever receive the answers needed for the hard cases?
+
+[Bound and observations](evidence/SWITCH-SUPPORT.md) · [Correction to validation](SWITCH-SUPPORT-REPLAY.md). The public checks require only the published numerical summaries through RS. The final calculation compares potential F1 on late locator cases after adding other purchased passages from the first complete service. It verifies both complete repetitions for every arm.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SWITCH-SUPPORT*.sha256
+python -m pytest -q tests/test_switch_support.py
+python -um experiments.switch_support report verify
+python - <<'PY'
+import numpy as np
+x = np.load("results/switch_support_articles.npz")
+w = np.load("results/switch_limit_runs.npz")["weights"].astype(float)
+n = x["count"][:, 2:].sum(1)
+assert (n > 0).sum() == 17 and n.sum() == 27 and ((w @ n) > 0).all()
+for m in ("solve", "step", "direct", "union"):
+    for u in ("same", "new", "all", "locator"):
+        assert np.array_equal(x[m+"_"+u+"_1"], x[m+"_"+u+"_2"])
+    assert np.array_equal(x[m+"_purchased_0"], x[m+"_same_1"])
+    assert np.array_equal(x[m+"_new_1"], x[m+"_all_1"])
+num = (x["union_locator_1"] - x["union_purchased_0"])[:, 2:, 0].sum(1)
+gain = 100 * (w @ num) / (w @ n)
+print(gain[0], np.percentile(gain[1:], [2.5, 97.5]))
+PY
+```
+
+For the underlying replay use the original private MACADAMIA-TIME and RP deliveries, including both all-eight runs, in a reproduction copy with fresh RT outputs. The independent raw capture uses the question order and the actual final intervals. Only paid checks from each original delivery are eligible. No additional bootstrap call is offered to the selector.
+
+```sh
+python -um experiments.switch_support measure export
+refresh_vectorai_receipt SWITCH-SUPPORT-ARTICLES
+python -um experiments.switch_support measure verify
+python -um experiments.switch_support report export
+refresh_vectorai_receipt SWITCH-SUPPORT-RESULTS
+python -um experiments.switch_support report verify
+```
+
+## RU. Which paid checks missed the right passage?
+
+[Diagnostic](evidence/SWITCH-ACCESS.md). Public replay uses the article totals and stage counts from the two independent deliveries. The last check requires exact agreement of the two runs, including the value of the one added call and the priority cutoffs.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SWITCH-ACCESS*.sha256
+python -m pytest -q tests/test_switch_access.py
+python -um experiments.switch_access report verify
+python - <<'PY'
+import numpy as np
+x = np.load("results/switch_access_articles.npz")
+for mode in ("solve","step","direct"):
+    for test in ("stages","coverage","choice","upper"):
+        prefix = mode+"_"+test+"_"
+        assert np.array_equal(x[prefix+"1"],x[prefix+"2"])
+PY
+```
+
+To recapture the observations in a reproduction copy with fresh RU outputs, use the same private deliveries as RT. Keep the trial order and both all-eight runs. Evaluator labels are required.
+
+```sh
+python -um experiments.switch_access measure export
+refresh_vectorai_receipt SWITCH-ACCESS-ARTICLES
+python -um experiments.switch_access measure verify
+python -um experiments.switch_access report export
+refresh_vectorai_receipt SWITCH-ACCESS-RESULTS
+python -um experiments.switch_access report verify
+```
+
+## RV. Do the original and compact operations respond to edits that change an answer?
+
+[Definition](SCOPE-PAIR.md) · [Calculations](SCOPE-PAIR-READ.md) · [Scoring](SCOPE-PAIR-GRADE.md) · [Findings](evidence/SCOPE-PAIR.md). The article totals and endpoint events suffice for replay. The numerical replay requires NumPy. The full tests include the restricted writer selection against RAYS and use the fitting environment.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+shasum -c SCOPE-PAIR*.sha256
+python -m pytest -q tests/test_scope_pair*.py
+python -um experiments.scope_pair_grade report replay
+```
+
+For the raw calculation use a reproduction copy with fresh RV outputs, the test file from LILAC, the original [frozen encoder](results/scope_pair_encoder.csv) and the separate glass and wild calibration projections from RAYS. Restore the numerical lookup tables from the earlier four-book study. Use the encoder interpreter only for projection. The fitting, evaluation and grading code runs from `zoom`. Every head is stored locally with its fingerprint. Reopening a completed head checks the stored record. The two full calculations and both compact batches are performed inside each first head run. To generate them again, start from a separate clean run. Keep every observed clock and refresh its receipt, even on a different machine.
+
+```sh
+python -um experiments.scope_pair_inputs export
+python -um experiments.scope_pair_inputs verify
+refresh_vectorai_receipt SCOPE-PAIR-TEXTS
+p=../bookfield/.venv/bin/python
+"$p" -B experiments/scope_pair_encode.py export
+"$p" -B experiments/scope_pair_encode.py verify
+refresh_vectorai_receipt SCOPE-PAIR-ENCODED
+python -um experiments.scope_pair_fit export
+python -um experiments.scope_pair_fit verify
+refresh_vectorai_receipt SCOPE-PAIR-WRITTEN
+python -um experiments.scope_pair_read export
+python -um experiments.scope_pair_read verify
+refresh_vectorai_receipt SCOPE-PAIR-OBSERVED
+python -um experiments.scope_pair_grade measure export
+python -um experiments.scope_pair_grade measure verify
+refresh_vectorai_receipt SCOPE-PAIR-PANELS
+python -um experiments.scope_pair_grade report export
+refresh_vectorai_receipt SCOPE-PAIR-RESULTS
+python -um experiments.scope_pair_grade report verify
+python -um experiments.scope_pair_grade report replay
+```
+
 ## What counts as a replication?
 
 An identical frozen score replay should have the same winners, costs and counts. A freshly computed neural run should be checked against the parity tables and changes near ties reported separately. Use the paired resampling unit in each protocol. Comparing wall-clock figures obtained on different days, with different inputs, or under different background loads does not justify a speed ratio. A checksum that verifies a saved table establishes integrity of that table only. Certification of a numerical score does not certify the underlying words or the interpretation of a source.

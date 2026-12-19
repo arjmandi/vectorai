@@ -45,9 +45,13 @@ PATHS = [
     ("nonlinear", "Twenty novels"),
     ("zoom", "Semantic zoom"),
     ("negation", "Negation"),
+    ("quartets", "All four versions"),
+    ("editions", "Two editions"),
     ("papers", "The 7-point lead"),
     ("cost", "Repeated inference"),
     ("adaptive", "Adaptive reading"),
+    ("allocation", "Bids or answers?"),
+    ("limits", "The missing checks"),
     ("benchmark", "Public comparisons"),
     ("stopping", "Early decisions"),
     ("books", "Book benchmarks"),
@@ -178,7 +182,7 @@ def decision(b):
     b.label(L, 145, "Yes, with a narrower scientific question.", 16.2, SER, LIME, limit=U)
     b.par(
         177,
-        "Retire both original passage scores. Give the evidence reader its own benchmarks. Test which distinctions the stored representation preserves before adding applications.",
+        "Retire both passage scores and the current answer score. Benchmark the evidence reader separately. Test what the stored vectors preserve before adding applications.",
         pt=11.35,
         leading=17.7,
         color=WHITE,
@@ -281,14 +285,14 @@ def route(b):
     b.label(L, y, "IN THIS REVIEW", 9.1, MONO, TEAL)
     for i, (key, name) in enumerate(PATHS[2:]):
         length = (len(PATHS) - 2 + 2) // 3
-        assert length <= 7
+        assert length <= 9
         x = L + (i // length) * 173
-        yy = y + 23 + (i % length) * min(20, 102 / length)
+        yy = y + 23 + (i % length) * min(20, 93 / (length - 1))
         b.label(x, yy, f"{i + 3:02d}", 9.8, MONO, SLATE)
         b.label(x + 23, yy, name, 9.7, BOLD, TEAL, link=key, limit=135)
     end(
         b,
-        y + 115,
+        y + 121,
         [
             ("First pilot", REPO + "PILOT.md"),
             ("Book design", REPO + "bookfield/THEORY.md"),
@@ -992,11 +996,11 @@ def negation(b):
         "The score moves. Is the answer right?",
         "Read every combination of visible sentences. Measure how restoring a sentence changes the reader’s scores. Integrate its marginal effect as more sentences return. Here the equation describes a reader already shown the words.",
     )
-    y = title(b, y, "A", "Every version of the question must be answered correctly")
+    y = title(b, y, "A", "Getting all available versions right, including shorter groups")
     y = table(
         b,
         y,
-        ["Complete groups out of 2,057", "48 words", "112 words", "224 words"],
+        ["All available versions, 2,057 groups", "48 words", "112 words", "224 words"],
         [
             ("Gradient of the reader response", "665", "770", "777"),
             ("Direct pooling, same observations", "646", "778", "788"),
@@ -1032,13 +1036,13 @@ def negation(b):
     )
     y = b.par(
         y + 6,
-        "A similar exact calculation gives a ceiling of 820 complete groups at 224 words, below 835 for a direct reader. Neither selected method ever answered unknown. The answer key required it 431 times.",
+        "The same calculation caps success at 820 of 2,057 groups at 224 words. A direct reader got 835. Neither selected method ever answered unknown. The answer key required it 431 times.",
     )
     y = note(
         b,
         y + 23,
         "What the experiment cost",
-        "Enumerating subsets required 43 times the ordinary reader’s input tokens. A short approximation changed 40 of 7,240 final answers and cost two complete groups.",
+        "Enumerating subsets required 43 times the ordinary reader’s input tokens. A short approximation changed 40 of 7,240 final answers and cost two groups.",
     )
     end(
         b,
@@ -1052,6 +1056,175 @@ def negation(b):
             ("Exact bounds", REPO + "zoom/results/lantana_limit.csv"),
             ("CondaQA", "https://aclanthology.org/2022.emnlp-main.598/"),
             ("Published comparison", "https://aclanthology.org/2026.findings-acl.578.pdf#page=6"),
+        ],
+    )
+
+
+def quartets(b):
+    vals = []
+    for w in (48, 112, 224):
+        g, d, c = [
+            row("conda_four_scores", role=r, metric="quartets", width=w)
+            for r in ("gradient", "direct", "strongest")
+        ]
+        bound = row("lantana_limit", arm="many_energy", width=w, target="quartets")
+        assert int(g["n"]) == 1402 and bound["base"] == g["correct"]
+        assert int(bound["optimum"]) < int(c["correct"])
+        vals.append((f"{w} words", g["correct"], d["correct"], bound["optimum"], c["correct"]))
+    off = row("conda_four_paired", metric="quartets", width="mean", against="strongest")
+    assert round(float(off["delta"]), 2) == -3.54
+    y = start(
+        b,
+        "quartets",
+        "Goal 01   /   benchmark correction",
+        "What counts as a complete group?",
+        "CondaQA asks one question about a passage and three edits. The published test requires all four versions to be present. Our broader score included 655 incomplete groups. That changes the comparison.",
+    )
+    y = title(b, y, "A", "The same reader under two rules, at 224 words")
+    for caption, k, n, c in [
+        ("All available versions", 777, 2057, SLATE),
+        ("Four versions required", 482, 1402, TEAL),
+    ]:
+        b.label(L, y, caption, 10.05, BOLD, INK)
+        b.box(L + 142, y - 9, 194, 11, GRAY)
+        b.box(L + 142, y - 9, 194 * k / n, 11, c)
+        b.label(R, y, f"{k:,} / {n:,}   {100 * k / n:.2f}%", 9.95, MONO, c, "right")
+        y += 25
+    y = b.note(
+        y - 3,
+        "Both bars run from 0 to 100%. The 295 successful incomplete groups lifted the earlier figure. All 7,240 items still count for individual accuracy. All comparisons retain unsupported labels.",
+    )
+    y = title(b, y + 21, "B", "The strongest direct alternatives still lead at each width")
+    y = table(
+        b,
+        y,
+        ["Among 1,402", "Gradient", "Direct", "Best calibration", "Highest rival"],
+        vals,
+        [112, 87, 77, 122, 107],
+        (3,),
+        step=24,
+    )
+    y = b.par(
+        y + 1,
+        "The first two readers were selected earlier. Perfect calibration can choose the best fixed offset for each of three answer scores with access to the labels. Even this upper bound misses the highest rival at every width.",
+    )
+    y = b.par(
+        y + 7,
+        "We restored 3,177 settings and reselected the best of 3,057 eligible alternatives in 10,000 paired passage draws. The gradient trailed by 3.54 points on average [2.37, 5.63] after adjustment. Each selected reader got 345 groups right at all three widths.",
+    )
+    y = title(b, y + 21, "C", "Which published percentages can we compare?")
+    y = b.par(
+        y,
+        "Our strongest 224-word control scored 38.16%. The original study reports 42.18% for supervised UnifiedQA-v2-3B, averaged over five seeds. A later study reports 34.4% for GPT-4o and 43.3% for Llama 3.1 70B with examples in the prompt.",
+    )
+    y = note(
+        b,
+        y + 23,
+        "Why these are reference points",
+        "We matched all five public files to the same 700 passages. Weighting them equally changes our 34.38% to 34.33%. Supervision, prompts and word allowances still differ.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Original rule", "https://aclanthology.org/2022.emnlp-main.598.pdf#page=6"),
+            ("Table 4", "https://aclanthology.org/2022.emnlp-main.598.pdf#page=8"),
+            ("Table 3", "https://aclanthology.org/2026.findings-acl.578.pdf#page=6"),
+            ("Correction", evidence("CONDA-SPLITS")),
+            ("Scores", REPO + "zoom/results/conda_four_scores.csv"),
+            ("Weighting", REPO + "zoom/CONDA-SPLITS-LIMIT.md"),
+        ],
+    )
+
+
+def editions(b):
+    def get(tab, m, **kw):
+        return row("scope_pair_" + tab, method=m, strength=1, subset="required", **kw)
+
+    fixed = "fixed_slope256@"
+    names = [
+        ("Full keys, log mass", "exact"),
+        ("Ordinary compact fit", "fixed_ordinary256@direct"),
+        ("Derivative fit, direct", fixed + "direct"),
+        ("Same fit, 33 nodes", fixed + "draw33"),
+        ("Same fit, 65,537 nodes", fixed + "draw65537"),
+        ("Nearest passage", "passage"),
+    ]
+    items = []
+    for label, m in names:
+        a = get("answers", m)
+        k = get("limits", m)
+        items.append(
+            (label, a["changed"], a["both"], f"{float(a['assignment_pct']):.2f}%", k["upper"])
+        )
+    assert [int(r[2]) for r in items] == [0, 0, 2, 2, 2, 3]
+    assert items[3][-2:] == ("50.32%", "19")
+    y = start(
+        b,
+        "editions",
+        "Goal 01   /   fixed question, different answer",
+        "Did the reader follow the edit?",
+        "We distributed 700 passages and their human edits between two books of about 81,000 words. Of 1,568 fixed questions, 1,107 required a different answer.",
+    )
+    y = title(b, y, "A", "Two ways to ask the same question")
+    y = b.par(
+        y,
+        "Each reader scores yes, no and unknown as endings to the question. First let it choose. Then supply both answers and ask which belongs to which book.",
+    )
+    y = table(
+        b,
+        y + 11,
+        ["On 1,107 reversals", "Changed", "Both right", "Assigned", "Offset limit"],
+        items,
+        [173, 78, 79, 80, 95],
+        (4,),
+        step=22,
+        pt=9.35,
+    )
+    y = b.note(
+        y + 1,
+        "Even with the answer key, constant preferences for each label can achieve at most the offset limit. Assignment gives ties half. Twelve unsupported answers score zero.",
+    )
+    y = b.par(
+        y + 10,
+        "Random assignment earns 49.46%. At 33 nodes the gain was +0.86 points [-1.99, +3.72]. Against direct reading of the same fit it was -1.08 [-4.74, +2.58] after adjustment.",
+    )
+    y = title(b, y + 20, "B", "The small difference that matters can disappear")
+    y = b.par(
+        y,
+        "The exact vectors differed by only 2.29% of their typical size. Predicting no change gives 100% error in the last column.",
+    )
+    diffs = []
+    for label, m in names[1:4]:
+        v = get("energy", m, measure="vector")
+        diffs.append(
+            (label, f"{float(v['error_pct']):.2f}%", f"{float(v['change_error_pct']):.2f}%")
+        )
+    assert diffs[-1][2] == "346.13%"
+    y = table(
+        b,
+        y + 9,
+        ["Same coefficient budget", "Response error", "Error on change"],
+        diffs,
+        [219, 140, 146],
+        (3,),
+        step=22,
+        pt=9.5,
+    )
+    y = note(
+        b,
+        y + 19,
+        "Decision",
+        "Retire this answer score. The full scalar rule failed before compression. Require a richer decoder to demonstrate that it can use the vectors.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Paired test", evidence("SCOPE-PAIR")),
+            ("Scores", REPO + "zoom/results/scope_pair_answers.csv"),
+            ("Error analysis", REPO + "zoom/results/scope_pair_energy.csv"),
+            ("Data", "https://aclanthology.org/2022.emnlp-main.598/"),
         ],
     )
 
@@ -1260,6 +1433,187 @@ def adaptive(b):
     )
 
 
+def allocation(b):
+    which = ("solve", "step", "direct")
+    what = ("Equilibrium", "One update", "Independent gains")
+    r = row("switch_effects", against="best", metric="f1")
+    assert [round(float(r[k]), 3) for k in ("delta", "lo", "hi")] == [0.231, -0.155, 0.405]
+    a = [
+        row("switch_paths_effects", track="own", rival="step", metric="f1", component=k)
+        for k in ("allocation", "proposal")
+    ]
+    assert [round(float(t["delta"]), 3) for t in a] == [0.237, -0.005]
+    y = start(
+        b,
+        "allocation",
+        "Goal 03   /   attribution",
+        "Who gets the next full read?",
+        "Replace the equilibrium reader without changing its inputs, capacity or allowance. Train each confidence estimate on separate articles. The solver could help by proposing better words or by giving the next call to the right question.",
+    )
+    y = title(b, y, "A", "Most of the gain survives replacing the equilibrium")
+    data = []
+    for name, m in zip(what, which, strict=True):
+        score = row("switch_paired", mode=m, against="mixture", metric="f1")
+        clock = row("switch_time", mode=m, shuffle=0)
+        data.append(
+            (
+                name,
+                f"{float(score['mine']):.2f}",
+                f"+{float(score['delta']):.2f}",
+                f"{float(clock['service1']):.2f} / {float(clock['service2']):.2f} s",
+            )
+        )
+    y = table(
+        b,
+        y,
+        ["Live reader", "F1", "Gain over mixture", "Both service clocks"],
+        data,
+        [164, 68, 124, 149],
+        (1,),
+        step=24,
+    )
+    y = b.par(
+        y + 1,
+        "The equilibrium led the stronger replacement by 0.23 points [-0.15, +0.41]. Each policy built its own index, bought 1,535 checks for 2,048 questions and verified the quoted intervals. Reversing the order changed times enough to rule out a firm speed claim.",
+    )
+    y = title(b, y + 21, "B", "Keep the schedule. Exchange the suggested answer.")
+    grid = []
+    for name, m in zip(what, which, strict=True):
+        grid.append(
+            (
+                name,
+                *(
+                    f"{float(row('switch_paths_scores', track='own', bids=m, shuffle=0, proposal=k)['f1']):.3f}"
+                    for k in which
+                ),
+            )
+        )
+    y = table(
+        b,
+        y,
+        ["Schedule / suggestion", "Equilibrium", "One update", "Independent"],
+        grid,
+        [182, 105, 107, 111],
+        (1,),
+        step=24,
+    )
+    y = b.note(
+        y + 1,
+        "F1 on the same questions. The diagonal reproduces the deliveries. Other cells replay the final decision using the full checks in that row and the compact proposal in that column.",
+    )
+    y = b.par(
+        y + 14,
+        "Compared with one update, the schedule contributed +0.237 points [-0.093, +0.559]. The proposed words contributed -0.005 [-0.075, +0.029]. We averaged both orders of exchange. Fixing the full reader’s observations separately for each question gave the same point estimates.",
+    )
+    y = note(
+        b,
+        y + 23,
+        "Where the larger difference came from",
+        "All three readers beat a random shuffle of their priorities by 3.55 to 3.99 points. Deciding where to spend work helped on this collection. The solver’s contribution remains uncertain.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Live replacement", evidence("SWITCH")),
+            ("Crossed decisions", evidence("SWITCH-PATHS")),
+            ("Intervals", REPO + "zoom/results/switch_paths_effects.csv"),
+            ("Timing", REPO + "zoom/results/switch_time.csv"),
+        ],
+    )
+
+
+def limits(b):
+    def cases(tier, mode="union", rep=0):
+        return int(
+            row("switch_support_limits", mode=mode, tier=tier, rep=rep, tolerance="0.01")["passes"]
+        )
+
+    assert [cases("terminal", "solve"), cases("purchased"), cases("locator", rep=1)] == [
+        5605,
+        6614,
+        9992,
+    ]
+    assert (
+        int(
+            row("switch_limit_limits", group="all", tolerance="0.01", test="any_repair")["failures"]
+        )
+        == 5989
+    )
+    y = start(
+        b,
+        "limits",
+        "Goal 03   /   limits of the existing choices",
+        "What if we knew when to stop?",
+        "Give an evaluator the answers. Can it rescue the existing queue just by choosing a different budget? On 5,989 of 10,000 resampled queues, even an optimistic allowance for future checks cannot get there.",
+    )
+    y = title(b, y, "A", "Require quality, half the checks and a gain at equal work")
+    y = table(
+        b,
+        y,
+        ["Choice at the one-point allowance", "Passing draws out of 10,000"],
+        [
+            ("Equilibrium with 1,535 checks per 2,048 requests", "86"),
+            ("Best common allowance up to 1,535", "119"),
+            ("Choose a measured stopping point per draw", "398"),
+            ("Choose any budget and any of nine pairings", "At most 4,011"),
+        ],
+        [334, 171],
+        (4,),
+        pt=9.35,
+        step=23,
+    )
+    y = b.par(
+        y + 1,
+        "The first three rows keep one ordering. The last row also allows different pairings of scores and suggestions. Even after the last measured check, the evaluator gets credit for every plausible rescue. A single new check can fix at most one answer.",
+    )
+    y = title(b, y + 21, "B", "Keep the original purchases and ask about quality alone")
+    y = b.par(
+        y,
+        "Suppose we can choose words separately for each question. We ignore cost and allow the best answer and best citation to differ. The bars show the most draws that could meet all four one-point quality floors.",
+    )
+    y += 12
+    for s, k, c in [
+        ("Any equilibrium prefix", 5605, SLATE),
+        ("All three readers’ purchases", 6614, TEAL),
+        ("Add replies for 27 hard cases", 9992, TEAL),
+    ]:
+        b.label(L, y, s, 9.95, BOLD, INK)
+        b.box(L + 186, y - 9, 248, 11, GRAY)
+        b.box(L + 186, y - 9, 248 * k / 10000, 11, c)
+        b.label(R, y, f"{k:,}", 10.1, MONO, c, "right")
+        y += 25
+    y = b.note(
+        y - 2,
+        "The scale runs from 0 to 10,000 draws. Here each question keeps the same available passages when repeated. Part A instead reallocates the work each time.",
+    )
+    y = b.par(
+        y + 12,
+        "The 27 questions came from 17 articles. Their source ranked fourth or later. Each service opened all 27 but failed to check the right passage for ten. Low confidence flagged 23 among the first 191, versus 11 for the equilibrium bid.",
+    )
+    y = note(
+        b,
+        y + 21,
+        "Decision",
+        "The hard decision is which passage to read next. These calculations used the answer key. Neither ceiling is a measured service result.",
+    )
+    end(
+        b,
+        y,
+        [
+            ("Stopping points", evidence("SWITCH-LIMIT")),
+            ("Available replies", evidence("SWITCH-SUPPORT")),
+            ("Missed passages", evidence("SWITCH-ACCESS")),
+            (
+                "Proof",
+                REPO
+                + "zoom/THEORY.md#1067-can-a-different-stopping-point-rescue-the-same-adaptive-queue",
+            ),
+            ("Costs", evidence("SUNDEW")),
+        ],
+    )
+
+
 def benchmark(b):
     def contrast(panel, reference="authors"):
         e = row(
@@ -1416,6 +1770,16 @@ def stopping(b):
 
 
 def books(b):
+    def vs(arm):
+        return row("guten_controls_comparisons", method="original__all", against=arm, k=1)
+
+    assert [int(vs("gaussian36")[k]) for k in ("mine", "other", "gains", "losses")] == [
+        2001,
+        2001,
+        31,
+        31,
+    ]
+    assert vs("omit")["other"] == "1979"
     y = start(
         b,
         "books",
@@ -1470,8 +1834,8 @@ def books(b):
     y = note(
         b,
         y + 22,
-        "Next test",
-        "Use the same books, candidate allowances, reader, scoring rule and word costs. Compare with a direct alternative that can also choose separated evidence.",
+        "What positions bought",
+        "Adding positions before reranking lifted first hits from 1,979 to 2,001. Gaussian distance also reached 2,001. Each method found 31 answers the other missed.",
     )
     end(
         b,
@@ -1481,7 +1845,7 @@ def books(b):
             ("LumberChunker", "https://aclanthology.org/2024.findings-emnlp.377.pdf#page=4"),
             ("HiChunk", "https://aclanthology.org/2026.acl-long.1372.pdf#page=7"),
             ("Replay", evidence("WISTERIA")),
-            ("Field check", evidence("GUTEN-CONTROLS-INPUTS")),
+            ("Positions", evidence("GUTEN-CONTROLS")),
         ],
     )
 
@@ -1497,7 +1861,7 @@ def funding(b):
     y = title(b, y, "01", "Can the memory preserve a decisive change?")
     y = b.par(
         y,
-        "Use unseen titles and paired edits that swap a person, reverse a negation or alter an exception. Compare direct fitting with derivative training at equal stored bytes. Keep whole titles out of model selection. Score whether answers change exactly when they should.",
+        "First require a decoder of the full vector response to recover the changed answer and its source. Use unseen titles and edits that swap a person, reverse a negation or alter an exception. Only then compare direct and derivative fitting at equal stored bytes.",
     )
     y = b.par(
         y + 6,
@@ -1566,9 +1930,13 @@ def main():
         nonlinear,
         semantic,
         negation,
+        quartets,
+        editions,
         papers,
         inference,
         adaptive,
+        allocation,
+        limits,
         benchmark,
         stopping,
         books,

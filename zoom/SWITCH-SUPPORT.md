@@ -1,0 +1,17 @@
+# Can an ideal selector find the required answers among the actual purchases?
+
+[Stopping-point bound](evidence/SWITCH-LIMIT.md) · [Earlier timed comparisons](evidence/MACADAMIA-TIME.md) · [Application criteria](GOALS-UPDATE.md)
+
+The favorable comparison in SWITCH-LIMIT knows each answer before choosing checks. It selected 583 of 1,535 checks, but still met all requirements in only 5,605 of 10,000 paired article draws at the one-point threshold. Is that a limitation of that particular selection procedure or of the answers available to select? This is a retrospective diagnostic of existing decisions. Never offer labels to a live reader.
+
+## Which words are available?
+
+For each delivered scheduler, use only initially bought checks. Exclude all bootstrapping extensions and shuffled assignments. First allow any prefix per question with the existing terminal fallback. Then include the compact suggestion and the literal span of **every** purchased check on that question, ignoring the terminal decision. Finally let a favorable selector choose across all three compact methods and assignments, at no added charge. The best available answer score for a question is attained by choosing its highest F1. Source correctness can have a different optimum. Give the selector both optima even when the words are incompatible. Every real selection from these replies is bounded by these per-question, per-measure maxima.
+
+Retain the same 2,048 questions, 77 late-retrieval cases and 27 late-locator cases. Recompute the same paired 10,000 draws on 48 articles with identical price and quality references. Count how many draws can possibly clear all four floors at strict and one-point tolerance. Disregard work and the required advantage over the fixed mixture for this upper bound. Count how many draws still fail each quality floor separately, and whether that alone explains all remaining failures. Report the both-labels witness from SWITCH-LIMIT for comparison. If it attains the upper count for a given schedule, the observed opportunity is exhausted for that comparison. Do not assert attainability when a gap remains.
+
+## What changes with additional locations?
+
+Open both independent eight-read deliveries from the existing paid benchmark. Check the original questions, candidate identities, cost records and every delivered interval against the archived outputs. Compare delivered means to the reference used in SWITCH-LIMIT and disclose any differences. At every common paid address quantify span and answer disagreement with the adaptive run before combining observations. Include only identical candidate addresses in comparisons. No silent substitution. Retain the earlier fixed-mixture price and eight-read quality denominator. Separately report best possible quality after adding these eight literal answers per question. Distinguish the effect of replacing an observation at an already checked address from that of expanding to unchecked addresses. Analyze late retrieval, late locator, their overlap and the remaining questions. Count and bound the potential effect of adding answers from **only** the 27 late-locator cases, using both eight-read deliveries as separate checks.
+
+This diagnostic can use hidden addresses and multiple services only because it is an upper bound after measuring and pricing the real systems. It does not show how to identify difficult questions, how to access unseen replies or how to save time. It constrains selectors of measured words, never arbitrary new decoders, newly checked locations or improved model outputs.
