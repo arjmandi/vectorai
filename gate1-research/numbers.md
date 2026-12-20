@@ -19,3 +19,62 @@ For a fixed reader and candidate set, the new rule weakly reduces the **estimate
 3. Reconstruct in the isolated worker. Every read gets one record and fresh prompts. Verify status against the source in the grader only. Report the cost of the public flags, every fit including candidate selection, the full packet, the answer stage and an actual failure. Count any paid precomputation only once per deployment policy.
 
 This is an allocation test. Any gain shared with direct readers belongs to the design of the writer.
+
+## A deterministic check on the change of loss
+
+Let $\pi$ keep each public direction containing a decimal digit distinct and send every other direction to the same symbol. The numeric substitution count $D(x,y)$ is just Hamming distance between $\pi(x)$ and $\pi(y)$. It is a pseudometric on sequences of directions. In particular swapping two nonnumeric directions costs zero. For true pieces $t$, writer estimates $r$, initial choices $u$ under the original loss and $v$ after the change, put $e=D(t,r)$ and $g=D(r,u)-D(r,v)$. The same feasible menu is essential. Minimization implies $g\geq0$. The triangle inequality in each direction gives
+$$
+g-2e\ \leq\ D(t,u)-D(t,v)\ \leq\ g+2e .
+$$
+Thus any estimated gain exceeding twice the writer's numeric estimation error forces a true numeric improvement at the first choices. When $e=0$ the two gains agree exactly. Errors involving only other words cannot invalidate this result.
+
+Let $u',v'$ be the final lexical predictions. The same argument adds at most $D(u,u')+D(v,v')$ to the width on **each** side. This gives a sufficient criterion for a strict reduction after projection. Evaluate the bounds using the independent grader, without passing these quantities into fitting. A change at an unasked number can improve the count without improving any answer. Neither the location of an edit nor the annotations are assumed known, so this is not a bound on the verified questions.
+
+## One-pair diagnostic
+
+**At 704 bytes prioritizing numbers took the field from zero to five verified pairs out of seven. The direct prior rose from three to six.** This is one previously seen development collection, so no resampling interval would be meaningful. The original verified six with full states. The eight changed positions include four targeted positions. We verified all 160 records and replayed the previous 768-byte pilot digests.
+
+[Every method](number-pilot-summary.csv) · [Paired records](number-pilot-pairs.csv) · [Bounds](number-pilot-bounds.csv) · [Verification](number-pilot-audit.json) · [Stage costs](number-pilot-costs.csv) · [Written packets](number-dev-writes/) · [Read responses](number-dev/)
+
+| Bytes and writer | Field error | Best direct error | Verified field / 7 | Best direct / 7 | Field edited sites correct in both / 8 |
+|---|---:|---:|---:|---:|---:|
+| 704, original | 41.826% | 41.758% stack | 0 | 3 prior | 3 |
+| 704, protect digits | 45.940% | 43.013% single | 5 | 6 prior | 7 |
+| 768, original | 12.527% | 9.655% single | 6 | 6 prior | 8 |
+| 768, protect digits | 12.527% | 10.605% selector | 6 | 6 prior | 8 |
+
+At 704 B the low-rate change eliminated eight field digit errors, three in the original and five in the edited record. There were zero numeric errors in its inverse estimate and no numeric changes in the final projection for either selected field fit. The inequality therefore predicts exactly these gains. The price was **29 fewer correct pieces** overall, from 918 to 889 of 1,044. The prior also traded seven correct pieces overall for one fewer digit error. No compressed method got an exact 48-word paired window at this rate.
+
+At position 4 the year changes from **1966 to 1975**. The first field policy decoded 1972 and 1976. Protecting digits changed those guesses to **1994 and 1978**, still wrong. Both answers selected [4, 5). The revised direct prior preserved the required years at this position and verified both. See the [original](number-dev/00-704-before.json) and [edit](number-dev/00-704-after.json). At 768 B the field's packets remained identical under both objectives and that pair was correct.
+
+One pair at 704 B costs 1,408 B, comprising 64 header bytes, 808 for regions and 4,288 sign bits. At 768 B the sign count rises to 5,312. The shared flag table marks 1,694 of 50,265 entries and occupies 50,265 bytes in memory. Creation took 0.073 seconds. At 704 B the digit fits and reads summed to 5.61 and 4.14 seconds for the field, 4.02 and 4.04 for the prior. Fits for the selector with shared preparation took 23.77 seconds and its reads took 3.46. Peak RSS reached 1,159,036,928 bytes for writing, 1,435,172,864 for reading and 1,488,715,776 for grading. Device peaks are in the cost and audit files. Preserve the plan for all seven development pairs. Do not select the better rate after grading.
+
+## Can another measurement schedule recover the same site?
+
+This [diagnostic](number_options.py) uses the source only after all digit and original fits have been graded. The four schedules per reader use active or broad priors, each with threshold shift 384 or zero. Switching the final lift from hard to soft cannot change the argmax immediately before that lift. It can change the final words. The diagnostic applies only at that first decision. All selected packet hashes and first-choice totals must replay. No diagnostic choice is saved as a new deployed method.
+
+For a fixed reader and collection, let $a_{jk}$ indicate correctness of choice $j$ at edited site $k$ in the first version and $b_{lk}$ that of choice $l$ in the second. There are four choices per side. For the direct union let each side also choose the program independently, giving 56 choices per side. The same schedule applies at every position of the record. The largest count that any selection from that menu can attain is
+
+$$
+B=\max_{j,l}\sum_k a_{jk}b_{lk}.
+$$
+
+With $R=\sum_k\max_{j,l}a_{jk}b_{lk}$, a selected count $S$ out of $n$ has the decomposition
+
+$$
+n-S=(n-R)+(R-B)+(B-S).
+$$
+
+All three terms are nonnegative. They count sites impossible under the menu, extra sites lost because one schedule pair must serve every site, and the remaining gap to the best joint choice. The last choice knows both versions and the correct labels. Its gap need not be achievable by a legal independent writer. Compute this separately on all changed sites and on the subset tied to questions. Generic state codecs have no comparable first discrete direction and stay in the actual endpoint competition. [Tests](test_number_options.py) include a case with all three losses.
+
+### Pilot result with all four schedules
+
+[Every changed first choice](number-pilot-options.json) · [Menu limits](number-pilot-limits.csv)
+
+The remaining missed year is available under another paid plan. With the active frequency prior and zero shift, five signs before and seven after leave **one** compatible direction at position 4 in each version. All 15 lexical readers then recover **1966 → 1975**. The protected field instead chose the shifted active plan, with three and two compatible directions, and missed both versions.
+
+There is a direct conflict in the first version. Position 4 gives 1966 under the field **only** on the active unshifted plan. At position 433 the field gives 2015 **only** on the shifted active plan. The same conflict occurs for the prior. One global schedule cannot do both. The field has another conflict after editing. Position 4 then needs one of the two unshifted plans, while position 457 needs the shifted active plan.
+
+At 704 bytes all eight sites are reachable one by one. The field can get at most seven together and at most three of four targets. The protected field attained both limits. Even a label-informed choice over all 56 direct possibilities per side gets at most seven total sites, but the prior can get all four targets. At 768 bytes all eight sites and four targets can be correct together for both. Regeneration took 26.37 seconds with peak RSS 872,071,168 bytes. These are first decisions on one development source. They say nothing conclusive about the later contextual reconstruction or the other six pairs.
+
+A better selector over these four global schedules cannot close that last gap at 704 B. A local change of shift could. It must either be predictable from the decoded prefix or have its location and value charged to the record. Any reduction in sign capacity also has to be counted.

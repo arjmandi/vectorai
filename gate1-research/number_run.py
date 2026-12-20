@@ -7,6 +7,7 @@ import resource
 from time import perf_counter as clock
 
 import numpy as np
+from angular_bias import angular, inputs
 from counter_check import scores
 from counter_data import MANIFEST, split
 from counter_head import bundle
@@ -15,6 +16,7 @@ from counter_reader import METHODS
 from counter_trial import MODULES, SIDES, names, teacher, trace_case
 from counter_write import ARMS
 from drop_data import align
+from number_bound import certificate, distance
 from number_fit import AIMS, RATES, checked, flags, location
 from public_worker import worker
 from relation_assets import shared
@@ -69,6 +71,11 @@ def question(raw, source, meta, mask, assets, client):
     prompts = [q["question"] for q in doc.question_rows]
     pos = meta["positions"]
     ref = teacher(doc, h, assets, prompts, pos)
+    m, _, p, d, *_ = assets
+    _, _, guess0 = angular(inputs(h, m, p, d, False), p, d, 2.0, 0.9, 1.0)
+    if hashlib.sha256(guess0.astype("<i4").tobytes()).hexdigest() != source["estimated"]:
+        raise ValueError("Inverse estimate changed")
+    estimation_error = distance(doc.ids, guess0, mask)
     modes = {}
     for aim, policy in source["modes"].items():
         outcomes = {}
@@ -79,10 +86,13 @@ def question(raw, source, meta, mask, assets, client):
             item = measure(doc, tok, h, meta, pred, ref, clock() - t)
             if name in METHODS:
                 item["first_edits"] = [int(pred["first"][j] == doc.ids[j]) for j in pos]
+                item["projected_digits"] = distance(pred["ids"], pred["first"], mask)
+                if distance(pred["first"], guess0, mask) != trial["write"]["digit_mismatch"]:
+                    raise ValueError("Read disagreed with the measured digit loss")
             for k, output in (("digits", "ids"), ("first_digits", "first")):
                 guess = pred[output]
                 if len(guess):
-                    item[k] = int(((guess != doc.ids) & (mask[guess] | mask[doc.ids])).sum())
+                    item[k] = distance(doc.ids, guess, mask)
             item["miss"] = trace_case(doc, tok, pred["ids"], item["trace"])
             item["sha256"] = trial["sha256"]
             outcomes[name] = item
@@ -92,6 +102,7 @@ def question(raw, source, meta, mask, assets, client):
         side=side,
         cap=cap,
         source=digest(receipt),
+        inverse_errors=estimation_error,
         teacher=ref,
         modes=modes,
         grader_peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
@@ -99,11 +110,32 @@ def question(raw, source, meta, mask, assets, client):
     )
 
 
+def bounds(row, source):
+    results = {}
+    for mode in (*METHODS, "selector"):
+        keys = [mode if mode != "selector" else source["modes"][a]["selected"] for a in AIMS]
+        a, b = [row["modes"][name]["outcomes"][k] for name, k in zip(AIMS, keys, strict=True)]
+        u, v = [
+            source["modes"][name]["outcomes"][k]["write"]["digit_mismatch"]
+            for name, k in zip(AIMS, keys, strict=True)
+        ]
+        results[mode] = certificate(
+            u - v,
+            row["inverse_errors"],
+            a["projected_digits"],
+            b["projected_digits"],
+            a["first_digits"] - b["first_digits"],
+            a["digits"] - b["digits"],
+        )
+    return results
+
+
 def validate(row, source, meta):
     i, side, cap = [source[k] for k in ("i", "side", "cap")]
     if (row["i"], row["side"], row["cap"]) != (i, side, cap):
         raise ValueError("Changed source")
     verify(location(i, cap, side)[0], row["source"])
+    bounds(row, source)
     ref = row["teacher"]
     n = len(meta["positions"])
     old = (

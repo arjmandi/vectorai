@@ -7,7 +7,7 @@ from collections import Counter
 from counter_report import ALL, PRIMARY, RIVALS, arm, cost, disagreements, pair, weigh
 from counter_trial import SIDES
 from number_fit import AIMS, MANIFEST, RATES
-from number_run import record, validate, writer_rows
+from number_run import bounds, record, validate, writer_rows
 from qa_report import DRAWS, draws, gain
 from surface_fit import ROOT
 
@@ -173,6 +173,12 @@ def main():
     if len(all_tests) != FAMILY:
         raise ValueError("Incomplete testing family")
     stem = "number-pilot" if args.pilot else "number"
+    certificates = [
+        dict(i=i, cap=cap, side=side, method=m, **limits)
+        for (i, cap, side), row in reads.items()
+        for m, limits in bounds(row, writes[i, cap, side]).items()
+    ]
+    save_csv(ROOT / f"{stem}-bounds.csv", certificates)
     for label, table in (("summary", summary), ("costs", prices), ("pairs", pairs)):
         save_csv(ROOT / f"{stem}-{label}.csv", table)
     if not args.pilot:

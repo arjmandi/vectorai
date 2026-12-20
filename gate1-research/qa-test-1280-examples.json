@@ -1,0 +1,476 @@
+{
+  "best": "selector",
+  "cases": {
+    "all_failed": {
+      "cap": 1280,
+      "expected": "plants",
+      "field": {
+        "arm": "field",
+        "at_reference": "plants",
+        "errors": 107,
+        "near": 120,
+        "original": "share",
+        "replacement": "help",
+        "response": "scientists classified fungi as members of the these royal",
+        "sha256": "60609525b6068b8087b29bdf9de1e5bffcee934075a598fff474378cd53eefe2",
+        "trace": {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+          "range": [
+            109,
+            118
+          ],
+          "verified": 0
+        },
+        "true_lexical": "plants"
+      },
+      "i": 0,
+      "j": 0,
+      "other_success": [],
+      "positions": [
+        [
+          125,
+          126
+        ],
+        [
+          133,
+          134
+        ],
+        [
+          156,
+          157
+        ],
+        [
+          166,
+          167
+        ]
+      ],
+      "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+      "question": "Fungi were originally classified as",
+      "selector": {
+        "arm": "iter16",
+        "at_reference": "plants",
+        "errors": 108,
+        "near": 120,
+        "original": "share",
+        "replacement": "help",
+        "response": "scientists classified fungi as members of the these royal",
+        "sha256": "cad3bdc4ae8c929b49680d5ce1b1a8cfa554a492c259a4af6a4a850f17fafd8e",
+        "trace": {
+          "correct_surface": 0,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+          "range": [
+            109,
+            118
+          ],
+          "verified": 0
+        },
+        "true_lexical": "plants"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "0a0ec2a2df0d42bfa7129a601757b8f0",
+        "range": [
+          109,
+          118
+        ],
+        "verified": 0
+      }
+    },
+    "direct": {
+      "cap": 1280,
+      "expected": "balanced forces",
+      "field": {
+        "arm": "field",
+        "at_reference": "balanced forces",
+        "errors": 32,
+        "near": 43,
+        "original": "occurs",
+        "replacement": "occur",
+        "response": "both vehicles are moving in the same direction before and after t",
+        "sha256": "3ca3febbc9499e1e8b63c21fff2d3230cf980d64634c723dcbefeca0c63ad01f",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "143b12cbb2b642c487b93c881dc994be",
+          "range": [
+            736,
+            749
+          ],
+          "verified": 0
+        },
+        "true_lexical": "balanced forces"
+      },
+      "i": 147,
+      "j": 3,
+      "other_success": [
+        "local",
+        "selector"
+      ],
+      "positions": [
+        [
+          127,
+          129
+        ],
+        [
+          131,
+          133
+        ]
+      ],
+      "qid": "143b12cbb2b642c487b93c881dc994be",
+      "question": "equal and opposite forces that act on the same object",
+      "selector": {
+        "arm": "local",
+        "at_reference": "balanced forces",
+        "errors": 18,
+        "near": 22,
+        "original": "act",
+        "replacement": "acts",
+        "response": "balanced forces",
+        "sha256": "330b24d96a20aa02b5002b9b7e7e5d996b8bc98c922d5b18b9813d45c5efee97",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "qid": "143b12cbb2b642c487b93c881dc994be",
+          "range": [
+            131,
+            133
+          ],
+          "verified": 1
+        },
+        "true_lexical": "balanced forces"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "143b12cbb2b642c487b93c881dc994be",
+        "range": [
+          131,
+          133
+        ],
+        "verified": 1
+      }
+    },
+    "same": {
+      "cap": 1280,
+      "expected": "600 million years ago",
+      "field": {
+        "arm": "field",
+        "at_reference": "600 million years ago",
+        "errors": 107,
+        "near": 302,
+        "original": "evolved",
+        "replacement": "young",
+        "response": "600 million years ago",
+        "sha256": "60609525b6068b8087b29bdf9de1e5bffcee934075a598fff474378cd53eefe2",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+          "range": [
+            304,
+            308
+          ],
+          "verified": 1
+        },
+        "true_lexical": "600 million years ago"
+      },
+      "i": 0,
+      "j": 2,
+      "other_success": [
+        "local",
+        "once",
+        "one",
+        "fixed",
+        "stack",
+        "tied",
+        "deep",
+        "iter16",
+        "selector"
+      ],
+      "positions": [
+        [
+          304,
+          308
+        ]
+      ],
+      "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+      "question": "When did the earliest fungi evolve?",
+      "selector": {
+        "arm": "iter16",
+        "at_reference": "600 million years ago",
+        "errors": 108,
+        "near": 302,
+        "original": "evolved",
+        "replacement": "young",
+        "response": "600 million years ago",
+        "sha256": "cad3bdc4ae8c929b49680d5ce1b1a8cfa554a492c259a4af6a4a850f17fafd8e",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+          "range": [
+            304,
+            308
+          ],
+          "verified": 1
+        },
+        "true_lexical": "600 million years ago"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "8dbf8e430a41479ba9be2c4fc05c0e3a",
+        "range": [
+          304,
+          308
+        ],
+        "verified": 1
+      }
+    },
+    "teacher_gained": {
+      "cap": 1280,
+      "expected": "All substances are made of atoms.",
+      "field": {
+        "arm": "field",
+        "at_reference": "all substances are made of atoms",
+        "errors": 51,
+        "near": 360,
+        "original": "consists",
+        "replacement": "follows",
+        "response": "all substances are made of atoms",
+        "sha256": "229aee39abba500c10b9d404b5b7ce97144984db4fb52750806b1a61a8f4689f",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "4aa42bfe39ac48b5904dde75d9652320",
+          "range": [
+            365,
+            371
+          ],
+          "verified": 1
+        },
+        "true_lexical": "all substances are made of atoms"
+      },
+      "i": 4,
+      "j": 4,
+      "other_success": [
+        "local",
+        "one",
+        "stack",
+        "tied",
+        "deep",
+        "iter16",
+        "selector"
+      ],
+      "positions": [
+        [
+          365,
+          371
+        ]
+      ],
+      "qid": "4aa42bfe39ac48b5904dde75d9652320",
+      "question": "Which statement is part of Daltons atomic theory?",
+      "selector": {
+        "arm": "local",
+        "at_reference": "all substances are made of atoms",
+        "errors": 47,
+        "near": 360,
+        "original": "consists",
+        "replacement": "follows",
+        "response": "all substances are made of atoms",
+        "sha256": "ea88b6d28f2f029a7858145be856aa8cfd8886a4875ccc4ae0a6102b36d1972c",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "4aa42bfe39ac48b5904dde75d9652320",
+          "range": [
+            365,
+            371
+          ],
+          "verified": 1
+        },
+        "true_lexical": "all substances are made of atoms"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "4aa42bfe39ac48b5904dde75d9652320",
+        "range": [
+          472,
+          477
+        ],
+        "verified": 0
+      }
+    },
+    "teacher_lost": {
+      "cap": 1280,
+      "expected": "Aristotle",
+      "field": {
+        "arm": "field",
+        "at_reference": "aristotle",
+        "errors": 51,
+        "near": 109,
+        "original": "was",
+        "replacement": "is",
+        "response": "democritus",
+        "sha256": "229aee39abba500c10b9d404b5b7ce97144984db4fb52750806b1a61a8f4689f",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "186b296984da491980ff1b00b1ec550b",
+          "range": [
+            17,
+            21
+          ],
+          "verified": 0
+        },
+        "true_lexical": "aristotle"
+      },
+      "i": 4,
+      "j": 1,
+      "other_success": [],
+      "positions": [
+        [
+          116,
+          117
+        ],
+        [
+          129,
+          130
+        ],
+        [
+          142,
+          143
+        ]
+      ],
+      "qid": "186b296984da491980ff1b00b1ec550b",
+      "question": "philosopher who thought the idea of the atom was ridiculous",
+      "selector": {
+        "arm": "local",
+        "at_reference": "aristotle",
+        "errors": 47,
+        "near": 109,
+        "original": "was",
+        "replacement": "is",
+        "response": "democritus",
+        "sha256": "ea88b6d28f2f029a7858145be856aa8cfd8886a4875ccc4ae0a6102b36d1972c",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "186b296984da491980ff1b00b1ec550b",
+          "range": [
+            17,
+            21
+          ],
+          "verified": 0
+        },
+        "true_lexical": "aristotle"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "qid": "186b296984da491980ff1b00b1ec550b",
+        "range": [
+          116,
+          117
+        ],
+        "verified": 1
+      }
+    }
+  },
+  "elapsed_s": 41.62947204092052
+}

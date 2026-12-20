@@ -1,5 +1,22 @@
 # Gate 1 research status
 
+## 2026-12-20 09:55 UTC · When better reconstruction still loses answers
+
+**Gate 1 remains open.** The field won 0/2 textbook and 0/11 multi-step comparisons. Scores show the field versus the best direct method.
+
+| Held study | Packets checked | Verified answers | State error |
+|---|---:|---:|---:|
+| [374 textbook passages](qa-test-1280.md), 1,280 B | 4,862 | 298 vs 299 of 1,436 | 18.0482% vs 18.0078% |
+| [36 MuSiQue-Ans contexts](hop-held-fixed.md), 2,048 B | 576 | 2 vs 2 of 36 | 5.8352% vs 5.6832% centered |
+
+Both textbook readers preserved “balanced forces,” yet the field selected a passage about vehicles. At 2,048 bytes the field gained 64 answers and lost 16. All 16 losses occurred despite better states and more correct words.
+
+On MuSiQue-Ans, the field and one direct update verified the same 21/78 steps and 5/36 chains. The field missed 20 originals despite exact states. On raw wording, [correcting earlier answers](hop-cascade.md) reduced verified steps from 22 to 21 and preserved the same five chains.
+
+[Counts and attention together](counter-messages.md) changed a year’s ending from 75 to 76. Removing either restored 75. In [one 704-byte pilot](numbers.md), protecting digits raised paired successes from 0/7 to 5/7 for the field and 3/7 to 6/7 for the prior. All eight edits were individually recoverable, but a global schedule could recover at most seven together. Next, [test two local settings](zones.md) on development data.
+
+[All three jobs resumed](restart.md) and passed their stopping points. At 09:49 UTC, receipts covered [26/52 relation collections](relation-held/) at 1,792 bytes, [24/34 date pairs](counter-held/) at 896 bytes and [13/36 multi-step contexts](hop-held/) at the lower rate. All six locks verified. Lint and 547 tests passed.
+
 ## 2026-12-20 08:55 UTC · Tracking dates through edits
 
 **Gate 1 remains open.** All 1,360 [date records](counter-held-768.md) passed validation across 34 reserved pairs at 768 bytes per version. The field verified 136 of 263 answers in both versions, compared with 152 for the direct frequency prior. The gap was −6.08 percentage points (paired 95% limits −11.24 to −2.54). State error was 15.509% for the field and 15.138% for the direct selector. The field won none of seven adjusted comparisons.

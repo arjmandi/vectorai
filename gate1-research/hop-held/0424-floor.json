@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 24.157035292009823,
+  "cap": 1836,
+  "center": 247214.435178919,
+  "encoder_s": 0.35869054100476205,
+  "energy": 688679.6348142418,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.26595595804974437,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.2657859589671716
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 0,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1286,
+      "feasible": -1,
+      "first": 1286,
+      "last": 1,
+      "lex_s": 1.9215950419893488,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 2.5976742079947144,
+      "read_s": 5.760375457932241,
+      "sha256": "3d8554c1777a874c6dc485f7c4a7545c3adc64cca2bcc73b3e0c19287e7bedce",
+      "solve_s": 1.241106207948178,
+      "sse": 36795.40463980715,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1855",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.769022625056095,
+      "whole_chain": 0,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.540246041957289,
+        "lifts": 1,
+        "options": [
+          36795.40463980715,
+          36795.40463980715,
+          36795.40463980715,
+          36795.40463980715
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 36795.40463980715,
+        "write_s": 6.14922891696915
+      }
+    },
+    "exact": {
+      "all_supports": 0,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1286,
+      "feasible": -1,
+      "first": 1286,
+      "last": 1,
+      "lex_s": 1.9960338330129161,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.793656458030455,
+      "read_s": 7.773717541014776,
+      "sha256": "c50430fab01b5fcad971a3e332513387aea5a2d1c756aa8c8c64a1c168a42eb7",
+      "solve_s": 1.9840272499714047,
+      "sse": 36795.40463980715,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1855",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 7.784735499997623,
+      "whole_chain": 0,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.4836964580463246,
+        "lifts": 1,
+        "options": [
+          36795.40463980715,
+          36795.40463980715,
+          36795.40463980715,
+          36795.40463980715
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 36795.40463980715,
+        "write_s": 7.092679333058186
+      }
+    },
+    "field": {
+      "all_supports": 0,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1333,
+      "feasible": -1,
+      "first": 1333,
+      "last": 1,
+      "lex_s": 3.6664914580760524,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 5.351038666907698,
+      "read_s": 13.018012999906205,
+      "sha256": "c9c347cd69332f3fa9722b73ee13104913b95a62e38f1bfb4471020702e36274",
+      "solve_s": 4.000482874922454,
+      "sse": 24080.607971854046,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 13.049623250029981,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 4.645385832991451,
+        "lifts": 2,
+        "options": [
+          24080.607971854046,
+          24352.60589608113,
+          24080.607971854046,
+          24352.60589608113
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 24080.607971854046,
+        "write_s": 9.254368708003312
+      }
+    },
+    "frozen": {
+      "all_supports": 0,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1335,
+      "feasible": -1,
+      "first": 1335,
+      "last": 1,
+      "lex_s": 2.1291603749850765,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.865584791987203,
+      "read_s": 6.751205459004268,
+      "sha256": "4c3f66bd7372b778a022148dcd2f7d810e59d088e2ed077df13b802ba52c08bc",
+      "solve_s": 0.7564602920319885,
+      "sse": 23215.043834659835,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.795578208984807,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.7166406250325963,
+        "lifts": 2,
+        "options": [
+          23215.043834659835,
+          23306.36911599421,
+          23215.043834659835,
+          23306.36911599421
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 23215.043834659835,
+        "write_s": 5.325623500044458
+      }
+    },
+    "long": {
+      "all_supports": 0,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1333,
+      "feasible": -1,
+      "first": 1333,
+      "last": 1,
+      "lex_s": 2.235870083095506,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.212882916908711,
+      "read_s": 8.177164583001286,
+      "sha256": "94bfce03c85ea68f10a6e73ead68dd71e6f28317be097fd7624840da1c76791f",
+      "solve_s": 2.7284115829970688,
+      "sse": 24080.607971854046,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.202439166954719,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 3.2111327089369297,
+        "lifts": 1,
+        "options": [
+          24080.607971854046,
+          24080.607971854046,
+          24080.607971854046,
+          24080.607971854046
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 24080.607971854046,
+        "write_s": 7.820115583948791
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 437,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.0834593750769272,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.3739412499126047,
+      "read_s": 5.461870957980864,
+      "sha256": "884e74862423c796849e99c75c413c11585c58ae87bf01d3b8993649e2ef298c",
+      "solve_s": 0.004470332991331816,
+      "sse": 184039.31178984014,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1165,
+          "b": 1166,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2004",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael John Gani",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 442,
+          "b": 444,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "15 15",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.470104125095531,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.6132428749697283,
+        "lifts": 1,
+        "options": [
+          184039.31178984014
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1804,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14432,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1441
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 184039.31178984014,
+        "write_s": 0.6132428749697283
+      }
+    },
+    "nominal": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1253,
+      "feasible": -1,
+      "first": 1253,
+      "last": 0,
+      "lex_s": 1.8447497910819948,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 2.8411734589608386,
+      "read_s": 5.226382625056431,
+      "sha256": "f56aca3f9b4eb2b8d3e7ae413a16fb2b93c5ca2ceb1235f8431a024f1ed54a53",
+      "solve_s": 0.5404593750135973,
+      "sse": 46350.335380994555,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1145,
+          "b": 1150,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "March 17, 1849",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gustier Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.5,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.231823666021228,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.5092639999929816,
+        "lifts": 1,
+        "options": [
+          46350.335380994555,
+          46350.335380994555,
+          46350.335380994555,
+          46350.335380994555
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 46350.335380994555,
+        "write_s": 5.118246875004843
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 337,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.9675442499574274,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.37747208296787,
+      "read_s": 5.351218499941751,
+      "sha256": "cc1e8a0057537522ff120231f6d8752be5bb46cae998e78612e113b1ac59aeb5",
+      "solve_s": 0.006202167016454041,
+      "sse": 192011.9571324742,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 805,
+          "b": 807,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2006 2006",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1137,
+          "b": 1144,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "H Richard James\n S Michael Robert",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1145,
+          "b": 1147,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "week three",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.356243000016548,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0166378750000149,
+        "lifts": 1,
+        "options": [
+          192011.9571324742
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1804,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14432,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1441
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 192011.9571324742,
+        "write_s": 0.0166378750000149
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 99,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.945596040925011,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.928099292097613,
+      "read_s": 5.875603625085205,
+      "sha256": "b95f56cb2181bdab6ec6b6590630abdbaf4c1dfd2a574462ed2a07b44fbd7800",
+      "solve_s": 0.0019082920625805855,
+      "sse": 220299.26653334673,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1124,
+          "b": 1126,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "month president",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1213,
+          "b": 1216,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington Washington",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1213,
+          "b": 1216,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington Washington",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.949986083083786,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.008223084034398198,
+        "lifts": 1,
+        "options": [
+          220299.26653334673
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1804,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14432,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1441
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 220299.26653334673,
+        "write_s": 0.008223084034398198
+      }
+    },
+    "phase": {
+      "all_supports": 0,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1334,
+      "feasible": -1,
+      "first": 1334,
+      "last": 1,
+      "lex_s": 1.661010125069879,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 2.6135677499696612,
+      "read_s": 5.35310854203999,
+      "sha256": "102ac2d4d5539db19b94ef9c064ae8dd2043e5de8f8c1daf1a484e3c9308eb63",
+      "solve_s": 1.0785306670004502,
+      "sse": 23804.637914104256,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.360042041982524,
+      "whole_chain": 0,
+      "write": {
+        "calls": 8,
+        "fit_s": 2.0072449169820175,
+        "lifts": 2,
+        "options": [
+          23804.637914104256,
+          24212.96789498649,
+          23804.637914104256,
+          24212.96789498649
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 23804.637914104256,
+        "write_s": 6.616227791993879
+      }
+    },
+    "prior": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1253,
+      "feasible": -1,
+      "first": 1253,
+      "last": 0,
+      "lex_s": 3.1088755410164595,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 4.893233084003441,
+      "read_s": 8.932538749999367,
+      "sha256": "e2a18887a5bd5ca12fdaf1f6f258e7f0be9dc3931b0337e61502bd8b387b6fa6",
+      "solve_s": 0.9304301249794662,
+      "sse": 46350.335380994555,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1145,
+          "b": 1150,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "March 17, 1849",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gustier Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.5,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.948603125056252,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.3048619580222294,
+        "lifts": 1,
+        "options": [
+          46350.335380994555,
+          46350.335380994555,
+          46350.335380994555,
+          46350.335380994555
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 46350.335380994555,
+        "write_s": 4.913844833034091
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 417,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.3133270411053672,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.0714997499017045,
+      "read_s": 5.386710457969457,
+      "sha256": "14727becfa8aebe1a140ee3e902546cbfd1ca00abf8dfb3a4afc496f2bf71161",
+      "solve_s": 0.0018836669623851776,
+      "sse": 188338.78070788877,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 209,
+          "b": 212,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "20 Monday 2006",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Richard Richard Gani",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 212,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "20 Monday 2006",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.394502124981955,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.017770084086805582,
+        "lifts": 1,
+        "options": [
+          188338.78070788877
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1804,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14432,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1441
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 188338.78070788877,
+        "write_s": 0.017770084086805582
+      }
+    },
+    "single": {
+      "all_supports": 0,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1335,
+      "feasible": -1,
+      "first": 1335,
+      "last": 1,
+      "lex_s": 2.933081499999389,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 4.977098208037205,
+      "read_s": 8.712705916026607,
+      "sha256": "f5440739f8ab91ee04627f74d7d1cda1165aae92757aaaceaacbcf92c4d24e75",
+      "solve_s": 0.8025262079900131,
+      "sse": 23306.36911599421,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.730349041055888,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.46468462503980845,
+        "lifts": 1,
+        "options": [
+          23306.36911599421,
+          23306.36911599421,
+          23306.36911599421,
+          23306.36911599421
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 23306.36911599421,
+        "write_s": 5.07366750005167
+      }
+    },
+    "stack": {
+      "all_supports": 0,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1330,
+      "feasible": -1,
+      "first": 1330,
+      "last": 1,
+      "lex_s": 2.269067667075433,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 3.071777749923058,
+      "read_s": 6.434845334035344,
+      "sha256": "d8bd38fa44b47638733ce654ae5ff442c2d31f36e5399c5c450deb0f38446e9e",
+      "solve_s": 1.0939999170368537,
+      "sse": 24982.006679619786,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.442594125051983,
+      "whole_chain": 0,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.9905050829984248,
+        "lifts": 1,
+        "options": [
+          24982.006679619786,
+          24982.006679619786,
+          24982.006679619786,
+          24982.006679619786
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 24982.006679619786,
+        "write_s": 5.599487958010286
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 57,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.293015791918151,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 4.077225374989212,
+      "read_s": 6.372106208931655,
+      "sha256": "9e5099799e139338fd7f7e68e0775df94d8a65a87960fdf399b5e467786187a0",
+      "solve_s": 0.0018650420242920518,
+      "sse": 229605.92973549364,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 60,
+          "b": 73,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John thean\n... John, John John Lee Paul",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 69,
+          "b": 73,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John John Lee Paul",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 0.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 67,
+          "b": 68,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.385071916971356,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0552982910303399,
+        "lifts": 1,
+        "options": [
+          229605.92973549364
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1734,
+          "channels": 32,
+          "fill_bits": 21,
+          "header": 32,
+          "padding": 70,
+          "quantized_bits": 13851,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 229605.92973549364,
+        "write_s": 0.0552982910303399
+      }
+    },
+    "time": {
+      "all_supports": 0,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1333,
+      "feasible": -1,
+      "first": 1333,
+      "last": 1,
+      "lex_s": 1.83476158301346,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1485815808,
+      "pieces": 1443,
+      "possible": 2,
+      "qa_s": 2.8346951669082046,
+      "read_s": 6.232956791995093,
+      "sha256": "d3fc86099bbfb257559c31f0dafc6ed4fcacd26add04e63ded3712f26c642ec5",
+      "solve_s": 1.5635000420734286,
+      "sse": 24080.607971854046,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 984,
+          "b": 986,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1955",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 0.0,
+          "truth": "10 June 1819",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 991,
+          "b": 995,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Gustave Courbet",
+          "support": [
+            946,
+            1013
+          ],
+          "token_f1": 1.0,
+          "truth": "Gustave Courbet",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 209,
+          "b": 213,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "10 June 1819",
+          "support": [
+            192,
+            317
+          ],
+          "token_f1": 1.0,
+          "truth": "10 June 1819",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.237408874905668,
+      "whole_chain": 0,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.5942259159637615,
+        "lifts": 1,
+        "options": [
+          24080.607971854046,
+          24080.607971854046,
+          24080.607971854046,
+          24080.607971854046
+        ],
+        "pre_s": 4.608982875011861,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1091,
+          "rounding": 0,
+          "signs": 5704,
+          "translated": 3609
+        },
+        "setting": "raw",
+        "sse": 24080.607971854046,
+        "write_s": 6.203208790975623
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "floor",
+  "receipt": "4488d4bb30ea0e779fc9460596092558cceb6da4cba01efd7aeb3bfa9b043305",
+  "selected": "frozen",
+  "source": {
+    "bytes": 5974,
+    "group": 424,
+    "i": 424,
+    "n": 1443,
+    "paragraphs": 20,
+    "sha256": "ecbb1ce516ca76d0d8c6713f9727f5eb86d7f60aaf066bdf93d7149108bceb9b",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "25e1a58ead3b4192aa7cdb5e28b3fcfb62a2521bc9b61f4ca41709394f417f6a",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 1,
+    "correct": 1443,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1443,
+    "possible": 2,
+    "read_s": 9.18216970807407,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 984,
+        "b": 986,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "1855",
+        "support": [
+          192,
+          317
+        ],
+        "token_f1": 0.0,
+        "truth": "10 June 1819",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 991,
+        "b": 995,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Gustave Courbet",
+        "support": [
+          946,
+          1013
+        ],
+        "token_f1": 1.0,
+        "truth": "Gustave Courbet",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 209,
+        "b": 213,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "10 June 1819",
+        "support": [
+          192,
+          317
+        ],
+        "token_f1": 1.0,
+        "truth": "10 June 1819",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 144.6356466250727,
+  "wording": {
+    "all_supports": 1,
+    "chain": 1,
+    "correct": 1443,
+    "extra_s": 2.283393405377865e-05,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1443,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 984,
+        "b": 986,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "1855",
+        "support": [
+          192,
+          317
+        ],
+        "token_f1": 0.0,
+        "truth": "10 June 1819",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 991,
+        "b": 995,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Gustave Courbet",
+        "support": [
+          946,
+          1013
+        ],
+        "token_f1": 1.0,
+        "truth": "Gustave Courbet",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 209,
+        "b": 213,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "10 June 1819",
+        "support": [
+          192,
+          317
+        ],
+        "token_f1": 1.0,
+        "truth": "10 June 1819",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1672118272
+}

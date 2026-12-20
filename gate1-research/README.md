@@ -4,6 +4,10 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Textbook at 1,280 bytes](qa-test-1280.md) · [Textbook at 2,048 bytes](qa-test-2048.md) · [Full-context multi-step questions](hop-held-fixed.md)
+
+[How two messages reverse a date](counter-messages.md) · [Limits of schedule selection](numbers.md#pilot-result-with-all-four-schedules) · [Correcting prior answers](hop-cascade.md)
+
 [Compressed signs](sign-results.md) · [Causal forecasts](sign-refresh.md) · [Full writer comparison](front-results.md)
 
 [All DROP rates](turn-held-16.md) · [Natural relations](relation-held-2048.md) · [Which errors change the answer?](relation-repairs.md)
@@ -179,6 +183,16 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Shorter header, isolated reads](compact-results.md) · [audit](compact-audit.json) | 5 seen quartets, 160 records at 448 B | 0% error, 40/40 verified, 32/40 at 224 words | Same for one update | 0 [0, 0] pp | The format fixes four versions. Measure physical cost at 416 B |
 | [Which years were measured?](counter-angles.md) · [paired limits](counter-held-768-angle-effects.csv) | Same 34 pairs, 768 B each, first choices | 222/238 edited pairs on own plan, 236 on prior plan | 219 and 237 using prior reader | +5.88 [2.10, 10.17] pp changing the field’s plan | This costs 164 correct pieces in aggregate. Check the end-to-end trade |
 | [Full measurement prices](feed.md#isolated-verification-of-580-variable-length-packets) · [all programs](feed-prices.csv) | 20 development versions, 580 packets | 399.90 B mean, 444 maximum | 399.40 B mean, 443 maximum | −0.50 [−0.65, −0.35] B with selection | Every measurement was restored. Two prior records still missed the exact state |
+| [Which side failed?](counter-cross.md) · [all crossed reads](counter-held-768-cross.json) | 34 seen pairs, 272 reads at 768 B | 136/263 on field plan, 140 on prior plan | Prior 129 on field plan, 152 on own | Plan effect on field +1.52 [−5.24, 7.05] pp | Among the original 16 misses, changing plan sufficed for 11. Five required changing both |
+| [Textbook at 1,280 B](qa-test-1280.md) · [intervals](qa-test-1280-comparisons.csv) | 374 held passages, 234,425 pieces | 18.0482% error | 18.0078% selector | −0.0404 [−0.0851, −0.0155] | 0/2 simultaneous wins |
+| [Located textbook answers](qa-test-1280-cross.json) · [changing rate](rates-test-1280-2048.csv) | Same packets, 1,436 questions | 298 | 299 selector | −0.0696 [−0.4621, 0] | Both preserved “balanced forces”. Only the selected local fit returned the correct span |
+| [Multi-step questions at 2,048 B](hop-held-fixed.md) · [paired intervals](hop-held-fixed-comparisons.csv) | 36 held MuSiQue-Ans contexts, 49,566 pieces | 5.8352% centered error | 5.6832% selector | −0.1520 [−0.4395, 0] | 0/11 simultaneous wins at this cap |
+| [Multi-step evidence](hop-held-fixed-partition.csv) · [examples](hop-held-fixed-failures.json) | Same packets | 2/36 originals, 21/78 steps, 5/36 chains | Same with one update | All 0 [0, 0] | 20 original failures had exact states. Raw words gave 22 steps |
+| [Isolate recurrence and attention](counter-messages.md) · [limits](counter-held-768-message-limits.csv) | 34 seen pairs, 768 B each version, field plan | 222/238 sites both right | 222/238 tied updates | 0 [−2.016, 0] | Either ablation restores 75 on source 26. Neither restores both years on source 20 |
+| [Protecting numbers](numbers.md#one-pair-diagnostic) · [audit](number-pilot-audit.json) | One development pair at 704 B per version | 0 → 5/7 verified pairs | 3 → 6/7 prior | −1 pair after, one source | The field loses 29 correct pieces. It still changes 1966 to 1994 |
+| [Missing multi-step evidence](hop-held-fixed.md#one-wrong-piece-in-each-missing-neighborhood) · [all replays](hop-held-fixed-witness.json) | Three failed steps, seven 2,048 B reads | Three initial errors | Same three errors | No new sample | One sign left 33 choices, zero left 50 and three left two. All three wrong pieces survived projection |
+| [Correcting previous answers](hop-cascade.md) · [raw traces](hop-held-fixed-cascade.json) | Same 36 contexts, source wording only | 22/78 with predicted history | 21/78 given correct history | Intervention −1.282 [−6.329, 2.941] | Grader diagnostic. Fully correct chains stay 5/36 by induction |
+| [First-choice limit](numbers.md#pilot-result-with-all-four-schedules) · [all choices](number-pilot-options.json) | Same development pair, 704 B | 7/8 attainable, 7 reached | 7/8 attainable, 7 prior | No interval for one source | Positions 4 and 433 need incompatible global schedules |
 
 ## Initial development diagnostic
 
