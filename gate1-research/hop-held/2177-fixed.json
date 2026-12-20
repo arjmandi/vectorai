@@ -1,0 +1,3209 @@
+{
+  "all_writes_s": 19.740678416914307,
+  "cap": 2048,
+  "center": 254847.7455455601,
+  "encoder_s": 0.30850683304015547,
+  "energy": 730528.1773321122,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.18210420897230506,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.18199962505605072
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 0,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1508,
+      "feasible": -1,
+      "first": 1508,
+      "last": 0,
+      "lex_s": 1.9405459159752354,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.360841959016398,
+      "read_s": 10.272953042062,
+      "sha256": "ca14c93edd5227c30a8db780c9a98c9e0249e3d8ca540479f66800a231c50da3",
+      "solve_s": 1.9715651670703664,
+      "sse": 4704.76472267416,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 10.282734749955125,
+      "whole_chain": 0,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.4492432500701398,
+        "lifts": 1,
+        "options": [
+          4704.76472267416,
+          4704.76472267416,
+          4704.76472267416,
+          4704.76472267416
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 4704.76472267416,
+        "write_s": 5.5245486670173705
+      }
+    },
+    "exact": {
+      "all_supports": 0,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1508,
+      "feasible": -1,
+      "first": 1508,
+      "last": 0,
+      "lex_s": 2.111330374958925,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.752895834040828,
+      "read_s": 11.70073487504851,
+      "sha256": "138352148e130868f3159f7ea9ca3f2e4e1cc344f589d0ed2a47240886db2dfb",
+      "solve_s": 2.8365086660487577,
+      "sse": 4704.76472267416,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 11.711124832974747,
+      "whole_chain": 0,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.6159099170472473,
+        "lifts": 1,
+        "options": [
+          4704.76472267416,
+          4704.76472267416,
+          4704.76472267416,
+          4704.76472267416
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 4704.76472267416,
+        "write_s": 6.691215333994478
+      }
+    },
+    "field": {
+      "all_supports": 0,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1506,
+      "feasible": -1,
+      "first": 1506,
+      "last": 0,
+      "lex_s": 1.992862083017826,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 5.843251375015825,
+      "read_s": 11.417071582982317,
+      "sha256": "50c297806880e88f693785145f0035c415185f3d9c28297c1027cf09ce3fc96d",
+      "solve_s": 3.5809581249486655,
+      "sse": 5201.320671548541,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 11.426662292098626,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 3.8982126660412177,
+        "lifts": 1,
+        "options": [
+          5201.320671548541,
+          5201.320671548541,
+          5201.320671548541,
+          5201.320671548541
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 5201.320671548541,
+        "write_s": 7.973518082988448
+      }
+    },
+    "frozen": {
+      "all_supports": 0,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1509,
+      "feasible": -1,
+      "first": 1509,
+      "last": 0,
+      "lex_s": 2.1207317920634523,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.3575977080035955,
+      "read_s": 9.284422042081133,
+      "sha256": "1cfc8fb434830097a4f33a9832952e766ba210cb7b8aef588cd35bbad0b5eb31",
+      "solve_s": 0.8060925420140848,
+      "sse": 4549.983506202327,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.293735957937315,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.28280445793643594,
+        "lifts": 1,
+        "options": [
+          4549.983506202327,
+          4549.983506202327,
+          4549.983506202327,
+          4549.983506202327
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 4549.983506202327,
+        "write_s": 4.358109874883667
+      }
+    },
+    "long": {
+      "all_supports": 0,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1506,
+      "feasible": -1,
+      "first": 1506,
+      "last": 0,
+      "lex_s": 2.4289996250299737,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 7.017601000028662,
+      "read_s": 12.688033416052349,
+      "sha256": "2ac3a9efc5e32ba365e1ff6e671104351f91aa9897ad4113313679f409fa805d",
+      "solve_s": 3.241432790993713,
+      "sse": 5201.320671548541,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 12.714677999960259,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.890272832941264,
+        "lifts": 2,
+        "options": [
+          5319.090864039962,
+          5201.320671548541,
+          5319.090864039962,
+          5201.320671548541
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "average",
+        "sse": 5201.320671548541,
+        "write_s": 6.965578249888495
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 513,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.0030770420562476,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 7.074313833029009,
+      "read_s": 9.082609792007133,
+      "sha256": "dc4995b68489d11bc7009c24d582ee21d9d6816b96ef8ae96ed18a4e463a1969",
+      "solve_s": 0.005218916921876371,
+      "sse": 187256.5090384261,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 312,
+          "b": 313,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Athens",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 558,
+          "b": 559,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hawaii",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "David Sasa",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Kong Kong",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 609,
+          "b": 611,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "US US",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 9.09934945893474,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.23436350002884865,
+        "lifts": 1,
+        "options": [
+          187256.5090384261
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              908
+            ],
+            [
+              10,
+              614
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 187256.5090384261,
+        "write_s": 0.23436350002884865
+      }
+    },
+    "nominal": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1507,
+      "feasible": -1,
+      "first": 1507,
+      "last": 0,
+      "lex_s": 2.1620832080952823,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.153479666914791,
+      "read_s": 8.952855374896899,
+      "sha256": "bd04bc420f23ebac58440104f85463ee9e12665400db2c424a4f86780b7978d4",
+      "solve_s": 0.6372924998868257,
+      "sse": 5120.968151674951,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.975314917042851,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.32783816708251834,
+        "lifts": 1,
+        "options": [
+          5120.968151674951,
+          5120.968151674951,
+          5120.968151674951,
+          5120.968151674951
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 5120.968151674951,
+        "write_s": 4.403143584029749
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 424,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.9876782089704648,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.542914791032672,
+      "read_s": 8.537682375055738,
+      "sha256": "e25689150eefc9fd75df3b408322a69ba3213e92022f1898557c899553e7ecb1",
+      "solve_s": 0.007089375052601099,
+      "sse": 198956.96070607373,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 334,
+          "b": 335,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "London",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 990,
+          "b": 993,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pakistan. Pakistan",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1386,
+          "b": 1388,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand President",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1391,
+          "b": 1392,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pakistan",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 990,
+          "b": 993,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pakistan. Pakistan",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.56193579104729,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.009757125051692128,
+        "lifts": 1,
+        "options": [
+          198956.96070607373
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              908
+            ],
+            [
+              10,
+              614
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 198956.96070607373,
+        "write_s": 0.009757125051692128
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 118,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.12767558300402,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.473773666890338,
+      "read_s": 8.604011124931276,
+      "sha256": "09dfd8495fcde8bf20b1b2b5fb4ed78b8bb8a68ed8d546f179ce0bdcc3150423",
+      "solve_s": 0.002561875036917627,
+      "sse": 226178.22208652284,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 31,
+          "b": 33,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 31,
+          "b": 33,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 837,
+          "b": 841,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the. the military",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 263,
+          "b": 271,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The theThe to,, the military",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 814,
+          "b": 817,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The The the",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.626282999990508,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0040333750657737255,
+        "lifts": 1,
+        "options": [
+          226178.22208652284
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              908
+            ],
+            [
+              10,
+              614
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 226178.22208652284,
+        "write_s": 0.0040333750657737255
+      }
+    },
+    "phase": {
+      "all_supports": 0,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1510,
+      "feasible": -1,
+      "first": 1510,
+      "last": 0,
+      "lex_s": 2.363195209065452,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 7.55149604100734,
+      "read_s": 11.208339833072387,
+      "sha256": "04d12871c8ed4b4c7f84bcbbbbb8cd9e572fc15bfd338efc5d8c991a75fddda9",
+      "solve_s": 1.2936485829995945,
+      "sse": 3831.1664064079705,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 11.221111583989114,
+      "whole_chain": 0,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.944817915908061,
+        "lifts": 1,
+        "options": [
+          3831.1664064079705,
+          3831.1664064079705,
+          3831.1664064079705,
+          3831.1664064079705
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 3831.1664064079705,
+        "write_s": 5.020123332855292
+      }
+    },
+    "prior": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1507,
+      "feasible": -1,
+      "first": 1507,
+      "last": 0,
+      "lex_s": 2.7303923750296235,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 7.354208625038154,
+      "read_s": 10.636461750022136,
+      "sha256": "c82c9d2fb366ff3353ff5c08cd2de508fc4a2751597ab30a71f8b9c4b82f39d1",
+      "solve_s": 0.5518607499543577,
+      "sse": 5120.968151674951,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 10.6464510000078,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.24913429201114923,
+        "lifts": 1,
+        "options": [
+          5120.968151674951,
+          5120.968151674951,
+          5120.968151674951,
+          5120.968151674951
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 5120.968151674951,
+        "write_s": 4.32443970895838
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 508,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.126969916978851,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.881961332983337,
+      "read_s": 9.011872667004354,
+      "sha256": "87c5e773748fa445c8eff5998d8457de3725ca0616ee6cbe2a83f3db8264e176",
+      "solve_s": 0.0029414170421659946,
+      "sse": 189920.98321941454,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 263,
+          "b": 264,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Atlanta",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 369,
+          "b": 370,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hawaii",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael Saha",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 484,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Kong Kong news director and president",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 263,
+          "b": 264,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Atlanta",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 9.026237457990646,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.008870917023159564,
+        "lifts": 1,
+        "options": [
+          189920.98321941454
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              908
+            ],
+            [
+              10,
+              614
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 189920.98321941454,
+        "write_s": 0.008870917023159564
+      }
+    },
+    "single": {
+      "all_supports": 0,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1509,
+      "feasible": -1,
+      "first": 1509,
+      "last": 0,
+      "lex_s": 1.9116082079708576,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.026507125003263,
+      "read_s": 8.65690858301241,
+      "sha256": "8c1d3cba713c01e31e7e37b3e536446ce7a85e752ec05fff08d37154317f236d",
+      "solve_s": 0.7187932500382885,
+      "sse": 4549.983506202327,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.673475957941264,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.29766200005542487,
+        "lifts": 1,
+        "options": [
+          4549.983506202327,
+          4549.983506202327,
+          4549.983506202327,
+          4549.983506202327
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 4549.983506202327,
+        "write_s": 4.372967417002656
+      }
+    },
+    "stack": {
+      "all_supports": 0,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1506,
+      "feasible": -1,
+      "first": 1506,
+      "last": 0,
+      "lex_s": 1.9643521659309044,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.401742417016067,
+      "read_s": 9.338318999973126,
+      "sha256": "c2106687c2e0b961bf1d161430519117166619b97092d308f2c775ae31411cfb",
+      "solve_s": 0.9722244170261547,
+      "sse": 5201.320671548541,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.346732042031363,
+      "whole_chain": 0,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.4681616249727085,
+        "lifts": 1,
+        "options": [
+          5201.320671548541,
+          5201.320671548541,
+          5201.320671548541,
+          5201.320671548541
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 5201.320671548541,
+        "write_s": 4.543467041919939
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 72,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.0588691249722615,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.934354415978305,
+      "read_s": 8.994907374959439,
+      "sha256": "8ab98ca564b9fd2b113e2ec615ec3a7000f6162310bf562875043a840c7467a2",
+      "solve_s": 0.001683834008872509,
+      "sse": 235928.900533764,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 568,
+          "b": 573,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Iraq Washington and Iraq",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 568,
+          "b": 573,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Iraq Washington and Iraq",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 571,
+          "b": 573,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Iraq",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 52,
+          "b": 53,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1493,
+          "b": 1494,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Iraq",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 9.036062833969481,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.023437791038304567,
+        "lifts": 1,
+        "options": [
+          235928.900533764
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2005,
+          "channels": 16,
+          "fill_bits": 20,
+          "header": 32,
+          "padding": 11,
+          "quantized_bits": 16020,
+          "rank": 5,
+          "segments": [],
+          "width": 2
+        },
+        "setting": "static",
+        "sse": 235928.900533764,
+        "write_s": 0.023437791038304567
+      }
+    },
+    "time": {
+      "all_supports": 0,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1506,
+      "feasible": -1,
+      "first": 1506,
+      "last": 0,
+      "lex_s": 2.265368958003819,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1522,
+      "possible": 4,
+      "qa_s": 6.918702541966923,
+      "read_s": 11.01861575001385,
+      "sha256": "6ccff8cff4e9658c1ae56ad05df176de22d3bb48b2e879a95cfdd63eed71cfc7",
+      "solve_s": 1.834544250043109,
+      "sse": 5319.090864039962,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 3,
+      "trace": [
+        {
+          "a": 334,
+          "b": 336,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Los Angeles",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 337,
+          "b": 338,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            321,
+            381
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 484,
+          "b": 488,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            460,
+            536
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 478,
+          "b": 480,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco",
+          "support": [
+            254,
+            319
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 741,
+          "b": 742,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mexico",
+          "support": [
+            970,
+            1026
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 11.054599165916443,
+      "whole_chain": 0,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.6483306660084054,
+        "lifts": 1,
+        "options": [
+          5319.090864039962,
+          5319.090864039962,
+          5319.090864039962,
+          5319.090864039962
+        ],
+        "pre_s": 4.075305416947231,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1163,
+          "rounding": 0,
+          "signs": 6824,
+          "translated": 4485
+        },
+        "setting": "raw",
+        "sse": 5319.090864039962,
+        "write_s": 5.723636082955636
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "93d9f87723f6c96930441822b43467fd9ee5012e4a853a2fd12aa96616348225",
+  "selected": "phase",
+  "source": {
+    "bytes": 6827,
+    "group": 2177,
+    "i": 2177,
+    "n": 1522,
+    "paragraphs": 20,
+    "sha256": "7a913d1c8aab995acd66608c6ff71f44564a9df1b7c31ed5266b2f44df216b22",
+    "steps": 4
+  },
+  "split": "held",
+  "target": "15a03ba3cabf666694eb452b1e32b62974194b38462656f91b5c2cc91af1227c",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1522,
+    "last": 0,
+    "n_steps": 4,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1522,
+    "possible": 4,
+    "read_s": 8.249525582999922,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 4,
+    "trace": [
+      {
+        "a": 334,
+        "b": 336,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Los Angeles",
+        "support": [
+          970,
+          1026
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 337,
+        "b": 338,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "California",
+        "support": [
+          321,
+          381
+        ],
+        "token_f1": 1.0,
+        "truth": "California",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 484,
+        "b": 488,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Samuel Brannan",
+        "support": [
+          460,
+          536
+        ],
+        "token_f1": 1.0,
+        "truth": "Samuel Brannan",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 478,
+        "b": 480,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "San Francisco",
+        "support": [
+          254,
+          319
+        ],
+        "token_f1": 0.0,
+        "truth": "Sacramento",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 741,
+        "b": 745,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Mexico \u2013 United States",
+        "support": [
+          970,
+          1026
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 187.8888360830024,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1522,
+    "extra_s": 1.2042000889778137e-05,
+    "last": 0,
+    "n_steps": 4,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1522,
+    "possible": 4,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 4,
+    "trace": [
+      {
+        "a": 334,
+        "b": 336,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Los Angeles",
+        "support": [
+          970,
+          1026
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 337,
+        "b": 338,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "California",
+        "support": [
+          321,
+          381
+        ],
+        "token_f1": 1.0,
+        "truth": "California",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 484,
+        "b": 488,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Samuel Brannan",
+        "support": [
+          460,
+          536
+        ],
+        "token_f1": 1.0,
+        "truth": "Samuel Brannan",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 478,
+        "b": 480,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "San Francisco",
+        "support": [
+          254,
+          319
+        ],
+        "token_f1": 0.0,
+        "truth": "Sacramento",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 741,
+        "b": 745,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Mexico \u2013 United States",
+        "support": [
+          970,
+          1026
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1709080576
+}

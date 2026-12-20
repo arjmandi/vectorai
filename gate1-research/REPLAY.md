@@ -391,3 +391,36 @@ For the [multi-step failures](hop-held-fixed.md#where-recovery-fails), run `pyth
 For the single textbook disagreement after the complete 1,280-byte evaluation, run `python "$OUT/panel_swap.py"`. It uses the two previously fitted records and all original questions. On macOS add `--cow` for the verified copy-on-write path. The local `--archived` flag reads the optional lossless concatenation of the paid records, rechecking all digests. Normal replay uses each original file. Only the grader runs one-piece interventions.
 
 After the development digit panel, run `python "$OUT/number_options.py" --pilot` for the one-pair [schedule bound](numbers.md#can-another-measurement-schedule-recover-the-same-site) and omit `--pilot` for all seven sources. This regenerates each continuous input and measurement plan, checks the deployed choices, and computes all first decisions from the paid representation. Only then does the grader calculate the cross-version upper bound.
+
+## Additional audit and selection checks
+
+* [The window analysis](qa-test-1280.md#which-score-moved) runs with `python "$OUT/panel_window.py"` after the one-piece interventions. It records logits during otherwise unchanged reads, reproduces the selected spans and checks equality on every unaffected window.
+* [The exact-rate audit](counter-held-896.md#was-this-the-same-record) runs with `python "$OUT/counter_identity.py" 896` and `python "$OUT/counter_identity.py" 768` only after both full reports. This requires all the original signed records. The canonical comparisons normalize the method identifier and checksum only, leaving the lift and measurement plan intact.
+
+The [regional schedules](zones.md) use the same seven development pairs and fixed assets as the original numeric panel. Run the measurement screen first, then the state-only writer, the isolated reads, and finally the analysis. Keep the four-plan pilot results available for the independent control tests.
+
+```sh
+python "$OUT/zone_screen.py" --pilot
+python "$OUT/zone_run.py" fit --pilot
+python "$OUT/zone_run.py" read --pilot
+python "$OUT/zone_run.py" report --pilot
+python "$OUT/zone_screen.py"
+python "$OUT/zone_run.py" fit
+python "$OUT/zone_run.py" read
+python "$OUT/zone_run.py" report
+```
+
+The packet audit requires all selected measurements to reproduce the screen's SHA-256 after recoding the method and lift tags. Screen labels are consulted by the grader only. First choices and locations are rechecked on a separate read. Only `report` accepts `--archived` to skip the raw packet checks. The four-plan and regional analyses share the same grading functions and retain distinct output paths.
+
+## Testing a second device
+
+In an independent working directory, install the pinned packages on arm64 under Python 3.13.2. The fresh source files and frozen protocol receipts must have the recorded SHA-256 values. Restore the public binding assets as for `scope-dev`. For the QA replay we used the three public arrays in [pier-kit.zip](pier-kit.zip) and the original QA direct codebooks with [this digest](qa-static.json), after finding a different digest on a fresh refit. The pinned direct codebooks are local research assets. The kit alone is insufficient to reproduce the five competing generic codecs. The [replication note](restart.md#independent-device-check) records the deviation. Do not copy scored reports or previous packets into the fresh directory.
+
+After fitting and reading the four binding development versions at both caps or the three QA development records, run the matching command. Here `REFERENCE` is the published research folder and each replay directory is the one containing the corresponding lock, results and `tmp` packet folder.
+
+```sh
+python "$REFERENCE/device_audit.py" "$REFERENCE" "$BINDING_REPLAY" scope
+python "$REFERENCE/device_audit.py" "$REFERENCE" "$QA_REPLAY" qa
+```
+
+The check requires every original and new lock dependency to match as well as a fresh packet of the stated size for each candidate. The original packets can be offline. The [binding receipt](device-scope.json) compares 272 original and fresh fits and the [QA receipt](device-qa.json) compares 39. Timing and memory are machine specific and excluded from equality checks.

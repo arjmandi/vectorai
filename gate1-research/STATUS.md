@@ -1,5 +1,17 @@
 # Gate 1 research status
 
+## 2026-12-20 10:55 UTC · Exact dates, 112 missed answer pairs
+
+**Gate 1 remains open.** All 1,360 packets passed checks on [34 held date pairs](counter-held-896.md) at 896 bytes per version. The field and direct prior recovered all 34,308 first choices, final pieces and states exactly. They verified the same 151 of 263 questions in both versions. The other 112 failed despite exact reconstruction. The field [gained 15 paired answers](counter-change.json) over 768 bytes. It won 0/7 comparisons at 896 bytes and 0/14 across both budgets.
+
+On seven [development pairs](zones.md) at 704 bytes, two local settings raised the first-choice ceiling from 60/62 to 62/62 edited positions for the field and the best direct method. A separate pilot verified 160 packets on one pair at two rates. At 704 bytes, prioritizing digits raised the field from 1/7 to 6/7 verified pairs, tying the prior. Field state error rose from 39.998% to 47.527% against 44.891% for the best direct method.
+
+Ten [textbook substitutions](qa-test-1280.md#which-score-moved) outside two unchanged answer spans reversed their ranking. The [next proposed test](protected.md) asks whether protecting a confident choice during evolution helps other positions.
+
+The [second Mac](restart.md#independent-device-check) reproduced [272/272 binding checks](device-scope.json) and [39/39 QA checks](device-qa.json). The [audit](device_audit.py) used the pinned direct model because an independent refit produced a different hash. Both binding rates and the 2,048-byte film run started there.
+
+At 10:51 UTC all [36 lower-rate MuSiQue-Ans contexts](hop-held-floor-audit.json) were complete with 576 packets verified. [Relation receipts](relation-held/) covered 37/52 collections at 1,792 bytes. All six locks verified. Lint and 572 tests passed.
+
 ## 2026-12-20 09:55 UTC · When better reconstruction still loses answers
 
 **Gate 1 remains open.** The field won 0/2 textbook and 0/11 multi-step comparisons. Scores show the field versus the best direct method.

@@ -1,0 +1,3209 @@
+{
+  "all_writes_s": 18.22395029105246,
+  "cap": 2048,
+  "center": 235642.548021344,
+  "encoder_s": 0.3842227079439908,
+  "energy": 670433.3993261061,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.21069012500811368,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.21056404092814773
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1399,
+      "feasible": -1,
+      "first": 1399,
+      "last": 0,
+      "lex_s": 1.8501464170403779,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.624014624976553,
+      "read_s": 9.363574499962851,
+      "sha256": "342c7e1d9285e6201e52e2a7258b25514851f74d00a008ad63e655a04828975b",
+      "solve_s": 1.8894134579459205,
+      "sse": 390.62447630675524,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.372018916998059,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.3834096669452265,
+        "lifts": 1,
+        "options": [
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 390.62447630675524,
+        "write_s": 5.262871416984126
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1399,
+      "feasible": -1,
+      "first": 1399,
+      "last": 0,
+      "lex_s": 2.3268314170418307,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.645480833016336,
+      "read_s": 11.003774000098929,
+      "sha256": "3f9fdedc6169b245400f4b231cdceadc87a69fb969184bfa2bf65d7bbdf38905",
+      "solve_s": 3.031461750040762,
+      "sse": 390.62447630675524,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 11.01258629199583,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.511477709049359,
+        "lifts": 1,
+        "options": [
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 390.62447630675524,
+        "write_s": 6.3909394590882584
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 2.1159097079653293,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 7.218600832973607,
+      "read_s": 12.343000082997605,
+      "sha256": "89204068a2c69ab78a0b83f39f860a9a641459d3f71fdb40893eaac2ed149f6a",
+      "solve_s": 3.008489542058669,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 12.353305791970342,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 3.4279234999557957,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 7.307385249994695
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 2.590809667017311,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.847529707942158,
+      "read_s": 9.186459708027542,
+      "sha256": "aaa9259443a3beed98d7117feff8f31dc4ca6b1f4fe805a142d6bb190e5c7290",
+      "solve_s": 0.7481203330680728,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.197158416965976,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3471719999797642,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.226633750018664
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 1.6566899170866236,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 4.225163290975615,
+      "read_s": 8.630020541022532,
+      "sha256": "df7d5e00918797a9f733c5b898793bdbbedfb4372775113378e1bf396e6fcf89",
+      "solve_s": 2.7481673329602927,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.636826624977402,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.5828458330361173,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.462307583075017
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 473,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.5149024580605328,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 4.494288624962792,
+      "read_s": 6.012887374963611,
+      "sha256": "526d231df67b6a18197d6a3fc9fb4b3d869814d85ce848835ceeb8e0f7e4dffb",
+      "solve_s": 0.0036962919402867556,
+      "sse": 170663.5540151049,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 830,
+          "b": 833,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gana",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 787,
+          "b": 788,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hawaii",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 550,
+          "b": 553,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mol Miller",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 617,
+          "b": 620,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Man city",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 830,
+          "b": 833,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gana",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.020793499890715,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.30548891599755734,
+        "lifts": 1,
+        "options": [
+          170663.5540151049
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              728
+            ],
+            [
+              11,
+              672
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 170663.5540151049,
+        "write_s": 0.30548891599755734
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1399,
+      "feasible": -1,
+      "first": 1399,
+      "last": 0,
+      "lex_s": 1.7925585829652846,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.845148958032951,
+      "read_s": 8.270910250023007,
+      "sha256": "6ce76e32c44652b9b2b404575d28cc3a3ed60e52551e5a8bfa09fa6fd911ceef",
+      "solve_s": 0.633202709024772,
+      "sse": 390.62447630675524,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.286720082978718,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.29831983300391585,
+        "lifts": 1,
+        "options": [
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 390.62447630675524,
+        "write_s": 4.177781583042815
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 389,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.4064589579356834,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 3.8675519580719993,
+      "read_s": 5.278000916005112,
+      "sha256": "68d107882431c4634f2d68b9f45d7719b2a2d17dae658c76c5c7f0c9f8ef2446",
+      "solve_s": 0.00398999999742955,
+      "sse": 187623.53643102848,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 792,
+          "b": 794,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael James",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 792,
+          "b": 794,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael James",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 299,
+          "b": 302,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The John John",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 332,
+          "b": 334,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John London",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 178,
+          "b": 179,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.281145625049248,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.009237749967724085,
+        "lifts": 1,
+        "options": [
+          187623.53643102848
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              728
+            ],
+            [
+              11,
+              672
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 187623.53643102848,
+        "write_s": 0.009237749967724085
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 102,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.4645127500407398,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 3.889880958944559,
+      "read_s": 5.356266416958533,
+      "sha256": "c4b752b40cf7e51dc05580d42e749606fc467fd59eaec0f0597db9199cd57d72",
+      "solve_s": 0.0018727079732343554,
+      "sse": 209460.31958697044,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 650,
+          "b": 652,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The police",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 503,
+          "b": 504,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "week",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 0.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 709,
+          "b": 711,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "week police",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1175,
+          "b": 1186,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the the. S,.,. Washington the Washington",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 650,
+          "b": 652,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The police",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.3598229580093175,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.006874832906760275,
+        "lifts": 1,
+        "options": [
+          209460.31958697044
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              728
+            ],
+            [
+              11,
+              672
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 209460.31958697044,
+        "write_s": 0.006874832906760275
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 2.0070571249816567,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 6.03110808308702,
+      "read_s": 9.279912375030108,
+      "sha256": "1c77822df110011e0b488d44a5c7a61c0390b9f6b5312a3df673f372f78bbc99",
+      "solve_s": 1.2417471669614315,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.289838249911554,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.7040991670219228,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.583560917060822
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1399,
+      "feasible": -1,
+      "first": 1399,
+      "last": 0,
+      "lex_s": 2.132259582984261,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.9826304169837385,
+      "read_s": 8.710845457972027,
+      "sha256": "81e2ff3084d1713c95fb67cb98fe5e0a777e5b2e92197f1d01f944b82e98a951",
+      "solve_s": 0.5959554580040276,
+      "sse": 390.62447630675524,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.71912125009112,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.27012262493371964,
+        "lifts": 1,
+        "options": [
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524,
+          390.62447630675524
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 390.62447630675524,
+        "write_s": 4.149584374972619
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 479,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.4291993750957772,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 4.008440374978818,
+      "read_s": 5.439504542038776,
+      "sha256": "ddb7b8488cd3eb29c8f2d4d63b0cb10b216a3381ab923a49ed4a3b222cf95de0",
+      "solve_s": 0.0018647919641807675,
+      "sse": 173666.7463805656,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 559,
+          "b": 562,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mol Miller",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 583,
+          "b": 584,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1026,
+          "b": 1029,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mip Miller",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1030,
+          "b": 1031,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 350,
+          "b": 355,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pala Miller",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.443898499943316,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010194499976933002,
+        "lifts": 1,
+        "options": [
+          173666.7463805656
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              728
+            ],
+            [
+              11,
+              672
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 173666.7463805656,
+        "write_s": 0.010194499976933002
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 1.9738289159722626,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.643059750087559,
+      "read_s": 8.37802120798733,
+      "sha256": "94b85747452f17866fee48fe47469bb29cba7ede091e6d3c3511c3ef7d24c517",
+      "solve_s": 0.761132541927509,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.391530000022613,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.2922095420071855,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.171671292046085
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 2.150980000034906,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 5.900996415992267,
+      "read_s": 8.986497165984474,
+      "sha256": "3a21aa00a1238be19b96d6dc2f7afd80089689f84f068eca022d6cb4d73b7185",
+      "solve_s": 0.9345207499573007,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.003008957952261,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.4890159999486059,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.368477749987505
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 136,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.6150246250908822,
+      "lift_change": -1,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 4.028677666909061,
+      "read_s": 5.6457976249512285,
+      "sha256": "a6c2ee76e168c48f00148b967f9dcc4ee85d0e1e35c6c414fafb26852c972f6d",
+      "solve_s": 0.002095332951284945,
+      "sse": 217974.47580245452,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 559,
+          "b": 562,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Park House",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 20,
+          "b": 47,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Florida Washington., California Washington California Washin",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 0.16666666666666666,
+          "truth": "California",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 36,
+          "b": 57,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "... May.,, the May May.,. House.. House House House House",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 0.0,
+          "truth": "Samuel Brannan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 60,
+          "b": 64,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the.. Paul",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.649934459012002,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.057707333005964756,
+        "lifts": 1,
+        "options": [
+          217974.47580245452
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1971,
+          "channels": 128,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 45,
+          "quantized_bits": 15768,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 217974.47580245452,
+        "write_s": 0.057707333005964756
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1400,
+      "feasible": -1,
+      "first": 1400,
+      "last": 0,
+      "lex_s": 2.255116582964547,
+      "lift_change": 0,
+      "n_steps": 4,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1400,
+      "possible": 4,
+      "qa_s": 6.180671375012025,
+      "read_s": 10.293924583005719,
+      "sha256": "07b6d72e6c3bc1e7af037deb21277afe918dac0d570d5871e097d13d64916831",
+      "solve_s": 1.8581366250291467,
+      "sse": 0.0,
+      "step_112": 2,
+      "step_224": 2,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 4,
+      "trace": [
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1252,
+          "b": 1253,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            1224,
+            1280
+          ],
+          "token_f1": 1.0,
+          "truth": "California",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1348,
+          "b": 1352,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Samuel Brannan",
+          "support": [
+            1324,
+            1400
+          ],
+          "token_f1": 1.0,
+          "truth": "Samuel Brannan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1342,
+          "b": 1348,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "San Francisco newspaper publisher and merchant",
+          "support": [
+            1157,
+            1222
+          ],
+          "token_f1": 0.0,
+          "truth": "Sacramento",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1148,
+          "b": 1151,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lake Biwa",
+          "support": [
+            293,
+            349
+          ],
+          "token_f1": 0.0,
+          "truth": "Rio Linda",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 10.307750792009756,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.2550386250950396,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.8794617500388995,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1000,
+          "rounding": 0,
+          "signs": 8128,
+          "translated": 5945
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.134500375133939
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "b2ad30b2cf9ba60a014627f124f5ca0272adf71ee2092d5c7a11f40294d87ebf",
+  "selected": "single",
+  "source": {
+    "bytes": 6165,
+    "group": 2177,
+    "i": 2181,
+    "n": 1400,
+    "paragraphs": 20,
+    "sha256": "75f73499a97c7635806a9a99dc18fdb8280d5deebca4553a8a799f3283731e95",
+    "steps": 4
+  },
+  "split": "held",
+  "target": "0383f82d6c9c7ab16cee77627e5601c23b1241ed48b09067dea6a5828c92dcd5",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1400,
+    "last": 0,
+    "n_steps": 4,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1400,
+    "possible": 4,
+    "read_s": 8.672037499956787,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 4,
+    "trace": [
+      {
+        "a": 1148,
+        "b": 1151,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Lake Biwa",
+        "support": [
+          293,
+          349
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1252,
+        "b": 1253,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "California",
+        "support": [
+          1224,
+          1280
+        ],
+        "token_f1": 1.0,
+        "truth": "California",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1348,
+        "b": 1352,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Samuel Brannan",
+        "support": [
+          1324,
+          1400
+        ],
+        "token_f1": 1.0,
+        "truth": "Samuel Brannan",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1342,
+        "b": 1348,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "San Francisco newspaper publisher and merchant",
+        "support": [
+          1157,
+          1222
+        ],
+        "token_f1": 0.0,
+        "truth": "Sacramento",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1148,
+        "b": 1151,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Lake Biwa",
+        "support": [
+          293,
+          349
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 159.40219545806758,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1400,
+    "extra_s": 3.491598181426525e-05,
+    "last": 0,
+    "n_steps": 4,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1400,
+    "possible": 4,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 4,
+    "trace": [
+      {
+        "a": 1148,
+        "b": 1151,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Lake Biwa",
+        "support": [
+          293,
+          349
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1252,
+        "b": 1253,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "California",
+        "support": [
+          1224,
+          1280
+        ],
+        "token_f1": 1.0,
+        "truth": "California",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1348,
+        "b": 1352,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Samuel Brannan",
+        "support": [
+          1324,
+          1400
+        ],
+        "token_f1": 1.0,
+        "truth": "Samuel Brannan",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1342,
+        "b": 1348,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "San Francisco newspaper publisher and merchant",
+        "support": [
+          1157,
+          1222
+        ],
+        "token_f1": 0.0,
+        "truth": "Sacramento",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1148,
+        "b": 1151,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Lake Biwa",
+        "support": [
+          293,
+          349
+        ],
+        "token_f1": 0.0,
+        "truth": "Rio Linda",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1709080576
+}

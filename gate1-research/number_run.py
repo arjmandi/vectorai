@@ -62,9 +62,9 @@ def record(i, cap, side):
     return ROOT / "number-dev" / f"{i:02}-{cap}-{side}.json"
 
 
-def question(raw, source, meta, mask, assets, client):
+def question(raw, source, meta, mask, assets, client, *, path_for=location):
     i, side, cap = [source[k] for k in ("i", "side", "cap")]
-    receipt, folder = location(i, cap, side)
+    receipt, folder = path_for(i, cap, side)
     h = state(raw, source, assets)
     tok = assets[1]
     doc = align(tok, raw)
@@ -130,17 +130,17 @@ def bounds(row, source):
     return results
 
 
-def validate(row, source, meta):
+def validate(row, source, meta, *, path_for=location):
     i, side, cap = [source[k] for k in ("i", "side", "cap")]
     if (row["i"], row["side"], row["cap"]) != (i, side, cap):
         raise ValueError("Changed source")
-    verify(location(i, cap, side)[0], row["source"])
+    verify(path_for(i, cap, side)[0], row["source"])
     bounds(row, source)
     ref = row["teacher"]
     n = len(meta["positions"])
     old = (
         json.loads(names("dev", 0, 768)[0].read_text())["sides"][side]
-        if i == 0 and cap == 768
+        if path_for is location and i == 0 and cap == 768
         else None
     )
     scores(ref, ref, meta["n"], meta["queries"], n)

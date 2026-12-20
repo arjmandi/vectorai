@@ -4,6 +4,8 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Exact states and 112 missed answers](counter-held-896.md) · [Two settings for one record](zones.md) · [Device replication](restart.md#independent-device-check) · [Protected local decisions](protected.md)
+
 [Textbook at 1,280 bytes](qa-test-1280.md) · [Textbook at 2,048 bytes](qa-test-2048.md) · [Full-context multi-step questions](hop-held-fixed.md)
 
 [How two messages reverse a date](counter-messages.md) · [Limits of schedule selection](numbers.md#pilot-result-with-all-four-schedules) · [Correcting prior answers](hop-cascade.md)
@@ -193,6 +195,10 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Missing multi-step evidence](hop-held-fixed.md#one-wrong-piece-in-each-missing-neighborhood) · [all replays](hop-held-fixed-witness.json) | Three failed steps, seven 2,048 B reads | Three initial errors | Same three errors | No new sample | One sign left 33 choices, zero left 50 and three left two. All three wrong pieces survived projection |
 | [Correcting previous answers](hop-cascade.md) · [raw traces](hop-held-fixed-cascade.json) | Same 36 contexts, source wording only | 22/78 with predicted history | 21/78 given correct history | Intervention −1.282 [−6.329, 2.941] | Grader diagnostic. Fully correct chains stay 5/36 by induction |
 | [First-choice limit](numbers.md#pilot-result-with-all-four-schedules) · [all choices](number-pilot-options.json) | Same development pair, 704 B | 7/8 attainable, 7 reached | 7/8 attainable, 7 prior | No interval for one source | Positions 4 and 433 need incompatible global schedules |
+| [Schedule conflict](zones.md#full-development-menu) · [all choices](zone-dev-bounds.csv) | Seven development pairs, 704 B, first choices only | Oracle 60 → 62/62 | Oracle 60 → 62/62 | 0 at each maximum, finite grid | Two independent half settings suffice. The label-informed maximum gives no credit to dynamics |
+| [Competing textbook span](qa-test-1280.md#which-score-moved) · [window scores](qa-test-1280-windows.json) | One previously scored 1,280 B disagreement, ten raw text perturbations | 0 one-piece repairs / 36 | 0 broken local answers / 36 | No interval on one case | All ten raw reversals preserve the two competing spans and flip the score gap |
+| [Date panel](counter-held-896.md) · [results](counter-held-896-summary.csv) · [limits](counter-held-896-comparisons.csv) | 34 held pairs, 896 B per version, 1,360 packets | 151/263 paired, 0% state error | 151/263 paired, 0% prior | 0 [0, 0] points | 0/7 at this rate. All 112 failures remain on exact wording and states |
+| [Using the new settings](zones.md#selection-from-embeddings-on-the-pilot) · [all methods](zone-selected-pilot-summary.csv) | One development pair, 704 B, ordinary → digits first | 1 → 6/7 paired | 6 → 6/7 prior | Tie after, no source interval | Eight edited sites survived, yet answering with both years instead of one still fails. Field error rose 39.998% → 47.527% |
 
 ## Initial development diagnostic
 

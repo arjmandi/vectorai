@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 15.261670458014123,
+  "cap": 1465,
+  "center": 197409.56792701833,
+  "encoder_s": 0.5898498749593273,
+  "energy": 544384.4188803968,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.34273937495891005,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.3425688330316916
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.6081658749608323,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.420395042048767,
+      "read_s": 4.9149136249907315,
+      "sha256": "fdc3bb0cc77de706c9fa596faceeaa420ec142b2556517b9750c9a59062c06df",
+      "solve_s": 0.886352707981132,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.919653584016487,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 0.7453989579807967,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.04956162488088
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.583929333020933,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.552674082922749,
+      "read_s": 5.449880415922962,
+      "sha256": "909dced718c98bb096b96a26e30b626851b3570cc33205eda074c0dfeddf44c0",
+      "solve_s": 1.31327699997928,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.454204124980606,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 1.20882562501356,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.5129882919136435
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.546745583997108,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.674598625046201,
+      "read_s": 6.277673584059812,
+      "sha256": "feef1de5212c74cdfd18aedb8024ac2615c01cdc198b63052b6b46acb1893fbc",
+      "solve_s": 2.056329375016503,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.288609583978541,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.3395186249399558,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.643681291840039
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.4506557079730555,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.099678667029366,
+      "read_s": 4.085408458951861,
+      "sha256": "378f052c49d6370d0de81e93e8f7a7fc25be44a626be28c887fc26b6763924cd",
+      "solve_s": 0.5350740839494392,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.088819833938032,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3588539579650387,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.663016624865122
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.2360938329948112,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.881231667008251,
+      "read_s": 4.616690666996874,
+      "sha256": "5ac835afb9e3545f2157224e05dbafd833e724fb8a1c58050eaf62d750c6411d",
+      "solve_s": 1.4993651669938117,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.619816957972944,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 1.881812124978751,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.185974791878834
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 364,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.0117992910090834,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.8345985839841887,
+      "read_s": 2.8493505420628935,
+      "sha256": "2a6cf98cb17aaa6d93b37e0d7075c1c81991bc5a7822fbb1361ea0a029e46af3",
+      "solve_s": 0.002952667069621384,
+      "sse": 149733.31727211765,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 274,
+          "b": 279,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Atlantaed country, Chicago",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "California",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.0,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hahn",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 2.852248458075337,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2050109589472413,
+        "lifts": 1,
+        "options": [
+          149733.31727211765
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1433,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 11464,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              4
+            ],
+            [
+              10,
+              1142
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 149733.31727211765,
+        "write_s": 0.2050109589472413
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.4987119580619037,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.3707957919687033,
+      "read_s": 4.371393791981973,
+      "sha256": "aef7cae191992778341dd025b4b495c76cc7bb78b0e4a55728b1ca3edc2c7505",
+      "solve_s": 0.5018860419513658,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.377446458907798,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.36031887505669147,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.664481541956775
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 253,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.018763417028822,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.881975166965276,
+      "read_s": 2.9039319589501247,
+      "sha256": "304602178e44d0af621f302af9420a7fae618d0267795a225eb59e937cfa9f44",
+      "solve_s": 0.0031933749560266733,
+      "sse": 155063.43197560485,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 489,
+          "b": 490,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 165,
+          "b": 169,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael H Gin",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.0,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 141,
+          "b": 142,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pakistan",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 2.907420124975033,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.006977417040616274,
+        "lifts": 1,
+        "options": [
+          155063.43197560485
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1433,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 11464,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              4
+            ],
+            [
+              10,
+              1142
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 155063.43197560485,
+        "write_s": 0.006977417040616274
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 80,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.1001054579392076,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.843144292011857,
+      "read_s": 2.9450630840146914,
+      "sha256": "c321eb8daa596a5787d338fcbcff67a0241ca820475af4a602c9522a7d53b12e",
+      "solve_s": 0.0018133340636268258,
+      "sse": 179637.27034077013,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 24,
+          "b": 29,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington the S S S",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 483,
+          "b": 484,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "week",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.0,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 24,
+          "b": 29,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington the S S S",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 2.947988208034076,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0033437079982832074,
+        "lifts": 1,
+        "options": [
+          179637.27034077013
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1433,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 11464,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              4
+            ],
+            [
+              10,
+              1142
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 179637.27034077013,
+        "write_s": 0.0033437079982832074
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.194495749892667,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.832150417030789,
+      "read_s": 3.7077658749185503,
+      "sha256": "c3c7fb7b0355b513fb5a28df1545e4642b029c5f4bf6597643c2339e51a1a83e",
+      "solve_s": 0.6811197079950944,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 3.7105105000082403,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.911812457954511,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.2159751248545945
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.2359888750361279,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.3263821250293404,
+      "read_s": 4.0096141250105575,
+      "sha256": "4d6bbbe5c2222b1645c22be7a16c32910db469e4cdff14cfcfb2b386f524a7fe",
+      "solve_s": 0.4472431249450892,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.016694792080671,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2660184169653803,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.570181083865464
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 341,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.0933693749830127,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.8133932499913499,
+      "read_s": 2.9076941249659285,
+      "sha256": "95068b13c2332094110818a128530060b0cfc1e09c2d5295a8b570fc613d5f1c",
+      "solve_s": 0.0009314999915659428,
+      "sse": 152109.67418821144,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 734,
+          "b": 736,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Atlanta Atlanta",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 300,
+          "b": 301,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.0,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 485,
+          "b": 486,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Iraq",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 2.9104374590096995,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.013803042005747557,
+        "lifts": 1,
+        "options": [
+          152109.67418821144
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1433,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 11464,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              4
+            ],
+            [
+              10,
+              1142
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 152109.67418821144,
+        "write_s": 0.013803042005747557
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.403680375078693,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 2.132533250027336,
+      "read_s": 4.018013500026427,
+      "sha256": "ecdceb28a84be4eb9168b8e4eba6b3790d961f1dce668dcbd5704babe74145b8",
+      "solve_s": 0.481799874920398,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.022655832930468,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.421646291972138,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.725808958872221
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.2317872090497985,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.8763967499835417,
+      "read_s": 3.715899167000316,
+      "sha256": "40e1c05a3df954295d33c4240c518f44cfd0b5cd0fee886e13bbd2f6a7e5f718",
+      "solve_s": 0.6077152079669759,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 3.720569874974899,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.3766744590830058,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.680837125983089
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 85,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.0827499169390649,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.8173782500671223,
+      "read_s": 2.901018916978501,
+      "sha256": "72a894d68662792fc965498143bb2f1924c2c202b1377f6e497a9142af0115a0",
+      "solve_s": 0.0008907499723136425,
+      "sse": 185486.26556084162,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 543,
+          "b": 544,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 24,
+          "b": 25,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Australia",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.0,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 860,
+          "b": 862,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Russia Australia",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 2.903917000046931,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.03002875007223338,
+        "lifts": 1,
+        "options": [
+          185486.26556084162
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1420,
+          "channels": 64,
+          "fill_bits": 16,
+          "header": 32,
+          "padding": 13,
+          "quantized_bits": 11344,
+          "rank": 4,
+          "segments": [],
+          "width": 2
+        },
+        "setting": "static",
+        "sse": 185486.26556084162,
+        "write_s": 0.03002875007223338
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1146,
+      "feasible": -1,
+      "first": 1146,
+      "last": 0,
+      "lex_s": 1.2062699999660254,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1146,
+      "possible": 2,
+      "qa_s": 1.79442733398173,
+      "read_s": 3.9898586249910295,
+      "sha256": "2f03acdac735db0729d8dc20b17a2ad0cf6868a46a8da606a1beb23b1ae99a65",
+      "solve_s": 0.9891612910432741,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 754,
+          "b": 757,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.0,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 754,
+          "b": 759,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ocala, Florida",
+          "support": [
+            747,
+            889
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ocala",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 331,
+          "b": 333,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Northern Florida",
+          "support": [
+            296,
+            367
+          ],
+          "token_f1": 0.8,
+          "truth": "in Northern Florida",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 3.9928070000605658,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.2331079590367153,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 4.304162666900083,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 575,
+          "rounding": 0,
+          "signs": 6864,
+          "translated": 5198
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.537270625936799
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "floor",
+  "receipt": "63b3a15a6982fa575dd2fa57eced199c783e6dfc7b9dbf641e14c413ecd06ebb",
+  "selected": "single",
+  "source": {
+    "bytes": 4469,
+    "group": 1126,
+    "i": 1135,
+    "n": 1146,
+    "paragraphs": 20,
+    "sha256": "8077102be17854caec315a33a0659ae2937e28a25a056beb4f40368f334494ca",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "d2f48dafa37b8c94ea99e289e98691735e793ef6eb48b3cf1db87b948bd27a2d",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1146,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1146,
+    "possible": 2,
+    "read_s": 4.518128082971089,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 754,
+        "b": 757,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ocala",
+        "support": [
+          296,
+          367
+        ],
+        "token_f1": 0.0,
+        "truth": "in Northern Florida",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 754,
+        "b": 759,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ocala, Florida",
+        "support": [
+          747,
+          889
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "Ocala",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 331,
+        "b": 333,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Northern Florida",
+        "support": [
+          296,
+          367
+        ],
+        "token_f1": 0.8,
+        "truth": "in Northern Florida",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 83.59243920794688,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1146,
+    "extra_s": 1.1665979400277138e-05,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1146,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 754,
+        "b": 757,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ocala",
+        "support": [
+          296,
+          367
+        ],
+        "token_f1": 0.0,
+        "truth": "in Northern Florida",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 754,
+        "b": 759,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ocala, Florida",
+        "support": [
+          747,
+          889
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "Ocala",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 331,
+        "b": 333,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Northern Florida",
+        "support": [
+          296,
+          367
+        ],
+        "token_f1": 0.8,
+        "truth": "in Northern Florida",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 2154905600
+}

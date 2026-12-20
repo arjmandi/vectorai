@@ -112,19 +112,25 @@ def main():
     parser.add_argument("--archived", action="store_true")
     parser.add_argument("--pilot", action="store_true")
     args = parser.parse_args()
-    spec, writes, reads, price = all_rows(args.pilot, args.archived)
+    summarize(args.pilot, all_rows(args.pilot, args.archived))
+
+
+def summarize(pilot, bundle, *, prefix="number"):
+    if prefix not in ("number", "zone-selected"):
+        raise ValueError("Invalid report stem")
+    spec, writes, reads, price = bundle
     ceilings = json.loads((ROOT / "counter-prompt-ceiling.json").read_text())["dev"]["rows"]
     audit = dict(
         **price,
         pairs=len(spec),
         questions=sum(x["queries"] for x in spec),
         edits=sum(len(x["positions"]) for x in spec),
-        draws=0 if args.pilot else DRAWS,
+        draws=0 if pilot else DRAWS,
         family=FAMILY,
         seed=SEED,
         by_cap={},
     )
-    if not args.pilot and (len(spec), audit["edits"], audit["questions"]) != (7, 62, 59):
+    if not pilot and (len(spec), audit["edits"], audit["questions"]) != (7, 62, 59):
         raise ValueError("Development set incomplete")
     w = draws([x["group"] for x in spec], SEED)
     summary = []
@@ -172,7 +178,7 @@ def main():
         audit["by_cap"][cap] = block
     if len(all_tests) != FAMILY:
         raise ValueError("Incomplete testing family")
-    stem = "number-pilot" if args.pilot else "number"
+    stem = prefix + "-pilot" if pilot else prefix
     certificates = [
         dict(i=i, cap=cap, side=side, method=m, **limits)
         for (i, cap, side), row in reads.items()
@@ -181,8 +187,8 @@ def main():
     save_csv(ROOT / f"{stem}-bounds.csv", certificates)
     for label, table in (("summary", summary), ("costs", prices), ("pairs", pairs)):
         save_csv(ROOT / f"{stem}-{label}.csv", table)
-    if not args.pilot:
-        save_csv(ROOT / "number-comparisons.csv", all_tests)
+    if not pilot:
+        save_csv(ROOT / f"{prefix}-comparisons.csv", all_tests)
     save_json(ROOT / f"{stem}-audit.json", audit)
     print("verified", price["packets"], len(spec), audit["questions"], audit["edits"])
 

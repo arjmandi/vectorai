@@ -1,0 +1,2363 @@
+{
+  "all_writes_s": 12.835084167076275,
+  "cap": 1871,
+  "center": 246463.0398072744,
+  "encoder_s": 0.12560366606339812,
+  "energy": 706556.1998622512,
+  "inverse": {
+    "attempts": [
+      {
+        "accepted": 1,
+        "best": 0.0,
+        "method": "prefix",
+        "proposals": [
+          [
+            "all",
+            32,
+            8744.696633366937
+          ],
+          [
+            "prefix",
+            1,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "backward": 1,
+    "calls": 3,
+    "changed": 1,
+    "extra_s": 1.056662791990675,
+    "final_sse": 0.0,
+    "initial_sse": 25.293781769466943,
+    "moved": 1,
+    "seconds": 1.0559218329144642
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 0,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1394,
+      "feasible": -1,
+      "first": 1395,
+      "last": 0,
+      "lex_s": 1.5670620839809999,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1057281660614535,
+      "read_s": 4.725604583043605,
+      "sha256": "201f016e54bb4f315d3a82a646d0678d1a6ad137dfd9e9a1056bd9a41a8ff568",
+      "solve_s": 1.0528143330011517,
+      "sse": 18379.99564747162,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 986,
+          "b": 989,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "KPhone",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.728820624994114,
+      "whole_chain": 0,
+      "write": {
+        "calls": 12,
+        "fit_s": 0.6395960410591215,
+        "lifts": 1,
+        "options": [
+          18379.99564747162,
+          18379.99564747162,
+          18379.99564747162,
+          18379.99564747162
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 18379.99564747162,
+        "write_s": 4.344961625058204
+      }
+    },
+    "exact": {
+      "all_supports": 0,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1394,
+      "feasible": -1,
+      "first": 1395,
+      "last": 0,
+      "lex_s": 1.5453325419221073,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 1.9982730000047013,
+      "read_s": 5.262354207923636,
+      "sha256": "64161de0eb93ee23cd0a3201d66cc67f2898a46912f4a78720b2dffcb2c8ec56",
+      "solve_s": 1.7187486659968272,
+      "sse": 18379.99564747162,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 986,
+          "b": 989,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "KPhone",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.2718137910123914,
+      "whole_chain": 0,
+      "write": {
+        "calls": 24,
+        "fit_s": 1.2596953749889508,
+        "lifts": 1,
+        "options": [
+          18379.99564747162,
+          18379.99564747162,
+          18379.99564747162,
+          18379.99564747162
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 18379.99564747162,
+        "write_s": 4.965060958988033
+      }
+    },
+    "field": {
+      "all_supports": 0,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1418,
+      "feasible": -1,
+      "first": 1419,
+      "last": 0,
+      "lex_s": 1.5651349159888923,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1229293750366196,
+      "read_s": 5.931966374977492,
+      "sha256": "0145dd292f558002e0e2696f1b3956229a548a211fb95fefe473b85ef30f4899",
+      "solve_s": 2.24390208395198,
+      "sse": 12444.535262723712,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.94093337492086,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.1321551249129698,
+        "lifts": 2,
+        "options": [
+          12444.535262723712,
+          12787.26865939589,
+          12444.535262723712,
+          12787.26865939589
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 12444.535262723712,
+        "write_s": 5.837520708912052
+      }
+    },
+    "frozen": {
+      "all_supports": 0,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1420,
+      "feasible": -1,
+      "first": 1421,
+      "last": 0,
+      "lex_s": 1.5669247079640627,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1146827089833096,
+      "read_s": 4.170998916961253,
+      "sha256": "a914c033de9760c4c3eb6d4c17ce14a370d947c602a499e3c66ca16f5ee1117f",
+      "solve_s": 0.48939150001388043,
+      "sse": 12166.393480947316,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.174259375082329,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3420491670258343,
+        "lifts": 2,
+        "options": [
+          13265.670335450035,
+          12166.393480947316,
+          13265.670335450035,
+          12166.393480947316
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "average",
+        "sse": 12166.393480947316,
+        "write_s": 4.047414751024917
+      }
+    },
+    "long": {
+      "all_supports": 0,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1418,
+      "feasible": -1,
+      "first": 1419,
+      "last": 0,
+      "lex_s": 1.5573030828963965,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.113346250029281,
+      "read_s": 5.828075457946397,
+      "sha256": "4e84fca3af19aaf2b49ccd7ebaf93d3c879d9421bafd1e363233632f96df9d75",
+      "solve_s": 2.15742612502072,
+      "sse": 12444.535262723712,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.833510959055275,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 1.8885392089141533,
+        "lifts": 1,
+        "options": [
+          12444.535262723712,
+          12444.535262723712,
+          12444.535262723712,
+          12444.535262723712
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 12444.535262723712,
+        "write_s": 5.593904792913236
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 447,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3963852500310168,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.106469666934572,
+      "read_s": 3.5053193339845166,
+      "sha256": "b3e122ecb8d6aeaaccd01cc92bd5a09dc55df01935c871aca1d5c2143fc0c72b",
+      "solve_s": 0.0024644170189276338,
+      "sse": 193212.06035919936,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 0,
+          "b": 7,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Matingcffffcc Solani",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Matingcffffcc Solani",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 654,
+          "b": 657,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hanani",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.5090281669981778,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.19331912510097027,
+        "lifts": 1,
+        "options": [
+          193212.06035919936
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1839,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14712,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1469
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 193212.06035919936,
+        "write_s": 0.19331912510097027
+      }
+    },
+    "nominal": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1369,
+      "feasible": -1,
+      "first": 1370,
+      "last": 0,
+      "lex_s": 1.5676432080799714,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.0509765830356628,
+      "read_s": 4.089683291036636,
+      "sha256": "74c3dbe194489bbd9cd6d980cb5da9dd8f2a78aca9a5604160b8287066e7cd19",
+      "solve_s": 0.4710634999210015,
+      "sse": 26337.919247437203,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1090,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSC) of the GNU Project",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 986,
+          "b": 989,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "KPhone",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.098022917052731,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.18184958305209875,
+        "lifts": 1,
+        "options": [
+          26337.919247437203,
+          26337.919247437203,
+          26337.919247437203,
+          26337.919247437203
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 26337.919247437203,
+        "write_s": 3.887215167051181
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 338,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3718494579661638,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.072514084051363,
+      "read_s": 3.4470041670138016,
+      "sha256": "cd7fe90f92352b3f2eccccb6b157613fa68a6d04c8b26c6d6d359edeca523e41",
+      "solve_s": 0.0026406249962747097,
+      "sse": 199382.91558180837,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "David Gin",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 77,
+          "b": 80,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael Gin",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 400,
+          "b": 404,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael Michael Ging",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.4504062080523,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.005610040971077979,
+        "lifts": 1,
+        "options": [
+          199382.91558180837
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1839,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14712,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1469
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 199382.91558180837,
+        "write_s": 0.005610040971077979
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 88,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.4537679579807445,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.0832756250165403,
+      "read_s": 3.5381134579656646,
+      "sha256": "a44b744cf1995751ea9aa8c92a13296d20acbb78d4ee42e63fa5ff90bdf3278b",
+      "solve_s": 0.001069874968379736,
+      "sse": 223981.62431966246,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1252,
+          "b": 1254,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "month president",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1228,
+          "b": 1254,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "month,. the the the to\n\n. the said the the the the the presi",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1252,
+          "b": 1254,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "month president",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.5408670840552077,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0026439580833539367,
+        "lifts": 1,
+        "options": [
+          223981.62431966246
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1839,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14712,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1469
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 223981.62431966246,
+        "write_s": 0.0026439580833539367
+      }
+    },
+    "phase": {
+      "all_supports": 0,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1418,
+      "feasible": -1,
+      "first": 1419,
+      "last": 0,
+      "lex_s": 1.5671663751127198,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1080359999323264,
+      "read_s": 4.493486832943745,
+      "sha256": "ff85a42f428341222ecc6d5b294f7b63705883aacf5ceaeae07ec62dbd5d41a6",
+      "solve_s": 0.8182844578986987,
+      "sse": 12444.535262723712,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.49678208399564,
+      "whole_chain": 0,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.60319158306811,
+        "lifts": 1,
+        "options": [
+          12444.535262723712,
+          12444.535262723712,
+          12444.535262723712,
+          12444.535262723712
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 12444.535262723712,
+        "write_s": 4.3085571670671925
+      }
+    },
+    "prior": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1368,
+      "feasible": -1,
+      "first": 1369,
+      "last": 0,
+      "lex_s": 1.5667973330710083,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1147122079273686,
+      "read_s": 4.100687665981241,
+      "sha256": "e391b3282938065635c61db9fd5ef083b49464802d5e7ad146e67c3d239d319c",
+      "solve_s": 0.41917812498286366,
+      "sse": 26627.04403048253,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1090,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSC) of the GNU Project",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 986,
+          "b": 989,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "KPhone",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.10414949990809,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.13445470901206136,
+        "lifts": 1,
+        "options": [
+          26627.04403048253,
+          26627.04403048253,
+          26627.04403048253,
+          26627.04403048253
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 26627.04403048253,
+        "write_s": 3.839820293011144
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 443,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.359292084001936,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1013152910163626,
+      "read_s": 3.461484833038412,
+      "sha256": "cfea9e8ea5f6bfee8e4c9c0ba6a4646954cbddbddc73022e6d9fd9da71a8f6ce",
+      "solve_s": 0.0008774580201134086,
+      "sse": 197618.8738862974,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1177,
+          "b": 1181,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Han Gani",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1177,
+          "b": 1181,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Han Gani",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Robert Gani",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.464900791994296,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.006158125004731119,
+        "lifts": 1,
+        "options": [
+          197618.8738862974
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1839,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 14712,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              1469
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 197618.8738862974,
+        "write_s": 0.006158125004731119
+      }
+    },
+    "single": {
+      "all_supports": 0,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1420,
+      "feasible": -1,
+      "first": 1421,
+      "last": 0,
+      "lex_s": 1.5118971250485629,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.0830274579348043,
+      "read_s": 4.08174254198093,
+      "sha256": "62e0baf87c1b6252a4aa702a1b09926bd209e73bc26b5b64c4b3be7374c1340a",
+      "solve_s": 0.4868179589975625,
+      "sse": 12166.393480947316,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.085180542082526,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.19647787499707192,
+        "lifts": 1,
+        "options": [
+          12166.393480947316,
+          12166.393480947316,
+          12166.393480947316,
+          12166.393480947316
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 12166.393480947316,
+        "write_s": 3.9018434589961544
+      }
+    },
+    "stack": {
+      "all_supports": 0,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1417,
+      "feasible": -1,
+      "first": 1418,
+      "last": 0,
+      "lex_s": 1.568943458958529,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.1189845830667764,
+      "read_s": 4.346302917110734,
+      "sha256": "9fdf72a3f0ae3b8120079928c04fb70b1a85be72d4744f9a67812a31d8b53a03",
+      "solve_s": 0.6583748750854284,
+      "sse": 12851.835250075674,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.34914895799011,
+      "whole_chain": 0,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.36428045900538564,
+        "lifts": 1,
+        "options": [
+          12851.835250075674,
+          12851.835250075674,
+          12851.835250075674,
+          12851.835250075674
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 12851.835250075674,
+        "write_s": 4.069646043004468
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 81,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3773462499957532,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.074627334019169,
+      "read_s": 3.4531034589745104,
+      "sha256": "5452510be3d596f9eff47fc7827ac5e36a2fda5a1831c2b398fde58264d66e18",
+      "solve_s": 0.0011298749595880508,
+      "sse": 233090.40155685417,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 753,
+          "b": 755,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the doctor",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 753,
+          "b": 755,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the doctor",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.0,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1112,
+          "b": 1113,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "military",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.4565564580261707,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.018243292113766074,
+        "lifts": 1,
+        "options": [
+          233090.40155685417
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1744,
+          "channels": 64,
+          "fill_bits": 8,
+          "header": 32,
+          "padding": 95,
+          "quantized_bits": 13944,
+          "rank": 4,
+          "segments": [],
+          "width": 2
+        },
+        "setting": "static",
+        "sse": 233090.40155685417,
+        "write_s": 0.018243292113766074
+      }
+    },
+    "time": {
+      "all_supports": 0,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1418,
+      "feasible": -1,
+      "first": 1419,
+      "last": 0,
+      "lex_s": 1.557674583978951,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1914978304,
+      "pieces": 1471,
+      "possible": 2,
+      "qa_s": 2.082099833060056,
+      "read_s": 4.937136083026417,
+      "sha256": "739bcbbab64eed92cbaeeac38d1d9b28da270be26eac105546b113402fd1cc5a",
+      "solve_s": 1.2973616659874097,
+      "sse": 12444.535262723712,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 1079,
+          "b": 1082,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 0.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1079,
+          "b": 1086,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Free Software Foundation (FSF)",
+          "support": [
+            1045,
+            1175
+          ],
+          "token_f1": 0.8571428571428571,
+          "truth": "Free Software Foundation",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 728,
+          "b": 731,
+          "evidence": 0,
+          "exact": 1,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Richard Stallman",
+          "support": [
+            69,
+            224
+          ],
+          "token_f1": 1.0,
+          "truth": "Richard Stallman",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.940237250062637,
+      "whole_chain": 0,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.0323766249930486,
+        "lifts": 1,
+        "options": [
+          12444.535262723712,
+          12444.535262723712,
+          12444.535262723712,
+          12444.535262723712
+        ],
+        "pre_s": 3.7053655839990824,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 8,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1071,
+          "rounding": 0,
+          "signs": 6144,
+          "translated": 3777
+        },
+        "setting": "raw",
+        "sse": 12444.535262723712,
+        "write_s": 4.737742208992131
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "floor",
+  "receipt": "27e934db0a1b712ef78a1a198878ac19a92117c829df326102bd8669b4e3ed8e",
+  "selected": "single",
+  "source": {
+    "bytes": 6605,
+    "group": 1175,
+    "i": 1175,
+    "n": 1471,
+    "paragraphs": 20,
+    "sha256": "a22cd47b77addcd0d54085be9f06d2693ac0826d3bafe97b9e2215d6be318edf",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "9720b34e97520c18c2589ba3787ce2308de8d56f5554c9164b9d58c1797176d1",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1470,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1471,
+    "possible": 2,
+    "read_s": 3.6431153329322115,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1079,
+        "b": 1082,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Free Software Foundation",
+        "support": [
+          69,
+          224
+        ],
+        "token_f1": 0.0,
+        "truth": "Richard Stallman",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1079,
+        "b": 1086,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Free Software Foundation (FSF)",
+        "support": [
+          1045,
+          1175
+        ],
+        "token_f1": 0.8571428571428571,
+        "truth": "Free Software Foundation",
+        "verified": 0,
+        "whole": 0
+      },
+      {
+        "a": 77,
+        "b": 80,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Richard Stallman",
+        "support": [
+          69,
+          224
+        ],
+        "token_f1": 1.0,
+        "truth": "Richard Stallman",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 0
+  },
+  "total_s": 88.03299829200841,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1471,
+    "extra_s": 2.0386809170013294,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1471,
+    "possible": 2,
+    "recomputed": true,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1079,
+        "b": 1082,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Free Software Foundation",
+        "support": [
+          69,
+          224
+        ],
+        "token_f1": 0.0,
+        "truth": "Richard Stallman",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1079,
+        "b": 1086,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Free Software Foundation (FSF)",
+        "support": [
+          1045,
+          1175
+        ],
+        "token_f1": 0.8571428571428571,
+        "truth": "Free Software Foundation",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 77,
+        "b": 80,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Richard Stallman",
+        "support": [
+          69,
+          224
+        ],
+        "token_f1": 1.0,
+        "truth": "Richard Stallman",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 2154905600
+}
