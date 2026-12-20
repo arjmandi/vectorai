@@ -6,7 +6,7 @@
 
 [Exact states and 112 missed answers](counter-held-896.md) · [Two settings for one record](zones.md) · [Device replication](restart.md#independent-device-check) · [Protected local decisions](protected.md)
 
-[Textbook at 1,280 bytes](qa-test-1280.md) · [Textbook at 2,048 bytes](qa-test-2048.md) · [Full-context multi-step questions](hop-held-fixed.md)
+[Textbook at 1,280 bytes](qa-test-1280.md) · [Textbook at 2,048 bytes](qa-test-2048.md) · [Multi-step at 2,048 bytes](hop-held-fixed.md) · [Multi-step at ten bits per piece](hop-held-floor.md)
 
 [How two messages reverse a date](counter-messages.md) · [Limits of schedule selection](numbers.md#pilot-result-with-all-four-schedules) · [Correcting prior answers](hop-cascade.md)
 
@@ -199,6 +199,10 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Competing textbook span](qa-test-1280.md#which-score-moved) · [window scores](qa-test-1280-windows.json) | One previously scored 1,280 B disagreement, ten raw text perturbations | 0 one-piece repairs / 36 | 0 broken local answers / 36 | No interval on one case | All ten raw reversals preserve the two competing spans and flip the score gap |
 | [Date panel](counter-held-896.md) · [results](counter-held-896-summary.csv) · [limits](counter-held-896-comparisons.csv) | 34 held pairs, 896 B per version, 1,360 packets | 151/263 paired, 0% state error | 151/263 paired, 0% prior | 0 [0, 0] points | 0/7 at this rate. All 112 failures remain on exact wording and states |
 | [Using the new settings](zones.md#selection-from-embeddings-on-the-pilot) · [all methods](zone-selected-pilot-summary.csv) | One development pair, 704 B, ordinary → digits first | 1 → 6/7 paired | 6 → 6/7 prior | Tie after, no source interval | Eight edited sites survived, yet answering with both years instead of one still fails. Field error rose 39.998% → 47.527% |
+| [Multi-step floor](hop-held-floor.md) · [contrasts](hop-held-floor-comparisons.csv) | 36 contexts, 32 B + 10 bits/piece | 26.2613% error, 2/36 originals, 9/78 steps, 0/36 chains | 25.6575% selector, 2/36 and 9/78 stack, 0 chains | State −0.6038 pp [−1.1244, −0.1872]. Steps 0 [0, 0] | 0/22 across caps. Trace 13 lost steps |
+| [Changing position 84 from 184](protected.md#which-position-changed-the-decision) · [probabilities](protected-path.json) | Seen pair zero, 704 B/version, active with offsets | 892 → 894 terminal → 895 inside / 1,044 | 904 one update with terminal rule | −9 pieces, one pair | Attention changed the word 100 rows away. Direct prior already correct |
+| [Digits first](numbers.md#all-seven-development-pairs) · [contrasts](number-comparisons.csv) | Seven development pairs, 704 B/version | 39 → 60 / 62 changed sites, 13 → 25 / 59 answer pairs | 60/62 stack, 27/59 prior | −3.39 pp [−8.48, −1.33] answers | Improved dates at the cost of 110 pieces. Still behind direct |
+| [In-trajectory protection](protected.md#all-seven-development-pairs) | Seven dev pairs, active offsets, 704 B/version | 6,502/7,288 first choices, 58/62 dates | 6,517 single + terminal, 59 dates | −0.206 pp [−0.669, −0.068] pieces | Just one extra piece over final-only correction. No extra dates |
 
 ## Initial development diagnostic
 

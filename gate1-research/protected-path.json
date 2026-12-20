@@ -1,0 +1,981 @@
+{
+  "cases": [
+    {
+      "compatible": true,
+      "direct": {
+        "damped": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.22858322555079857,
+          "other": " realized",
+          "target": 0.6141283693227769
+        },
+        "deep": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.025520235300064087,
+          "other": " realized",
+          "target": 0.48715463280677795
+        },
+        "direct": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.22858322555084132,
+          "other": " realized",
+          "target": 0.6141283693227982
+        },
+        "exact": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.22858322555086708,
+          "other": " realized",
+          "target": 0.6141283693228111
+        },
+        "fast": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.22858322555084132,
+          "other": " realized",
+          "target": 0.6141283693227982
+        },
+        "frozen": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.09134173393249512,
+          "other": " realized",
+          "target": 0.5455541610717773
+        },
+        "nominal": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.5229247808456421,
+          "other": " realized",
+          "target": 0.7611876726150513
+        },
+        "once": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.22858250987251455,
+          "other": " realized",
+          "target": 0.6141280115787296
+        },
+        "position": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.21889537572860718,
+          "other": " realized",
+          "target": 0.6091909408569336
+        },
+        "prior": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.5229247808456421,
+          "other": " realized",
+          "target": 0.7611876726150513
+        },
+        "row": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.8569929678463829,
+          "other": " realized",
+          "target": 0.9282497416394753
+        },
+        "single": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.06872868537902832,
+          "other": " realized",
+          "target": 0.5342559218406677
+        },
+        "stack": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.06905356049537659,
+          "other": " realized",
+          "target": 0.46539798378944397
+        },
+        "tied": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.014593273401260376,
+          "other": " realized",
+          "target": 0.49261507391929626
+        }
+      },
+      "fixed": 233,
+      "group_size": 3,
+      "matches": 2,
+      "methods": {
+        "deep": {
+          "all": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0232275128364563,
+            "other": " realized",
+            "target": 0.4883009195327759
+          },
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.025520235300064087,
+            "other": " realized",
+            "target": 0.48715463280677795
+          }
+        },
+        "field": {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0016256272792816162,
+            "other": " realized",
+            "target": 0.5007210373878479
+          },
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0006529092788696289,
+            "other": " realized",
+            "target": 0.49958187341690063
+          }
+        },
+        "frozen": {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.09134173393249512,
+            "other": " realized",
+            "target": 0.5455541610717773
+          },
+          "none": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.09134173393249512,
+            "other": " realized",
+            "target": 0.5455541610717773
+          }
+        },
+        "single": {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.06872868537902832,
+            "other": " realized",
+            "target": 0.5342559218406677
+          },
+          "none": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.06872868537902832,
+            "other": " realized",
+            "target": 0.5342559218406677
+          }
+        },
+        "stack": {
+          "all": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.06568196415901184,
+            "other": " realized",
+            "target": 0.4670836627483368
+          },
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.06905356049537659,
+            "other": " realized",
+            "target": 0.46539798378944397
+          }
+        },
+        "tied": {
+          "all": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.012313783168792725,
+            "other": " realized",
+            "target": 0.4937547445297241
+          },
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.014593273401260376,
+            "other": " realized",
+            "target": 0.49261507391929626
+          }
+        }
+      },
+      "numerical": [
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0016256272792816162,
+            "other": " realized",
+            "target": 0.5007210373878479
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0006529092788696289,
+            "other": " realized",
+            "target": 0.49958187341690063
+          },
+          "steps": 4
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014159679412841797,
+            "other": " realized",
+            "target": 0.5006163120269775
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008617937564849854,
+            "other": " realized",
+            "target": 0.4994775354862213
+          },
+          "steps": 8
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014229416847229004,
+            "other": " realized",
+            "target": 0.5006197690963745
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008545219898223877,
+            "other": " realized",
+            "target": 0.4994811713695526
+          },
+          "steps": 16
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014241933822631836,
+            "other": " realized",
+            "target": 0.500620424747467
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008535683155059814,
+            "other": " realized",
+            "target": 0.4994816482067108
+          },
+          "steps": 32
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.001625551768909994,
+            "other": " realized",
+            "target": 0.5007210017324901
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0006529552633015578,
+            "other": " realized",
+            "target": 0.4995818463431846
+          },
+          "steps": 4
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014158233815753096,
+            "other": " realized",
+            "target": 0.5006162321125069
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008618173500791193,
+            "other": " realized",
+            "target": 0.4994775099656947
+          },
+          "steps": 8
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014230594866541102,
+            "other": " realized",
+            "target": 0.5006198535379294
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.00085462638059014,
+            "other": " realized",
+            "target": 0.49948110882893376
+          },
+          "steps": 16
+        },
+        {
+          "all": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014241081475993012,
+            "other": " realized",
+            "target": 0.500620378010959
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008535834437337075,
+            "other": " realized",
+            "target": 0.499481630440295
+          },
+          "steps": 32
+        }
+      ],
+      "other_position": 184,
+      "packet": "e38852fd01938871fd0ab7a06d8411730c8935e0e0fbcc392e3110d35692718e",
+      "paths": {
+        "4": {
+          "count_attention": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0016256272792816162,
+            "other": " realized",
+            "target": 0.5007210373878479
+          },
+          "count_no_attention": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0006529092788696289,
+            "other": " realized",
+            "target": 0.49958187341690063
+          },
+          "no_count_attention": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0010069310665130615,
+            "other": " realized",
+            "target": 0.5004117488861084
+          },
+          "no_count_no_attention": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0006529092788696289,
+            "other": " realized",
+            "target": 0.49958187341690063
+          }
+        },
+        "16": {
+          "count_attention": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0014229416847229004,
+            "other": " realized",
+            "target": 0.5006197690963745
+          },
+          "count_no_attention": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008545219898223877,
+            "other": " realized",
+            "target": 0.4994811713695526
+          },
+          "no_count_attention": {
+            "correct": 1,
+            "first": " decided",
+            "gap": 0.0008032321929931641,
+            "other": " realized",
+            "target": 0.5003100037574768
+          },
+          "no_count_no_attention": {
+            "correct": 0,
+            "first": " realized",
+            "gap": -0.0008545219898223877,
+            "other": " realized",
+            "target": 0.4994811713695526
+          }
+        }
+      },
+      "plan": 0,
+      "position": 84,
+      "required": " decided",
+      "same_group": false,
+      "signs": 5,
+      "sizes": {
+        "all": 233,
+        "different": 233,
+        "far": 222,
+        "near": 11,
+        "none": 0,
+        "only": 1,
+        "same": 0,
+        "without": 232
+      },
+      "subsets": {
+        "all": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.0016256272792816162,
+          "other": " realized",
+          "target": 0.5007210373878479
+        },
+        "different": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.0016256272792816162,
+          "other": " realized",
+          "target": 0.5007210373878479
+        },
+        "far": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.0016256272792816162,
+          "other": " realized",
+          "target": 0.5007210373878479
+        },
+        "near": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.0006529092788696289,
+          "other": " realized",
+          "target": 0.49958187341690063
+        },
+        "none": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.0006529092788696289,
+          "other": " realized",
+          "target": 0.49958187341690063
+        },
+        "only": {
+          "correct": 1,
+          "first": " decided",
+          "gap": 0.0016256272792816162,
+          "other": " realized",
+          "target": 0.5007210373878479
+        },
+        "same": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.0006529092788696289,
+          "other": " realized",
+          "target": 0.49958187341690063
+        },
+        "without": {
+          "correct": 0,
+          "first": " realized",
+          "gap": -0.0006529092788696289,
+          "other": " realized",
+          "target": 0.49958187341690063
+        }
+      }
+    },
+    {
+      "compatible": true,
+      "direct": {
+        "damped": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.24726397616371323,
+          "other": " \"",
+          "target": 0.011467588727330487
+        },
+        "deep": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.27488014101982117,
+          "other": " Super",
+          "target": 0.033920057117938995
+        },
+        "direct": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.24726397616370607,
+          "other": " \"",
+          "target": 0.01146758872733019
+        },
+        "exact": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.24726397625392013,
+          "other": " \"",
+          "target": 0.011467588727518274
+        },
+        "fast": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.24726397616375306,
+          "other": " \"",
+          "target": 0.011467588727330117
+        },
+        "frozen": {
+          "correct": 0,
+          "first": " 3",
+          "gap": -0.2182064950466156,
+          "other": " 3",
+          "target": 0.04414921998977661
+        },
+        "nominal": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.2517518401145935,
+          "other": " \"",
+          "target": 0.026633581146597862
+        },
+        "once": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.2472639962133461,
+          "other": " \"",
+          "target": 0.01146759351072191
+        },
+        "position": {
+          "correct": 0,
+          "first": " I",
+          "gap": -0.07865262031555176,
+          "other": " I",
+          "target": 0.061109911650419235
+        },
+        "prior": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.2517518401145935,
+          "other": " \"",
+          "target": 0.026633581146597862
+        },
+        "row": {
+          "correct": 0,
+          "first": " \"",
+          "gap": -0.43170963389705547,
+          "other": " \"",
+          "target": 0.02005730993144985
+        },
+        "single": {
+          "correct": 0,
+          "first": " 3",
+          "gap": -0.22999610006809235,
+          "other": " 3",
+          "target": 0.045066963881254196
+        },
+        "stack": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.29736196994781494,
+          "other": " Super",
+          "target": 0.032109275460243225
+        },
+        "tied": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.269295871257782,
+          "other": " Super",
+          "target": 0.03414623439311981
+        }
+      },
+      "fixed": 246,
+      "group_size": 4,
+      "matches": 49,
+      "methods": {
+        "deep": {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.23134663701057434,
+            "other": " 3",
+            "target": 0.04526584967970848
+          },
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.27488014101982117,
+            "other": " Super",
+            "target": 0.033920057117938995
+          }
+        },
+        "field": {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2245025485754013,
+            "other": " 3",
+            "target": 0.04467497766017914
+          },
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26369112730026245,
+            "other": " Super",
+            "target": 0.03425927087664604
+          }
+        },
+        "frozen": {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2182064950466156,
+            "other": " 3",
+            "target": 0.04414921998977661
+          },
+          "none": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2182064950466156,
+            "other": " 3",
+            "target": 0.04414921998977661
+          }
+        },
+        "single": {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22999610006809235,
+            "other": " 3",
+            "target": 0.045066963881254196
+          },
+          "none": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22999610006809235,
+            "other": " 3",
+            "target": 0.045066963881254196
+          }
+        },
+        "stack": {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2339877486228943,
+            "other": " 3",
+            "target": 0.04550710320472717
+          },
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.29736196994781494,
+            "other": " Super",
+            "target": 0.032109275460243225
+          }
+        },
+        "tied": {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22813616693019867,
+            "other": " 3",
+            "target": 0.0449819415807724
+          },
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.269295871257782,
+            "other": " Super",
+            "target": 0.03414623439311981
+          }
+        }
+      },
+      "numerical": [
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2245025485754013,
+            "other": " 3",
+            "target": 0.04467497766017914
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26369112730026245,
+            "other": " Super",
+            "target": 0.03425927087664604
+          },
+          "steps": 4
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22466836869716644,
+            "other": " 3",
+            "target": 0.04468350484967232
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26381951570510864,
+            "other": " Super",
+            "target": 0.03428911045193672
+          },
+          "steps": 8
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2246721088886261,
+            "other": " 3",
+            "target": 0.044683221727609634
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.2638434171676636,
+            "other": " Super",
+            "target": 0.0342896468937397
+          },
+          "steps": 16
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2246716320514679,
+            "other": " 3",
+            "target": 0.04468309134244919
+          },
+          "dtype": "torch.float32",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.2638480067253113,
+            "other": " Super",
+            "target": 0.03428955376148224
+          },
+          "steps": 32
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22450253618544352,
+            "other": " 3",
+            "target": 0.04467497856380286
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.2636910595992683,
+            "other": " Super",
+            "target": 0.03425927012820663
+          },
+          "steps": 4
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22466842272688858,
+            "other": " 3",
+            "target": 0.04468350570813619
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.2638195406278855,
+            "other": " Super",
+            "target": 0.034289114148225185
+          },
+          "steps": 8
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22467215717608338,
+            "other": " 3",
+            "target": 0.04468322801656246
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26384347383142925,
+            "other": " Super",
+            "target": 0.03428965182476069
+          },
+          "steps": 16
+        },
+        {
+          "all": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22467167420939235,
+            "other": " 3",
+            "target": 0.044683087854377336
+          },
+          "dtype": "torch.float64",
+          "none": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26384796752212214,
+            "other": " Super",
+            "target": 0.03428955749161929
+          },
+          "steps": 32
+        }
+      ],
+      "other_position": 473,
+      "packet": "cb9dfdcea347b6e50f5d2d64befa160656a2be50f960a8b8a872d944d1cfc8f8",
+      "paths": {
+        "4": {
+          "count_attention": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2245025485754013,
+            "other": " 3",
+            "target": 0.04467497766017914
+          },
+          "count_no_attention": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26369112730026245,
+            "other": " Super",
+            "target": 0.03425927087664604
+          },
+          "no_count_attention": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22454911470413208,
+            "other": " 3",
+            "target": 0.04467973858118057
+          },
+          "no_count_no_attention": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.26369112730026245,
+            "other": " Super",
+            "target": 0.03425927087664604
+          }
+        },
+        "16": {
+          "count_attention": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.2246721088886261,
+            "other": " 3",
+            "target": 0.044683221727609634
+          },
+          "count_no_attention": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.2638434171676636,
+            "other": " Super",
+            "target": 0.0342896468937397
+          },
+          "no_count_attention": {
+            "correct": 0,
+            "first": " 3",
+            "gap": -0.22471973299980164,
+            "other": " 3",
+            "target": 0.044688157737255096
+          },
+          "no_count_no_attention": {
+            "correct": 0,
+            "first": " Super",
+            "gap": -0.2638434171676636,
+            "other": " Super",
+            "target": 0.0342896468937397
+          }
+        }
+      },
+      "plan": 7,
+      "position": 474,
+      "required": " 2",
+      "same_group": false,
+      "signs": 0,
+      "sizes": {
+        "all": 246,
+        "different": 244,
+        "far": 236,
+        "near": 10,
+        "none": 0,
+        "only": 1,
+        "same": 2,
+        "without": 245
+      },
+      "subsets": {
+        "all": {
+          "correct": 0,
+          "first": " 3",
+          "gap": -0.2245025485754013,
+          "other": " 3",
+          "target": 0.04467497766017914
+        },
+        "different": {
+          "correct": 0,
+          "first": " 3",
+          "gap": -0.2245025485754013,
+          "other": " 3",
+          "target": 0.04467497766017914
+        },
+        "far": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.26369115710258484,
+          "other": " Super",
+          "target": 0.034259263426065445
+        },
+        "near": {
+          "correct": 0,
+          "first": " 3",
+          "gap": -0.2245025634765625,
+          "other": " 3",
+          "target": 0.044674985110759735
+        },
+        "none": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.26369112730026245,
+          "other": " Super",
+          "target": 0.03425927087664604
+        },
+        "only": {
+          "correct": 0,
+          "first": " 3",
+          "gap": -0.2245025634765625,
+          "other": " 3",
+          "target": 0.044674985110759735
+        },
+        "same": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.26369112730026245,
+          "other": " Super",
+          "target": 0.03425927087664604
+        },
+        "without": {
+          "correct": 0,
+          "first": " Super",
+          "gap": -0.26369115710258484,
+          "other": " Super",
+          "target": 0.034259263426065445
+        }
+      }
+    }
+  ],
+  "elapsed": 28.544934874982573,
+  "peak": 1270284288,
+  "source": "6e4d36e716958ddc32eaa9b56d036d6d488edb630a5171c8d4a629d01fdbda50"
+}

@@ -41,3 +41,5 @@ Replacing the plan on the field reader improved paired year fidelity by 6.303 po
 No new fits. Each deployed version still occupies 768 B with its original component counts and [public assets](relation-price.json). Checks and isolated reads took 536.60 s. Reader calls totaled 139.96, 124.56, 134.02 and 123.92 s in table order. Peak RSS was 582,139,904 B for grading and 1,814,380,544 for the reader, with 1,218,426,716 B peak MLX allocation that may overlap RSS.
 
 **Decision.** Test [explicit numeric fidelity](numbers.md) on development. Separately test whether the location error with correct years arises in the lift or at answer selection. A correction that simply assigns more observations to every year cannot by itself guarantee the right location.
+
+[The third-factor test](counter-lift.md) now separates the lift from the measured plan. The correct year returned under hard reconstruction in collection 20. Both lifts failed on the five location errors in collection 33.

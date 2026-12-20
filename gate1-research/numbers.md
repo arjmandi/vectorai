@@ -78,3 +78,26 @@ There is a direct conflict in the first version. Position 4 gives 1966 under the
 At 704 bytes all eight sites are reachable one by one. The field can get at most seven together and at most three of four targets. The protected field attained both limits. Even a label-informed choice over all 56 direct possibilities per side gets at most seven total sites, but the prior can get all four targets. At 768 bytes all eight sites and four targets can be correct together for both. Regeneration took 26.37 seconds with peak RSS 872,071,168 bytes. These are first decisions on one development source. They say nothing conclusive about the later contextual reconstruction or the other six pairs.
 
 A better selector over these four global schedules cannot close that last gap at 704 B. A local change of shift could. It must either be predictable from the decoded prefix or have its location and value charged to the record. Any reduction in sign capacity also has to be counted.
+
+## All seven development pairs
+
+**At 704 bytes prioritizing digits changed 39 of 62 correct edited positions to 60 of 62 for the field. Verified answer pairs increased from 13 to 25 of 59. The best direct method verified 27.** The application-specific objective helped while a differential-equation advantage remained absent. These are exploratory results on previously seen data, including the pilot.
+
+[1,120 verified packets](number-audit.json) · [Reader outcomes](number-dev/) · [Fitted menus](number-dev-writes/) · [All scores](number-summary.csv) · [Paired uncertainty](number-comparisons.csv) · [Per source](number-pairs.csv) · [Costs](number-costs.csv) · [Limits](number-limits.csv) · [Choices](number-options.json)
+
+The reader receives a separate 704- or 768-byte record per version. The writer inspects the embedding, with no supplied year indices. It can select either offset and either profile plus the lift for each legal method. The selector chooses across all direct methods using the same objective. The four versions of the comparison below are fixed choices of objective and cap. The best direct is identified separately for each outcome. The full-state teacher verified 30/59, recovered all 62 edits and reproduced 7,288/7,288 pieces.
+
+| Bytes | Fit objective | Field error | Best direct error | Edited positions, field / best direct | Answer pairs, field / best direct | Field minus best, paired 95% in points |
+|---|---|---:|---:|---:|---:|---:|
+| 704 | State | 35.972% | 35.783% | 39 / 58 | 13 / 24 | −18.64 [−34.38, −6.67] |
+| 704 | Digits first | 38.269% | 37.947% | 60 / 60 | 25 / 27 | −3.39 [−8.48, −1.33] |
+| 768 | State | 9.485% | 8.483% | 61 / 61 | 30 / 30 | 0 [0, 0] |
+| 768 | Digits first | 9.545% | 8.818% | 62 / 62 | 30 / 30 | 0 [0, 0] |
+
+The ordered comparison uses 10,000 paired draws of seven collections, seed 191784, with the direct maximum or error minimum recomputed in each draw. Among 42 descriptive contrasts, the adjusted 95% limits for field minus best direct answers at 704 B were [−44.29, −3.57] and [−12.77, 0] points. The state selector had the smallest direct error in all four cases. The frequency prior verified both answers on every pair the digits-first field verified. Five full-state successes were lost by the digits-first field. The first is question zero on the pilot collection, where the 1966 → 1975 change went missing.
+
+Within the field, at 704 B the gain in edited-position recovery was +33.87 points, paired [16.18, 51.61] and simultaneous [7.31, 59.39]. The gain on verified answer pairs was +20.34 points [3.70, 38.89], simultaneous [0, 51.67]. Centered error increased by 2.30 points, paired [0.94, 3.67], simultaneous [0.26, 4.40]. Correctly spelled pieces fell from 6,631 to 6,521 of 7,288, and no 48-word paired view succeeded for either objective with the field. At 768 B changing objective added one edited position and zero answers. It reduced paired 112-word successes from 23 to 22. The 48- and 224-word counts held at 28 and 20.
+
+The four-schedule menu has a sharp development limit. Every changed site is individually reachable at 704 B. Simultaneously, the field reaches at most 60 of 62 and 31 of 32 question-linked sites before the final projection. Even a label-informed choice over all available direct lexical readers and global plans can reach at most 60 of 62, though it can preserve all 32 linked sites. The field's digits-first fit achieved 60 and 31. At 768 B the entire set can be recovered. The [regional study](zones.md) changes the restriction on schedules.
+
+The fourteen field packets at 704 B used 448 header bytes, 5,612 region bytes and 30,368 sign bits. At 768 B they used 37,536 sign bits, with the other counts unchanged. The prior had identical charges. There was no padding. Digit flags are 50,265 public bytes with 1,694 positives. The writer spent 0.044 s on the flags and 1.56 s on shared encoding. At 704 B for digits first, the field spent 27.59 s writing and 17.84 reading, the prior 22.66 and 17.04, and the selector 129.44 and 17.21. Peak writer, grader and reader RSS reached 1,414,938,624, 2,145,058,816 and 2,157,314,048 bytes. These mixed pilot and second-device timings are descriptive. All stored results matched the device-side SHA-256 manifest.
