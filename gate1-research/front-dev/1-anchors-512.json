@@ -1,0 +1,3228 @@
+{
+  "cap": 512,
+  "elapsed_s": 18.30723841697909,
+  "energy": 155325.37526387078,
+  "group": 1,
+  "i": 1,
+  "outcomes": {
+    "base": {
+      "direct": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00027666601818054914,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 12,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0005517919780686498,
+        "lex_s": 0.43351374997291714,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13900891703087837,
+        "read_s": 0.7509786250302568,
+        "relation": 1,
+        "sha256": "8847bc5a35a2048428914533c6294bad6e90980acd5d9e38023732d57e2af5e1",
+        "solve_s": 0.17817929200828075,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7535989170428365
+      },
+      "exact": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002773749874904752,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 24,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0003790829796344042,
+        "lex_s": 0.4124520829645917,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13797833397984505,
+        "read_s": 0.7777144589927047,
+        "relation": 1,
+        "sha256": "2f744446bb893963d268083a2e9d210b27c47d5a98bb7cc23e4c810150b91bd7",
+        "solve_s": 0.22700666706077754,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7808114170329645
+      },
+      "field": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.000269042095169425,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0002981669967994094,
+        "lex_s": 0.37872308294754475,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.128890874912031,
+        "read_s": 0.9144265839131549,
+        "relation": 1,
+        "sha256": "f75a739cdc6ca59dee4b30d0b0abf754bda66b5645e492374df48606df96940a",
+        "solve_s": 0.4065435839584097,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9164735419908538
+      },
+      "frozen": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00025795900728553534,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0004071249859407544,
+        "lex_s": 0.4202956249937415,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14464687497820705,
+        "read_s": 0.7352454999927431,
+        "relation": 1,
+        "sha256": "d75beb2533a97e7a3ce98685242c4c8912ab12cad37621a3cf587166ad84f007",
+        "solve_s": 0.17004504101350904,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7367681249743327
+      },
+      "long": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003085000207647681,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0002669169334694743,
+        "lex_s": 0.434887915966101,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.1325209999922663,
+        "read_s": 0.9260580000700429,
+        "relation": 1,
+        "sha256": "066b3127a78614dc4b6be1e667bc1f8566a804988999fba8b14ed17521c6e89d",
+        "solve_s": 0.35834058409091085,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9274110000114888
+      },
+      "nominal": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00029304204508662224,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0021027500042691827,
+        "lex_s": 0.4356053749797866,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13683941692579538,
+        "read_s": 0.7406013339059427,
+        "relation": 1,
+        "sha256": "496eb0e2ff65f117071f60aee918e647c44f75a173f8fc3ce98a55ef5df266f4",
+        "solve_s": 0.16786349995527416,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7431555829243734
+      },
+      "phase": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00029274995904415846,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 8,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.00017149990890175104,
+        "lex_s": 0.4894917079946026,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13398062507621944,
+        "read_s": 0.8418030000757426,
+        "relation": 1,
+        "sha256": "d5b835a55764a1c4c8f920a80624218d4f2bc45de31872e83cbbb299ec75e543",
+        "solve_s": 0.21803791704587638,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8456062499899417
+      },
+      "prior": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003440000582486391,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.000864999950863421,
+        "lex_s": 0.40525095898192376,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12501054094173014,
+        "read_s": 0.6929585000034422,
+        "relation": 1,
+        "sha256": "e1e0183f324d8f7c6dcbf92a8094f960563d417455f4fdd597da873cddcf646e",
+        "solve_s": 0.16235300002153963,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.6960528329946101
+      },
+      "single": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002845840062946081,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.0004724169848486781,
+        "lex_s": 0.4615822499617934,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14328900002874434,
+        "read_s": 0.7729559170547873,
+        "relation": 1,
+        "sha256": "55f26e787ededbb77ccb31947649822791dbd687f7642db9e00eb089713cfb46",
+        "solve_s": 0.1678000830579549,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7771309170639142
+      },
+      "stack": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00027079193387180567,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 4,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.00014670903328806162,
+        "lex_s": 0.41998520807828754,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.15911437501199543,
+        "read_s": 0.7703547499841079,
+        "relation": 1,
+        "sha256": "8375645000b0da669069cd9ef15fb75d34dcdcc4c40daec2a893952d071360c3",
+        "solve_s": 0.19098437495995313,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7731420409400016
+      },
+      "time": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003339999821037054,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 16,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n\n",
+          "required": " complication"
+        },
+        "first_correct": 319,
+        "first_support": 1,
+        "header_s": 0.00014112493954598904,
+        "lex_s": 0.4591810420388356,
+        "lexical_digest": "d04abf563871b1b1d453d65ec146c50ec09840d093021e5ca0c836b39bbb0c90",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.17772341601084918,
+        "read_s": 0.9200507079949602,
+        "relation": 1,
+        "sha256": "a82388fa42e4d6c6fbfdbd69af820f1e06a509d15bcb3645ac0d463f78428d5a",
+        "solve_s": 0.2828122499631718,
+        "sse": 32.08450610481914,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9220357920276001
+      }
+    },
+    "checked": {
+      "direct": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00030700000934302807,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 12,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00013516703620553017,
+        "lex_s": 0.4507994169835001,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.26327774999663234,
+        "read_s": 0.8915783339180052,
+        "relation": 1,
+        "sha256": "f1987206bfd0edd735c3e96f8f40079f3fafe877380f28b211c3e10e268710f3",
+        "solve_s": 0.17719416692852974,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8935479579959065
+      },
+      "exact": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00027970795053988695,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 24,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00024937500711530447,
+        "lex_s": 0.3945527500472963,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12764883402269334,
+        "read_s": 0.7477114170324057,
+        "relation": 1,
+        "sha256": "409f37100df97fe887771a856ecc979b4dd50492b6e8ebbe078f8f29c0f10102",
+        "solve_s": 0.22523012501187623,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7524891250068322
+      },
+      "field": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00034841697197407484,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.0002280420158058405,
+        "lex_s": 0.3853397079510614,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.1253600000636652,
+        "read_s": 0.879354958073236,
+        "relation": 1,
+        "sha256": "2ac62bb7f783aca87ea3da072363d54cde08d14299327a5d96fa3ce8a8d134aa",
+        "solve_s": 0.36830683308653533,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8818579589715227
+      },
+      "frozen": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002940000267699361,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00023612508084625006,
+        "lex_s": 0.4021895000478253,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12618654093239456,
+        "read_s": 0.6978212909307331,
+        "relation": 1,
+        "sha256": "e54f6216289437ef0c87606ecf9bbda66b72b1231bc62b7620407a7ebcafd86b",
+        "solve_s": 0.1691512499237433,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.6992629169253632
+      },
+      "long": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002680000616237521,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00025537493638694286,
+        "lex_s": 0.419920334010385,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.19325945794116706,
+        "read_s": 0.9572899169288576,
+        "relation": 1,
+        "sha256": "e45c565a447a0f5a4710d715ec2eb060a102a21144821de0659d00e5031b9243",
+        "solve_s": 0.3438421249156818,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9588130000047386
+      },
+      "nominal": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0004753340035676956,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00021537498105317354,
+        "lex_s": 0.467011250089854,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12324670795351267,
+        "read_s": 0.7615567080210894,
+        "relation": 1,
+        "sha256": "8fac2cf3ff34d3d1e8aef045a26e314f4976e64a627fe246014bc58289f5aa85",
+        "solve_s": 0.17082341597415507,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7640145840123296
+      },
+      "phase": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002733749570325017,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 8,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00026350002735853195,
+        "lex_s": 0.44350083405151963,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13804812508169562,
+        "read_s": 0.7944163751089945,
+        "relation": 1,
+        "sha256": "7d9602184ca67c7e1a4ec3548d949d2a64af2d1169aa783ec004fcd4cbd7bf87",
+        "solve_s": 0.2125940410187468,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8001158749684691
+      },
+      "prior": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0004414169816300273,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00021483295131474733,
+        "lex_s": 0.4473896250128746,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.26758687500841916,
+        "read_s": 0.8692375000100583,
+        "relation": 1,
+        "sha256": "c9a9e491c239ef34c7eb71e6ec9a86f74ea2f789d424625173c7758170079048",
+        "solve_s": 0.1538195830071345,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8719991249963641
+      },
+      "single": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002917080419138074,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00022783305030316114,
+        "lex_s": 0.4556678750086576,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.261831916985102,
+        "read_s": 0.8576106670079753,
+        "relation": 1,
+        "sha256": "4d4e95d5488a4de65b76aade42b154b61d5ddefb138d9aec887321499e80840c",
+        "solve_s": 0.1398191669723019,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8630452920915559
+      },
+      "stack": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00030379206873476505,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 4,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00015645904932171106,
+        "lex_s": 0.402141832979396,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.26277445803862065,
+        "read_s": 0.8495827080914751,
+        "relation": 1,
+        "sha256": "e8a8dae4e3ddd60e690d1b95bd4629d3e4dcd873b07d4f8a5b9dc0e28d2954c6",
+        "solve_s": 0.18436262500472367,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8512245829915628
+      },
+      "time": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002987919142469764,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              1,
+              1,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "fuel",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              1,
+              1,
+              1
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              226,
+              227
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          }
+        ],
+        "binding_112": 2,
+        "binding_224": 1,
+        "binding_48": 2,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 16,
+        "correct": 319,
+        "failure": {
+          "inside": false,
+          "j": 0,
+          "read": "\n",
+          "required": " complication"
+        },
+        "first_correct": 320,
+        "first_support": 1,
+        "header_s": 0.00023158302064985037,
+        "lex_s": 0.48558033304288983,
+        "lexical_digest": "053000e507cd098b43257e5ad676868badd04c25866714421cd84861919243fd",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 3,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              89,
+              101
+            ],
+            "read": "most X-ray machines at fuel are ",
+            "required": "fuel",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              226,
+              227
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+            "range": [
+              68,
+              82
+            ],
+            "read": "Photography in Irian is also a d",
+            "required": "airports",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.21049125003628433,
+        "read_s": 0.987753833993338,
+        "relation": 1,
+        "sha256": "bfc89f487d41466c66deccb165579b2502df786e03f57b0f9137f197085bc268",
+        "solve_s": 0.2913834589999169,
+        "sse": 0.0,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9898599589942023
+      }
+    }
+  },
+  "peak": 563314688,
+  "proposals": "7b5178fce394095afde539bdbacfdd71abd944ea6ea35f56485020d44ae033d2",
+  "version": "anchors"
+}

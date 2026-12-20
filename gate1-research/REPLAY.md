@@ -94,13 +94,43 @@ python "$OUT/contrast_ceiling.py"
 python "$OUT/sketch_run.py"
 python "$OUT/sketch_report.py"
 python "$OUT/sketch_compare.py"
+python "$OUT/contrast_pilot.py"
+python "$OUT/contrast_teacher.py"
+python "$OUT/state_teacher.py"
+python "$OUT/state_reference.py"
+python "$OUT/contrast_build.py"
+python "$OUT/contrast_run.py"
+python "$OUT/contrast_report.py"
+python "$OUT/contrast_crossing.py"
+python "$OUT/wide_audit.py"
+python "$OUT/wide_report.py"
+python "$OUT/sign_price.py"
+python "$OUT/sign_law.py"
+python "$OUT/sign_estimates.py"
+python "$OUT/sign_pilot.py"
+python "$OUT/state_run.py"
+python "$OUT/state_report.py"
+python "$OUT/state_account.py"
+python "$OUT/sign_build.py"
+python "$OUT/sign_dry.py"
+python "$OUT/sign_run.py"
+python "$OUT/sign_report.py"
+python "$OUT/sign_forecast.py"
+python "$OUT/sign_refresh_report.py"
+python "$OUT/refresh_fit.py" --pilot
+python "$OUT/refresh_check.py"
+python "$OUT/refresh_fit.py"
+python "$OUT/refresh_numeric.py"
+python "$OUT/compact_pilot.py"
+python "$OUT/refresh_run.py"
+python "$OUT/refresh_report.py"
 python "$OUT/front_read.py"
 python "$OUT/front_report.py"
 ```
 
 ## Multi-step questions
 
-Use the [MuSiQue-Ans public development file](hop-data.md) at `zoom/tmp/musique.jsonl` with its exact digest. `hop-inputs` checks this file and the four cased model files locally. The [restorer](hop_restore.py) for the [paired comparison](hop-registered.md) reads the three previous calibration bundles and the protocol chain. It creates a new directory without document packets. Once the sixth lock is present, run the following.
+Use the [MuSiQue-Ans public development file](hop-data.md) at `zoom/tmp/musique.jsonl` with its exact digest. `hop-inputs` checks this file and the four cased model files locally. The [restorer](hop_restore.py) for the [paired comparison](hop-registered.md) reads the three previous calibration bundles and the protocol chain. It creates a new directory without document packets. The [sixth lock](hop-lock.json) ties this replay to the five earlier experiments.
 
 ```sh
 bash gate1-research/replay.sh hop-inputs
@@ -174,10 +204,17 @@ For the reserved packets and paired comparisons, continue in the same shell. The
 for cap in 2048 1792; do
     python "$OUT/relation_run.py" held --cap "$cap"
     python "$OUT/relation_report.py" "$cap"
+    python "$OUT/relation_evidence.py" "$cap"
+    python "$OUT/relation_witness.py" "$cap"
 done
+python "$OUT/relation_repairs.py"
 ```
 
+The last three programs are post-scoring diagnostics. The evidence partition can use `--archived` on checked aggregate inputs. The witness and single-position interventions require actual restored packets and model assets. The latter examines the completed 2,048-byte comparison only.
+
 ## Recurrence study
+
+The optional `python "$OUT/turn_residue.py"` inspects every remaining mistake after completing the 16-bit DROP panel. With the scored JSON alone use `--archived` to skip verification of physical packet files.
 
 The [cased protocol](turn-registered.md) has its own [lock](turn-lock.json). Use the same pinned environment as below. Start in the repository root. The input check uses the two MRQA inputs and the frozen model only. Training from scratch is a fresh run. The two following commands check or fetch the inputs and refit the development comparison in a new directory.
 

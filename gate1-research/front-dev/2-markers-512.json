@@ -1,0 +1,3228 @@
+{
+  "cap": 512,
+  "elapsed_s": 17.779069958953187,
+  "energy": 153931.59812115764,
+  "group": 2,
+  "i": 2,
+  "outcomes": {
+    "base": {
+      "direct": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002805000403895974,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 12,
+        "correct": 304,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 304,
+        "first_support": 1,
+        "header_s": 0.00019179191440343857,
+        "lex_s": 0.4622072080383077,
+        "lexical_digest": "b124a15f482b8f319a29ab28e869e9f6a0f3e2af256787dd683c717504d05da5",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12713170901406556,
+        "read_s": 0.7616055000107735,
+        "relation": 1,
+        "sha256": "8fb08b770c87a49b284ec5715d4566a1aaa9b464812c84fd32e00cb0bcc6e656",
+        "solve_s": 0.17198608291801065,
+        "sse": 2237.8495398891278,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7682810419937596
+      },
+      "exact": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002905830042436719,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 24,
+        "correct": 304,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 304,
+        "first_support": 1,
+        "header_s": 0.00014229200314730406,
+        "lex_s": 0.45121345797087997,
+        "lexical_digest": "b124a15f482b8f319a29ab28e869e9f6a0f3e2af256787dd683c717504d05da5",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14419912500306964,
+        "read_s": 0.7723045829916373,
+        "relation": 1,
+        "sha256": "f20f0161597fd5163602f39ca0edd65718d5c3e0585360c34e95ff829e5f0347",
+        "solve_s": 0.176601417013444,
+        "sse": 2237.8495398891278,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7755307080224156
+      },
+      "field": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003403340233489871,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.00021624995861202478,
+        "lex_s": 0.417594833066687,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.21700716600753367,
+        "read_s": 0.9598254160955548,
+        "relation": 1,
+        "sha256": "cf16b48bc8d34e084c4bdc853d37adb4751403901f3c04a33f82a674fa71f790",
+        "solve_s": 0.3248830829979852,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9622454158961773
+      },
+      "frozen": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00038712495006620884,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.00020287500228732824,
+        "lex_s": 0.4386030420428142,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.2622710419818759,
+        "read_s": 0.8464562919689342,
+        "relation": 1,
+        "sha256": "64ceafb9e8d41e06fa6181d9e354d6c863662cfafd331b72eedaa66a335bb35f",
+        "solve_s": 0.14519508299417794,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8491045410046354
+      },
+      "long": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00037441705353558064,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.00019625003915280104,
+        "lex_s": 0.44361333292908967,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.17031637497711927,
+        "read_s": 0.9111775420606136,
+        "relation": 1,
+        "sha256": "739170f4bc847e42453a6ce35535d47536b518b9aa218d42812f12c2803242bf",
+        "solve_s": 0.2968734171008691,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9126929169287905
+      },
+      "nominal": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00028958404436707497,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.00014237500727176666,
+        "lex_s": 0.48308841593097895,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13536095793824643,
+        "read_s": 0.8113159579224885,
+        "relation": 1,
+        "sha256": "11e29ecf13da60c66972de3c42734a396e28ce136f36caea35674e0c8d42204b",
+        "solve_s": 0.192577000008896,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8136532920179889
+      },
+      "phase": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00031229201704263687,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 8,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.0001354999840259552,
+        "lex_s": 0.430219916976057,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12886704097036272,
+        "read_s": 0.7431307910010219,
+        "relation": 1,
+        "sha256": "cf0e515dec2a04550583037aff9cf40d7c4dc2db659c3e8933fd5c5f7c637a7b",
+        "solve_s": 0.1837315410375595,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7463523750193417
+      },
+      "prior": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00033287506084889174,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.0007108330028131604,
+        "lex_s": 0.4480195000069216,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.1417795829474926,
+        "read_s": 0.7435278329066932,
+        "relation": 1,
+        "sha256": "20eed7c2fac08dc43c4f5c9ebfa99ca0b18dcf6bbcf1c4a682253bf8f474ea71",
+        "solve_s": 0.15339587489143014,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7451213749591261
+      },
+      "single": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002876250073313713,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.00020429096184670925,
+        "lex_s": 0.41044533404055983,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.1251521660014987,
+        "read_s": 0.6785800410434604,
+        "relation": 1,
+        "sha256": "b6f83d9485f5e600666c39a92350f9881626a85d5d1b94dcc942ed1a3f55ac52",
+        "solve_s": 0.14269491599407047,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.6810181249165908
+      },
+      "stack": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0005003749392926693,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 4,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.0005051670596003532,
+        "lex_s": 0.4932525830809027,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12937329208943993,
+        "read_s": 0.7783379590837285,
+        "relation": 1,
+        "sha256": "4b9d7429554ca76992fcfc9abdf5546c5ab21706a2c4931b18247ebd08b2fd5e",
+        "solve_s": 0.1552117089740932,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7810710000339895
+      },
+      "time": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00029395800083875656,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 16,
+        "correct": 306,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "'s",
+          "required": "\ufffd"
+        },
+        "first_correct": 306,
+        "first_support": 1,
+        "header_s": 0.000222250004298985,
+        "lex_s": 0.47686945798341185,
+        "lexical_digest": "1a6a74bfb3314ee3e80991f84f1a28331de160b01bee483d4608a546621b2074",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's's rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.1266872090054676,
+        "read_s": 0.8273276248946786,
+        "relation": 1,
+        "sha256": "497cdb99fbb48f979ccfe3c177d961286fa96f8e53f16dcb03447abc1042682e",
+        "solve_s": 0.2234769999049604,
+        "sse": 1801.382577811427,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8311992499511689
+      }
+    },
+    "checked": {
+      "direct": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00034804095048457384,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 12,
+        "correct": 308,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 315,
+        "first_support": 1,
+        "header_s": 0.00023991602938622236,
+        "lex_s": 0.41881620907224715,
+        "lexical_digest": "97e5f7d517aa568851edf22072d967d578f8a11da8133449568ccc872927961a",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.2656084590125829,
+        "read_s": 0.8496105839731172,
+        "relation": 1,
+        "sha256": "8b39f94987209277b96bc9da63b821a942cd2fc62ced54a007bef6111cf286bf",
+        "solve_s": 0.16483787493780255,
+        "sse": 998.7251897134461,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.85182054201141
+      },
+      "exact": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002930000191554427,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 24,
+        "correct": 308,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 315,
+        "first_support": 1,
+        "header_s": 0.00028383301105350256,
+        "lex_s": 0.42762720794416964,
+        "lexical_digest": "97e5f7d517aa568851edf22072d967d578f8a11da8133449568ccc872927961a",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14676787506323308,
+        "read_s": 0.7471602500882,
+        "relation": 1,
+        "sha256": "c046b4870d6dad55c0c51cf1d85b9716d5522c31ecca5c85d23e59d7147eff9c",
+        "solve_s": 0.1724721670616418,
+        "sse": 998.7251897134461,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7520872079767287
+      },
+      "field": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002904169959947467,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.000266415998339653,
+        "lex_s": 0.4310227920068428,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14249966607894748,
+        "read_s": 0.8665045000379905,
+        "relation": 1,
+        "sha256": "afb9680a964b614b2fdbca1a15d366731fbbf2f5284961584abab8e983ed56c4",
+        "solve_s": 0.2926916249562055,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8689523750217631
+      },
+      "frozen": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.00031150004360824823,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.00023733405396342278,
+        "lex_s": 0.4999653750564903,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.15216749999672174,
+        "read_s": 0.8053428750718012,
+        "relation": 1,
+        "sha256": "e33927cc2809eb97f075821ec47be2bc01e5fe966356df2eb84a2d85a831d593",
+        "solve_s": 0.15289849997498095,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8068702910095453
+      },
+      "long": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0004160830285400152,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 32,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.00021679105702787638,
+        "lex_s": 0.4442109999945387,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.24246645905077457,
+        "read_s": 0.9467931250110269,
+        "relation": 1,
+        "sha256": "ce48ec62de610cc9529917d1a02157e40a4bd552b74e4e28ae4172eb3a847239",
+        "solve_s": 0.25969958293717355,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.9484950830228627
+      },
+      "nominal": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003319589886814356,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.00021275004837661982,
+        "lex_s": 0.41584599995985627,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13211875001434237,
+        "read_s": 0.7183172090444714,
+        "relation": 1,
+        "sha256": "e76c1222985b67be4d467e31b12e315c99de62381c595486a310a372f3686641",
+        "solve_s": 0.1700205000815913,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7205923340516165
+      },
+      "phase": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002912910422310233,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 8,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.00013475003652274609,
+        "lex_s": 0.40446504205465317,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12733083392959088,
+        "read_s": 0.7375978749478236,
+        "relation": 1,
+        "sha256": "88488aac807ff779b8fc6d59f8b2e63bb8337cd8f59116bd1d67ec4596140c22",
+        "solve_s": 0.2055107079213485,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7472179590258747
+      },
+      "prior": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003090419340878725,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 0,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.00034449994564056396,
+        "lex_s": 0.4982882500626147,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14290637499652803,
+        "read_s": 0.7813567499397323,
+        "relation": 1,
+        "sha256": "4b0e78b955247b9afb4c7f9ec88152d5ca87e1fc2ad57b5732af863940366ea7",
+        "solve_s": 0.13985308294650167,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7844260419951752
+      },
+      "single": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0003076250432059169,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 1,
+        "correct": 310,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 317,
+        "first_support": 1,
+        "header_s": 0.00020079105161130428,
+        "lex_s": 0.41856658295728266,
+        "lexical_digest": "94b2c19dfa4d976bd3f3ddccb041ec1aaf77b91545d2e6f4035f5ee486eb30f5",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.12387920904438943,
+        "read_s": 0.7020866670645773,
+        "relation": 1,
+        "sha256": "9d906c8a400e1621519703425fcc69c60822d7771feea1d6df4018857bfda2d4",
+        "solve_s": 0.15933325001969934,
+        "sse": 563.6990613025387,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7053583750966936
+      },
+      "stack": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002923329593613744,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 4,
+        "correct": 310,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 317,
+        "first_support": 1,
+        "header_s": 0.00017775001469999552,
+        "lex_s": 0.4394719590200111,
+        "lexical_digest": "94b2c19dfa4d976bd3f3ddccb041ec1aaf77b91545d2e6f4035f5ee486eb30f5",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.14557904202956706,
+        "read_s": 0.7709765000035986,
+        "relation": 1,
+        "sha256": "d6bd174fdd9eb327482a201593b35da6f7d1a6032125738bb0d3ec290bbedc67",
+        "solve_s": 0.18563316599465907,
+        "sse": 563.6990613025387,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.7736651250161231
+      },
+      "time": {
+        "added": 0,
+        "adv": 1,
+        "aux": 1,
+        "bind_s": 0.0002923749852925539,
+        "binding": [
+          {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          {
+            "exact": 1,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              236,
+              237
+            ],
+            "read": "popularity",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          }
+        ],
+        "binding_112": 0,
+        "binding_224": 0,
+        "binding_48": 0,
+        "binding_both": 1,
+        "binding_verified": 2,
+        "calls": 16,
+        "correct": 309,
+        "failure": {
+          "inside": false,
+          "j": 2,
+          "read": "-",
+          "required": "\ufffd"
+        },
+        "first_correct": 316,
+        "first_support": 1,
+        "header_s": 0.00024033302906900644,
+        "lex_s": 0.4907772920560092,
+        "lexical_digest": "70fd8dda957a505d76aa29dce7b482121a8623453c975b8247a5355982d90b4e",
+        "literal": 0,
+        "lost": 0,
+        "n": 320,
+        "negative": 2,
+        "neural": [
+          {
+            "exact": 0,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+            "range": [
+              78,
+              94
+            ],
+            "read": "spending is not targeted where i",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 0
+          },
+          {
+            "exact": 0,
+            "expected": [
+              236,
+              237
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              229,
+              243
+            ],
+            "read": "the regime's\ufffds rise in popularit",
+            "required": "popularity",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          }
+        ],
+        "neural_112": 0,
+        "neural_224": 0,
+        "neural_48": 0,
+        "neural_both": 0,
+        "neural_verified": 0,
+        "next": 1,
+        "peak": 2096037888,
+        "peak_mlx": 1185742860,
+        "qa_s": 0.13150854199193418,
+        "read_s": 0.8667864589951932,
+        "relation": 1,
+        "sha256": "b9990a366e688bf957dcbf9383ea8b763b69a529447b961fdc3e870d2f42ac16",
+        "solve_s": 0.24420824996195734,
+        "sse": 623.7302052075939,
+        "subject": 1,
+        "support": 1,
+        "unused": 0,
+        "wall_s": 0.8686980420025066
+      }
+    }
+  },
+  "peak": 563314688,
+  "proposals": "7b5178fce394095afde539bdbacfdd71abd944ea6ea35f56485020d44ae033d2",
+  "version": "markers"
+}

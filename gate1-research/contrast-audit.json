@@ -1,0 +1,803 @@
+{
+  "cap": 448,
+  "choices": [
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b64_field",
+      "i": 0,
+      "older_direct": "axis_long",
+      "version": "original"
+    },
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b64_field",
+      "i": 0,
+      "older_direct": "axis_long",
+      "version": "anchors"
+    },
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b64_field",
+      "i": 0,
+      "older_direct": "axis_long",
+      "version": "markers"
+    },
+    {
+      "chosen_direct": "b128_frozen",
+      "chosen_field": "b64_field",
+      "i": 0,
+      "older_direct": "mixed_long",
+      "version": "both"
+    },
+    {
+      "chosen_direct": "b128_time",
+      "chosen_field": "b128_field",
+      "i": 1,
+      "older_direct": "axis_linear",
+      "version": "original"
+    },
+    {
+      "chosen_direct": "b128_time",
+      "chosen_field": "b128_field",
+      "i": 1,
+      "older_direct": "axis_single",
+      "version": "anchors"
+    },
+    {
+      "chosen_direct": "b128_frozen",
+      "chosen_field": "b128_field",
+      "i": 1,
+      "older_direct": "axis_linear",
+      "version": "markers"
+    },
+    {
+      "chosen_direct": "b128_frozen",
+      "chosen_field": "b128_field",
+      "i": 1,
+      "older_direct": "axis_single",
+      "version": "both"
+    },
+    {
+      "chosen_direct": "b128_phase",
+      "chosen_field": "b128_field",
+      "i": 2,
+      "older_direct": "axis_phase",
+      "version": "original"
+    },
+    {
+      "chosen_direct": "b64_single",
+      "chosen_field": "b64_field",
+      "i": 2,
+      "older_direct": "mixed_stack",
+      "version": "anchors"
+    },
+    {
+      "chosen_direct": "b128_phase",
+      "chosen_field": "b128_field",
+      "i": 2,
+      "older_direct": "mixed_stack",
+      "version": "markers"
+    },
+    {
+      "chosen_direct": "b64_single",
+      "chosen_field": "b64_field",
+      "i": 2,
+      "older_direct": "axis_phase",
+      "version": "both"
+    },
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b128_field",
+      "i": 3,
+      "older_direct": "axis_single",
+      "version": "original"
+    },
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b128_field",
+      "i": 3,
+      "older_direct": "axis_single",
+      "version": "anchors"
+    },
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b128_field",
+      "i": 3,
+      "older_direct": "axis_single",
+      "version": "markers"
+    },
+    {
+      "chosen_direct": "b128_single",
+      "chosen_field": "b128_field",
+      "i": 3,
+      "older_direct": "axis_single",
+      "version": "both"
+    },
+    {
+      "chosen_direct": "b64_single",
+      "chosen_field": "b64_field",
+      "i": 4,
+      "older_direct": "base_single",
+      "version": "original"
+    },
+    {
+      "chosen_direct": "b64_single",
+      "chosen_field": "b128_field",
+      "i": 4,
+      "older_direct": "base_single",
+      "version": "anchors"
+    },
+    {
+      "chosen_direct": "b64_single",
+      "chosen_field": "b64_field",
+      "i": 4,
+      "older_direct": "base_single",
+      "version": "markers"
+    },
+    {
+      "chosen_direct": "b64_single",
+      "chosen_field": "b128_field",
+      "i": 4,
+      "older_direct": "base_single",
+      "version": "both"
+    }
+  ],
+  "discordance": {
+    "b128_field": {
+      "cases": {
+        "binding_both": {
+          "direct": {
+            "exact": 1,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              65,
+              66
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 1,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              65,
+              66
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "field_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "i": 0,
+          "j": 0,
+          "version": "original"
+        },
+        "binding_direct_only": {
+          "direct": {
+            "exact": 1,
+            "expected": [
+              48,
+              49
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+            "range": [
+              48,
+              49
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 0,
+            "expected": [
+              48,
+              49
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+            "range": [
+              48,
+              49
+            ],
+            "read": "climax",
+            "required": "rendition",
+            "retained": 0,
+            "site": 1,
+            "verified": 0
+          },
+          "field_miss": {
+            "inside": true,
+            "j": 48,
+            "read": " climax",
+            "required": " rendition"
+          },
+          "i": 0,
+          "j": 1,
+          "version": "anchors"
+        },
+        "neural_neither": {
+          "direct": {
+            "exact": 0,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              70,
+              71
+            ],
+            "read": "1992",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 0,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              70,
+              71
+            ],
+            "read": "1992",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          "field_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "i": 0,
+          "j": 0,
+          "version": "original"
+        },
+        "plane_failure": {
+          "case": {
+            "bits": 2,
+            "j": 177,
+            "read": " G",
+            "target": " B"
+          },
+          "i": 2,
+          "version": "original"
+        }
+      },
+      "counts": {
+        "binding_both": 34,
+        "binding_direct_only": 6,
+        "binding_exclusive": 0,
+        "neural_exclusive": 0,
+        "neural_neither": 40,
+        "state_better": 0,
+        "state_tied": 0
+      },
+      "rival": "b64_single"
+    },
+    "b64_field": {
+      "cases": {
+        "binding_both": {
+          "direct": {
+            "exact": 1,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              65,
+              66
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 1,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              65,
+              66
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "field_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "i": 0,
+          "j": 0,
+          "version": "original"
+        },
+        "binding_direct_only": {
+          "direct": {
+            "exact": 1,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              95,
+              96
+            ],
+            "read": "airports",
+            "required": "airports",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": " frequency",
+            "required": " complication"
+          },
+          "field": {
+            "exact": 0,
+            "expected": [
+              95,
+              96
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 0,
+            "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+            "range": [
+              -1,
+              -1
+            ],
+            "read": "",
+            "required": "airports",
+            "retained": 0,
+            "site": 0,
+            "verified": 0
+          },
+          "field_miss": {
+            "inside": true,
+            "j": 97,
+            "read": " easy",
+            "required": " not"
+          },
+          "i": 1,
+          "j": 0,
+          "version": "original"
+        },
+        "neural_neither": {
+          "direct": {
+            "exact": 0,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              70,
+              71
+            ],
+            "read": "1992",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 0,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              70,
+              71
+            ],
+            "read": "1992",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          "field_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "i": 0,
+          "j": 0,
+          "version": "original"
+        }
+      },
+      "counts": {
+        "binding_both": 38,
+        "binding_direct_only": 2,
+        "binding_exclusive": 0,
+        "neural_exclusive": 0,
+        "neural_neither": 40,
+        "state_better": 0,
+        "state_tied": 0
+      },
+      "rival": "b64_single"
+    },
+    "chosen_field": {
+      "cases": {
+        "binding_both": {
+          "direct": {
+            "exact": 1,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              65,
+              66
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 1,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              65,
+              66
+            ],
+            "read": "rendition",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 1
+          },
+          "field_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "i": 0,
+          "j": 0,
+          "version": "original"
+        },
+        "binding_direct_only": {
+          "direct": {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 1,
+            "site": 1,
+            "verified": 1
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 2,
+            "read": "-",
+            "required": "\ufffd"
+          },
+          "field": {
+            "exact": 1,
+            "expected": [
+              78,
+              79
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 1,
+            "present": 1,
+            "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+            "range": [
+              78,
+              79
+            ],
+            "read": "spending",
+            "required": "spending",
+            "retained": 0,
+            "site": 1,
+            "verified": 0
+          },
+          "field_miss": {
+            "inside": true,
+            "j": 81,
+            "read": " motivated",
+            "required": " targeted"
+          },
+          "i": 2,
+          "j": 1,
+          "version": "original"
+        },
+        "neural_neither": {
+          "direct": {
+            "exact": 0,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              70,
+              71
+            ],
+            "read": "1992",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          "direct_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "field": {
+            "exact": 0,
+            "expected": [
+              65,
+              66
+            ],
+            "levels": [
+              0,
+              0,
+              0
+            ],
+            "located": 0,
+            "present": 1,
+            "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+            "range": [
+              70,
+              71
+            ],
+            "read": "1992",
+            "required": "rendition",
+            "retained": 1,
+            "site": 0,
+            "verified": 0
+          },
+          "field_miss": {
+            "inside": false,
+            "j": 0,
+            "read": "(",
+            "required": "["
+          },
+          "i": 0,
+          "j": 0,
+          "version": "original"
+        },
+        "plane_failure": {
+          "case": {
+            "bits": 2,
+            "j": 177,
+            "read": " G",
+            "target": " B"
+          },
+          "i": 2,
+          "version": "original"
+        }
+      },
+      "counts": {
+        "binding_both": 38,
+        "binding_direct_only": 2,
+        "binding_exclusive": 0,
+        "neural_exclusive": 0,
+        "neural_neither": 40,
+        "state_better": 0,
+        "state_tied": 0
+      },
+      "rival": "b64_single"
+    }
+  },
+  "draws": 10000,
+  "encoding_s": 1.2846405408345163,
+  "grader_peak": 591790080,
+  "packets": 320,
+  "passes": 0,
+  "records": 20,
+  "seed": 423012,
+  "tests": 55,
+  "writer_peak": 957562880
+}

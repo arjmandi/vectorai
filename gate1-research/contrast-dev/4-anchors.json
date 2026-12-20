@@ -1,0 +1,2418 @@
+{
+  "grader_peak": 591790080,
+  "group": 4,
+  "i": 4,
+  "outcomes": {
+    "b128_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002768751000985503,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        239,
+        34,
+        47
+      ],
+      "failure": {
+        "inside": false,
+        "j": 127,
+        "read": "h",
+        "required": "q"
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.3666170838987455,
+      "lexical_digest": "c5e81042d771b631b241dda163abdbb127f4c40948343d45b498abb5dbea5824",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.4811674579977989,
+      "read_s": 1.229149042046629,
+      "relation": 1,
+      "sha256": "d635ce4e8afe785df2afe2e508d33acf6cd9f6037bd0e0cbfbaba21ca249b84b",
+      "solve_s": 0.38108762504998595,
+      "sse": 741.3202482815516,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.2308404999785125
+    },
+    "b128_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002758329501375556,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 317,
+      "covered": 317,
+      "crossed": null,
+      "distribution": [
+        238,
+        36,
+        46
+      ],
+      "failure": {
+        "inside": false,
+        "j": 127,
+        "read": "j",
+        "required": "q"
+      },
+      "first_correct": 317,
+      "first_support": 1,
+      "lex_s": 0.39933358295820653,
+      "lexical_digest": "dae159c5052ac6b20a28c4b99de6e0ba25bd5e4c30c761fd211b36d609694b3d",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 3,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.5480972500517964,
+      "read_s": 1.2983546659816056,
+      "relation": 1,
+      "sha256": "83f7ff060fbc833dbb2d78d0b21bde4b8b503228a80e01a890c6e480cc6c59b6",
+      "solve_s": 0.3506480000214651,
+      "sse": 488.14061227941346,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.3004052090691403
+    },
+    "b128_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.000295042060315609,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        239,
+        34,
+        47
+      ],
+      "failure": {
+        "inside": false,
+        "j": 127,
+        "read": "h",
+        "required": "q"
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.40891158289741725,
+      "lexical_digest": "c5e81042d771b631b241dda163abdbb127f4c40948343d45b498abb5dbea5824",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.5717485829954967,
+      "read_s": 1.5678801250178367,
+      "relation": 1,
+      "sha256": "f78edcb51addfca0d074d7c1af291851060d850ee8d628c0dc23060c33cc7ad9",
+      "solve_s": 0.5869249170646071,
+      "sse": 741.3202482815516,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5702106250682846
+    },
+    "b128_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00027904100716114044,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        239,
+        34,
+        47
+      ],
+      "failure": {
+        "inside": false,
+        "j": 127,
+        "read": "j",
+        "required": "q"
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.5074803750030696,
+      "lexical_digest": "2386716abf79fc45b9e4ff99f3eeae927c1581ec2b583c305cfc595764a7862b",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.5740643340395764,
+      "read_s": 1.414766125031747,
+      "relation": 1,
+      "sha256": "06a14ddf61931a92c9f131f948f36dc859a99249f729d07944e2b37a0576b2ce",
+      "solve_s": 0.3329423749819398,
+      "sse": 653.6517781607918,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4178492500213906
+    },
+    "b128_prior": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002768749836832285,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 304,
+      "covered": 304,
+      "crossed": null,
+      "distribution": [
+        220,
+        72,
+        28
+      ],
+      "failure": {
+        "inside": false,
+        "j": 41,
+        "read": ".",
+        "required": "]"
+      },
+      "first_correct": 304,
+      "first_support": 1,
+      "lex_s": 0.37361166696064174,
+      "lexical_digest": "c306a242cfafaa714b78bcf5e5ac17a49d6c0bf33594037e8e4d200ae9277d55",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            316,
+            317
+          ],
+          "read": "1917",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            316,
+            317
+          ],
+          "read": "1917",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 16,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.4635284160031006,
+      "read_s": 1.1078914579702541,
+      "relation": 1,
+      "sha256": "6e783b628eda323e98ecf5d44f3c001255d8a23496226ef439344c9470b86569",
+      "solve_s": 0.2704745000228286,
+      "sse": 4196.432781508468,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1094115420710295
+    },
+    "b128_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0003010830841958523,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 317,
+      "covered": 317,
+      "crossed": null,
+      "distribution": [
+        241,
+        30,
+        49
+      ],
+      "failure": {
+        "inside": false,
+        "j": 127,
+        "read": "j",
+        "required": "q"
+      },
+      "first_correct": 317,
+      "first_support": 1,
+      "lex_s": 0.3718007078859955,
+      "lexical_digest": "dae159c5052ac6b20a28c4b99de6e0ba25bd5e4c30c761fd211b36d609694b3d",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 3,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.4705483339494094,
+      "read_s": 1.1202912499429658,
+      "relation": 1,
+      "sha256": "a9d57970928fabc9c2c128805651037660c32dc87776906d853fb66e42781365",
+      "solve_s": 0.277641125023365,
+      "sse": 488.14061227941346,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1217091250000522
+    },
+    "b128_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00030099996365606785,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        241,
+        30,
+        49
+      ],
+      "failure": {
+        "inside": false,
+        "j": 47,
+        "read": "]",
+        "required": ":"
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.3549150410108268,
+      "lexical_digest": "588245c1bae18177b644bb377269738f4ab6df8b759d7b28dbc39a5b9bc7054c",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.46446358400862664,
+      "read_s": 1.1008422499289736,
+      "relation": 1,
+      "sha256": "4a2e860a3d5af36a2a7fc153ccde5d7d7f0fb40dd75aceb792a3ea5c98708907",
+      "solve_s": 0.2811626249458641,
+      "sse": 3487.4742463067482,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1023157919989899
+    },
+    "b128_time": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002870830940082669,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        239,
+        34,
+        47
+      ],
+      "failure": {
+        "inside": false,
+        "j": 127,
+        "read": "h",
+        "required": "q"
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.41605504194740206,
+      "lexical_digest": "e24b2a6abfea11585818178e64ca5e138e062fa6658774394df9d1e8dff17d11",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.5618023748975247,
+      "read_s": 1.477794999955222,
+      "relation": 1,
+      "sha256": "50f1fccb862fbfe4d4ecc9540b0870407dd55b83519fd79a0a7b7617ffab38f5",
+      "solve_s": 0.49965050001628697,
+      "sse": 713.5817006548086,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4802475000033155
+    },
+    "b64_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00027458404656499624,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        276,
+        24,
+        20
+      ],
+      "failure": {
+        "inside": false,
+        "j": 121,
+        "read": "][",
+        "required": "."
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.3529190409462899,
+      "lexical_digest": "75ad79477a75646a8f4a2a597df0021ad04c2e512002eec440d85aa0ca35397a",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.44632466591428965,
+      "read_s": 1.1957482079742476,
+      "relation": 1,
+      "sha256": "3725b3e542be12975b07559c2283c78a0cf29585338ae710e99d784fd566c243",
+      "solve_s": 0.3962299170671031,
+      "sse": 987.6216052926108,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1972230409737676
+    },
+    "b64_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00026945897843688726,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 2,
+      "binding_224": 0,
+      "binding_48": 2,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 320,
+      "covered": 320,
+      "crossed": null,
+      "distribution": [
+        281,
+        14,
+        25
+      ],
+      "failure": null,
+      "first_correct": 320,
+      "first_support": 1,
+      "lex_s": 0.3642347500426695,
+      "lexical_digest": "c768b0e59643715290601a6725b58bd5ae4b434e0ec94347bc2a8baaaba562e6",
+      "literal": 1,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 0,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.4761062499601394,
+      "read_s": 1.1260369999799877,
+      "relation": 1,
+      "sha256": "554fd78d0ad5073524473e96f3c16b2dc28d5ce7e04f755634499ec0e982b41f",
+      "solve_s": 0.285426540998742,
+      "sse": 0.0,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1274789170129225
+    },
+    "b64_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00027187494561076164,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        277,
+        22,
+        21
+      ],
+      "failure": {
+        "inside": false,
+        "j": 121,
+        "read": "][",
+        "required": "."
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.36196883395314217,
+      "lexical_digest": "75ad79477a75646a8f4a2a597df0021ad04c2e512002eec440d85aa0ca35397a",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.46777991601265967,
+      "read_s": 1.2101955409161747,
+      "relation": 1,
+      "sha256": "e56e43197b5b1b1699d4a02618f4b42d5dae6e81a4e88f3086e1852e9fb37877",
+      "solve_s": 0.38017491600476205,
+      "sse": 987.6216052926108,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.2117120419861749
+    },
+    "b64_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002775829052552581,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 2,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 319,
+      "covered": 319,
+      "crossed": null,
+      "distribution": [
+        281,
+        14,
+        25
+      ],
+      "failure": {
+        "inside": false,
+        "j": 155,
+        "read": ".",
+        "required": ".,"
+      },
+      "first_correct": 319,
+      "first_support": 1,
+      "lex_s": 0.3610869999974966,
+      "lexical_digest": "c3eb87133a8d8fe057ee15f4703663677880008a7c7136b56cac55ed4e026344",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 1,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.45930154202505946,
+      "read_s": 1.111341374926269,
+      "relation": 1,
+      "sha256": "c91e7bc55372ed4c764cd27b1ca0c41dd7fb0217b93b4797ac26442296133eb3",
+      "solve_s": 0.29067524999845773,
+      "sse": 165.5475833093768,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1143946669762954
+    },
+    "b64_prior": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002823749091476202,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 306,
+      "covered": 306,
+      "crossed": null,
+      "distribution": [
+        267,
+        42,
+        11
+      ],
+      "failure": {
+        "inside": false,
+        "j": 41,
+        "read": ".",
+        "required": "]"
+      },
+      "first_correct": 306,
+      "first_support": 1,
+      "lex_s": 0.3691544580506161,
+      "lexical_digest": "1aba7481fa599bb49383ec5814be63e98cc8813971e9c0ea1985f6ee499bd388",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            316,
+            317
+          ],
+          "read": "1917",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            316,
+            317
+          ],
+          "read": "1917",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 14,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.45129670901224017,
+      "read_s": 1.0878289169631898,
+      "relation": 1,
+      "sha256": "bd5729c5ba06ec7e4d93a8f3ab7b3af90f69bd4555af0099d95820245b78037c",
+      "solve_s": 0.26709537499118596,
+      "sse": 4039.971678652405,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.0893105000723153
+    },
+    "b64_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002666669897735119,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            1,
+            1,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 2,
+      "binding_224": 0,
+      "binding_48": 2,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 320,
+      "covered": 320,
+      "crossed": null,
+      "distribution": [
+        281,
+        14,
+        25
+      ],
+      "failure": null,
+      "first_correct": 320,
+      "first_support": 1,
+      "lex_s": 0.3568920409306884,
+      "lexical_digest": "c768b0e59643715290601a6725b58bd5ae4b434e0ec94347bc2a8baaaba562e6",
+      "literal": 1,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 0,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.46400024998001754,
+      "read_s": 1.1011094579007477,
+      "relation": 1,
+      "sha256": "80657a4c2b097e9e099ebbf3c20a41c33601cf8a73397d40ef9ec14cbe8f8ecc",
+      "solve_s": 0.2799505000002682,
+      "sse": 0.0,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1027342920424417
+    },
+    "b64_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00027866708114743233,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 310,
+      "covered": 310,
+      "crossed": null,
+      "distribution": [
+        278,
+        20,
+        22
+      ],
+      "failure": {
+        "inside": false,
+        "j": 47,
+        "read": ".",
+        "required": ":"
+      },
+      "first_correct": 310,
+      "first_support": 1,
+      "lex_s": 0.36110416695009917,
+      "lexical_digest": "289a99f7fa56404525ece822c2129ca9dff575ab9c21e0d9821e0b87201444ad",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 10,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.4543804159620777,
+      "read_s": 1.091229125042446,
+      "relation": 1,
+      "sha256": "2dcbb1381e980dd921143c0ab98f896a837d3c05b0e661912a15c3377654f467",
+      "solve_s": 0.2754658750491217,
+      "sse": 2946.9276746795153,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.09267225000076
+    },
+    "b64_time": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.000271541066467762,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            13,
+            14
+          ],
+          "read": "Encyclopedia",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            303,
+            304
+          ],
+          "read": "edition",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 1,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 316,
+      "covered": 316,
+      "crossed": null,
+      "distribution": [
+        279,
+        18,
+        23
+      ],
+      "failure": {
+        "inside": false,
+        "j": 121,
+        "read": "][",
+        "required": "."
+      },
+      "first_correct": 316,
+      "first_support": 1,
+      "lex_s": 0.36349629203323275,
+      "lexical_digest": "a10dd30352be4cb117ff2507b3c980a6f20c78c93196dc4c917c7973b3f889e3",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            13,
+            14
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "Encyclopedia",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            303,
+            304
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "9f022b23a65e557bced6c331be53026c13a0667e96407e3b7513514c9d42da6c",
+          "range": [
+            177,
+            179
+          ],
+          "read": "1868",
+          "required": "edition",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 4,
+      "peak": 1652228096,
+      "plane_error": 0,
+      "qa_s": 0.4609108339063823,
+      "read_s": 1.151686624973081,
+      "relation": 1,
+      "sha256": "5d1d9fab913f4f56f863b457dc9d589ff66045453c86a18ea09a6dbd8956c7a2",
+      "solve_s": 0.3270079579669982,
+      "sse": 1069.5497262891627,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.1531442500418052
+    }
+  },
+  "seconds": 19.453219167073257,
+  "source": "9b80401d890b96216034b8f7d8776b57848ed59f011687a74e4ceb2831e098f1",
+  "target": "4564d178e8a479a4d5857da6fc4038861bc8bf0f45d2fc60c2c4433275b09c95",
+  "uid": "04e7bf9185153e2c7b1c15aa7733e7ad206ccc390a20cdb9557ef158929eca8d",
+  "version": "anchors"
+}

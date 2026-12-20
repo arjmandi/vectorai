@@ -1,5 +1,17 @@
 # Gate 1 research status
 
+## 2026-12-20 01:55 UTC · DROP and natural relations
+
+**Gate 1 remains open.** On [261 held DROP passages](turn-held-16.md) at 16 bits per position plus a 32-byte header, the field, best direct reader and uncompressed model verified the same 406 of 1,297 answers. The field had already reconstructed the states and words exactly on 874 of its 891 failures. It won none of 18 comparisons across three rates.
+
+On [52 held relation collections](relation-held-2048.md) at 2,048 bytes each, the field verified 1,515 of 2,362 answers and the best direct reader verified 1,519. The field won none of six primary comparisons. Of 21 answers lost after compression, [correcting a single piece](relation-repairs.md) restored 19. Correcting only the annotated answer restored six.
+
+On [five development sources](sign-results.md) at 448 bytes, entropy coding let both readers recover all 40 bindings. The direct selector had lower state error (21.818% versus 22.668%) and reproduced 24 exact 224-word windows to the field’s 20. The [smaller header](compact.md) has been tested on one excerpt.
+
+We froze the [MuSiQue-Ans protocol](hop-registered.md) before reserved scoring. The [sixth lock](hop-lock.json) has SHA-256 `242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5`. All six locks verified. Lint and 396 tests passed.
+
+At 01:53 UTC the snapshot contained [299/374 textbook passages](qa-test/) at 1,280 bytes, [15/34 date-swap collections](counter-held/) at 768 bytes and [2/52 relation collections](relation-held/) at 1,792 bytes.
+
 ## 2026-12-20 00:55 UTC · Five missed bindings recovered
 
 **Gate 1 remains open.** Across [420 isolated development reads](sketch-results.md) at 448 bytes, redirecting 64 measurements restored five missed bindings, including [“not” at position 67](sketch.md). The field and a direct reader both verified 40/40. State error was 41.256% for the field and 38.769% for the best direct method. [Selecting for minimum error](sketch-selection-summary.csv) gave 40.484% versus 37.247%, with 19 direct wins and one tie.

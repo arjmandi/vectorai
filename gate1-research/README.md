@@ -4,6 +4,12 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Compressed signs](sign-results.md) · [Causal forecasts](sign-refresh.md) · [Full writer comparison](front-results.md)
+
+[All DROP rates](turn-held-16.md) · [Natural relations](relation-held-2048.md) · [Which errors change the answer?](relation-repairs.md)
+
+[Improved projection](state-results.md) · [Two contextual signs](contrast-results.md) · [Wider separation](wide.md) · [Coding the actual measurements](sign-code.md)
+
 [Encoder derivatives](sketch-results.md) · [Paired measurement limits](sketch-axes.md) · [Allocating bits](contrast-plan.md)
 
 [Natural multi-step questions](hop-data.md) · [First full-context read](hop-pilot.md) · [Paired protocol](hop-registered.md)
@@ -142,6 +148,24 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Select the least state error](sketch-selection-checks.csv) | Same records, 448 B | 40.484% | 37.247% | −3.237 [−6.821, −0.710] | Direct wins 19 versions and ties one |
 | [Allocating two bits](contrast-plan.md) · [coverage](contrast-ceiling.csv) | Same 20 prefixes + 64 bits per record, optimistic | 5,945/6,400 in shortlist | 5,980/6,400 | −0.547 [−1.156, 0.031] | Test real projections. No credit for a shortlist alone |
 | [Content-selected endpoint](hop-pilot.md#does-endpoint-selection-close-the-lower-rate-gap) · [all choices](hop-dev/0007-floor.json) | Same MuSiQue source, 1,850 B | 14.924% error, 0/2 steps | Same | 0, one source only | Removing initial mass recovers one piece. The wrong organization remains |
+| [Real contextual measurements](contrast-pilot.md) · [24 pilot writes](contrast-pilot.json) | Same first original, 448 B | 308/320, 18.991% error | 309/320, 18.501% phase | −1 piece, −0.490 points, one source only | All 24 reach the restricted ceiling. Check final responses in isolation |
+| [Full-state projection check](state-reference.md) · [responses](state-teacher.json) | Five seen sources × 4 versions, uncompressed reference | — | — | Head change only, 6,344 → 6,400/6,400, +0.875 [0, 2.500] points | Neural QA still 0/40. Test the same change on actual records |
+| [Natural relations](relation-held-2048.md) | 52 collections, 2,048 B | 1,515/2,362 | 1,519/2,362 | −0.169 [−0.684, 0] | No field hit missed by every direct reader |
+| [Same states](relation-held-2048-comparisons.csv) | 66,919 positions | 4.837% | 4.174% | −0.664 [−1.020, −0.363] | Direct selection wins after adjustment |
+| [Same exact zoom](relation-held-2048-summary.csv) | 48, 112 and 224 words | 20.068% | 21.620% | −1.552 [−2.941, −0.352] | Separate wording from shifted evidence |
+| [Adaptive sign allocation](contrast-results.md) | Five development quartets, 448 B | 38/40 | 40/40 | −5 [−15, 0] | State-based selection lost evidence |
+| [Same states](contrast-comparisons.csv) | 6,400 positions | 30.246% | 28.875% | −1.371 [−3.442, −0.617] | The field omitted 405 correct alternatives |
+| [Forward-checked readout](state-results.md) | Five development quartets, 448 B | 35/40 | 40/40 | −12.5 [−27.5, 0] | Perfect inverse of the wrong wording |
+| [Same readout](state-comparisons.csv) | Same quartets, 512 B | 32/40 at 224 words | 32/40 | 0 [0, 0] | Both reach the full wording ceiling |
+| [Widest balanced planes](wide.md) | Five development quartets, 448 B and 128 final signs | 5,998/6,400 | 6,020/6,400 | −0.344 [−0.735, −0.094] | Fixed all 22 sign reversals across 16 methods, omissions remain |
+| [Single-word repairs](relation-repairs.md) | Lost reference hits from 52 collections at 2,048 B | 19/21 repairable | 13/17 stack, 9/16 selector | Different loss sets, descriptive | Six field answers needed only a span repair |
+| [Held DROP at 16 bits](turn-held-16.md) | 261 passages, 32 B plus 2 B per position | 406/1,297 | 406/1,297 | 0 [0, 0] | Same answers as the full states |
+| [Same states](turn-held-16-comparisons.csv) | 69,122 positions | 0.570% | 0.349% | −0.221 [−0.529, −0.0006] | Simultaneous upper limit zero. No wins in 18 tests across all rates |
+| [Entropy-coded observations](sign-code.md) | First seen excerpt, 448 B | 320/320 | 320/320 | 0, one example | Both reproduce the entire 512 B observation stream |
+| [End-to-end writer comparison](front-results.md) | 5 seen quartets, 880 reads, 448 / 512 B | 35 / 40 and 40 / 40 bindings | 40 / 40 at both | −12.5 [−27.5, 0] and 0 [0, 0] points | Separate the projection error and the rate limit |
+| [Coded measurements](sign-results.md) | 5 seen quartets, 160 isolated reads, 448 B | 22.668% error, 40 / 40 bindings | 21.818%, 40 / 40 | −0.850 [−6.329, 0] error points | Both share the savings. Test causal updates between blocks |
+| [Causal sign forecast](sign-refresh.md) · [ideal costs](sign-forecast-comparisons.csv) | 5 seen quartets, 448 B target | 1,134.61 bits | 1,115.71 bits | −18.90 [−30.58, −11.04] bits | Measure actual transmissions and individual excess |
+| [Short header](compact.md) · [pilot](compact-pilot.json) | Third seen original, 448 B | 1,592/1,592 signs, zero state error | Same | 0, one example | Test whether the smaller format saturates the development set |
 
 ## Initial development diagnostic
 

@@ -1,0 +1,2428 @@
+{
+  "grader_peak": 547979264,
+  "group": 0,
+  "i": 0,
+  "outcomes": {
+    "b128_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00028004206251353025,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 310,
+      "covered": 310,
+      "crossed": null,
+      "distribution": [
+        230,
+        52,
+        38
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 310,
+      "first_support": 1,
+      "lex_s": 0.5035578749375418,
+      "lexical_digest": "b86879525c77c0fe60fcca83637ac3ad25f45e55d18356c93fbc286667ab3cae",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 10,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7746455000014976,
+      "read_s": 2.1247971249977127,
+      "relation": 1,
+      "sha256": "5b835bd53ece6d0aca8235a3e30100764cee56d5343dcae8895271160b801b3b",
+      "solve_s": 0.8463137079961598,
+      "sse": 1994.6067522223086,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.12747391697485
+    },
+    "b128_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00031708297319710255,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 313,
+      "covered": 313,
+      "crossed": null,
+      "distribution": [
+        226,
+        60,
+        34
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 313,
+      "first_support": 1,
+      "lex_s": 0.4960752920014784,
+      "lexical_digest": "1aafe77a8eda7dc786222e3f639f0662e625e9d88a8d2e66955c2726bf1e534f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 7,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.6398582080146298,
+      "read_s": 1.5391081250272691,
+      "relation": 1,
+      "sha256": "c5f4ff1fc8617450322f441bf93d146a14627233ab684291d53751f8316b0be1",
+      "solve_s": 0.40285754203796387,
+      "sse": 1640.6666841329693,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5436358330771327
+    },
+    "b128_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0003167500253766775,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 311,
+      "covered": 311,
+      "crossed": null,
+      "distribution": [
+        230,
+        52,
+        38
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 311,
+      "first_support": 1,
+      "lex_s": 0.5480214579729363,
+      "lexical_digest": "9c82ccb902e38ad1e07faa3d362d635fa1ed502c285b635e59bd27746601ada6",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 9,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7511329170083627,
+      "read_s": 1.9837499590357766,
+      "relation": 1,
+      "sha256": "249682431df3c6b329de74c1167ea837447ef5dc7e2c00ac3892cb04cb8d538f",
+      "solve_s": 0.6842788340291008,
+      "sse": 1918.3713121661451,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.9910080829868093
+    },
+    "b128_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0008815419860184193,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 312,
+      "covered": 312,
+      "crossed": null,
+      "distribution": [
+        229,
+        54,
+        37
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 312,
+      "first_support": 1,
+      "lex_s": 0.5874974579783157,
+      "lexical_digest": "eb0e9e6230a3e69f0bbcdf6c7627c37bbd0ff955aeb0e212e52b3f20f0898d48",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 8,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7674357920186594,
+      "read_s": 2.045272500021383,
+      "relation": 1,
+      "sha256": "37692729cfb08fdeaf040fd4ff10d2d4719eca7db5291f43ced2d023cee7a65c",
+      "solve_s": 0.6894577080383897,
+      "sse": 1761.6136376650334,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.047828291892074
+    },
+    "b128_prior": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002630420494824648,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 295,
+      "covered": 295,
+      "crossed": null,
+      "distribution": [
+        221,
+        70,
+        29
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 295,
+      "first_support": 1,
+      "lex_s": 0.5389567919773981,
+      "lexical_digest": "e1ed2ea3234d8e027c19d841a99d35820a196ca0e345637853a21a907ba31c4d",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            3,
+            29
+          ],
+          "read": "[TLE. I Drove All Night\"I Drove ",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            7,
+            12
+          ],
+          "read": "I Drove All Night",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 25,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7891012500040233,
+      "read_s": 1.7400095000630245,
+      "relation": 1,
+      "sha256": "182dafb67569ea28e3390445176b7e4220a4585ee118778be2a136f0bd5f933f",
+      "solve_s": 0.4116884160321206,
+      "sse": 6134.79048572365,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.7469631660496816
+    },
+    "b128_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0003571660490706563,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 313,
+      "covered": 313,
+      "crossed": null,
+      "distribution": [
+        225,
+        62,
+        33
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 313,
+      "first_support": 1,
+      "lex_s": 0.514962709043175,
+      "lexical_digest": "1aafe77a8eda7dc786222e3f639f0662e625e9d88a8d2e66955c2726bf1e534f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 7,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7112748749786988,
+      "read_s": 1.6714497080538422,
+      "relation": 1,
+      "sha256": "00e79762f48ca77e2afea3acfe45baa7943f111a2ba6192740d290cedbda6485",
+      "solve_s": 0.44485495798289776,
+      "sse": 1640.6666841329693,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.674691207939759
+    },
+    "b128_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00031183299142867327,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        231,
+        50,
+        39
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.5407253339653835,
+      "lexical_digest": "0a4c327b80e1b5b46a9978e0813fc3d1c8293c594c9e597866117d3af66d25d0",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7419595830142498,
+      "read_s": 1.823396124993451,
+      "relation": 1,
+      "sha256": "d50bb59d918b5efc9bcb2ace4409229b53433557ca9a489404f36e02cd415213",
+      "solve_s": 0.540399375022389,
+      "sse": 2263.521789267918,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.827813791926019
+    },
+    "b128_time": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0005266660591587424,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 311,
+      "covered": 311,
+      "crossed": null,
+      "distribution": [
+        230,
+        52,
+        38
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 311,
+      "first_support": 1,
+      "lex_s": 0.46828949998598546,
+      "lexical_digest": "9c82ccb902e38ad1e07faa3d362d635fa1ed502c285b635e59bd27746601ada6",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 9,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.8087106669554487,
+      "read_s": 1.8875863749999553,
+      "relation": 1,
+      "sha256": "7d62e638959aa4870cb0e80627a9b12275f6046fe8c2ea106876f975c85811e0",
+      "solve_s": 0.6100595419993624,
+      "sse": 1918.3713121661451,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.8904019579058513
+    },
+    "b64_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00028929102700203657,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        271,
+        34,
+        15
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.5009886670159176,
+      "lexical_digest": "5f7c8c63ed303a9bb4f8bc9be1bb748d791f388c38e2d002bee7bfc12ab2125f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7063603749265894,
+      "read_s": 1.992291665985249,
+      "relation": 1,
+      "sha256": "a737b10729bbc6bd8b57481e346465e039546aaa7ebe5d46b3642788cb77d538",
+      "solve_s": 0.7846533330157399,
+      "sse": 1972.2239036260225,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.99539520801045
+    },
+    "b64_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.000320291961543262,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        264,
+        48,
+        8
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.48249366600066423,
+      "lexical_digest": "2abf44e0f45cc875d1c989704d8173a618bc6d392cb535af02afe8384db09ca7",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.6618902500486001,
+      "read_s": 1.6126297080190852,
+      "relation": 1,
+      "sha256": "f7443328e63cc2a8c5e4c99cd00e026d973c8d59350812e0e80487b669b6a4b0",
+      "solve_s": 0.4679255000082776,
+      "sse": 2560.5259093435297,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6158187920227647
+    },
+    "b64_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0005799588980153203,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        271,
+        34,
+        15
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.5385160410078242,
+      "lexical_digest": "5f7c8c63ed303a9bb4f8bc9be1bb748d791f388c38e2d002bee7bfc12ab2125f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7189415410393849,
+      "read_s": 1.9673892080318183,
+      "relation": 1,
+      "sha256": "cd9c534574862e91ec346b33aa4815244d78998387cfd86865b5177488580e9f",
+      "solve_s": 0.7093516670865938,
+      "sse": 1972.2239036260225,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.9710541249951348
+    },
+    "b64_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002887919545173645,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 309,
+      "covered": 309,
+      "crossed": null,
+      "distribution": [
+        268,
+        40,
+        12
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 309,
+      "first_support": 1,
+      "lex_s": 0.5115014580078423,
+      "lexical_digest": "998c29349dab5b4245ef568523e4132b267beaffb0d95ac445b02d5bbe2f2924",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 11,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7059074169956148,
+      "read_s": 1.7969617089256644,
+      "relation": 1,
+      "sha256": "d5ac00a52430578c3edc23cbb63a5c76665071e92ca6370f3026c030187f5793",
+      "solve_s": 0.57926404196769,
+      "sse": 1871.9125187999466,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.7989447499858215
+    },
+    "b64_prior": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0004325420595705509,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 299,
+      "covered": 299,
+      "crossed": null,
+      "distribution": [
+        265,
+        46,
+        9
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 299,
+      "first_support": 1,
+      "lex_s": 0.5013498750049621,
+      "lexical_digest": "2005becd2b4818f9f7ba2584e6aa3f97f5a1b5a6c38a078dcbaed980541abbca",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 21,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.6839584999252111,
+      "read_s": 1.581348874955438,
+      "relation": 1,
+      "sha256": "81746745365ee253b311674a2f2dfdbdf3f68356db8310e1e391573b9b1e8379",
+      "solve_s": 0.39560795796569437,
+      "sse": 5738.85529687004,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5842346670106053
+    },
+    "b64_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0006097500445321202,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        265,
+        46,
+        9
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.48438258294481784,
+      "lexical_digest": "2abf44e0f45cc875d1c989704d8173a618bc6d392cb535af02afe8384db09ca7",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1566670848,
+      "plane_error": 0,
+      "qa_s": 0.7671114589320496,
+      "read_s": 1.797041666926816,
+      "relation": 1,
+      "sha256": "39b656bff13062c77d6c1edadc9edcf181c36966bd0f214cf07ae450438d914a",
+      "solve_s": 0.5449378750054166,
+      "sse": 2560.5259093435297,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.597783125005662
+    },
+    "b64_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.0002714169677346945,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 303,
+      "covered": 303,
+      "crossed": null,
+      "distribution": [
+        270,
+        36,
+        14
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 303,
+      "first_support": 1,
+      "lex_s": 0.5021881250431761,
+      "lexical_digest": "8792b838ce7e88f7bd8a9106d78b9a7d8beb91c56c78971154d9ad43738e2e47",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 17,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.781797333038412,
+      "read_s": 1.7414895410183817,
+      "relation": 1,
+      "sha256": "93d5425006883d1b3b67f1482eb2f4d58c4c06bf5c9577f2f862beb0b7a9837e",
+      "solve_s": 0.45723266596905887,
+      "sse": 3199.6976863838845,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.7448515420546755
+    },
+    "b64_time": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "bind_s": 0.00025158398784697056,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            65,
+            66
+          ],
+          "read": "rendition",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            48,
+            49
+          ],
+          "read": "song",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "correct": 308,
+      "covered": 308,
+      "crossed": null,
+      "distribution": [
+        270,
+        36,
+        14
+      ],
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "(",
+        "required": "["
+      },
+      "first_correct": 308,
+      "first_support": 1,
+      "lex_s": 0.47627091594040394,
+      "lexical_digest": "5f7c8c63ed303a9bb4f8bc9be1bb748d791f388c38e2d002bee7bfc12ab2125f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 1,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            65,
+            66
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "d2d62961d4dbfbecc96a7154ff96e5ee6d03d6161c3fbe5b6a2d4ba7ea0c76ce",
+          "range": [
+            70,
+            71
+          ],
+          "read": "1992",
+          "required": "rendition",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            48,
+            49
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "8add0dd6c9f9c18b65fc9eb235f123606fffa188a772c725a6a75b98c9bb0328",
+          "range": [
+            53,
+            56
+          ],
+          "read": "Roy Orbison",
+          "required": "song",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "omitted": 12,
+      "peak": 1589919744,
+      "plane_error": 0,
+      "qa_s": 0.7418156249914318,
+      "read_s": 1.7585923339938745,
+      "relation": 1,
+      "sha256": "42ab1113700413503cb7274a6de9ff1f1aa1ff53d7d175d94c7239e63ea652e6",
+      "solve_s": 0.5402542090741917,
+      "sse": 1972.2239036260225,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.7612059169914573
+    }
+  },
+  "seconds": 33.957018207991496,
+  "source": "9b80401d890b96216034b8f7d8776b57848ed59f011687a74e4ceb2831e098f1",
+  "target": "0fe44160860e3d45a15822c1a2b07efff82634d74b9646ff00a2c47e71cdc995",
+  "uid": "8a17f4f888c689f8fcfce79c949da5b269feaddb4fb69e1ae5d48b5fc6c60170",
+  "version": "original"
+}

@@ -1,0 +1,172 @@
+{
+  "best": "row",
+  "cases": {
+    "all_failed": {
+      "cap": 412,
+      "expected": "Mtel",
+      "field": {
+        "arm": "field",
+        "at_reference": " Mtel",
+        "errors": 0,
+        "response": " Telenor",
+        "sha256": "ff2498837aa0e3f2a2753ea18bb62eeb794177773bc8d4a699bcb116e2128aad",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+          "range": [
+            147,
+            150
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Mtel"
+      },
+      "i": 0,
+      "j": 0,
+      "other_success": [],
+      "positions": [
+        [
+          155,
+          157
+        ]
+      ],
+      "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+      "question": "Which mobile phone operator has more users, Mtel or Vivacom?",
+      "row": {
+        "arm": "row",
+        "at_reference": " Mtel",
+        "errors": 0,
+        "response": " Telenor",
+        "sha256": "55bb7fb95ab820e6c25b5e4c7aaac479dd45734c9113de95b55c108d37c0da7a",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+          "range": [
+            147,
+            150
+          ],
+          "verified": 0
+        },
+        "true_lexical": " Mtel"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "qid": "12e5d6e5bbc54ee0bc85bc58d70cb8ec",
+        "range": [
+          147,
+          150
+        ],
+        "verified": 0
+      }
+    },
+    "same": {
+      "cap": 332,
+      "expected": "Gao Dai's Hong you lu",
+      "field": {
+        "arm": "field",
+        "at_reference": " Gao Dai's Hong you lu",
+        "errors": 0,
+        "response": " Gao Dai's Hong you lu",
+        "sha256": "d22e9e4482de2c093000d61083ef02782c8b4edd5d5e65d22b02321155343402",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "8ce7619d44004a6cafef02188a22e582",
+          "range": [
+            47,
+            55
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Gao Dai's Hong you lu"
+      },
+      "i": 1,
+      "j": 1,
+      "other_success": [
+        "row",
+        "once",
+        "fast",
+        "direct",
+        "damped",
+        "exact",
+        "selector"
+      ],
+      "positions": [
+        [
+          47,
+          55
+        ]
+      ],
+      "qid": "8ce7619d44004a6cafef02188a22e582",
+      "question": "What happened second: Cao Qin's failed coup or Gao Dai's Hong you lu?",
+      "row": {
+        "arm": "row",
+        "at_reference": " Gao Dai's Hong you lu",
+        "errors": 0,
+        "response": " Gao Dai's Hong you lu",
+        "sha256": "9d92a63eef285755daee48230cc7aee6734fc23dae72847461597b92dbd5f58c",
+        "trace": {
+          "correct_surface": 1,
+          "exact": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "qid": "8ce7619d44004a6cafef02188a22e582",
+          "range": [
+            47,
+            55
+          ],
+          "verified": 1
+        },
+        "true_lexical": " Gao Dai's Hong you lu"
+      },
+      "teacher": {
+        "correct_surface": 1,
+        "exact": 1,
+        "levels": [
+          1,
+          0,
+          0
+        ],
+        "located": 1,
+        "qid": "8ce7619d44004a6cafef02188a22e582",
+        "range": [
+          47,
+          55
+        ],
+        "verified": 1
+      }
+    }
+  },
+  "elapsed_s": 9.804768707952462
+}
