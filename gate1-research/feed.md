@@ -68,3 +68,26 @@ Give every policy all paid regions and the longest representable whole-byte pref
 All $5^5=3,125$ ordered bootstrap samples can be checked directly. The earlier comparison favored the field on all 3,125 draws. Reselecting within the expanded 25-program direct set favored it on none. The full empirical percentile intervals are [0.41, 2.50] and [−3.77, −0.20] bits. This removes simulation variability from resampling the observed sources. It does not resolve sampling bias. Even five positive differences out of five give a two-sided sign probability of $2/2^5=0.0625$ under independent equiprobable signs for a fixed pair. The models here were explored adaptively.
 
 One more check selects a single direct method on four source quartets and evaluates on the fifth. Repeat five times. With 16 competitors, each split chooses the same tied predictor as before. With 25, four folds choose three half-skip layers and one chooses two full layers. The latter loses to the field by 5.80 bits on the omitted source. The average field margin changes from −1.14 to **−0.12** bits. This use of an omitted source is exploratory. The architecture set was already informed by this development sample. A comparison of document-specific selection has a different question and must price the selected program.
+
+## Isolated verification of 580 variable-length packets
+
+**The restarted field uses 399.90 bytes on average. The best single direct program uses 399.80, and selection uses 399.40.** The 0.30-byte lead against the two earlier restart rules becomes a 0.50-byte deficit when both sides select on the same material. Neither selection method fits more than 16 of 20 complete observation paths in 416 B. The winner on ideal probabilities differs from the winner on actual record size.
+
+[All written costs](feed-writes.json) · [Isolated worker](feed_reader.py) · [Read receipts](feed-reads/) · [All programs](feed-prices.csv) · [Per record](feed-details.csv) · [Paired limits](feed-comparisons.csv) · [Audit](feed-audit.json)
+
+Every read reproduced the SHA-256 of the entire expanded measurement record. The isolated reader regenerated the contextual states and returned the state digest to the grader. **578 of 580** were bit-identical to the original target. The two exceptions were the local prior on the third source with the left words exchanged and with both changes. It reconstructed all 1,584 paid signs on each of those two versions but still missed the target state. A complete stream can leave uncertainty under a different posterior.
+
+| Program | Necessary index bits, mean | Bytes, mean | Maximum B | Within 416 B | Exact states |
+|---|---:|---:|---:|---:|---:|
+| Restart, extract field | 1,072.70 | 399.90 | 444 | 16 | 20 |
+| Eight direct tied steps, restart and extract | 1,073.85 | 400.20 | 444 | 16 | 20 |
+| Three half-skip layers | 1,071.05 | 399.95 | 444 | 16 | 20 |
+| Eight direct layers with skip μ | 1,070.90 | 399.80 | 443 | 16 | 20 |
+| Direct selection | 1,067.95 | 399.40 | 443 | 16 | 20 |
+| Local prior | 1,449.70 | 447.20 | 476 | 0 | 18 |
+
+These are lengths for the same observations under each deployed probability model, without a common cap at this step. The 12-byte header includes the method. Over 20 versions, each policy pays 240 header bytes and 5,070 region bytes. The field uses 21,504 interval bits and direct selection 21,424. Both transport 36,240 expanded signs. Forcing all four field variants to compete at write time chose the same restarted field every time. Direct selection used eight different programs. Ties in length favor fewer exact index bits.
+
+Use 10,000 paired source draws at seed 782253 and Bonferroni limits over 24 contrasts. A positive margin saves bytes for the field. Against the older two predictors the field saved 0.30 [0.05, 0.45] B, simultaneously [0, 0.55]. Against the 25 fixed direct methods, reselected per draw, the margin is −0.10 [−0.35, 0.05] B, simultaneously [−0.45, 0.05]. With both sides allowed to select per version it is −0.50 [−0.65, −0.35] B, simultaneously [−0.70, −0.30]. The discrete header and whole-byte rounding are included. These estimates concern the five seen source groups only.
+
+Given the common expanded measurements, the restarted field used 12.95 s to write and 16.09 s to reconstruct all 20 versions. Eight direct layers took 12.07 and 15.84 s. Field selection took 50.95 and 16.09 s, direct selection 225.83 and 11.33 s. No questions were asked. Peak RSS was 768,655,360 B for the writer and 1,081,868,288 for the reader, with 267,452,416 B for accounting. These timings omit generating the common measurement path. [Shared assets](scope-registered.md) are unchanged. Proceed to the equal-cap comparison above.

@@ -354,3 +354,30 @@ These paths build on the [checkpoint preparation and replay](../gate1/REPLAY.md)
 | `verify` | Rechecks existing local packets and the rational certificate, then writes the inventory and [verification receipt](verification.json). Requires the original run directory's ignored caches. |
 
 [packet-hashes.json](packet-hashes.json) records original hashes where available. Of the 8,267 pre-panel records in the local audit, 12 older attention comparisons lacked contemporaneous packet hashes. They received structural and in-process decode checks. The fresh QA panel files carry their own per-method hashes. Nothing in the records authenticates a remote publisher or guarantees the truth of an answer.
+
+## Additional paired date diagnostics
+
+After **all 34 pairs** at a cap have passed the original report, run `python "$OUT/counter_failures.py" 768` or its 896-byte counterpart. Add `--dev` for the one development quartet of two versions at two rates, calling each rate separately. Run `python "$OUT/counter_change.py"` only after both full reports. These scripts reuse the original lock and stored predictions. The first re-creates the question-to-year alignment from the source on the grading side and checks the position in both versions. If the reported output wording is unavailable for a particular failure it stays null. The second keeps the source, version and question order fixed across both rates and groups resampling at the original collection level. The rate follow-ups are descriptive.
+
+After each cap, `python "$OUT/counter_angles.py" 768` checks the archived first choices for both written schedules, then recomputes all four combinations of schedule and reader and tabulates competing directions, paid signs and compatibility. Use 896 in place of 768 for the second rate. Add `--dev` for the first development pair. This needs the original signed records, the tokenizer, frozen angular assets and the local corpus.
+
+Run `python "$OUT/counter_angle_effect.py" 768` on the exported site and plan tables to audit nominal matches and plan effects. For an isolated crossed read run `python "$OUT/counter_cross.py" 768`, then `python "$OUT/counter_cross_report.py" 768`. Add `--dev` to both crossing commands for the pilot, or use 896 for the second rate. The report alone accepts `--archived` to inspect the saved traces without the original scratch packets. Do not mix different fits or rates.
+
+## Numeric application loss on seen date pairs
+
+The [development test](numbers.md) reuses the fitted date assets, the source split and the original 768-byte pilot at `counter-dev/00-768.json`. From the same environment use these commands.
+
+```sh
+python "$OUT/number_fit.py" --pilot
+python "$OUT/number_run.py" --pilot
+python "$OUT/number_report.py" --pilot
+python "$OUT/number_fit.py"
+python "$OUT/number_run.py"
+python "$OUT/number_report.py"
+```
+
+The writer rechecks all original 768-byte pilot hashes before it accepts the application rule. The pilot has one paired source at both rates. The full run keeps these writes and reads and validates them before proceeding through all seven pairs. Only the reporting step accepts `--archived` to reaggregate the receipts without scratch packets. The writer and reader run in different commands. Each prediction loads only its paid record, prompts and the original public assets.
+
+## Full-context chain error audit
+
+After the registered results for one complete rate, use `python "$OUT/hop_failures.py" fixed` or `python "$OUT/hop_failures.py" floor`. Add `--dev` for the one development item or `--archived` to recheck the complete stored responses after offline packet packing. The question text is loaded from the digest-checked input. The original, the individual steps and the complete chains stay separate. The audit classifies missing evidence, failures on exact words, exact supporting paragraphs and exact local evidence in that order. A previous incorrect step may be associated with an incorrect dependent response. The association alone cannot establish that the earlier mistake caused it.

@@ -1,0 +1,665 @@
+{
+  "best": {
+    "all_supports": "single",
+    "chain": "single",
+    "correct": "single",
+    "original": "single",
+    "rrse": "stack",
+    "step_112": "single",
+    "step_224": "single",
+    "step_48": "single",
+    "steps": "single",
+    "whole_chain": "single",
+    "zoom_mean": "single"
+  },
+  "chain": {
+    "exclusive": 0,
+    "neighborhoods": 1,
+    "verified": 0
+  },
+  "examples": {
+    "original_exact_paragraph": {
+      "answers": {
+        "field": [
+          {
+            "evidence": 1,
+            "interval": [
+              1312,
+              1322
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "promoting European integration, and disseminating informatio",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "selector": [
+          {
+            "evidence": 1,
+            "interval": [
+              1312,
+              1322
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "promoting European integration, and disseminating informatio",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "single": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "teacher": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          }
+        ],
+        "wording": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          }
+        ]
+      },
+      "i": 7,
+      "k": 0,
+      "original": "What is the goal of the group that European Movement Germany is a member of?",
+      "query": "What is the goal of the group that European Movement Germany is a member of?",
+      "target": "European integration"
+    },
+    "step_evidence_only": {
+      "answers": {
+        "field": [
+          {
+            "evidence": 1,
+            "interval": [
+              1312,
+              1322
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "promoting European integration, and disseminating informatio",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "selector": [
+          {
+            "evidence": 1,
+            "interval": [
+              1312,
+              1322
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "promoting European integration, and disseminating informatio",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "single": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "teacher": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          }
+        ],
+        "wording": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          }
+        ]
+      },
+      "i": 7,
+      "k": 1,
+      "original": "What is the goal of the group that European Movement Germany is a member of?",
+      "query": "European Movement Germany >> member of",
+      "target": "European Movement International"
+    },
+    "step_exact_paragraph": {
+      "answers": {
+        "field": [
+          {
+            "evidence": 1,
+            "interval": [
+              1312,
+              1322
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "promoting European integration, and disseminating informatio",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "selector": [
+          {
+            "evidence": 1,
+            "interval": [
+              1312,
+              1322
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "promoting European integration, and disseminating informatio",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "single": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              238,
+              241
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "the Modern Left",
+            "verified": 0
+          }
+        ],
+        "teacher": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          }
+        ],
+        "wording": [
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1448,
+              1453
+            ],
+            "support": [
+              276,
+              319
+            ],
+            "text": "Union for a Popular Movement",
+            "verified": 0
+          },
+          {
+            "evidence": 1,
+            "interval": [
+              1112,
+              1116
+            ],
+            "support": [
+              1287,
+              1323
+            ],
+            "text": "European People's Party",
+            "verified": 0
+          }
+        ]
+      },
+      "i": 7,
+      "k": 2,
+      "original": "What is the goal of the group that European Movement Germany is a member of?",
+      "query": "#1 >> movement",
+      "target": "European integration"
+    }
+  },
+  "source": "f57add1776b2d67374fce97eb0d7247c91a933d413eaf60ffedc3c9107a8ad8a"
+}

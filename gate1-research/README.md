@@ -8,6 +8,10 @@
 
 [All DROP rates](turn-held-16.md) · [Natural relations](relation-held-2048.md) · [Which errors change the answer?](relation-repairs.md)
 
+[Exchanging dates at 768 bytes](counter-held-768.md) · [Which years were measured?](counter-angles.md) · [A goal-specific writer](numbers.md)
+
+[What a shorter header fixes](compact-results.md) · [Exact forecast costs](feed.md#isolated-verification-of-580-variable-length-packets)
+
 [Improved projection](state-results.md) · [Two contextual signs](contrast-results.md) · [Wider separation](wide.md) · [Coding the actual measurements](sign-code.md)
 
 [Encoder derivatives](sketch-results.md) · [Paired measurement limits](sketch-axes.md) · [Allocating bits](contrast-plan.md)
@@ -171,6 +175,10 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Generic compression](generic.md) · [all records](generic-raw.csv) | 20 fixed paths, 280 lossless checks at a 448 B target | 407.55 B average with conditional field | 405.35 B conditional direct, at least 492 B generic | −2.20 [−3.90, −1.10] B vs conditional direct | All 280 generic records exceed the cap. Isolate the source of the conditional gap |
 | [Restart and extract](prior-lag.md) · [block costs](prior-lag.json) | 5 seen quartets, same 512 B measurement path, 448 B target | 1,073.31 ideal bits | 1,074.63 tied direct | +1.32 [0.41, 2.50] bits | 16/20 estimated fits on both. Test stronger direct messages and physical bytes |
 | [Stronger direct predictors](feed.md) · [ideal costs](feed-ideal-comparisons.csv) | Same 20 paths, 25 fixed direct rivals | 1,073.31 ideal bits | 1,072.17 three layers | −1.14 [−3.85, −0.20] bits | Earlier advantage disappears. First complete packet costs 388 B on both |
+| [Paired date exchanges at 768 B](counter-held-768.md) · [question rows](counter-held-768-questions.csv) | 34 reserved pairs, 1,360 records | 136/263 answers, 222/238 edited sites, 15.509% error | 152, 237, 15.138% error | −6.08 pp [−11.24, −2.54] verified | 0/7 adjusted wins. Cross saved measurements and readers to locate the 16 losses |
+| [Shorter header, isolated reads](compact-results.md) · [audit](compact-audit.json) | 5 seen quartets, 160 records at 448 B | 0% error, 40/40 verified, 32/40 at 224 words | Same for one update | 0 [0, 0] pp | The format fixes four versions. Measure physical cost at 416 B |
+| [Which years were measured?](counter-angles.md) · [paired limits](counter-held-768-angle-effects.csv) | Same 34 pairs, 768 B each, first choices | 222/238 edited pairs on own plan, 236 on prior plan | 219 and 237 using prior reader | +5.88 [2.10, 10.17] pp changing the field’s plan | This costs 164 correct pieces in aggregate. Check the end-to-end trade |
+| [Full measurement prices](feed.md#isolated-verification-of-580-variable-length-packets) · [all programs](feed-prices.csv) | 20 development versions, 580 packets | 399.90 B mean, 444 maximum | 399.40 B mean, 443 maximum | −0.50 [−0.65, −0.35] B with selection | Every measurement was restored. Two prior records still missed the exact state |
 
 ## Initial development diagnostic
 

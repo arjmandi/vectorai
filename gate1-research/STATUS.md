@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-20 08:55 UTC · Tracking dates through edits
+
+**Gate 1 remains open.** All 1,360 [date records](counter-held-768.md) passed validation across 34 reserved pairs at 768 bytes per version. The field verified 136 of 263 answers in both versions, compared with 152 for the direct frequency prior. The gap was −6.08 percentage points (paired 95% limits −11.24 to −2.54). State error was 15.509% for the field and 15.138% for the direct selector. The field won none of seven adjusted comparisons.
+
+In collection 20, the field read 1928 and 1929 as 1930 and 1880. The prior recovered both dates. In a [diagnostic replay](counter-angles.md), giving the field the prior’s measurement plan raised correct first choices at edited sites from 222 to 236 of 238, but cost 164 correct choices overall. The [next test](numbers.md) will prioritize numbers on development data only.
+
+On five development quartets, [all 160 checks](compact-results.md) passed. At 448 bytes, both the field and one direct update reconstructed all states exactly. Across [580 variable-length packets](feed.md), the field averaged 399.90 bytes and the direct selector 399.40. The field’s estimated saving was −0.50 bytes (paired 95% limits −0.65 to −0.35).
+
+At 08:52 UTC, receipts covered [364/374 textbook passages](qa-test/) at 1,280 bytes, [17/52 relation collections](relation-held/) at 1,792 bytes, [32/36 fixed-budget multi-step items](hop-held/) and [28/34 crossed date pairs](counter-held-cross/). All six locks verified. Ruff passed and 521 tests passed in 44.72 seconds.
+
 ## 2026-12-20 08:25 UTC · Recovery checkpoint
 
 **Gate 1 remains open.** The session clock jumped from about 02:35 to 08:25 UTC during a command. The six hourly checkpoints from 02:55 through 07:55 UTC were missed. This entry records the recovery without backdating.

@@ -1,0 +1,873 @@
+{
+  "best": "prior",
+  "examples": {
+    "all_exact": {
+      "after": {
+        "answer": " 2017",
+        "excerpt": " minimum wage was abolished . In 2017 , the minimum wage was re",
+        "expected": [
+          85,
+          86
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "prior": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "selector": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "teacher": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1938",
+        "excerpt": " minimum wage was abolished . In 1938 , the minimum wage was re",
+        "expected": [
+          85,
+          86
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "prior": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "selector": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "teacher": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 0,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 0,
+      "j": 0,
+      "question": "when was the minimum wage established in the united states"
+    },
+    "both": {
+      "after": {
+        "answer": " 1910",
+        "excerpt": " legislation in the state . In 1910 , Massachusetts passed the first American",
+        "expected": [
+          244,
+          245
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "prior": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "selector": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "teacher": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1910",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1912",
+        "excerpt": " legislation in the state . In 1912 , Massachusetts passed the first American",
+        "expected": [
+          244,
+          245
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "prior": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "selector": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          },
+          "teacher": {
+            "interval": [
+              244,
+              245
+            ],
+            "ok": 1,
+            "read": " 1912",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 0,
+      "j": 1,
+      "question": "when was the minimum wage established in the united states"
+    },
+    "date_missing": {
+      "after": {
+        "answer": " 1925",
+        "excerpt": " valley by France and Belgium between 1925 and 1923 in response to the",
+        "expected": [
+          503,
+          504
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": null,
+            "state_exact": 0,
+            "wrong_count": 16
+          },
+          "prior": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": null,
+            "state_exact": 0,
+            "wrong_count": 31
+          },
+          "selector": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": null,
+            "state_exact": 0,
+            "wrong_count": 16
+          },
+          "teacher": {
+            "interval": [
+              503,
+              506
+            ],
+            "ok": 0,
+            "read": " 1925 and 1923",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1923",
+        "excerpt": " valley by France and Belgium between 1923 and 1925 in response to the",
+        "expected": [
+          503,
+          504
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": null,
+            "state_exact": 0,
+            "wrong_count": 15
+          },
+          "prior": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": null,
+            "state_exact": 0,
+            "wrong_count": 31
+          },
+          "selector": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": null,
+            "state_exact": 0,
+            "wrong_count": 15
+          },
+          "teacher": {
+            "interval": [
+              502,
+              506
+            ],
+            "ok": 0,
+            "read": " between 1923 and 1925",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 3,
+      "j": 4,
+      "question": "when did france and belgium invade the ruhr"
+    },
+    "date_only_known": {
+      "after": {
+        "answer": " 2001",
+        "excerpt": " track on MercyMe 's 2001 album The Worship Project ,",
+        "expected": [
+          89,
+          90
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 2001",
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2004",
+            "state_exact": 0,
+            "wrong_count": 16
+          },
+          "prior": {
+            "at_target": " 2001",
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2004",
+            "state_exact": 0,
+            "wrong_count": 31
+          },
+          "selector": {
+            "at_target": " 2001",
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2004",
+            "state_exact": 0,
+            "wrong_count": 16
+          },
+          "teacher": {
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2004",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1999",
+        "excerpt": " track on MercyMe 's 1999 album The Worship Project ,",
+        "expected": [
+          89,
+          90
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 1999",
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2001",
+            "state_exact": 0,
+            "wrong_count": 15
+          },
+          "prior": {
+            "at_target": " 1999",
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2001",
+            "state_exact": 0,
+            "wrong_count": 31
+          },
+          "selector": {
+            "at_target": " 1999",
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2001",
+            "state_exact": 0,
+            "wrong_count": 15
+          },
+          "teacher": {
+            "interval": [
+              148,
+              149
+            ],
+            "ok": 0,
+            "read": " 2001",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 3,
+      "j": 0,
+      "question": "when was i can only imagine the song released"
+    },
+    "lost": {
+      "after": {
+        "answer": " 1996",
+        "excerpt": " & the Blowfish formed in 1996 . The quartet met when",
+        "expected": [
+          152,
+          153
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              152,
+              153
+            ],
+            "ok": 1,
+            "read": " 1996",
+            "state_exact": 0,
+            "wrong_count": 32
+          },
+          "prior": {
+            "interval": [
+              152,
+              153
+            ],
+            "ok": 1,
+            "read": " 1996",
+            "state_exact": 0,
+            "wrong_count": 50
+          },
+          "selector": {
+            "interval": [
+              152,
+              153
+            ],
+            "ok": 1,
+            "read": " 1996",
+            "state_exact": 0,
+            "wrong_count": 29
+          },
+          "teacher": {
+            "interval": [
+              152,
+              153
+            ],
+            "ok": 1,
+            "read": " 1996",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1986",
+        "excerpt": " & the Blowfish formed in 1986 . The quartet met when",
+        "expected": [
+          152,
+          153
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 1986",
+            "interval": [
+              25,
+              26
+            ],
+            "ok": 0,
+            "read": " 1986",
+            "state_exact": 0,
+            "wrong_count": 30
+          },
+          "prior": {
+            "at_target": " 1986",
+            "interval": [
+              25,
+              26
+            ],
+            "ok": 0,
+            "read": " 1986",
+            "state_exact": 0,
+            "wrong_count": 50
+          },
+          "selector": {
+            "at_target": " 1986",
+            "interval": [
+              25,
+              26
+            ],
+            "ok": 0,
+            "read": " 1986",
+            "state_exact": 0,
+            "wrong_count": 29
+          },
+          "teacher": {
+            "interval": [
+              152,
+              153
+            ],
+            "ok": 1,
+            "read": " 1986",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 5,
+      "j": 2,
+      "question": "when did hootie and the blowfish come out"
+    },
+    "rival": {
+      "after": {
+        "answer": " 1929",
+        "excerpt": " States began on July 2 , 1929 , fifteen months before the United",
+        "expected": [
+          391,
+          392
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 1880",
+            "interval": [
+              388,
+              392
+            ],
+            "ok": 0,
+            "read": " August 2 , 1880",
+            "state_exact": 0,
+            "wrong_count": 44
+          },
+          "prior": {
+            "interval": [
+              391,
+              392
+            ],
+            "ok": 1,
+            "read": " 1929",
+            "state_exact": 0,
+            "wrong_count": 51
+          },
+          "selector": {
+            "at_target": " 1880",
+            "interval": [
+              388,
+              392
+            ],
+            "ok": 0,
+            "read": " August 2 , 1880",
+            "state_exact": 0,
+            "wrong_count": 42
+          },
+          "teacher": {
+            "interval": [
+              391,
+              392
+            ],
+            "ok": 1,
+            "read": " 1929",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1928",
+        "excerpt": " States began on July 2 , 1928 , fifteen months before the United",
+        "expected": [
+          391,
+          392
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 1930",
+            "interval": [
+              391,
+              392
+            ],
+            "ok": 0,
+            "read": " 1930",
+            "state_exact": 0,
+            "wrong_count": 45
+          },
+          "prior": {
+            "interval": [
+              391,
+              392
+            ],
+            "ok": 1,
+            "read": " 1928",
+            "state_exact": 0,
+            "wrong_count": 51
+          },
+          "selector": {
+            "at_target": " 1930",
+            "interval": [
+              391,
+              392
+            ],
+            "ok": 0,
+            "read": " 1930",
+            "state_exact": 0,
+            "wrong_count": 43
+          },
+          "teacher": {
+            "interval": [
+              391,
+              392
+            ],
+            "ok": 1,
+            "read": " 1928",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 20,
+      "j": 6,
+      "question": "when did television come out in the us"
+    }
+  },
+  "source": "671a11905c6273307d95b4cc69808249bf9492844279adcd900c49748521617b",
+  "totals": {
+    "damped": {
+      "all_exact": 46,
+      "both": 138,
+      "date_missing": 18,
+      "date_only_known": 61,
+      "dates": 245,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 13,
+      "preserved": 138
+    },
+    "deep": {
+      "all_exact": 46,
+      "both": 137,
+      "date_missing": 20,
+      "date_only_known": 60,
+      "dates": 243,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 14,
+      "preserved": 137
+    },
+    "direct": {
+      "all_exact": 46,
+      "both": 138,
+      "date_missing": 18,
+      "date_only_known": 61,
+      "dates": 245,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 13,
+      "preserved": 138
+    },
+    "exact": {
+      "all_exact": 46,
+      "both": 138,
+      "date_missing": 18,
+      "date_only_known": 61,
+      "dates": 245,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 13,
+      "preserved": 138
+    },
+    "fast": {
+      "all_exact": 46,
+      "both": 143,
+      "date_missing": 18,
+      "date_only_known": 56,
+      "dates": 245,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 8,
+      "preserved": 143
+    },
+    "field": {
+      "all_exact": 46,
+      "both": 136,
+      "date_missing": 21,
+      "date_only_known": 60,
+      "dates": 242,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 15,
+      "preserved": 136
+    },
+    "frozen": {
+      "all_exact": 46,
+      "both": 137,
+      "date_missing": 23,
+      "date_only_known": 57,
+      "dates": 240,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 14,
+      "preserved": 137
+    },
+    "neural": {
+      "date_missing": 263,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 151,
+      "preserved": 0
+    },
+    "nominal": {
+      "all_exact": 47,
+      "both": 152,
+      "date_only_known": 64,
+      "dates": 263,
+      "exclusive": 0,
+      "gained": 3,
+      "lost": 2,
+      "preserved": 149
+    },
+    "once": {
+      "all_exact": 46,
+      "both": 144,
+      "date_missing": 13,
+      "date_only_known": 60,
+      "dates": 250,
+      "exclusive": 0,
+      "gained": 2,
+      "lost": 9,
+      "preserved": 142
+    },
+    "opq": {
+      "date_missing": 263,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 151,
+      "preserved": 0
+    },
+    "pca": {
+      "date_missing": 263,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 151,
+      "preserved": 0
+    },
+    "position": {
+      "all_exact": 47,
+      "both": 147,
+      "date_missing": 9,
+      "date_only_known": 60,
+      "dates": 254,
+      "exclusive": 0,
+      "gained": 3,
+      "lost": 7,
+      "preserved": 144
+    },
+    "prior": {
+      "all_exact": 47,
+      "both": 152,
+      "date_only_known": 64,
+      "dates": 263,
+      "exclusive": 0,
+      "gained": 3,
+      "lost": 2,
+      "preserved": 149
+    },
+    "row": {
+      "all_exact": 47,
+      "both": 152,
+      "date_only_known": 64,
+      "dates": 263,
+      "exclusive": 0,
+      "gained": 3,
+      "lost": 2,
+      "preserved": 149
+    },
+    "rvq": {
+      "date_missing": 263,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 151,
+      "preserved": 0
+    },
+    "selector": {
+      "all_exact": 48,
+      "both": 138,
+      "date_missing": 19,
+      "date_only_known": 58,
+      "dates": 244,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 13,
+      "preserved": 138
+    },
+    "single": {
+      "all_exact": 46,
+      "both": 132,
+      "date_missing": 27,
+      "date_only_known": 58,
+      "dates": 236,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 19,
+      "preserved": 132
+    },
+    "stack": {
+      "all_exact": 46,
+      "both": 145,
+      "date_missing": 17,
+      "date_only_known": 55,
+      "dates": 246,
+      "exclusive": 0,
+      "gained": 5,
+      "lost": 11,
+      "preserved": 140
+    },
+    "svd": {
+      "date_missing": 263,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 151,
+      "preserved": 0
+    },
+    "teacher": {
+      "all_exact": 112,
+      "both": 151,
+      "dates": 263,
+      "exclusive": 1,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 151
+    },
+    "tied": {
+      "all_exact": 46,
+      "both": 136,
+      "date_missing": 21,
+      "date_only_known": 60,
+      "dates": 242,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 15,
+      "preserved": 136
+    }
+  }
+}

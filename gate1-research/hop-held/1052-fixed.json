@@ -1,0 +1,2368 @@
+{
+  "all_writes_s": 18.914773792028427,
+  "cap": 2048,
+  "center": 256837.16628035315,
+  "encoder_s": 0.32268616708461195,
+  "energy": 731535.9970420639,
+  "inverse": {
+    "attempts": [
+      {
+        "accepted": 2,
+        "best": 0.0,
+        "method": "prefix",
+        "proposals": [
+          [
+            "all",
+            32,
+            7409.886222037858
+          ],
+          [
+            "prefix",
+            1,
+            64.08817019137625
+          ],
+          [
+            "prefix",
+            2,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "backward": 1,
+    "calls": 4,
+    "changed": 2,
+    "extra_s": 1.7962052499642596,
+    "final_sse": 0.0,
+    "initial_sse": 139.5230935727884,
+    "moved": 2,
+    "seconds": 1.7944572500418872
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1496,
+      "feasible": -1,
+      "first": 1496,
+      "last": 1,
+      "lex_s": 2.20750208303798,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.272167957969941,
+      "read_s": 8.386891999980435,
+      "sha256": "bd2927f52ccdef4e2acc85b8c37d8a16c1e79283f21104afc19d5a7882ce88bb",
+      "solve_s": 1.9072219589725137,
+      "sse": 8259.426272940587,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.395239292061888,
+      "whole_chain": 0,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.2534963749349117,
+        "lifts": 1,
+        "options": [
+          8259.426272940587,
+          8259.426272940587,
+          8259.426272940587,
+          8259.426272940587
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 8259.426272940587,
+        "write_s": 6.38094774982892
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1496,
+      "feasible": -1,
+      "first": 1496,
+      "last": 1,
+      "lex_s": 2.1544669590657577,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.212298749946058,
+      "read_s": 9.50949850003235,
+      "sha256": "d1c3aff7f560bd949fb5b913d414b64845e1ac5353af45f80d8657522b3a0ae1",
+      "solve_s": 3.142732791020535,
+      "sse": 8259.426272940587,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 9.520059624919668,
+      "whole_chain": 0,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.2666934999870136,
+        "lifts": 1,
+        "options": [
+          8259.426272940587,
+          8259.426272940587,
+          8259.426272940587,
+          8259.426272940587
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 8259.426272940587,
+        "write_s": 7.394144874881022
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1500,
+      "feasible": -1,
+      "first": 1500,
+      "last": 1,
+      "lex_s": 2.445470375008881,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1438498816,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.2860740419710055,
+      "read_s": 10.506089083035477,
+      "sha256": "84fa24c950a0e03f0e68db31cf7d685cffb6289a500b55701f9588ac72ed7b19",
+      "solve_s": 3.77454466605559,
+      "sse": 6873.532144798185,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 10.512609165976755,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 3.319965292001143,
+        "lifts": 2,
+        "options": [
+          6873.532144798185,
+          7176.7753726511455,
+          6873.532144798185,
+          7176.7753726511455
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 6873.532144798185,
+        "write_s": 8.447416666895151
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1500,
+      "feasible": -1,
+      "first": 1500,
+      "last": 1,
+      "lex_s": 2.367877749959007,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.9869545829715207,
+      "read_s": 7.13278787501622,
+      "sha256": "2f28a754159ac5f9a7b74b60c410821679dcc2e428cc9fbae87f3444ddfdd250",
+      "solve_s": 0.7779555420856923,
+      "sse": 6873.532144798185,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 7.136629624990746,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.2776559159392491,
+        "lifts": 1,
+        "options": [
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 6873.532144798185,
+        "write_s": 5.405107290833257
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1500,
+      "feasible": -1,
+      "first": 1500,
+      "last": 1,
+      "lex_s": 1.9388651669723913,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.9489317080006003,
+      "read_s": 8.73352683300618,
+      "sha256": "bf086029a2913a582f8736818d96a53f41f412dd8e73c0f22a79fa69be098667",
+      "solve_s": 2.845729958033189,
+      "sse": 6873.532144798185,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 8.774657749920152,
+      "whole_chain": 0,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.701613917015493,
+        "lifts": 1,
+        "options": [
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 6873.532144798185,
+        "write_s": 7.829065291909501
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 484,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.033214292023331,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.046968124923296,
+      "read_s": 6.085416374960914,
+      "sha256": "077cd6dad6a3c94f327ed3ee27325a9c3bbc39526ba3ec6edeff1165ff1f2b47",
+      "solve_s": 0.0052339580142870545,
+      "sse": 191539.2175263458,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1297,
+          "b": 1299,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Atlanta water",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1297,
+          "b": 1299,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Atlanta water",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.0,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1300,
+          "b": 1308,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Haled Health and Hs water",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.100151416962035,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2622480830177665,
+        "lifts": 1,
+        "options": [
+          191539.2175263458
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              878
+            ],
+            [
+              10,
+              647
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 191539.2175263458,
+        "write_s": 0.2622480830177665
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1493,
+      "feasible": -1,
+      "first": 1493,
+      "last": 1,
+      "lex_s": 2.163289541960694,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1438498816,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.1077370420098305,
+      "read_s": 6.902725249994546,
+      "sha256": "405e4deaac4c30767bb8a875021ead39df9a6902907d34a04f49c22721a5a0b9",
+      "solve_s": 0.6316986660240218,
+      "sse": 9250.675634854966,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.91082250000909,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.21292212489061058,
+        "lifts": 1,
+        "options": [
+          9250.675634854966,
+          9250.675634854966,
+          9250.675634854966,
+          9250.675634854966
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 9250.675634854966,
+        "write_s": 5.340373499784619
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 394,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8653623750433326,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.936247207922861,
+      "read_s": 5.808397833025083,
+      "sha256": "c91e54870929c5fe3107086bd1e4b1b428705bdf4d6ba65e5863b709430a6982",
+      "solve_s": 0.006788250058889389,
+      "sse": 202972.10273798255,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 945,
+          "b": 967,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "G Gin.\" is a as huge discussion in the significant as of the",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 945,
+          "b": 967,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "G Gin.\" is a as huge discussion in the significant as of the",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.0,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 969,
+          "b": 970,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.824802124989219,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.009054958005435765,
+        "lifts": 1,
+        "options": [
+          202972.10273798255
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              878
+            ],
+            [
+              10,
+              647
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 202972.10273798255,
+        "write_s": 0.009054958005435765
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 121,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.91977916599717,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.892505874973722,
+      "read_s": 5.813898833002895,
+      "sha256": "03e9797a094c7e29d4e8a37b90abddbf1bf27f3983e33ff33da5f11cefda6a12",
+      "solve_s": 0.0016137920320034027,
+      "sse": 229584.6516143017,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 336,
+          "b": 340,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "drugs the attack child",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 336,
+          "b": 340,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "drugs the attack child",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.0,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 349,
+          "b": 352,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the violence",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.833497166982852,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.004071083967573941,
+        "lifts": 1,
+        "options": [
+          229584.6516143017
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              878
+            ],
+            [
+              10,
+              647
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 229584.6516143017,
+        "write_s": 0.004071083967573941
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1500,
+      "feasible": -1,
+      "first": 1500,
+      "last": 1,
+      "lex_s": 2.2932948749512434,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.048781541059725,
+      "read_s": 7.592393541010097,
+      "sha256": "f480f4dd6f641561cc4284b129344eb58e4a8003db0d15e8a5e7b3396fd613b4",
+      "solve_s": 1.2503171249991283,
+      "sse": 6873.532144798185,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 7.606797875021584,
+      "whole_chain": 0,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.7947707499843091,
+        "lifts": 1,
+        "options": [
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 6873.532144798185,
+        "write_s": 5.922222124878317
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1493,
+      "feasible": -1,
+      "first": 1493,
+      "last": 1,
+      "lex_s": 2.0630084578879178,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1438498816,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.434117208002135,
+      "read_s": 7.026293999981135,
+      "sha256": "a56ac7d0592204987614b33fc30d7b5d84dd75c36a868800567e2fc78665a8a8",
+      "solve_s": 0.5291683340910822,
+      "sse": 9250.675634854966,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 7.03602600004524,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.16357070801313967,
+        "lifts": 1,
+        "options": [
+          9250.675634854966,
+          9250.675634854966,
+          9250.675634854966,
+          9250.675634854966
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 9250.675634854966,
+        "write_s": 5.291022082907148
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 493,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8835388750303537,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.944031040999107,
+      "read_s": 5.829173541045748,
+      "sha256": "e5736c4c0470553c8ef2fa2cf533eaab13ed4883633c365663980b7535fb4a22",
+      "solve_s": 0.0016036250162869692,
+      "sse": 194123.61109652638,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 704,
+          "b": 706,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "protein water",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 704,
+          "b": 706,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "protein water",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.0,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 669,
+          "b": 674,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Panana water",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.844887417042628,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.00997099990490824,
+        "lifts": 1,
+        "options": [
+          194123.61109652638
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              11,
+              878
+            ],
+            [
+              10,
+              647
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 194123.61109652638,
+        "write_s": 0.00997099990490824
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1500,
+      "feasible": -1,
+      "first": 1500,
+      "last": 1,
+      "lex_s": 2.0878620829898864,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1438498816,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.872588000027463,
+      "read_s": 6.710362458019517,
+      "sha256": "c9a8f28c77ffa3d8f3bbe5cf8d09ef592252e7a1c8594c2e4a7861d7e972a293",
+      "solve_s": 0.7499123750021681,
+      "sse": 6873.532144798185,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.713995707919821,
+      "whole_chain": 0,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.24854066607076675,
+        "lifts": 1,
+        "options": [
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 6873.532144798185,
+        "write_s": 5.375992040964775
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1499,
+      "feasible": -1,
+      "first": 1499,
+      "last": 1,
+      "lex_s": 2.329544459003955,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 4.165258000022732,
+      "read_s": 7.5635290840873495,
+      "sha256": "3e292f49775dea0100c10e217bab315013bcce1b57e55f9162ec3fd0f533a019",
+      "solve_s": 1.0687266250606626,
+      "sse": 7176.7753726511455,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 7.581794500001706,
+      "whole_chain": 0,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.44971054198686033,
+        "lifts": 1,
+        "options": [
+          7176.7753726511455,
+          7176.7753726511455,
+          7176.7753726511455,
+          7176.7753726511455
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 7176.7753726511455,
+        "write_s": 5.577161916880868
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 93,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.7617093750741333,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.98480324994307,
+      "read_s": 5.747942832997069,
+      "sha256": "18e8a8a4f566249bc3fd06c0152992b55750e4f9d3a0fb53ec7f831f4277efbd",
+      "solve_s": 0.0014302079798653722,
+      "sse": 239060.59800094375,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 584,
+          "b": 585,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 670,
+          "b": 671,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "American",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.0,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 962,
+          "b": 966,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "government governmentianman",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 0.0,
+          "truth": "Thaba Putsoa",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.764867292018607,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.020777959027327597,
+        "lifts": 1,
+        "options": [
+          239060.59800094375
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2010,
+          "channels": 16,
+          "fill_bits": 30,
+          "header": 32,
+          "padding": 6,
+          "quantized_bits": 16050,
+          "rank": 5,
+          "segments": [],
+          "width": 2
+        },
+        "setting": "static",
+        "sse": 239060.59800094375,
+        "write_s": 0.020777959027327597
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1500,
+      "feasible": -1,
+      "first": 1500,
+      "last": 1,
+      "lex_s": 1.941566584049724,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1473576960,
+      "pieces": 1525,
+      "possible": 2,
+      "qa_s": 3.7407841659151018,
+      "read_s": 7.447980290977284,
+      "sha256": "fba6cc79125b7aa9f497d97ed80420b29bec5d6fdaa64844212804fb5d26e424",
+      "solve_s": 1.7656295410124585,
+      "sse": 6873.532144798185,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1191,
+          "b": 1204,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fish River (Namibia) andmarks Gariep Dam",
+          "support": [
+            783,
+            831
+          ],
+          "token_f1": 0.25,
+          "truth": "Orange River",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1210,
+          "b": 1215,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Thaba Putsoa",
+          "support": [
+            1140,
+            1364
+          ],
+          "token_f1": 1.0,
+          "truth": "Thaba Putsoa",
+          "verified": 1,
+          "whole": 0
+        }
+      ],
+      "wall_s": 7.45652925001923,
+      "whole_chain": 0,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.4590971670113504,
+        "lifts": 1,
+        "options": [
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185,
+          6873.532144798185
+        ],
+        "pre_s": 5.127451374894008,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 0,
+          "padding": 0,
+          "regions": 1167,
+          "rounding": 0,
+          "signs": 6792,
+          "translated": 4422
+        },
+        "setting": "raw",
+        "sse": 6873.532144798185,
+        "write_s": 6.586548541905358
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "0b6e479db4789628dba82e8d0d5fe3ccac27dab5c2fb2a8c18f95739ae1e2604",
+  "selected": "single",
+  "source": {
+    "bytes": 6407,
+    "group": 1052,
+    "i": 1052,
+    "n": 1525,
+    "paragraphs": 20,
+    "sha256": "1246cd864579aa27f4d4f5649f432bf784e70e71691b81db9a5103f4bc33c760",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "91fe3858a5c2a55e7b222ee1a7a27dd635b425da6db3c8b181f7dd58631d5e29",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1523,
+    "last": 1,
+    "n_steps": 2,
+    "original": 1,
+    "original_112": 1,
+    "original_224": 1,
+    "original_48": 1,
+    "pieces": 1525,
+    "possible": 2,
+    "read_s": 5.101934541016817,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1210,
+        "b": 1215,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Thaba Putsoa",
+        "support": [
+          1140,
+          1364
+        ],
+        "token_f1": 1.0,
+        "truth": "Thaba Putsoa",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1200,
+        "b": 1204,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Gariep Dam",
+        "support": [
+          783,
+          831
+        ],
+        "token_f1": 0.0,
+        "truth": "Orange River",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1210,
+        "b": 1215,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Thaba Putsoa",
+        "support": [
+          1140,
+          1364
+        ],
+        "token_f1": 1.0,
+        "truth": "Thaba Putsoa",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 144.6243078749394,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1525,
+    "extra_s": 3.4331583329476416,
+    "last": 1,
+    "n_steps": 2,
+    "original": 1,
+    "original_112": 1,
+    "original_224": 1,
+    "original_48": 1,
+    "pieces": 1525,
+    "possible": 2,
+    "recomputed": true,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1210,
+        "b": 1215,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Thaba Putsoa",
+        "support": [
+          1140,
+          1364
+        ],
+        "token_f1": 1.0,
+        "truth": "Thaba Putsoa",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1200,
+        "b": 1204,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Gariep Dam",
+        "support": [
+          783,
+          831
+        ],
+        "token_f1": 0.0,
+        "truth": "Orange River",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1210,
+        "b": 1215,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Thaba Putsoa",
+        "support": [
+          1140,
+          1364
+        ],
+        "token_f1": 1.0,
+        "truth": "Thaba Putsoa",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1709080576
+}
