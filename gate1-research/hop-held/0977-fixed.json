@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 10.76634945801925,
+  "cap": 2048,
+  "center": 216890.07890079403,
+  "encoder_s": 0.11455629195552319,
+  "energy": 601170.4533836717,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.1046954580815509,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.10462229105178267
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.4973209170857444,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 1.9781537079252303,
+      "read_s": 4.383457582909614,
+      "sha256": "f9d876d79512d6e4b31aea039ad7c149a3bb0465077daba93d19b4703b6ec921",
+      "solve_s": 0.9079829578986391,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.388926417101175,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 0.5390562089160085,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.355989958974533
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.3804298340110108,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 1.959102166001685,
+      "read_s": 4.579643832985312,
+      "sha256": "b84d9cd5dcfa4506788f9781645a99c5d80d10f90695bb56835308886d62ecb6",
+      "solve_s": 1.240111832972616,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.582737166900188,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 1.0071945829549804,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.8241283330135047
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.521426709019579,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.127959750010632,
+      "read_s": 5.681433250079863,
+      "sha256": "d20fcd9b2daf8c0eb83d6fe9b4ac2e1c28db10db28a3bc95829d1ac48dafeadb",
+      "solve_s": 2.032046791049652,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.68920508294832,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 1.6586412920150906,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.475575042073615
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.44482387509197,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 1.9302751659415662,
+      "read_s": 3.9009855409385636,
+      "sha256": "0aa3f9cb920f376faaafdb26c46cd6736b51da15b9cb7ed51fef027c479f7015",
+      "solve_s": 0.5258864999050274,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 3.9041604170342907,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.266876875073649,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.0838106251321733
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.4317007920471951,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.0574597920058295,
+      "read_s": 5.5575818750076,
+      "sha256": "ff90205124cc86323d46a922988679f763403381e030cef6dde2436a3ad23817",
+      "solve_s": 2.068421290954575,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.56183983408846,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 1.6986012500710785,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.515535000129603
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 432,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3815318749984726,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.362598708947189,
+      "read_s": 3.747518499963917,
+      "sha256": "13fcb80ce9e0672c7e06e6026ddfa293a58eef8189bc568c6382e2055f84fac8",
+      "solve_s": 0.003387916018255055,
+      "sse": 149190.62976312908,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 490,
+          "b": 492,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gani",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 118,
+          "b": 121,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "international environmental Committee",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.0,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 961,
+          "b": 964,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John Sahn",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.752714999951422,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.23507012496702373,
+        "lifts": 1,
+        "options": [
+          149190.62976312908
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              936
+            ],
+            [
+              12,
+              330
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 149190.62976312908,
+        "write_s": 0.23507012496702373
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.4922342909267172,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.3687976670917124,
+      "read_s": 4.394006457994692,
+      "sha256": "2e6ace23c85dfe2a70b087c75e545020bc185cb56e7bf93515be22525ad41daa",
+      "solve_s": 0.5329744999762625,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.399964874959551,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.167243417003192,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 2.9841771670617163
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 322,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3806823340710253,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.2333701249444857,
+      "read_s": 3.619284874992445,
+      "sha256": "fe064ab583731e7fe20536a99c95c0775e6b4dc66971e6cba3414d1a7a09e07e",
+      "solve_s": 0.005232415976934135,
+      "sse": 167905.7557520005,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 292,
+          "b": 294,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "CNN CNN",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 429,
+          "b": 432,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "CNN medication conference",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.0,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 433,
+          "b": 437,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "H, Gs",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.6230532919289544,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.00677383306901902,
+        "lifts": 1,
+        "options": [
+          167905.7557520005
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              936
+            ],
+            [
+              12,
+              330
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 167905.7557520005,
+        "write_s": 0.00677383306901902
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 99,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3915442080469802,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.114572333986871,
+      "read_s": 3.507685958989896,
+      "sha256": "26ae3cbe51af1bf9d4b93a8490c93a2d3b3d8745ff7f70c7a5f26c42c194c99f",
+      "solve_s": 0.0015694169560447335,
+      "sse": 188438.4618900503,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1043,
+          "b": 1046,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the president police",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1083,
+          "b": 1100,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington The\n\n.. and the child.. S,, the is military polic",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.0,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1073,
+          "b": 1075,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "drugs drugs",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.5125329999718815,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0031840410083532333,
+        "lifts": 1,
+        "options": [
+          188438.4618900503
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              936
+            ],
+            [
+              12,
+              330
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 188438.4618900503,
+        "write_s": 0.0031840410083532333
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.4413093749899417,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.033261957927607,
+      "read_s": 4.4266206669854,
+      "sha256": "029b9a384e9edf10c2bf9ca2f6543c89e9df10cfd814e6e595254bf179ea2ee4",
+      "solve_s": 0.9520493340678513,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.430679165991023,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.5881317909806967,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.405065541039221
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.3660554999951273,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.2244863329688087,
+      "read_s": 4.073507208027877,
+      "sha256": "a2e0b9a2849b062424cec8586745a020a5d9f28b88cc3685a6609db3e8331bb5",
+      "solve_s": 0.4829653750639409,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.078026709030382,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.1176923339953646,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 2.934626084053889
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 433,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.3823739999206737,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.1152972501004115,
+      "read_s": 3.4991521660704166,
+      "sha256": "f165d74c46174a326f1035acf0bd6bbdccfccf3d0da1bf58f6f74eff7f5a2df4",
+      "solve_s": 0.0014809160493314266,
+      "sse": 153216.39077809214,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 742,
+          "b": 746,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Soli",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 742,
+          "b": 746,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Soli",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.0,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 961,
+          "b": 964,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John Sahn",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.5025904999347404,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010671749943867326,
+        "lifts": 1,
+        "options": [
+          153216.39077809214
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              936
+            ],
+            [
+              12,
+              330
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 153216.39077809214,
+        "write_s": 0.010671749943867326
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.3711131670279428,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.200060167000629,
+      "read_s": 4.094182042055763,
+      "sha256": "c02c7a2481a663c29d7c10597f47f2fc78106d3f54b8e8b4461bef75c1638cd8",
+      "solve_s": 0.5230087080271915,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.1042860839515924,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.18463683302979916,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.0015705830883235
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.3195566249778494,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.118241084041074,
+      "read_s": 4.15977245895192,
+      "sha256": "1c03b6d05d91364531c197c3cc2c46c1e271070556ee135f0a0445f3e59495ca",
+      "solve_s": 0.7219747499329969,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.168736584018916,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.3918929169885814,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.2088266670471057
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 76,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.4936307920143008,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.1700217078905553,
+      "read_s": 3.6645216669421643,
+      "sha256": "3318a81efdd5adb43e12877dd6418be7dc9431e29f2188479582fb8cf6ce9435",
+      "solve_s": 0.0008691670373082161,
+      "sse": 197963.19250335477,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1026,
+          "b": 1029,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John Man",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1026,
+          "b": 1029,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John Man",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.0,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1025,
+          "b": 1029,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John Man",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 3.669857957982458,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.017802375019527972,
+        "lifts": 1,
+        "options": [
+          197963.19250335477
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1980,
+          "channels": 16,
+          "fill_bits": 8,
+          "header": 32,
+          "padding": 36,
+          "quantized_bits": 15832,
+          "rank": 4,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 197963.19250335477,
+        "write_s": 0.017802375019527972
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1266,
+      "feasible": -1,
+      "first": 1266,
+      "last": 0,
+      "lex_s": 1.3613951249280944,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 1,
+      "original_112": 1,
+      "original_224": 1,
+      "original_48": 1,
+      "peak": 1487486976,
+      "pieces": 1266,
+      "possible": 2,
+      "qa_s": 2.3947638330282643,
+      "read_s": 5.078672457952052,
+      "sha256": "879ab14f608bac81f007a77e2b3f36579d82f38a501d26f6e17ebd7ceedd1503",
+      "solve_s": 1.3225134999956936,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1077,
+          "b": 1082,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Association for Computing Machinery",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 1.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ACM SIGSAC",
+          "support": [
+            0,
+            52
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "ACM",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 114,
+          "b": 116,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Routledge",
+          "support": [
+            1058,
+            1110
+          ],
+          "token_f1": 0.0,
+          "truth": "Association for Computing Machinery",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.081897875061259,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 0.9383125839522108,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 2.8169337500585243,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 995,
+          "rounding": 0,
+          "signs": 8168,
+          "translated": 6196
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.755246334010735
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "b4ee253cd44e161da7a06f38195705dd63bd56fee1cbb212fa34f4bdbc0086aa",
+  "selected": "single",
+  "source": {
+    "bytes": 5539,
+    "group": 975,
+    "i": 977,
+    "n": 1266,
+    "paragraphs": 20,
+    "sha256": "00ec7bab0f09aad59ed770b3923aa186049b87aaeba49e3a38cb09bcda743d25",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "5c9bec35dcb363de84468ec3019a7ca23f1d1f96b6b5e918fc8daababf977e2d",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1266,
+    "last": 0,
+    "n_steps": 2,
+    "original": 1,
+    "original_112": 1,
+    "original_224": 1,
+    "original_48": 1,
+    "pieces": 1266,
+    "possible": 2,
+    "read_s": 3.7163493329426274,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1077,
+        "b": 1082,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Association for Computing Machinery",
+        "support": [
+          1058,
+          1110
+        ],
+        "token_f1": 1.0,
+        "truth": "Association for Computing Machinery",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 6,
+        "b": 11,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "ACM SIGSAC",
+        "support": [
+          0,
+          52
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "ACM",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 114,
+        "b": 116,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Routledge",
+        "support": [
+          1058,
+          1110
+        ],
+        "token_f1": 0.0,
+        "truth": "Association for Computing Machinery",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 83.02598449995276,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1266,
+    "extra_s": 1.5959027223289013e-05,
+    "last": 0,
+    "n_steps": 2,
+    "original": 1,
+    "original_112": 1,
+    "original_224": 1,
+    "original_48": 1,
+    "pieces": 1266,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1077,
+        "b": 1082,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Association for Computing Machinery",
+        "support": [
+          1058,
+          1110
+        ],
+        "token_f1": 1.0,
+        "truth": "Association for Computing Machinery",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 6,
+        "b": 11,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "ACM SIGSAC",
+        "support": [
+          0,
+          52
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "ACM",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 114,
+        "b": 116,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Routledge",
+        "support": [
+          1058,
+          1110
+        ],
+        "token_f1": 0.0,
+        "truth": "Association for Computing Machinery",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1399455744
+}

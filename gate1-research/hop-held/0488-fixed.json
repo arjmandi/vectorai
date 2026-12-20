@@ -1,0 +1,2363 @@
+{
+  "all_writes_s": 15.552267167018726,
+  "cap": 2048,
+  "center": 242751.60444568077,
+  "encoder_s": 0.19621254107914865,
+  "energy": 665497.3138689958,
+  "inverse": {
+    "attempts": [
+      {
+        "accepted": 1,
+        "best": 0.0,
+        "method": "prefix",
+        "proposals": [
+          [
+            "all",
+            32,
+            8979.58769551603
+          ],
+          [
+            "prefix",
+            1,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "backward": 1,
+    "calls": 3,
+    "changed": 1,
+    "extra_s": 1.802988167037256,
+    "final_sse": 0.0,
+    "initial_sse": 10.870325372142867,
+    "moved": 0,
+    "seconds": 1.8020474161021411
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 1.6340401660418138,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 2.829656916903332,
+      "read_s": 5.61927599995397,
+      "sha256": "986ed0a8c152e2fa87594b1ed1c9e5d2dfaa2426b1a84d4fc64bffada979ff5f",
+      "solve_s": 1.1555789170088246,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.62755154108163,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 0.6066435830434784,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.837288249051198
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 1.8353736669523641,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 4.085391666041687,
+      "read_s": 7.607731583062559,
+      "sha256": "a9919fc1b4f91b252df108097078a1d1a5d78ae92174cf854713da4b5e07eb5c",
+      "solve_s": 1.686966250068508,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.627683833939955,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 1.311713167000562,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.542357833008282
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 2.5605935000348836,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.8274731249548495,
+      "read_s": 9.2222901659552,
+      "sha256": "bd37b72b0298caf93512e8c79d13f77ee42bdbee61d4f8accbd33c71a065a2d9",
+      "solve_s": 2.8342235409654677,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.27011587494053,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.08349004201591,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 7.31413470802363
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 2.1613368750549853,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.2963467499939725,
+      "read_s": 6.228520542033948,
+      "sha256": "17cbdd67b6a49be8d5d8d7e81a222d427a43c7d3b0d90ab9531c54908e707f82",
+      "solve_s": 0.7708369169849902,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.238087874953635,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3008124999469146,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.5314571659546345
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 2.2621631250949576,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.0759852909250185,
+      "read_s": 7.900979624944739,
+      "sha256": "656ab816872d292070bebfe9df3db39dbeeb97f8d304fe3d7ad02bea715c4158",
+      "solve_s": 2.562831208924763,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.909750375081785,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.1766714999685064,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 7.407316165976226
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 406,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.024841416045092,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.4767520839814097,
+      "read_s": 5.506947709014639,
+      "sha256": "abed55ffbcf0082f439187d8fb674f99f5b8bb331d9274dc1df0075707e0abe8",
+      "solve_s": 0.005354208988137543,
+      "sse": 174327.3634207927,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 952,
+          "b": 956,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "ga Shaha",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 10,
+          "b": 13,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Richard Sani",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 71,
+          "b": 75,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael Sana",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.521976624964736,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.26605162501800805,
+        "lifts": 1,
+        "options": [
+          174327.3634207927
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              695
+            ],
+            [
+              11,
+              708
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 174327.3634207927,
+        "write_s": 0.26605162501800805
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 1.8274606249760836,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 2.8758817500201985,
+      "read_s": 5.318020875100046,
+      "sha256": "45e2452c7e15bf641a0f8c9c060ec77a656f41469db2fc8a634291820c9bd01b",
+      "solve_s": 0.6146785001037642,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.32656445808243,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2604355000657961,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.491080166073516
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 315,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.2455615419894457,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 4.128327457932755,
+      "read_s": 6.380151666002348,
+      "sha256": "84455ca3846bcfb3df2097c57279ae2a7412df6019184d0b336e742acd8b911f",
+      "solve_s": 0.006262666080147028,
+      "sse": 193044.0855202064,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 729,
+          "b": 735,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "James Sam Sam Hinin",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 0,
+          "b": 13,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John John John Gin\n his people is president Johnan H",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 295,
+          "b": 311,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John Bin Hininin\n John. Gin Bininin",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.424543125089258,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.01020941708702594,
+        "lifts": 1,
+        "options": [
+          193044.0855202064
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              695
+            ],
+            [
+              11,
+              708
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 193044.0855202064,
+        "write_s": 0.01020941708702594
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 66,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.856104917009361,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.7290010419674218,
+      "read_s": 5.5882514170371,
+      "sha256": "5f7e2a81d9ed4dcc191454c73e6f1aecb8c18ff7b2a0f0b5a606d9391e7d167d",
+      "solve_s": 0.0031454580603167415,
+      "sse": 217008.81310551075,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 316,
+          "b": 321,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington Washington Washington Washington",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 421,
+          "b": 424,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "K K Washington",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1240,
+          "b": 1242,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The drugs",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.60413570899982,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.004167041974142194,
+        "lifts": 1,
+        "options": [
+          217008.81310551075
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              695
+            ],
+            [
+              11,
+              708
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 217008.81310551075,
+        "write_s": 0.004167041974142194
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 2.0449917500372976,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.139517250005156,
+      "read_s": 6.655298374942504,
+      "sha256": "a19c0924c40404a713f5a284158b519806a9e55ca5c6d5ec541c6aa06d3b13cb",
+      "solve_s": 1.4707893749000505,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.664124374976382,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.6918247500434518,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.922469416051172
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 1.9559900419553742,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.739319166052155,
+      "read_s": 6.401895416085608,
+      "sha256": "550ca506b2970ac507aeef62dce499095a1f03712d6272768a92824541f00d84",
+      "solve_s": 0.7065862080780789,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.415375042008236,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.21022925002034754,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.4408739160280675
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 408,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.9610422080149874,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.8043569169240072,
+      "read_s": 5.767670041997917,
+      "sha256": "0159a423acbf8d2995409fb7fd0fca7914f5bbd941102f98d664ff85ca4aa139",
+      "solve_s": 0.0022709170589223504,
+      "sse": 177091.7797256923,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 257,
+          "b": 258,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Shah",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.5,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 10,
+          "b": 13,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Richard Sani",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 0,
+          "b": 5,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sg John Sani",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.787049624952488,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010899833054281771,
+        "lifts": 1,
+        "options": [
+          177091.7797256923
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              695
+            ],
+            [
+              11,
+              708
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 177091.7797256923,
+        "write_s": 0.010899833054281771
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 2.1644301250344142,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.4183063749223948,
+      "read_s": 6.634236207930371,
+      "sha256": "f7e41f3770aac932530d717861bd1c253a6a45c4b54f67c919540e44cb5c1a97",
+      "solve_s": 1.0514997079735622,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.6546104160370305,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.2714080000296235,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.502052666037343
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 1.9539032919565216,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.424092333065346,
+      "read_s": 6.214492500061169,
+      "sha256": "2c85e38f9726c21344420ca3ef931be5e7838cf66a48ef6eb5509ecf7bd1fac6",
+      "solve_s": 0.8364968750393018,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.250813749968074,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.4347271249862388,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.665371790993959
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 45,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8573843749472871,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.6660624590003863,
+      "read_s": 5.538839292014018,
+      "sha256": "2bb39797b78a3ff60b2c7223fc8639ab94c3bd82a527bb6cfd718b5ed8135a97",
+      "solve_s": 0.015392458066344261,
+      "sse": 222348.25925674062,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 839,
+          "b": 842,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Alam Ali",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1173,
+          "b": 1174,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ali",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.4,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 839,
+          "b": 842,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Alam Ali",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.567917292006314,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.023994207964278758,
+        "lifts": 1,
+        "options": [
+          222348.25925674062
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1977,
+          "channels": 128,
+          "fill_bits": 21,
+          "header": 32,
+          "padding": 39,
+          "quantized_bits": 15795,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 222348.25925674062,
+        "write_s": 0.023994207964278758
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1401,
+      "feasible": -1,
+      "first": 1403,
+      "last": 0,
+      "lex_s": 1.6386669999919832,
+      "lift_change": 2,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1403,
+      "possible": 2,
+      "qa_s": 3.382804875029251,
+      "read_s": 6.56024050002452,
+      "sha256": "ce68b4b32fee78d1dd0a7f4e49722fa6c895be1d2fc64ea307d6cc19d0ffe630",
+      "solve_s": 1.5387686250032857,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1096,
+          "b": 1097,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Indian",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 479,
+          "b": 485,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mahmoud Pasha Shoukry",
+          "support": [
+            697,
+            736
+          ],
+          "token_f1": 0.0,
+          "truth": "Mohammad Ali Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 452,
+          "b": 458,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ibrahim Shoukry",
+          "support": [
+            601,
+            695
+          ],
+          "token_f1": 0.0,
+          "truth": "Ahmad Shah Qajar",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.575764250010252,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.2093970000278205,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.23064466600772,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 1058,
+          "rounding": 0,
+          "signs": 7664,
+          "translated": 5527
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.44004166603554
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "e09613d7c62053780bfda75e3fd63794559fbf9edb853ec9061da4be906482b6",
+  "selected": "single",
+  "source": {
+    "bytes": 5120,
+    "group": 335,
+    "i": 488,
+    "n": 1403,
+    "paragraphs": 20,
+    "sha256": "f83be68abb95c340cd29367c3777af8bd3ef3dfe0aacbd4ae1a0f5f751b9f3b4",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "c2ddd9a29e328f08f990331df32866c794f1ffd86ac2ba54a5d52261d9ef1667",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1401,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1403,
+    "possible": 2,
+    "read_s": 4.853418124956079,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1096,
+        "b": 1097,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Indian",
+        "support": [
+          601,
+          695
+        ],
+        "token_f1": 0.0,
+        "truth": "Ahmad Shah Qajar",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 479,
+        "b": 485,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Mahmoud Pasha Shoukry",
+        "support": [
+          697,
+          736
+        ],
+        "token_f1": 0.0,
+        "truth": "Mohammad Ali Shah Qajar",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 452,
+        "b": 458,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ibrahim Shoukry",
+        "support": [
+          601,
+          695
+        ],
+        "token_f1": 0.0,
+        "truth": "Ahmad Shah Qajar",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 127.35542962502223,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1403,
+    "extra_s": 3.2455258750123903,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1403,
+    "possible": 2,
+    "recomputed": true,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1096,
+        "b": 1097,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Indian",
+        "support": [
+          601,
+          695
+        ],
+        "token_f1": 0.0,
+        "truth": "Ahmad Shah Qajar",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 479,
+        "b": 485,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Mahmoud Pasha Shoukry",
+        "support": [
+          697,
+          736
+        ],
+        "token_f1": 0.0,
+        "truth": "Mohammad Ali Shah Qajar",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 452,
+        "b": 458,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ibrahim Shoukry",
+        "support": [
+          601,
+          695
+        ],
+        "token_f1": 0.0,
+        "truth": "Ahmad Shah Qajar",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1399455744
+}

@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 15.281035166000947,
+  "cap": 2048,
+  "center": 228430.5299326036,
+  "encoder_s": 0.16907479194924235,
+  "energy": 633074.6666247713,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.1800382500514388,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.17989799997303635
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 1.914279125048779,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.297694041975774,
+      "read_s": 6.897349250037223,
+      "sha256": "165d7139af6a32b8680390fa8b283991f7ed603475f5ed71df02f1f85216403e",
+      "solve_s": 1.6853760830126703,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.91044658399187,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.1252588329371065,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.730766582884826
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 1.7554553330410272,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.0936287079239264,
+      "read_s": 7.492435249965638,
+      "sha256": "70d6b652a41934556737fff3f347048179df47aa5093f76b7e682906bc610d10",
+      "solve_s": 2.6433512090006843,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.51273949991446,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 1.7664208750938997,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.371928625041619
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 2.3855857910821214,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1039499264,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 4.568537624902092,
+      "read_s": 10.432108249980956,
+      "sha256": "f22a6e8d1a12da912a9e7599ba480ad105fac102954cf3fa4cc523b7df930369",
+      "solve_s": 3.477984833996743,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 10.4550203330582,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.556101540918462,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.161609290866181
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 1.7449217080138624,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.300119041930884,
+      "read_s": 5.85260224994272,
+      "sha256": "464f1fe8d4f06f40dd5cf8d1e86f6590616a20c6d410dba97a781a91c127eb95",
+      "solve_s": 0.8075614999979734,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.86243724997621,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.25835429201833904,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.8638620419660583
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 2.1577202499611303,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 4.100603500031866,
+      "read_s": 9.752408500062302,
+      "sha256": "bc0766c320d8ea3ac606bfe05b39296ef5ff499644fb6fdddf8ea3638ece300d",
+      "solve_s": 3.4940847500693053,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.764163083978929,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.3538832500344142,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.9593909999821335
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 419,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.178915749886073,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.8634866250213236,
+      "read_s": 6.048784957965836,
+      "sha256": "970ba1ceeb7b775e2c4074d725d3d0905cda7387feff1669fdf0e902ce4295e9",
+      "solve_s": 0.006382583058439195,
+      "sse": 166704.37538246656,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 481,
+          "b": 482,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2002",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 958,
+          "b": 971,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "cffffccSi of GanicffffccThe Kani of Mani",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.0,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1030,
+          "b": 1031,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2002",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.058267917018384,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.34517558303195983,
+        "lifts": 1,
+        "options": [
+          166704.37538246656
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              216
+            ],
+            [
+              12,
+              1110
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 166704.37538246656,
+        "write_s": 0.34517558303195983
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 1.9544295410159975,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.256442292011343,
+      "read_s": 5.934601249988191,
+      "sha256": "70a242807351465a58fda6383d6c957b90cde1a54ff071bcb98cf1d3c91fddcf",
+      "solve_s": 0.7237294169608504,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.942589208949357,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2571565000107512,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.8626642499584705
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 268,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8095092079602182,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 4.531471417052671,
+      "read_s": 6.349141541984864,
+      "sha256": "5ec82f2efa1daffb656890a4acf41a913f2f9c7dc2de4e64151b6a6eeed1280a",
+      "solve_s": 0.008160916971974075,
+      "sse": 185027.97096340172,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 994,
+          "b": 999,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "15 CNN in 15 CNN",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1090,
+          "b": 1091,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.0,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 994,
+          "b": 999,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "15 CNN in 15 CNN",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.362773334025405,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.007623957935720682,
+        "lifts": 1,
+        "options": [
+          185027.97096340172
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              216
+            ],
+            [
+              12,
+              1110
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 185027.97096340172,
+        "write_s": 0.007623957935720682
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 63,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.9463892090134323,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.301683040917851,
+      "read_s": 6.251274082926102,
+      "sha256": "409a9bd6116260dc7177f8f33eb8fa0b28cc8e39287fb4221c7aa5bd87c329dd",
+      "solve_s": 0.0032018329948186874,
+      "sse": 203276.45718013032,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 935,
+          "b": 939,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington Washington police",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 935,
+          "b": 939,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington Washington police",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.0,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 96,
+          "b": 97,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "military",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.27455179207027,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.0038260830333456397,
+        "lifts": 1,
+        "options": [
+          203276.45718013032
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              216
+            ],
+            [
+              12,
+              1110
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 203276.45718013032,
+        "write_s": 0.0038260830333456397
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 1.9535266250604764,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.239007707918063,
+      "read_s": 6.70573099993635,
+      "sha256": "b79908dcc41068ba8a65a360654f0502101303eb024607ae6023fb77f55745a8",
+      "solve_s": 1.5131966669578105,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.716139459051192,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.7815129170194268,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.387020666967146
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 2.295979042071849,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.167421833029948,
+      "read_s": 6.192117041093297,
+      "sha256": "cb0d17e6cc58690a33d5daad4dc3356c173c7c984de9eed5eabf5954b59f3c20",
+      "solve_s": 0.7287161659915,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.205924625042826,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.15313220908865333,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.7586399590363726
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 424,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.050690875039436,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 4.36385262501426,
+      "read_s": 6.417794625042006,
+      "sha256": "8bf940308993df18d68d80451f393f3699c7744f159909526d3d8caed7bcaf09",
+      "solve_s": 0.003251124988310039,
+      "sse": 170646.64389720175,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 481,
+          "b": 482,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2004",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 966,
+          "b": 968,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hani",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.0,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 110,
+          "b": 111,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2006",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.459157041972503,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010178999975323677,
+        "lifts": 1,
+        "options": [
+          170646.64389720175
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              13,
+              216
+            ],
+            [
+              12,
+              1110
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 170646.64389720175,
+        "write_s": 0.010178999975323677
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 2.1446454579709098,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.6006519169313833,
+      "read_s": 6.6179407079471275,
+      "sha256": "127a30115214f62ce68df48ab4cef775417aa984918a9f47ed10b68190703a8a",
+      "solve_s": 0.8726433330448344,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.6493563749827445,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.24450916703790426,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 3.8500169169856235
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 1.9280493339756504,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.6990932910703123,
+      "read_s": 6.475122000090778,
+      "sha256": "682e4c635e954a82163e37e653da4baa8cc8f1c17bcfc37fa3f8f508d73ea8e1",
+      "solve_s": 0.8479793750448152,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.5385984579334036,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.4282287081005052,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.0337364580482244
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 89,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.2815150000387803,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 4.484687541960739,
+      "read_s": 6.769724000012502,
+      "sha256": "55551c4f68d8ff65fc570649ba70b6505cc8a9828dbaf28156ae20a402f87eff",
+      "solve_s": 0.003521458012983203,
+      "sse": 211009.81269441204,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1095,
+          "b": 1097,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "18 18",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 960,
+          "b": 971,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "of ofaha the,aa ofahah",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.0,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1095,
+          "b": 1097,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "18 18",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.783227666048333,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.018772041075862944,
+        "lifts": 1,
+        "options": [
+          211009.81269441204
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1890,
+          "channels": 128,
+          "fill_bits": 18,
+          "header": 32,
+          "padding": 126,
+          "quantized_bits": 15102,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 211009.81269441204,
+        "write_s": 0.018772041075862944
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1326,
+      "feasible": -1,
+      "first": 1326,
+      "last": 1,
+      "lex_s": 2.329623374971561,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1191575552,
+      "pieces": 1326,
+      "possible": 2,
+      "qa_s": 3.435105917043984,
+      "read_s": 7.505548708024435,
+      "sha256": "e5514e680efb555f7dc245872138c517eaac28cbd818fb7c42164ec8065427b9",
+      "solve_s": 1.7408194160088897,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 411,
+          "b": 412,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "1915",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 0.0,
+          "truth": "1065",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 404,
+          "b": 408,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Ronda, Spain",
+          "support": [
+            379,
+            444
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Ronda",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 656,
+          "b": 658,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "1065",
+          "support": [
+            615,
+            723
+          ],
+          "token_f1": 1.0,
+          "truth": "1065",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.515905249980278,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.1921147080138326,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.6055077499477193,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 14,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 731,
+          "rounding": 0,
+          "signs": 10280,
+          "translated": 8224
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.797622457961552
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "53c497256d540382d8e20e5797df981c0fcb320eeac71f2112c1b4ed82395872",
+  "selected": "single",
+  "source": {
+    "bytes": 4866,
+    "group": 276,
+    "i": 276,
+    "n": 1326,
+    "paragraphs": 20,
+    "sha256": "d4c6cba0d437856c474f18bfc0aa8bcd82d47b07912388e0abc884933498b8fe",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "44c44ef83c64c1b9384dcec5fa1cc8c8490c95dc51619bfeee9bb2b04d821930",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1326,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1326,
+    "possible": 2,
+    "read_s": 4.836266875034198,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 411,
+        "b": 412,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "1915",
+        "support": [
+          615,
+          723
+        ],
+        "token_f1": 0.0,
+        "truth": "1065",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 404,
+        "b": 408,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ronda, Spain",
+        "support": [
+          379,
+          444
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "Ronda",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 656,
+        "b": 658,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "1065",
+        "support": [
+          615,
+          723
+        ],
+        "token_f1": 1.0,
+        "truth": "1065",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 132.3156246659346,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1326,
+    "extra_s": 1.3125012628734112e-05,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1326,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 411,
+        "b": 412,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "1915",
+        "support": [
+          615,
+          723
+        ],
+        "token_f1": 0.0,
+        "truth": "1065",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 404,
+        "b": 408,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Ronda, Spain",
+        "support": [
+          379,
+          444
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "Ronda",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 656,
+        "b": 658,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "1065",
+        "support": [
+          615,
+          723
+        ],
+        "token_f1": 1.0,
+        "truth": "1065",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1362345984
+}

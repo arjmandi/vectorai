@@ -1,0 +1,2363 @@
+{
+  "all_writes_s": 21.39597508404404,
+  "cap": 2048,
+  "center": 236080.66810474143,
+  "encoder_s": 0.17341979197226465,
+  "energy": 662696.7465880505,
+  "inverse": {
+    "attempts": [
+      {
+        "accepted": 1,
+        "best": 0.0,
+        "method": "prefix",
+        "proposals": [
+          [
+            "all",
+            32,
+            8969.218996765378
+          ],
+          [
+            "prefix",
+            1,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "backward": 1,
+    "calls": 3,
+    "changed": 1,
+    "extra_s": 1.9313889999175444,
+    "final_sse": 0.0,
+    "initial_sse": 64.44038572766841,
+    "moved": 1,
+    "seconds": 1.9305288329487666
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.0071605829289183,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 4.594055375084281,
+      "read_s": 8.405064249993302,
+      "sha256": "ea5541d0a1707730c3cbb930e1f01b23440c511627efe5566a099cf63824971e",
+      "solve_s": 1.8038482919801027,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.422712665982544,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.597388207912445,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 7.073785332962871
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.2941867080517113,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 5.588271707994863,
+      "read_s": 11.615247833076864,
+      "sha256": "7f6c05aab3aa2858840a7c8f01854d4285a623eed4328046f52c022581c4cd17",
+      "solve_s": 3.7327894170302898,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 11.629129124921747,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.9779795419890434,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 8.454376667039469
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.0236241249367595,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.282865959103219,
+      "read_s": 8.895732542034239,
+      "sha256": "894d0bb674801a1ea659eb7877e7294f688ad7dd6f777436f228b9ff87d4da16",
+      "solve_s": 3.58924245799426,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.906011582934298,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 3.095300165936351,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 8.571697290986776
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 1.9956725420197472,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.4773901250446215,
+      "read_s": 6.2861775000346825,
+      "sha256": "8b249fa458932e59e17d864f761f3c99ac3224cb0b721c9c0ea9fb42f9dd79ed",
+      "solve_s": 0.8131148329703137,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.293232041061856,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.4004477499984205,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.876844875048846
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.154503458063118,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.5020098339300603,
+      "read_s": 9.488527584006079,
+      "sha256": "aae97567d96d4c9672cae32d62604de98ed1fb5ff40afc62aec7df1b482f4b2e",
+      "solve_s": 3.8320142920129,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.515001625055447,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.971828000037931,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 8.448225125088356
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 526,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8708104999968782,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.456011875066906,
+      "read_s": 5.331761125009507,
+      "sha256": "b263c9e16514ec12a50e27a446942662479245279d9b1d49cb5cd540e7246a1c",
+      "solve_s": 0.00493874994572252,
+      "sse": 158486.53248526895,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 716,
+          "b": 720,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "M David Sson",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 733,
+          "b": 734,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "French",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 716,
+          "b": 720,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "M David Sson",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.339650042005815,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.3974896250292659,
+        "lifts": 1,
+        "options": [
+          158486.53248526895
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 158486.53248526895,
+        "write_s": 0.3974896250292659
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.07633737497963,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.6199011250864714,
+      "read_s": 6.478930875076912,
+      "sha256": "54043a1873766f7b37a172fe40be6c5396006c901d7c633d105c85af30eb2424",
+      "solve_s": 0.7826923750108108,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.493264749995433,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.3824647079454735,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.858861832995899
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 393,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.7722705829655752,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.2907598750898615,
+      "read_s": 5.069557707989588,
+      "sha256": "2284aeb6b3a3e5886f8828a16986a979b35679883e3bfe47f7b5ce0e8a248aff",
+      "solve_s": 0.006527249934151769,
+      "sse": 180846.96149088664,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 716,
+          "b": 720,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "J John Gin",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1266,
+          "b": 1267,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pakistan",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1246,
+          "b": 1257,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hanin Johna\n Hanin Johna",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.081163416965865,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.008919500047340989,
+        "lifts": 1,
+        "options": [
+          180846.96149088664
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 180846.96149088664,
+        "write_s": 0.008919500047340989
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 109,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.696816417039372,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.21779995795805,
+      "read_s": 4.918055457994342,
+      "sha256": "321fadbfdf08d1e9478488245acfbfff6d56f67da29e5855ddbde48a01923b19",
+      "solve_s": 0.003439082996919751,
+      "sse": 206615.81822033745,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1093,
+          "b": 1094,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "drugs",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 307,
+          "b": 308,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "child",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 827,
+          "b": 856,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington Washington Washington., to is the the the\n\n\n\n, to",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.926163333002478,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.004697750089690089,
+        "lifts": 1,
+        "options": [
+          206615.81822033745
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 206615.81822033745,
+        "write_s": 0.004697750089690089
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.3311427499866113,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.524268375011161,
+      "read_s": 7.370995749952272,
+      "sha256": "5b62915ffeab6ad8e02c11eca01c267549ca1ce20c0bc4162ad7d672e93d0e9d",
+      "solve_s": 1.5155846249544993,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.382098708068952,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.8916815420379862,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.368078667088412
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.017460791976191,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.966321791987866,
+      "read_s": 6.739957959041931,
+      "sha256": "5ebb1c157a2a530d6829aa2932efc034b53c85ee57b931bf02eb671e91fb4f4a",
+      "solve_s": 0.7561753750778735,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.77478391607292,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.28821566700935364,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.764612792059779
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 519,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8399055839981884,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.735550250043161,
+      "read_s": 5.577462417073548,
+      "sha256": "0f0033d3a5d0aa98087d0c827f3e6cdf271abcf0a0991d7b4af8c2f75fe2225a",
+      "solve_s": 0.0020065830321982503,
+      "sse": 161867.0339271383,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 714,
+          "b": 720,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael) S Michael Sson",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 733,
+          "b": 734,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "French",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 714,
+          "b": 720,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael) S Michael Sson",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.5863307499093935,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010800540912896395,
+        "lifts": 1,
+        "options": [
+          161867.0339271383
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 161867.0339271383,
+        "write_s": 0.010800540912896395
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 1.9781250420492142,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.96135266602505,
+      "read_s": 6.706979291047901,
+      "sha256": "75b85c8663b205c9a911841e709051efd9bfe5e92495472236efbbd0dfc3affb",
+      "solve_s": 0.7675015829736367,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.732094540959224,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.43441012501716614,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.910807250067592
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.1237466250313446,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.632229874958284,
+      "read_s": 6.742850999929942,
+      "sha256": "4e26adabf57fa8bdc840aa9c1f93e197be73cfc9f88381071328f77380df8241",
+      "solve_s": 0.9868744999403134,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.751848291023634,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.5637886659242213,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.040185790974647
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 139,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8590834171045572,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 2.9006894999183714,
+      "read_s": 4.762135625001974,
+      "sha256": "54236a28efa55b0fbc6eb61233382239c7afb91ba86e6172653adc42ae3b66e0",
+      "solve_s": 0.0023627079790458083,
+      "sse": 216092.47864842648,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 245,
+          "b": 250,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "South Justice President of Washington",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.2222222222222222,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 245,
+          "b": 250,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "South Justice President of Washington",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 253,
+          "b": 255,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the President",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.768209916073829,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.03671283402945846,
+        "lifts": 1,
+        "options": [
+          216092.47864842648
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1959,
+          "channels": 128,
+          "fill_bits": 21,
+          "header": 32,
+          "padding": 57,
+          "quantized_bits": 15651,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 216092.47864842648,
+        "write_s": 0.03671283402945846
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1387,
+      "last": 0,
+      "lex_s": 2.2247041249647737,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 4.057868834002875,
+      "read_s": 8.320224083960056,
+      "sha256": "723a2f571568c911c19efd6d78a3e63c89c2e1ff0080896c15c8687feada1cad",
+      "solve_s": 2.037651124992408,
+      "sse": 0.0,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 1263,
+          "b": 1267,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Delta State, Nigeria",
+          "support": [
+            1246,
+            1307
+          ],
+          "token_f1": 0.8,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 356,
+          "b": 365,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Rosaline Patricia Irorefe Bozimo",
+          "support": [
+            350,
+            408
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.331792750046588,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.6577785840490833,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 5.4763971250504255,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 996,
+          "rounding": 0,
+          "signs": 8160,
+          "translated": 6194
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 7.134175709099509
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "c185da89004a5f0150c66d3b64527c5c0f742cde04a1246b2260662af1482090",
+  "selected": "single",
+  "source": {
+    "bytes": 6126,
+    "group": 738,
+    "i": 741,
+    "n": 1387,
+    "paragraphs": 20,
+    "sha256": "0df6b1afbe1df5eadb860d0f51c857056e54025b63fbc5c6718068b2c684f2ff",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "ffa38228be30a0482dc8676aadea8862376fec771ce4dc1426207e9a0a87f484",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1386,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1387,
+    "possible": 2,
+    "read_s": 6.423225208069198,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1263,
+        "b": 1267,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Delta State, Nigeria",
+        "support": [
+          350,
+          408
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1263,
+        "b": 1267,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Delta State, Nigeria",
+        "support": [
+          1246,
+          1307
+        ],
+        "token_f1": 0.8,
+        "truth": "Delta State",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 356,
+        "b": 365,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Rosaline Patricia Irorefe Bozimo",
+        "support": [
+          350,
+          408
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 144.0398097500438,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1387,
+    "extra_s": 3.082914459053427,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1387,
+    "possible": 2,
+    "recomputed": true,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1263,
+        "b": 1267,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Delta State, Nigeria",
+        "support": [
+          350,
+          408
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 1263,
+        "b": 1267,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Delta State, Nigeria",
+        "support": [
+          1246,
+          1307
+        ],
+        "token_f1": 0.8,
+        "truth": "Delta State",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 356,
+        "b": 365,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Rosaline Patricia Irorefe Bozimo",
+        "support": [
+          350,
+          408
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1399455744
+}

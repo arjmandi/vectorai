@@ -1,0 +1,417 @@
+{
+  "best": "prior",
+  "examples": {
+    "both": {
+      "after": {
+        "answer": " 1975",
+        "excerpt": "<P> In 1975 , the Dallas Cowboys , who",
+        "expected": [
+          4,
+          5
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1975",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "prior": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1975",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "selector": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1975",
+            "state_exact": 0,
+            "wrong_count": 3
+          },
+          "teacher": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1975",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 1966",
+        "excerpt": "<P> In 1966 , the Dallas Cowboys , who",
+        "expected": [
+          4,
+          5
+        ],
+        "readers": {
+          "field": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1966",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "prior": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1966",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "selector": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1966",
+            "state_exact": 0,
+            "wrong_count": 4
+          },
+          "teacher": {
+            "interval": [
+              4,
+              5
+            ],
+            "ok": 1,
+            "read": " 1966",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 0,
+      "j": 0,
+      "question": "when did the cowboys start playing on thanksgiving day"
+    },
+    "date_only_known": {
+      "after": {
+        "answer": " 2001",
+        "excerpt": " were prohibited until the 2002 -- 2001 season , and most teams do",
+        "expected": [
+          327,
+          328
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 2001",
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2002 -- 2001 season",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "prior": {
+            "at_target": " 2001",
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2002 -- 2001 season",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "selector": {
+            "at_target": " 2001",
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2002 -- 2001 season",
+            "state_exact": 0,
+            "wrong_count": 3
+          },
+          "teacher": {
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2002 -- 2001 season",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "before": {
+        "answer": " 2002",
+        "excerpt": " were prohibited until the 2001 -- 2002 season , and most teams do",
+        "expected": [
+          327,
+          328
+        ],
+        "readers": {
+          "field": {
+            "at_target": " 2002",
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2001 -- 2002 season",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "prior": {
+            "at_target": " 2002",
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2001 -- 2002 season",
+            "state_exact": 0,
+            "wrong_count": 6
+          },
+          "selector": {
+            "at_target": " 2002",
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2001 -- 2002 season",
+            "state_exact": 0,
+            "wrong_count": 4
+          },
+          "teacher": {
+            "interval": [
+              325,
+              329
+            ],
+            "ok": 0,
+            "read": " 2001 -- 2002 season",
+            "state_exact": 1,
+            "wrong_count": 0
+          }
+        }
+      },
+      "i": 0,
+      "j": 1,
+      "question": "when did the nba start playing zone defense"
+    }
+  },
+  "source": "c6b1ed7a0048278816276450663dd76ec325dd29fc13916a470be24907b777ff",
+  "totals": {
+    "damped": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "deep": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "direct": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "exact": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "fast": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "field": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "frozen": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "neural": {
+      "date_missing": 7,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 6,
+      "preserved": 0
+    },
+    "nominal": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "once": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "opq": {
+      "date_missing": 7,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 6,
+      "preserved": 0
+    },
+    "pca": {
+      "date_missing": 7,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 6,
+      "preserved": 0
+    },
+    "position": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "prior": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "row": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "rvq": {
+      "date_missing": 7,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 6,
+      "preserved": 0
+    },
+    "selector": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "single": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "stack": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "svd": {
+      "date_missing": 7,
+      "dates": 0,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 6,
+      "preserved": 0
+    },
+    "teacher": {
+      "all_exact": 1,
+      "both": 6,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    },
+    "tied": {
+      "both": 6,
+      "date_only_known": 1,
+      "dates": 7,
+      "exclusive": 0,
+      "gained": 0,
+      "lost": 0,
+      "preserved": 6
+    }
+  }
+}

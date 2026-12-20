@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-20 08:25 UTC · Recovery checkpoint
+
+**Gate 1 remains open.** The session clock jumped from about 02:35 to 08:25 UTC during a command. The six hourly checkpoints from 02:55 through 07:55 UTC were missed. This entry records the recovery without backdating.
+
+[Disk-write failures interrupted four runs](restart.md). At recovery, complete receipts covered [33/34 date pairs](counter-held/) at 768 bytes, [335/374 textbooks](qa-test/) at 1,280 bytes, [20/36 MuSiQue-Ans items](hop-held/) at the fixed budget and [12/52 relation collections](relation-held/) at 1,792 bytes. Rechecks and restarts are underway.
+
+On five development sources, the field’s [estimated saving of 1.32 bits per version](prior-lag.md) against 16 direct policies became a [1.14-bit deficit](feed.md) against 25. Both sides fit 16 of 20 estimated paths within 448 bytes including the header. In [actual 448-byte reads](refresh-results.md), both recovered all 40 bindings. State error was 18.298% for the field and 18.174% for one direct update.
+
+All 98 focused code tests and three report tests passed. The full suite is pending.
+
 ## 2026-12-20 01:55 UTC · DROP and natural relations
 
 **Gate 1 remains open.** On [261 held DROP passages](turn-held-16.md) at 16 bits per position plus a 32-byte header, the field, best direct reader and uncompressed model verified the same 406 of 1,297 answers. The field had already reconstructed the states and words exactly on 874 of its 891 failures. It won none of 18 comparisons across three rates.

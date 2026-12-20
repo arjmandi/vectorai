@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 15.090715333935805,
+  "cap": 2048,
+  "center": 252727.52349816868,
+  "encoder_s": 0.21777608303818852,
+  "energy": 691188.0184962114,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.20818745798896998,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.2080831250641495
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 1,
+      "correct": 1442,
+      "feasible": -1,
+      "first": 1442,
+      "last": 1,
+      "lex_s": 2.7294823749689385,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.4582722909981385,
+      "read_s": 7.2610639579361305,
+      "sha256": "7e78c5ad5426dbc5d1ea704f6d0b919fc40d1653118ac3853ad52f94438eff0d",
+      "solve_s": 1.0733092919690534,
+      "sse": 1656.169750915078,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.271999957971275,
+      "whole_chain": 0,
+      "write": {
+        "calls": 12,
+        "fit_s": 0.826191208907403,
+        "lifts": 1,
+        "options": [
+          1656.169750915078,
+          1656.169750915078,
+          1656.169750915078,
+          1656.169750915078
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 1656.169750915078,
+        "write_s": 4.264044833835214
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 1,
+      "correct": 1442,
+      "feasible": -1,
+      "first": 1442,
+      "last": 1,
+      "lex_s": 1.9642668329179287,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.894821417052299,
+      "read_s": 6.626339083071798,
+      "sha256": "4f1db021affc05c3e692cf6278502128c2b413960f2d01094c0b92948b99fe16",
+      "solve_s": 1.7672508331015706,
+      "sse": 1656.169750915078,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 0
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.634598667034879,
+      "whole_chain": 0,
+      "write": {
+        "calls": 24,
+        "fit_s": 1.355517957941629,
+        "lifts": 1,
+        "options": [
+          1656.169750915078,
+          1656.169750915078,
+          1656.169750915078,
+          1656.169750915078
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 1656.169750915078,
+        "write_s": 4.79337158286944
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 1.9539902920369059,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.2024513749638572,
+      "read_s": 7.9256606249837205,
+      "sha256": "4e7c2d93738b2bfda1d4ce99510846b88752b2bec45ded68c381eac3caf3ea6f",
+      "solve_s": 2.7692189579829574,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.938069749972783,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.521788000012748,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 5.959641624940559
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 1.79338012507651,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.7540664999978617,
+      "read_s": 5.2270618750480935,
+      "sha256": "4e648bcb739d748edff4f0876d087b3d719c2c684bb4b73ddf6c1160663bad75",
+      "solve_s": 0.6796152499737218,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.233691417030059,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.347146249958314,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 3.7849998748861253
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 2.0953889170195907,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.4700252909678966,
+      "read_s": 8.799682582961395,
+      "sha256": "570d65cda62a95875b43c07662d2efd63129af4af8bd37cabf26a5c6739040ac",
+      "solve_s": 3.234268374973908,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.806704833987169,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.044042958994396,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 5.481896583922207
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 436,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.7687696249922737,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.843372624949552,
+      "read_s": 4.616273124935105,
+      "sha256": "7d51ef2cfd895fd04fe61276f4dc83c241883236251bb3db20c8757fa9570879",
+      "solve_s": 0.004130874993279576,
+      "sse": 186972.74198899456,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 992,
+          "b": 998,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mas Michael Gani",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Mas Michael Gani",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 0.0,
+          "truth": "Stig Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1313,
+          "b": 1324,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hani:\nS G, G, Gani",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.624494416988455,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2891708330716938,
+        "lifts": 1,
+        "options": [
+          186972.74198899456
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              189
+            ],
+            [
+              11,
+              1260
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 186972.74198899456,
+        "write_s": 0.2891708330716938
+      }
+    },
+    "nominal": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1441,
+      "feasible": -1,
+      "first": 1441,
+      "last": 0,
+      "lex_s": 2.0708708750316873,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.417868832941167,
+      "read_s": 6.295225083013065,
+      "sha256": "afe2a7dd5ef02791b6c405135234ee77214b8dc3d9914ad42fdfea1c2a76b01b",
+      "solve_s": 0.8064853750402108,
+      "sse": 1785.5495171764094,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lena Ulin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.5,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.3029670000541955,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.3246182920411229,
+        "lifts": 1,
+        "options": [
+          1785.5495171764094,
+          1785.5495171764094,
+          1785.5495171764094,
+          1785.5495171764094
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 1785.5495171764094,
+        "write_s": 3.7624719169689342
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 321,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8310524580301717,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.1536809590179473,
+      "read_s": 4.991455875104293,
+      "sha256": "f0f2fb96d42d1acbe01bca3f1e97b37d26dd9d76f57eb440043de5b335a88ee5",
+      "solve_s": 0.006722458056174219,
+      "sse": 201871.17264457702,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Davida Johnin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 302,
+          "b": 312,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sation\n \", the Sing caring",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 0.0,
+          "truth": "Stig Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 719,
+          "b": 721,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.00080908392556,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.014104790985584259,
+        "lifts": 1,
+        "options": [
+          201871.17264457702
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              189
+            ],
+            [
+              11,
+              1260
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 201871.17264457702,
+        "write_s": 0.014104790985584259
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 71,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.6497185000916943,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.804418040905148,
+      "read_s": 4.456383290933445,
+      "sha256": "113250932c70a6df25d938324c3768f2f768c3861f18e84d9142223a0dc565ec",
+      "solve_s": 0.0022467499366030097,
+      "sse": 226267.61749898072,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 788,
+          "b": 790,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "military police",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 788,
+          "b": 790,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "military police",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 0.0,
+          "truth": "Stig Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1222,
+          "b": 1224,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "week week",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.464735083049163,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.006527457968331873,
+        "lifts": 1,
+        "options": [
+          226267.61749898072
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              189
+            ],
+            [
+              11,
+              1260
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 226267.61749898072,
+        "write_s": 0.006527457968331873
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 2.469043166958727,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.827717417036183,
+      "read_s": 6.627201333991252,
+      "sha256": "ea2509514591e44d9ba0d221d6f799e870a1c1b03d653389c5a766e184aad845",
+      "solve_s": 1.3304407499963418,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.635451250011101,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.9104202500311658,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 4.348273874958977
+      }
+    },
+    "prior": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1441,
+      "feasible": -1,
+      "first": 1441,
+      "last": 0,
+      "lex_s": 2.2238472080789506,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.7402526669902727,
+      "read_s": 6.542543499963358,
+      "sha256": "547c66f134e6d3a517c18f113e57a64f641baa35b2fbbd41e527e11452837772",
+      "solve_s": 0.5784436248941347,
+      "sse": 1785.5495171764094,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 1,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Lena Ulin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.5,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.551085207960568,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.47629762499127537,
+        "lifts": 1,
+        "options": [
+          1785.5495171764094,
+          1785.5495171764094,
+          1785.5495171764094,
+          1785.5495171764094
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 1785.5495171764094,
+        "write_s": 3.9141512499190867
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 434,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.5778613750590011,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.6126284999772906,
+      "read_s": 4.192360832937993,
+      "sha256": "2ffc9825369bb8e36d20c3946e3642ef5d435c82cd4aa71d39d6ef28e509f557",
+      "solve_s": 0.0018709579017013311,
+      "sse": 189337.33882199202,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 992,
+          "b": 998,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Pan Al Gani",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 297,
+          "b": 305,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "cffffcc on the car house Ging",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 0.0,
+          "truth": "Stig Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1322,
+          "b": 1324,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gani",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.201036042068154,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010553000029176474,
+        "lifts": 1,
+        "options": [
+          189337.33882199202
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              189
+            ],
+            [
+              11,
+              1260
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 189337.33882199202,
+        "write_s": 0.010553000029176474
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 2.1930149169638753,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.0513323330087587,
+      "read_s": 5.991420625010505,
+      "sha256": "307a22c95d3ff975a0cbc786e6985304ec0388cde2a2e17aa4ef6d520c128702",
+      "solve_s": 0.7470733750378713,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.0007187080336735,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.6237079589627683,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 4.06156158389058
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 1.9552676250459626,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 3.1579501250525936,
+      "read_s": 5.981778791057877,
+      "sha256": "863ffd660f0b28daa50e07a044679bb36b82029e2aa00c9cb968ff0da46ab6d4",
+      "solve_s": 0.868561040959321,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.991162707912736,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.45337020803708583,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 3.891223832964897
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 41,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.6587645000545308,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.638794208993204,
+      "read_s": 4.299166792072356,
+      "sha256": "2ab540baaba122d169f745070e4c5dd5dce54ed9a487be18ec2dba13f2b0e75e",
+      "solve_s": 0.0016080830246210098,
+      "sse": 235507.39456178655,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1013,
+          "b": 1014,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "France",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1013,
+          "b": 1014,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "France",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 0.0,
+          "truth": "Stig Olin",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 787,
+          "b": 788,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Russia",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.312123957904987,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.02727129205595702,
+        "lifts": 1,
+        "options": [
+          235507.39456178655
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1995,
+          "channels": 32,
+          "fill_bits": 30,
+          "header": 32,
+          "padding": 21,
+          "quantized_bits": 15930,
+          "rank": 5,
+          "segments": [],
+          "width": 2
+        },
+        "setting": "static",
+        "sse": 235507.39456178655,
+        "write_s": 0.02727129205595702
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 1,
+      "correct": 1445,
+      "feasible": -1,
+      "first": 1445,
+      "last": 1,
+      "lex_s": 2.0304829999804497,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1449,
+      "possible": 2,
+      "qa_s": 2.9838339580455795,
+      "read_s": 6.626500666025095,
+      "sha256": "e9364a03d1d70ddad434ba1703b79a12782ca044933f5bbb11c859283e26ba2e",
+      "solve_s": 1.6121837079990655,
+      "sse": 588.4477631143988,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 2,
+      "steps": 2,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 993,
+          "b": 998,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Bodil Udsen",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 0.0,
+          "truth": "Lena Olin",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 252,
+          "b": 256,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Stig Olin",
+          "support": [
+            226,
+            296
+          ],
+          "token_f1": 1.0,
+          "truth": "Stig Olin",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 1064,
+          "b": 1067,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            0,
+            0
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Lena Olin",
+          "support": [
+            1053,
+            1092
+          ],
+          "token_f1": 1.0,
+          "truth": "Lena Olin",
+          "verified": 1,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.637321749934927,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.1961029170779511,
+        "lifts": 1,
+        "options": [
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988,
+          588.4477631143988
+        ],
+        "pre_s": 3.4378536249278113,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1138,
+          "rounding": 0,
+          "signs": 7024,
+          "translated": 4687
+        },
+        "setting": "raw",
+        "sse": 588.4477631143988,
+        "write_s": 4.6339565420057625
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "4c57f61aa1a450c29fdd3767ee6ad04bc64ba7aff4d025c0b127c2dc844b267a",
+  "selected": "single",
+  "source": {
+    "bytes": 5525,
+    "group": 735,
+    "i": 735,
+    "n": 1449,
+    "paragraphs": 20,
+    "sha256": "f1562ac724f846feb1f1ad3b284921145041b46b673f77c30ee82a6fd7db87ec",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "ceffdc8dcf6b16105ca68f6ffa5f1d2e8929703f1017f1c12757ceee55004c31",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 1,
+    "correct": 1449,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1449,
+    "possible": 2,
+    "read_s": 6.928806874901056,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 993,
+        "b": 998,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Bodil Udsen",
+        "support": [
+          1053,
+          1092
+        ],
+        "token_f1": 0.0,
+        "truth": "Lena Olin",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 252,
+        "b": 256,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Stig Olin",
+        "support": [
+          226,
+          296
+        ],
+        "token_f1": 1.0,
+        "truth": "Stig Olin",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1064,
+        "b": 1067,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Lena Olin",
+        "support": [
+          1053,
+          1092
+        ],
+        "token_f1": 1.0,
+        "truth": "Lena Olin",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 118.83813712489791,
+  "wording": {
+    "all_supports": 1,
+    "chain": 1,
+    "correct": 1449,
+    "extra_s": 2.5000073947012424e-05,
+    "last": 1,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1449,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 2,
+    "step_224": 2,
+    "step_48": 2,
+    "steps": 2,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 993,
+        "b": 998,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Bodil Udsen",
+        "support": [
+          1053,
+          1092
+        ],
+        "token_f1": 0.0,
+        "truth": "Lena Olin",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 252,
+        "b": 256,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Stig Olin",
+        "support": [
+          226,
+          296
+        ],
+        "token_f1": 1.0,
+        "truth": "Stig Olin",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 1064,
+        "b": 1067,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Lena Olin",
+        "support": [
+          1053,
+          1092
+        ],
+        "token_f1": 1.0,
+        "truth": "Lena Olin",
+        "verified": 1,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1399455744
+}

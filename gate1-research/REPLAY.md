@@ -122,8 +122,30 @@ python "$OUT/refresh_check.py"
 python "$OUT/refresh_fit.py"
 python "$OUT/refresh_numeric.py"
 python "$OUT/compact_pilot.py"
+python "$OUT/compact_price.py"
+python "$OUT/compact_prices.py"
+python "$OUT/generic_price.py"
+python "$OUT/prior_lag.py" --pilot
+python "$OUT/prior_lag.py"
+python "$OUT/prior_report.py"
+python "$OUT/feed_test.py" --pilot
+python "$OUT/feed_test.py"
+python "$OUT/feed_robust.py"
+python "$OUT/feed_price.py" --pilot
+python "$OUT/feed_verify.py" --pilot
+python "$OUT/feed_price.py"
+python "$OUT/feed_verify.py"
+python "$OUT/feed_report.py"
 python "$OUT/refresh_run.py"
 python "$OUT/refresh_report.py"
+python "$OUT/refresh_cross.py"
+python "$OUT/compact_fit.py"
+python "$OUT/compact_run.py"
+python "$OUT/compact_report.py"
+python "$OUT/feed_fit.py" --pilot
+python "$OUT/feed_fit.py"
+python "$OUT/feed_run.py"
+python "$OUT/feed_results.py"
 python "$OUT/front_read.py"
 python "$OUT/front_report.py"
 ```

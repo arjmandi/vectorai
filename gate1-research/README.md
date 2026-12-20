@@ -166,6 +166,11 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Coded measurements](sign-results.md) | 5 seen quartets, 160 isolated reads, 448 B | 22.668% error, 40 / 40 bindings | 21.818%, 40 / 40 | −0.850 [−6.329, 0] error points | Both share the savings. Test causal updates between blocks |
 | [Causal sign forecast](sign-refresh.md) · [ideal costs](sign-forecast-comparisons.csv) | 5 seen quartets, 448 B target | 1,134.61 bits | 1,115.71 bits | −18.90 [−30.58, −11.04] bits | Measure actual transmissions and individual excess |
 | [Short header](compact.md) · [pilot](compact-pilot.json) | Third seen original, 448 B | 1,592/1,592 signs, zero state error | Same | 0, one example | Test whether the smaller format saturates the development set |
+| [Causal sign packets](refresh-results.md) · [Crossed reads](refresh-cross.json) | 5 seen quartets, 160 isolated reads at 448 B | 18.298% state error, 40/40 verified | 18.174%, 40/40 | −0.124 [−0.215, 0] error points | Transporting more signs erased the four-piece gap |
+| [Exact price of all signs](compact-price.md) | 20 prescribed paths, 12 B header | 407.55 B average, 448 maximum | 405.35 B, 446 maximum | −2.20 [−3.90, −1.10] B | Both have enough bits at 448 B |
+| [Generic compression](generic.md) · [all records](generic-raw.csv) | 20 fixed paths, 280 lossless checks at a 448 B target | 407.55 B average with conditional field | 405.35 B conditional direct, at least 492 B generic | −2.20 [−3.90, −1.10] B vs conditional direct | All 280 generic records exceed the cap. Isolate the source of the conditional gap |
+| [Restart and extract](prior-lag.md) · [block costs](prior-lag.json) | 5 seen quartets, same 512 B measurement path, 448 B target | 1,073.31 ideal bits | 1,074.63 tied direct | +1.32 [0.41, 2.50] bits | 16/20 estimated fits on both. Test stronger direct messages and physical bytes |
+| [Stronger direct predictors](feed.md) · [ideal costs](feed-ideal-comparisons.csv) | Same 20 paths, 25 fixed direct rivals | 1,073.31 ideal bits | 1,072.17 three layers | −1.14 [−3.85, −0.20] bits | Earlier advantage disappears. First complete packet costs 388 B on both |
 
 ## Initial development diagnostic
 

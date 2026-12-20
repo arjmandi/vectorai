@@ -9,7 +9,9 @@ import argparse
 import hashlib
 import json
 import resource
+from pathlib import Path
 from time import perf_counter as clock
+from typing import Callable, NamedTuple
 
 import numpy as np
 import torch
@@ -34,19 +36,49 @@ SPEC = ROOT / "refresh-writes.json"
 FOLDER = CACHE / "refresh-dev"
 
 
-def folder(row):
-    return FOLDER / (str(row["i"]) + "-" + row["version"])
+class Format(NamedTuple):
+    spec: Path
+    dest: Path
+    bytes: int
+    encode: Callable
+    decode: Callable
+    check: Callable
+    pilot: str
+    cap: int = CAP
+    programs: tuple[str, ...] = PROGRAMS
+    direct: tuple[str, ...] = DIRECT
+    fields: tuple[str, ...] = ()
 
 
-def verify_row(row, archive=False):
-    if set(row["records"]) != set(PROGRAMS):
+def original_header(w, g, rate):
+    f = HEADER.unpack_from(w)
+    return (
+        len(w) == CAP == f[6]
+        and f[0] == MAGIC
+        and f[2] == PROGRAMS.index(g)
+        and f[7] == CAP - 32
+        and f[9] == rate["regions"]
+        and f[10] == rate["signs"]
+        and finish(f, w[32:]) == w
+    )
+
+
+BASE = Format(SPEC, FOLDER, 32, write, decode, original_header, "refresh-pilot.json")
+
+
+def folder(row, fmt=BASE):
+    return fmt.dest / (str(row["i"]) + "-" + row["version"])
+
+
+def verify_row(row, archive=False, fmt=BASE):
+    if set(row["records"]) != set(fmt.programs):
         raise ValueError("Missing or repeated arm")
     for g, r in row["records"].items():
         rate = r["rate"]
         if not (
-            rate["header"] == 32
+            rate["header"] == fmt.bytes
             and rate["prefix"] == rate["padding"] == 0
-            and 8 * (CAP - 32 - rate["regions"]) == rate["interval"]
+            and 8 * (fmt.cap - fmt.bytes - rate["regions"]) == rate["interval"]
             and 0 <= rate["extra"] == rate["signs"] <= 8 * (FULL - 32 - rate["regions"])
             and rate["extra"] % 8 == 0
             and np.isfinite(r["loss"])
@@ -54,43 +86,38 @@ def verify_row(row, archive=False):
         ):
             raise ValueError("Charge mismatch")
         if not archive:
-            w = verify(folder(row) / g, r["sha256"]).read_bytes()
-            f = HEADER.unpack_from(w)
-            if not (
-                len(w) == CAP == f[6]
-                and f[0] == MAGIC
-                and f[2] == PROGRAMS.index(g)
-                and f[7] == CAP - 32
-                and f[9] == rate["regions"]
-                and f[10] == rate["signs"]
-                and finish(f, w[32:]) == w
-            ):
+            w = verify(folder(row, fmt) / g, r["sha256"]).read_bytes()
+            if not fmt.check(w, g, rate):
                 raise ValueError("Wrong packet")
-    if row["selected"] != min(DIRECT, key=lambda g: row["records"][g]["loss"]):
+    if row["selected"] != min(fmt.direct, key=lambda g: row["records"][g]["loss"]):
         raise ValueError("Selector changed")
+    if fmt.fields and row["selected_field"] != min(
+        fmt.fields, key=lambda g: row["records"][g]["loss"]
+    ):
+        raise ValueError("Field selection changed")
 
 
-def read_spec(archive=False):
-    r = json.loads(SPEC.read_text())
+def read_spec(archive=False, fmt=BASE):
+    r = json.loads(fmt.spec.read_text())
     rows = r["rows"]
     if (
-        r["cap"] != CAP
+        r["cap"] != fmt.cap
         or r["block"] != BLOCK
         or r["source"] != digest(SHEET)
         or [(x["i"], x["version"]) for x in rows] != [(i, v) for i in range(5) for v in VERSIONS]
     ):
         raise ValueError("Membership or proposal changed")
     for x in rows:
-        verify_row(x, archive)
+        verify_row(x, archive, fmt)
     return rows
 
 
-def fit(angular, h, assets, bank, method):
+def fit(angular, h, assets, bank, method, fmt=BASE):
     m, _, p, _, _, _, public = assets
     start = clock()
-    data, rate = write(angular, p, public, method, CAP)
+    data, rate = fmt.encode(angular, p, public, method, fmt.cap)
     t = clock()
-    indices, out, meta = decode(data, p, public, bank)
+    indices, out, meta = fmt.decode(data, p, public, bank)
     if (
         out[32:] != angular[32 : len(out)]
         or len(out) * 8 != 8 * (32 + rate["regions"]) + rate["signs"]
@@ -114,7 +141,7 @@ def fit(angular, h, assets, bank, method):
     )
 
 
-def main():
+def main(fmt=BASE):
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", action="store_true")
     args = parser.parse_args()
@@ -136,18 +163,18 @@ def main():
         ):
             raise ValueError("Wrong target")
         high = strip(source(item), 0)
-        dest = folder(item)
+        dest = folder(item, fmt)
         dest.mkdir(exist_ok=True, parents=True)
         path = dest / "receipt.json"
         if path.is_file():
             row = json.loads(path.read_text())
             if row["input"] != hashlib.sha256(high).hexdigest() or row["target"] != item["target"]:
                 raise ValueError("Changed input")
-            verify_row(row)
+            verify_row(row, fmt=fmt)
         else:
             rec = {}
-            for method in PROGRAMS:
-                data, r = fit(high, h, assets, bank, method)
+            for method in fmt.programs:
+                data, r = fit(high, h, assets, bank, method, fmt)
                 file = dest / method
                 if file.exists() and file.read_bytes() != data:
                     raise ValueError("Output changed")
@@ -160,22 +187,24 @@ def main():
                 input=hashlib.sha256(high).hexdigest(),
                 records=rec,
                 energy=sq(h),
-                selected=min(DIRECT, key=lambda g: rec[g]["loss"]),
+                selected=min(fmt.direct, key=lambda g: rec[g]["loss"]),
                 pre_s=common["pre_s"] + common["encode_s"],
             )
-            verify_row(row)
+            if fmt.fields:
+                row["selected_field"] = min(fmt.fields, key=lambda g: rec[g]["loss"])
+            verify_row(row, fmt=fmt)
             tmp = path.with_suffix(".json.part")
             save_json(tmp, row)
             tmp.replace(path)
         rows.append(row)
         print(j, len(cases), i, v, len(row["records"]), round(clock() - start, 1), flush=True)
         if args.pilot:
-            save_json(ROOT / "refresh-pilot.json", row)
+            save_json(ROOT / fmt.pilot, row)
             return
     save_json(
-        SPEC,
+        fmt.spec,
         dict(
-            cap=CAP,
+            cap=fmt.cap,
             block=BLOCK,
             source=digest(SHEET),
             rows=rows,
@@ -183,7 +212,7 @@ def main():
             peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         ),
     )
-    read_spec()
+    read_spec(fmt=fmt)
 
 
 if __name__ == "__main__":

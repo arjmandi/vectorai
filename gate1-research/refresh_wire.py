@@ -23,15 +23,28 @@ BLOCK = 256
 
 
 @torch.inference_mode()
-def stream(base, p, public, method, count, width, *, measured=None, index=None, steps=2):
+def stream(
+    base,
+    p,
+    public,
+    method,
+    count,
+    width,
+    *,
+    measured=None,
+    index=None,
+    steps=2,
+    factory=Filter,
+    programs=PROGRAMS,
+):
     if (measured is None) == (index is None):
         raise ValueError("Supply signs or a coded index")
     f, body = inspect(base)
-    if f[10] or method not in PROGRAMS or count % 8 or not 0 <= count <= MAX_SIGNS * f[5]:
+    if f[10] or method not in programs or count % 8 or not 0 <= count <= MAX_SIGNS * f[5]:
         raise ValueError("Bad filter initialization")
     blank = read(base, p)
     q = values(p, blank["g"], blank["level"], blank["gain"])
-    model = Filter(blank, p, public)
+    model = factory(blank, p, public)
     if measured is None:
         bits = np.zeros(count, "u1")
     else:
@@ -80,7 +93,8 @@ def stream(base, p, public, method, count, width, *, measured=None, index=None, 
     out = np.packbits(bits[:size], bitorder="little").tobytes()
     stats = dict(prefix=0, extra=size, interval=width, calls=calls, spare=spare)
     if measured is not None:
-        return out, chosen, stats, None
+        # The diagnostic uses the exact terminal interval only on complete writes.
+        return out, chosen, stats, interval if size == count else None
     if size != count or not interval.canonical(index):
         raise ValueError("Noncanonical filtered index")
     # Same transition as intermediate blocks, now assimilating the final partial block.

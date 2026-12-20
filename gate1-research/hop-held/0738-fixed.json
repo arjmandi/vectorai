@@ -1,0 +1,2363 @@
+{
+  "all_writes_s": 20.525532249943353,
+  "cap": 2048,
+  "center": 243893.73667802074,
+  "encoder_s": 0.47793495806399733,
+  "energy": 673538.1930287118,
+  "inverse": {
+    "attempts": [
+      {
+        "accepted": 1,
+        "best": 0.0,
+        "method": "prefix",
+        "proposals": [
+          [
+            "all",
+            32,
+            9023.831293630657
+          ],
+          [
+            "prefix",
+            1,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "backward": 1,
+    "calls": 3,
+    "changed": 1,
+    "extra_s": 1.4884392500389367,
+    "final_sse": 0.0,
+    "initial_sse": 29.255577364297878,
+    "moved": 1,
+    "seconds": 1.4869230419863015
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.2775372499600053,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.412517666001804,
+      "read_s": 7.599545957986265,
+      "sha256": "9983a4feb65c8047c392a2284d0499a5ae74a8667ad92c485d76cf781cf39ade",
+      "solve_s": 1.909491042024456,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.6119827079819515,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.2951129580615088,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 6.996350416098721
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.478270374936983,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 4.026684334035963,
+      "read_s": 9.619698834023438,
+      "sha256": "b0b2e3b44ef570e04acd634fdee4d9a3dd873d70dbba17e92f01a7b597a71ed7",
+      "solve_s": 3.1147441250504926,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 9.634783874964342,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.1016905000433326,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 7.802927958080545
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.022127916919999,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.433879000018351,
+      "read_s": 8.883697374956682,
+      "sha256": "70165aa0ec0e31a03c03fc42849ede993d28e60cac05b8c41c4bd8bdee0cfc09",
+      "solve_s": 3.4276904580183327,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.893066750024445,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 3.0466675410280004,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 8.747904999065213
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.3550639579771087,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 4.2764850000385195,
+      "read_s": 7.427737541031092,
+      "sha256": "6a3452f3170231940e9ac8c924a5bf16fc1a2d3f43a80f24dddc1e3faad35889",
+      "solve_s": 0.7961885830154642,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.438724165898748,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.36414095805957913,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 6.065378416096792
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 1.6778354160487652,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 2.7392403749981895,
+      "read_s": 7.39783529099077,
+      "sha256": "16b74d97055248bc7ba23ed93ce86b9f0a091284d866709ebb9cded7b8cc3f46",
+      "solve_s": 2.980759499943815,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.414356707944535,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.73415854095947,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 8.435395998996682
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 508,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.790166167076677,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.0547137919347733,
+      "read_s": 4.849325041985139,
+      "sha256": "1b53d28453b38ad4fb1f8be1981453f115163741f31e94502c5d4c440d094538",
+      "solve_s": 0.004445082973688841,
+      "sse": 168130.89981859486,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1094,
+          "b": 1103,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael Bani, H. S Michael Miller",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 951,
+          "b": 956,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "2006 Kong Kong country campaign",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 967,
+          "b": 969,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "minister prosecutor",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.854707749909721,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.4327192499767989,
+        "lifts": 1,
+        "options": [
+          168130.89981859486
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              596
+            ],
+            [
+              11,
+              816
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 168130.89981859486,
+        "write_s": 0.4327192499767989
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.025488957995549,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.9952600830001757,
+      "read_s": 6.864952582982369,
+      "sha256": "a2381b032774a86d0926bbcd5a6f326be1959f68905baf636175c23309319fb6",
+      "solve_s": 0.8442035419866443,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.9010850000195205,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.23129595909267664,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 5.932533417129889
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 399,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8320499999681488,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.0328268749872223,
+      "read_s": 4.871371250017546,
+      "sha256": "6d269b8bbff5ae4f338652de44d980eec29ae7f02cf7dcf6caa5395c8e075dda",
+      "solve_s": 0.006494375062175095,
+      "sse": 187629.8505898556,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 504,
+          "b": 517,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "John John Gin.\n\n\n\nThe\n\n G Gan",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 518,
+          "b": 526,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "JohnThe G G G G G H",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 510,
+          "b": 517,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The\n\n G Gan",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.88097379100509,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.01625391689594835,
+        "lifts": 1,
+        "options": [
+          187629.8505898556
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              596
+            ],
+            [
+              11,
+              816
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 187629.8505898556,
+        "write_s": 0.01625391689594835
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 108,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.5609960419824347,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 2.8163160000694916,
+      "read_s": 4.382330042077228,
+      "sha256": "a7a6d65e9d64595e8fb764a62dc25aa5b5ac8d3ad55813d595ab8f1dec7c2d67",
+      "solve_s": 0.005018000025302172,
+      "sse": 213886.2761126149,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 542,
+          "b": 544,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "South Washington",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 286,
+          "b": 287,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Washington",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 23,
+          "b": 40,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "the the police theThe\n, is is to the to, the child man",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.389578207978047,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.004068208043463528,
+        "lifts": 1,
+        "options": [
+          213886.2761126149
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              596
+            ],
+            [
+              11,
+              816
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 213886.2761126149,
+        "write_s": 0.004068208043463528
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.165638625039719,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.766710583004169,
+      "read_s": 7.204365000012331,
+      "sha256": "ca452a7614d6b27b49a7d2edeceec63ff10ea978532ea61db6c3cf8c48155e36",
+      "solve_s": 1.2720157919684425,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.235885457950644,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.9289819999830797,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 6.630219458020292
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.0152181669836864,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.5562333749840036,
+      "read_s": 6.21639358298853,
+      "sha256": "b2bbd9647273e9f6e3b4e507bc28cd8125b7b1676d307fb299f49095c544f612",
+      "solve_s": 0.6449420410208404,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.226731624919921,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.18939891690388322,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 5.890636374941096
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 511,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.9426092919893563,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.484903582953848,
+      "read_s": 5.430043540894985,
+      "sha256": "29d4ffe8e3942e0db23887b3434002e882a68b2a74647b759deb8490899f9c8f",
+      "solve_s": 0.002530665951780975,
+      "sse": 170728.53240199704,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1094,
+          "b": 1103,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael Bani, H. S Michael Miller",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 63,
+          "b": 86,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Michael) S Michael Sson ( four 2007 2002 15 2007 2002, is a ",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 55,
+          "b": 60,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "S Michael Sahn",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.450001833029091,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.023149749962612987,
+        "lifts": 1,
+        "options": [
+          170728.53240199704
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              596
+            ],
+            [
+              11,
+              816
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 170728.53240199704,
+        "write_s": 0.023149749962612987
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.235627874964848,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.691386750084348,
+      "read_s": 6.678223833092488,
+      "sha256": "c7d0b78d1482831e81e10c93f7e36667bda1410539e6897e8a673b47ae7c5c83",
+      "solve_s": 0.7512092080432922,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.695197332999669,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3522452920442447,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 6.053482750081457
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 2.2608314170502126,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.8359579580137506,
+      "read_s": 7.024332417058758,
+      "sha256": "f96717b9cb73e7939700008d59c53f244c8acb9f0b55bf83a179433edeb822c1",
+      "solve_s": 0.9275430419947952,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.038548292010091,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.5829166250769049,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 6.284154083114117
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 113,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.8170489580370486,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.2165094999363646,
+      "read_s": 5.035589957959019,
+      "sha256": "a2b83498e86acdef0508c53eeb5ff94012cf7a66a2c67c5e51d4de629d74ac5e",
+      "solve_s": 0.0020314999856054783,
+      "sse": 223717.6684087726,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 288,
+          "b": 291,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "David President David",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 396,
+          "b": 407,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Friday Paul. Paul Iraq... the court Lee",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1094,
+          "b": 1097,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "David Paul Lee",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.065491667017341,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.05584604199975729,
+        "lifts": 1,
+        "options": [
+          223717.6684087726
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1986,
+          "channels": 128,
+          "fill_bits": 12,
+          "header": 32,
+          "padding": 30,
+          "quantized_bits": 15876,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 223717.6684087726,
+        "write_s": 0.05584604199975729
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1410,
+      "feasible": -1,
+      "first": 1411,
+      "last": 0,
+      "lex_s": 1.9430129169486463,
+      "lift_change": 1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1412,
+      "possible": 2,
+      "qa_s": 3.048416708013974,
+      "read_s": 6.952927374979481,
+      "sha256": "161a56ec3d12a16fea81cde71f538a87b388d8197d3bc2ed7641890ba977c638",
+      "solve_s": 1.9614977500168607,
+      "sse": 490.964852835672,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1376,
+          "b": 1381,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Adama Lamikanra",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 785,
+          "b": 788,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "25 September 1942",
+          "support": [
+            769,
+            836
+          ],
+          "token_f1": 0.0,
+          "truth": "Delta State",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 769,
+          "b": 776,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Fred Aghogho Brume",
+          "support": [
+            511,
+            569
+          ],
+          "token_f1": 0.0,
+          "truth": "Honorable Justice Abiodun Smith",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.959289374994114,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.9823062079958618,
+        "lifts": 1,
+        "options": [
+          490.964852835672,
+          490.964852835672,
+          490.964852835672,
+          490.964852835672
+        ],
+        "pre_s": 5.7012374580372125,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 9,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1080,
+          "rounding": 0,
+          "signs": 7488,
+          "translated": 5383
+        },
+        "setting": "raw",
+        "sse": 490.964852835672,
+        "write_s": 7.683543666033074
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "4d1939daddd6663cf5adcf267946103de459ca29ed0d6cfdcb691a47d2590447",
+  "selected": "single",
+  "source": {
+    "bytes": 6010,
+    "group": 738,
+    "i": 738,
+    "n": 1412,
+    "paragraphs": 20,
+    "sha256": "f8235dbbc546c1612883ecd69eb3ca6f602a9ac8bd8418d072791978ff3961d3",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "98b202e3ebdf7ecd1fb4d72cdcf4051bf3b7c7c143f8551450fdd196d505e4e4",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1411,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1412,
+    "possible": 2,
+    "read_s": 6.059039624989964,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1376,
+        "b": 1381,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Adama Lamikanra",
+        "support": [
+          511,
+          569
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 785,
+        "b": 788,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "25 September 1942",
+        "support": [
+          769,
+          836
+        ],
+        "token_f1": 0.0,
+        "truth": "Delta State",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 769,
+        "b": 776,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Fred Aghogho Brume",
+        "support": [
+          511,
+          569
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 137.10789312492125,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1412,
+    "extra_s": 3.6009929589927197,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1412,
+    "possible": 2,
+    "recomputed": true,
+    "sse": 0.0,
+    "step_112": 0,
+    "step_224": 0,
+    "step_48": 0,
+    "steps": 0,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1376,
+        "b": 1381,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Adama Lamikanra",
+        "support": [
+          511,
+          569
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 785,
+        "b": 788,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "25 September 1942",
+        "support": [
+          769,
+          836
+        ],
+        "token_f1": 0.0,
+        "truth": "Delta State",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 769,
+        "b": 776,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Fred Aghogho Brume",
+        "support": [
+          511,
+          569
+        ],
+        "token_f1": 0.0,
+        "truth": "Honorable Justice Abiodun Smith",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1399455744
+}

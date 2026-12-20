@@ -59,7 +59,7 @@ def collect(archive=False):
     return result
 
 
-def account(items, g, direct=DIRECT):
+def account(items, g, direct=DIRECT, cap=CAP):
     seq = [x["outcomes"][x["selected"] if g == "selector" else g] for x in items]
     attempts = direct if g == "selector" else (g,)
     writes = [r["write"] for r in seq]
@@ -69,7 +69,7 @@ def account(items, g, direct=DIRECT):
         for k in ("header", "regions", "prefix", "interval", "signs", "extra", "padding")
     }
     if (
-        8 * (CAP * len(seq) - rate["header"] - rate["regions"] - rate["padding"])
+        8 * (cap * len(seq) - rate["header"] - rate["regions"] - rate["padding"])
         != rate["prefix"] + rate["interval"]
     ):
         raise ValueError("Wrong debit")
@@ -80,9 +80,10 @@ def account(items, g, direct=DIRECT):
     return dict(
         method=g,
         records=len(seq),
-        bytes=len(seq) * CAP,
+        bytes=len(seq) * cap,
         **rate,
-        full=sum(r["regions"] + r["header"] + r["signs"] // 8 == FULL for r in debits),
+        # Count the full *expanded* observation record whose source header is 32 B.
+        full=sum(r["regions"] + 32 + r["signs"] // 8 == FULL for r in debits),
         exact_state=sum(x["sse"] == 0 for x in seq),
         raw=sum(w["setting"] == 0 for w in writes),
         write_s=pre + fit,
@@ -105,12 +106,12 @@ def account(items, g, direct=DIRECT):
     )
 
 
-def scan(items, opponents=ALL):
+def scan(items, opponents=ALL, method="field"):
     quality = Counter()
     examples = {}
     for x in items:
         out = x["outcomes"]
-        field = out["field"]
+        field = out[method]
 
         def flag(k, current=out, selected=x["selected"]):
             return current[selected if k == "selector" else k]

@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 17.864702124963515,
+  "cap": 2048,
+  "center": 242587.98595364892,
+  "encoder_s": 0.3142309590475634,
+  "energy": 683611.7740588187,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.2315379159990698,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.23132820799946785
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6354157080641016,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.748891209019348,
+      "read_s": 5.820434625027701,
+      "sha256": "2caa6172993085735c5b9a7b3ecdc317443f69b1bf9bddc685e924799f5cf4cf",
+      "solve_s": 1.4361277079442516,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.823871957953088,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.1101067500421777,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.9874309580773115
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6483070419635624,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.486220333026722,
+      "read_s": 6.327746541006491,
+      "sha256": "34ff608cef88a85ca888f03c81b990de65311231f4decb5d6d02e57a17d493ca",
+      "solve_s": 2.193219166016206,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.330994167015888,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.0230185410473496,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.900342749082483
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 2.7226272920379415,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 4.64880974998232,
+      "read_s": 10.947503959061578,
+      "sha256": "98b547f25641f2d792c9a6873cb19a5a5d6dd64d655c703a4736ddfd4d3d3b33",
+      "solve_s": 3.5760669170413166,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 10.958064000005834,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.9530093329958618,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.8303335410309955
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6905800410313532,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.7382586249150336,
+      "read_s": 5.059281624970026,
+      "sha256": "7b851e2380799e75cd1d3d8e228ea66e2119b08a598ed5b5d1951fc78d5507c2",
+      "solve_s": 0.6304429590236396,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.078660625033081,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3934276669751853,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.270751875010319
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6435885420069098,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.472427290980704,
+      "read_s": 6.706638665986247,
+      "sha256": "1b629c57db661af9e68968d7ddd8adcc149c7f91ec8adc5262fbebeee7e55e3d",
+      "solve_s": 2.5906228329986334,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.71174279099796,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.6400756670627743,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 6.517399875097908
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 410,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.766242874902673,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 3.1554539590142667,
+      "read_s": 4.92609199997969,
+      "sha256": "8eb598154f73c09c0a78e78e92922c0998ec6d0d98aa007770c86a74bdb94ea2",
+      "solve_s": 0.004395166062749922,
+      "sse": 176166.4843447335,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 517,
+          "b": 522,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hgola hospital",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Shah hospital",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 0.0,
+          "truth": "Tanzania",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 957,
+          "b": 958,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "France",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.936535333050415,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.24302366701886058,
+        "lifts": 1,
+        "options": [
+          176166.4843447335
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              310
+            ],
+            [
+              11,
+              1128
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 176166.4843447335,
+        "write_s": 0.24302366701886058
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6365785000380129,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.449256291030906,
+      "read_s": 4.657378958072513,
+      "sha256": "ae08babfdda981ef36f0179dd89c0e74e4efa949e18d637847e6c2c5e273d23b",
+      "solve_s": 0.5715441670035943,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.661433791974559,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.2904397500678897,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.1677639581030235
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 334,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.6293844169704244,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.54633316595573,
+      "read_s": 4.179938916000538,
+      "sha256": "1674baa611c9fc98353da83d848aebbd4431d129ed97658f3e70b5e41f2353e5",
+      "solve_s": 0.004221333074383438,
+      "sse": 194608.14887519024,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1244,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Gin Johna",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 839,
+          "b": 842,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Londona Chicago",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 0.0,
+          "truth": "Tanzania",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 837,
+          "b": 838,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Afghanistan",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.185928915976547,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.007709832978434861,
+        "lifts": 1,
+        "options": [
+          194608.14887519024
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              310
+            ],
+            [
+              11,
+              1128
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 194608.14887519024,
+        "write_s": 0.007709832978434861
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 82,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.5347368330694735,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.7490385419223458,
+      "read_s": 4.285327207995579,
+      "sha256": "9cd2daf5f860c37110bd5e193ac8d18959da473faac289ef6a6641518f590d29",
+      "solve_s": 0.0015518330037593842,
+      "sse": 217878.86605126754,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 557,
+          "b": 571,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "drugs,\n\n.,\n\n police, the, the the S US",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 557,
+          "b": 571,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "drugs,\n\n.,\n\n police, the, the the S US",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 0.0,
+          "truth": "Tanzania",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 550,
+          "b": 554,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "The. the the",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.302341457922012,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.006949665956199169,
+        "lifts": 1,
+        "options": [
+          217878.86605126754
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              310
+            ],
+            [
+              11,
+              1128
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 217878.86605126754,
+        "write_s": 0.006949665956199169
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.693697875016369,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.4998346669599414,
+      "read_s": 5.274194249999709,
+      "sha256": "0bdc7520ce4329186bc2d6cd95a9db3be9dfdfaff0846f5d47d18d0d64099432",
+      "solve_s": 1.0806617080233991,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.277776125003584,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.8350666250335053,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.712390833068639
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.651151958038099,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.747156667057425,
+      "read_s": 4.959854874992743,
+      "sha256": "28870c9021e07ce9190219ec5d066609cdfd3c7eeac57be4f27337d8d65df1e9",
+      "solve_s": 0.5615462498972192,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 4.96817862498574,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.1703501669690013,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.047674375004135
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 402,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.5940192500129342,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.9509505840251222,
+      "read_s": 4.546657458995469,
+      "sha256": "3272e70e502e6957dce10befe0bb981eafa9b464d7ea76b641f5cae1e2174dce",
+      "solve_s": 0.0016876249574124813,
+      "sse": 178700.6172063085,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 517,
+          "b": 522,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hgola hospital",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1238,
+          "b": 1243,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "cffffccM Al Gani",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 0.0,
+          "truth": "Tanzania",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 517,
+          "b": 522,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Hgola hospital",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.552512000082061,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.01020250003784895,
+        "lifts": 1,
+        "options": [
+          178700.6172063085
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              310
+            ],
+            [
+              11,
+              1128
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 178700.6172063085,
+        "write_s": 0.01020250003784895
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 2.224188750027679,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.742391625070013,
+      "read_s": 5.7361783750820905,
+      "sha256": "7ef12f38caf7373a1531ea917de68edd053823ba0dfba968bcba80a2b3ffc943",
+      "solve_s": 0.7695979999843985,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.742509041912854,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3950087500270456,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.272332958062179
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6887814169749618,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.557415291084908,
+      "read_s": 5.09040529106278,
+      "sha256": "66f67c8d6d5ceb668f8a9d377e2ab1f987b8d87d47215226f310a6fafd140106",
+      "solve_s": 0.84420858300291,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.0950600419892,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.57716841599904,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 4.454492624034174
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 97,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.5448155000340194,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.645272707915865,
+      "read_s": 4.191981957992539,
+      "sha256": "c74cb655424a79b029b0a0b668e7f86177b6241098ee18ed32e64714203100eb",
+      "solve_s": 0.001893750042654574,
+      "sse": 225677.33074436316,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 436,
+          "b": 443,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "osahamahananam",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 436,
+          "b": 443,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "osahamahananam",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 0.0,
+          "truth": "Tanzania",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 469,
+          "b": 477,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "amananahahahan",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.195950000081211,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.05809645797125995,
+        "lifts": 1,
+        "options": [
+          225677.33074436316
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 128,
+          "fill_bits": 18,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16110,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 225677.33074436316,
+        "write_s": 0.05809645797125995
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1438,
+      "feasible": -1,
+      "first": 1438,
+      "last": 0,
+      "lex_s": 1.6730846670689061,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1270038528,
+      "pieces": 1438,
+      "possible": 2,
+      "qa_s": 2.535470625036396,
+      "read_s": 5.860106667038053,
+      "sha256": "738b8bb74ed19d35fa2a801846319c9e9bdbd206440e64970b4cf3f25a0e5be0",
+      "solve_s": 1.651551374932751,
+      "sse": 0.0,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 1239,
+          "b": 1243,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sabi Sabi",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 0.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 342,
+          "b": 343,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Tanzania",
+          "support": [
+            324,
+            434
+          ],
+          "token_f1": 1.0,
+          "truth": "Tanzania",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 63,
+          "b": 67,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Selous Game Reserve",
+          "support": [
+            57,
+            192
+          ],
+          "token_f1": 1.0,
+          "truth": "The Selous Game Reserve",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.869018250028603,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.8994645830243826,
+        "lifts": 1,
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pre_s": 3.877324208035134,
+        "rate": {
+          "concentration": 10004,
+          "header": 32,
+          "maximum": 11,
+          "minimum": 2,
+          "padding": 0,
+          "regions": 901,
+          "rounding": 0,
+          "signs": 8920,
+          "translated": 6599
+        },
+        "setting": "raw",
+        "sse": 0.0,
+        "write_s": 5.776788791059516
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "a64361640a2028e7b56a08196f389f2f524dbad18250b91751fd74165f12431e",
+  "selected": "single",
+  "source": {
+    "bytes": 6070,
+    "group": 328,
+    "i": 328,
+    "n": 1438,
+    "paragraphs": 20,
+    "sha256": "01ed5393e26c733b9914fbc509d2c031d67d727eb0f99e945c0ce6002e0adb3f",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "d84b5c9fbc7475015bcc0e7a3a55c684da41ee1ff499265097b2150ada4147fe",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1438,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1438,
+    "possible": 2,
+    "read_s": 6.595434417016804,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1239,
+        "b": 1243,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Sabi Sabi",
+        "support": [
+          57,
+          192
+        ],
+        "token_f1": 0.0,
+        "truth": "The Selous Game Reserve",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 342,
+        "b": 343,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Tanzania",
+        "support": [
+          324,
+          434
+        ],
+        "token_f1": 1.0,
+        "truth": "Tanzania",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 63,
+        "b": 67,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Selous Game Reserve",
+        "support": [
+          57,
+          192
+        ],
+        "token_f1": 1.0,
+        "truth": "The Selous Game Reserve",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 113.26467387506273,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1438,
+    "extra_s": 1.6541103832423687e-05,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1438,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 1239,
+        "b": 1243,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Sabi Sabi",
+        "support": [
+          57,
+          192
+        ],
+        "token_f1": 0.0,
+        "truth": "The Selous Game Reserve",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 342,
+        "b": 343,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Tanzania",
+        "support": [
+          324,
+          434
+        ],
+        "token_f1": 1.0,
+        "truth": "Tanzania",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 63,
+        "b": 67,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Selous Game Reserve",
+        "support": [
+          57,
+          192
+        ],
+        "token_f1": 1.0,
+        "truth": "The Selous Game Reserve",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1362345984
+}

@@ -1,0 +1,2345 @@
+{
+  "all_writes_s": 18.228847833001055,
+  "cap": 2048,
+  "center": 232973.069591347,
+  "encoder_s": 0.21533379098400474,
+  "energy": 666953.0549553002,
+  "inverse": {
+    "attempts": [],
+    "backward": 0,
+    "calls": 1,
+    "changed": 0,
+    "extra_s": 0.33679812506306916,
+    "final_sse": 0.0,
+    "initial_sse": 0.0,
+    "moved": 0,
+    "seconds": 0.3365982079412788
+  },
+  "outcomes": {
+    "direct": {
+      "all_supports": 1,
+      "calls": 12,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 2.153120292001404,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.9972951249219477,
+      "read_s": 7.83590020891279,
+      "sha256": "387786d6d036bfa84eaeb712cea174354fc731cdb3ef99bfb4c81706326fb7db",
+      "solve_s": 1.6854847919894382,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.857161000021733,
+      "whole_chain": 1,
+      "write": {
+        "calls": 12,
+        "fit_s": 1.4179972499841824,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 5.689400665927678
+      }
+    },
+    "exact": {
+      "all_supports": 1,
+      "calls": 24,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 1.9785127090290189,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.6092107499716803,
+      "read_s": 7.795041874982417,
+      "sha256": "04716c79bceb2b6e71acee417712630909b36bc4ac65bf2fc9be4b86d3f575d1",
+      "solve_s": 2.2073184159817174,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 7.806282292003743,
+      "whole_chain": 1,
+      "write": {
+        "calls": 24,
+        "fit_s": 2.091758208000101,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 6.363161623943597
+      }
+    },
+    "field": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 2.125860708998516,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.0847628749907017,
+      "read_s": 8.396232291939668,
+      "sha256": "795a8215d683a2242529bd0da4db8bce5ae7f8af1c9eb9d8632dcbb729133580",
+      "solve_s": 3.1856087079504505,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.403563915984705,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.6824865830130875,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 6.953889998956583
+      }
+    },
+    "frozen": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 1.8244761670939624,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.252389582921751,
+      "read_s": 5.803689874941483,
+      "sha256": "fb96eda30ff5d7020cb4c90ccfbe1d80f086130e04d8d56cc4442673e56ddeff",
+      "solve_s": 0.7268241249257699,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.8165452079847455,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.45628962491173297,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 4.727693040855229
+      }
+    },
+    "long": {
+      "all_supports": 1,
+      "calls": 32,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 1.97953187499661,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.7939812920521945,
+      "read_s": 8.694743833038956,
+      "sha256": "44a623a42d83efd5cd72bd59375115f9de80fd5f3c5e6ab8d2cddd057f2b17ad",
+      "solve_s": 2.9212306659901515,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 8.713720083003864,
+      "whole_chain": 1,
+      "write": {
+        "calls": 32,
+        "fit_s": 2.655161458067596,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 6.926564874011092
+      }
+    },
+    "neural": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 447,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.9287037920439616,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.1518812079448253,
+      "read_s": 5.084231207962148,
+      "sha256": "823d8f753b67f2a81ea93609a03a01d981c363a5dd7062b88dee2780516d9b9b",
+      "solve_s": 0.0036462079733610153,
+      "sse": 163897.89940349336,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 494,
+          "b": 495,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "French",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 653,
+          "b": 658,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "soldiers- joined soldiers group",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 0.0,
+          "truth": "Central Catalan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 559,
+          "b": 564,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Army Army Hasa",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.097247832920402,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.4240995410364121,
+        "lifts": 1,
+        "options": [
+          163897.89940349336
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 163897.89940349336,
+        "write_s": 0.4240995410364121
+      }
+    },
+    "nominal": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 2.0037460000021383,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.7724113339791074,
+      "read_s": 6.398312875069678,
+      "sha256": "e4197916c678baaab8c59c88f8f82a10dcc5697eda722c65de4b797bc5430e81",
+      "solve_s": 0.6221555410884321,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.407452333020046,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.27614199998788536,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 4.547545415931381
+      }
+    },
+    "opq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 363,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.6190614169463515,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 2.848207291099243,
+      "read_s": 4.4718824160518125,
+      "sha256": "300f5a6f36e6eb3268325f00a09f50d071501ba5410a78113a8c921920787b90",
+      "solve_s": 0.004613708006218076,
+      "sse": 183273.97396101954,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 506,
+          "b": 507,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Thailand",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 552,
+          "b": 555,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Sanin",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 0.0,
+          "truth": "Central Catalan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 566,
+          "b": 567,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "kids",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 4.518730416079052,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.010386415990069509,
+        "lifts": 1,
+        "options": [
+          183273.97396101954
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 183273.97396101954,
+        "write_s": 0.010386415990069509
+      }
+    },
+    "pca": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 103,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 1.9615400829352438,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.0718350830720738,
+      "read_s": 5.048332958016545,
+      "sha256": "950a5448f3d683631f28f8f614fd712693d82a18456f70cd36c4b473c0d1a71e",
+      "solve_s": 0.014957792009226978,
+      "sse": 204505.86005554989,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 328,
+          "b": 330,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "S police",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1180,
+          "b": 1182,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "State drugs",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 0.0,
+          "truth": "Central Catalan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 1175,
+          "b": 1176,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "military",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.060221792082302,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.005030374974012375,
+        "lifts": 1,
+        "options": [
+          204505.86005554989
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 204505.86005554989,
+        "write_s": 0.005030374974012375
+      }
+    },
+    "phase": {
+      "all_supports": 1,
+      "calls": 8,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 1.982536792056635,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.4047593750292435,
+      "read_s": 6.531637167092413,
+      "sha256": "684a61440c999ee384fab0a25229b2cbbad603a21c18f3c4d94c7196558c07eb",
+      "solve_s": 1.1443410000065342,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.541975041036494,
+      "whole_chain": 1,
+      "write": {
+        "calls": 8,
+        "fit_s": 0.7794712909962982,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 5.050874706939794
+      }
+    },
+    "prior": {
+      "all_supports": 1,
+      "calls": 0,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 1.949604457942769,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.3559565419564024,
+      "read_s": 5.930309291929007,
+      "sha256": "fee3f8d1077033771e0af483bcf5cd9f0aff3f42efd953f4557153a2cc359a1e",
+      "solve_s": 0.6247482920298353,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 5.935248874942772,
+      "whole_chain": 1,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.263588875066489,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 4.534992291009985
+      }
+    },
+    "rvq": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 445,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.000880208914168,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.332659208099358,
+      "read_s": 5.336544667021371,
+      "sha256": "2348b256d5e75e2a4d1dd951db8d2d85f0aa1f0f0e5adb49395e79b9d4f53fda",
+      "solve_s": 0.0030052500078454614,
+      "sse": 167284.23785425897,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 756,
+          "b": 757,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "French",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 646,
+          "b": 658,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "five Pentagon Iraq Pentagon Pentagon is a soldiers- joined s",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 0.0,
+          "truth": "Central Catalan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 665,
+          "b": 667,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "world troops",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 5.345218874979764,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.011299917008727789,
+        "lifts": 1,
+        "options": [
+          167284.23785425897
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 2016,
+          "channels": 0,
+          "fill_bits": 0,
+          "header": 32,
+          "padding": 0,
+          "quantized_bits": 16128,
+          "rank": 0,
+          "segments": [
+            [
+              12,
+              871
+            ],
+            [
+              11,
+              516
+            ]
+          ],
+          "width": 0
+        },
+        "setting": "static",
+        "sse": 167284.23785425897,
+        "write_s": 0.011299917008727789
+      }
+    },
+    "single": {
+      "all_supports": 1,
+      "calls": 1,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 2.1381889580516145,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.8395888339728117,
+      "read_s": 6.5918571669608355,
+      "sha256": "395eb4874870a5b7ae763af772f9e99fe4ad7b3613f2bc85ad5b0dfb202cf165",
+      "solve_s": 0.6140793749364093,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.618529875064269,
+      "whole_chain": 1,
+      "write": {
+        "calls": 1,
+        "fit_s": 0.3443208340322599,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 4.615724249975756
+      }
+    },
+    "stack": {
+      "all_supports": 1,
+      "calls": 4,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 1.8265783750684932,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.417998040909879,
+      "read_s": 6.137245624908246,
+      "sha256": "97de23d0bd4dcc954c123c49a475807eb27b8be7817b7a324fef225aec880ccb",
+      "solve_s": 0.892669208929874,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.143542125006206,
+      "whole_chain": 1,
+      "write": {
+        "calls": 4,
+        "fit_s": 0.5749475840711966,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 4.8463510000146925
+      }
+    },
+    "svd": {
+      "all_supports": 0,
+      "calls": 0,
+      "chain": 0,
+      "correct": 108,
+      "feasible": -1,
+      "first": -1,
+      "last": 0,
+      "lex_s": 2.8984458750346676,
+      "lift_change": -1,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.1541094169951975,
+      "read_s": 6.062471332959831,
+      "sha256": "82ebf06736fdce89d770b12b3bb09a690aa2fa44985b75b847c69e7be2f3d74e",
+      "solve_s": 0.009916040929965675,
+      "sse": 215854.38967916236,
+      "step_112": 0,
+      "step_224": 0,
+      "step_48": 0,
+      "steps": 0,
+      "supports": 0,
+      "trace": [
+        {
+          "a": 224,
+          "b": 229,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "three the the Army Army",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 224,
+          "b": 229,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "three the the Army Army",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 0.0,
+          "truth": "Central Catalan",
+          "verified": 0,
+          "whole": 0
+        },
+        {
+          "a": 802,
+          "b": 804,
+          "evidence": 0,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "three military",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 0
+        }
+      ],
+      "wall_s": 6.0829227910144255,
+      "whole_chain": 0,
+      "write": {
+        "calls": 0,
+        "fit_s": 0.05372058297507465,
+        "lifts": 1,
+        "options": [
+          215854.38967916236
+        ],
+        "pre_s": 0.0,
+        "rate": {
+          "body": 1959,
+          "channels": 128,
+          "fill_bits": 21,
+          "header": 32,
+          "padding": 57,
+          "quantized_bits": 15651,
+          "rank": 3,
+          "segments": [],
+          "width": 3
+        },
+        "setting": "static",
+        "sse": 215854.38967916236,
+        "write_s": 0.05372058297507465
+      }
+    },
+    "time": {
+      "all_supports": 1,
+      "calls": 16,
+      "chain": 0,
+      "correct": 1386,
+      "feasible": -1,
+      "first": 1386,
+      "last": 0,
+      "lex_s": 2.010243625030853,
+      "lift_change": 0,
+      "n_steps": 2,
+      "original": 0,
+      "original_112": 0,
+      "original_224": 0,
+      "original_48": 0,
+      "peak": 1283948544,
+      "pieces": 1387,
+      "possible": 2,
+      "qa_s": 3.2496504589216784,
+      "read_s": 6.931599624920636,
+      "sha256": "363fc79652ab3ca4c4bb452ba03af095783fce7f68fa5341d110910a5364ed9c",
+      "solve_s": 1.6717055409681052,
+      "sse": 224.56333580420184,
+      "step_112": 1,
+      "step_224": 1,
+      "step_48": 1,
+      "steps": 1,
+      "supports": 2,
+      "trace": [
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 0,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.0,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        },
+        {
+          "a": 730,
+          "b": 732,
+          "evidence": 1,
+          "exact": 1,
+          "in_paragraph": 1,
+          "levels": [
+            1,
+            1,
+            1
+          ],
+          "located": 1,
+          "normalized": 1,
+          "possible": 1,
+          "predicted": "Central Catalan",
+          "support": [
+            678,
+            738
+          ],
+          "token_f1": 1.0,
+          "truth": "Central Catalan",
+          "verified": 1,
+          "whole": 1
+        },
+        {
+          "a": 293,
+          "b": 294,
+          "evidence": 1,
+          "exact": 0,
+          "in_paragraph": 1,
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "normalized": 0,
+          "possible": 1,
+          "predicted": "Eastern",
+          "support": [
+            273,
+            332
+          ],
+          "token_f1": 0.6666666666666666,
+          "truth": "Eastern block",
+          "verified": 0,
+          "whole": 1
+        }
+      ],
+      "wall_s": 6.938286792021245,
+      "whole_chain": 1,
+      "write": {
+        "calls": 16,
+        "fit_s": 1.6903663330012932,
+        "lifts": 1,
+        "options": [
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184,
+          224.56333580420184
+        ],
+        "pre_s": 4.271403415943496,
+        "rate": {
+          "concentration": 10005,
+          "header": 32,
+          "maximum": 10,
+          "minimum": 1,
+          "padding": 0,
+          "regions": 1084,
+          "rounding": 0,
+          "signs": 7456,
+          "translated": 5319
+        },
+        "setting": "raw",
+        "sse": 224.56333580420184,
+        "write_s": 5.961769748944789
+      }
+    }
+  },
+  "pin": "242e127dfa1464e5a6f6311c458ed085c0a8bfb39e541a8401999b22880d80f5",
+  "rate": "fixed",
+  "receipt": "a536c3c1862b645eefb6e68516cad9c7312b4f42f78d582669f676ada08f3846",
+  "selected": "single",
+  "source": {
+    "bytes": 6287,
+    "group": 689,
+    "i": 689,
+    "n": 1387,
+    "paragraphs": 20,
+    "sha256": "534e26fea86521c391dc9180c7db28bd45518dccd99df0f0ef7f90d3c3161450",
+    "steps": 2
+  },
+  "split": "held",
+  "target": "eb5ea5961a8dd9fb75e6374b298219b982e8786ef99b4545c0a1f860a290374e",
+  "teacher": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1387,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1387,
+    "possible": 2,
+    "read_s": 6.846965792006813,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 730,
+        "b": 732,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Central Catalan",
+        "support": [
+          273,
+          332
+        ],
+        "token_f1": 0.0,
+        "truth": "Eastern block",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 730,
+        "b": 732,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Central Catalan",
+        "support": [
+          678,
+          738
+        ],
+        "token_f1": 1.0,
+        "truth": "Central Catalan",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 293,
+        "b": 294,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Eastern",
+        "support": [
+          273,
+          332
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "Eastern block",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "total_s": 128.5476457910845,
+  "wording": {
+    "all_supports": 1,
+    "chain": 0,
+    "correct": 1387,
+    "extra_s": 3.7624966353178024e-05,
+    "last": 0,
+    "n_steps": 2,
+    "original": 0,
+    "original_112": 0,
+    "original_224": 0,
+    "original_48": 0,
+    "pieces": 1387,
+    "possible": 2,
+    "recomputed": false,
+    "sse": 0.0,
+    "step_112": 1,
+    "step_224": 1,
+    "step_48": 1,
+    "steps": 1,
+    "supports": 2,
+    "trace": [
+      {
+        "a": 730,
+        "b": 732,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 0,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Central Catalan",
+        "support": [
+          273,
+          332
+        ],
+        "token_f1": 0.0,
+        "truth": "Eastern block",
+        "verified": 0,
+        "whole": 1
+      },
+      {
+        "a": 730,
+        "b": 732,
+        "evidence": 1,
+        "exact": 1,
+        "in_paragraph": 1,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "located": 1,
+        "normalized": 1,
+        "possible": 1,
+        "predicted": "Central Catalan",
+        "support": [
+          678,
+          738
+        ],
+        "token_f1": 1.0,
+        "truth": "Central Catalan",
+        "verified": 1,
+        "whole": 1
+      },
+      {
+        "a": 293,
+        "b": 294,
+        "evidence": 1,
+        "exact": 0,
+        "in_paragraph": 1,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "located": 0,
+        "normalized": 0,
+        "possible": 1,
+        "predicted": "Eastern",
+        "support": [
+          273,
+          332
+        ],
+        "token_f1": 0.6666666666666666,
+        "truth": "Eastern block",
+        "verified": 0,
+        "whole": 1
+      }
+    ],
+    "whole_chain": 1
+  },
+  "writer_peak": 1399455744
+}
