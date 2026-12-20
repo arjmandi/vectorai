@@ -14,12 +14,17 @@ cd "$BASE/gate1"
 git diff --exit-code 5635d3a82f9884e3e1d0cd82e4748966badc9842 -- .
 tool=${1:-quick}
 case "$tool" in
-    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev|counter-inputs|counter-dev|counter|proof|scope-inputs|scope-dev|scope) ;;
+    qa|qa-dev|test|qa-inputs|surface-inputs|surface|turn|turn-dev|relation-inputs|relation|relation-dev|counter-inputs|counter-dev|counter|proof|scope-inputs|scope-dev|scope|hop-inputs|hop-dev|hop) ;;
     *) test -f tmp/babi.tar.gz ;;
 esac
 case "$tool" in
-    verify|test|qa-inputs|surface-inputs|relation-inputs|counter-inputs|scope-inputs)
+    verify|test|qa-inputs|surface-inputs|relation-inputs|counter-inputs|scope-inputs|hop-inputs)
         OUT="$src" ;;
+    hop-dev|hop)
+        export PYTHONPATH="$src:$BASE/gate1"
+        python "$src/hop_restore.py" --verify
+        OUT=$(python "$src/hop_restore.py")
+        echo "Writing only to $OUT" ;;
     scope-dev|scope)
         export PYTHONPATH="$src:$BASE/gate1"
         python "$src/scope_restore.py" --verify
@@ -38,7 +43,7 @@ case "$tool" in
         mkdir -p "$OUT/tmp"
         ;;
     *)
-        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation, counter-inputs, counter-dev, counter, proof, scope-inputs, scope-dev, scope or all" >&2
+        echo "Use quick, test, verify, scenes, roles, window, books, kv, prose, qa-inputs, qa-dev, qa, surface-inputs, surface, turn-dev, turn, relation-inputs, relation-dev, relation, counter-inputs, counter-dev, counter, proof, scope-inputs, scope-dev, scope, hop-inputs, hop-dev, hop or all" >&2
         exit 2 ;;
 esac
 export OUT PYTHONPATH="$OUT:$BASE/gate1"
@@ -209,6 +214,20 @@ case "$tool" in
         cp "$src/counter-screen.json" "$src/int-witness.json" "$OUT/"
         run_stage counter_packets int_check
         ;;
+    hop-inputs)
+        python "$OUT/hop_restore.py" --verify ;;
+    hop-dev|hop)
+        python "$OUT/hop_run.py" freeze
+        for rate in fixed floor; do
+            python "$OUT/hop_run.py" dev --rate "$rate"
+            python "$OUT/hop_report.py" "$rate" --dev
+        done
+        if [[ "$tool" = hop ]]; then
+            for rate in fixed floor; do
+                python "$OUT/hop_run.py" held --rate "$rate"
+                python "$OUT/hop_report.py" "$rate"
+            done
+        fi ;;
     scope-inputs)
         if [[ "${2:-}" = --fetch ]]; then
             python "$OUT/scope_restore.py" --fetch

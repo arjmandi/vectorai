@@ -1,0 +1,3057 @@
+{
+  "grader_peak": 597278720,
+  "group": 2,
+  "i": 2,
+  "outcomes": {
+    "axis_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.000366249936632812,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 241,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.4887613750761375,
+      "lexical_digest": "4bc8964b381e1d3c6607002d37c9a647cdd03c8fa5825715315a667601481da6",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6633853750536218,
+      "read_s": 6.461008750018664,
+      "relation": 1,
+      "sha256": "4635bc7acea5a76bc1fa7e98682fce3770f03ede412925bfde2a933a2ac43bb2",
+      "solve_s": 5.308495749952272,
+      "sse": 18201.286039765255,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.4639251249609515
+    },
+    "axis_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.00037249992601573467,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 240,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.4658953750040382,
+      "lexical_digest": "6b4d7583df97c962bfe9c78c2bda41fcb3db83f5cbcd214195136fccaaa99f6e",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            60
+          ],
+          "read": "Emvelical",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6896276670740917,
+      "read_s": 1.7011579590616748,
+      "relation": 1,
+      "sha256": "e9474d7eae178cc556f8b6d827b98b12c9e6d486d73b46f30adaa2abe93a156c",
+      "solve_s": 0.5452624170575291,
+      "sse": 18644.641567127754,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.7039078749949113
+    },
+    "axis_linear": {
+      "added": 1,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00041091698221862316,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 241,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 242,
+      "first_support": 1,
+      "lex_s": 0.4580683329841122,
+      "lexical_digest": "37171e2a1188011f393492f688b2b1d367a627968c4ee7cb5757ba97fd8af616",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most lost",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7489961250685155,
+      "read_s": 1.5945333749987185,
+      "relation": 1,
+      "sha256": "b909cce21f77dbe80ebad30ddb979511c881436f8a4ebe9e82a55142b8a6b90b",
+      "solve_s": 0.38705799996387213,
+      "sse": 20150.090458655344,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5968435830436647
+    },
+    "axis_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0003749999450519681,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 241,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.5018161250045523,
+      "lexical_digest": "4bc8964b381e1d3c6607002d37c9a647cdd03c8fa5825715315a667601481da6",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6628605830483139,
+      "read_s": 6.182550124940462,
+      "relation": 1,
+      "sha256": "ccf3ae4424785b4892be86a2cea657b3e618765e8afca0d8b11a384f870b163e",
+      "solve_s": 5.017498416942544,
+      "sse": 18201.286039765255,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.185716249980032
+    },
+    "axis_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 8,
+      "bind_s": 0.0004649159964174032,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 9,
+      "correct": 244,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 249,
+      "first_support": 1,
+      "lex_s": 0.5008935000514612,
+      "lexical_digest": "d83fc53bec411ca11c5ff97f33c70f5dd6c5d813ded75a97deef8c4ede91a49f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.5996083749923855,
+      "read_s": 2.5879165830556303,
+      "relation": 1,
+      "sha256": "6345110eca7e9e05fbc47c1768afe09c2712b098b434bcbafeed671959b37868",
+      "solve_s": 1.4869497920153663,
+      "sse": 18111.365731357484,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.5912234160350636
+    },
+    "axis_rescore": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0004847500240430236,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 239,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 246,
+      "first_support": 1,
+      "lex_s": 0.5420651249587536,
+      "lexical_digest": "a41390d8e2750db4edf9262572e8457988f603d22faaa5537a24a46ee412c074",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emvelical use typically find onl",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6829595830058679,
+      "read_s": 1.592016499955207,
+      "relation": 1,
+      "sha256": "08d28bae3d9acb04aeb95c4bea7b1d4ef5d20bb6f2ca541df02b64450b675a49",
+      "solve_s": 0.3665070419665426,
+      "sse": 18739.39436455304,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5964417080394924
+    },
+    "axis_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0005306670209392905,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 239,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.453496832982637,
+      "lexical_digest": "b73c7e51abf7689ffa7d9c5470ad55a8ac5f61d23f407e83cfbaaa0709f3faa1",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emvelical use typically find onl",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6343715830007568,
+      "read_s": 1.538316624937579,
+      "relation": 1,
+      "sha256": "170180d12b1daa828f6393f0a3a5caa5bbcba5b726efd838343cf317de19de6b",
+      "solve_s": 0.44991754193324596,
+      "sse": 18842.346331218614,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.540040708030574
+    },
+    "axis_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 4,
+      "bind_s": 0.0004002919886261225,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 5,
+      "correct": 241,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 246,
+      "first_support": 1,
+      "lex_s": 0.47466950002126396,
+      "lexical_digest": "4e86d742940c01c976d2b22275a9fde54954177a8dd2cebb2d54c74deecb107e",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6307981669669971,
+      "read_s": 2.0344983340473846,
+      "relation": 1,
+      "sha256": "47eb5ba8d32abe58d484bff56fffbfbb8fa8872ae39fc4c0b612ff4825739146",
+      "solve_s": 0.9286303750704974,
+      "sse": 18535.292467606203,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.037328957929276
+    },
+    "base_exact": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00039241695776581764,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 24,
+      "correct": 238,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 239,
+      "first_support": 1,
+      "lex_s": 0.5858039580052719,
+      "lexical_digest": "466b0a2f62da95c5f2ae2cad855487e178526b76fa16ddfbfcdfb5cb287818d8",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            219,
+            220
+          ],
+          "read": "API",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            79
+          ],
+          "read": "Emparical use typically find onl",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.8139450830640271,
+      "read_s": 1.5661557080456987,
+      "relation": 1,
+      "sha256": "e210e554b8f697b1e9ffab127fba7f9b8021dd52e492cd86b55e232ac59110fd",
+      "solve_s": 0.1660142500186339,
+      "sse": 21822.306542585247,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5682769579580054
+    },
+    "base_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0005767500260844827,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 32,
+      "correct": 242,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 246,
+      "first_support": 1,
+      "lex_s": 0.6244083329802379,
+      "lexical_digest": "0854839a06b3af1e9b6c6969d63a24fe1dfc89c03f2298ae38dcbd71be82c286",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            203,
+            208
+          ],
+          "read": "liquidity of pork barrel spendin",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most lost",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.8181777499848977,
+      "read_s": 1.989665708038956,
+      "relation": 1,
+      "sha256": "476560243c1868586d93267609e3be53fe9e8032f0b5ad95e12a675f8a997aa2",
+      "solve_s": 0.5465028750477359,
+      "sse": 18854.105658507313,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.9928143329452723
+    },
+    "base_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0004651669878512621,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 8,
+      "correct": 244,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 248,
+      "first_support": 1,
+      "lex_s": 0.5612294579623267,
+      "lexical_digest": "dc5908018c655d443f493568064dd8bde6c50408044fb252ddedf4a5746a8266",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            205,
+            208
+          ],
+          "read": "pork barrel spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most lost",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.8825842080404982,
+      "read_s": 1.6824492909945548,
+      "relation": 1,
+      "sha256": "709ed5462cf9681a8b53cf0718210e9bc2ee5ac39cf5076dad4432c8c695fd52",
+      "solve_s": 0.2381704580038786,
+      "sse": 18325.555811304992,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6862921670544893
+    },
+    "base_prior": {
+      "added": 1,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003851669607684016,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 0,
+      "correct": 229,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 229,
+      "first_support": 1,
+      "lex_s": 0.5551347910659388,
+      "lexical_digest": "67e7cfbbbe33fb7c09c5f489ef58466d773cc317a54cabc6d8d1e967e0367f5f",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            219,
+            220
+          ],
+          "read": "API",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emperical use usually find only ",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.8415326250251383,
+      "read_s": 1.5624363330425695,
+      "relation": 1,
+      "sha256": "4e28ce50c238b4c90ea66fc480bc70ff287e2b0867e24b38710e5d37290ea0b0",
+      "solve_s": 0.16538374999072403,
+      "sse": 23884.719357777958,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5660154999932274
+    },
+    "base_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0004580420209094882,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 240,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 244,
+      "first_support": 1,
+      "lex_s": 0.5368445829953998,
+      "lexical_digest": "45be5f18dc6419c6769920dba15cc00cc3b3e8900d30c1bcbd94fb23be53e614",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            281,
+            300
+          ],
+          "read": "taxes by opposition groups, by t",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emmedical use usually find only ",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7857435829937458,
+      "read_s": 1.4850396250840276,
+      "relation": 1,
+      "sha256": "47d3f45cdf35835c1d4de74b64b58e52b99d48cd175c5572bbf0c98b59edbd7f",
+      "solve_s": 0.16199341707397252,
+      "sse": 18999.08990648826,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.487830500002019
+    },
+    "mixed_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0003762919222936034,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 242,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.521982500096783,
+      "lexical_digest": "baff046198869d84c22e8805e6a3221f4ff66e6cab500660ca8342f4b7c72fdc",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            281,
+            300
+          ],
+          "read": "taxes in opposition groups, by t",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.816031250054948,
+      "read_s": 7.534060582984239,
+      "relation": 1,
+      "sha256": "db99dbb66941c6a7dd76fc25c40f8fe883bd38d0d444823c815d7ae991d33940",
+      "solve_s": 6.195670540910214,
+      "sse": 18230.28696844752,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 7.536881083040498
+    },
+    "mixed_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.00036933308001607656,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 239,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 246,
+      "first_support": 1,
+      "lex_s": 0.4878919170005247,
+      "lexical_digest": "e93d8f00d471d8a225f7c3f4e510acc817a81b7d5a40457dadb073ca507af9b9",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            281,
+            300
+          ],
+          "read": "taxes of opposition groups, by t",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emvelical use typically find onl",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6655302499420941,
+      "read_s": 1.6563170830486342,
+      "relation": 1,
+      "sha256": "bfbbddd05e8a9aadf402e52fb5865361ecd7981b9f250c5723daa00271fc82e2",
+      "solve_s": 0.5025255830259994,
+      "sse": 19158.38433707484,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.658036542008631
+    },
+    "mixed_linear": {
+      "added": 1,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003987089730799198,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 242,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 243,
+      "first_support": 1,
+      "lex_s": 0.46441004099324346,
+      "lexical_digest": "d48a3c350530b34892580323a0c38438556a2819bcfbecb0eccc1c67491b1e12",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            219,
+            220
+          ],
+          "read": "API",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most lost",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7063820000039414,
+      "read_s": 1.5096423339564353,
+      "relation": 1,
+      "sha256": "26392e7a5c0faef99134914bc1cc8228b3885caf0c19169974b0756083e73118",
+      "solve_s": 0.3384515839861706,
+      "sse": 20338.809035937193,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5123495829757303
+    },
+    "mixed_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0005715000443160534,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 242,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.5656832499662414,
+      "lexical_digest": "baff046198869d84c22e8805e6a3221f4ff66e6cab500660ca8342f4b7c72fdc",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            281,
+            300
+          ],
+          "read": "taxes in opposition groups, by t",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.8077832499984652,
+      "read_s": 7.4844309580512345,
+      "relation": 1,
+      "sha256": "81b688f6e0e69b288a25b05d6f066a307496656e168b14ffb03bc9e47a70ad46",
+      "solve_s": 6.110392958042212,
+      "sse": 18230.28696844752,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 7.488126125070266
+    },
+    "mixed_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 8,
+      "bind_s": 0.0008831250015646219,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 9,
+      "correct": 244,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 249,
+      "first_support": 1,
+      "lex_s": 0.6219761660322547,
+      "lexical_digest": "f1ddc5e68ab63cda75b19727dcb725b25bf25c5994fe672aac1c1e187d1f4edf",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            281,
+            300
+          ],
+          "read": "taxes in opposition groups, by t",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.8111482920357957,
+      "read_s": 3.0311799170449376,
+      "relation": 1,
+      "sha256": "7ae4328e3636b625ed2ad04139039125fc9a29704f1d79951b8f22789e306532",
+      "solve_s": 1.5971723339753225,
+      "sse": 17929.131028503198,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 3.0347299999557436
+    },
+    "mixed_rescore": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00037949997931718826,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 241,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 247,
+      "first_support": 1,
+      "lex_s": 0.4668354169698432,
+      "lexical_digest": "bbb47ecde8c26e0d3645bd0eafbd425f11561ce7dfc6d89e27662a1460f6264a",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            205,
+            208
+          ],
+          "read": "pork barrel spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emvelical use typically find onl",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7193855410441756,
+      "read_s": 1.5338591249892488,
+      "relation": 1,
+      "sha256": "3c6a14d7b4132607bc7c7e1d88e84099141081073555332bac8a3077d0ca8fc7",
+      "solve_s": 0.3472586669959128,
+      "sse": 18731.19166729483,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.535573915927671
+    },
+    "mixed_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0004319999134168029,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 239,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 246,
+      "first_support": 1,
+      "lex_s": 0.4278385000070557,
+      "lexical_digest": "e93d8f00d471d8a225f7c3f4e510acc817a81b7d5a40457dadb073ca507af9b9",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            281,
+            300
+          ],
+          "read": "taxes of opposition groups, by t",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            57,
+            87
+          ],
+          "read": "Emvelical use typically find onl",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.621936250012368,
+      "read_s": 1.4882282079197466,
+      "relation": 1,
+      "sha256": "1598fa09ea03af3523680c53371ae3837242547558f1c6d4f7eeab063e7d6903",
+      "solve_s": 0.43802145798690617,
+      "sse": 19158.38433707484,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4908179580233991
+    },
+    "mixed_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 4,
+      "bind_s": 0.00043454195838421583,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            236,
+            237
+          ],
+          "read": "spending",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            78,
+            79
+          ],
+          "read": "popularity",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 5,
+      "correct": 245,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "\ufffd",
+        "required": "\ufffd"
+      },
+      "feasible": 1,
+      "first_correct": 250,
+      "first_support": 1,
+      "lex_s": 0.5314741249894723,
+      "lexical_digest": "556f028d4c245aa49266566fd9427060d56cd190233278a949e512d9bdb3c9c2",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            236,
+            237
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            297,
+            300
+          ],
+          "read": "high approval charges",
+          "required": "spending",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            78,
+            79
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "64c8ebd25de559c797a46d739a5e28c3d12fa18106ddc2b069a007d81f004589",
+          "range": [
+            81,
+            87
+          ],
+          "read": "targeted where it is most needed",
+          "required": "popularity",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6764508329797536,
+      "read_s": 2.1320606250083074,
+      "relation": 1,
+      "sha256": "71a6043c627aa1e5e009b26f4bf81b010b446f86534e4d42c3c80ffad228fe18",
+      "solve_s": 0.9237011250806972,
+      "sse": 17510.410048211314,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.1341910829069093
+    }
+  },
+  "seconds": 58.46514870796818,
+  "source": "bcf337f1b24de0603002793e2c204b38cf0f5a40da2f24af81f09a952191d33b",
+  "target": "b507d0e6a1ec6dd783a2daeeb0e6f17d5b27589c802665574731284152ea9219",
+  "uid": "330089e09cfad2d89aa52570989e2788677da0f4f3a34e38081e417a51e03b04",
+  "version": "anchors"
+}

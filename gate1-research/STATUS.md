@@ -1,5 +1,15 @@
 # Gate 1 research status
 
+## 2026-12-20 00:55 UTC · Five missed bindings recovered
+
+**Gate 1 remains open.** Across [420 isolated development reads](sketch-results.md) at 448 bytes, redirecting 64 measurements restored five missed bindings, including [“not” at position 67](sketch.md). The field and a direct reader both verified 40/40. State error was 41.256% for the field and 38.769% for the best direct method. [Selecting for minimum error](sketch-selection-summary.csv) gave 40.484% versus 37.247%, with 19 direct wins and one tie.
+
+The [direct sign check](sketch-axes.md) chose correctly whenever the proposed pair contained the target (1,069/1,069). The other 211 pairs omitted it. With the [checked inverse](front.md) and [path constraint](string.md), both readers recovered all 6,400 first choices at 512 bytes. At 448 bytes the field recovered 5,705 and one direct update recovered 5,768.
+
+On [one 20-paragraph example](hop-pilot.md), exact reconstruction at 2,048 bytes still yielded 0/2 verified reasoning steps. At [1,850 bytes with matched selection](hop-dev/0007-floor.json), both readers reached 14.924% error and again verified neither step. The [composition study](hop-registered.md) awaits its final pilot and lock. Reserved scoring has yet to begin.
+
+[Two interrupted jobs resumed](restart.md) with scoring unchanged. At 00:53 UTC, complete receipts covered [232/374 textbooks](qa-test/) at 1,280 bytes, [47/52 relation collections](relation-held/) at 2,048 bytes and [158/261 DROP passages](turn-held/) at 16 bits per position. All 335 tests passed and all five existing locks verified.
+
 ## 2026-12-19 23:55 UTC · More bits helped both readers
 
 **Gate 1 remains open.** On [261 held DROP passages](turn-held-13.md), increasing the budget from 12 to 13 bits per position raised the field’s verified answers from 337 to 396 of 1,297. The strongest direct reader reached 399. State error was 8.842% for the field and 7.995% for the best direct method. The field passed none of six primary tests.

@@ -1,0 +1,3057 @@
+{
+  "grader_peak": 597278720,
+  "group": 1,
+  "i": 1,
+  "outcomes": {
+    "axis_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0008031660690903664,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.543175374972634,
+      "lexical_digest": "c8e7e77ea20387ec4660a519e968a98398c5953dedfc017314f7d28447f84c2a",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7338198339566588,
+      "read_s": 7.209036084008403,
+      "relation": 1,
+      "sha256": "534ea68403af7caab792d7f99e36ee0c1dc51d19d809c0225a5076ea4887bbcf",
+      "solve_s": 5.93123770901002,
+      "sse": 8404.447945494821,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 7.213009292026982
+    },
+    "axis_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.00032654195092618465,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 291,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 291,
+      "first_support": 1,
+      "lex_s": 0.45658779109362513,
+      "lexical_digest": "93133e47f814a7c11695fef3ea888a9368bcfa4b1d9655c87d20f1b210f9e588",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6416127500124276,
+      "read_s": 1.595655707991682,
+      "relation": 1,
+      "sha256": "48117e73bc879396aa1f2f6102cba0a8e2455fa10f10c61a4aedd028f5315d4c",
+      "solve_s": 0.4971286249347031,
+      "sse": 7621.227242714502,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5983792919432744
+    },
+    "axis_linear": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003149170661345124,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.4889563330216333,
+      "lexical_digest": "410e2e78ff63a1da4fdb64a89bfcbf9cebc9943c74533a827c245ed9ab2d0aea",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.647908707964234,
+      "read_s": 1.447596041020006,
+      "relation": 1,
+      "sha256": "d6fc8bb56fbfafa0eba17241e68799c29785ae44bcb567d249216059feeaa0bb",
+      "solve_s": 0.31041608296800405,
+      "sse": 7415.0273977836205,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.451311834040098
+    },
+    "axis_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0003044579643756151,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.5210807089461014,
+      "lexical_digest": "c8e7e77ea20387ec4660a519e968a98398c5953dedfc017314f7d28447f84c2a",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6919496250338852,
+      "read_s": 6.60036287503317,
+      "relation": 1,
+      "sha256": "e1eecec213f008f38df0d1edfc859236a941576db81b0fadbe4bdb6d2237f0d8",
+      "solve_s": 5.387028083088808,
+      "sse": 8404.447945494821,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.6033040839247406
+    },
+    "axis_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 8,
+      "bind_s": 0.0003500410821288824,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 9,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.47794841695576906,
+      "lexical_digest": "c8e7e77ea20387ec4660a519e968a98398c5953dedfc017314f7d28447f84c2a",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6463791249552742,
+      "read_s": 2.609126582974568,
+      "relation": 1,
+      "sha256": "d7c695ec4c960bb978679864584d86fb0f7bd5a71427f878530bf69ed117b12e",
+      "solve_s": 1.484448999981396,
+      "sse": 8404.447945494821,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.6117705840151757
+    },
+    "axis_rescore": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00032058299984782934,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.47253270889632404,
+      "lexical_digest": "410e2e78ff63a1da4fdb64a89bfcbf9cebc9943c74533a827c245ed9ab2d0aea",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6674125420395285,
+      "read_s": 1.4792022500187159,
+      "relation": 1,
+      "sha256": "55be6d72e322f7fa3008146675bbdf4f2d59bb6daa55c73f9e98d93500b471e7",
+      "solve_s": 0.3389364160830155,
+      "sse": 7415.0273977836205,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4828440409619361
+    },
+    "axis_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0002738749608397484,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.45849174994509667,
+      "lexical_digest": "54772d24c7f8b530d6ecdeb21584944bf4fe146a1e8b53cb1738e800bcdcd0ab",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6292338339844719,
+      "read_s": 1.5573391249636188,
+      "relation": 1,
+      "sha256": "ddd8ac441c3f794058ff95cbc19c8bf071d0eff25c176376cc8488734b7dd163",
+      "solve_s": 0.46933966607321054,
+      "sse": 7107.502841612276,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5601931660203263
+    },
+    "axis_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 4,
+      "bind_s": 0.00025758310221135616,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 5,
+      "correct": 287,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 287,
+      "first_support": 1,
+      "lex_s": 0.4327644578879699,
+      "lexical_digest": "98b3a92c0a5d22b68417f2e140ee4b98c45a1bfb07597d42499582f02e81a7a3",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.724863416980952,
+      "read_s": 2.1015575830824673,
+      "relation": 1,
+      "sha256": "42f5ecc8cd0c24b69f3fc1dc32aeadd7f204bf132be4422c10541b8e39d6beee",
+      "solve_s": 0.943672125111334,
+      "sse": 9241.176014690805,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.1034287499496713
+    },
+    "base_exact": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00026995898224413395,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 24,
+      "correct": 277,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "\n",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 278,
+      "first_support": 1,
+      "lex_s": 0.5219909999286756,
+      "lexical_digest": "fea45cbcff5d20b2e54ce1968102bd636063496395e7b1ce1d4ce592538e4f0a",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7275362910004333,
+      "read_s": 1.4799829159164801,
+      "relation": 1,
+      "sha256": "5e0041c64d6cf7e79a82b0a561ff476fb621eb78b47fb0cf5f3b90e9770cffa7",
+      "solve_s": 0.23018566600512713,
+      "sse": 11338.781429084649,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4822702499805018
+    },
+    "base_field": {
+      "added": 0,
+      "adv": 0,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00027550000231713057,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 0,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            -1,
+            -1
+          ],
+          "read": "",
+          "required": "fuel",
+          "retained": 0,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 0,
+      "binding_verified": 1,
+      "calls": 32,
+      "correct": 288,
+      "failure": {
+        "inside": true,
+        "j": 97,
+        "read": " plenty",
+        "required": " also"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 0,
+      "lex_s": 0.5190997499739751,
+      "lexical_digest": "bc7a2ed9297d33afde05e97c704c00796314c38765cee2eefa941fb74f20ab06",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            140,
+            143
+          ],
+          "read": "permission and cash",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 0,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7457588339457288,
+      "read_s": 1.8709527499740943,
+      "relation": 0,
+      "sha256": "54c7be9af3e65c1ed37ffb161094c3cdbb8353964b8add2e366fcb78f7c330a7",
+      "solve_s": 0.6058186660520732,
+      "sse": 8687.158003479077,
+      "subject": 1,
+      "support": 0,
+      "wall_s": 1.8746683750068769
+    },
+    "base_phase": {
+      "added": 0,
+      "adv": 0,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003178339684382081,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 0,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            -1,
+            -1
+          ],
+          "read": "",
+          "required": "fuel",
+          "retained": 0,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 0,
+      "binding_verified": 1,
+      "calls": 8,
+      "correct": 285,
+      "failure": {
+        "inside": true,
+        "j": 97,
+        "read": " plenty",
+        "required": " also"
+      },
+      "feasible": 1,
+      "first_correct": 286,
+      "first_support": 0,
+      "lex_s": 0.4835442079929635,
+      "lexical_digest": "2ab648ac93c89e1997b5c49c8f38103c5ba6249aad6032fe16c394789395c240",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            140,
+            143
+          ],
+          "read": "permission and cash",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 0,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7221555829746649,
+      "read_s": 1.4817522920202464,
+      "relation": 0,
+      "sha256": "ce05d5bd50f5ff0943319c293d003f2b28c25b9189e1eeb912cd6eda26edac7f",
+      "solve_s": 0.2757346670841798,
+      "sse": 9092.16916760405,
+      "subject": 1,
+      "support": 0,
+      "wall_s": 1.4852031669579446
+    },
+    "base_prior": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0002917919773608446,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "energy",
+          "required": "fuel",
+          "retained": 0,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 0,
+      "binding_verified": 1,
+      "calls": 0,
+      "correct": 273,
+      "failure": {
+        "inside": true,
+        "j": 95,
+        "read": " energy",
+        "required": " fuel"
+      },
+      "feasible": 1,
+      "first_correct": 274,
+      "first_support": 0,
+      "lex_s": 0.5051236660219729,
+      "lexical_digest": "d9b7d90eefdaffad4a9b8b7eab790d19579ea3fecdb996b497f6b38fa9a4ee03",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 0,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7674455420346931,
+      "read_s": 1.425336541957222,
+      "relation": 0,
+      "sha256": "767e7bb9110ca33ee75af847058bc321885c87e9cf2eb708f01051dcfd8975f5",
+      "solve_s": 0.15247554192319512,
+      "sse": 12401.13901018562,
+      "subject": 0,
+      "support": 0,
+      "wall_s": 1.4278480830835178
+    },
+    "base_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0002574579557403922,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 288,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": "\n\n",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.4619326250394806,
+      "lexical_digest": "82a82a2ce732a23158ef0ca495f49e53de15ad4b5cc00690f3fc6254e445ea12",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7503904999466613,
+      "read_s": 1.3854245829861611,
+      "relation": 1,
+      "sha256": "870e4adc1135e97b9810afd52b55c67c6378820ef60c8c5bab97b928d851885f",
+      "solve_s": 0.1728440000442788,
+      "sse": 8274.15385653567,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.3876920000184327
+    },
+    "mixed_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.00030758290085941553,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.5484462920576334,
+      "lexical_digest": "42cec22ffef1e5bbd0008c30085c279e8a44ea741d1a161a0600bc76994a6808",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7339007500559092,
+      "read_s": 7.0565101250540465,
+      "relation": 1,
+      "sha256": "912db8583cef79ad79ecc0329679e3febfa4eaaa288703e83b0cb767f081ceb2",
+      "solve_s": 5.7738555000396445,
+      "sse": 8377.268564877746,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 7.058840165962465
+    },
+    "mixed_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.00032983405981212854,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 290,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 290,
+      "first_support": 1,
+      "lex_s": 0.5135782080469653,
+      "lexical_digest": "4ec6faafcdc065354c5b4e0c76d873f22f849e657056b8e8f3c45a24ecff3877",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7459941660054028,
+      "read_s": 1.79880279104691,
+      "relation": 1,
+      "sha256": "3cac060f34668ea09dd29384662353288f16b9decd12f790cf7bdf97a92dc472",
+      "solve_s": 0.5389005829347298,
+      "sse": 7840.029622945138,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.8014017919776961
+    },
+    "mixed_linear": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003327089361846447,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 285,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 285,
+      "first_support": 1,
+      "lex_s": 0.5430100000230595,
+      "lexical_digest": "03a80e18c48152352327fd35bed6d7f8237ce3d7aec5f154c4a46dfc0ba2525c",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "combat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6944624580210075,
+      "read_s": 1.6113606670405716,
+      "relation": 1,
+      "sha256": "784f455eb46ebc5111694d5d8947f9e16adb5594ce116e96db17dcd0d1e9d8a9",
+      "solve_s": 0.3735555000603199,
+      "sse": 9243.668838591315,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6137914169812575
+    },
+    "mixed_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.00027666601818054914,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.5005712499842048,
+      "lexical_digest": "42cec22ffef1e5bbd0008c30085c279e8a44ea741d1a161a0600bc76994a6808",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7441554999677464,
+      "read_s": 6.9815678329905495,
+      "relation": 1,
+      "sha256": "1139b9cdeed58c44277a506b5b8cf348b6b4dd251aff29b31097362696eedeed",
+      "solve_s": 5.736564417020418,
+      "sse": 8377.268564877746,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.983402958954684
+    },
+    "mixed_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 8,
+      "bind_s": 0.000290541909635067,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 9,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.5194087501149625,
+      "lexical_digest": "42cec22ffef1e5bbd0008c30085c279e8a44ea741d1a161a0600bc76994a6808",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7008359159808606,
+      "read_s": 2.9524384998949245,
+      "relation": 1,
+      "sha256": "f9ec3e235ecf715c90d832c5c574b1f2cfc4c777ff106d009171caabe8b16770",
+      "solve_s": 1.7319032918894663,
+      "sse": 8377.268564877746,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.9549943750025705
+    },
+    "mixed_rescore": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00026770797558128834,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.483337959041819,
+      "lexical_digest": "5159536e2a225136554cc91a962089c48bf7a4c32024d51fa3732af52fb2b399",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.734841417055577,
+      "read_s": 1.5470449170097709,
+      "relation": 1,
+      "sha256": "840c866d15975bc853a45f53d03d04a1385910b7748f7418dabc0a9974da7475",
+      "solve_s": 0.32859783293679357,
+      "sse": 8035.625279285959,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5494979169452563
+    },
+    "mixed_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0003262079553678632,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.4950085000600666,
+      "lexical_digest": "c6d3f3ce0f4eb3d147631a4e5b461e6263791b9cea9b2462a8e3b568202ed452",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            3,
+            7
+          ],
+          "read": "surat jalan",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.674546999973245,
+      "read_s": 1.7601640420034528,
+      "relation": 1,
+      "sha256": "219a74997038c4a8ca1204f77cd5f1a57a0fea364e110ea427cc240fdff0299e",
+      "solve_s": 0.5902823340147734,
+      "sse": 7213.870780402818,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.7625760410446674
+    },
+    "mixed_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 4,
+      "bind_s": 0.00031112495344132185,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            226,
+            227
+          ],
+          "read": "airports",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            95,
+            96
+          ],
+          "read": "fuel",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 5,
+      "correct": 280,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " frequency",
+        "required": " complication"
+      },
+      "feasible": 1,
+      "first_correct": 280,
+      "first_support": 1,
+      "lex_s": 0.46549475006759167,
+      "lexical_digest": "39019f65bf954efef5a859e047410cdb216465e3d86ec9703d6e06751df9b67a",
+      "literal": 0,
+      "lost": 1,
+      "n": 320,
+      "negative": 3,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            226,
+            227
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e4187810de8d8d4d2723c4f2112bcc2922cac5268c4699f39a8c80a6730e78f1",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "airports",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            95,
+            96
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "0ea77671a2be11161289cf13dca9894e32edf0f0d28102e71f893c043ecbfeaa",
+          "range": [
+            98,
+            101
+          ],
+          "read": "film-safe",
+          "required": "fuel",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6524699999717996,
+      "read_s": 2.16810849995818,
+      "relation": 1,
+      "sha256": "3c300dc7533c3395d4fbb2af5402f3221f1fc725d9844c5160121d88d7562f81",
+      "solve_s": 1.0498326249653473,
+      "sse": 10266.236225930195,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.1705454170005396
+    }
+  },
+  "seconds": 58.23335516604129,
+  "source": "bcf337f1b24de0603002793e2c204b38cf0f5a40da2f24af81f09a952191d33b",
+  "target": "9245bc0e498c23ac2968bf503e6d18c8627de2ced11708f9292eb4e3de4a789d",
+  "uid": "866d76a0edc56f7e43bb959a1452bed3bf890fa9305455e1c437676d38b55588",
+  "version": "both"
+}

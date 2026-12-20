@@ -1,0 +1,3057 @@
+{
+  "grader_peak": 597278720,
+  "group": 3,
+  "i": 3,
+  "outcomes": {
+    "axis_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.000288125011138618,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 295,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 295,
+      "first_support": 1,
+      "lex_s": 0.49320554092992097,
+      "lexical_digest": "4c1218fa94721a4a48a91f30d73e8c5102f411dd431efe578d366b5e852f9ce9",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6931211249902844,
+      "read_s": 6.343539500026964,
+      "relation": 1,
+      "sha256": "8f85bee7112a97250ee2d51b85c27c952f3ab287053338742d04b92ec9dfc13b",
+      "solve_s": 5.15692470909562,
+      "sse": 8073.8934862387805,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.345195625093766
+    },
+    "axis_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0004016669699922204,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 301,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 301,
+      "first_support": 1,
+      "lex_s": 0.48851950000971556,
+      "lexical_digest": "ed511b74e9a07c67f3b160a53b3b91956208eee247807e4221feb27049b42652",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6842890830012038,
+      "read_s": 1.629086957895197,
+      "relation": 1,
+      "sha256": "f39d6849614feea2dcc9c45f96ce0df9c5f9db05b9d8edd4471ec47d400155bb",
+      "solve_s": 0.45587670791428536,
+      "sse": 5715.746471689536,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6319561670534313
+    },
+    "axis_linear": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0002850419841706753,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 299,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 299,
+      "first_support": 1,
+      "lex_s": 0.5539181249914691,
+      "lexical_digest": "126221f361e043f402f164665ab58690f2df829a4c32452481cd293a1a97ae37",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6871905000880361,
+      "read_s": 1.5877970000728965,
+      "relation": 1,
+      "sha256": "20d68b2894d143322bccba0990d614b5acecb190b333a548a32afd8ac5ab4e4a",
+      "solve_s": 0.34640333300922066,
+      "sse": 6400.70366605292,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5896437499905005
+    },
+    "axis_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0005304999649524689,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 295,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 295,
+      "first_support": 1,
+      "lex_s": 0.5068770420039073,
+      "lexical_digest": "facdc98dd547996485502b4c68bcce0029905bc1d18b8d862ff539d4652a3c66",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7125340830534697,
+      "read_s": 6.474198708077893,
+      "relation": 1,
+      "sha256": "e3e7e1c5ceb9df1dfb1e554b2f53809d3eb581509ad5f98fb12ef8b854ee2708",
+      "solve_s": 5.254257083055563,
+      "sse": 7939.931730329028,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.477037000004202
+    },
+    "axis_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 8,
+      "bind_s": 0.0002975839888677001,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 9,
+      "correct": 295,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 295,
+      "first_support": 1,
+      "lex_s": 0.4866160829551518,
+      "lexical_digest": "facdc98dd547996485502b4c68bcce0029905bc1d18b8d862ff539d4652a3c66",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7278843750245869,
+      "read_s": 2.6194690000265837,
+      "relation": 1,
+      "sha256": "6815909e21b07ed20d9ad849958af51805801679c4e3974ec65e4c85cef81853",
+      "solve_s": 1.4046709580579773,
+      "sse": 7939.931730329028,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.622589666978456
+    },
+    "axis_rescore": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00030741700902581215,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 299,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 299,
+      "first_support": 1,
+      "lex_s": 0.48486870795022696,
+      "lexical_digest": "126221f361e043f402f164665ab58690f2df829a4c32452481cd293a1a97ae37",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7097796669695526,
+      "read_s": 1.5363208749331534,
+      "relation": 1,
+      "sha256": "0319ed199275ce6eeccccc422a067454eacc382d3872f83f417a3ddcc29e5666",
+      "solve_s": 0.341365083004348,
+      "sse": 6400.70366605292,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5386147919343784
+    },
+    "axis_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.00032670795917510986,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 301,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 301,
+      "first_support": 1,
+      "lex_s": 0.5020197500707582,
+      "lexical_digest": "ed511b74e9a07c67f3b160a53b3b91956208eee247807e4221feb27049b42652",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6786352919880301,
+      "read_s": 1.6569661669200286,
+      "relation": 1,
+      "sha256": "e58b27696c3f74242427738b7e1940a49d1336458614ea1774c7c43606284629",
+      "solve_s": 0.4759844169020653,
+      "sse": 5715.746471689536,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6587812500074506
+    },
+    "axis_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 4,
+      "bind_s": 0.00032020907383412123,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 5,
+      "correct": 290,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 290,
+      "first_support": 1,
+      "lex_s": 0.47851866600103676,
+      "lexical_digest": "7f0809203be4e603372ee1804a76f714d4d52ca0409bcf34b3d55fb950d1d08e",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6402657079743221,
+      "read_s": 2.0013569170841947,
+      "relation": 1,
+      "sha256": "f945fb4924bd0057d8900804a348b9d7b96c691f2fbba02ed959b9100442429b",
+      "solve_s": 0.8822523340350017,
+      "sse": 8789.573597501565,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.0033720419742167
+    },
+    "base_exact": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0005597920389845967,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 24,
+      "correct": 286,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " side",
+        "required": " counter"
+      },
+      "feasible": 1,
+      "first_correct": 286,
+      "first_support": 1,
+      "lex_s": 0.4830482079414651,
+      "lexical_digest": "8376fcbd9c0910fc914f73e2e43c1eae56525d03738487a2c355bc38c62fc5c5",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            273,
+            276
+          ],
+          "read": "probable lie test",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6760398329934105,
+      "read_s": 1.3465755420038477,
+      "relation": 1,
+      "sha256": "38c79d7d8fcc1efb95af212f9a55a9f09875d6820d22af4d8370c88dbdf7621c",
+      "solve_s": 0.18692770902998745,
+      "sse": 9216.459875073302,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.3493770000059158
+    },
+    "base_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003330409526824951,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 32,
+      "correct": 288,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 288,
+      "first_support": 1,
+      "lex_s": 0.5440470420289785,
+      "lexical_digest": "61ff91ca5a7c173e473e95576e9550976e3f2137d2f1de9e2880a1ad4502f817",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7111849170178175,
+      "read_s": 1.6929504169384018,
+      "relation": 1,
+      "sha256": "3db570fc983247d18c55f24dc40820056d17e2a43d5a8ace97ba43a25d5224cd",
+      "solve_s": 0.4373854169389233,
+      "sse": 9344.854887821952,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6960283330408856
+    },
+    "base_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.00033966603223234415,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 8,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.4798016669228673,
+      "lexical_digest": "38d041894cf22fbd104274e796c13a854f2687751fa95f9e73554d86cd867939",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7433897090377286,
+      "read_s": 1.4317956250160933,
+      "relation": 1,
+      "sha256": "7b556c0329716b6d0195b91ec2ead2aebf26cad76e0789aa287c0a4f7831658b",
+      "solve_s": 0.208264583023265,
+      "sse": 8475.114589836854,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4343072079354897
+    },
+    "base_prior": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003833329537883401,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 0,
+      "correct": 286,
+      "failure": {
+        "inside": false,
+        "j": 0,
+        "read": " side",
+        "required": " counter"
+      },
+      "feasible": 1,
+      "first_correct": 286,
+      "first_support": 1,
+      "lex_s": 0.5157482080394402,
+      "lexical_digest": "e78c353d4df9917911b24ad353ae4770568cf6a473af4202919691ca4e8e141d",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            273,
+            276
+          ],
+          "read": "probable lie test",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.693815500009805,
+      "read_s": 1.3725409159669653,
+      "relation": 1,
+      "sha256": "e54fbb67846d50d31462fd884df485fdd1d4417db983ea215816a287f9932efa",
+      "solve_s": 0.16259387496393174,
+      "sse": 9248.623135695932,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.3754938750062138
+    },
+    "base_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0003309999592602253,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 298,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 298,
+      "first_support": 1,
+      "lex_s": 0.4914912909734994,
+      "lexical_digest": "c513d236d8687a8933f2f7b964561c5ac836a00a7d80ecb78f8515eca647d5bc",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7043890000786632,
+      "read_s": 1.348406583070755,
+      "relation": 1,
+      "sha256": "25c993f126cf8bfc721e65dc44fd1835c2df6f82fb714aec8409e6feae93e209",
+      "solve_s": 0.15219529205933213,
+      "sse": 6486.686143757588,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.3510355000616983
+    },
+    "mixed_field": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0003207089612260461,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 291,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 291,
+      "first_support": 1,
+      "lex_s": 0.48234604101162404,
+      "lexical_digest": "8bfe46a23058404b52102746cf200eb7b0c4715962efb16fa11879d8381d59eb",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6563109159469604,
+      "read_s": 6.347386415931396,
+      "relation": 1,
+      "sha256": "79866e4d158e5a809d47fb9359dedb1c9b1b59559a39afa18f79df0c8d7ec54b",
+      "solve_s": 5.208408750011586,
+      "sse": 8958.23152816193,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.350057916017249
+    },
+    "mixed_frozen": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0003523749765008688,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 297,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 297,
+      "first_support": 1,
+      "lex_s": 0.4693414580542594,
+      "lexical_digest": "935640e5863f9fe0adb7a85cbe8b9c058ee55a9ba296bce28907f2b494932c77",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            273,
+            276
+          ],
+          "read": "probable lie test",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6927754579810426,
+      "read_s": 1.6139922499423847,
+      "relation": 1,
+      "sha256": "f9d9e229d29438b9c90f8e76342b1277d46b4b405133bd9867308828af24da95",
+      "solve_s": 0.4515229589305818,
+      "sse": 6666.882653896015,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.618010750040412
+    },
+    "mixed_linear": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.0002857500221580267,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.4657950419932604,
+      "lexical_digest": "f78d6f9b69a905004abf861d2e86b4798c48b7a4a7dd29807d2bd5fb7ebab8a0",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            273,
+            276
+          ],
+          "read": "probable lie test",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6930533329723403,
+      "read_s": 1.4874324159463868,
+      "relation": 1,
+      "sha256": "016054b1a91aa76b26a2e48e93b389f3bfd05515dbff18e91c98f1f66be16ba5",
+      "solve_s": 0.32829829095862806,
+      "sse": 8017.8215865683,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.4891835420858115
+    },
+    "mixed_long": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 32,
+      "bind_s": 0.0003391670761629939,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 33,
+      "correct": 292,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 292,
+      "first_support": 1,
+      "lex_s": 0.5123340419959277,
+      "lexical_digest": "2c0883bd539c9ddf1277ff327da60f131b99d1014014e8f171e72e8b9242823e",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6521612079814076,
+      "read_s": 6.802434500074014,
+      "relation": 1,
+      "sha256": "3c2adced44f7fb7bfd76e36b3e1b5d0530e600d3136aa708975601fb19945b73",
+      "solve_s": 5.637600083020516,
+      "sse": 8772.803515503107,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 6.805788083001971
+    },
+    "mixed_phase": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 8,
+      "bind_s": 0.0002847079886123538,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 9,
+      "correct": 293,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 293,
+      "first_support": 1,
+      "lex_s": 0.5268531669862568,
+      "lexical_digest": "6b58fa16bb7f0b887be7189206cebfab2c36eabca221af5f63905d570787320c",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.627635334036313,
+      "read_s": 2.7350240839878097,
+      "relation": 1,
+      "sha256": "51aa63ec4ffee7cfcd9ab5d8eb605782ac048ccec420e0868af1f12af1d5155b",
+      "solve_s": 1.5802508749766275,
+      "sse": 8363.10002460387,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.7383069581119344
+    },
+    "mixed_rescore": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 0,
+      "bind_s": 0.000315624987706542,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 1,
+      "correct": 298,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 298,
+      "first_support": 1,
+      "lex_s": 0.5074966250685975,
+      "lexical_digest": "20c667d99be61790db3ea9fa67e355c9fdc5803137c8115c2d9a74b38595f975",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            273,
+            276
+          ],
+          "read": "probable lie test",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6822107499465346,
+      "read_s": 1.5203161250101402,
+      "relation": 1,
+      "sha256": "9003739b53a3695393f06a610ddaf2bfd35fb24ffac3ed107386947575365126",
+      "solve_s": 0.33029312500730157,
+      "sse": 6305.694821015126,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.5229113340610638
+    },
+    "mixed_single": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 1,
+      "bind_s": 0.0003588330000638962,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 2,
+      "correct": 297,
+      "failure": {
+        "inside": false,
+        "j": 5,
+        "read": ".",
+        "required": "]"
+      },
+      "feasible": 1,
+      "first_correct": 297,
+      "first_support": 1,
+      "lex_s": 0.5263833750505,
+      "lexical_digest": "935640e5863f9fe0adb7a85cbe8b9c058ee55a9ba296bce28907f2b494932c77",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            150,
+            152
+          ],
+          "read": "li't",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            273,
+            276
+          ],
+          "read": "probable lie test",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.6231822919799015,
+      "read_s": 1.6703367090085521,
+      "relation": 1,
+      "sha256": "9ed3bd4e305571efbaf0dfa7dffab128f37392f1170cab5870b3e64bafa3028d",
+      "solve_s": 0.5204122089780867,
+      "sse": 6666.882653896015,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 1.6733146250480786
+    },
+    "mixed_stack": {
+      "added": 0,
+      "adv": 1,
+      "aux": 1,
+      "backward": 4,
+      "bind_s": 0.0005098329856991768,
+      "binding": [
+        {
+          "exact": 1,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            238,
+            239
+          ],
+          "read": "examination",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 1
+        },
+        {
+          "exact": 1,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 1,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            79,
+            80
+          ],
+          "read": "technique",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 1
+        }
+      ],
+      "binding_112": 0,
+      "binding_224": 0,
+      "binding_48": 0,
+      "binding_both": 1,
+      "binding_verified": 2,
+      "calls": 5,
+      "correct": 289,
+      "failure": {
+        "inside": false,
+        "j": 2,
+        "read": "]",
+        "required": "."
+      },
+      "feasible": 1,
+      "first_correct": 289,
+      "first_support": 1,
+      "lex_s": 0.48295720911119133,
+      "lexical_digest": "edacdcd060a2a79dae43a9cebd183b7231161f7da1e85b22e3f2b243ca74a8cc",
+      "literal": 0,
+      "lost": 0,
+      "n": 320,
+      "negative": 2,
+      "neural": [
+        {
+          "exact": 0,
+          "expected": [
+            238,
+            239
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "930d8b03c7a65e18d7ce6ab50183d365ca45664090cd7ccc9dfd28ba757121b1",
+          "range": [
+            128,
+            129
+          ],
+          "read": "lying",
+          "required": "examination",
+          "retained": 1,
+          "site": 0,
+          "verified": 0
+        },
+        {
+          "exact": 0,
+          "expected": [
+            79,
+            80
+          ],
+          "levels": [
+            0,
+            0,
+            0
+          ],
+          "located": 0,
+          "present": 1,
+          "qid": "e15f8951cab401e5fbaa74f31fde8d2bd8f659546de2e7040ea01ed4568b97c6",
+          "range": [
+            86,
+            92
+          ],
+          "read": "psychophysiological detection of",
+          "required": "technique",
+          "retained": 1,
+          "site": 1,
+          "verified": 0
+        }
+      ],
+      "neural_112": 0,
+      "neural_224": 0,
+      "neural_48": 0,
+      "neural_both": 0,
+      "neural_verified": 0,
+      "next": 1,
+      "peak": 1504362496,
+      "qa_s": 0.7092774579068646,
+      "read_s": 2.1705579579574987,
+      "relation": 1,
+      "sha256": "ba0ac9d08f0e5a1a2d1357dd1bd061baf79efdc9d915d2005d1b201e97099f3b",
+      "solve_s": 0.9778134579537436,
+      "sse": 9367.256738990747,
+      "subject": 1,
+      "support": 1,
+      "wall_s": 2.1762124999659136
+    }
+  },
+  "seconds": 55.496401375043206,
+  "source": "bcf337f1b24de0603002793e2c204b38cf0f5a40da2f24af81f09a952191d33b",
+  "target": "222d1be7393cf47836424554620c2693dc0c96e0517521abc332915e1c808e1b",
+  "uid": "aede02f67a19193bf8a02e32e4f2c87ae47090ef5e2d8da87e93afcf606eff7e",
+  "version": "anchors"
+}

@@ -4,6 +4,10 @@
 
 [Research status](STATUS.md) · [Replay](REPLAY.md) · [Comparisons with published methods](RELATED.md) · [Open-question plan](qa-registered.md)
 
+[Encoder derivatives](sketch-results.md) · [Paired measurement limits](sketch-axes.md) · [Allocating bits](contrast-plan.md)
+
+[Natural multi-step questions](hop-data.md) · [First full-context read](hop-pilot.md) · [Paired protocol](hop-registered.md)
+
 [One-bit loss](rates-hester.md) · [Complete date pilot](counter-trial.md) · [All-depth proof](int-proof.md) · [Cased questions](turn-held-13.md)
 
 [Swapped denials](scope-trial.md) · [Bound on candidate recovery](cone.md) · [Directed messages](cavity.md) · [New protocol](scope-registered.md)
@@ -127,6 +131,17 @@ Positive differences favor evolution. Brackets give paired 95% limits in percent
 | [Candidate exclusions](cone.md) · [census](cone-census.csv) | Same five development sources, 448 and 512 B per version | At least 52/6,400 first-choice errors per rate | Same bound under the same restrictions | Exact count for these candidate regions | 44 of 52 exclusions are fragments of right single quotation marks. Test the inverse before tuning interactions |
 | [Both swaps, higher cap](scope-trial.md#the-larger-record) · [all readouts](scope-dev-512-summary.csv) | Same quartet, 512 B per version | 0% state error, 8/8 at all three literal levels | Same after one update | 0, one source | Even exact states failed all eight neural prompts. [Freeze](scope-lock.json) the comparison before reserved fitting |
 | [Where the inverse failed](cone.md#which-inverse-step-lost-the-direction) · [all ranks](region-probe.json) | Two seen originals, 640 positions | Correct region absent from five trials at 12/13 excluded sites | Same trial limit | Exact exclusions, no sampling inference | Adding the true direction only wins 7 of 11 split apostrophe cases using approximate neighbors. Test joint changes |
+| [Checked inverse](front.md) · [first choices](front-screen-comparisons.csv) | 5 seen sources × 4 versions, 448 B | 5,705/6,400 | 5,762/6,400 | −0.891 [−2.016, −0.250] | Full forward checks remove 52 forced exclusions. Direct update still leads |
+| [Same, higher rate](front-trace.json) | Same 20, 512 B | 6,384/6,400 | 6,388/6,400 | −0.063 [−0.188, 0] | Check initial mass and character validity separately |
+| [Text validity](string.md) · [paired checks](string-dev-comparisons.csv) | Seen swap set, 448 B | 5,705/6,400 | 5,768/6,400 | −0.984 [−2.188, −0.250] | Valid words can still reverse denials |
+| [Text validity, higher rate](string-dev.csv) | Same 20, 512 B | 6,400/6,400 | 6,400/6,400 | 0 [0, 0] | A direct constraint recovers every missing quotation piece |
+| [MuSiQue composition](hop-pilot.md) · [20 paragraphs](hop-pilot.json) | 1 seen item, 2,048 B | All 1,454 pieces, 0/2 steps | Same | 0, one source | Exact states still miss the goal |
+| [Same, ten-bit floor](hop-lean.json) | 1,850 B | 15.436% error | 14.924% | −0.512 points, one source | Both retain the answer neighborhoods, direct stack has less error |
+| [64 contextual signs on a disputed denial](sketch.md) · [receipts](sketch-clash.json) | One seen excerpt, 448 B | 302/320, 28.616% error | 302/320, 28.593% | 0 pieces, −0.023 points in state quality, descriptive | Restored “not” with either reader. Check all 20 versions in isolation. |
+| [Contextual derivatives](sketch-results.md) · [all 420 reads](sketch-dev/) | 5 seen sources × 4 versions, 448 B | 41.256% error, 40/40 bindings | 38.769%, 40/40 | −2.487 [−8.532, −0.023] for state quality | 0/11 wins. Measurements fix the missing adverb with both readers |
+| [Select the least state error](sketch-selection-checks.csv) | Same records, 448 B | 40.484% | 37.247% | −3.237 [−6.821, −0.710] | Direct wins 19 versions and ties one |
+| [Allocating two bits](contrast-plan.md) · [coverage](contrast-ceiling.csv) | Same 20 prefixes + 64 bits per record, optimistic | 5,945/6,400 in shortlist | 5,980/6,400 | −0.547 [−1.156, 0.031] | Test real projections. No credit for a shortlist alone |
+| [Content-selected endpoint](hop-pilot.md#does-endpoint-selection-close-the-lower-rate-gap) · [all choices](hop-dev/0007-floor.json) | Same MuSiQue source, 1,850 B | 14.924% error, 0/2 steps | Same | 0, one source only | Removing initial mass recovers one piece. The wrong organization remains |
 
 ## Initial development diagnostic
 

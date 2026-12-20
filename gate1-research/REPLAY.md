@@ -74,6 +74,51 @@ python "$OUT/region_ceiling.py"
 python "$OUT/region_probe.py"
 ```
 
+## Contextual measurements on the development denials
+
+The [checked inverse](front.md), [path constraint](string.md) and [64-bit experiment](sketch.md) use the same calibration and the same five previously inspected sources. From a new scope development replay with `OUT` set to the printed directory, the original baseline `gate1` working directory and `PYTHONPATH="$OUT:$BASE/gate1"`, use the following. They recompute the already published observations before the isolated reads. The contextual derivative experiment differentiates through the frozen encoder at every field evaluation. It can take tens of minutes.
+
+```sh
+python "$OUT/front_records.py"
+python "$OUT/front_screen.py"
+python "$OUT/front_trace.py"
+python "$OUT/string_screen.py" --pilot
+python "$OUT/string_screen.py"
+python "$OUT/sketch_probe.py"
+python "$OUT/sketch_clash.py"
+python "$OUT/sketch_check.py"
+python "$OUT/sketch_build.py"
+python "$OUT/sketch_axes.py"
+python "$OUT/sketch_axes_report.py"
+python "$OUT/contrast_ceiling.py"
+python "$OUT/sketch_run.py"
+python "$OUT/sketch_report.py"
+python "$OUT/sketch_compare.py"
+python "$OUT/front_read.py"
+python "$OUT/front_report.py"
+```
+
+## Multi-step questions
+
+Use the [MuSiQue-Ans public development file](hop-data.md) at `zoom/tmp/musique.jsonl` with its exact digest. `hop-inputs` checks this file and the four cased model files locally. The [restorer](hop_restore.py) for the [paired comparison](hop-registered.md) reads the three previous calibration bundles and the protocol chain. It creates a new directory without document packets. Once the sixth lock is present, run the following.
+
+```sh
+bash gate1-research/replay.sh hop-inputs
+bash gate1-research/replay.sh hop-dev
+```
+
+`hop-dev` runs only the first seen example at both caps with the matched selector. For the earlier [fixed endpoint pilot](hop-pilot.md) use this script sequence in an independent development replay directory. With the printed directory in `OUT`, set `PYTHONPATH` as above and work from the prepared baseline `gate1` directory. These tests read the frozen manifest. They do not regenerate any locked JSON file.
+
+```sh
+python "$OUT/hop_teacher.py"
+python "$OUT/hop_packet.py"
+python "$OUT/hop_pilot.py"
+python "$OUT/hop_lean.py"
+python "$OUT/hop_lesion.py"
+```
+
+The [accuracy check](hop_choice_check.py) and [dry analysis](hop_dry.py) use those earlier pilot packets. Run them in a separate copy if recomputing the two locked checks. Original model files and source data are not republished. For the complete registered replay use `hop` instead of `hop-dev`. For an independent local comparison of restored development records, run `python ../gate1-research/hop_restore.py --audit "$OUT"` from the baseline directory with the original research folder beside it. This requires the original development packets. After a full published rate, `python "$OUT/hop_report.py" fixed --archived` or `floor --archived` on a copy of the scored research directory reaggregates the JSON evidence. It cannot verify the omitted binary packets.
+
 ## Checking completed panels
 
 From the same Python environment with `OUT` and `PYTHONPATH` set to the fresh working copy, the following commands are available **after** a complete matching report. The open-question and cased launchers include the first three. For film substitute `transfer` for `test`. For the cased corpus substitute `held 12`, `held 13` or `held 16`. The final command is specific to the textbook panel shown and its recorded disagreement.
